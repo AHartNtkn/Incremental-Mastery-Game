@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -24,7 +24,7 @@
     },
     {
      "id": "s2",
-     "rule": "cmp.whole",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s1",
       "given:a_d"
@@ -43,23 +43,82 @@
     },
     {
      "id": "s4",
-     "rule": "cmp.whole",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3",
-      "given:c_d"
+      "step:s3"
      ],
-     "result": "<",
-     "reason": "8 against the 10 parts of the whole: the second fraction is less than one half"
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c_d"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s10",
      "rule": "frac.via_benchmark",
      "inputs": [
       "step:s2",
-      "step:s4"
+      "step:s8"
      ],
      "result": ">",
-     "reason": "one is above one half and the other below, so that settles it"
+     "reason": "one is above one half and the other below, so that settles it",
+     "after": [
+      "step:s9"
+     ]
     }
    ]
   }

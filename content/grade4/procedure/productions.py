@@ -451,7 +451,6 @@ PRODUCTIONS = {
     "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", "=", ">")),   # a candidate equal to the number is not above it: 0 away (LOG item 83)
     # two fractions with the same denominator: compare the numerators (inputs: n1, d1, n2, d2)
     "frac.cmp_like": dict(role="infer", arity=4, run=lambda v: _rel(v[0], v[2]), in_bounds=lambda v: _int(*v) and v[1] == v[3] and v[1] >= 1 and all(0 <= x <= 1000 for x in v)),
-    "cmp.whole": dict(role="infer", arity=2, run=lambda v: _rel(*v), in_bounds=lambda v: _int(*v) and all(0 <= x <= 1000 for x in v)),
     "test.relation": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(x in ("<", ">", "=") for x in v)),
     "test.equal": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: _int(*v) or all(isinstance(x, list) for x in v)),
     "test.is_equal": dict(role="infer", arity=1, run=lambda v: v[0] == "=", in_bounds=lambda v: v[0] in ("<", ">", "=")),
@@ -462,7 +461,7 @@ PRODUCTIONS = {
     "logic.and_not": dict(role="infer", arity=2, run=lambda v: bool(v[0] and not v[1]), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
 
     # ---- facts (recalled in one step)
-    # a digit added on to a sum past the facts, inside a column or a short list (25 + 7; grade 2, 2.NBT.5)
+    # a digit added on to a sum past the facts, inside a column or a short list (25 + 7)
     "add.digit_on": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and 10 <= v[0] <= 99 and 1 <= v[1] <= 9 and v[0] + v[1] <= 99),
     "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and min(v) >= 0 and min(v) <= 9 and max(v) <= 18 and sum(v) <= 19),
     # a subtraction fact is an addition fact read backwards: a − b where b + (a − b) is an addition fact
@@ -503,8 +502,7 @@ PRODUCTIONS = {
     "div.decide_zero": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "zero in this place", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
 
     # ---- rounding
-    # rounding by the halfway number between the two multiples (EngageNY grade 4 module 1 topic D; review 13
-    # M-4): the method choice, then up or down by the number against the halfway number (input: that relation)
+    # rounding by the halfway number between the two multiples (review 13 M-4): the method choice, then up or down by the number against the halfway number (input: that relation)
     "rnd.meth_digit": dict(role="choose", arity=2, picks="look at the next digit", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "look at the next digit"),
     "rnd.meth_halfway": dict(role="choose", arity=2, picks="find the halfway number", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "find the halfway number"),
     "rnd.decide_up_half": _decision(lambda v: "round down" if v[0] == "<" else "round up", "round up", 1, lambda v: v[0] in ("<", "=", ">")),
@@ -1095,7 +1093,6 @@ PORTS = {
     'cmp.decide_settled': [["word"]],
     'cmp.decide_take': [["word"]],
     'cmp.digits': [["number", "number"]],
-    'cmp.whole': [["number", "number"]],
     'cnt.choose': [["number*"]],
     'cnt.decide_keep': [["word*"]],
     'cnt.decide_try_again': [["word{1,2}"]],

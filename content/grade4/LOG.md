@@ -185,9 +185,9 @@ reviews/trace-review-2.md. The rules adopted:
 30. **Divisibility** (4.OA.4): a fact when n is in k's facts (n ≤ 10k);
     beyond the facts, 2, 5 and 10 by the ones digit (`test.even`,
     `test.ends_0_or_5`, `test.ends_0`); any other k by dividing and
-    looking at what is left. For 2, 5 and 10 beyond the facts the division
-    route is refused, not traced (§7.16 rule 11 allows either): the
-    standard names the ones-digit test as the method for these divisors.
+    looking at what is left. For 2, 5 and 10 beyond the facts both the
+    ones-digit test and dividing are written, and the skill bag keeps the
+    one the problems need (item 89; `dag.py` `choose_methods`).
 31. **Columns.** A 0 or missing digit is an empty place: the other digit
     comes down (`copy`) and there is no carry or regroup decision, because
     no state of such a column can give the other option (§7.15 item 13).
@@ -387,9 +387,10 @@ one severe and three medium findings.
     statements, so its instance is drawn true (`holds`); NYSTP-2024-24's
     stem asks which equation is not true and its key marks 5 × 3/4 =
     15/20, so the stored statement is false. **Kept, with reasons:**
-    whole numbers up to 1,000 are compared in one step (`cmp.whole`) and
-    larger ones place by place (4.NBT.2 is the grade 4 standard; up to
-    1,000 is 2.NBT.4, prior knowledge at this grain); whether k divides n
+    whole numbers are compared two digits at once (`cmp.digits`) and
+    otherwise place by place, one way for every size (item 89: the
+    earlier one-step comparison up to 1,000 was set by a standard's grade
+    level, which decides nothing); whether k divides n
     is recalled within the facts and found by dividing beyond them (item
     30); NYSTP-2026-19 rounds every number its story gives, as its item
     does. **Refused** (§7.16 rule 11): comparing decimals place by place;
@@ -609,7 +610,9 @@ two severe and four medium findings.
     comparison), so it adds no unit and the interfaces admit it;~~
     (withdrawn by item 66: the route is traced) **Kept:** division is traced place by place, which is partial quotients with
     place-value chunks (item 16), and other chunk sizes are refused for
-    one-digit divisors at this grade (4.NBT.6 names place value first);
+    one-digit divisors (open: a chunk other than a place value is a free
+    choice among many, and whether such a method needs fewer units than
+    place-value chunks has not been written out; item 89);
     ~~the ones term in expanded form is the digit written as it is, where a
     value-of-a-digit item asks for the value as its question
     (`pv.digit_value`)~~ (reason restated in item 69); ~~the different
@@ -878,9 +881,9 @@ Review: `reviews/trace-review-18.md`.
     place's count is `pv.count_units` of that 0 and the digit, so a
     remainder of 0 in the ones is produced by a step. *Place-by-place
     comparison of decimals is refused* (L-1; replaces the item 51
-    reason) because comparing decimals by the meaning of the digits in
-    each place is 5.NBT.3b; grade 4 compares them by reasoning about
-    their size as counts of tenths or hundredths (4.NF.5–7). **Kept:**
+    reason): once both decimals are counts of one unit, comparing those
+    counts goes place by place (`teacher.compare`), which is the same
+    comparison, so no second method is written (item 89). **Kept:**
     the product of the denominators (L-2, item 76; judgment);
     `test.relation` checks a stated relation symbol against the one
     found, while `test.is_*` answer a yes-or-no question about one
@@ -1339,7 +1342,16 @@ failed the translation on one high finding and three medium ones.
       tick's worth), where the check accepted any relation name. Those are
       now `qty.groups_total`, `qty.share`, `qty.how_many` and
       `geo.rect_sides_from` (`productions.py` `QTY_RELATION`; one schema,
-      one type), and the clause steps' anchors pose a clause. The `@gate` realization of mixed_sum_test with no whole
+      one type), and the clause steps' anchors pose a clause.
+    - *No grain set by a standard.* `cmp.whole` (any two numbers up to
+      1,000 in one step, kept because a grade 2 standard covers them) is
+      removed: two digits are `cmp.digits`, anything larger goes by
+      places (`teacher.compare`). Two standards citations in
+      `productions.py` comments are removed. `tools/build.py` keeps one
+      copy of a worked solution reached by unwritten choices and names
+      the rest uniquely; `check.py` checks the published DAG only at the
+      translate stage, since the units stage runs before the DAG is
+      rebuilt. The `@gate` realization of mixed_sum_test with no whole
       is removed: it was frac_sum_test.
     - *What crosses to the problem side.* A written anchor's family no
       longer carries `theta` (the bank's input tuples) in `families.json`.

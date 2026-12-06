@@ -52,7 +52,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s22",
    "steps": [
     {
      "id": "s1",
@@ -194,21 +194,119 @@
     },
     {
      "id": "s13",
-     "rule": "cmp.whole",
+     "rule": "pv.split",
      "inputs": [
-      "step:s7",
-      "step:s12"
+      "step:s7"
      ],
-     "result": ">",
-     "reason": "compare 24 and 20"
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write one number, 24, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s16"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13#1",
+      "step:s15#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 2 and 2",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13#0",
+      "step:s15#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 4 and 0",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
      "rule": "ans.state",
      "inputs": [
       "step:s7",
       "step:s12",
-      "step:s13"
+      "step:s21"
      ],
      "result": [
       24,
@@ -221,7 +319,7 @@
   },
   {
    "method": "taught: the perimeter by double each side and add",
-   "answer": "step:s22",
+   "answer": "step:s30",
    "steps": [
     {
      "id": "s1",
@@ -460,21 +558,119 @@
     },
     {
      "id": "s21",
-     "rule": "cmp.whole",
+     "rule": "pv.split",
      "inputs": [
-      "step:s15",
-      "step:s20"
+      "step:s15"
      ],
-     "result": ">",
-     "reason": "compare 24 and 20"
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write one number, 24, in the place-value chart, one digit per place"
     },
     {
      "id": "s22",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s22",
+      "step:s24"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#1",
+      "step:s23#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 2 and 2",
+     "after": [
+      "step:s26"
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#0",
+      "step:s23#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 4 and 0",
+     "after": [
+      "step:s28"
+     ]
+    },
+    {
+     "id": "s30",
      "rule": "ans.state",
      "inputs": [
       "step:s15",
       "step:s20",
-      "step:s21"
+      "step:s29"
      ],
      "result": [
       24,
@@ -487,7 +683,7 @@
   },
   {
    "method": "taught: the perimeter by double a length plus a width",
-   "answer": "step:s18",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -687,21 +883,119 @@
     },
     {
      "id": "s17",
-     "rule": "cmp.whole",
+     "rule": "pv.split",
      "inputs": [
-      "step:s11",
-      "step:s16"
+      "step:s11"
      ],
-     "result": ">",
-     "reason": "compare 24 and 20"
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write one number, 24, in the place-value chart, one digit per place"
     },
     {
      "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17#1",
+      "step:s19#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 2 and 2",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17#0",
+      "step:s19#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 4 and 0",
+     "after": [
+      "step:s24"
+     ]
+    },
+    {
+     "id": "s26",
      "rule": "ans.state",
      "inputs": [
       "step:s11",
       "step:s16",
-      "step:s17"
+      "step:s25"
      ],
      "result": [
       24,

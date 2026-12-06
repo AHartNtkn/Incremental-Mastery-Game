@@ -296,7 +296,7 @@
   },
   {
    "method": "taught: comparing by compare each with one whole",
-   "answer": "step:s7",
+   "answer": "step:s19",
    "steps": [
     {
      "id": "s1",
@@ -333,39 +333,186 @@
     },
     {
      "id": "s4",
-     "rule": "cmp.whole",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s3#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "the first fraction against one whole: 15 parts against the 4 parts of the whole, so it is more than 1"
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one number, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "cmp.whole",
+     "rule": "pv.count_places",
      "inputs": [
-      "given:c_n",
-      "given:c_d"
+      "step:s4"
      ],
-     "result": "<",
-     "reason": "the second fraction against one whole: 15 parts against the 20 parts of the whole, so it is less than 1"
+     "result": 2,
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s6",
-     "rule": "frac.via_benchmark",
+     "rule": "pv.split",
      "inputs": [
-      "step:s4",
-      "step:s5"
+      "step:s3#1"
      ],
-     "result": ">",
-     "reason": "where each falls against one whole settles it"
+     "result": [
+      4
+     ],
+     "reason": "write the other number, 4, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
-     "rule": "test.is_equal",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s6"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one number, 15, in the place-value chart, one digit per place",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c_d"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10#1",
+      "step:s12#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 1 and 2",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s8",
+      "step:s16"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s18"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"

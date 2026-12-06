@@ -21,7 +21,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s45",
+   "answer": "step:s72",
    "steps": [
     {
      "id": "s1",
@@ -348,19 +348,134 @@
     },
     {
      "id": "s30",
-     "rule": "cmp.whole",
+     "rule": "pv.split",
      "inputs": [
-      "step:s18",
-      "given:qs#0"
+      "step:s18"
      ],
-     "result": "<",
-     "reason": "compare 108 inches and 120 inches"
+     "result": [
+      8,
+      0,
+      1
+     ],
+     "reason": "write one number, 108, in the place-value chart, one digit per place"
     },
     {
      "id": "s31",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s30"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.split",
+     "inputs": [
+      "given:qs#0"
+     ],
+     "result": [
+      0,
+      2,
+      1
+     ],
+     "reason": "write the other number, 120, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31",
+      "step:s33"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s30#2",
+      "step:s32#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s35"
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s30#1",
+      "step:s32#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 0 and 2",
+     "after": [
+      "step:s37"
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s40",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s38"
      ],
      "result": "go lower",
      "reason": "108 inches is less than 120 inches: look lower",
@@ -369,37 +484,76 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s39"
+     ]
     },
     {
-     "id": "s32",
+     "id": "s41",
      "rule": "ord.place",
      "inputs": [
       "step:s18",
       "given:qs#0",
-      "step:s30"
+      "step:s38"
      ],
      "result": 0,
      "reason": "place 108 inches at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s31"
+      "step:s40"
      ]
     },
     {
-     "id": "s33",
-     "rule": "cmp.whole",
+     "id": "s42",
+     "rule": "pv.split",
      "inputs": [
-      "step:s29",
-      "given:qs#0"
+      "step:s29"
      ],
-     "result": "<",
-     "reason": "compare 96 inches and 120 inches"
+     "result": [
+      6,
+      9
+     ],
+     "reason": "write one number, 96, in the place-value chart, one digit per place"
     },
     {
-     "id": "s34",
+     "id": "s43",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s43",
+      "step:s33"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s46",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s33"
+      "step:s44"
      ],
      "result": "go lower",
      "reason": "96 inches is less than 120 inches: look lower",
@@ -408,26 +562,44 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s35",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s29",
-      "step:s18"
-     ],
-     "result": "<",
-     "reason": "compare 96 inches and 108 inches",
+     "feature": "the new one is less than the one compared",
      "after": [
-      "step:s34"
+      "step:s45"
      ]
     },
     {
-     "id": "s36",
+     "id": "s47",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s43",
+      "step:s31"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "after": [
+      "step:s46"
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s49",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s35"
+      "step:s47"
      ],
      "result": "go lower",
      "reason": "96 inches is less than 108 inches: look lower",
@@ -436,39 +608,135 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s48"
+     ]
     },
     {
-     "id": "s37",
+     "id": "s50",
      "rule": "ord.place",
      "inputs": [
       "step:s29",
       "step:s18",
       "given:qs#0",
-      "step:s33",
-      "step:s35"
+      "step:s44",
+      "step:s47"
      ],
      "result": 0,
      "reason": "place 96 inches at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s36"
+      "step:s49"
      ]
     },
     {
-     "id": "s38",
-     "rule": "cmp.whole",
+     "id": "s51",
+     "rule": "pv.split",
      "inputs": [
-      "given:qs#3",
-      "given:qs#0"
+      "given:qs#3"
      ],
-     "result": "<",
-     "reason": "compare 100 inches and 120 inches"
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one number, 100, in the place-value chart, one digit per place"
     },
     {
-     "id": "s39",
+     "id": "s52",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s52",
+      "step:s33"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places"
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51#2",
+      "step:s32#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s54"
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s57",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51#1",
+      "step:s32#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 0 and 2",
+     "after": [
+      "step:s56"
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s59",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s38"
+      "step:s57"
      ],
      "result": "go lower",
      "reason": "100 inches is less than 120 inches: look lower",
@@ -477,26 +745,113 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s40",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:qs#3",
-      "step:s18"
-     ],
-     "result": "<",
-     "reason": "compare 100 inches and 108 inches",
+     "feature": "the new one is less than the one compared",
      "after": [
-      "step:s39"
+      "step:s58"
      ]
     },
     {
-     "id": "s41",
+     "id": "s60",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s52",
+      "step:s31"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "after": [
+      "step:s59"
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51#2",
+      "step:s30#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s61"
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s64",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51#1",
+      "step:s30#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 0 and 0",
+     "after": [
+      "step:s63"
+     ]
+    },
+    {
+     "id": "s65",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s64"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s66",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51#0",
+      "step:s30#0"
+     ],
+     "result": "<",
+     "reason": "compare the ones: 0 and 8",
+     "after": [
+      "step:s65"
+     ]
+    },
+    {
+     "id": "s67",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s40"
+      "step:s66"
      ],
      "result": "go lower",
      "reason": "100 inches is less than 108 inches: look lower",
@@ -508,23 +863,38 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s42",
-     "rule": "cmp.whole",
+     "id": "s68",
+     "rule": "cmp.digits",
      "inputs": [
-      "given:qs#3",
-      "step:s29"
+      "step:s52",
+      "step:s43"
      ],
      "result": ">",
-     "reason": "compare 100 inches and 96 inches",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s41"
+      "step:s67"
      ]
     },
     {
-     "id": "s43",
+     "id": "s69",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s68"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s70",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s42"
+      "step:s68"
      ],
      "result": "place it here",
      "reason": "100 inches is greater than 96 inches: it goes just after it",
@@ -533,28 +903,31 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s69"
+     ]
     },
     {
-     "id": "s44",
+     "id": "s71",
      "rule": "ord.place",
      "inputs": [
       "given:qs#3",
       "step:s29",
       "step:s18",
       "given:qs#0",
-      "step:s38",
-      "step:s40",
-      "step:s42"
+      "step:s57",
+      "step:s66",
+      "step:s68"
      ],
      "result": 1,
      "reason": "place 100 inches just after 96 inches: gap 1 of the row from its start",
      "after": [
-      "step:s43"
+      "step:s70"
      ]
     },
     {
-     "id": "s45",
+     "id": "s72",
      "rule": "ans.state",
      "inputs": [
       "step:s29",

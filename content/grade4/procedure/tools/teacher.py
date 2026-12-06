@@ -589,11 +589,12 @@ def quotient(t, a, b, what="the number being divided"):
 
 
 def divides(t, n, k, what="the number"):
-    """Whether k divides n: a fact when n is in k's facts; for 2, 5 and 10 the ones digit;
-    otherwise divide and look at what is left (LOG item 30)."""
+    """Whether k divides n: a fact when n is in k's facts; otherwise divide and look at what is left, or,
+    for 2, 5 and 10, read the ones digit. Both are written; the skill bag keeps the one the problems need
+    (procedure/dag.py choose_methods, note 144; LOG item 30)."""
     if 1 <= k.value <= 10 and n.value <= 10 * k.value:
         return t.step("test.divides", [n, k], f"is {n.value} in the {k.value}s facts?")
-    if k.value in (2, 5, 10):
+    if k.value in (2, 5, 10) and t.pick(f"divides/{n.ref}", ["the ones digit", "divide"], f"whether {k.value} divides {n.value:,}") == "the ones digit":
         ones = chart(t, n, what)[0]
         rule = {2: "test.even", 5: "test.ends_0_or_5", 10: "test.ends_0"}[k.value]
         why = {2: "a number is a multiple of 2 when its ones digit is even",
@@ -664,7 +665,7 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
     """Compare two whole numbers: first how many places, then place by place from the highest."""
     na, nb = count_places(t, a, wa), count_places(t, b, wb)
     A, B = chart(t, a, wa), chart(t, b, wb)
-    rel = t.step("cmp.whole", [na, nb], f"{len(A)} places and {len(B)} places")
+    rel = t.step("cmp.digits", [na, nb], f"{len(A)} place{'s' * (len(A) != 1)} and {len(B)} place{'s' * (len(B) != 1)}")
     popts = (["more places wins", "line up the places"], "one number has more places")
     if rel.value != "=":
         t.step("cmp.decide_more_places", [rel], "the number with more places is the larger", popts)
@@ -682,6 +683,15 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
             return rel
         t.step("cmp.decide_next_place", [rel], f"the {PLACE[k]} are equal: go to the next place", opts)
     return rel
+
+
+def compare(t, a, b, why, wa="one number", wb="the other number"):
+    """Compare two whole numbers: two digits at once (`cmp.digits`), otherwise by places (`compare_big`).
+    Every number of two or more places is compared the one way (P §7.3 "Ingredients": one schema, one step
+    type; no source's grade level sets where a number is "known", P "Sources are evidence")."""
+    if a.value < 10 and b.value < 10:
+        return t.step("cmp.digits", [a, b], why)
+    return compare_big(t, a, b, wa, wb)
 
 
 ROUND_METHODS = ["look at the next digit", "find the halfway number"]
@@ -711,10 +721,7 @@ def round_half(t, n, unit, what):
     low = as_number(t, digits, "the multiple below")
     half = t.step("pv.half_unit", [unit], f"half of {unit.value:,} is {unit.value // 2:,}")
     mid = add_any(t, low, half, "the multiple below", "half the unit")
-    if n.value < 1000 and mid.value < 1000:      # whole numbers up to 1,000 in one step (LOG item 51; review 14 M-4)
-        rel = t.step("cmp.whole", [n, mid], f"{n.value} against the halfway number {mid.value}")
-    else:
-        rel = compare_big(t, n, mid, what, "the halfway number")
+    rel = compare(t, n, mid, f"{n.value} against the halfway number {mid.value}", what, "the halfway number")
     opts = (["round up", "round down"], "the number is at or past the halfway number")
     if rel.value == "<":
         t.step("rnd.decide_down_half", [rel], f"{n.value:,} is below the halfway number {mid.value:,}: round down to {low.value:,}", opts)
@@ -797,7 +804,7 @@ def against_half(t, n, d, what):
     if (n.ref, d.ref) not in known:
         dbl = t.step("mul.double", [n], f"{what} against one half: double its {n.value} parts, {n.value} × 2")
         side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(dbl.value, d.value)]
-        known[(n.ref, d.ref)] = t.step("cmp.whole", [dbl, d], f"{dbl.value} against the {d.value} parts of the whole: {what} is {side} one half")
+        known[(n.ref, d.ref)] = compare(t, dbl, d, f"{dbl.value} against the {d.value} parts of the whole: {what} is {side} one half")
     return known[(n.ref, d.ref)]
 
 
@@ -806,7 +813,7 @@ def against_one(t, n, d, what):
     known = t.__dict__.setdefault("against_one", {})
     if (n.ref, d.ref) not in known:
         side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(n.value, d.value)]
-        known[(n.ref, d.ref)] = t.step("cmp.whole", [n, d], f"{what} against one whole: {n.value} parts against the {d.value} parts of the whole, so it is {side} 1")
+        known[(n.ref, d.ref)] = compare(t, n, d, f"{what} against one whole: {n.value} parts against the {d.value} parts of the whole, so it is {side} 1")
     return known[(n.ref, d.ref)]
 
 
@@ -892,7 +899,7 @@ def to_improper(t, w, n, d):
 
 def compare_mixed(t, x, y):
     """x, y: (whole, numerator, denominator) Refs. Compare the wholes first, then the fractions."""
-    r = t.step("cmp.whole", [x[0], y[0]], f"compare the wholes: {x[0].value} and {y[0].value}")
+    r = compare(t, x[0], y[0], f"compare the wholes: {x[0].value} and {y[0].value}")
     opts = (["the wholes settle it", "compare the fractions"], "the wholes are equal")
     if r.value != "=":
         t.step("mix.decide_wholes_differ", [r], "the wholes differ, so that settles it", opts)

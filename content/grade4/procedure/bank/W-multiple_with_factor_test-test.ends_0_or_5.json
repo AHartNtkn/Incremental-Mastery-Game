@@ -55,6 +55,161 @@
      "reason": "both must hold"
     }
    ]
+  },
+  {
+   "method": "taught: whether 5 divides 63 by divide",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:m",
+      "given:of"
+     ],
+     "result": true,
+     "reason": "is 63 in the 7s facts?"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:m"
+     ],
+     "result": [
+      3,
+      6
+     ],
+     "reason": "write the number, 63, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#1",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#1",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "step:s4"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "6 − 5"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s6",
+      "step:s2#0"
+     ],
+     "result": 13,
+     "reason": "1 ten left and 3 ones make 13 ones"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "13 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "given:k"
+     ],
+     "result": 2,
+     "reason": "how many 5s fit in 13 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "given:k"
+     ],
+     "result": 10,
+     "reason": "2 × 5 = 10 ones used"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 3,
+     "reason": "13 − 10"
+    },
+    {
+     "id": "s12",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "3 left over: it does not divide"
+    },
+    {
+     "id": "s13",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s1",
+      "step:s12"
+     ],
+     "result": false,
+     "reason": "both must hold"
+    }
+   ]
   }
  ]
 }

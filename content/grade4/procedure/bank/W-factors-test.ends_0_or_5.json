@@ -1025,6 +1025,3615 @@
      ]
     }
    ]
+  },
+  {
+   "method": "taught: whether 5 divides 77 by divide",
+   "answer": "step:s91",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      77
+     ],
+     "reason": "1 is a factor of every number: 1 × 77 = 77"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      7,
+      7
+     ],
+     "reason": "write the number, 77, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.even",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "step:s7"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s12",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s14",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s13",
+      "step:s7"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s15",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s13",
+      "step:s7"
+     ],
+     "result": 5,
+     "reason": "how many 3s fit in 17 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s15",
+      "step:s7"
+     ],
+     "result": 15,
+     "reason": "5 × 3 = 15 ones used"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s13",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "17 − 15"
+    },
+    {
+     "id": "s18",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s19",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s20",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s22",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s20"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s20"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s20",
+      "step:s23"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s24"
+     ],
+     "result": 3,
+     "reason": "7 − 4"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s25",
+      "step:s4#0"
+     ],
+     "result": 37,
+     "reason": "3 tens left and 7 ones make 37 ones"
+    },
+    {
+     "id": "s27",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s26",
+      "step:s20"
+     ],
+     "result": "divide",
+     "reason": "37 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s28",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s26",
+      "step:s20"
+     ],
+     "result": 9,
+     "reason": "how many 4s fit in 37 ones? 9, so 9 in the ones of the quotient",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s28",
+      "step:s20"
+     ],
+     "result": 36,
+     "reason": "9 × 4 = 36 ones used"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the ones used, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s31",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s30#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 6, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s32",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s30#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 7 − 6",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s25",
+      "step:s30#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s34",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s25",
+      "step:s30#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s33"
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": false,
+     "reason": "1 left over: it does not divide"
+    },
+    {
+     "id": "s36",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s37",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s37",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s39",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s37"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s38"
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s37"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s39"
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s37",
+      "step:s40"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used"
+    },
+    {
+     "id": "s42",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s41"
+     ],
+     "result": 2,
+     "reason": "7 − 5"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s42",
+      "step:s4#0"
+     ],
+     "result": 27,
+     "reason": "2 tens left and 7 ones make 27 ones"
+    },
+    {
+     "id": "s44",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s43",
+      "step:s37"
+     ],
+     "result": "divide",
+     "reason": "27 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s45",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s43",
+      "step:s37"
+     ],
+     "result": 5,
+     "reason": "how many 5s fit in 27 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s44"
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s45",
+      "step:s37"
+     ],
+     "result": 25,
+     "reason": "5 × 5 = 25 ones used"
+    },
+    {
+     "id": "s47",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the ones used, 25, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s48",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s47#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s49",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s47#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 7 − 5",
+     "after": [
+      "step:s48"
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s42",
+      "step:s47#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s51",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s42",
+      "step:s47#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s50"
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s53",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s54",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6",
+     "after": [
+      "step:s53"
+     ]
+    },
+    {
+     "id": "s55",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s54",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "6 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s56",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s54"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s55"
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s54"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s56"
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s54",
+      "step:s57"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 tens used"
+    },
+    {
+     "id": "s59",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s58"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s60",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s59",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s61",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s60",
+      "step:s54"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s62",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s60",
+      "step:s54"
+     ],
+     "result": 2,
+     "reason": "how many 6s fit in 17 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s61"
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s62",
+      "step:s54"
+     ],
+     "result": 12,
+     "reason": "2 × 6 = 12 ones used"
+    },
+    {
+     "id": "s64",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s60",
+      "step:s63"
+     ],
+     "result": 5,
+     "reason": "17 − 12"
+    },
+    {
+     "id": "s65",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s64"
+     ],
+     "result": false,
+     "reason": "5 left over: it does not divide"
+    },
+    {
+     "id": "s66",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": "go on",
+     "reason": "6 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s67",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": 7,
+     "reason": "the next number to try: 7",
+     "after": [
+      "step:s66"
+     ]
+    },
+    {
+     "id": "s68",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s67",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "7 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s69",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s67"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 7: make groups of 7",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s68"
+     ]
+    },
+    {
+     "id": "s70",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s67"
+     ],
+     "result": 1,
+     "reason": "how many 7s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s69"
+     ]
+    },
+    {
+     "id": "s71",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s67",
+      "step:s70"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7 tens used"
+    },
+    {
+     "id": "s72",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s71"
+     ],
+     "result": 0,
+     "reason": "7 − 7: nothing is left"
+    },
+    {
+     "id": "s73",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s72",
+      "step:s4#0"
+     ],
+     "result": 7,
+     "reason": "nothing left over, so the ones are just the 7 ones"
+    },
+    {
+     "id": "s74",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s73",
+      "step:s67"
+     ],
+     "result": "divide",
+     "reason": "7 ones is at least 7: make groups of 7",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s75",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s73",
+      "step:s67"
+     ],
+     "result": 1,
+     "reason": "how many 7s fit in 7 ones? 1, so 1 in the ones of the quotient",
+     "after": [
+      "step:s74"
+     ]
+    },
+    {
+     "id": "s76",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s67",
+      "step:s75"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7 ones used"
+    },
+    {
+     "id": "s77",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s73",
+      "step:s76"
+     ],
+     "result": 0,
+     "reason": "7 − 7: nothing is left"
+    },
+    {
+     "id": "s78",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s77"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides"
+    },
+    {
+     "id": "s79",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s78"
+     ],
+     "result": "write the pair",
+     "reason": "7 divides it: write 7 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s80",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s70",
+      "step:s75"
+     ],
+     "result": 11,
+     "reason": "read the quotient: the partner off the chart: 11",
+     "after": [
+      "step:s79"
+     ]
+    },
+    {
+     "id": "s81",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": 8,
+     "reason": "the next number to try: 8"
+    },
+    {
+     "id": "s82",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s81",
+      "step:s80"
+     ],
+     "result": "try it",
+     "reason": "8 is below the partner 11 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s83",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s81"
+     ],
+     "result": false,
+     "reason": "is 77 in the 8s facts?",
+     "after": [
+      "step:s82"
+     ]
+    },
+    {
+     "id": "s84",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s83"
+     ],
+     "result": "go on",
+     "reason": "8 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s85",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s81"
+     ],
+     "result": 9,
+     "reason": "the next number to try: 9",
+     "after": [
+      "step:s84"
+     ]
+    },
+    {
+     "id": "s86",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s85",
+      "step:s80"
+     ],
+     "result": "try it",
+     "reason": "9 is below the partner 11 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s87",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s85"
+     ],
+     "result": false,
+     "reason": "is 77 in the 9s facts?",
+     "after": [
+      "step:s86"
+     ]
+    },
+    {
+     "id": "s88",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s87"
+     ],
+     "result": "go on",
+     "reason": "9 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s89",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s85"
+     ],
+     "result": 10,
+     "reason": "the next number to try: 10",
+     "after": [
+      "step:s88"
+     ]
+    },
+    {
+     "id": "s90",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s89",
+      "step:s80"
+     ],
+     "result": "stop",
+     "reason": "the times tables up to 9 are done: any other pair was found as a partner",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s91",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s67",
+      "step:s80",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      7,
+      11,
+      77
+     ],
+     "reason": "the factors, smallest to largest",
+     "after": [
+      "step:s90"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 2 divides 77 by divide",
+   "answer": "step:s87",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      77
+     ],
+     "reason": "1 is a factor of every number: 1 × 77 = 77"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      7,
+      7
+     ],
+     "reason": "write the number, 77, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "how many 2s fit in 7 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6 tens used"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 17 ones? 8, so 8 in the ones of the quotient",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "step:s2"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "17 − 16"
+    },
+    {
+     "id": "s14",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "1 left over: it does not divide"
+    },
+    {
+     "id": "s15",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s16",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s18",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s16"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s19",
+      "step:s16"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s20"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s21",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s23",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s22",
+      "step:s16"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s24",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s22",
+      "step:s16"
+     ],
+     "result": 5,
+     "reason": "how many 3s fit in 17 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s24",
+      "step:s16"
+     ],
+     "result": 15,
+     "reason": "5 × 3 = 15 ones used"
+    },
+    {
+     "id": "s26",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s22",
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "17 − 15"
+    },
+    {
+     "id": "s27",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s28",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s29",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "after": [
+      "step:s28"
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s29",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s31",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s29"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s30"
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s29"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s29",
+      "step:s32"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used"
+    },
+    {
+     "id": "s34",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s33"
+     ],
+     "result": 3,
+     "reason": "7 − 4"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s34",
+      "step:s4#0"
+     ],
+     "result": 37,
+     "reason": "3 tens left and 7 ones make 37 ones"
+    },
+    {
+     "id": "s36",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s35",
+      "step:s29"
+     ],
+     "result": "divide",
+     "reason": "37 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s37",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s35",
+      "step:s29"
+     ],
+     "result": 9,
+     "reason": "how many 4s fit in 37 ones? 9, so 9 in the ones of the quotient",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s37",
+      "step:s29"
+     ],
+     "result": 36,
+     "reason": "9 × 4 = 36 ones used"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the ones used, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s40",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s39#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 6, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s41",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s39#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 7 − 6",
+     "after": [
+      "step:s40"
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s34",
+      "step:s39#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s43",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s34",
+      "step:s39#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s42"
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": false,
+     "reason": "1 left over: it does not divide"
+    },
+    {
+     "id": "s45",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s46",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "after": [
+      "step:s45"
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s46",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s48",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 7: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "after": [
+      "step:s47"
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s50",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6",
+     "after": [
+      "step:s49"
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s50",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "6 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s52",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s50"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s51"
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s50"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s52"
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s50",
+      "step:s53"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 tens used"
+    },
+    {
+     "id": "s55",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s54"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s56",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s55",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s57",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s56",
+      "step:s50"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s58",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s56",
+      "step:s50"
+     ],
+     "result": 2,
+     "reason": "how many 6s fit in 17 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s57"
+     ]
+    },
+    {
+     "id": "s59",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s58",
+      "step:s50"
+     ],
+     "result": 12,
+     "reason": "2 × 6 = 12 ones used"
+    },
+    {
+     "id": "s60",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s56",
+      "step:s59"
+     ],
+     "result": 5,
+     "reason": "17 − 12"
+    },
+    {
+     "id": "s61",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": false,
+     "reason": "5 left over: it does not divide"
+    },
+    {
+     "id": "s62",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "go on",
+     "reason": "6 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s63",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": 7,
+     "reason": "the next number to try: 7",
+     "after": [
+      "step:s62"
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s63",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "7 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s65",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s63"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 7: make groups of 7",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s64"
+     ]
+    },
+    {
+     "id": "s66",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s63"
+     ],
+     "result": 1,
+     "reason": "how many 7s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s65"
+     ]
+    },
+    {
+     "id": "s67",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s63",
+      "step:s66"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7 tens used"
+    },
+    {
+     "id": "s68",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s67"
+     ],
+     "result": 0,
+     "reason": "7 − 7: nothing is left"
+    },
+    {
+     "id": "s69",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s68",
+      "step:s4#0"
+     ],
+     "result": 7,
+     "reason": "nothing left over, so the ones are just the 7 ones"
+    },
+    {
+     "id": "s70",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s69",
+      "step:s63"
+     ],
+     "result": "divide",
+     "reason": "7 ones is at least 7: make groups of 7",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s71",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s69",
+      "step:s63"
+     ],
+     "result": 1,
+     "reason": "how many 7s fit in 7 ones? 1, so 1 in the ones of the quotient",
+     "after": [
+      "step:s70"
+     ]
+    },
+    {
+     "id": "s72",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s63",
+      "step:s71"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7 ones used"
+    },
+    {
+     "id": "s73",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s69",
+      "step:s72"
+     ],
+     "result": 0,
+     "reason": "7 − 7: nothing is left"
+    },
+    {
+     "id": "s74",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides"
+    },
+    {
+     "id": "s75",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s74"
+     ],
+     "result": "write the pair",
+     "reason": "7 divides it: write 7 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s76",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s66",
+      "step:s71"
+     ],
+     "result": 11,
+     "reason": "read the quotient: the partner off the chart: 11",
+     "after": [
+      "step:s75"
+     ]
+    },
+    {
+     "id": "s77",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": 8,
+     "reason": "the next number to try: 8"
+    },
+    {
+     "id": "s78",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s77",
+      "step:s76"
+     ],
+     "result": "try it",
+     "reason": "8 is below the partner 11 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s79",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s77"
+     ],
+     "result": false,
+     "reason": "is 77 in the 8s facts?",
+     "after": [
+      "step:s78"
+     ]
+    },
+    {
+     "id": "s80",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s79"
+     ],
+     "result": "go on",
+     "reason": "8 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s81",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s77"
+     ],
+     "result": 9,
+     "reason": "the next number to try: 9",
+     "after": [
+      "step:s80"
+     ]
+    },
+    {
+     "id": "s82",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s81",
+      "step:s76"
+     ],
+     "result": "try it",
+     "reason": "9 is below the partner 11 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s83",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s81"
+     ],
+     "result": false,
+     "reason": "is 77 in the 9s facts?",
+     "after": [
+      "step:s82"
+     ]
+    },
+    {
+     "id": "s84",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s83"
+     ],
+     "result": "go on",
+     "reason": "9 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s85",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s81"
+     ],
+     "result": 10,
+     "reason": "the next number to try: 10",
+     "after": [
+      "step:s84"
+     ]
+    },
+    {
+     "id": "s86",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s85",
+      "step:s76"
+     ],
+     "result": "stop",
+     "reason": "the times tables up to 9 are done: any other pair was found as a partner",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s87",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s63",
+      "step:s76",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      7,
+      11,
+      77
+     ],
+     "reason": "the factors, smallest to largest",
+     "after": [
+      "step:s86"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 2 divides 77 by divide, whether 5 divides 77 by divide",
+   "answer": "step:s100",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      77
+     ],
+     "reason": "1 is a factor of every number: 1 × 77 = 77"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      7,
+      7
+     ],
+     "reason": "write the number, 77, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "how many 2s fit in 7 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6 tens used"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 17 ones? 8, so 8 in the ones of the quotient",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "step:s2"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "17 − 16"
+    },
+    {
+     "id": "s14",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "1 left over: it does not divide"
+    },
+    {
+     "id": "s15",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s16",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s18",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s16"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s19",
+      "step:s16"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s20"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s21",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s23",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s22",
+      "step:s16"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s24",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s22",
+      "step:s16"
+     ],
+     "result": 5,
+     "reason": "how many 3s fit in 17 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s24",
+      "step:s16"
+     ],
+     "result": 15,
+     "reason": "5 × 3 = 15 ones used"
+    },
+    {
+     "id": "s26",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s22",
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "17 − 15"
+    },
+    {
+     "id": "s27",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s28",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s29",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "after": [
+      "step:s28"
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s29",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s31",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s29"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s30"
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s29"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s29",
+      "step:s32"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used"
+    },
+    {
+     "id": "s34",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s33"
+     ],
+     "result": 3,
+     "reason": "7 − 4"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s34",
+      "step:s4#0"
+     ],
+     "result": 37,
+     "reason": "3 tens left and 7 ones make 37 ones"
+    },
+    {
+     "id": "s36",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s35",
+      "step:s29"
+     ],
+     "result": "divide",
+     "reason": "37 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s37",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s35",
+      "step:s29"
+     ],
+     "result": 9,
+     "reason": "how many 4s fit in 37 ones? 9, so 9 in the ones of the quotient",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s37",
+      "step:s29"
+     ],
+     "result": 36,
+     "reason": "9 × 4 = 36 ones used"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the ones used, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s40",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s39#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 6, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s41",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s39#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 7 − 6",
+     "after": [
+      "step:s40"
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s34",
+      "step:s39#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s43",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s34",
+      "step:s39#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s42"
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": false,
+     "reason": "1 left over: it does not divide"
+    },
+    {
+     "id": "s45",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s46",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "after": [
+      "step:s45"
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s46",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s48",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s46"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s47"
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s46"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s48"
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s46",
+      "step:s49"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used"
+    },
+    {
+     "id": "s51",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s50"
+     ],
+     "result": 2,
+     "reason": "7 − 5"
+    },
+    {
+     "id": "s52",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s51",
+      "step:s4#0"
+     ],
+     "result": 27,
+     "reason": "2 tens left and 7 ones make 27 ones"
+    },
+    {
+     "id": "s53",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s52",
+      "step:s46"
+     ],
+     "result": "divide",
+     "reason": "27 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s54",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s52",
+      "step:s46"
+     ],
+     "result": 5,
+     "reason": "how many 5s fit in 27 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s53"
+     ]
+    },
+    {
+     "id": "s55",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s54",
+      "step:s46"
+     ],
+     "result": 25,
+     "reason": "5 × 5 = 25 ones used"
+    },
+    {
+     "id": "s56",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the ones used, 25, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s57",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s56#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s58",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s56#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 7 − 5",
+     "after": [
+      "step:s57"
+     ]
+    },
+    {
+     "id": "s59",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s51",
+      "step:s56#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s60",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s51",
+      "step:s56#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s59"
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s62",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s63",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6",
+     "after": [
+      "step:s62"
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s63",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "6 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s65",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s63"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s64"
+     ]
+    },
+    {
+     "id": "s66",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s63"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s65"
+     ]
+    },
+    {
+     "id": "s67",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s63",
+      "step:s66"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 tens used"
+    },
+    {
+     "id": "s68",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s67"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s69",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s68",
+      "step:s4#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones"
+    },
+    {
+     "id": "s70",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s69",
+      "step:s63"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s71",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s69",
+      "step:s63"
+     ],
+     "result": 2,
+     "reason": "how many 6s fit in 17 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s70"
+     ]
+    },
+    {
+     "id": "s72",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s71",
+      "step:s63"
+     ],
+     "result": 12,
+     "reason": "2 × 6 = 12 ones used"
+    },
+    {
+     "id": "s73",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s69",
+      "step:s72"
+     ],
+     "result": 5,
+     "reason": "17 − 12"
+    },
+    {
+     "id": "s74",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": false,
+     "reason": "5 left over: it does not divide"
+    },
+    {
+     "id": "s75",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s74"
+     ],
+     "result": "go on",
+     "reason": "6 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s76",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": 7,
+     "reason": "the next number to try: 7",
+     "after": [
+      "step:s75"
+     ]
+    },
+    {
+     "id": "s77",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s76",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "7 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s78",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s76"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 7: make groups of 7",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s77"
+     ]
+    },
+    {
+     "id": "s79",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s76"
+     ],
+     "result": 1,
+     "reason": "how many 7s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s78"
+     ]
+    },
+    {
+     "id": "s80",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s76",
+      "step:s79"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7 tens used"
+    },
+    {
+     "id": "s81",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s80"
+     ],
+     "result": 0,
+     "reason": "7 − 7: nothing is left"
+    },
+    {
+     "id": "s82",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s81",
+      "step:s4#0"
+     ],
+     "result": 7,
+     "reason": "nothing left over, so the ones are just the 7 ones"
+    },
+    {
+     "id": "s83",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s82",
+      "step:s76"
+     ],
+     "result": "divide",
+     "reason": "7 ones is at least 7: make groups of 7",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s84",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s82",
+      "step:s76"
+     ],
+     "result": 1,
+     "reason": "how many 7s fit in 7 ones? 1, so 1 in the ones of the quotient",
+     "after": [
+      "step:s83"
+     ]
+    },
+    {
+     "id": "s85",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s76",
+      "step:s84"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7 ones used"
+    },
+    {
+     "id": "s86",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s82",
+      "step:s85"
+     ],
+     "result": 0,
+     "reason": "7 − 7: nothing is left"
+    },
+    {
+     "id": "s87",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s86"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides"
+    },
+    {
+     "id": "s88",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s87"
+     ],
+     "result": "write the pair",
+     "reason": "7 divides it: write 7 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s89",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s79",
+      "step:s84"
+     ],
+     "result": 11,
+     "reason": "read the quotient: the partner off the chart: 11",
+     "after": [
+      "step:s88"
+     ]
+    },
+    {
+     "id": "s90",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s76"
+     ],
+     "result": 8,
+     "reason": "the next number to try: 8"
+    },
+    {
+     "id": "s91",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s90",
+      "step:s89"
+     ],
+     "result": "try it",
+     "reason": "8 is below the partner 11 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s92",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s90"
+     ],
+     "result": false,
+     "reason": "is 77 in the 8s facts?",
+     "after": [
+      "step:s91"
+     ]
+    },
+    {
+     "id": "s93",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s92"
+     ],
+     "result": "go on",
+     "reason": "8 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s94",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s90"
+     ],
+     "result": 9,
+     "reason": "the next number to try: 9",
+     "after": [
+      "step:s93"
+     ]
+    },
+    {
+     "id": "s95",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s94",
+      "step:s89"
+     ],
+     "result": "try it",
+     "reason": "9 is below the partner 11 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s96",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s94"
+     ],
+     "result": false,
+     "reason": "is 77 in the 9s facts?",
+     "after": [
+      "step:s95"
+     ]
+    },
+    {
+     "id": "s97",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s96"
+     ],
+     "result": "go on",
+     "reason": "9 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s98",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s94"
+     ],
+     "result": 10,
+     "reason": "the next number to try: 10",
+     "after": [
+      "step:s97"
+     ]
+    },
+    {
+     "id": "s99",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s98",
+      "step:s89"
+     ],
+     "result": "stop",
+     "reason": "the times tables up to 9 are done: any other pair was found as a partner",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s100",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s76",
+      "step:s89",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      7,
+      11,
+      77
+     ],
+     "reason": "the factors, smallest to largest",
+     "after": [
+      "step:s99"
+     ]
+    }
+   ]
   }
  ]
 }

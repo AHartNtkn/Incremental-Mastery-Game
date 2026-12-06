@@ -49,7 +49,8 @@ def main():
         qid, method = row.split("/", 1)
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
-        st = next(s for s in steps if s["rule"] == rule)
+        st = next((s for s in steps if s["rule"] == rule), None)
+        assert st, (atom, row, rule, [s["rule"] for s in steps])
         a = single_step((qid, method), st, bank)
         a["written_anchor"] = atom
         return a

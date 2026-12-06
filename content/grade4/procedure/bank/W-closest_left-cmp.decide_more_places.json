@@ -32,7 +32,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s101",
+   "answer": "step:s126",
    "steps": [
     {
      "id": "s1",
@@ -376,31 +376,6 @@
     },
     {
      "id": "s28",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#0",
-      "step:s27"
-     ],
-     "result": "<",
-     "reason": "is 850 above or below 886?"
-    },
-    {
-     "id": "s29",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": "take it from the number",
-     "reason": "850 is below 886: the distance is 886 − 850",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s30",
      "rule": "pv.split",
      "inputs": [
       "given:cands#0"
@@ -410,27 +385,157 @@
       5,
       8
      ],
-     "reason": "write the candidate, 850, in the place-value chart, one digit per place",
-     "after": [
-      "step:s29"
-     ]
+     "reason": "write one number, 850, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      6,
+      8,
+      8
+     ],
+     "reason": "write the other number, 886, in the place-value chart, one digit per place"
     },
     {
      "id": "s31",
-     "rule": "pv.bring_down",
+     "rule": "pv.count_places",
      "inputs": [
-      "step:s20",
-      "step:s30#0"
+      "step:s30"
      ],
-     "result": 6,
-     "reason": "6 and a 0 in the ones: bring the 6 down"
+     "result": 3,
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s29",
+      "step:s31"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places"
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s28#2",
+      "step:s30#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 8 and 8",
+     "after": [
+      "step:s33"
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s28#1",
+      "step:s30#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 8",
+     "after": [
+      "step:s35"
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s38",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "take it from the number",
+     "reason": "850 is below 886: the distance is 886 − 850",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s37"
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s30#0",
+      "step:s28#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "after": [
+      "step:s38"
+     ]
+    },
+    {
+     "id": "s40",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s25",
-      "step:s30#1"
+      "step:s30#1",
+      "step:s28#1"
      ],
      "result": "no regroup",
      "reason": "8 is at least 5, so subtract the tens as they are",
@@ -442,24 +547,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s33",
+     "id": "s41",
      "rule": "sub.fact",
      "inputs": [
-      "step:s25",
-      "step:s30#1"
+      "step:s30#1",
+      "step:s28#1"
      ],
      "result": 3,
      "reason": "subtract the tens digits: 8 − 5",
      "after": [
-      "step:s32"
+      "step:s40"
      ]
     },
     {
-     "id": "s34",
+     "id": "s42",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s26",
-      "step:s30#2"
+      "step:s30#2",
+      "step:s28#2"
      ],
      "result": "no regroup",
      "reason": "8 is at least 8, so subtract the hundreds as they are",
@@ -471,55 +576,30 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s35",
+     "id": "s43",
      "rule": "sub.self",
      "inputs": [
-      "step:s26",
-      "step:s30#2"
+      "step:s30#2",
+      "step:s28#2"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
-      "step:s34"
+      "step:s42"
      ]
     },
     {
-     "id": "s36",
+     "id": "s44",
      "rule": "pv.compose",
      "inputs": [
-      "step:s33",
-      "step:s31"
+      "step:s41",
+      "step:s39"
      ],
      "result": 36,
      "reason": "read the difference off the chart: 36"
     },
     {
-     "id": "s37",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#1",
-      "step:s27"
-     ],
-     "result": ">",
-     "reason": "is 900 above or below 886?"
-    },
-    {
-     "id": "s38",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s37"
-     ],
-     "result": "take the number from it",
-     "reason": "900 is above 886: the distance is 900 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s39",
+     "id": "s45",
      "rule": "pv.split",
      "inputs": [
       "given:cands#1"
@@ -529,17 +609,94 @@
       0,
       9
      ],
-     "reason": "write the candidate, 900, in the place-value chart, one digit per place",
+     "reason": "write one number, 900, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s46",
+      "step:s31"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places"
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s45#2",
+      "step:s30#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 9 and 8",
      "after": [
-      "step:s38"
+      "step:s48"
      ]
     },
     {
-     "id": "s40",
+     "id": "s50",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s51",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": "take the number from it",
+     "reason": "900 is above 886: the distance is 900 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s50"
+     ]
+    },
+    {
+     "id": "s52",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s39#0",
-      "step:s20"
+      "step:s45#0",
+      "step:s30#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -548,13 +705,16 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s51"
+     ]
     },
     {
-     "id": "s41",
+     "id": "s53",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s39#1"
+      "step:s45#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -565,14 +725,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s40"
+      "step:s52"
      ]
     },
     {
-     "id": "s42",
+     "id": "s54",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s39#2"
+      "step:s45#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 9: take one here",
@@ -583,64 +743,64 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s41"
+      "step:s53"
      ]
     },
     {
-     "id": "s43",
+     "id": "s55",
      "rule": "sub.lend",
      "inputs": [
-      "step:s39#2"
+      "step:s45#2"
      ],
      "result": 8,
      "reason": "take one from the hundreds: 9 becomes 8",
      "after": [
-      "step:s42"
+      "step:s54"
      ]
     },
     {
-     "id": "s44",
+     "id": "s56",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s39#1"
+      "step:s45#1"
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s45",
+     "id": "s57",
      "rule": "sub.lend",
      "inputs": [
-      "step:s44"
+      "step:s56"
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s46",
+     "id": "s58",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s39#0"
+      "step:s45#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s47",
+     "id": "s59",
      "rule": "sub.fact",
      "inputs": [
-      "step:s46",
-      "step:s20"
+      "step:s58",
+      "step:s30#0"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s48",
+     "id": "s60",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s45",
-      "step:s25"
+      "step:s57",
+      "step:s30#1"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -652,24 +812,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s49",
+     "id": "s61",
      "rule": "sub.fact",
      "inputs": [
-      "step:s45",
-      "step:s25"
+      "step:s57",
+      "step:s30#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
-      "step:s48"
+      "step:s60"
      ]
     },
     {
-     "id": "s50",
+     "id": "s62",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s43",
-      "step:s26"
+      "step:s55",
+      "step:s30#2"
      ],
      "result": "no regroup",
      "reason": "8 is at least 8, so subtract the hundreds as they are",
@@ -681,43 +841,128 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s51",
+     "id": "s63",
      "rule": "sub.self",
      "inputs": [
-      "step:s43",
-      "step:s26"
+      "step:s55",
+      "step:s30#2"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
-      "step:s50"
+      "step:s62"
      ]
     },
     {
-     "id": "s52",
+     "id": "s64",
      "rule": "pv.compose",
      "inputs": [
-      "step:s49",
-      "step:s47"
+      "step:s61",
+      "step:s59"
      ],
      "result": 14,
      "reason": "read the difference off the chart: 14"
     },
     {
-     "id": "s53",
-     "rule": "cmp.whole",
+     "id": "s65",
+     "rule": "pv.split",
      "inputs": [
-      "step:s52",
-      "step:s36"
+      "step:s64"
      ],
-     "result": "<",
-     "reason": "14 pieces away, against 36 for the best so far"
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write one number, 14, in the place-value chart, one digit per place"
     },
     {
-     "id": "s54",
+     "id": "s66",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s67",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the other number, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s68",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s69",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s66",
+      "step:s68"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places"
+    },
+    {
+     "id": "s70",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s69"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s71",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s65#1",
+      "step:s67#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 1 and 3",
+     "after": [
+      "step:s70"
+     ]
+    },
+    {
+     "id": "s72",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s71"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s73",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s53"
+      "step:s71"
      ],
      "result": "take the new one",
      "reason": "900 is closer",
@@ -726,38 +971,13 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
-    },
-    {
-     "id": "s55",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#2",
-      "step:s27"
-     ],
-     "result": ">",
-     "reason": "is 1,000 above or below 886?",
+     "feature": "the new candidate is closer than the best so far",
      "after": [
-      "step:s54"
+      "step:s72"
      ]
     },
     {
-     "id": "s56",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s55"
-     ],
-     "result": "take the number from it",
-     "reason": "1,000 is above 886: the distance is 1,000 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s57",
+     "id": "s74",
      "rule": "pv.split",
      "inputs": [
       "given:cands#2"
@@ -768,17 +988,69 @@
       0,
       1
      ],
-     "reason": "write the candidate, 1,000, in the place-value chart, one digit per place",
+     "reason": "write one number, 1,000, in the place-value chart, one digit per place",
      "after": [
-      "step:s56"
+      "step:s73"
      ]
     },
     {
-     "id": "s58",
+     "id": "s75",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s74"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4"
+    },
+    {
+     "id": "s76",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s75",
+      "step:s31"
+     ],
+     "result": ">",
+     "reason": "4 places and 3 places"
+    },
+    {
+     "id": "s77",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s76"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s78",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s76"
+     ],
+     "result": "take the number from it",
+     "reason": "1,000 is above 886: the distance is 1,000 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s77"
+     ]
+    },
+    {
+     "id": "s79",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s57#0",
-      "step:s20"
+      "step:s74#0",
+      "step:s30#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -787,13 +1059,16 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s78"
+     ]
     },
     {
-     "id": "s59",
+     "id": "s80",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s57#1"
+      "step:s74#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -804,14 +1079,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s58"
+      "step:s79"
      ]
     },
     {
-     "id": "s60",
+     "id": "s81",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s57#2"
+      "step:s74#2"
      ],
      "result": "look further left",
      "reason": "the hundreds hold 0: look further left",
@@ -822,14 +1097,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s59"
+      "step:s80"
      ]
     },
     {
-     "id": "s61",
+     "id": "s82",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s57#3"
+      "step:s74#3"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -840,82 +1115,82 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s60"
+      "step:s81"
      ]
     },
     {
-     "id": "s62",
+     "id": "s83",
      "rule": "sub.lend",
      "inputs": [
-      "step:s57#3"
+      "step:s74#3"
      ],
      "result": 0,
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
-      "step:s61"
+      "step:s82"
      ]
     },
     {
-     "id": "s63",
+     "id": "s84",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s57#2"
+      "step:s74#2"
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10"
     },
     {
-     "id": "s64",
+     "id": "s85",
      "rule": "sub.lend",
      "inputs": [
-      "step:s63"
+      "step:s84"
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9"
     },
     {
-     "id": "s65",
+     "id": "s86",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s57#1"
+      "step:s74#1"
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s66",
+     "id": "s87",
      "rule": "sub.lend",
      "inputs": [
-      "step:s65"
+      "step:s86"
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s67",
+     "id": "s88",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s57#0"
+      "step:s74#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s68",
+     "id": "s89",
      "rule": "sub.fact",
      "inputs": [
-      "step:s67",
-      "step:s20"
+      "step:s88",
+      "step:s30#0"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s69",
+     "id": "s90",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s66",
-      "step:s25"
+      "step:s87",
+      "step:s30#1"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -927,24 +1202,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s70",
+     "id": "s91",
      "rule": "sub.fact",
      "inputs": [
-      "step:s66",
-      "step:s25"
+      "step:s87",
+      "step:s30#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
-      "step:s69"
+      "step:s90"
      ]
     },
     {
-     "id": "s71",
+     "id": "s92",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s64",
-      "step:s26"
+      "step:s85",
+      "step:s30#2"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the hundreds as they are",
@@ -956,44 +1231,81 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s72",
+     "id": "s93",
      "rule": "sub.fact",
      "inputs": [
-      "step:s64",
-      "step:s26"
+      "step:s85",
+      "step:s30#2"
      ],
      "result": 1,
      "reason": "subtract the hundreds digits: 9 − 8",
      "after": [
-      "step:s71"
+      "step:s92"
      ]
     },
     {
-     "id": "s73",
+     "id": "s94",
      "rule": "pv.compose",
      "inputs": [
-      "step:s72",
-      "step:s70",
-      "step:s68"
+      "step:s93",
+      "step:s91",
+      "step:s89"
      ],
      "result": 114,
      "reason": "read the difference off the chart: 114"
     },
     {
-     "id": "s74",
-     "rule": "cmp.whole",
+     "id": "s95",
+     "rule": "pv.split",
      "inputs": [
-      "step:s73",
-      "step:s52"
+      "step:s94"
      ],
-     "result": ">",
-     "reason": "114 pieces away, against 14 for the best so far"
+     "result": [
+      4,
+      1,
+      1
+     ],
+     "reason": "write one number, 114, in the place-value chart, one digit per place"
     },
     {
-     "id": "s75",
+     "id": "s96",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s95"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s97",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s96",
+      "step:s66"
+     ],
+     "result": ">",
+     "reason": "3 places and 2 places"
+    },
+    {
+     "id": "s98",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s97"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s99",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s74"
+      "step:s97"
      ],
      "result": "keep the one you have",
      "reason": "900 is still closer",
@@ -1002,10 +1314,13 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
+     "feature": "the new candidate is closer than the best so far",
+     "after": [
+      "step:s98"
+     ]
     },
     {
-     "id": "s76",
+     "id": "s100",
      "rule": "pv.split",
      "inputs": [
       "given:cands#3"
@@ -1018,55 +1333,33 @@
      ],
      "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
      "after": [
-      "step:s75"
+      "step:s99"
      ]
     },
     {
-     "id": "s77",
+     "id": "s101",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s76"
+      "step:s100"
      ],
      "result": 4,
      "reason": "count the places of the candidate: 4"
     },
     {
-     "id": "s78",
-     "rule": "pv.split",
+     "id": "s102",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s27"
-     ],
-     "result": [
-      6,
-      8,
-      8
-     ],
-     "reason": "write the number, 886, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s79",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s78"
-     ],
-     "result": 3,
-     "reason": "count the places of the number: 3"
-    },
-    {
-     "id": "s80",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s77",
-      "step:s79"
+      "step:s101",
+      "step:s31"
      ],
      "result": ">",
      "reason": "4 places and 3 places"
     },
     {
-     "id": "s81",
+     "id": "s103",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s80"
+      "step:s102"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -1078,10 +1371,10 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s82",
+     "id": "s104",
      "rule": "dist.decide_from_candidate",
      "inputs": [
-      "step:s80"
+      "step:s102"
      ],
      "result": "take the number from it",
      "reason": "1,100 is above 886: the distance is 1,100 − 886",
@@ -1092,15 +1385,15 @@
      ],
      "feature": "the candidate is above the number",
      "after": [
-      "step:s81"
+      "step:s103"
      ]
     },
     {
-     "id": "s83",
+     "id": "s105",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s76#0",
-      "step:s78#0"
+      "step:s100#0",
+      "step:s30#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -1111,14 +1404,14 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
-      "step:s82"
+      "step:s104"
      ]
     },
     {
-     "id": "s84",
+     "id": "s106",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s76#1"
+      "step:s100#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -1129,14 +1422,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s83"
+      "step:s105"
      ]
     },
     {
-     "id": "s85",
+     "id": "s107",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s76#2"
+      "step:s100#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 1: take one here",
@@ -1147,64 +1440,64 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s84"
+      "step:s106"
      ]
     },
     {
-     "id": "s86",
+     "id": "s108",
      "rule": "sub.lend",
      "inputs": [
-      "step:s76#2"
+      "step:s100#2"
      ],
      "result": 0,
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
-      "step:s85"
+      "step:s107"
      ]
     },
     {
-     "id": "s87",
+     "id": "s109",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s76#1"
+      "step:s100#1"
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s88",
+     "id": "s110",
      "rule": "sub.lend",
      "inputs": [
-      "step:s87"
+      "step:s109"
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s89",
+     "id": "s111",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s76#0"
+      "step:s100#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s90",
+     "id": "s112",
      "rule": "sub.fact",
      "inputs": [
-      "step:s89",
-      "step:s78#0"
+      "step:s111",
+      "step:s30#0"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s91",
+     "id": "s113",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s88",
-      "step:s78#1"
+      "step:s110",
+      "step:s30#1"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -1216,24 +1509,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s92",
+     "id": "s114",
      "rule": "sub.fact",
      "inputs": [
-      "step:s88",
-      "step:s78#1"
+      "step:s110",
+      "step:s30#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
-      "step:s91"
+      "step:s113"
      ]
     },
     {
-     "id": "s93",
+     "id": "s115",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s86",
-      "step:s78#2"
+      "step:s108",
+      "step:s30#2"
      ],
      "result": "regroup",
      "reason": "0 is less than 8, so take a ten from the next place",
@@ -1245,10 +1538,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s94",
+     "id": "s116",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s76#3"
+      "step:s100#3"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -1259,66 +1552,103 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s93"
+      "step:s115"
      ]
     },
     {
-     "id": "s95",
+     "id": "s117",
      "rule": "sub.lend",
      "inputs": [
-      "step:s76#3"
+      "step:s100#3"
      ],
      "result": 0,
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
-      "step:s94"
+      "step:s116"
      ]
     },
     {
-     "id": "s96",
+     "id": "s118",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s86"
+      "step:s108"
      ],
      "result": 10,
      "reason": "the ten you took joins the hundreds: 0 becomes 10"
     },
     {
-     "id": "s97",
+     "id": "s119",
      "rule": "sub.fact",
      "inputs": [
-      "step:s96",
-      "step:s78#2"
+      "step:s118",
+      "step:s30#2"
      ],
      "result": 2,
      "reason": "subtract the hundreds digits: 10 − 8"
     },
     {
-     "id": "s98",
+     "id": "s120",
      "rule": "pv.compose",
      "inputs": [
-      "step:s97",
-      "step:s92",
-      "step:s90"
+      "step:s119",
+      "step:s114",
+      "step:s112"
      ],
      "result": 214,
      "reason": "read the difference off the chart: 214"
     },
     {
-     "id": "s99",
-     "rule": "cmp.whole",
+     "id": "s121",
+     "rule": "pv.split",
      "inputs": [
-      "step:s98",
-      "step:s52"
+      "step:s120"
      ],
-     "result": ">",
-     "reason": "214 pieces away, against 14 for the best so far"
+     "result": [
+      4,
+      1,
+      2
+     ],
+     "reason": "write one number, 214, in the place-value chart, one digit per place"
     },
     {
-     "id": "s100",
+     "id": "s122",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s121"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s123",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s122",
+      "step:s66"
+     ],
+     "result": ">",
+     "reason": "3 places and 2 places"
+    },
+    {
+     "id": "s124",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s123"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s125",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s99"
+      "step:s123"
      ],
      "result": "keep the one you have",
      "reason": "900 is still closer",
@@ -1327,10 +1657,13 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
+     "feature": "the new candidate is closer than the best so far",
+     "after": [
+      "step:s124"
+     ]
     },
     {
-     "id": "s101",
+     "id": "s126",
      "rule": "ans.state",
      "inputs": [
       "given:cands#1"
@@ -1338,14 +1671,14 @@
      "result": 900,
      "reason": "write the answer",
      "after": [
-      "step:s100"
+      "step:s125"
      ]
     }
    ]
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s102",
+   "answer": "step:s127",
    "steps": [
     {
      "id": "s1",
@@ -1700,31 +2033,6 @@
     },
     {
      "id": "s29",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#0",
-      "step:s28"
-     ],
-     "result": "<",
-     "reason": "is 850 above or below 886?"
-    },
-    {
-     "id": "s30",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "take it from the number",
-     "reason": "850 is below 886: the distance is 886 − 850",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s31",
      "rule": "pv.split",
      "inputs": [
       "given:cands#0"
@@ -1734,27 +2042,157 @@
       5,
       8
      ],
-     "reason": "write the candidate, 850, in the place-value chart, one digit per place",
-     "after": [
-      "step:s30"
-     ]
+     "reason": "write one number, 850, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      6,
+      8,
+      8
+     ],
+     "reason": "write the other number, 886, in the place-value chart, one digit per place"
     },
     {
      "id": "s32",
-     "rule": "pv.bring_down",
+     "rule": "pv.count_places",
      "inputs": [
-      "step:s23",
-      "step:s31#0"
+      "step:s31"
      ],
-     "result": 6,
-     "reason": "6 and a 0 in the ones: bring the 6 down"
+     "result": 3,
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s30",
+      "step:s32"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s29#2",
+      "step:s31#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 8 and 8",
+     "after": [
+      "step:s34"
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s29#1",
+      "step:s31#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 8",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s39",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "take it from the number",
+     "reason": "850 is below 886: the distance is 886 − 850",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s38"
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s31#0",
+      "step:s29#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "after": [
+      "step:s39"
+     ]
+    },
+    {
+     "id": "s41",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s25",
-      "step:s31#1"
+      "step:s31#1",
+      "step:s29#1"
      ],
      "result": "no regroup",
      "reason": "8 is at least 5, so subtract the tens as they are",
@@ -1766,24 +2204,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s34",
+     "id": "s42",
      "rule": "sub.fact",
      "inputs": [
-      "step:s25",
-      "step:s31#1"
+      "step:s31#1",
+      "step:s29#1"
      ],
      "result": 3,
      "reason": "subtract the tens digits: 8 − 5",
      "after": [
-      "step:s33"
+      "step:s41"
      ]
     },
     {
-     "id": "s35",
+     "id": "s43",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s27",
-      "step:s31#2"
+      "step:s31#2",
+      "step:s29#2"
      ],
      "result": "no regroup",
      "reason": "8 is at least 8, so subtract the hundreds as they are",
@@ -1795,55 +2233,30 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s36",
+     "id": "s44",
      "rule": "sub.self",
      "inputs": [
-      "step:s27",
-      "step:s31#2"
+      "step:s31#2",
+      "step:s29#2"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
-      "step:s35"
+      "step:s43"
      ]
     },
     {
-     "id": "s37",
+     "id": "s45",
      "rule": "pv.compose",
      "inputs": [
-      "step:s34",
-      "step:s32"
+      "step:s42",
+      "step:s40"
      ],
      "result": 36,
      "reason": "read the difference off the chart: 36"
     },
     {
-     "id": "s38",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#1",
-      "step:s28"
-     ],
-     "result": ">",
-     "reason": "is 900 above or below 886?"
-    },
-    {
-     "id": "s39",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": "take the number from it",
-     "reason": "900 is above 886: the distance is 900 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s40",
+     "id": "s46",
      "rule": "pv.split",
      "inputs": [
       "given:cands#1"
@@ -1853,17 +2266,94 @@
       0,
       9
      ],
-     "reason": "write the candidate, 900, in the place-value chart, one digit per place",
+     "reason": "write one number, 900, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s47",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s47",
+      "step:s32"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places"
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s46#2",
+      "step:s31#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 9 and 8",
      "after": [
-      "step:s39"
+      "step:s49"
      ]
     },
     {
-     "id": "s41",
+     "id": "s51",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s52",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": "take the number from it",
+     "reason": "900 is above 886: the distance is 900 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s51"
+     ]
+    },
+    {
+     "id": "s53",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s40#0",
-      "step:s23"
+      "step:s46#0",
+      "step:s31#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -1872,13 +2362,16 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s52"
+     ]
     },
     {
-     "id": "s42",
+     "id": "s54",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s40#1"
+      "step:s46#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -1889,14 +2382,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s41"
+      "step:s53"
      ]
     },
     {
-     "id": "s43",
+     "id": "s55",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s40#2"
+      "step:s46#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 9: take one here",
@@ -1907,64 +2400,64 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s42"
+      "step:s54"
      ]
     },
     {
-     "id": "s44",
+     "id": "s56",
      "rule": "sub.lend",
      "inputs": [
-      "step:s40#2"
+      "step:s46#2"
      ],
      "result": 8,
      "reason": "take one from the hundreds: 9 becomes 8",
      "after": [
-      "step:s43"
+      "step:s55"
      ]
     },
     {
-     "id": "s45",
+     "id": "s57",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s40#1"
+      "step:s46#1"
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s46",
+     "id": "s58",
      "rule": "sub.lend",
      "inputs": [
-      "step:s45"
+      "step:s57"
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s47",
+     "id": "s59",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s40#0"
+      "step:s46#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s48",
+     "id": "s60",
      "rule": "sub.fact",
      "inputs": [
-      "step:s47",
-      "step:s23"
+      "step:s59",
+      "step:s31#0"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s49",
+     "id": "s61",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s46",
-      "step:s25"
+      "step:s58",
+      "step:s31#1"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -1976,24 +2469,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s50",
+     "id": "s62",
      "rule": "sub.fact",
      "inputs": [
-      "step:s46",
-      "step:s25"
+      "step:s58",
+      "step:s31#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
-      "step:s49"
+      "step:s61"
      ]
     },
     {
-     "id": "s51",
+     "id": "s63",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s44",
-      "step:s27"
+      "step:s56",
+      "step:s31#2"
      ],
      "result": "no regroup",
      "reason": "8 is at least 8, so subtract the hundreds as they are",
@@ -2005,43 +2498,128 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s52",
+     "id": "s64",
      "rule": "sub.self",
      "inputs": [
-      "step:s44",
-      "step:s27"
+      "step:s56",
+      "step:s31#2"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
-      "step:s51"
+      "step:s63"
      ]
     },
     {
-     "id": "s53",
+     "id": "s65",
      "rule": "pv.compose",
      "inputs": [
-      "step:s50",
-      "step:s48"
+      "step:s62",
+      "step:s60"
      ],
      "result": 14,
      "reason": "read the difference off the chart: 14"
     },
     {
-     "id": "s54",
-     "rule": "cmp.whole",
+     "id": "s66",
+     "rule": "pv.split",
      "inputs": [
-      "step:s53",
-      "step:s37"
+      "step:s65"
      ],
-     "result": "<",
-     "reason": "14 pieces away, against 36 for the best so far"
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write one number, 14, in the place-value chart, one digit per place"
     },
     {
-     "id": "s55",
+     "id": "s67",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s66"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s68",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the other number, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s69",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s68"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s70",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s67",
+      "step:s69"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places"
+    },
+    {
+     "id": "s71",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s70"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s72",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s66#1",
+      "step:s68#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 1 and 3",
+     "after": [
+      "step:s71"
+     ]
+    },
+    {
+     "id": "s73",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s72"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s74",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s54"
+      "step:s72"
      ],
      "result": "take the new one",
      "reason": "900 is closer",
@@ -2050,38 +2628,13 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
-    },
-    {
-     "id": "s56",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#2",
-      "step:s28"
-     ],
-     "result": ">",
-     "reason": "is 1,000 above or below 886?",
+     "feature": "the new candidate is closer than the best so far",
      "after": [
-      "step:s55"
+      "step:s73"
      ]
     },
     {
-     "id": "s57",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s56"
-     ],
-     "result": "take the number from it",
-     "reason": "1,000 is above 886: the distance is 1,000 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s58",
+     "id": "s75",
      "rule": "pv.split",
      "inputs": [
       "given:cands#2"
@@ -2092,17 +2645,69 @@
       0,
       1
      ],
-     "reason": "write the candidate, 1,000, in the place-value chart, one digit per place",
+     "reason": "write one number, 1,000, in the place-value chart, one digit per place",
      "after": [
-      "step:s57"
+      "step:s74"
      ]
     },
     {
-     "id": "s59",
+     "id": "s76",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s75"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4"
+    },
+    {
+     "id": "s77",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s76",
+      "step:s32"
+     ],
+     "result": ">",
+     "reason": "4 places and 3 places"
+    },
+    {
+     "id": "s78",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s77"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s79",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s77"
+     ],
+     "result": "take the number from it",
+     "reason": "1,000 is above 886: the distance is 1,000 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s78"
+     ]
+    },
+    {
+     "id": "s80",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s58#0",
-      "step:s23"
+      "step:s75#0",
+      "step:s31#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -2111,13 +2716,16 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s79"
+     ]
     },
     {
-     "id": "s60",
+     "id": "s81",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s58#1"
+      "step:s75#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -2128,14 +2736,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s59"
+      "step:s80"
      ]
     },
     {
-     "id": "s61",
+     "id": "s82",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s58#2"
+      "step:s75#2"
      ],
      "result": "look further left",
      "reason": "the hundreds hold 0: look further left",
@@ -2146,14 +2754,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s60"
+      "step:s81"
      ]
     },
     {
-     "id": "s62",
+     "id": "s83",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s58#3"
+      "step:s75#3"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -2164,82 +2772,82 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s61"
+      "step:s82"
      ]
     },
     {
-     "id": "s63",
+     "id": "s84",
      "rule": "sub.lend",
      "inputs": [
-      "step:s58#3"
+      "step:s75#3"
      ],
      "result": 0,
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
-      "step:s62"
+      "step:s83"
      ]
     },
     {
-     "id": "s64",
+     "id": "s85",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s58#2"
+      "step:s75#2"
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10"
     },
     {
-     "id": "s65",
+     "id": "s86",
      "rule": "sub.lend",
      "inputs": [
-      "step:s64"
+      "step:s85"
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9"
     },
     {
-     "id": "s66",
+     "id": "s87",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s58#1"
+      "step:s75#1"
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s67",
+     "id": "s88",
      "rule": "sub.lend",
      "inputs": [
-      "step:s66"
+      "step:s87"
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s68",
+     "id": "s89",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s58#0"
+      "step:s75#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s69",
+     "id": "s90",
      "rule": "sub.fact",
      "inputs": [
-      "step:s68",
-      "step:s23"
+      "step:s89",
+      "step:s31#0"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s70",
+     "id": "s91",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s67",
-      "step:s25"
+      "step:s88",
+      "step:s31#1"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -2251,24 +2859,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s71",
+     "id": "s92",
      "rule": "sub.fact",
      "inputs": [
-      "step:s67",
-      "step:s25"
+      "step:s88",
+      "step:s31#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
-      "step:s70"
+      "step:s91"
      ]
     },
     {
-     "id": "s72",
+     "id": "s93",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s65",
-      "step:s27"
+      "step:s86",
+      "step:s31#2"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the hundreds as they are",
@@ -2280,44 +2888,81 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s73",
+     "id": "s94",
      "rule": "sub.fact",
      "inputs": [
-      "step:s65",
-      "step:s27"
+      "step:s86",
+      "step:s31#2"
      ],
      "result": 1,
      "reason": "subtract the hundreds digits: 9 − 8",
      "after": [
-      "step:s72"
+      "step:s93"
      ]
     },
     {
-     "id": "s74",
+     "id": "s95",
      "rule": "pv.compose",
      "inputs": [
-      "step:s73",
-      "step:s71",
-      "step:s69"
+      "step:s94",
+      "step:s92",
+      "step:s90"
      ],
      "result": 114,
      "reason": "read the difference off the chart: 114"
     },
     {
-     "id": "s75",
-     "rule": "cmp.whole",
+     "id": "s96",
+     "rule": "pv.split",
      "inputs": [
-      "step:s74",
-      "step:s53"
+      "step:s95"
      ],
-     "result": ">",
-     "reason": "114 pieces away, against 14 for the best so far"
+     "result": [
+      4,
+      1,
+      1
+     ],
+     "reason": "write one number, 114, in the place-value chart, one digit per place"
     },
     {
-     "id": "s76",
+     "id": "s97",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s96"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s98",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s97",
+      "step:s67"
+     ],
+     "result": ">",
+     "reason": "3 places and 2 places"
+    },
+    {
+     "id": "s99",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s98"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s100",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s75"
+      "step:s98"
      ],
      "result": "keep the one you have",
      "reason": "900 is still closer",
@@ -2326,10 +2971,13 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
+     "feature": "the new candidate is closer than the best so far",
+     "after": [
+      "step:s99"
+     ]
     },
     {
-     "id": "s77",
+     "id": "s101",
      "rule": "pv.split",
      "inputs": [
       "given:cands#3"
@@ -2342,55 +2990,33 @@
      ],
      "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
      "after": [
-      "step:s76"
+      "step:s100"
      ]
     },
     {
-     "id": "s78",
+     "id": "s102",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s77"
+      "step:s101"
      ],
      "result": 4,
      "reason": "count the places of the candidate: 4"
     },
     {
-     "id": "s79",
-     "rule": "pv.split",
+     "id": "s103",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s28"
-     ],
-     "result": [
-      6,
-      8,
-      8
-     ],
-     "reason": "write the number, 886, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s80",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s79"
-     ],
-     "result": 3,
-     "reason": "count the places of the number: 3"
-    },
-    {
-     "id": "s81",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s78",
-      "step:s80"
+      "step:s102",
+      "step:s32"
      ],
      "result": ">",
      "reason": "4 places and 3 places"
     },
     {
-     "id": "s82",
+     "id": "s104",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s81"
+      "step:s103"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -2402,10 +3028,10 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s83",
+     "id": "s105",
      "rule": "dist.decide_from_candidate",
      "inputs": [
-      "step:s81"
+      "step:s103"
      ],
      "result": "take the number from it",
      "reason": "1,100 is above 886: the distance is 1,100 − 886",
@@ -2416,15 +3042,15 @@
      ],
      "feature": "the candidate is above the number",
      "after": [
-      "step:s82"
+      "step:s104"
      ]
     },
     {
-     "id": "s84",
+     "id": "s106",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s77#0",
-      "step:s79#0"
+      "step:s101#0",
+      "step:s31#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -2435,14 +3061,14 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
-      "step:s83"
+      "step:s105"
      ]
     },
     {
-     "id": "s85",
+     "id": "s107",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s77#1"
+      "step:s101#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -2453,14 +3079,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s84"
+      "step:s106"
      ]
     },
     {
-     "id": "s86",
+     "id": "s108",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s77#2"
+      "step:s101#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 1: take one here",
@@ -2471,64 +3097,64 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s85"
+      "step:s107"
      ]
     },
     {
-     "id": "s87",
+     "id": "s109",
      "rule": "sub.lend",
      "inputs": [
-      "step:s77#2"
+      "step:s101#2"
      ],
      "result": 0,
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
-      "step:s86"
+      "step:s108"
      ]
     },
     {
-     "id": "s88",
+     "id": "s110",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s77#1"
+      "step:s101#1"
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s89",
+     "id": "s111",
      "rule": "sub.lend",
      "inputs": [
-      "step:s88"
+      "step:s110"
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s90",
+     "id": "s112",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s77#0"
+      "step:s101#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s91",
+     "id": "s113",
      "rule": "sub.fact",
      "inputs": [
-      "step:s90",
-      "step:s79#0"
+      "step:s112",
+      "step:s31#0"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s92",
+     "id": "s114",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s89",
-      "step:s79#1"
+      "step:s111",
+      "step:s31#1"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -2540,24 +3166,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s93",
+     "id": "s115",
      "rule": "sub.fact",
      "inputs": [
-      "step:s89",
-      "step:s79#1"
+      "step:s111",
+      "step:s31#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
-      "step:s92"
+      "step:s114"
      ]
     },
     {
-     "id": "s94",
+     "id": "s116",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s87",
-      "step:s79#2"
+      "step:s109",
+      "step:s31#2"
      ],
      "result": "regroup",
      "reason": "0 is less than 8, so take a ten from the next place",
@@ -2569,10 +3195,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s95",
+     "id": "s117",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s77#3"
+      "step:s101#3"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -2583,66 +3209,103 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s94"
+      "step:s116"
      ]
     },
     {
-     "id": "s96",
+     "id": "s118",
      "rule": "sub.lend",
      "inputs": [
-      "step:s77#3"
+      "step:s101#3"
      ],
      "result": 0,
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
-      "step:s95"
+      "step:s117"
      ]
     },
     {
-     "id": "s97",
+     "id": "s119",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s87"
+      "step:s109"
      ],
      "result": 10,
      "reason": "the ten you took joins the hundreds: 0 becomes 10"
     },
     {
-     "id": "s98",
+     "id": "s120",
      "rule": "sub.fact",
      "inputs": [
-      "step:s97",
-      "step:s79#2"
+      "step:s119",
+      "step:s31#2"
      ],
      "result": 2,
      "reason": "subtract the hundreds digits: 10 − 8"
     },
     {
-     "id": "s99",
+     "id": "s121",
      "rule": "pv.compose",
      "inputs": [
-      "step:s98",
-      "step:s93",
-      "step:s91"
+      "step:s120",
+      "step:s115",
+      "step:s113"
      ],
      "result": 214,
      "reason": "read the difference off the chart: 214"
     },
     {
-     "id": "s100",
-     "rule": "cmp.whole",
+     "id": "s122",
+     "rule": "pv.split",
      "inputs": [
-      "step:s99",
-      "step:s53"
+      "step:s121"
      ],
-     "result": ">",
-     "reason": "214 pieces away, against 14 for the best so far"
+     "result": [
+      4,
+      1,
+      2
+     ],
+     "reason": "write one number, 214, in the place-value chart, one digit per place"
     },
     {
-     "id": "s101",
+     "id": "s123",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s122"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3"
+    },
+    {
+     "id": "s124",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s123",
+      "step:s67"
+     ],
+     "result": ">",
+     "reason": "3 places and 2 places"
+    },
+    {
+     "id": "s125",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s124"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s126",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s100"
+      "step:s124"
      ],
      "result": "keep the one you have",
      "reason": "900 is still closer",
@@ -2651,10 +3314,13 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
+     "feature": "the new candidate is closer than the best so far",
+     "after": [
+      "step:s125"
+     ]
     },
     {
-     "id": "s102",
+     "id": "s127",
      "rule": "ans.state",
      "inputs": [
       "given:cands#1"
@@ -2662,7 +3328,7 @@
      "result": 900,
      "reason": "write the answer",
      "after": [
-      "step:s101"
+      "step:s126"
      ]
     }
    ]

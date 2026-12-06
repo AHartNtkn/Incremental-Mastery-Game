@@ -164,6 +164,10 @@ def main():
         for method, t in ts:
             if t.answer != [f"step:{t.steps[-1]['id']}"]:
                 sys.exit(f"{q['id']}: the trace does not end with the answer")
+            if any(tr["steps"] == t.steps for tr in traces):
+                continue        # the same worked solution reached by choices that were not written (note 140)
+            if any(tr["method"] == method for tr in traces):
+                method = f"{method} ({sum(tr['method'].startswith(method) for tr in traces) + 1})"
             traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
         # a gate realization (@gate) is chosen on the units of the split, which this stage writes after the
         # bank; whether its lesson adds one unit is decided again by procedure/dag.py (C7, C8)

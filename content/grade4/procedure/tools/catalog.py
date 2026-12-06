@@ -24,7 +24,7 @@ step of the trace. Revised after the first trace review
 import json
 import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
-                     add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
+                     add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, compare, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as, combine)
 
@@ -868,7 +868,7 @@ class MoreThanOne:
     def solve(t):
         n = times_count(t, t.g("k"), unit_counts(t, [t.g("a_n")], t.g("a_d"))[0])
         one = t.step("frac.whole_as", [t.g("a_d")], f"one whole is {t.givens['a_d']}/{t.givens['a_d']}")
-        rel = t.step("cmp.whole", [n, one], f"{n.value} parts against the {one.value} parts in one whole")
+        rel = compare(t, n, one, f"{n.value} parts against the {one.value} parts in one whole")
         return ans(t, [t.step("test.is_greater", [rel], "more parts than one whole holds means more than 1")])
 
 
@@ -1405,7 +1405,7 @@ class LargerPerimeter:
                 four = t.step("geo.side_count", [t.g("shape")], "a square has 4 equal sides")
                 o, ys = setup(t, t.g("story")[1], i, extra=[four, other])
                 out.append(multiply(t, ys[0], ys[1], "the sides", "the side"))
-        rel = t.step("cmp.whole", out, f"compare {out[0].value} and {out[1].value}")
+        rel = compare(t, *out, f"compare {out[0].value} and {out[1].value}")
         return ans(t, [out[0], out[1], rel], "both perimeters and which is larger")
 
 
@@ -1784,7 +1784,7 @@ def closest_of(t, x, cands, unit):
     dopts = (["take the number from it", "take it from the number"], "the candidate is above the number")
     for c in cands:
         if c.value <= 1000 and x.value <= 1000:      # whole numbers up to 1,000 in one step (LOG item 51)
-            rel = t.step("cmp.whole", [c, x], f"is {c.value:,} above or below {x.value:,}?")
+            rel = compare(t, c, x, f"is {c.value:,} above or below {x.value:,}?")
         else:                                         # past 1,000, place by place (LOG item 83)
             rel = compare_big(t, c, x, "the candidate", "the number")
         if rel.value == ">":
@@ -1797,7 +1797,7 @@ def closest_of(t, x, cands, unit):
         if best is None:
             best, bestd = c, dist
             continue
-        rr = t.step("cmp.whole", [dist, bestd], f"{dist.value:,} {unit} away, against {bestd.value:,} for the best so far")
+        rr = compare(t, dist, bestd, f"{dist.value:,} {unit} away, against {bestd.value:,} for the best so far")
         if rr.value == "<":
             t.step("cmp.decide_keep", [rr], f"{c.value:,} is closer", opts)
             best, bestd = c, dist
@@ -1963,7 +1963,7 @@ class RoundCards:
             # make is below it, so it limits no place (LOG item 82)
             ph = count_places(t, hi, "the greatest number in the range")
             nc = t.step("cnt.items", [t.g("cards")], f"count the cards: {len(cards)}")
-            rp = t.step("cmp.whole", [nc, ph], f"{len(cards)} places against {ph.value}")
+            rp = compare(t, nc, ph, f"{len(cards)} places against {ph.value}")
             free.append(t.step("card.decide_places_free", [rp], f"the cards make {len(cards)} places, fewer than the {ph.value} of {hi.value:,}: "
                                "every number they make is below it", (["still binds", "no longer binds"], "the cards make fewer places than the greatest number in the range")))
             tight_hi = False
@@ -2150,7 +2150,7 @@ class OrderLengths:
             if "ft" not in k:
                 k["ft"] = t.step("unit.factor", [t.g("mid"), t.g("small")], "how many inches in one foot?")
             ins.append(unit_times(t, q, k["ft"]))
-        placed = insert_all(t, ins, lambda x, y: t.step("cmp.whole", [x, y], f"compare {x.value} inches and {y.value} inches"), lambda x: f"{x.value} inches")
+        placed = insert_all(t, ins, lambda x, y: compare(t, x, y, f"compare {x.value} inches and {y.value} inches"), lambda x: f"{x.value} inches")
         return ans(t, placed, "least to greatest, in inches")
 
 

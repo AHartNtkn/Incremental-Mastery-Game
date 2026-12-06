@@ -26,7 +26,7 @@ procedure P run on stored, step-checked worked solutions:
   Base       B is exactly the productions that carry a `base` reason (P
               "Where the graph starts"; §7.15 item 6; construct.base_of).
   Units       every unit a published dag.json names is an atom of split.json
-              (not run by guard.py, which is about to rebuild dag.json).
+              (at --stage translate only: the units stage and guard.py run before dag.json is rebuilt).
   5. Translate (only with --stage translate; note 15 §7.18, from the
               resolution of problem 38) translation.json records the build:
               published instrument conventions; declared media that are
@@ -703,7 +703,9 @@ def main(argv):
     if len(args) != 1 or stage not in ("units", "translate"):
         print(__doc__)
         return 2
-    c = Checker(args[0], stage)
+    # the published dag.json is checked only at the translate stage: the units stage runs before the dag
+    # stage rebuilds it, so a dag.json older than the traces is expected there (it stopped `pipeline run all`)
+    c = Checker(args[0], stage, published=stage == "translate")
     errs = c.run()
     if errs:
         print(f"PROCEDURE P CHECK FAILED for {args[0]} ({len(errs)} findings):")

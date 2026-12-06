@@ -1831,14 +1831,15 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:fac.pick_side",
+  "id": "step:fac.decide_stop",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of fac.pick_side",
+  "requested": "the result of one step of fac.decide_stop",
   "params": {},
   "fixed": {},
-  "checker": "step:fac.pick_side",
+  "checker": "step:fac.decide_stop",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -1855,15 +1856,87 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:fac.decide_stop",
+  "id": "step:geo.side_count",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of geo.side_count",
+  "params": {},
+  "fixed": {},
+  "checker": "step:geo.side_count",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:fac.recall_pair",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of fac.recall_pair",
+  "params": {},
+  "fixed": {},
+  "checker": "step:fac.recall_pair",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.digits",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of fac.decide_stop",
+  "requested": "the result of one step of cmp.digits",
   "params": {},
   "fixed": {},
-  "checker": "step:fac.decide_stop",
+  "checker": "step:cmp.digits",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.double",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mul.double",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.double",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.count_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.count_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.count_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_more_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_more_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_more_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_next_place",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_next_place",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_next_place",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -1900,30 +1973,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:mix.decide_wholes_differ",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:geo.side_count",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of geo.side_count",
-  "params": {},
-  "fixed": {},
-  "checker": "step:geo.side_count",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:fac.recall_pair",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of fac.recall_pair",
-  "params": {},
-  "fixed": {},
-  "checker": "step:fac.recall_pair",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -1972,55 +2021,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:cmp.decide_keep",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.count_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.count_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.decide_more_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cmp.decide_more_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.decide_more_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.digits",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.decide_next_place",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cmp.decide_next_place",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.decide_next_place",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2246,19 +2246,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:card.smallest_left",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.whole",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of cmp.whole",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.whole",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2508,6 +2495,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:fac.pick_side",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of fac.pick_side",
+  "params": {},
+  "fixed": {},
+  "checker": "step:fac.pick_side",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:frac.as_whole",
   "givens": [
    "in0",
@@ -2662,18 +2661,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:logic.and_not",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mul.double",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of mul.double",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mul.double",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
