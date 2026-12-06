@@ -2254,3 +2254,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the some-routes rule made a skill require every method (three perimeter methods to use one), contrary to the locked "every way of solving B's problems does A"; the free choices were 26 nodes no learner can fail, contrary to "something a learner can fail on its own".
 - Supersedes: note 72 rule 2 (stated-method realizations); LOG item 28's second method for missing factors and parts; the some-routes prerequisite rule in `dag.py`.
 
+## 2026-12-06: A skill is one way of doing something (locked edges paragraph changed)
+
+- Who: the project lead approved the change (12-06 23:47), after asking why the graph tracks routes (23:42) and calling one skill hiding several methods a procedural error (23:44).
+- What: P's locked paragraph "Edges come from the same solutions" now reads "A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges." Built by `procedure/dag.py` `choose_methods` (note 144).
+- Why: the old wording defined edges by the ways of solving a problem, which treats a problem type with several methods as one skill, and disagreed with the locked "The graph" ("an edge from A to B when doing B always involves doing A").
+- Supersedes: "A comes before B when every way of solving B's problems does A"; note 144's first answer (`anyOf`).

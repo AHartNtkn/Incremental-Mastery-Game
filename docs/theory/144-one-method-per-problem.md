@@ -4,10 +4,8 @@
 `procedure/definitions.py`. Replaces this note's first answer (a skill listing its methods as
 alternatives, `anyOf`), which the project lead rejected the same day ("What are we using routes
 for? Why are we keeping track of routes?", 12-06 23:42). Governs: which methods a subject's skill
-bag teaches. The locked paragraph "Edges come from the same solutions" in P states edges by "every
-way of solving B's problems"; the change below that brings it in line with "The graph" ("an edge
-from A to B when doing B always involves doing A") was put to the project lead on 12-06 and waits
-for his approval.
+bag teaches. The locked paragraph "Edges come from the same solutions" in P was changed to match, with the
+project lead's approval (12-06 23:47).
 
 **The question.** Some sampled problems can be solved by more than one method: two fractions
 compared over a common denominator, over a common numerator, or against one half; whole numbers
@@ -22,6 +20,9 @@ before them?
 - "A step is its own skill when some problem needs it while everything else in that problem is
   already held" (P, how skills are found).
 - "An edge from A to B when doing B always involves doing A" (P, "The graph").
+- "A comes before B when doing B always involves doing A. A skill is one way of doing something:
+  where a problem can be solved in different ways, each way is a separate skill with its own
+  edges" (P, how skills are found; approved 12-06 23:47).
 
 ## 2. The answer
 

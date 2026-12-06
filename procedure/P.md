@@ -10,7 +10,7 @@
 
 **Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Most skills have no name and no problem of their own in any source: they are the steps, choices and combinations that named problems silently bundle. So a correct breakdown comes out far finer than any table of contents, and a breakdown about the size of one has missed most of the skills.
 
-**Edges come from the same solutions.** A comes before B when every way of solving B's problems does A. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
+**Edges come from the same solutions.** A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
 
 **Reproducible.** Given the same problems and solutions, anyone following the procedure gets the same skills and the same graph.
 

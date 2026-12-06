@@ -603,6 +603,10 @@ it*):
 
 > If that is the case, it's a procedural error which may warrent correction in the relevant philosophy paragraphs.
 
+**2026-12-06 23:47 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV58wRr9fD28DMZ313Giuv5d`). *Answering (ours):* the proposed change to P's locked paragraph "Edges come from the same solutions", from "A comes before B when every way of solving B's problems does A" to "A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges."
+
+> I approve the paragraph change.
+
 ---
 
 **2026-12-06 23:40 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVWDuWzSvBo3sMQyYDtYZdBQ`). *Answering (ours):* "each unit holds the stability its lesson gives, about 4 days after a lesson" (the FSRS first-Good stability, 3.71 days).

@@ -66,7 +66,7 @@ Next free number: **147**.
 | [134](134-when-the-sample-has-every-skill.md) | Claude's research | In progress | How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution |
 | [140](140-free-method-choice.md) | Claude's research | Resolution, built | the plan decision of a stored worked solution (note 54 C4; content/euclid-book1/procedure/tools/solve.py solver) |
 | [141](141-book-one-solvability-by-models.md) | Claude's research | Resolution, applied | the C4 verdict of a screened part whose known solutions cite results outside the target (note 134; content/euclid-book1/procedure/domain/screen/) |
-| [144](144-one-method-per-problem.md) | Claude's research | Rule (decision 2026-12-06, "One skill per method"); the locked edges wording awaits the project lead | procedure/dag.py choose_methods: which methods a skill bag teaches |
+| [144](144-one-method-per-problem.md) | Claude's research | Rule (decision 2026-12-06 "Grade 4's skill bag rebuilt after an independent review"; locked edges wording approved 12-06 23:47) | procedure/dag.py choose_methods: which methods a skill bag teaches |
 | [145](145-steps-no-posing-certifies.md) | Claude's research | In progress | what certifies a unit whose whole domain is guessed above MAX_GUESS (P §7.3 step 3) |
 
 ## Interfaces
