@@ -16,7 +16,8 @@ The construction, by note 67's clauses:
   C2 one class per family; its gate is its least feasible realization;
   C3 a single-step gate per atom: realized when a family's gate does exactly that step on every
      route (base steps aside), else generated and provisional;
-  C4 a route calls node u when one of u's gate routes, base steps removed, embeds in it;
+  C4 a route calls node u when the route of one of u's problems (its gate's or any other of its families'),
+     base steps removed, embeds in it;
   C5 u -> v iff u is called on every route of some gate item of v (only then: a step on some routes is
      not an edge); cycles are refused; the
      published prereqs are the transitive reduction;
@@ -440,7 +441,11 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             if n["generated"]:
                 prov[v] = [(f"g:{v}:{k}", r) for k, r in enumerate(gen[v])]
             else:
-                prov[v] = [(f"i:{i}:{k}", strip_base(r, base)) for i in n["items"] for k, r in enumerate(routes[i])]
+                # called by contract (C4): a route calls v when the worked solution of any problem of v's
+                # families, not only its gate's, embeds in it; a host that solves an instance of v inside it
+                # does v whatever that instance's size
+                its = list(dict.fromkeys(list(n["items"]) + [i for F in n["families"] for i in cands.get(F, [])]))
+                prov[v] = [(f"i:{i}:{k}", strip_base(r, base)) for i in its for k, r in enumerate(routes[i])]
                 if n["kind"] == "step" and v in forms:
                     # a step node teaches its step in every form the bank uses (pv.compose has one input per
                     # digit; its stored instances span the arities), so it is called wherever any form runs,

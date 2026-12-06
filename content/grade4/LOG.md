@@ -1351,7 +1351,10 @@ failed the translation on one high finding and three medium ones.
       copy of a worked solution reached by unwritten choices and names
       the rest uniquely; `check.py` checks the published DAG only at the
       translate stage, since the units stage runs before the DAG is
-      rebuilt. The `@gate` realization of mixed_sum_test with no whole
+      rebuilt.
+    - *Calls by contract.* `dag.py` now finds a composite skill inside
+      another from any of its problems' worked solutions, not its gate's
+      alone; 11 composite prerequisites were missing. The `@gate` realization of mixed_sum_test with no whole
       is removed: it was frac_sum_test.
     - *What crosses to the problem side.* A written anchor's family no
       longer carries `theta` (the bank's input tuples) in `families.json`.

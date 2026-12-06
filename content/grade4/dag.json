@@ -2759,38 +2759,6 @@
    ]
   },
   {
-   "id": "between_units",
-   "title": "Between two masses",
-   "newUnit": "between_units",
-   "composite": true,
-   "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "cnt.next",
-    "pv.count_places",
-    "pv.split",
-    "pv.times_pow10",
-    "qty.groups_total",
-    "unit.factor"
-   ],
-   "components": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "cnt.next",
-    "pv.count_places",
-    "pv.split",
-    "pv.times_pow10",
-    "qty.groups_total",
-    "unit.factor"
-   ],
-   "status": "provisional",
-   "families": [
-    "between_units"
-   ]
-  },
-  {
    "id": "convert",
    "title": "Converting units",
    "newUnit": "convert",
@@ -2872,26 +2840,6 @@
    "status": "provisional",
    "families": [
     "closest_left"
-   ]
-  },
-  {
-   "id": "equiv_numerator_model",
-   "title": "Equal fractions on a model",
-   "newUnit": "equiv_numerator_model",
-   "composite": true,
-   "prereqs": [
-    "cnt.parts",
-    "div.fact",
-    "mul.fact"
-   ],
-   "components": [
-    "cnt.parts",
-    "div.fact",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "equiv_numerator_model"
    ]
   },
   {
@@ -3037,30 +2985,6 @@
    ]
   },
   {
-   "id": "frac_compare_test",
-   "title": "Comparing fractions",
-   "newUnit": "frac_compare_test",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "mul.fact",
-    "test.relation"
-   ],
-   "components": [
-    "div.fact",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "mul.fact",
-    "test.relation"
-   ],
-   "status": "provisional",
-   "families": [
-    "frac_compare_test"
-   ]
-  },
-  {
    "id": "mul_tens_by_ones",
    "title": "Tens times ones",
    "newUnit": "mul_tens_by_ones",
@@ -3185,78 +3109,6 @@
    ]
   },
   {
-   "id": "order_fractions",
-   "title": "order_fractions",
-   "newUnit": "order_fractions",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "ins.decide_here",
-    "mul.fact",
-    "ord.place"
-   ],
-   "components": [
-    "div.fact",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "ins.decide_here",
-    "mul.fact",
-    "ord.place"
-   ],
-   "status": "provisional",
-   "families": [
-    "order_fractions"
-   ]
-  },
-  {
-   "id": "dec_order",
-   "title": "dec_order",
-   "newUnit": "dec_order",
-   "composite": true,
-   "prereqs": [
-    "dec.read",
-    "frac.cmp_like",
-    "ins.decide_here",
-    "ord.place",
-    "pv.div10",
-    "pv.times_pow10"
-   ],
-   "components": [
-    "dec.read",
-    "frac.cmp_like",
-    "ins.decide_here",
-    "ord.place",
-    "pv.div10",
-    "pv.times_pow10"
-   ],
-   "status": "provisional",
-   "families": [
-    "dec_order"
-   ]
-  },
-  {
-   "id": "th_expr",
-   "title": "Tenths and hundredths",
-   "newUnit": "th_expr",
-   "composite": true,
-   "prereqs": [
-    "frac.decide_same",
-    "pv.div10",
-    "pv.times_pow10"
-   ],
-   "components": [
-    "frac.decide_same",
-    "pv.div10",
-    "pv.times_pow10"
-   ],
-   "status": "provisional",
-   "families": [
-    "th_expr"
-   ]
-  },
-  {
    "id": "th_missing",
    "title": "Missing tenths",
    "newUnit": "th_missing",
@@ -3348,30 +3200,6 @@
    "status": "provisional",
    "families": [
     "decimal_test"
-   ]
-  },
-  {
-   "id": "equiv_test",
-   "title": "Checking equal fractions",
-   "newUnit": "equiv_test",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "mul.fact",
-    "test.is_equal"
-   ],
-   "components": [
-    "div.fact",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "mul.fact",
-    "test.is_equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "equiv_test"
    ]
   },
   {
@@ -4066,32 +3894,6 @@
    "status": "provisional",
    "families": [
     "whole_times_story"
-   ]
-  },
-  {
-   "id": "whole_times_test",
-   "title": "Checking a fraction product",
-   "newUnit": "whole_times_test",
-   "composite": true,
-   "prereqs": [
-    "frac.cmp_like",
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "mul.one",
-    "test.is_equal"
-   ],
-   "components": [
-    "frac.cmp_like",
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "mul.one",
-    "test.is_equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "whole_times_test"
    ]
   },
   {
@@ -5067,6 +4869,77 @@
    ]
   },
   {
+   "id": "dec_order",
+   "title": "dec_order",
+   "newUnit": "dec_order",
+   "composite": true,
+   "prereqs": [
+    "dec.read",
+    "equiv_numerator",
+    "frac.cmp_like",
+    "ins.decide_here",
+    "ord.place",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "components": [
+    "dec.read",
+    "frac.cmp_like",
+    "ins.decide_here",
+    "ord.place",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "status": "provisional",
+   "families": [
+    "dec_order"
+   ]
+  },
+  {
+   "id": "equiv_numerator_model",
+   "title": "Equal fractions on a model",
+   "newUnit": "equiv_numerator_model",
+   "composite": true,
+   "prereqs": [
+    "cnt.parts",
+    "equiv_numerator",
+    "mul.fact"
+   ],
+   "components": [
+    "cnt.parts",
+    "div.fact",
+    "mul.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "equiv_numerator_model"
+   ]
+  },
+  {
+   "id": "equiv_test",
+   "title": "Checking equal fractions",
+   "newUnit": "equiv_test",
+   "composite": true,
+   "prereqs": [
+    "equiv_numerator",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.is_equal"
+   ],
+   "components": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.is_equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "equiv_test"
+   ]
+  },
+  {
    "id": "equiv_test_model",
    "title": "Checking a fraction model",
    "newUnit": "equiv_test_model",
@@ -5116,6 +4989,77 @@
    "status": "provisional",
    "families": [
     "frac_compare_model"
+   ]
+  },
+  {
+   "id": "frac_compare_test",
+   "title": "Comparing fractions",
+   "newUnit": "frac_compare_test",
+   "composite": true,
+   "prereqs": [
+    "equiv_numerator",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.relation"
+   ],
+   "components": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.relation"
+   ],
+   "status": "provisional",
+   "families": [
+    "frac_compare_test"
+   ]
+  },
+  {
+   "id": "order_fractions",
+   "title": "order_fractions",
+   "newUnit": "order_fractions",
+   "composite": true,
+   "prereqs": [
+    "equiv_numerator",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "ins.decide_here",
+    "mul.fact",
+    "ord.place"
+   ],
+   "components": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "ins.decide_here",
+    "mul.fact",
+    "ord.place"
+   ],
+   "status": "provisional",
+   "families": [
+    "order_fractions"
+   ]
+  },
+  {
+   "id": "th_expr",
+   "title": "Tenths and hundredths",
+   "newUnit": "th_expr",
+   "composite": true,
+   "prereqs": [
+    "equiv_numerator",
+    "frac.decide_same",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "components": [
+    "frac.decide_same",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "status": "provisional",
+   "families": [
+    "th_expr"
    ]
   },
   {
@@ -5173,51 +5117,34 @@
    ]
   },
   {
-   "id": "order_lengths",
-   "title": "order_lengths",
-   "newUnit": "order_lengths",
+   "id": "between_units",
+   "title": "Between two masses",
+   "newUnit": "between_units",
    "composite": true,
    "prereqs": [
-    "add.decide_carry",
-    "add.fact",
     "cmp.decide_more_places",
     "cmp.decide_next_place",
     "cmp.digits",
+    "cnt.next",
     "convert",
-    "ins.decide_here",
-    "mul.one",
-    "ord.place",
-    "pv.bring_down",
-    "pv.compose",
     "pv.count_places",
-    "pv.ones",
     "pv.split",
-    "pv.tens",
-    "pv.term_tens"
+    "pv.times_pow10"
    ],
    "components": [
-    "add.decide_carry",
-    "add.fact",
     "cmp.decide_more_places",
     "cmp.decide_next_place",
     "cmp.digits",
-    "ins.decide_here",
-    "mul.fact",
-    "mul.one",
-    "ord.place",
-    "pv.bring_down",
-    "pv.compose",
+    "cnt.next",
     "pv.count_places",
-    "pv.ones",
     "pv.split",
-    "pv.tens",
-    "pv.term_tens",
+    "pv.times_pow10",
     "qty.groups_total",
     "unit.factor"
    ],
    "status": "provisional",
    "families": [
-    "order_lengths"
+    "between_units"
    ]
   },
   {
@@ -5250,49 +5177,6 @@
    "status": "provisional",
    "families": [
     "convert_compound"
-   ]
-  },
-  {
-   "id": "hours_fraction",
-   "title": "hours_fraction",
-   "newUnit": "hours_fraction",
-   "composite": true,
-   "prereqs": [
-    "add.decide_carry",
-    "add.fact",
-    "div.decide_divide",
-    "div_exact",
-    "mul.one",
-    "mul_tens_by_ones",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.count_units",
-    "qty.groups_total",
-    "qty.share",
-    "sub.fact",
-    "unit.factor"
-   ],
-   "components": [
-    "add.decide_carry",
-    "add.fact",
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "mul.one",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "pv.term_tens",
-    "qty.groups_total",
-    "qty.share",
-    "sub.fact",
-    "sub.self",
-    "unit.factor"
-   ],
-   "status": "provisional",
-   "families": [
-    "hours_fraction"
    ]
   },
   {
@@ -5384,23 +5268,47 @@
    ]
   },
   {
-   "id": "th_expr_model",
-   "title": "Tenths and hundredths models",
-   "newUnit": "th_expr_model",
+   "id": "hours_fraction",
+   "title": "hours_fraction",
+   "newUnit": "hours_fraction",
    "composite": true,
    "prereqs": [
-    "dec.read_model",
-    "th_expr"
+    "add.decide_carry",
+    "add.fact",
+    "div.decide_divide",
+    "div_exact",
+    "mul.one",
+    "mul_1digit",
+    "mul_tens_by_ones",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.count_units",
+    "qty.groups_total",
+    "qty.share",
+    "sub.fact",
+    "unit.factor"
    ],
    "components": [
-    "dec.read_model",
-    "frac.decide_same",
-    "pv.div10",
-    "pv.times_pow10"
+    "add.decide_carry",
+    "add.fact",
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "pv.term_tens",
+    "qty.groups_total",
+    "qty.share",
+    "sub.fact",
+    "sub.self",
+    "unit.factor"
    ],
    "status": "provisional",
    "families": [
-    "th_expr_model"
+    "hours_fraction"
    ]
   },
   {
@@ -5434,14 +5342,61 @@
    ]
   },
   {
+   "id": "order_lengths",
+   "title": "order_lengths",
+   "newUnit": "order_lengths",
+   "composite": true,
+   "prereqs": [
+    "add.decide_carry",
+    "add.fact",
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "convert",
+    "ins.decide_here",
+    "mul.one",
+    "mul_1digit",
+    "ord.place",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.count_places",
+    "pv.ones",
+    "pv.tens",
+    "pv.term_tens"
+   ],
+   "components": [
+    "add.decide_carry",
+    "add.fact",
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "ins.decide_here",
+    "mul.fact",
+    "mul.one",
+    "ord.place",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.count_places",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "pv.term_tens",
+    "qty.groups_total",
+    "unit.factor"
+   ],
+   "status": "provisional",
+   "families": [
+    "order_lengths"
+   ]
+  },
+  {
    "id": "digit_ratio_test",
    "title": "Checking a place value ratio",
    "newUnit": "digit_ratio_test",
    "composite": true,
    "prereqs": [
+    "digit_ratio",
     "div_place_test",
-    "pv.place_of",
-    "pv.split",
     "pv.term_hundreds",
     "pv.term_tens"
    ],
@@ -5531,6 +5486,31 @@
    ]
   },
   {
+   "id": "whole_times_test",
+   "title": "Checking a fraction product",
+   "newUnit": "whole_times_test",
+   "composite": true,
+   "prereqs": [
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.one",
+    "test.is_equal",
+    "whole_times"
+   ],
+   "components": [
+    "frac.cmp_like",
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mul.one",
+    "test.is_equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "whole_times_test"
+   ]
+  },
+  {
    "id": "larger_perimeter",
    "title": "Which perimeter is larger",
    "newUnit": "larger_perimeter",
@@ -5595,6 +5575,26 @@
    "status": "provisional",
    "families": [
     "mixed_missing"
+   ]
+  },
+  {
+   "id": "th_expr_model",
+   "title": "Tenths and hundredths models",
+   "newUnit": "th_expr_model",
+   "composite": true,
+   "prereqs": [
+    "dec.read_model",
+    "th_expr"
+   ],
+   "components": [
+    "dec.read_model",
+    "frac.decide_same",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "status": "provisional",
+   "families": [
+    "th_expr_model"
    ]
   }
  ],
