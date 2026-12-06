@@ -1251,11 +1251,12 @@ open; [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md) and
    scored claim: a whole-outcome gate certifies the outcome and the common
    calls; a required-method gate must force its method (d₊ ≤ k < d₋, or
    d₋ = ∞ uncapped); split into method nodes only when each method has its
-   own scoreable whole gate. Where no realization has a route doable with
-   the common calls plus one unit, the node keeps the common calls as its
-   edges and lists, as alternatives (`anyOf`), each method's other parts;
-   it opens when one alternative is mastered and teaches only the
-   combination ([note 144](../docs/theory/144-alternative-methods-any-of.md)).
+   own scoreable whole gate. Where a problem has several methods, each
+   method is its own skill: the bag keeps the methods that let every
+   sampled problem be solved with the fewest units (then the fewest steps),
+   each problem keeps its shortest kept method, and a unit only an unkept
+   method uses is not a skill; no node lists alternatives
+   ([note 144](../docs/theory/144-one-method-per-problem.md)).
 3. **A step gets a dedicated gate iff one exists, and otherwise stays
    local.** x has a dedicated gate iff some unsupplied whole item has a
    success, every success executes x in its declared role, and every

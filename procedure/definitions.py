@@ -66,9 +66,13 @@ def build(subject):
     subject = pathlib.Path(subject)
     proc = subject / "procedure"
     fams = json.loads((proc / "families.json").read_text())
+    # a unit the DAG does not teach (a method no problem needs; dag.py choose_methods, note 144) is no skill:
+    # neither its step nor its anchor's family is defined
+    taught = set(json.loads((subject / "dag.json").read_text())["units"])
     if (proc / "anchor_families.json").exists():
         fams += [{k: v for k, v in f.items() if k not in ANCHOR_FIGURE}
-                 for f in json.loads((proc / "anchor_families.json").read_text())]
+                 for f in json.loads((proc / "anchor_families.json").read_text())
+                 if not f["id"].startswith("step:") or f["id"][5:] in taught]
     weight, total, in_scope = {}, 0.0, set()
     items = proc / "domain" / "items.csv"
     statements = proc / "domain" / "statements.json"
@@ -86,6 +90,7 @@ def build(subject):
                     total += w
                     in_scope.add(r.get("family", ""))
                     weight[r.get("family", "")] = weight.get(r.get("family", ""), 0.0) + w
+    fams = [f for f in fams if not f["id"].startswith("step:") or f["id"][5:] in taught]
     families = {f["id"]: {**{k: v for k, v in f.items() if k != "id"}, "weight": weight.get(f["id"], 0.0),
                           "in_scope": f["id"] in in_scope} for f in fams}
     h = hook(proc)
@@ -99,6 +104,8 @@ def build(subject):
                 for k in STEP_FIELDS:
                     seen.setdefault((st["rule"], k), set()).add(key(st.get(k)))
     for q in bank:
+        if q.get("written_anchor") and q["written_anchor"] not in taught:
+            continue
         if q.get("written_anchor"):
             # keyed by the unit it anchors; its step is the one of that rule, or the anchor's last
             ss = q["traces"][0]["steps"]

@@ -1,6 +1,6 @@
 # 72. Families whose every route adds two or more units: stated-method realizations
 
-**Status:** superseded by [note 144](144-alternative-methods-any-of.md) (2026-12-06). A stated method cannot be checked at the end state, so a stated-method gate admits every method and certifies a route the player need not take. Kept as research history; nothing builds on it.
+**Status:** superseded by [note 144](144-one-method-per-problem.md) (2026-12-06). A stated method cannot be checked at the end state, so a stated-method gate admits every method and certifies a route the player need not take; each method is now its own skill, and the bag keeps the methods the problems need. Kept as research history; nothing builds on it.
 
 **The question.** `procedure/dag.py` (note 67) refuses a family when every
 realization has two or more admitted methods and each method has two or

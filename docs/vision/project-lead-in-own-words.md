@@ -595,6 +595,14 @@ it*):
 >
 > "A 90% lesson pass rate for a ready player" ya, we do need to set it somewhere, and requiring actual perfection could be annoying as it may punish minor mistakes. I'm not sure what all is going into that 90% calculation, though. 90% across different skills? And what does that number feed into?
 
+**2026-12-06 23:42 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVCJGTTH2aoib7TdPrexGXXd`). *Answering (ours):* the grade 4 skill bag's report that "some skills can now be reached by any one of several routes" (note 144's first answer, `anyOf`).
+
+> "some skills can now be reached by any one of several routes" this is incoherent. What are we using routes for? Why are we keeping track of routes?
+
+**2026-12-06 23:44 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV7osLUa59RT1MbGJp8WB2X4`). *On the same:*
+
+> If that is the case, it's a procedural error which may warrent correction in the relevant philosophy paragraphs.
+
 ---
 
 **2026-12-06 23:40 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVWDuWzSvBo3sMQyYDtYZdBQ`). *Answering (ours):* "each unit holds the stability its lesson gives, about 4 days after a lesson" (the FSRS first-Good stability, 3.71 days).

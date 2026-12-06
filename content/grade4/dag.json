@@ -95,14 +95,6 @@
    "title": "compare two numbers",
    "role": "infer"
   },
-  "cnt.choose": {
-   "title": "try a number",
-   "role": "recognize"
-  },
-  "cnt.decide_keep": {
-   "title": "keep it or not",
-   "role": "choose"
-  },
   "cnt.intervals": {
    "title": "count the intervals",
    "role": "execute"
@@ -159,10 +151,6 @@
    "title": "divide",
    "role": "execute"
   },
-  "div.one": {
-   "title": "divide by one",
-   "role": "infer"
-  },
   "div.qdigit": {
    "title": "digit of the quotient",
    "role": "execute"
@@ -207,14 +195,6 @@
    "title": "1 is a factor",
    "role": "execute"
   },
-  "fac.pick_side": {
-   "title": "try a side",
-   "role": "recognize"
-  },
-  "fac.recall_pair": {
-   "title": "recall a factor pair",
-   "role": "recognize"
-  },
   "frac.as_whole": {
    "title": "a fraction as a whole",
    "role": "infer"
@@ -222,10 +202,6 @@
   "frac.cmp_like": {
    "title": "same-size parts",
    "role": "infer"
-  },
-  "frac.decide_num_same": {
-   "title": "same number of parts",
-   "role": "choose"
   },
   "frac.decide_same": {
    "title": "same-size parts or scale",
@@ -243,21 +219,9 @@
    "title": "which side of one half",
    "role": "infer"
   },
-  "frac.via_gap": {
-   "title": "the piece missing",
-   "role": "infer"
-  },
-  "frac.via_numerators": {
-   "title": "bigger parts",
-   "role": "infer"
-  },
   "frac.whole_as": {
    "title": "a whole in parts",
    "role": "execute"
-  },
-  "geo.is_square": {
-   "title": "is it a square",
-   "role": "recognize"
   },
   "geo.name_angle": {
    "title": "name the figure",
@@ -323,22 +287,6 @@
    "title": "read the number",
    "role": "execute"
   },
-  "ord.by_digit": {
-   "title": "rank by a digit",
-   "role": "infer"
-  },
-  "ord.by_places": {
-   "title": "rank by places",
-   "role": "infer"
-  },
-  "ord.decide_next_place": {
-   "title": "settled or next place",
-   "role": "choose"
-  },
-  "ord.next": {
-   "title": "which comes first",
-   "role": "infer"
-  },
   "ord.place": {
    "title": "place in order",
    "role": "execute"
@@ -375,10 +323,6 @@
    "title": "a term or none",
    "role": "choose"
   },
-  "pv.digit_up": {
-   "title": "one more in a place",
-   "role": "execute"
-  },
   "pv.div10": {
    "title": "divide by ten",
    "role": "execute"
@@ -407,14 +351,6 @@
    "title": "the tens",
    "role": "execute"
   },
-  "pv.tens_count": {
-   "title": "how many tens",
-   "role": "execute"
-  },
-  "pv.tenths_of": {
-   "title": "hundredths to tenths",
-   "role": "execute"
-  },
   "pv.term_hundred_thousands": {
    "title": "value of the hundred-thousands",
    "role": "execute"
@@ -433,10 +369,6 @@
   },
   "pv.term_thousands": {
    "title": "value of the thousands",
-   "role": "execute"
-  },
-  "pv.times10": {
-   "title": "ten hundredths in each tenth",
    "role": "execute"
   },
   "pv.times_pow10": {
@@ -495,10 +427,6 @@
    "title": "distance around",
    "role": "recognize"
   },
-  "rel.same_count": {
-   "title": "groups of one of each",
-   "role": "recognize"
-  },
   "rel.share_equally": {
    "title": "share equally",
    "role": "recognize"
@@ -521,10 +449,6 @@
   },
   "rem.decide_drop": {
    "title": "what is left over",
-   "role": "choose"
-  },
-  "rnd.decide_down": {
-   "title": "round up or down",
    "role": "choose"
   },
   "rnd.decide_down_half": {
@@ -1086,6 +1010,48 @@
    ]
   },
   {
+   "id": "div.fact",
+   "title": "Divide",
+   "newUnit": "div.fact",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "div.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:div.fact"
+   ]
+  },
+  {
+   "id": "frac.cmp_like",
+   "title": "Same-size parts",
+   "newUnit": "frac.cmp_like",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "frac.cmp_like"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.cmp_like"
+   ]
+  },
+  {
+   "id": "frac.decide_same",
+   "title": "Same-size parts or scale",
+   "newUnit": "frac.decide_same",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "frac.decide_same"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.decide_same"
+   ]
+  },
+  {
    "id": "logic.and",
    "title": "Both true",
    "newUnit": "logic.and",
@@ -1111,6 +1077,20 @@
    "status": "provisional",
    "families": [
     "step:mix.decide_wholes_differ"
+   ]
+  },
+  {
+   "id": "mul.one",
+   "title": "Times one",
+   "newUnit": "mul.one",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "mul.one"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:mul.one"
    ]
   },
   {
@@ -1167,6 +1147,20 @@
    "status": "provisional",
    "families": [
     "step:cmp.digits"
+   ]
+  },
+  {
+   "id": "cnt.next",
+   "title": "The next number",
+   "newUnit": "cnt.next",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "cnt.next"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:cnt.next"
    ]
   },
   {
@@ -1380,34 +1374,6 @@
    ]
   },
   {
-   "id": "cnt.choose",
-   "title": "Try a number",
-   "newUnit": "cnt.choose",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cnt.choose"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cnt.choose"
-   ]
-  },
-  {
-   "id": "cnt.decide_keep",
-   "title": "Keep it or not",
-   "newUnit": "cnt.decide_keep",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cnt.decide_keep"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cnt.decide_keep"
-   ]
-  },
-  {
    "id": "cnt.intervals",
    "title": "Count the intervals",
    "newUnit": "cnt.intervals",
@@ -1447,20 +1413,6 @@
    "status": "provisional",
    "families": [
     "step:cnt.level"
-   ]
-  },
-  {
-   "id": "cnt.next",
-   "title": "The next number",
-   "newUnit": "cnt.next",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cnt.next"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cnt.next"
    ]
   },
   {
@@ -1590,34 +1542,6 @@
    ]
   },
   {
-   "id": "frac.cmp_like",
-   "title": "Same-size parts",
-   "newUnit": "frac.cmp_like",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.cmp_like"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.cmp_like"
-   ]
-  },
-  {
-   "id": "frac.decide_same",
-   "title": "Same-size parts or scale",
-   "newUnit": "frac.decide_same",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.decide_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.decide_same"
-   ]
-  },
-  {
    "id": "ins.decide_here",
    "title": "Place it or go lower",
    "newUnit": "ins.decide_here",
@@ -1643,6 +1567,20 @@
    "status": "provisional",
    "families": [
     "step:ord.place"
+   ]
+  },
+  {
+   "id": "pv.div10",
+   "title": "Divide by ten",
+   "newUnit": "pv.div10",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.div10"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.div10"
    ]
   },
   {
@@ -1800,48 +1738,6 @@
    ]
   },
   {
-   "id": "div.fact",
-   "title": "Divide",
-   "newUnit": "div.fact",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "div.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:div.fact"
-   ]
-  },
-  {
-   "id": "div.one",
-   "title": "Divide by one",
-   "newUnit": "div.one",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "div.one"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:div.one"
-   ]
-  },
-  {
-   "id": "mul.one",
-   "title": "Times one",
-   "newUnit": "mul.one",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "mul.one"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:mul.one"
-   ]
-  },
-  {
    "id": "pv.count_units",
    "title": "The ones left",
    "newUnit": "pv.count_units",
@@ -1926,6 +1822,20 @@
    ]
   },
   {
+   "id": "pv.half_unit",
+   "title": "Half of a place",
+   "newUnit": "pv.half_unit",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.half_unit"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.half_unit"
+   ]
+  },
+  {
    "id": "pv.zero_out",
    "title": "Write a zero",
    "newUnit": "pv.zero_out",
@@ -1937,6 +1847,20 @@
    "status": "provisional",
    "families": [
     "step:pv.zero_out"
+   ]
+  },
+  {
+   "id": "rnd.decide_down_half",
+   "title": "Past halfway or not",
+   "newUnit": "rnd.decide_down_half",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rnd.decide_down_half"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rnd.decide_down_half"
    ]
   },
   {
@@ -2038,34 +1962,6 @@
    ]
   },
   {
-   "id": "fac.pick_side",
-   "title": "Try a side",
-   "newUnit": "fac.pick_side",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.pick_side"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:fac.pick_side"
-   ]
-  },
-  {
-   "id": "fac.recall_pair",
-   "title": "Recall a factor pair",
-   "newUnit": "fac.recall_pair",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.recall_pair"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:fac.recall_pair"
-   ]
-  },
-  {
    "id": "test.divides",
    "title": "Checking a factor",
    "newUnit": "test.divides",
@@ -2122,20 +2018,6 @@
    ]
   },
   {
-   "id": "frac.decide_num_same",
-   "title": "Same number of parts",
-   "newUnit": "frac.decide_num_same",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.decide_num_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.decide_num_same"
-   ]
-  },
-  {
    "id": "frac.unit_count",
    "title": "Count the parts of a size",
    "newUnit": "frac.unit_count",
@@ -2164,34 +2046,6 @@
    ]
   },
   {
-   "id": "frac.via_gap",
-   "title": "The piece missing",
-   "newUnit": "frac.via_gap",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.via_gap"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.via_gap"
-   ]
-  },
-  {
-   "id": "frac.via_numerators",
-   "title": "Bigger parts",
-   "newUnit": "frac.via_numerators",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.via_numerators"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.via_numerators"
-   ]
-  },
-  {
    "id": "frac.whole_as",
    "title": "A whole in parts",
    "newUnit": "frac.whole_as",
@@ -2217,20 +2071,6 @@
    "status": "provisional",
    "families": [
     "step:mul.double"
-   ]
-  },
-  {
-   "id": "geo.is_square",
-   "title": "Is it a square",
-   "newUnit": "geo.is_square",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "geo.is_square"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:geo.is_square"
    ]
   },
   {
@@ -2402,62 +2242,6 @@
    ]
   },
   {
-   "id": "ord.by_digit",
-   "title": "Rank by a digit",
-   "newUnit": "ord.by_digit",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ord.by_digit"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ord.by_digit"
-   ]
-  },
-  {
-   "id": "ord.by_places",
-   "title": "Rank by places",
-   "newUnit": "ord.by_places",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ord.by_places"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ord.by_places"
-   ]
-  },
-  {
-   "id": "ord.decide_next_place",
-   "title": "Settled or next place",
-   "newUnit": "ord.decide_next_place",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ord.decide_next_place"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ord.decide_next_place"
-   ]
-  },
-  {
-   "id": "ord.next",
-   "title": "Which comes first",
-   "newUnit": "ord.next",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ord.next"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ord.next"
-   ]
-  },
-  {
    "id": "unit.compare",
    "title": "Which unit is longer",
    "newUnit": "unit.compare",
@@ -2486,76 +2270,6 @@
    ]
   },
   {
-   "id": "pv.digit_up",
-   "title": "One more in a place",
-   "newUnit": "pv.digit_up",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.digit_up"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.digit_up"
-   ]
-  },
-  {
-   "id": "pv.div10",
-   "title": "Divide by ten",
-   "newUnit": "pv.div10",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.div10"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.div10"
-   ]
-  },
-  {
-   "id": "pv.half_unit",
-   "title": "Half of a place",
-   "newUnit": "pv.half_unit",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.half_unit"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.half_unit"
-   ]
-  },
-  {
-   "id": "pv.tens_count",
-   "title": "How many tens",
-   "newUnit": "pv.tens_count",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.tens_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.tens_count"
-   ]
-  },
-  {
-   "id": "pv.tenths_of",
-   "title": "Hundredths to tenths",
-   "newUnit": "pv.tenths_of",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.tenths_of"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.tenths_of"
-   ]
-  },
-  {
    "id": "pv.term_hundred_thousands",
    "title": "Value of the hundred-thousands",
    "newUnit": "pv.term_hundred_thousands",
@@ -2568,26 +2282,6 @@
    "families": [
     "step:pv.term_hundred_thousands"
    ]
-  },
-  {
-   "id": "pv.times10",
-   "title": "Ten hundredths in each tenth",
-   "newUnit": "pv.times10",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.times10"
-   ],
-   "status": "provisional",
-   "generated_gate": {
-    "forms": [
-     {
-      "rule": "pv.times10",
-      "kind": "op",
-      "arity": 1
-     }
-    ]
-   }
   },
   {
    "id": "pv.units_in",
@@ -2646,20 +2340,6 @@
    ]
   },
   {
-   "id": "rel.same_count",
-   "title": "Groups of one of each",
-   "newUnit": "rel.same_count",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.same_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rel.same_count"
-   ]
-  },
-  {
    "id": "rel.square_side",
    "title": "Side from a square's perimeter",
    "newUnit": "rel.square_side",
@@ -2671,34 +2351,6 @@
    "status": "provisional",
    "families": [
     "step:rel.square_side"
-   ]
-  },
-  {
-   "id": "rnd.decide_down",
-   "title": "Round up or down",
-   "newUnit": "rnd.decide_down",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rnd.decide_down"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rnd.decide_down"
-   ]
-  },
-  {
-   "id": "rnd.decide_down_half",
-   "title": "Past halfway or not",
-   "newUnit": "rnd.decide_down_half",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rnd.decide_down_half"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rnd.decide_down_half"
    ]
   },
   {
@@ -3022,9 +2674,10 @@
   {
    "id": "area_perimeter",
    "title": "Area and perimeter",
-   "newUnit": "add.digit_on",
-   "composite": false,
+   "newUnit": "area_perimeter",
+   "composite": true,
    "prereqs": [
+    "add.digit_on",
     "add.fact",
     "geo.rect_sides",
     "mul.fact",
@@ -3032,6 +2685,7 @@
     "rel.perimeter"
    ],
    "components": [
+    "add.digit_on",
     "add.fact",
     "geo.rect_sides",
     "mul.fact",
@@ -3044,44 +2698,22 @@
    ]
   },
   {
-   "id": "between_test",
-   "title": "Between mixed numbers",
-   "newUnit": "between_test",
+   "id": "equiv_numerator",
+   "title": "Equivalent fractions",
+   "newUnit": "equiv_numerator",
    "composite": true,
    "prereqs": [
-    "cmp.whole",
-    "logic.and",
-    "mix.decide_wholes_differ",
-    "test.is_less"
+    "div.fact",
+    "mul.one"
    ],
    "components": [
-    "cmp.whole",
-    "logic.and",
-    "mix.decide_wholes_differ",
-    "test.is_less"
+    "div.fact",
+    "mul.one"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "frac.via_benchmark",
-     "mul.double"
-    ],
-    [
-     "div.fact",
-     "frac.cmp_like",
-     "frac.decide_same",
-     "mul.one"
-    ],
-    [
-     "div.one",
-     "frac.decide_num_same",
-     "frac.via_numerators",
-     "mul.fact",
-     "mul.one"
-    ]
-   ],
    "families": [
-    "between_test"
+    "equiv_denominator",
+    "equiv_numerator"
    ]
   },
   {
@@ -3111,49 +2743,62 @@
    ]
   },
   {
-   "id": "order_whole",
-   "title": "Ordering whole numbers",
-   "newUnit": "order_whole",
+   "id": "compare_sum_group",
+   "title": "compare_sum_group",
+   "newUnit": "compare_sum_group",
    "composite": true,
    "prereqs": [
-    "pv.count_places",
-    "pv.split"
+    "add.decide_carry",
+    "add.fact",
+    "cnt.next",
+    "div.qdigit",
+    "mul.fact",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "rel.equal_groups_total",
+    "rel.how_many_groups",
+    "rel.join",
+    "rem.decide_drop",
+    "sub.decide_no_regroup",
+    "sub.self"
    ],
    "components": [
-    "pv.count_places",
-    "pv.split"
+    "add.decide_carry",
+    "add.fact",
+    "cnt.next",
+    "div.qdigit",
+    "mul.fact",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "rel.equal_groups_total",
+    "rel.how_many_groups",
+    "rel.join",
+    "rem.decide_drop",
+    "sub.decide_no_regroup",
+    "sub.self"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "ord.by_digit",
-     "ord.by_places",
-     "ord.decide_next_place",
-     "ord.next"
-    ],
-    [
-     "cmp.decide_more_places",
-     "cmp.decide_next_place",
-     "cmp.digits",
-     "cmp.whole",
-     "ins.decide_here",
-     "ord.place"
-    ]
-   ],
    "families": [
-    "order_whole"
+    "compare_sum_group"
    ]
   },
   {
    "id": "between_units",
    "title": "Between two masses",
-   "newUnit": "cnt.next",
-   "composite": false,
+   "newUnit": "between_units",
+   "composite": true,
    "prereqs": [
     "cmp.decide_more_places",
     "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
+    "cnt.next",
     "pv.count_places",
     "pv.split",
     "pv.times_pow10",
@@ -3165,6 +2810,7 @@
     "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
+    "cnt.next",
     "pv.count_places",
     "pv.split",
     "pv.times_pow10",
@@ -3255,217 +2901,23 @@
    ]
   },
   {
-   "id": "compare_sum_group",
-   "title": "compare_sum_group",
-   "newUnit": "compare_sum_group",
-   "composite": true,
-   "prereqs": [
-    "add.decide_carry",
-    "add.fact",
-    "cnt.next",
-    "div.qdigit",
-    "mul.fact",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "rel.equal_groups_total",
-    "rel.how_many_groups",
-    "rel.join",
-    "rem.decide_drop",
-    "sub.decide_no_regroup",
-    "sub.self"
-   ],
-   "components": [
-    "add.decide_carry",
-    "add.fact",
-    "cnt.next",
-    "div.qdigit",
-    "mul.fact",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "rel.equal_groups_total",
-    "rel.how_many_groups",
-    "rel.join",
-    "rem.decide_drop",
-    "sub.decide_no_regroup",
-    "sub.self"
-   ],
-   "status": "provisional",
-   "families": [
-    "compare_sum_group"
-   ]
-  },
-  {
-   "id": "fracs_from_models",
-   "title": "Reading fraction models",
-   "newUnit": "fracs_from_models",
+   "id": "equiv_numerator_model",
+   "title": "Equal fractions on a model",
+   "newUnit": "equiv_numerator_model",
    "composite": true,
    "prereqs": [
     "cnt.parts",
-    "cnt.shaded",
-    "frac.of_parts"
+    "div.fact",
+    "mul.fact"
    ],
    "components": [
     "cnt.parts",
-    "cnt.shaded",
-    "frac.of_parts"
+    "div.fact",
+    "mul.fact"
    ],
    "status": "provisional",
    "families": [
-    "fracs_from_models"
-   ]
-  },
-  {
-   "id": "compare_whole_test",
-   "title": "Comparing whole numbers",
-   "newUnit": "compare_whole_test",
-   "composite": true,
-   "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "cmp.whole",
-    "pv.count_places",
-    "pv.split",
-    "test.relation"
-   ],
-   "components": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "cmp.whole",
-    "pv.count_places",
-    "pv.split",
-    "test.relation"
-   ],
-   "status": "provisional",
-   "families": [
-    "compare_whole_test"
-   ]
-  },
-  {
-   "id": "mul_tens_by_ones",
-   "title": "Tens times ones",
-   "newUnit": "mul_tens_by_ones",
-   "composite": true,
-   "prereqs": [
-    "mul.fact",
-    "pv.split",
-    "pv.term_tens"
-   ],
-   "components": [
-    "mul.fact",
-    "pv.split",
-    "pv.term_tens"
-   ],
-   "status": "provisional",
-   "families": [
-    "mul_tens_by_ones"
-   ]
-  },
-  {
-   "id": "dec_less_model",
-   "title": "A smaller decimal",
-   "newUnit": "cnt.prev",
-   "composite": false,
-   "prereqs": [
-    "dec.read_model",
-    "dec.write"
-   ],
-   "components": [
-    "dec.read_model",
-    "dec.write"
-   ],
-   "status": "provisional",
-   "families": [
-    "dec_less_model"
-   ]
-  },
-  {
-   "id": "dec_closest",
-   "title": "Closest decimal",
-   "newUnit": "dec_closest",
-   "composite": true,
-   "prereqs": [
-    "cmp.decide_keep",
-    "dec.read",
-    "dist.decide_from_candidate",
-    "frac.cmp_like",
-    "pv.add_ten",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.split",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend",
-    "sub.self"
-   ],
-   "components": [
-    "cmp.decide_keep",
-    "dec.read",
-    "dist.decide_from_candidate",
-    "frac.cmp_like",
-    "pv.add_ten",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.split",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend",
-    "sub.self"
-   ],
-   "status": "provisional",
-   "families": [
-    "dec_closest"
-   ]
-  },
-  {
-   "id": "dec_between",
-   "title": "A decimal in between",
-   "newUnit": "cnt.next",
-   "composite": false,
-   "prereqs": [
-    "dec.read",
-    "dec.write",
-    "frac.cmp_like",
-    "frac.decide_same"
-   ],
-   "components": [
-    "dec.read",
-    "dec.write",
-    "frac.cmp_like",
-    "frac.decide_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "dec_between"
-   ]
-  },
-  {
-   "id": "dec_compare",
-   "title": "Comparing decimals",
-   "newUnit": "dec_compare",
-   "composite": true,
-   "prereqs": [
-    "dec.read",
-    "frac.cmp_like",
-    "frac.decide_same"
-   ],
-   "components": [
-    "dec.read",
-    "frac.cmp_like",
-    "frac.decide_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "dec_compare"
+    "equiv_numerator_model"
    ]
   },
   {
@@ -3519,15 +2971,241 @@
    ]
   },
   {
-   "id": "th_expr",
-   "title": "Tenths and hundredths",
-   "newUnit": "pv.times10",
-   "composite": false,
+   "id": "fracs_from_models",
+   "title": "Reading fraction models",
+   "newUnit": "fracs_from_models",
+   "composite": true,
    "prereqs": [
+    "cnt.parts",
+    "cnt.shaded",
+    "frac.of_parts"
+   ],
+   "components": [
+    "cnt.parts",
+    "cnt.shaded",
+    "frac.of_parts"
+   ],
+   "status": "provisional",
+   "families": [
+    "fracs_from_models"
+   ]
+  },
+  {
+   "id": "compare_whole_test",
+   "title": "Comparing whole numbers",
+   "newUnit": "compare_whole_test",
+   "composite": true,
+   "prereqs": [
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "cmp.whole",
+    "pv.count_places",
+    "pv.split",
+    "test.relation"
+   ],
+   "components": [
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "cmp.whole",
+    "pv.count_places",
+    "pv.split",
+    "test.relation"
+   ],
+   "status": "provisional",
+   "families": [
+    "compare_whole_test"
+   ]
+  },
+  {
+   "id": "frac_compare_test",
+   "title": "Comparing fractions",
+   "newUnit": "frac_compare_test",
+   "composite": true,
+   "prereqs": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.relation"
+   ],
+   "components": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.relation"
+   ],
+   "status": "provisional",
+   "families": [
+    "frac_compare_test"
+   ]
+  },
+  {
+   "id": "mul_tens_by_ones",
+   "title": "Tens times ones",
+   "newUnit": "mul_tens_by_ones",
+   "composite": true,
+   "prereqs": [
+    "mul.fact",
+    "pv.split",
+    "pv.term_tens"
+   ],
+   "components": [
+    "mul.fact",
+    "pv.split",
+    "pv.term_tens"
+   ],
+   "status": "provisional",
+   "families": [
+    "mul_tens_by_ones"
+   ]
+  },
+  {
+   "id": "dec_closest",
+   "title": "Closest decimal",
+   "newUnit": "dec_closest",
+   "composite": true,
+   "prereqs": [
+    "cmp.decide_keep",
+    "dec.read",
+    "dist.decide_from_candidate",
+    "frac.cmp_like",
+    "pv.add_ten",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend",
+    "sub.self"
+   ],
+   "components": [
+    "cmp.decide_keep",
+    "dec.read",
+    "dist.decide_from_candidate",
+    "frac.cmp_like",
+    "pv.add_ten",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend",
+    "sub.self"
+   ],
+   "status": "provisional",
+   "families": [
+    "dec_closest"
+   ]
+  },
+  {
+   "id": "dec_compare",
+   "title": "Comparing decimals",
+   "newUnit": "dec_compare",
+   "composite": true,
+   "prereqs": [
+    "dec.read",
+    "frac.cmp_like",
     "frac.decide_same"
    ],
    "components": [
+    "dec.read",
+    "frac.cmp_like",
     "frac.decide_same"
+   ],
+   "status": "provisional",
+   "families": [
+    "dec_compare"
+   ]
+  },
+  {
+   "id": "dec_between",
+   "title": "A decimal in between",
+   "newUnit": "dec_between",
+   "composite": true,
+   "prereqs": [
+    "cnt.next",
+    "dec.read",
+    "dec.write",
+    "frac.cmp_like",
+    "frac.decide_same"
+   ],
+   "components": [
+    "cnt.next",
+    "dec.read",
+    "dec.write",
+    "frac.cmp_like",
+    "frac.decide_same"
+   ],
+   "status": "provisional",
+   "families": [
+    "dec_between"
+   ]
+  },
+  {
+   "id": "dec_less_model",
+   "title": "A smaller decimal",
+   "newUnit": "dec_less_model",
+   "composite": true,
+   "prereqs": [
+    "cnt.prev",
+    "dec.read_model",
+    "dec.write"
+   ],
+   "components": [
+    "cnt.prev",
+    "dec.read_model",
+    "dec.write"
+   ],
+   "status": "provisional",
+   "families": [
+    "dec_less_model"
+   ]
+  },
+  {
+   "id": "dec_order",
+   "title": "dec_order",
+   "newUnit": "dec_order",
+   "composite": true,
+   "prereqs": [
+    "dec.read",
+    "frac.cmp_like",
+    "ins.decide_here",
+    "ord.place",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "components": [
+    "dec.read",
+    "frac.cmp_like",
+    "ins.decide_here",
+    "ord.place",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "status": "provisional",
+   "families": [
+    "dec_order"
+   ]
+  },
+  {
+   "id": "th_expr",
+   "title": "Tenths and hundredths",
+   "newUnit": "th_expr",
+   "composite": true,
+   "prereqs": [
+    "frac.decide_same",
+    "pv.div10",
+    "pv.times_pow10"
+   ],
+   "components": [
+    "frac.decide_same",
+    "pv.div10",
+    "pv.times_pow10"
    ],
    "status": "provisional",
    "families": [
@@ -3537,11 +3215,12 @@
   {
    "id": "th_missing",
    "title": "Missing tenths",
-   "newUnit": "pv.div10",
-   "composite": false,
+   "newUnit": "th_missing",
+   "composite": true,
    "prereqs": [
     "frac.decide_same",
     "pv.compose",
+    "pv.div10",
     "pv.split",
     "rel.equation_addend",
     "sub.decide_no_regroup",
@@ -3550,6 +3229,7 @@
    "components": [
     "frac.decide_same",
     "pv.compose",
+    "pv.div10",
     "pv.split",
     "rel.equation_addend",
     "sub.decide_no_regroup",
@@ -3558,75 +3238,6 @@
    "status": "provisional",
    "families": [
     "th_missing"
-   ]
-  },
-  {
-   "id": "dec_order",
-   "title": "dec_order",
-   "newUnit": "pv.times10",
-   "composite": false,
-   "prereqs": [
-    "dec.read",
-    "frac.cmp_like",
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "components": [
-    "dec.read",
-    "frac.cmp_like",
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "status": "provisional",
-   "families": [
-    "dec_order"
-   ]
-  },
-  {
-   "id": "order_fractions",
-   "title": "order_fractions",
-   "newUnit": "order_fractions",
-   "composite": true,
-   "prereqs": [
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "components": [
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "frac.decide_num_same",
-     "frac.via_numerators",
-     "mul.fact"
-    ],
-    [
-     "div.fact",
-     "frac.cmp_like",
-     "frac.decide_same",
-     "mul.fact"
-    ],
-    [
-     "cmp.whole",
-     "frac.via_benchmark",
-     "frac.via_gap",
-     "frac.via_numerators",
-     "mul.double",
-     "sub.fact"
-    ],
-    [
-     "frac.cmp_like",
-     "frac.decide_same",
-     "frac.via_gap",
-     "frac.via_numerators",
-     "mul.fact",
-     "sub.fact"
-    ]
-   ],
-   "families": [
-    "order_fractions"
    ]
   },
   {
@@ -3693,6 +3304,30 @@
    "status": "provisional",
    "families": [
     "decimal_test"
+   ]
+  },
+  {
+   "id": "equiv_test",
+   "title": "Checking equal fractions",
+   "newUnit": "equiv_test",
+   "composite": true,
+   "prereqs": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.is_equal"
+   ],
+   "components": [
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.fact",
+    "test.is_equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "equiv_test"
    ]
   },
   {
@@ -3807,204 +3442,6 @@
    "status": "provisional",
    "families": [
     "model_product_test"
-   ]
-  },
-  {
-   "id": "equiv_numerator_model",
-   "title": "Equal fractions on a model",
-   "newUnit": "equiv_numerator_model",
-   "composite": true,
-   "prereqs": [
-    "cnt.parts",
-    "div.fact",
-    "mul.fact"
-   ],
-   "components": [
-    "cnt.parts",
-    "div.fact",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "equiv_numerator_model"
-   ]
-  },
-  {
-   "id": "equiv_test",
-   "title": "Checking equal fractions",
-   "newUnit": "equiv_test",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "mul.fact",
-    "test.is_equal"
-   ],
-   "components": [
-    "div.fact",
-    "mul.fact",
-    "test.is_equal"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "frac.cmp_like",
-     "frac.decide_same"
-    ],
-    [
-     "frac.decide_num_same",
-     "frac.via_numerators"
-    ]
-   ],
-   "families": [
-    "equiv_test"
-   ]
-  },
-  {
-   "id": "frac_compare_model",
-   "title": "Comparing fraction models",
-   "newUnit": "frac_compare_model",
-   "composite": true,
-   "prereqs": [
-    "cnt.parts",
-    "cnt.shaded",
-    "div.fact",
-    "mul.fact"
-   ],
-   "components": [
-    "cnt.parts",
-    "cnt.shaded",
-    "div.fact",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "frac.cmp_like",
-     "frac.decide_same"
-    ],
-    [
-     "frac.decide_num_same",
-     "frac.via_numerators"
-    ]
-   ],
-   "families": [
-    "frac_compare_model"
-   ]
-  },
-  {
-   "id": "frac_compare_test",
-   "title": "Comparing fractions",
-   "newUnit": "frac_compare_test",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "mul.fact",
-    "test.relation"
-   ],
-   "components": [
-    "div.fact",
-    "mul.fact",
-    "test.relation"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "frac.cmp_like",
-     "frac.decide_same"
-    ],
-    [
-     "frac.decide_num_same",
-     "frac.via_numerators"
-    ]
-   ],
-   "families": [
-    "frac_compare_test"
-   ]
-  },
-  {
-   "id": "other_rectangle",
-   "title": "Same area, other rectangle",
-   "newUnit": "other_rectangle",
-   "composite": true,
-   "prereqs": [
-    "add.fact",
-    "div.fact",
-    "geo.rect_sides",
-    "test.equal"
-   ],
-   "components": [
-    "add.fact",
-    "div.fact",
-    "geo.rect_sides",
-    "test.equal"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "add.decide_carry",
-     "fac.one",
-     "pv.compose",
-     "pv.ones",
-     "pv.split",
-     "pv.tens"
-    ],
-    [
-     "add.digit_on",
-     "fac.recall_pair",
-     "geo.is_square",
-     "geo.side_count",
-     "mul.fact",
-     "rel.square_perimeter"
-    ],
-    [
-     "add.decide_carry",
-     "fac.recall_pair",
-     "geo.is_square",
-     "geo.side_count",
-     "mul.fact",
-     "pv.compose",
-     "pv.split",
-     "rel.square_perimeter"
-    ],
-    [
-     "add.decide_carry",
-     "div.decide_divide",
-     "div.qdigit",
-     "fac.decide_go_on",
-     "fac.pick_side",
-     "mul.fact",
-     "mul.one",
-     "pv.compose",
-     "pv.count_units",
-     "pv.ones",
-     "pv.split",
-     "pv.tens",
-     "sub.fact",
-     "sub.self",
-     "test.zero"
-    ]
-   ],
-   "families": [
-    "other_rectangle"
-   ]
-  },
-  {
-   "id": "equiv_numerator",
-   "title": "Equivalent fractions",
-   "newUnit": "equiv_numerator",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "mul.one"
-   ],
-   "components": [
-    "div.fact",
-    "mul.one"
-   ],
-   "status": "provisional",
-   "families": [
-    "equiv_denominator",
-    "equiv_numerator"
    ]
   },
   {
@@ -4182,6 +3619,54 @@
    ]
   },
   {
+   "id": "round_cards",
+   "title": "Rounding with cards",
+   "newUnit": "round_cards",
+   "composite": true,
+   "prereqs": [
+    "card.decide_fits_high",
+    "card.decide_fits_low",
+    "card.decide_high_binds",
+    "card.decide_low_binds",
+    "card.put",
+    "cmp.digits",
+    "cnt.prev",
+    "pv.add_ten",
+    "pv.all_zero",
+    "pv.combine",
+    "pv.compose",
+    "pv.half_unit",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend"
+   ],
+   "components": [
+    "card.decide_fits_high",
+    "card.decide_fits_low",
+    "card.decide_high_binds",
+    "card.decide_low_binds",
+    "card.put",
+    "cmp.digits",
+    "cnt.prev",
+    "pv.add_ten",
+    "pv.all_zero",
+    "pv.combine",
+    "pv.compose",
+    "pv.half_unit",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend"
+   ],
+   "status": "provisional",
+   "families": [
+    "round_cards"
+   ]
+  },
+  {
    "id": "estimate_total",
    "title": "Estimating a total",
    "newUnit": "estimate_total",
@@ -4189,77 +3674,69 @@
    "prereqs": [
     "add.decide_carry",
     "add.fact",
+    "cmp.whole",
     "pv.all_zero",
+    "pv.combine",
     "pv.compose",
+    "pv.half_unit",
     "pv.ones",
     "pv.split",
     "pv.tens",
     "pv.zero_out",
-    "rel.join"
+    "rel.join",
+    "rnd.decide_down_half"
    ],
    "components": [
     "add.decide_carry",
     "add.fact",
+    "cmp.whole",
     "pv.all_zero",
+    "pv.combine",
     "pv.compose",
+    "pv.half_unit",
     "pv.ones",
     "pv.split",
     "pv.tens",
     "pv.zero_out",
-    "rel.join"
+    "rel.join",
+    "rnd.decide_down_half"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "pv.digit_up",
-     "rnd.decide_down"
-    ],
-    [
-     "cmp.whole",
-     "pv.combine",
-     "pv.half_unit",
-     "rnd.decide_down_half"
-    ]
-   ],
    "families": [
     "estimate_total"
    ]
   },
   {
-   "id": "round",
-   "title": "Rounding",
-   "newUnit": "rnd.decide_down",
-   "composite": false,
-   "prereqs": [
-    "pv.compose",
-    "pv.split",
-    "pv.zero_out"
-   ],
-   "components": [
-    "pv.compose",
-    "pv.split",
-    "pv.zero_out"
-   ],
-   "status": "provisional",
-   "families": [
-    "round"
-   ]
-  },
-  {
    "id": "round_test",
    "title": "Checking a rounding",
-   "newUnit": "rnd.decide_down",
-   "composite": false,
+   "newUnit": "round_test",
+   "composite": true,
    "prereqs": [
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "cmp.whole",
+    "pv.combine",
     "pv.compose",
+    "pv.count_places",
+    "pv.half_unit",
     "pv.split",
     "pv.zero_out",
+    "rnd.decide_down_half",
     "test.equal"
    ],
    "components": [
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "cmp.whole",
+    "pv.combine",
     "pv.compose",
+    "pv.count_places",
+    "pv.half_unit",
     "pv.split",
     "pv.zero_out",
+    "rnd.decide_down_half",
     "test.equal"
    ],
    "status": "provisional",
@@ -4343,6 +3820,42 @@
    "status": "provisional",
    "families": [
     "from_words"
+   ]
+  },
+  {
+   "id": "other_rectangle",
+   "title": "Same area, other rectangle",
+   "newUnit": "other_rectangle",
+   "composite": true,
+   "prereqs": [
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "div.fact",
+    "fac.one",
+    "geo.rect_sides",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "test.equal"
+   ],
+   "components": [
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "div.fact",
+    "fac.one",
+    "geo.rect_sides",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "test.equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "other_rectangle"
    ]
   },
   {
@@ -4465,74 +3978,6 @@
    "status": "provisional",
    "families": [
     "frac_sum_test"
-   ]
-  },
-  {
-   "id": "mixed_missing",
-   "title": "Missing mixed number",
-   "newUnit": "mix.decide_no_trade",
-   "composite": false,
-   "prereqs": [
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "rel.missing_part",
-    "sub.fact"
-   ],
-   "components": [
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "rel.missing_part",
-    "sub.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "mixed_missing"
-   ]
-  },
-  {
-   "id": "mixed_sub",
-   "title": "Subtracting mixed numbers",
-   "newUnit": "mix.decide_no_trade",
-   "composite": false,
-   "prereqs": [
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "sub.fact"
-   ],
-   "components": [
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "sub.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "mixed_sub"
-   ]
-  },
-  {
-   "id": "mixed_sum_test",
-   "title": "Checking a mixed sum",
-   "newUnit": "frac.whole_as",
-   "composite": false,
-   "prereqs": [
-    "add.fact",
-    "frac.decide_same",
-    "frac.unit_count",
-    "test.equal"
-   ],
-   "components": [
-    "add.fact",
-    "frac.decide_same",
-    "frac.unit_count",
-    "test.equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "mixed_sum_test"
    ]
   },
   {
@@ -4678,42 +4123,29 @@
    ]
   },
   {
-   "id": "mixed_missing_eq",
-   "title": "Missing addend with mixed numbers",
-   "newUnit": "mixed_missing_eq",
+   "id": "mixed_sum_test",
+   "title": "Checking a mixed sum",
+   "newUnit": "mixed_sum_test",
    "composite": true,
    "prereqs": [
     "add.fact",
     "frac.decide_same",
-    "frac.of_parts",
     "frac.unit_count",
     "frac.whole_as",
-    "rel.equation_addend",
-    "sub.fact"
+    "mul.fact",
+    "test.equal"
    ],
    "components": [
     "add.fact",
     "frac.decide_same",
-    "frac.of_parts",
     "frac.unit_count",
     "frac.whole_as",
-    "rel.equation_addend",
-    "sub.fact"
+    "mul.fact",
+    "test.equal"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "mix.decide_keep",
-     "mul.fact"
-    ],
-    [
-     "cnt.prev",
-     "mix.decide_no_trade",
-     "sub.self"
-    ]
-   ],
    "families": [
-    "mixed_missing_eq"
+    "mixed_sum_test"
    ]
   },
   {
@@ -4795,36 +4227,13 @@
    ]
   },
   {
-   "id": "mixed_add",
-   "title": "mixed_add",
-   "newUnit": "mixed_add",
+   "id": "mixed_add_story",
+   "title": "mixed_add_story",
+   "newUnit": "mixed_add_story",
    "composite": true,
    "prereqs": [
     "add.fact",
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "mix.decide_keep"
-   ],
-   "components": [
-    "add.fact",
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "mix.decide_keep"
-   ],
-   "status": "provisional",
-   "families": [
-    "mixed_add"
-   ]
-  },
-  {
-   "id": "mixed_add_story",
-   "title": "mixed_add_story",
-   "newUnit": "cnt.next",
-   "composite": false,
-   "prereqs": [
-    "add.fact",
+    "cnt.next",
     "frac.decide_same",
     "frac.of_parts",
     "frac.unit_count",
@@ -4834,6 +4243,7 @@
    ],
    "components": [
     "add.fact",
+    "cnt.next",
     "frac.decide_same",
     "frac.of_parts",
     "frac.unit_count",
@@ -4844,36 +4254,6 @@
    "status": "provisional",
    "families": [
     "mixed_add_story"
-   ]
-  },
-  {
-   "id": "mixed_add_sub",
-   "title": "Adding and subtracting mixed numbers",
-   "newUnit": "mix.decide_no_trade",
-   "composite": false,
-   "prereqs": [
-    "add.fact",
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "mix.decide_keep",
-    "rel.join",
-    "rel.take_away",
-    "sub.fact"
-   ],
-   "components": [
-    "add.fact",
-    "frac.decide_same",
-    "frac.of_parts",
-    "frac.unit_count",
-    "mix.decide_keep",
-    "rel.join",
-    "rel.take_away",
-    "sub.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "mixed_add_sub"
    ]
   },
   {
@@ -4962,6 +4342,96 @@
    "status": "provisional",
    "families": [
     "whole_times_mixed"
+   ]
+  },
+  {
+   "id": "mixed_add_sub",
+   "title": "Adding and subtracting mixed numbers",
+   "newUnit": "mixed_add_sub",
+   "composite": true,
+   "prereqs": [
+    "add.fact",
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mix.decide_keep",
+    "mix.decide_no_trade",
+    "rel.join",
+    "rel.take_away",
+    "sub.fact"
+   ],
+   "components": [
+    "add.fact",
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mix.decide_keep",
+    "mix.decide_no_trade",
+    "rel.join",
+    "rel.take_away",
+    "sub.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "mixed_add_sub"
+   ]
+  },
+  {
+   "id": "mixed_missing_eq",
+   "title": "Missing addend with mixed numbers",
+   "newUnit": "mixed_missing_eq",
+   "composite": true,
+   "prereqs": [
+    "add.fact",
+    "cnt.prev",
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "frac.whole_as",
+    "mix.decide_no_trade",
+    "rel.equation_addend",
+    "sub.fact",
+    "sub.self"
+   ],
+   "components": [
+    "add.fact",
+    "cnt.prev",
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "frac.whole_as",
+    "mix.decide_no_trade",
+    "rel.equation_addend",
+    "sub.fact",
+    "sub.self"
+   ],
+   "status": "provisional",
+   "families": [
+    "mixed_missing_eq"
+   ]
+  },
+  {
+   "id": "mixed_sub",
+   "title": "Subtracting mixed numbers",
+   "newUnit": "mixed_sub",
+   "composite": true,
+   "prereqs": [
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mix.decide_no_trade",
+    "sub.fact"
+   ],
+   "components": [
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mix.decide_no_trade",
+    "sub.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "mixed_sub"
    ]
   },
   {
@@ -5060,54 +4530,6 @@
    "status": "provisional",
    "families": [
     "order_units"
-   ]
-  },
-  {
-   "id": "round_cards",
-   "title": "Rounding with cards",
-   "newUnit": "round_cards",
-   "composite": true,
-   "prereqs": [
-    "card.decide_fits_high",
-    "card.decide_fits_low",
-    "card.decide_high_binds",
-    "card.decide_low_binds",
-    "card.put",
-    "cmp.digits",
-    "cnt.prev",
-    "pv.add_ten",
-    "pv.all_zero",
-    "pv.combine",
-    "pv.compose",
-    "pv.half_unit",
-    "pv.split",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend"
-   ],
-   "components": [
-    "card.decide_fits_high",
-    "card.decide_fits_low",
-    "card.decide_high_binds",
-    "card.decide_low_binds",
-    "card.put",
-    "cmp.digits",
-    "cnt.prev",
-    "pv.add_ten",
-    "pv.all_zero",
-    "pv.combine",
-    "pv.compose",
-    "pv.half_unit",
-    "pv.split",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend"
-   ],
-   "status": "provisional",
-   "families": [
-    "round_cards"
    ]
   },
   {
@@ -5560,6 +4982,143 @@
    ]
   },
   {
+   "id": "between_test",
+   "title": "Between mixed numbers",
+   "newUnit": "between_test",
+   "composite": true,
+   "prereqs": [
+    "cmp.whole",
+    "equiv_numerator",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "logic.and",
+    "mix.decide_wholes_differ",
+    "test.is_less"
+   ],
+   "components": [
+    "cmp.whole",
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "logic.and",
+    "mix.decide_wholes_differ",
+    "mul.one",
+    "test.is_less"
+   ],
+   "status": "provisional",
+   "families": [
+    "between_test"
+   ]
+  },
+  {
+   "id": "equiv_test_model",
+   "title": "Checking a fraction model",
+   "newUnit": "equiv_test_model",
+   "composite": true,
+   "prereqs": [
+    "cnt.parts",
+    "cnt.shaded",
+    "equiv_numerator",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "test.is_equal"
+   ],
+   "components": [
+    "cnt.parts",
+    "cnt.shaded",
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.one",
+    "test.is_equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "equiv_test_model"
+   ]
+  },
+  {
+   "id": "frac_compare_model",
+   "title": "Comparing fraction models",
+   "newUnit": "frac_compare_model",
+   "composite": true,
+   "prereqs": [
+    "cnt.parts",
+    "cnt.shaded",
+    "equiv_numerator",
+    "frac.cmp_like",
+    "frac.decide_same"
+   ],
+   "components": [
+    "cnt.parts",
+    "cnt.shaded",
+    "div.fact",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "mul.one"
+   ],
+   "status": "provisional",
+   "families": [
+    "frac_compare_model"
+   ]
+  },
+  {
+   "id": "order_whole",
+   "title": "Ordering whole numbers",
+   "newUnit": "order_whole",
+   "composite": true,
+   "prereqs": [
+    "compare_whole",
+    "ins.decide_here",
+    "ord.place"
+   ],
+   "components": [
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "cmp.whole",
+    "ins.decide_here",
+    "ord.place",
+    "pv.count_places",
+    "pv.split"
+   ],
+   "status": "provisional",
+   "families": [
+    "order_whole"
+   ]
+  },
+  {
+   "id": "round",
+   "title": "Rounding",
+   "newUnit": "round",
+   "composite": true,
+   "prereqs": [
+    "compare_whole",
+    "pv.combine",
+    "pv.compose",
+    "pv.half_unit",
+    "pv.zero_out",
+    "rnd.decide_down_half"
+   ],
+   "components": [
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "cmp.whole",
+    "pv.combine",
+    "pv.compose",
+    "pv.count_places",
+    "pv.half_unit",
+    "pv.split",
+    "pv.zero_out",
+    "rnd.decide_down_half"
+   ],
+   "status": "provisional",
+   "families": [
+    "round"
+   ]
+  },
+  {
    "id": "order_lengths",
    "title": "order_lengths",
    "newUnit": "order_lengths",
@@ -5713,17 +5272,31 @@
   {
    "id": "mul_then_add",
    "title": "Total cost",
-   "newUnit": "rel.same_count",
-   "composite": false,
+   "newUnit": "mul_then_add",
+   "composite": true,
    "prereqs": [
+    "add.decide_carry",
     "add.fact",
-    "mul_tens_by_ones"
+    "mul_tens_by_ones",
+    "pv.all_zero",
+    "pv.compose",
+    "pv.ones",
+    "pv.tens",
+    "rel.equal_groups_total",
+    "rel.join"
    ],
    "components": [
+    "add.decide_carry",
     "add.fact",
     "mul.fact",
+    "pv.all_zero",
+    "pv.compose",
+    "pv.ones",
     "pv.split",
-    "pv.term_tens"
+    "pv.tens",
+    "pv.term_tens",
+    "rel.equal_groups_total",
+    "rel.join"
    ],
    "status": "provisional",
    "families": [
@@ -5753,15 +5326,17 @@
   {
    "id": "th_expr_model",
    "title": "Tenths and hundredths models",
-   "newUnit": "pv.times10",
-   "composite": false,
+   "newUnit": "th_expr_model",
+   "composite": true,
    "prereqs": [
     "dec.read_model",
     "th_expr"
    ],
    "components": [
     "dec.read_model",
-    "frac.decide_same"
+    "frac.decide_same",
+    "pv.div10",
+    "pv.times_pow10"
    ],
    "status": "provisional",
    "families": [
@@ -5824,38 +5399,6 @@
    ]
   },
   {
-   "id": "equiv_test_model",
-   "title": "Checking a fraction model",
-   "newUnit": "equiv_test_model",
-   "composite": true,
-   "prereqs": [
-    "cnt.parts",
-    "cnt.shaded",
-    "equiv_test"
-   ],
-   "components": [
-    "cnt.parts",
-    "cnt.shaded",
-    "div.fact",
-    "mul.fact",
-    "test.is_equal"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "frac.cmp_like",
-     "frac.decide_same"
-    ],
-    [
-     "frac.decide_num_same",
-     "frac.via_numerators"
-    ]
-   ],
-   "families": [
-    "equiv_test_model"
-   ]
-  },
-  {
    "id": "expanded_words_test",
    "title": "Expanded form and words",
    "newUnit": "expanded_words_test",
@@ -5908,11 +5451,55 @@
    ]
   },
   {
+   "id": "mixed_add",
+   "title": "mixed_add",
+   "newUnit": "mixed_add",
+   "composite": true,
+   "prereqs": [
+    "frac_add_like",
+    "mix.decide_keep"
+   ],
+   "components": [
+    "add.fact",
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mix.decide_keep"
+   ],
+   "status": "provisional",
+   "families": [
+    "mixed_add"
+   ]
+  },
+  {
+   "id": "order_fractions",
+   "title": "order_fractions",
+   "newUnit": "order_fractions",
+   "composite": true,
+   "prereqs": [
+    "frac_compare_half",
+    "ins.decide_here",
+    "ord.place"
+   ],
+   "components": [
+    "cmp.whole",
+    "frac.via_benchmark",
+    "ins.decide_here",
+    "mul.double",
+    "ord.place"
+   ],
+   "status": "provisional",
+   "families": [
+    "order_fractions"
+   ]
+  },
+  {
    "id": "larger_perimeter",
    "title": "Which perimeter is larger",
-   "newUnit": "add.digit_on",
-   "composite": false,
+   "newUnit": "larger_perimeter",
+   "composite": true,
    "prereqs": [
+    "add.digit_on",
     "add.fact",
     "cmp.whole",
     "geo.rect_sides",
@@ -5925,6 +5512,7 @@
     "side_from_area"
    ],
    "components": [
+    "add.digit_on",
     "add.fact",
     "cmp.whole",
     "div.fact",
@@ -5941,18 +5529,31 @@
    "families": [
     "larger_perimeter"
    ]
+  },
+  {
+   "id": "mixed_missing",
+   "title": "Missing mixed number",
+   "newUnit": "mixed_missing",
+   "composite": true,
+   "prereqs": [
+    "mixed_sub",
+    "rel.missing_part"
+   ],
+   "components": [
+    "frac.decide_same",
+    "frac.of_parts",
+    "frac.unit_count",
+    "mix.decide_no_trade",
+    "rel.missing_part",
+    "sub.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "mixed_missing"
+   ]
   }
  ],
  "notes": [
-  "family between_test: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family equiv_test: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family equiv_test_model: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family estimate_total: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family frac_compare_model: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family frac_compare_test: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family mixed_missing_eq: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family order_fractions: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family order_whole: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family other_rectangle: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)"
+  "methods not taught (another method of every problem that uses them needs fewer units; note 144): cnt.choose, cnt.decide_keep, div.one, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_gap, frac.via_numerators, geo.is_square, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.digit_up, pv.tens_count, pv.tenths_of, pv.times10, rel.same_count, rnd.decide_down"
  ]
 }

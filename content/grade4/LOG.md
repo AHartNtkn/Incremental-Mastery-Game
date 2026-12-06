@@ -1328,9 +1328,11 @@ failed the translation on one high finding and three medium ones.
       `sub.fact`. An equation for a missing factor or part is one step in
       either form (`eq.write_quotient`, `eq.write_difference` accept both).
     - *No stated-method gates.* The 28 `@stated` realizations are removed:
-      the stated method could not be checked at the end state. Families
-      whose methods share too little ship with alternatives (`anyOf`,
-      note 144). The `@gate` realization of mixed_sum_test with no whole
+      the stated method could not be checked at the end state. Each
+      method of a problem is its own skill, and the bag keeps the methods
+      that let every problem be solved with the fewest units, then steps
+      (`dag.py` `choose_methods`, note 144); 19 units only other methods
+      use are not skills. The `@gate` realization of mixed_sum_test with no whole
       is removed: it was frac_sum_test.
     - *What crosses to the problem side.* A written anchor's family no
       longer carries `theta` (the bank's input tuples) in `families.json`.

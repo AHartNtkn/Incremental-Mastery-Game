@@ -70,23 +70,28 @@ class Build(unittest.TestCase):
         n = {x["id"]: x for x in d["nodes"]}
         self.assertEqual(n["F"]["defined_by"], ["pab"])                 # least by constructor count (C2)
 
-    def test_methods_that_share_too_little_are_alternatives(self):
-        # each method has two steps the other lacks: they are not prerequisites (not on every route), the node
-        # lists each method's own parts as an alternative and teaches only the combination (note 144)
-        d = self.build({"q": item("F", *TWO), "p": item("G", AB)})
-        F = {x["id"]: x for x in d["nodes"]}["F"]
-        self.assertEqual(F["prereqs"], [])
-        self.assertEqual(F["anyOf"], [["a", "c"], ["d", "e"]])
-        self.assertTrue(F["composite"])
-        units = [x["newUnit"] for x in d["nodes"]]
-        self.assertEqual(len(units), len(set(units)))
+    def test_one_method_per_problem(self):
+        # a problem with two methods: each is its own way of doing it, and the bag keeps the one whose units the
+        # other problems already need (fewest units); the other method's units are not skills (note 144)
+        d = self.build({"q": item("F", *TWO), "p": item("G", AB), "pc": item("step:c", [st("c1", "c", ["given:x"], "decision")])})
+        n = {x["id"]: x for x in d["nodes"]}
+        self.assertNotIn("anyOf", n["F"])
+        self.assertEqual(n["F"]["prereqs"], ["a", "c"])     # the method needing c alone beside a, not d and e
+        self.assertNotIn("d", n)
+        self.assertNotIn("e", n)
 
-    def test_alternative_realization(self):
-        # a realization one method can ship is preferred to one that needs alternatives (note 144)
-        d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})
-        F = {x["id"]: x for x in d["nodes"]}["F"]
-        self.assertEqual(F["defined_by"], ["q2"])
-        self.assertNotIn("anyOf", F)
+    def test_fewest_units_then_fewest_steps(self):
+        # neither method's units are needed elsewhere: both add two; the shorter route wins the tie on units
+        longer = [st("d1", "d", ["given:x"]), st("e1", "e", ["product:d1"]), st("e2", "e", ["product:e1"])]
+        items, kept, dropped = dag.choose_methods({"q": item("F", TWO[0], longer)},
+                                                  {k: k for k in "abcde"}, P.BASE)
+        self.assertEqual(kept, {"a", "c"})
+        self.assertEqual(dropped, {"d", "e"})
+        self.assertEqual(len(items["q"]["methods"]), 1)
+
+    def test_tie_is_refused(self):
+        with self.assertRaises(dag.DagError):
+            dag.choose_methods({"q": item("F", *TWO)}, {k: k for k in "abcde"}, P.BASE)
 
     def test_step_node_provides_every_form(self):
         # a step node is called wherever its step runs, in any arity (pv.compose takes one input per digit)
