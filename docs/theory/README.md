@@ -143,7 +143,7 @@ The research program on how content work is coordinated across Claude threads (n
 
 ## Numbers not in this folder
 
-Every number from 01 to 141 is either a note above, an ask or answer in
+Every number below the next free one is either a note above, an ask or answer in
 [`archive/`](archive/), or one of these, deleted when its question was
 withdrawn or its content superseded (git keeps the text: `git show
 <commit>^:<path>`). None holds an answer still in force.
