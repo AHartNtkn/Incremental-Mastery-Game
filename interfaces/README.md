@@ -2,7 +2,7 @@
 
 ## Philosophy: interfaces
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; the library paragraphs on 2026-12-06. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **The interfaces.** Separately, every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
 
@@ -10,7 +10,13 @@
 
 **No textbook questions.** We don't make textbook-style questions at all: no prompt with a blank to fill, no answer to type or pick from a list. Every problem is something the player builds or carries out with the pieces on the screen, and the end state they reach is their answer. Multiple choice is one thing this rules out, not the only one. A problem may offer pieces it doesn't need, as long as the set stays reasonable.
 
-**One kit for everything.** Every skill and every puzzle is built from the same library of drag components. A component looks and behaves the same everywhere it appears, so what a player learns about it in one skill carries over to every other.
+**One kit for everything.** The interfaces are one library of reusable declarative-dragging components, and every lesson, practice problem, test, worked example and puzzle is put together from it. Nothing gets an interface of its own outside the library. A component looks and behaves the same everywhere it appears, so what a player learns about it in one skill carries over to every other.
+
+**A skill's component goes wherever the skill goes.** Each skill has its component in the library, and what that component is follows from the skill's own definition. When one skill's work calls another, the called skill's component sits inside the calling skill's interface, and the player does that step with it there just as in its own lessons. One framework makes components fit inside each other, so a new skill's interface is assembled from components that already exist instead of being designed anew each time.
+
+**Components work on any values.** A component carries out its skill on whatever values the problem and the player give it, judged by the skill's own rule, never by a stored solution. That is what lets one component pose fresh problems, accept every valid route, and sit inside another skill or a puzzle.
+
+**The library is its own structure.** The skill graph and the component library are separate, linked skill by skill. A subject isn't finished until every one of its skills has its component in the library.
 
 **Hands, not reading.** Every step is a move on the screen, and the state of the pieces shows what happened. Text explains only what the pieces can't.
 

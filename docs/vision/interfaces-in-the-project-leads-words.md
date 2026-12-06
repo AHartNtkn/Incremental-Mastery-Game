@@ -250,6 +250,21 @@ A puzzle needs the components to run a skill on whatever values the
 player makes. A component that can only replay a stored problem cannot
 host a puzzle, which is a second proof that items must not be replays.
 
+On the library, 2026-12-06 (project chat and thread):
+
+> On a related note, the structure of the project at least as I've
+> described it previously, was that you are supposed to make a library of
+> reusable components, and the puzzles and the skills use those reusable
+> components. Were those reusable components, was that library actually
+> developed for 4th grade? (2026-12-06 23:12)
+
+> "a puzzle needs no component the skills don't already have." that's not
+> necessarily the case. A puzzle should never have anything that would be
+> a true skill, but it could have connective tissue or decorations that
+> don't appear in skills, required to make a larger puzzle. I don't want to
+> ban the addition of non-skill components that may aid constructing
+> problems. (2026-12-06 23:24)
+
 ## 9. The common-sense test
 
 > There definitely does need to be a kind of common sense step for the
