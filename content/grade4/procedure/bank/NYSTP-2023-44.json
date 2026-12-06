@@ -37,7 +37,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -108,216 +108,19 @@
     },
     {
      "id": "s7",
-     "rule": "meth.subtract",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "−",
-     "reason": "subtract: 16 − 9",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
       "step:s6#0",
       "step:s6#1"
      ],
      "result": 7,
-     "reason": "16 − 9",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "mix.decide_keep",
-     "inputs": [
-      "step:s8",
-      "given:a_d"
-     ],
-     "result": "make a whole",
-     "reason": "7 parts are at least 4: they make wholes",
-     "kind": "decision",
-     "options": [
-      "make a whole",
-      "keep the fraction"
-     ],
-     "feature": "the parts make at least one whole"
-    },
-    {
-     "id": "s10",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s8",
-      "given:a_d"
-     ],
-     "result": 1,
-     "reason": "how many 4s fit in 7? 1",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "mul.one",
-     "inputs": [
-      "given:a_d",
-      "step:s10"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4: that is what is used"
-    },
-    {
-     "id": "s12",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s8",
-      "step:s11"
-     ],
-     "result": 3,
-     "reason": "7 − 4"
-    },
-    {
-     "id": "s13",
-     "rule": "frac.of_parts",
-     "inputs": [
-      "step:s12",
-      "given:a_d"
-     ],
-     "result": [
-      3,
-      4
-     ],
-     "reason": "the 3 parts over, of size 1/4, are 3/4"
-    },
-    {
-     "id": "s14",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s10",
-      "step:s13"
-     ],
-     "result": [
-      1,
-      [
-       3,
-       4
-      ]
-     ],
-     "reason": "1 3/4"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 16 and 9 by +",
-   "answer": "step:s14",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:a_n",
-      "given:a_d"
-     ],
-     "result": 1,
-     "reason": "1/4 is 1 part of size 1/4"
-    },
-    {
-     "id": "s2",
-     "rule": "rel.equal_groups_total",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
-     ],
-     "result": [
-      9,
-      1
-     ],
-     "reason": "equal groups, 9 and 1, and the total is wanted: it is the product of the two (9 × 1/4)"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s2#0",
-      "step:s2#1"
-     ],
-     "result": 9,
-     "reason": "9 × 1 is 9"
-    },
-    {
-     "id": "s4",
-     "rule": "frac.whole_as",
-     "inputs": [
-      "given:a_d"
-     ],
-     "result": 4,
-     "reason": "a whole is 4/4"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:whole",
-      "step:s4"
-     ],
-     "result": 16,
-     "reason": "4 × 4"
-    },
-    {
-     "id": "s6",
-     "rule": "rel.take_away",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s5",
-      "step:s3"
-     ],
-     "result": [
-      16,
-      9
-     ],
-     "reason": "9 taken from 16: what is left is the other part of 16"
-    },
-    {
-     "id": "s7",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 9 + ? = 16",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+     "reason": "16 − 9"
     },
     {
      "id": "s8",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "step:s6#1",
-      "step:s6#0"
-     ],
-     "result": 7,
-     "reason": "9 + what is 16? 7",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "given:a_d"
      ],
      "result": "make a whole",
@@ -330,43 +133,43 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "given:a_d"
      ],
      "result": 1,
      "reason": "how many 4s fit in 7? 1",
      "after": [
-      "step:s9"
+      "step:s8"
      ]
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "mul.one",
      "inputs": [
       "given:a_d",
-      "step:s10"
+      "step:s9"
      ],
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "step:s11"
+      "step:s7",
+      "step:s10"
      ],
      "result": 3,
      "reason": "7 − 4"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s12",
+      "step:s11",
       "given:a_d"
      ],
      "result": [
@@ -376,11 +179,11 @@
      "reason": "the 3 parts over, of size 1/4, are 3/4"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "ans.state",
      "inputs": [
-      "step:s10",
-      "step:s13"
+      "step:s9",
+      "step:s12"
      ],
      "result": [
       1,

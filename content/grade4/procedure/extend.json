@@ -1,40 +1,5 @@
 [
  {
-  "id": "W-area_perimeter-gate",
-  "family": "area_perimeter",
-  "type": "@gate",
-  "params": {},
-  "givens": {
-   "l": 7,
-   "w": 3
-  },
-  "why": "a gate realization: one new unit over the area and perimeter skills"
- },
- {
-  "id": "W-between_test-gate",
-  "family": "between_test",
-  "type": "@gate",
-  "params": {},
-  "givens": {
-   "lo": [
-    1,
-    1,
-    4
-   ],
-   "mid": [
-    2,
-    3,
-    8
-   ],
-   "hi": [
-    2,
-    1,
-    2
-   ]
-  },
-  "why": "a gate realization of the between test"
- },
- {
   "id": "W-closest_left-cmp.decide_more_places",
   "family": "closest_left",
   "type": "cmp.decide_more_places",
@@ -51,44 +16,6 @@
    ]
   },
   "why": "a candidate has more places than the amount left"
- },
- {
-  "id": "W-dec_compare-gate",
-  "family": "dec_compare",
-  "type": "@gate",
-  "params": {},
-  "givens": {
-   "x": "6.08",
-   "y": "6.8"
-  },
-  "why": "a gate realization of comparing decimals"
- },
- {
-  "id": "W-equiv_denominator-gate",
-  "family": "equiv_denominator",
-  "type": "@gate",
-  "params": {},
-  "givens": {
-   "a_n": 2,
-   "a_d": 5,
-   "c_n": 6
-  },
-  "why": "a gate realization of an equivalent fraction's denominator"
- },
- {
-  "id": "W-equiv_test-gate",
-  "family": "equiv_test",
-  "type": "@gate",
-  "params": {
-   "over1": true
-  },
-  "givens": {
-   "a_n": 7,
-   "a_d": 4,
-   "c_n": 14,
-   "c_d": 10
-  },
-  "why": "a gate realization of the equivalence test above 1"
  },
  {
   "id": "W-factor_test-test.ends_0_or_5",
@@ -120,39 +47,6 @@
    "n": 70
   },
   "why": "rows of chairs: 5 is tested by the last digit"
- },
- {
-  "id": "W-frac_plot-gate",
-  "family": "frac_plot",
-  "type": "@gate",
-  "params": {
-   "d": 2
-  },
-  "givens": {
-   "n": 3,
-   "d": 2,
-   "line": {
-    "intervals": 2
-   }
-  },
-  "why": "a gate realization: halves on a line cut in halves"
- },
- {
-  "id": "W-mixed_sum_test-gate",
-  "family": "mixed_sum_test",
-  "type": "@gate",
-  "params": {},
-  "givens": {
-   "wholes": 0,
-   "nums": [
-    2,
-    3
-   ],
-   "d": 6,
-   "t_w": 0,
-   "t_n": 5
-  },
-  "why": "a gate realization of the mixed sum test"
  },
  {
   "id": "W-multiple_with_factor_test-test.ends_0_or_5",
@@ -219,6 +113,95 @@
   "why": "the least number from the cards, the smallest is too small"
  },
  {
+  "id": "W-area_perimeter-gate",
+  "family": "area_perimeter",
+  "type": "@gate",
+  "params": {},
+  "givens": {
+   "l": 7,
+   "w": 3
+  },
+  "why": "a gate realization: one new unit over the area and perimeter skills"
+ },
+ {
+  "id": "W-between_test-gate",
+  "family": "between_test",
+  "type": "@gate",
+  "params": {},
+  "givens": {
+   "lo": [
+    1,
+    1,
+    4
+   ],
+   "mid": [
+    2,
+    3,
+    8
+   ],
+   "hi": [
+    2,
+    1,
+    2
+   ]
+  },
+  "why": "a gate realization of the between test"
+ },
+ {
+  "id": "W-dec_compare-gate",
+  "family": "dec_compare",
+  "type": "@gate",
+  "params": {},
+  "givens": {
+   "x": "6.08",
+   "y": "6.8"
+  },
+  "why": "a gate realization of comparing decimals"
+ },
+ {
+  "id": "W-equiv_denominator-gate",
+  "family": "equiv_denominator",
+  "type": "@gate",
+  "params": {},
+  "givens": {
+   "a_n": 2,
+   "a_d": 5,
+   "c_n": 6
+  },
+  "why": "a gate realization of an equivalent fraction's denominator"
+ },
+ {
+  "id": "W-equiv_test-gate",
+  "family": "equiv_test",
+  "type": "@gate",
+  "params": {
+   "over1": true
+  },
+  "givens": {
+   "a_n": 7,
+   "a_d": 4,
+   "c_n": 14,
+   "c_d": 10
+  },
+  "why": "a gate realization of the equivalence test above 1"
+ },
+ {
+  "id": "W-frac_plot-gate",
+  "family": "frac_plot",
+  "type": "@gate",
+  "params": {
+   "d": 2
+  },
+  "givens": {
+   "n": 3,
+   "d": 2,
+   "line": {
+    "intervals": 2
+   }
+  },
+  "why": "a gate realization: halves on a line cut in halves"
+ },
+ {
   "id": "W-scale_read-gate",
   "family": "scale_read",
   "type": "@gate",
@@ -231,610 +214,6 @@
    "label": 10
   },
   "why": "a gate realization of reading a scale one interval up"
- },
- {
-  "id": "W-stated-angle_equation",
-  "family": "angle_equation",
-  "type": "@stated",
-  "plan": [
-   [
-    "equation_form#0",
-    "part + ? = whole"
-   ]
-  ],
-  "method": "taught: the equation by part + ? = whole",
-  "params": {},
-  "givens": {
-   "whole": 150,
-   "known": [
-    64
-   ],
-   "letter": "x"
-  },
-  "why": "the equation stated as part + ? = whole"
- },
- {
-  "id": "W-stated-angle_equation_solve",
-  "family": "angle_equation_solve",
-  "type": "@stated",
-  "plan": [
-   [
-    "equation_form#0",
-    "part + ? = whole"
-   ]
-  ],
-  "method": "taught: the equation by part + ? = whole",
-  "params": {},
-  "givens": {
-   "whole": 110,
-   "known": [
-    45
-   ],
-   "letter": "x"
-  },
-  "why": "the equation stated as part + ? = whole"
- },
- {
-  "id": "W-stated-angle_equation_straight",
-  "family": "angle_equation_straight",
-  "type": "@stated",
-  "plan": [
-   [
-    "equation_form#0",
-    "part + ? = whole"
-   ]
-  ],
-  "method": "taught: the equation by part + ? = whole",
-  "params": {},
-  "givens": {
-   "known": [
-    124
-   ],
-   "letter": "?"
-  },
-  "why": "the equation stated as part + ? = whole"
- },
- {
-  "id": "W-stated-between_units",
-  "family": "between_units",
-  "type": "@stated",
-  "plan": [
-   [
-    "range#0",
-    "count one past the bound"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "q": 3,
-   "low": 2800
-  },
-  "why": "counted one past the bound"
- },
- {
-  "id": "W-stated-dec_between",
-  "family": "dec_between",
-  "type": "@stated",
-  "plan": [
-   [
-    "range#0",
-    "count one past the bound"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "x": "0.25",
-   "y": "0.71"
-  },
-  "why": "counted one past the bound"
- },
- {
-  "id": "W-stated-dec_less_model",
-  "family": "dec_less_model",
-  "type": "@stated",
-  "plan": [
-   [
-    "range#0",
-    "count one past the bound"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "model": [
-    100,
-    30
-   ]
-  },
-  "why": "counted one past the bound"
- },
- {
-  "id": "W-stated-equation_div",
-  "family": "equation_div",
-  "type": "@stated",
-  "plan": [
-   [
-    "equation_form/step:s1#0",
-    "factor × ? = total"
-   ],
-   [
-    "given:story#0/0#0",
-    "÷"
-   ]
-  ],
-  "method": "taught: the equation by factor × ? = total",
-  "params": {},
-  "givens": {
-   "total": 28,
-   "each": 4,
-   "letter": "b"
-  },
-  "why": "the equation stated as factor × ? = total"
- },
- {
-  "id": "W-stated-equations_mul_div",
-  "family": "equations_mul_div",
-  "type": "@stated",
-  "plan": [
-   [
-    "equation_form/step:s4#0",
-    "factor × ? = total"
-   ]
-  ],
-  "method": "taught: the equation by factor × ? = total",
-  "params": {},
-  "givens": {
-   "a": 4,
-   "b": 7,
-   "c": 7,
-   "letter": "c"
-  },
-  "why": "the equation stated as factor × ? = total"
- },
- {
-  "id": "W-stated-equiv_numerator_model",
-  "family": "equiv_numerator_model",
-  "type": "@stated",
-  "plan": [
-   [
-    "fact/step:s1/given:a_d#0",
-    "÷"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "a_n": 3,
-   "a_d": 4,
-   "model": [
-    8,
-    0
-   ]
-  },
-  "why": "the numerator found by dividing"
- },
- {
-  "id": "W-stated-equiv_test_model",
-  "family": "equiv_test_model",
-  "type": "@stated",
-  "plan": [
-   [
-    "frac_compare#0",
-    "compare each with one half"
-   ]
-  ],
-  "method": "taught: comparing by compare each with one half",
-  "params": {},
-  "givens": {
-   "a_n": 3,
-   "a_d": 6,
-   "model": [
-    10,
-    5
-   ]
-  },
-  "why": "compared each with one half"
- },
- {
-  "id": "W-stated-estimate_total",
-  "family": "estimate_total",
-  "type": "@stated",
-  "plan": [
-   [
-    "round/given:nums#0#0",
-    "look at the next digit"
-   ],
-   [
-    "round/given:nums#1#0",
-    "look at the next digit"
-   ]
-  ],
-  "method": "taught",
-  "params": {
-   "terms": 2
-  },
-  "givens": {
-   "nums": [
-    748,
-    261
-   ],
-   "unit": 100
-  },
-  "why": "each number rounded by the next digit"
- },
- {
-  "id": "W-stated-frac_compare_model",
-  "family": "frac_compare_model",
-  "type": "@stated",
-  "plan": [
-   [
-    "frac_compare#0",
-    "compare the sizes of the parts"
-   ]
-  ],
-  "method": "taught: comparing by compare the sizes of the parts",
-  "params": {},
-  "givens": {
-   "models": [
-    [
-     4,
-     1
-    ],
-    [
-     10,
-     1
-    ]
-   ]
-  },
-  "why": "compared by the sizes of the parts"
- },
- {
-  "id": "W-stated-frac_compare_test",
-  "family": "frac_compare_test",
-  "type": "@stated",
-  "plan": [
-   [
-    "frac_compare#0",
-    "compare the sizes of the parts"
-   ]
-  ],
-  "method": "taught: comparing by compare the sizes of the parts",
-  "params": {},
-  "givens": {
-   "a_n": 1,
-   "a_d": 6,
-   "c_n": 1,
-   "c_d": 9,
-   "op": ">"
-  },
-  "why": "compared by the sizes of the parts"
- },
- {
-  "id": "W-stated-larger_perimeter",
-  "family": "larger_perimeter",
-  "type": "@stated",
-  "plan": [
-   [
-    "given:story#0/0#0",
-    "÷"
-   ],
-   [
-    "perimeter/given:story#1/0#0",
-    "double a length plus a width"
-   ]
-  ],
-  "method": "taught: the perimeter by double a length plus a width",
-  "params": {},
-  "givens": {
-   "A1": 12,
-   "s1": 4,
-   "A2": 16
-  },
-  "why": "perimeter by double a length plus a width"
- },
- {
-  "id": "W-stated-mixed_add_sub",
-  "family": "mixed_add_sub",
-  "type": "@stated",
-  "plan": [
-   [
-    "mixed#0",
-    "wholes and parts separately"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "w1": 4,
-   "n1": 3,
-   "w2": 2,
-   "n2": 2,
-   "w3": 1,
-   "n3": 4,
-   "d": 6
-  },
-  "why": "wholes and parts separately"
- },
- {
-  "id": "W-stated-mixed_missing",
-  "family": "mixed_missing",
-  "type": "@stated",
-  "plan": [
-   [
-    "mixed#0",
-    "wholes and parts separately"
-   ],
-   [
-    "part/step:s1#0/step:s1#2#0",
-    "+"
-   ]
-  ],
-  "method": "taught: the part from 7 and 3 by +",
-  "params": {},
-  "givens": {
-   "w1": 3,
-   "n1": 1,
-   "w2": 7,
-   "n2": 3,
-   "d": 5
-  },
-  "why": "wholes and parts separately"
- },
- {
-  "id": "W-stated-mixed_missing_eq",
-  "family": "mixed_missing_eq",
-  "type": "@stated",
-  "plan": [
-   [
-    "mixed#0",
-    "wholes and parts separately"
-   ],
-   [
-    "part/step:s1#0/step:s1#2#0",
-    "+"
-   ]
-  ],
-  "method": "taught: the part from 5 and 2 by +",
-  "params": {},
-  "givens": {
-   "w1": 2,
-   "n1": 3,
-   "w2": 5,
-   "n2": 7,
-   "d": 8
-  },
-  "why": "wholes and parts separately"
- },
- {
-  "id": "W-stated-mixed_sub",
-  "family": "mixed_sub",
-  "type": "@stated",
-  "plan": [
-   [
-    "mixed#0",
-    "wholes and parts separately"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "w1": 6,
-   "n1": 2,
-   "w2": 3,
-   "n2": 5,
-   "d": 7
-  },
-  "why": "wholes and parts separately"
- },
- {
-  "id": "W-stated-mul_then_add",
-  "family": "mul_then_add",
-  "type": "@stated",
-  "plan": [
-   [
-    "mul_then_add#0",
-    "add the prices, then multiply once"
-   ]
-  ],
-  "method": "taught: the total cost by add the prices, then multiply once",
-  "params": {},
-  "givens": {
-   "n": 26,
-   "p1": 5,
-   "p2": 4
-  },
-  "why": "add the prices, then multiply once"
- },
- {
-  "id": "W-stated-order_whole",
-  "family": "order_whole",
-  "type": "@stated",
-  "plan": [
-   [
-    "method",
-    "line up"
-   ]
-  ],
-  "method": "taught: line up",
-  "params": {
-   "digits": 6
-  },
-  "givens": {
-   "a": 452120,
-   "b": 425120,
-   "c": 452210,
-   "d": 524100
-  },
-  "why": "lined up by place"
- },
- {
-  "id": "W-stated-other_rectangle",
-  "family": "other_rectangle",
-  "type": "@stated",
-  "plan": [
-   [
-    "fact/given:A/given:l#0",
-    "÷"
-   ],
-   [
-    "perimeter/both#0",
-    "double a length plus a width"
-   ]
-  ],
-  "method": "taught: 1 by the area: the perimeters by double a length plus a width",
-  "params": {},
-  "givens": {
-   "A": 18,
-   "l": 3
-  },
-  "why": "perimeters by double a length plus a width"
- },
- {
-  "id": "W-stated-round",
-  "family": "round",
-  "type": "@stated",
-  "plan": [
-   [
-    "round/given:n#0",
-    "look at the next digit"
-   ]
-  ],
-  "method": "taught",
-  "params": {
-   "n_digits": 4,
-   "unit": 10
-  },
-  "givens": {
-   "n": 7385,
-   "unit": 10
-  },
-  "why": "rounded by the next digit"
- },
- {
-  "id": "W-stated-round_test",
-  "family": "round_test",
-  "type": "@stated",
-  "plan": [
-   [
-    "round/given:n#0",
-    "look at the next digit"
-   ]
-  ],
-  "method": "taught",
-  "params": {
-   "n_digits": 4,
-   "unit": 100
-  },
-  "givens": {
-   "n": 3149,
-   "unit": 100,
-   "target": 3200
-  },
-  "why": "rounded by the next digit"
- },
- {
-  "id": "W-stated-side_from_area",
-  "family": "side_from_area",
-  "type": "@stated",
-  "plan": [
-   [
-    "given:story#0/0#0",
-    "÷"
-   ]
-  ],
-  "method": "taught",
-  "params": {},
-  "givens": {
-   "A": 35,
-   "l": 5
-  },
-  "why": "the side by dividing"
- },
- {
-  "id": "W-stated-th_expr",
-  "family": "th_expr",
-  "type": "@stated",
-  "plan": [
-   [
-    "tenths/given:a#0",
-    "each tenth is ten hundredths"
-   ]
-  ],
-  "method": "taught: 4 tenths as hundredths by each tenth is ten hundredths",
-  "params": {},
-  "givens": {
-   "a": 4,
-   "b": 9
-  },
-  "why": "tenths written as hundredths"
- },
- {
-  "id": "W-stated-th_expr_model",
-  "family": "th_expr_model",
-  "type": "@stated",
-  "plan": [
-   [
-    "tenths/step:s1#0#0",
-    "each tenth is ten hundredths"
-   ]
-  ],
-  "method": "taught: 3 tenths as hundredths by each tenth is ten hundredths",
-  "params": {},
-  "givens": {
-   "models": [
-    [
-     10,
-     3
-    ],
-    [
-     100,
-     24
-    ]
-   ]
-  },
-  "why": "tenths written as hundredths"
- },
- {
-  "id": "W-stated-th_missing",
-  "family": "th_missing",
-  "type": "@stated",
-  "plan": [
-   [
-    "given:story#0/0#0",
-    "+"
-   ],
-   [
-    "tenths/step:s4#0",
-    "each tenth is ten hundredths"
-   ]
-  ],
-  "method": "taught: the unknown from 16 and 6 by +, 10 hundredths as tenths by each tenth is ten hundredths",
-  "params": {},
-  "givens": {
-   "b": 6,
-   "t": 16
-  },
-  "why": "the unknown, then hundredths as tenths"
- },
- {
-  "id": "W-stated-to_whole",
-  "family": "to_whole",
-  "type": "@stated",
-  "plan": [
-   [
-    "given:story#0/0#0",
-    "+"
-   ]
-  ],
-  "method": "taught: the unknown from 8 and 3 by +",
-  "params": {},
-  "givens": {
-   "n": 3,
-   "d": 8
-  },
-  "why": "the unknown part to make one whole"
  },
  {
   "id": "W-sum_times-gate",

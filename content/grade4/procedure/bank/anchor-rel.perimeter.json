@@ -1,39 +1,29 @@
 {
  "id": "anchor-rel.perimeter",
  "family": "step:rel.perimeter",
- "numbers": "written (the inputs of MCAS-2024-12a step s4)",
+ "numbers": "written (the inputs of MCAS-2021-25 step s2)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "How many square units cover it, and how many units is it around it?",
+   "text": "A rectangle is 12 meters long and 7 meters wide. What is its perimeter, and in what unit?",
    "asks": [
-    {
-     "situation": "area",
-     "q": [
-      9,
-      5
-     ]
-    },
     {
      "situation": "perimeter",
      "q": [
-      9,
-      5,
-      9,
-      5
+      12,
+      7,
+      12,
+      7
      ]
     }
-   ]
+   ],
+   "unit": "meters"
   },
-  "in1": {
-   "text": "A rectangle is 9 units long and 5 units wide.",
-   "asks": []
-  },
-  "in2": [
-   9,
-   5,
-   9,
-   5
+  "in1": [
+   12,
+   7,
+   12,
+   7
   ]
  },
  "traces": [
@@ -46,14 +36,13 @@
      "rule": "rel.perimeter",
      "inputs": [
       "given:in0",
-      "given:in1",
-      "given:in2"
+      "given:in1"
      ],
      "result": [
-      9,
-      5,
-      9,
-      5
+      12,
+      7,
+      12,
+      7
      ],
      "reason": "the clause reads: the distance around is the sum of the 4 sides"
     }

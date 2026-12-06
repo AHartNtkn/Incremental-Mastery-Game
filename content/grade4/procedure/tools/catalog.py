@@ -1513,32 +1513,19 @@ class AngleMissing:
         return ans(t, [unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the whole", "the known part"))])
 
 
-EQ_FORMS = ["whole − part", "part + ? = whole"]
-FACTOR_FORMS = ["total ÷ factor", "factor × ? = total"]
-
-
 def factor_equation(t, rel, xs, L, what):
-    """An equation for a missing factor, with a letter for it: `total ÷ k = x` or `k × x = total`. Either is
-    correct whatever the numbers, so the form is a decision of its own, apart from how it is solved."""
-    f = t.pick(f"equation_form/{rel.ref}", FACTOR_FORMS, "the equation")
-    t.step("eq.decide_quotient" if f == FACTOR_FORMS[0] else "eq.decide_factor", [rel], f"write it as {f}",
-           (FACTOR_FORMS, "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"), result=f)
-    say = f"write the equation, with the letter {L.value} for {what}"
-    if f == FACTOR_FORMS[0]:
-        return t.step("eq.write_quotient", [xs[0], xs[1], L], say)
-    return t.step("eq.write_missing_factor", [xs[1], L, xs[0]], say)
+    """An equation for a missing factor, with a letter for it. `total ÷ k = x` and `k × x = total` are one step:
+    the step takes the relation's quantities to a correct equation, in either form (eq.write_quotient)."""
+    return t.step("eq.write_quotient", [xs[0], xs[1], L], f"write the equation, with the letter {L.value} for {what}",
+                  result=f"{xs[0].value} ÷ {xs[1].value} = {L.value}")
 
 
 def part_equation(t, r, xs, L, what):
-    """An equation for a missing part, with a letter for it: `whole − part = x` or `part + x = whole`.
-    Either is a correct equation whatever the numbers, so the form is a decision (review 9 M-5)."""
-    rel = Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs])
-    f = t.pick("equation_form", EQ_FORMS, "the equation")
-    t.step("eq.decide_difference" if f == EQ_FORMS[0] else "eq.decide_addend", [rel], f"write it as {f}",
-           (EQ_FORMS, "either is a correct equation: the whole less the known part, or the known part plus the unknown"), result=f)
-    if f == EQ_FORMS[0]:
-        return t.step("eq.write_difference", [xs[0], xs[1], L], f"write the equation, with {L.value if L.value == '?' else 'the letter ' + L.value} for {what}")
-    return t.step("eq.write_missing_addend", [xs[1], L, xs[0]], f"write the equation, with {L.value if L.value == '?' else 'the letter ' + L.value} for {what}")
+    """An equation for a missing part, with a letter for it: `whole − part = x` or `part + x = whole`, one step
+    in either form (eq.write_difference; review 9 M-5)."""
+    return t.step("eq.write_difference", [xs[0], xs[1], L],
+                  f"write the equation, with {L.value if L.value == '?' else 'the letter ' + L.value} for {what}",
+                  result=f"{xs[0].value} − {xs[1].value} = {L.value}")
 
 
 @family("angle_equation", ["whole", "known", "letter", "story"], "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part", "angle_equation")

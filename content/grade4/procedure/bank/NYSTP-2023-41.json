@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -65,49 +65,29 @@
     },
     {
      "id": "s5",
-     "rule": "meth.subtract_each",
-     "inputs": [
-      "step:s1",
-      "step:s3",
-      "step:s4"
-     ],
-     "result": "take each away in turn",
-     "reason": "take each away in turn",
-     "kind": "decision",
-     "options": [
-      "take each away in turn",
-      "add the known parts first"
-     ],
-     "feature": "either works: taking the parts away one by one or together leaves the same"
-    },
-    {
-     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
       "step:s1",
       "step:s3"
      ],
      "result": 10,
-     "reason": "12 − 2",
-     "after": [
-      "step:s5"
-     ]
+     "reason": "12 − 2"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "step:s4"
      ],
      "result": 3,
      "reason": "10 − 7"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "given:d"
      ],
      "result": [
@@ -120,7 +100,7 @@
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s8",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -173,49 +153,29 @@
     },
     {
      "id": "s5",
-     "rule": "meth.add_known_first",
-     "inputs": [
-      "step:s1",
-      "step:s3",
-      "step:s4"
-     ],
-     "result": "add the known parts first",
-     "reason": "add the known parts first",
-     "kind": "decision",
-     "options": [
-      "take each away in turn",
-      "add the known parts first"
-     ],
-     "feature": "either works: taking the parts away one by one or together leaves the same"
-    },
-    {
-     "id": "s6",
      "rule": "add.fact",
      "inputs": [
       "step:s3",
       "step:s4"
      ],
      "result": 9,
-     "reason": "2 + 7",
-     "after": [
-      "step:s5"
-     ]
+     "reason": "2 + 7"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
       "step:s1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 3,
      "reason": "12 − 9"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "given:d"
      ],
      "result": [

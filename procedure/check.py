@@ -4,8 +4,10 @@ Subject-free. A build of any subject's skill graph must pass this before
 anything is built on its units. It fails unless the units trace back to
 procedure P run on stored, step-checked worked solutions:
 
-  1. Sample   domain/ exists (note 39 S4): sources.csv, items.csv,
-              families.json; every in-scope item row names a family.
+  1. Sample   domain/ exists (note 39 S4): statements.json (each sampled
+              problem's id, family, givens and weight, procedure/tasks.md
+              row 1), or sources.csv and items.csv where a subject writes
+              no statements; families.json; every named family exists.
   2. Trace    bank/*.json: every bank problem names a family, and every
               trace is a §7.16 worked solution: each step records its
               inputs, one registered production, its result and its reason;
@@ -21,11 +23,10 @@ procedure P run on stored, step-checked worked solutions:
               recognitions are never merged (§7.15 item 9).
   4. Anchor   anchors.json gives an order of the atoms and, for each atom,
               a bank problem whose atom set is that atom plus earlier ones.
-  Base       B is exactly the productions the player performs directly with
-              an interface gesture (note 15 §7.15 item 6; note 43 Q1): every
-              base production names its gesture, and every production that
-              names a gesture is base.
-  Units       every unit a published dag.json names is an atom of split.json.
+  Base       B is exactly the productions that carry a `base` reason (P
+              "Where the graph starts"; §7.15 item 6; construct.base_of).
+  Units       every unit a published dag.json names is an atom of split.json
+              (not run by guard.py, which is about to rebuild dag.json).
   5. Translate (only with --stage translate; note 15 §7.18, from the
               resolution of problem 38) translation.json records the build:
               published instrument conventions; declared media that are
@@ -45,7 +46,6 @@ The subject supplies its productions as Python in procedure/productions.py:
                           run=callable(inputs) -> result        # executable
                           or check=callable(inputs, result) -> bool,
                           in_bounds=callable(inputs) -> bool,   # optional
-                          gesture="<interface gesture id>",     # optional
                           base="<why no intended player could fail it>")}  # base only
   BASE = set of production ids that are base (performed, not taught);
          must equal the set of productions that carry a `base` reason
@@ -80,7 +80,7 @@ CONVENTIONS = ("carriers", "readers", "drag_templates", "field_templates", "canv
 
 
 def load_productions(path):
-    """The subject's signature with B derived from the gestures (construct.signature)."""
+    """The subject's signature with B read from the `base` reasons (construct.signature)."""
     return construct.signature(pathlib.Path(path).parent)
 
 
@@ -88,9 +88,10 @@ joint_best, brute_best = construct.joint_best, construct.brute_best
 
 
 class Checker:
-    def __init__(self, subject, stage="units"):
+    def __init__(self, subject, stage="units", published=True):
         self.root = pathlib.Path(subject)
         self.stage = stage
+        self.published = published   # check the published dag.json too (not when about to rebuild it)
         self.entry_types = None
         self.proc = self.root / "procedure"
         self.errors = []
@@ -666,7 +667,7 @@ class Checker:
             self.fail("procedure/productions.py is missing: no registered productions, so no step can be checked")
             return self.errors
         try:
-            P = load_productions(prod_py)   # B is derived from the gestures here (construct.signature)
+            P = load_productions(prod_py)   # B is read from the `base` reasons here (construct.signature)
         except ConstructionError as e:
             self.fail(str(e))
             return self.errors
@@ -687,7 +688,8 @@ class Checker:
         rows = self.bank(self.with_anchor_families(fams), P)
         atom_of = self.split(rows, P)
         self.anchors(rows, atom_of)
-        self.dag_units(atom_of)
+        if self.published:
+            self.dag_units(atom_of)
         return self.errors
 
 

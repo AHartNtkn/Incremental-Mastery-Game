@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
@@ -27,36 +27,18 @@
     },
     {
      "id": "s2",
-     "rule": "cnt.meth_next",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": "count one past the bound",
-     "reason": "count one past the bound",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
-    },
-    {
-     "id": "s3",
      "rule": "cnt.prev",
      "inputs": [
       "step:s1#0"
      ],
      "result": 8,
-     "reason": "one less: 8",
-     "after": [
-      "step:s2"
-     ]
+     "reason": "one less: 8"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "dec.write",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "step:s1#1"
      ],
      "result": "0.08",
@@ -66,7 +48,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s6",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -82,36 +64,18 @@
     },
     {
      "id": "s2",
-     "rule": "cnt.meth_choose",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": "choose a number and check it",
-     "reason": "choose a number and check it",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
-    },
-    {
-     "id": "s3",
      "rule": "cnt.choose",
      "inputs": [
       "step:s1#0"
      ],
      "result": 4,
-     "reason": "try 4",
-     "after": [
-      "step:s2"
-     ]
+     "reason": "try 4"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "step:s1#1",
       "step:s1#0",
       "step:s1#1"
@@ -120,10 +84,10 @@
      "reason": "4 against 9"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s4"
+      "step:s3"
      ],
      "result": "keep it",
      "reason": "4 is inside the range: keep it",
@@ -135,16 +99,16 @@
      "feature": "the number is above the lower bound and below the upper one"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "dec.write",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "step:s1#1"
      ],
      "result": "0.04",
      "reason": "4 hundredths as a decimal",
      "after": [
-      "step:s5"
+      "step:s4"
      ]
     }
    ]

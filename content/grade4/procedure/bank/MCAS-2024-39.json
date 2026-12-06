@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -50,25 +50,6 @@
     },
     {
      "id": "s4",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "step:s3#0",
-      "step:s3#1",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s5",
      "rule": "frac.decide_same",
      "inputs": [
       "step:s3#1",
@@ -82,32 +63,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s4"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s6",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:c_d",
-      "step:s3#1"
-     ],
-     "result": "÷",
-     "reason": "divide: 21 ÷ 7",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
+     "id": "s5",
      "rule": "div.fact",
      "inputs": [
       "given:c_d",
@@ -116,11 +75,11 @@
      "result": 3,
      "reason": "21 ÷ 7: 7 × 3 = 21",
      "after": [
-      "step:s6"
+      "step:s4"
      ]
     },
     {
-     "id": "s8",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
       "step:s3#0"
@@ -132,49 +91,49 @@
      "reason": "write the numerator, 12, in the place-value chart, one digit per place"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "mul.one",
      "inputs": [
-      "step:s7",
-      "step:s8#1"
+      "step:s5",
+      "step:s6#1"
      ],
      "result": 3,
      "reason": "1 × 3 is 3"
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s9"
+      "step:s7"
      ],
      "result": 30,
      "reason": "1 ten × 3 = 3 tens, which is 30"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
-      "step:s8#0",
-      "step:s7"
+      "step:s6#0",
+      "step:s5"
      ],
      "result": 6,
      "reason": "2 × 3 = 6"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "pv.combine",
      "inputs": [
-      "step:s10",
-      "step:s11"
+      "step:s8",
+      "step:s9"
      ],
      "result": 36,
      "reason": "no two of them share a place: write each digit in its place, 36"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s12",
+      "step:s10",
       "given:c_d",
       "given:c_n",
       "given:c_d"
@@ -183,10 +142,10 @@
      "reason": "both in twenty-firsts: compare how many, 36 and 12"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s13"
+      "step:s11"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"
@@ -194,8 +153,8 @@
    ]
   },
   {
-   "method": "taught: the factor from 21 and 7 by ×",
-   "answer": "step:s14",
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -232,143 +191,41 @@
     },
     {
      "id": "s4",
-     "rule": "frac.meth_common",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s3#0",
+      "given:c_n"
+     ],
+     "result": "already the same",
+     "reason": "both have 12 parts: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
      "inputs": [
       "step:s3#0",
       "step:s3#1",
       "given:c_n",
       "given:c_d"
      ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s5",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "step:s3#1",
-      "given:c_d"
-     ],
-     "result": "scale one fraction",
-     "reason": "21 is a multiple of 7: rewrite the fraction in sevenths as twenty-firsts",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
+     "result": ">",
+     "reason": "the same number of parts: sevenths are larger than twenty-firsts, so 12/7 is greater than 12/21",
      "after": [
       "step:s4"
      ]
     },
     {
      "id": "s6",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:c_d",
-      "step:s3#1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 7 × ? = 21",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s3#1",
-      "given:c_d"
-     ],
-     "result": 3,
-     "reason": "7 × what is 21? 3",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the numerator, 12, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s7",
-      "step:s8#1"
-     ],
-     "result": 3,
-     "reason": "1 × 3 is 3"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30"
-    },
-    {
-     "id": "s11",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s7"
-     ],
-     "result": 6,
-     "reason": "2 × 3 = 6"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s10",
-      "step:s11"
-     ],
-     "result": 36,
-     "reason": "no two of them share a place: write each digit in its place, 36"
-    },
-    {
-     "id": "s13",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s12",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": ">",
-     "reason": "both in twenty-firsts: compare how many, 36 and 12"
-    },
-    {
-     "id": "s14",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s13"
+      "step:s5"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"
@@ -376,7 +233,7 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
+   "method": "taught: comparing by compare each with one whole",
    "answer": "step:s7",
    "steps": [
     {
@@ -414,140 +271,16 @@
     },
     {
      "id": "s4",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "step:s3#0",
-      "step:s3#1",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s5",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "step:s3#0",
-      "given:c_n"
-     ],
-     "result": "already the same",
-     "reason": "both have 12 parts: the numerators are already the same",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s3#0",
-      "step:s3#1",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": ">",
-     "reason": "the same number of parts: sevenths are larger than twenty-firsts, so 12/7 is greater than 12/21",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "test.is_equal",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": false,
-     "reason": "the two sides are equal only if the fractions are"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one whole",
-   "answer": "step:s8",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:a_n",
-      "given:a_d"
-     ],
-     "result": 4,
-     "reason": "4/7 is 4 parts of size 1/7"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:k",
-      "step:s1"
-     ],
-     "result": 12,
-     "reason": "3 × 4"
-    },
-    {
-     "id": "s3",
-     "rule": "frac.of_parts",
-     "inputs": [
-      "step:s2",
-      "given:a_d"
-     ],
-     "result": [
-      12,
-      7
-     ],
-     "reason": "12 parts of size 1/7 is 12/7"
-    },
-    {
-     "id": "s4",
-     "rule": "frac.meth_one",
-     "inputs": [
-      "step:s3#0",
-      "step:s3#1",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare each with one whole",
-     "reason": "compare each with one whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s5",
      "rule": "cmp.whole",
      "inputs": [
       "step:s3#0",
       "step:s3#1"
      ],
      "result": ">",
-     "reason": "the first fraction against one whole: 12 parts against the 7 parts of the whole, so it is more than 1",
-     "after": [
-      "step:s4"
-     ]
+     "reason": "the first fraction against one whole: 12 parts against the 7 parts of the whole, so it is more than 1"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "cmp.whole",
      "inputs": [
       "given:c_n",
@@ -557,20 +290,20 @@
      "reason": "the second fraction against one whole: 12 parts against the 21 parts of the whole, so it is less than 1"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "frac.via_benchmark",
      "inputs": [
-      "step:s5",
-      "step:s6"
+      "step:s4",
+      "step:s5"
      ],
      "result": ">",
      "reason": "where each falls against one whole settles it"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s7"
+      "step:s6"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"

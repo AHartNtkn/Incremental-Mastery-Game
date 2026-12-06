@@ -36,7 +36,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -94,59 +94,40 @@
     },
     {
      "id": "s5",
-     "rule": "meth.add_sides",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width",
-      "double each side and add"
-     ],
-     "feature": "each works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s6",
      "rule": "add.fact",
      "inputs": [
       "step:s4#0",
       "step:s4#1"
      ],
      "result": 14,
-     "reason": "9 + 5",
-     "after": [
-      "step:s5"
-     ]
+     "reason": "9 + 5"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "step:s4#2"
      ],
      "result": 23,
      "reason": "14 + 9"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "step:s4#3"
      ],
      "result": 28,
      "reason": "23 + 5"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
       "step:s2",
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       45,
@@ -158,190 +139,6 @@
   },
   {
    "method": "taught: the perimeter by double each side and add",
-   "answer": "step:s14",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area",
-     "inputs": [
-      "given:story#1",
-      "given:story#0"
-     ],
-     "result": [
-      9,
-      5
-     ],
-     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1"
-     ],
-     "result": 45,
-     "reason": "9 × 5"
-    },
-    {
-     "id": "s3",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0"
-     ],
-     "result": [
-      9,
-      5,
-      9,
-      5
-     ],
-     "reason": "a rectangle has two sides of 9 and two of 5"
-    },
-    {
-     "id": "s4",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      9,
-      5,
-      9,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s5",
-     "rule": "meth.twice_each",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "double each side and add",
-     "reason": "double each side and add",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width",
-      "double each side and add"
-     ],
-     "feature": "each works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s4#0"
-     ],
-     "result": 18,
-     "reason": "9 + 9",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s4#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": [
-      8,
-      1
-     ],
-     "reason": "write two lengths, 18, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write two widths, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.bring_down",
-     "inputs": [
-      "step:s8#0",
-      "step:s9#0"
-     ],
-     "result": 8,
-     "reason": "8 and a 0 in the ones: bring the 8 down"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#1",
-      "step:s9#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s10"
-     ],
-     "result": 28,
-     "reason": "read the sum off the chart: 28",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s2",
-      "step:s13"
-     ],
-     "result": [
-      45,
-      28
-     ],
-     "reason": "the area and the perimeter"
-    }
-   ]
-  },
-  {
-   "method": "taught: the perimeter by double a length plus a width",
    "answer": "step:s13",
    "steps": [
     {
@@ -400,82 +197,67 @@
     },
     {
      "id": "s5",
-     "rule": "meth.double_sum",
+     "rule": "add.fact",
      "inputs": [
-      "step:s4"
+      "step:s4#0",
+      "step:s4#0"
      ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width",
-      "double each side and add"
-     ],
-     "feature": "each works: the four sides are two lengths and two widths"
+     "result": 18,
+     "reason": "9 + 9"
     },
     {
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s4#0",
+      "step:s4#1",
       "step:s4#1"
      ],
-     "result": 14,
-     "reason": "9 + 5",
-     "after": [
-      "step:s5"
-     ]
+     "result": 10,
+     "reason": "5 + 5"
     },
     {
      "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": [
-      4,
+      8,
       1
      ],
-     "reason": "write a length and a width, 14, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 18, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
-     "rule": "add.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s7#0",
-      "step:s7#0"
+      "step:s6"
      ],
-     "result": 8,
-     "reason": "add the ones digits: 4 + 4"
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write two widths, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
-     "rule": "add.decide_carry",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s8"
+      "step:s7#0",
+      "step:s8#0"
      ],
-     "result": "no carry",
-     "reason": "8 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
+     "result": 8,
+     "reason": "8 and a 0 in the ones: bring the 8 down"
     },
     {
      "id": "s10",
      "rule": "add.fact",
      "inputs": [
       "step:s7#1",
-      "step:s7#1"
+      "step:s8#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1",
-     "after": [
-      "step:s9"
-     ]
+     "reason": "add the tens digits: 1 + 1"
     },
     {
      "id": "s11",
@@ -497,7 +279,7 @@
      "rule": "pv.compose",
      "inputs": [
       "step:s10",
-      "step:s8"
+      "step:s9"
      ],
      "result": 28,
      "reason": "read the sum off the chart: 28",
@@ -511,6 +293,167 @@
      "inputs": [
       "step:s2",
       "step:s12"
+     ],
+     "result": [
+      45,
+      28
+     ],
+     "reason": "the area and the perimeter"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double a length plus a width",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area",
+     "inputs": [
+      "given:story#1",
+      "given:story#0"
+     ],
+     "result": [
+      9,
+      5
+     ],
+     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 45,
+     "reason": "9 × 5"
+    },
+    {
+     "id": "s3",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#1",
+      "given:story#0"
+     ],
+     "result": [
+      9,
+      5,
+      9,
+      5
+     ],
+     "reason": "a rectangle has two sides of 9 and two of 5"
+    },
+    {
+     "id": "s4",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s3"
+     ],
+     "result": [
+      9,
+      5,
+      9,
+      5
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": 14,
+     "reason": "9 + 5"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write a length and a width, 14, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s6#0"
+     ],
+     "result": 8,
+     "reason": "add the ones digits: 4 + 4"
+    },
+    {
+     "id": "s8",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6#1",
+      "step:s6#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s7"
+     ],
+     "result": 28,
+     "reason": "read the sum off the chart: 28",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s11"
      ],
      "result": [
       45,

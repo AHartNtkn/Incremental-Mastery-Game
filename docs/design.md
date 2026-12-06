@@ -109,9 +109,9 @@ result.
 - **Skill**: one node of the DAG of skills the project lead described ("a directed
   acyclic graph of all of the different skills", 11-23). It is what the
   player buys with inspiration, it is one **building** on the map, and it
-  has its own memory (its own forgetting curve). Grade 4 has 283 skills:
-  186 single-step skills and 97 composite skills, whose work calls other
-  skills and whose own memory is for doing them together (P §7.13 rule 1:
+  has its own memory (its own forgetting curve). A skill is single-step or
+  composite (how many of each a subject has is in its `dag.json`); a composite's work calls other
+  skills, and its own memory is for doing them together (P §7.13 rule 1:
   one node per gate problem class, "a skill with its own whole problem").
   Where his quotes say "topic" or "lesson" for the thing bought, it means
   a skill.

@@ -70,21 +70,23 @@ class Build(unittest.TestCase):
         n = {x["id"]: x for x in d["nodes"]}
         self.assertEqual(n["F"]["defined_by"], ["pab"])                 # least by constructor count (C2)
 
-    def test_method_specific_steps_are_predecessors(self):
-        # a step that runs on only some of a gate's routes (here each method's own steps) is taught by its own
-        # step node first, so the family ships as a composition and introduces no unit twice
+    def test_methods_that_share_too_little_are_alternatives(self):
+        # each method has two steps the other lacks: they are not prerequisites (not on every route), the node
+        # lists each method's own parts as an alternative and teaches only the combination (note 144)
         d = self.build({"q": item("F", *TWO), "p": item("G", AB)})
         F = {x["id"]: x for x in d["nodes"]}["F"]
-        self.assertEqual(sorted(F["prereqs"]), ["a", "c", "d", "e"])
+        self.assertEqual(F["prereqs"], [])
+        self.assertEqual(F["anyOf"], [["a", "c"], ["d", "e"]])
         self.assertTrue(F["composite"])
-        self.assertEqual(F["newUnit"], "F")
         units = [x["newUnit"] for x in d["nodes"]]
         self.assertEqual(len(units), len(set(units)))
 
     def test_alternative_realization(self):
-        # with both realizations feasible, the least is the gate (L1)
+        # a realization one method can ship is preferred to one that needs alternatives (note 144)
         d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})
-        self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["defined_by"], ["q1"])
+        F = {x["id"]: x for x in d["nodes"]}["F"]
+        self.assertEqual(F["defined_by"], ["q2"])
+        self.assertNotIn("anyOf", F)
 
     def test_step_node_provides_every_form(self):
         # a step node is called wherever its step runs, in any arity (pv.compose takes one input per digit)

@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s19",
    "steps": [
     {
      "id": "s1",
@@ -148,282 +148,16 @@
     },
     {
      "id": "s12",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "÷",
-     "reason": "divide: 10 ÷ 2",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
      "rule": "div.fact",
      "inputs": [
       "step:s11#0",
       "step:s11#1"
      ],
      "result": 5,
-     "reason": "10 ÷ 2: 2 × 5 = 10",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": [
-      5,
-      2
-     ],
-     "reason": "write the hundredths of the number, 25, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.bring_down",
-     "inputs": [
-      "step:s14#0",
-      "step:s5#0"
-     ],
-     "result": 5,
-     "reason": "5 and a 0 in the ones: bring the 5 down"
-    },
-    {
-     "id": "s16",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s14#1",
-      "step:s5#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s17",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s14#1",
-      "step:s5#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 2 − 2: nothing is left",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "rel.how_many_groups",
-     "inputs": [
-      "step:s15",
-      "step:s13"
-     ],
-     "result": [
-      5,
-      5
-     ],
-     "reason": "5 hundredths in ticks of 5: 5 times the number of ticks makes 5"
-    },
-    {
-     "id": "s19",
-     "rule": "div.self",
-     "inputs": [
-      "step:s18#0",
-      "step:s18#1"
-     ],
-     "result": 1,
-     "reason": "5 ÷ 5 is 1"
-    },
-    {
-     "id": "s20",
-     "rule": "line.count_on",
-     "inputs": [
-      "step:s19"
-     ],
-     "result": 1,
-     "reason": "count 1 ticks on from 0.20"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 10 and 2 by ×",
-   "answer": "step:s20",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "dec.read",
-     "inputs": [
-      "given:x"
-     ],
-     "result": [
-      25,
-      100
-     ],
-     "reason": "0.25: 25 hundredths"
-    },
-    {
-     "id": "s2",
-     "rule": "dec.read",
-     "inputs": [
-      "given:start"
-     ],
-     "result": [
-      20,
-      100
-     ],
-     "reason": "0.20: 20 hundredths"
-    },
-    {
-     "id": "s3",
-     "rule": "dec.read",
-     "inputs": [
-      "given:end"
-     ],
-     "result": [
-      30,
-      100
-     ],
-     "reason": "0.30: 30 hundredths"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write the end, 30, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write the start, 20, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4#0",
-      "step:s5#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#1",
-      "step:s5#1"
-     ],
-     "result": "no regroup",
-     "reason": "3 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s5#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens digits: 3 − 2",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s8",
-      "step:s6"
-     ],
-     "result": 10,
-     "reason": "read the difference off the chart: 10"
-    },
-    {
-     "id": "s10",
-     "rule": "cnt.intervals",
-     "inputs": [
-      "given:line"
-     ],
-     "result": 2,
-     "reason": "count the equal intervals between the two labels"
-    },
-    {
-     "id": "s11",
-     "rule": "rel.share_equally",
-     "inputs": [
-      "step:s9",
-      "step:s10"
-     ],
-     "result": [
-      10,
-      2
-     ],
-     "reason": "the 10 hundredths from start to end cut into 2 equal intervals: one interval times 2 makes 10"
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 2 × ? = 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+     "reason": "10 ÷ 2: 2 × 5 = 10"
     },
     {
      "id": "s13",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s11#1",
-      "step:s11#0"
-     ],
-     "result": 5,
-     "reason": "2 × what is 10? 5",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
      "rule": "pv.split",
      "inputs": [
       "step:s1#0"
@@ -435,20 +169,20 @@
      "reason": "write the hundredths of the number, 25, in the place-value chart, one digit per place"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s14#0",
+      "step:s13#0",
       "step:s5#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s14#1",
+      "step:s13#1",
       "step:s5#1"
      ],
      "result": "no regroup",
@@ -461,24 +195,24 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "sub.self",
      "inputs": [
-      "step:s14#1",
+      "step:s13#1",
       "step:s5#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
-      "step:s16"
+      "step:s15"
      ]
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "rel.how_many_groups",
      "inputs": [
-      "step:s15",
-      "step:s13"
+      "step:s14",
+      "step:s12"
      ],
      "result": [
       5,
@@ -487,20 +221,20 @@
      "reason": "5 hundredths in ticks of 5: 5 times the number of ticks makes 5"
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "div.self",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s17#0",
+      "step:s17#1"
      ],
      "result": 1,
      "reason": "5 ÷ 5 is 1"
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "line.count_on",
      "inputs": [
-      "step:s19"
+      "step:s18"
      ],
      "result": 1,
      "reason": "count 1 ticks on from 0.20"

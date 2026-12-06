@@ -19,29 +19,10 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_same",
      "inputs": [
       "given:f2#1",
@@ -55,13 +36,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#1",
@@ -70,11 +48,11 @@
      "result": 24,
      "reason": "8 × 3",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#0",
@@ -84,7 +62,7 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#0",
@@ -94,22 +72,22 @@
      "reason": "2 × 8"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s4",
       "step:s3",
-      "step:s5",
-      "step:s3"
+      "step:s2",
+      "step:s4",
+      "step:s2"
      ],
      "result": "<",
      "reason": "both in twenty-fourths: compare how many, 9 and 16"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -121,40 +99,21 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.decide_same",
      "inputs": [
       "given:f3#1",
@@ -168,32 +127,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s11",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "÷",
-     "reason": "divide: 6 ÷ 3",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
+     "id": "s9",
      "rule": "div.fact",
      "inputs": [
       "given:f3#1",
@@ -202,302 +139,36 @@
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
-      "step:s11"
+      "step:s8"
      ]
-    },
-    {
-     "id": "s13",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "step:s12"
-     ],
-     "result": 4,
-     "reason": "2 × 2"
-    },
-    {
-     "id": "s14",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "step:s13",
-      "given:f3#1"
-     ],
-     "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4"
-    },
-    {
-     "id": "s15",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s16",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s14"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 6 and 3 by ×",
-   "answer": "step:s17",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": "use the product of the denominators",
-     "reason": "neither 8 nor 3 is a multiple of the other: use 8 × 3",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": 24,
-     "reason": "8 × 3",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#1"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f2#1"
-     ],
-     "result": 16,
-     "reason": "2 × 8"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s4",
-      "step:s3",
-      "step:s5",
-      "step:s3"
-     ],
-     "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
      "id": "s10",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "scale one fraction",
-     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 3 × ? = 6",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f3#1"
-     ],
-     "result": 2,
-     "reason": "3 × what is 6? 2",
-     "after": [
-      "step:s11"
-     ]
-    },
-    {
-     "id": "s13",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#0",
-      "step:s12"
+      "step:s9"
      ],
      "result": 4,
      "reason": "2 × 2"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "frac.cmp_like",
      "inputs": [
       "given:f3#0",
       "given:f3#1",
-      "step:s13",
+      "step:s10",
       "given:f3#1"
      ],
      "result": ">",
      "reason": "both in sixths: compare how many, 5 and 4"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s11"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -509,22 +180,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s14"
+      "step:s11"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s12"
      ]
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -551,29 +222,10 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s17",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_same",
      "inputs": [
       "given:f2#1",
@@ -587,13 +239,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#1",
@@ -602,11 +251,11 @@
      "result": 24,
      "reason": "8 × 3",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#0",
@@ -616,7 +265,7 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#0",
@@ -626,22 +275,22 @@
      "reason": "2 × 8"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s4",
       "step:s3",
-      "step:s5",
-      "step:s3"
+      "step:s2",
+      "step:s4",
+      "step:s2"
      ],
      "result": "<",
      "reason": "both in twenty-fourths: compare how many, 9 and 16"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -653,40 +302,21 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:f3#0",
@@ -700,13 +330,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "given:f3#0",
@@ -715,11 +342,11 @@
      "result": 10,
      "reason": "5 × 2",
      "after": [
-      "step:s10"
+      "step:s8"
      ]
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
       "given:f3#1",
@@ -729,7 +356,7 @@
      "reason": "6 × 2"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#1",
@@ -739,22 +366,22 @@
      "reason": "3 × 5"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s11",
-      "step:s12",
-      "step:s11",
-      "step:s13"
+      "step:s9",
+      "step:s10",
+      "step:s9",
+      "step:s11"
      ],
      "result": ">",
      "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15"
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -766,22 +393,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s14"
+      "step:s12"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s13"
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -808,29 +435,10 @@
   },
   {
    "method": "taught: comparing by compare what each is short of a whole",
-   "answer": "step:s18",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_same",
      "inputs": [
       "given:f2#1",
@@ -844,287 +452,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": 24,
-     "reason": "8 × 3",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#1"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f2#1"
-     ],
-     "result": 16,
-     "reason": "2 × 8"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s4",
-      "step:s3",
-      "step:s5",
-      "step:s3"
-     ],
-     "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 3 and 2 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s2",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": "use the product of the denominators",
-     "reason": "neither 8 nor 3 is a multiple of the other: use 8 × 3",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#1",
@@ -1133,11 +464,11 @@
      "result": 24,
      "reason": "8 × 3",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#0",
@@ -1147,7 +478,7 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#0",
@@ -1157,22 +488,22 @@
      "reason": "2 × 8"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s4",
       "step:s3",
-      "step:s5",
-      "step:s3"
+      "step:s2",
+      "step:s4",
+      "step:s2"
      ],
      "result": "<",
      "reason": "both in twenty-fourths: compare how many, 9 and 16"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -1184,673 +515,65 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
       "given:f3#1",
       "given:f3#0"
      ],
      "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 6 and 5 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": "use the product of the denominators",
-     "reason": "neither 8 nor 3 is a multiple of the other: use 8 × 3",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": 24,
-     "reason": "8 × 3",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#1"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f2#1"
-     ],
-     "result": 16,
-     "reason": "2 × 8"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s4",
-      "step:s3",
-      "step:s5",
-      "step:s3"
-     ],
-     "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
+     "reason": "6 − 5"
     },
     {
      "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
      "rule": "sub.fact",
      "inputs": [
       "given:f1#1",
       "given:f1#0"
      ],
      "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 6 and 5 by +, the part from 3 and 2 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": "use the product of the denominators",
-     "reason": "neither 8 nor 3 is a multiple of the other: use 8 × 3",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#1"
-     ],
-     "result": 24,
-     "reason": "8 × 3",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#1"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f2#1"
-     ],
-     "result": 16,
-     "reason": "2 × 8"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s4",
-      "step:s3",
-      "step:s5",
-      "step:s3"
-     ],
-     "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "reason": "3 − 2"
     },
     {
      "id": "s10",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s11",
+      "step:s8",
       "given:f3#1",
-      "step:s13",
+      "step:s9",
       "given:f1#1"
      ],
      "result": "<",
      "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
     },
     {
-     "id": "s15",
+     "id": "s11",
      "rule": "frac.via_gap",
      "inputs": [
-      "step:s14"
+      "step:s10"
      ],
      "result": ">",
      "reason": "the larger the piece missing from the whole, the smaller the fraction"
     },
     {
-     "id": "s16",
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s15"
+      "step:s11"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -1862,22 +585,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s15"
+      "step:s11"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s16"
+      "step:s12"
      ]
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -1904,29 +627,10 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s17",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:f2#0",
@@ -1940,13 +644,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#0",
@@ -1955,11 +656,11 @@
      "result": 6,
      "reason": "3 × 2",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#1",
@@ -1969,7 +670,7 @@
      "reason": "8 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#1",
@@ -1979,22 +680,22 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_numerators",
      "inputs": [
+      "step:s2",
       "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -2006,40 +707,21 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.decide_same",
      "inputs": [
       "given:f3#1",
@@ -2053,32 +735,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s11",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "÷",
-     "reason": "divide: 6 ÷ 3",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
+     "id": "s9",
      "rule": "div.fact",
      "inputs": [
       "given:f3#1",
@@ -2087,302 +747,36 @@
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
-      "step:s11"
+      "step:s8"
      ]
-    },
-    {
-     "id": "s13",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "step:s12"
-     ],
-     "result": 4,
-     "reason": "2 × 2"
-    },
-    {
-     "id": "s14",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "step:s13",
-      "given:f3#1"
-     ],
-     "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4"
-    },
-    {
-     "id": "s15",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s16",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s14"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts, the factor from 6 and 3 by ×",
-   "answer": "step:s17",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": 6,
-     "reason": "3 × 2",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#0"
-     ],
-     "result": 16,
-     "reason": "8 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f2#0"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
      "id": "s10",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "scale one fraction",
-     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 3 × ? = 6",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f3#1"
-     ],
-     "result": 2,
-     "reason": "3 × what is 6? 2",
-     "after": [
-      "step:s11"
-     ]
-    },
-    {
-     "id": "s13",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#0",
-      "step:s12"
+      "step:s9"
      ],
      "result": 4,
      "reason": "2 × 2"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "frac.cmp_like",
      "inputs": [
       "given:f3#0",
       "given:f3#1",
-      "step:s13",
+      "step:s10",
       "given:f3#1"
      ],
      "result": ">",
      "reason": "both in sixths: compare how many, 5 and 4"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s11"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -2394,22 +788,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s14"
+      "step:s11"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s12"
      ]
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -2436,29 +830,10 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts, comparing by compare the sizes of the parts",
-   "answer": "step:s17",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:f2#0",
@@ -2472,13 +847,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#0",
@@ -2487,11 +859,11 @@
      "result": 6,
      "reason": "3 × 2",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#1",
@@ -2501,7 +873,7 @@
      "reason": "8 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#1",
@@ -2511,22 +883,22 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_numerators",
      "inputs": [
+      "step:s2",
       "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -2538,40 +910,21 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:f3#0",
@@ -2585,13 +938,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "given:f3#0",
@@ -2600,11 +950,11 @@
      "result": 10,
      "reason": "5 × 2",
      "after": [
-      "step:s10"
+      "step:s8"
      ]
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
       "given:f3#1",
@@ -2614,7 +964,7 @@
      "reason": "6 × 2"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#1",
@@ -2624,22 +974,22 @@
      "reason": "3 × 5"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s11",
-      "step:s12",
-      "step:s11",
-      "step:s13"
+      "step:s9",
+      "step:s10",
+      "step:s9",
+      "step:s11"
      ],
      "result": ">",
      "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15"
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -2651,22 +1001,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s14"
+      "step:s12"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s13"
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -2693,29 +1043,10 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts, comparing by compare what each is short of a whole",
-   "answer": "step:s18",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:f2#0",
@@ -2729,287 +1060,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": 6,
-     "reason": "3 × 2",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#0"
-     ],
-     "result": 16,
-     "reason": "8 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f2#0"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts, comparing by compare what each is short of a whole, the part from 3 and 2 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
      "id": "s2",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#0",
@@ -3018,11 +1072,11 @@
      "result": 6,
      "reason": "3 × 2",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:f2#1",
@@ -3032,7 +1086,7 @@
      "reason": "8 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#1",
@@ -3042,22 +1096,22 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_numerators",
      "inputs": [
+      "step:s2",
       "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -3069,673 +1123,65 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
       "given:f3#1",
       "given:f3#0"
      ],
      "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts, comparing by compare what each is short of a whole, the part from 6 and 5 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": 6,
-     "reason": "3 × 2",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#0"
-     ],
-     "result": 16,
-     "reason": "8 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f2#0"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
+     "reason": "6 − 5"
     },
     {
      "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
      "rule": "sub.fact",
      "inputs": [
       "given:f1#1",
       "given:f1#0"
      ],
      "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts, comparing by compare what each is short of a whole, the part from 6 and 5 by +, the part from 3 and 2 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#0",
-      "given:f1#0"
-     ],
-     "result": 6,
-     "reason": "3 × 2",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f2#1",
-      "given:f1#0"
-     ],
-     "result": 16,
-     "reason": "8 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f2#0"
-     ],
-     "result": 9,
-     "reason": "3 × 3"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "reason": "3 − 2"
     },
     {
      "id": "s10",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s11",
+      "step:s8",
       "given:f3#1",
-      "step:s13",
+      "step:s9",
       "given:f1#1"
      ],
      "result": "<",
      "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
     },
     {
-     "id": "s15",
+     "id": "s11",
      "rule": "frac.via_gap",
      "inputs": [
-      "step:s14"
+      "step:s10"
      ],
      "result": ">",
      "reason": "the larger the piece missing from the whole, the smaller the fraction"
     },
     {
-     "id": "s16",
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s15"
+      "step:s11"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -3747,22 +1193,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s15"
+      "step:s11"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s16"
+      "step:s12"
      ]
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -3789,51 +1235,29 @@
   },
   {
    "method": "taught: comparing by compare each with one half",
-   "answer": "step:s17",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "mul.double",
      "inputs": [
       "given:f2#0"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:f2#1"
      ],
      "result": "<",
      "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.double",
      "inputs": [
       "given:f1#0"
@@ -3842,30 +1266,30 @@
      "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:f1#1"
      ],
      "result": ">",
      "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_benchmark",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "where each falls against one half settles it"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -3877,40 +1301,21 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.decide_same",
      "inputs": [
       "given:f3#1",
@@ -3924,32 +1329,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s11",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "÷",
-     "reason": "divide: 6 ÷ 3",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
+     "id": "s9",
      "rule": "div.fact",
      "inputs": [
       "given:f3#1",
@@ -3958,288 +1341,36 @@
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
-      "step:s11"
+      "step:s8"
      ]
-    },
-    {
-     "id": "s13",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:f1#0",
-      "step:s12"
-     ],
-     "result": 4,
-     "reason": "2 × 2"
-    },
-    {
-     "id": "s14",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "step:s13",
-      "given:f3#1"
-     ],
-     "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4"
-    },
-    {
-     "id": "s15",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s16",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s14"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half, the factor from 6 and 3 by ×",
-   "answer": "step:s17",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f2#0"
-     ],
-     "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:f2#1"
-     ],
-     "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f1#0"
-     ],
-     "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s4",
-      "given:f1#1"
-     ],
-     "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "where each falls against one half settles it"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
      "id": "s10",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "scale one fraction",
-     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:f3#1",
-      "given:f1#1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 3 × ? = 6",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f3#1"
-     ],
-     "result": 2,
-     "reason": "3 × what is 6? 2",
-     "after": [
-      "step:s11"
-     ]
-    },
-    {
-     "id": "s13",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#0",
-      "step:s12"
+      "step:s9"
      ],
      "result": 4,
      "reason": "2 × 2"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "frac.cmp_like",
      "inputs": [
       "given:f3#0",
       "given:f3#1",
-      "step:s13",
+      "step:s10",
       "given:f3#1"
      ],
      "result": ">",
      "reason": "both in sixths: compare how many, 5 and 4"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s11"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -4251,22 +1382,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s14"
+      "step:s11"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s12"
      ]
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -4293,51 +1424,29 @@
   },
   {
    "method": "taught: comparing by compare each with one half, comparing by compare the sizes of the parts",
-   "answer": "step:s17",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "mul.double",
      "inputs": [
       "given:f2#0"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:f2#1"
      ],
      "result": "<",
      "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.double",
      "inputs": [
       "given:f1#0"
@@ -4346,30 +1455,30 @@
      "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:f1#1"
      ],
      "result": ">",
      "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_benchmark",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "where each falls against one half settles it"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -4381,40 +1490,21 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
+      "step:s5"
      ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:f3#0",
@@ -4428,13 +1518,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s9"
-     ]
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "given:f3#0",
@@ -4443,11 +1530,11 @@
      "result": 10,
      "reason": "5 × 2",
      "after": [
-      "step:s10"
+      "step:s8"
      ]
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
       "given:f3#1",
@@ -4457,7 +1544,7 @@
      "reason": "6 × 2"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
       "given:f1#1",
@@ -4467,22 +1554,22 @@
      "reason": "3 × 5"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s11",
-      "step:s12",
-      "step:s11",
-      "step:s13"
+      "step:s9",
+      "step:s10",
+      "step:s9",
+      "step:s11"
      ],
      "result": ">",
      "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15"
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -4494,22 +1581,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s14"
+      "step:s12"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s13"
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "ans.state",
      "inputs": [
       "given:f2",
@@ -4536,51 +1623,29 @@
   },
   {
    "method": "taught: comparing by compare each with one half, comparing by compare what each is short of a whole",
-   "answer": "step:s18",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "mul.double",
      "inputs": [
       "given:f2#0"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:f2#1"
      ],
      "result": "<",
      "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.double",
      "inputs": [
       "given:f1#0"
@@ -4589,30 +1654,30 @@
      "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:f1#1"
      ],
      "result": ">",
      "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_benchmark",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "where each falls against one half settles it"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": "go lower",
      "reason": "3/8 is less than 2/3: look lower",
@@ -4624,905 +1689,65 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ord.place",
      "inputs": [
       "given:f2",
       "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half, comparing by compare what each is short of a whole, the part from 3 and 2 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f2#0"
-     ],
-     "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:f2#1"
-     ],
-     "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f1#0"
-     ],
-     "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s4",
-      "given:f1#1"
-     ],
-     "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s3",
       "step:s5"
      ],
-     "result": "<",
-     "reason": "where each falls against one half settles it"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
      "result": 0,
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s7"
+      "step:s6"
      ]
     },
     {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
       "given:f3#1",
       "given:f3#0"
      ],
      "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half, comparing by compare what each is short of a whole, the part from 6 and 5 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f2#0"
-     ],
-     "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:f2#1"
-     ],
-     "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f1#0"
-     ],
-     "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s4",
-      "given:f1#1"
-     ],
-     "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "where each falls against one half settles it"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
+     "reason": "6 − 5"
     },
     {
      "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s10",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
      "rule": "sub.fact",
      "inputs": [
       "given:f1#1",
       "given:f1#0"
      ],
      "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s11",
-      "given:f3#1",
-      "step:s13",
-      "given:f1#1"
-     ],
-     "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
-    },
-    {
-     "id": "s15",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s16",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "place it here",
-     "reason": "5/6 is greater than 2/3: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s17",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "given:f3"
-     ],
-     "result": [
-      [
-       3,
-       8
-      ],
-      [
-       2,
-       3
-      ],
-      [
-       5,
-       6
-      ]
-     ],
-     "reason": "least to greatest"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half, comparing by compare what each is short of a whole, the part from 6 and 5 by +, the part from 3 and 2 by +",
-   "answer": "step:s18",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:f2#0",
-      "given:f2#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f2#0"
-     ],
-     "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:f2#1"
-     ],
-     "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:f1#0"
-     ],
-     "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s4",
-      "given:f1#1"
-     ],
-     "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "where each falls against one half settles it"
-    },
-    {
-     "id": "s7",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "go lower",
-     "reason": "3/8 is less than 2/3: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared"
-    },
-    {
-     "id": "s8",
-     "rule": "ord.place",
-     "inputs": [
-      "given:f2",
-      "given:f1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1",
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "reason": "3 − 2"
     },
     {
      "id": "s10",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f3#1",
-      "given:f3#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f3#0",
-      "given:f3#1"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:f1#1",
-      "given:f1#0"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:f1#0",
-      "given:f1#1"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s11",
+      "step:s8",
       "given:f3#1",
-      "step:s13",
+      "step:s9",
       "given:f1#1"
      ],
      "result": "<",
      "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
     },
     {
-     "id": "s15",
+     "id": "s11",
      "rule": "frac.via_gap",
      "inputs": [
-      "step:s14"
+      "step:s10"
      ],
      "result": ">",
      "reason": "the larger the piece missing from the whole, the smaller the fraction"
     },
     {
-     "id": "s16",
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s15"
+      "step:s11"
      ],
      "result": "place it here",
      "reason": "5/6 is greater than 2/3: it goes just after it",
@@ -5534,22 +1759,22 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:f3",
       "given:f2",
       "given:f1",
-      "step:s15"
+      "step:s11"
      ],
      "result": 2,
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
-      "step:s16"
+      "step:s12"
      ]
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "given:f2",

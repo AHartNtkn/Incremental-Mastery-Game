@@ -7,7 +7,7 @@ It calls guard.require_procedure_p first (C11), then builds from the skills side
   content/<subject>/procedure/bank/          the traced sampled problems and anchors
   content/<subject>/procedure/split.json     the units (construct.split)
   content/<subject>/procedure/productions.py the step library: the base (construct.base_of) and roles
-  content/<subject>/procedure/translation.json  declared registry equivalences (families[F].same_task)
+  content/<subject>/procedure/productions.py SAME_TASK, declared registry equivalences (note 35 L1)
 and writes content/<subject>/dag.json in schema mastery-dag/1. Nothing from the game side (items,
 templates, gate reports, durations) is read; node minutes are the game side's.
 
@@ -17,12 +17,14 @@ The construction, by note 67's clauses:
   C3 a single-step gate per atom: realized when a family's gate does exactly that step on every
      route (base steps aside), else generated and provisional;
   C4 a route calls node u when one of u's gate routes, base steps removed, embeds in it;
-  C5 u -> v iff u is called on every route of some gate item of v; cycles are refused; the
+  C5 u -> v iff u is called on every route of some gate item of v (only then: a step on some routes is
+     not an edge); cycles are refused; the
      published prereqs are the transitive reduction;
   C6 components: the union over gate items of the units on every route;
   C7 at most one new unit on the witness route (a reproduction: C3-C4 make it hold);
   C8 every gate item has a route doable with the predecessors' units plus the new one;
-  C9 provisional marks; C10 minutes from durations.node_minutes;
+  C9 provisional marks; C13 a family whose methods share too little lists them as alternatives (anyOf,
+     note 144);
   (C12, which refused a publish that dropped ids a saved town used, is withdrawn: CLAUDE.md rule 15
      erases towns on such a change; decision 2026-12-01 "Process has to earn its place").
 Every refusal is collected and reported together; nothing is written on a refusal.
@@ -289,7 +291,7 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
-def build(items_record, split_record, P, subject="?", equivalences=None, names=None):
+def build(items_record, split_record, P, subject="?", equivalences=None, names=None, either=()):
     """The DAG dict, or DagError listing every refusal.
 
     `equivalences` is the declared registry equivalence (note 35 L1; note 67 C5): {family: family it is the same
@@ -406,13 +408,6 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                 per = [{u for u, prs in prov.items() if u != v and any(emb(key, p, i, k) for key, p in prs)}
                        for k in range(len(routes[i]))]
                 ps |= set.intersection(*per)
-            # a step that runs on some of a gate's routes but not all (a method choice and what only one method
-            # does) is not called on every route, yet a lesson taken by that route would introduce it again
-            # though its own step node teaches it; that step node is a predecessor too
-            if n["kind"] == "composition":
-                for i in n["items"]:
-                    some = set().union(*U[i]) - frozenset.intersection(*U[i])
-                    ps |= {a for a in some if a in nodes and nodes[a]["kind"] == "step" and a != v}
             pred[v] = ps
         # Any cycle of distinct nodes is a construction error (§7.13 item 2; note 35 L2). Two families that
         # are one task are a registry equivalence the subject declares; the tool never infers it (L1).
@@ -431,12 +426,21 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             closure[v] = c
         K = {v: ({nodes[v]["unit"]} if nodes[v]["generated"] else set().union(*[frozenset.intersection(*U[i]) for i in nodes[v]["items"]]))
              for v in nodes}
-        new = {}
+        new, alt = {}, {}
         for v in topo:
             n = nodes[v]
             M = set().union(*[K[u] for u in closure[v]]) if closure[v] else set()
             if n["generated"]:
                 new[v] = {n["unit"]}
+                continue
+            if n["kind"] == "composition" and set(n["families"]) & set(either):
+                # Methods that share too little (note 144): no route is doable with what every route calls plus
+                # one unit. The node needs all of one method's parts, for some method: its prerequisites are
+                # still what every route calls (§7.13), and each minimal set of a route's other parts is one
+                # alternative; the node opens when one alternative is mastered, and teaches only the combination.
+                sets = {frozenset(u - M) for i in n["items"] for u in U[i]}
+                alt[v] = sorted((sorted(a) for a in sets if not any(b < a for b in sets)), key=lambda a: (len(a), a))
+                new[v] = set()
                 continue
             nv = None
             for i in n["items"]:
@@ -453,7 +457,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                 for F in n["families"]:
                     bad.setdefault(F, f"step node {v}: new units {sorted(nv)}, not its atom")
             new[v] = nv
-        return (nodes, gen, pred, topo, closure, K, new), bad
+        return (nodes, gen, pred, topo, closure, K, new, alt), bad
 
     def refuted_alone(F, i):
         """True when realization i of F fails C7 or C8 under every choice of the other families: tested with
@@ -515,21 +519,20 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     # A coupled choice ships the feasible tuple found, its nodes marked provisional with the reason: a playable
     # DAG now is worth more than a least tuple later (decision 2026-12-01 "Process has to earn its place").
     coupled_fams = {F for F, _ in coupled}
-    notes = [f"family {F}: realization {g} was passed over only under the other families' current choices, so this "
-             f"tuple may not be the least (note 67 C2)" for F, g in coupled]
+    # dag.json names no problem (procedure/tasks.md §3): a note names the family, never the realization
+    notes = [f"family {F}: a realization was passed over only under the other families' current choices, so this "
+             f"tuple may not be the least (note 67 C2)" for F in sorted(coupled_fams)]
     if dead:
         # A family none of whose realizations can ship is left out, and the DAG ships without it, saying why
         # (decision 2026-12-01 "Process has to earn its place": a playable DAG now beats none).
-        why = [f"family {F} left out: no realization of it in the bank can ship (each refuted whatever the other "
-               f"families choose; §7.15 item 1): " + " | ".join(tried[F]) for F in sorted(dead)]
-        keep = {i: it for i, it in items.items() if cls(it["family"]) not in dead}
-        kept_fams = {it["family"] for it in keep.values()}
-        d = build({**items_record, "items": keep}, split_record, P, subject,
-                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams}, names)
-        d["notes"] = why + notes + d.get("notes", [])
-        d["left_out"] = sorted(set(d.get("left_out", [])) | {G for F in dead for G in members.get(F, [F])})
-        return d
-    nodes, gen, pred, topo, closure, K, new = pieces
+        if not set(dead) <= set(either):
+            # no realization of these families has a route doable with what every route calls plus one unit:
+            # each ships needing one of its methods' parts (note 144), and the others are chosen again
+            return build(items_record, split_record, P, subject, equivalences, names, either=set(either) | set(dead))
+        raise DagError([f"family {F}: {tried[F][-1]}" for F in sorted(dead)])
+    notes += [f"family {F}: no realization has a route doable with what every route calls plus one unit, so it "
+              f"needs one of its methods' parts (anyOf; note 144)" for F in sorted(set(either) & set(cands))]
+    nodes, gen, pred, topo, closure, K, new, alt = pieces
     reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
     out_nodes = []
     for v in topo:
@@ -539,6 +542,8 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         node = {"id": v, "title": fam_title or (step_name[:1].upper() + step_name[1:] if step_name else v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
+        if v in alt:
+            node["anyOf"] = alt[v]
         if n["generated"]:
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
         if n["families"]:

@@ -78,8 +78,6 @@ SAY = {
     "frac.via_numerators": lambda v, r: f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts, {r}",
     "meth.add_sides": lambda v, r: f"the sides are {', '.join(map(str, v[0]))}: add the four sides",
     "meth.double_sum": lambda v, r: f"the sides are {', '.join(map(str, v[0]))}: add a length and a width, then double",
-    "meth.recall_factor": lambda v, r: (lambda x: f"recall the fact: {x[1]} × ? = {x[0]}")(v[0] if len(v) == 1 else v),
-    "meth.divide": lambda v, r: (lambda x: f"divide: {x[0]} ÷ {x[1]}")(v[0] if len(v) == 1 else v),
     "mix.decide_make_whole": lambda v, r: f"{v[0]} parts are at least the {v[1]} in a whole: make wholes",
     "mix.decide_keep": lambda v, r: f"{v[0]} parts are fewer than the {v[1]} in a whole: keep the fraction",
     "mix.decide_wholes_differ": lambda v, r: "the wholes are not equal: they settle which is larger",

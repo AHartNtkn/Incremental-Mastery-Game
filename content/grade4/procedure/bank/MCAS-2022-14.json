@@ -10,111 +10,34 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:c_n",
-      "given:a_n"
-     ],
-     "result": "÷",
-     "reason": "divide: 9 ÷ 3",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s2",
      "rule": "div.fact",
      "inputs": [
       "given:c_n",
       "given:a_n"
      ],
      "result": 3,
-     "reason": "9 ÷ 3: 3 × 3 = 9",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_d",
-      "step:s2"
-     ],
-     "result": 15,
-     "reason": "5 × 3"
-    },
-    {
-     "id": "s4",
-     "rule": "ans.state",
-     "inputs": [
-      "given:c_n",
-      "step:s3"
-     ],
-     "result": [
-      9,
-      15
-     ],
-     "reason": "the top was multiplied by 3, so the bottom is too: 9/15"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 9 and 3 by ×",
-   "answer": "step:s4",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:c_n",
-      "given:a_n"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 3 × ? = 9",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+     "reason": "9 ÷ 3: 3 × 3 = 9"
     },
     {
      "id": "s2",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:a_n",
-      "given:c_n"
-     ],
-     "result": 3,
-     "reason": "3 × what is 9? 3",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:a_d",
-      "step:s2"
+      "step:s1"
      ],
      "result": 15,
      "reason": "5 × 3"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ans.state",
      "inputs": [
       "given:c_n",
-      "step:s3"
+      "step:s2"
      ],
      "result": [
       9,

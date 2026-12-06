@@ -34,6 +34,86 @@ def instance(fid, givens):
     return cls.finish(g)
 
 
+def _accepts(rule, vals, option):
+    """Whether production `rule` takes `option` on these inputs (in bounds and checked)."""
+    q = teacher.P.PRODUCTIONS[rule]
+    try:
+        return q.get("picks") == option and q["in_bounds"](vals) and bool(q["check"](vals, option))
+    except Exception:
+        return False
+
+
+def free_choices(written):
+    """Drop every method choice a learner cannot get wrong (note 140, generalized; P "how skills are found":
+    a skill is "something a learner can fail on its own"). A pick among methods is written as a step by the
+    taught method wherever two are taught; it is kept only where it can be wrong:
+      - where every option on its menu is a method that works on its inputs, no option is wrong (note 140);
+      - where the method it picks works at every menu, over the bank, that offers it, picking it is never
+        wrong, whatever the other options.
+    The traces then part at their first differing step. `written`: [(problem, [(method, Trace)])]."""
+    picks = {}
+    for _, ts in written:
+        for _, t in ts:
+            for st in t.steps:
+                for o in st.get("options") or []:
+                    picks.setdefault(o, []).append(t.vals[st["id"]])
+    by_pick = {}
+    for r, q in teacher.P.PRODUCTIONS.items():
+        if q.get("role") == "choose" and q.get("picks") is not None:
+            by_pick.setdefault(q["picks"], []).append(r)
+    never_wrong = {r for o, rs in by_pick.items() for r in rs
+                   if picks.get(o) and all(any(_accepts(r2, v, o) for r2 in rs) for v in picks[o])}
+    dropped = {}
+    for _, ts in written:
+        for _, t in ts:
+            gone = set()
+            for st in t.steps:
+                q = teacher.P.PRODUCTIONS[st["rule"]]
+                if q.get("role") != "choose" or q.get("picks") is None:
+                    continue
+                v = t.vals[st["id"]]
+                free = all(any(_accepts(r, v, o) for r in by_pick.get(o, [])) for o in st["options"])
+                if free or st["rule"] in never_wrong:
+                    gone.add(st["id"])
+                    dropped[st["rule"]] = dropped.get(st["rule"], 0) + 1
+            if gone:
+                _remove(t, gone)
+    return dropped
+
+
+def _remove(t, gone):
+    """Remove steps `gone` from a trace and renumber; a step that followed a removed decision follows what
+    that decision followed."""
+    succ = {}
+    for st in t.steps:
+        if st["id"] in gone:
+            succ[st["id"]] = [a for a in st.get("after") or []]
+    def resolve(refs):
+        out = []
+        for a in refs:
+            sid = a.partition(":")[2]
+            out += resolve(succ[sid]) if sid in succ else [a]
+        return out
+    kept = [st for st in t.steps if st["id"] not in gone]
+    for st in kept:
+        for i in st["inputs"]:
+            assert i.partition("#")[0].partition(":")[2] not in gone, f"{st['rule']} reads a removed choice"
+    new = {st["id"]: f"s{k + 1}" for k, st in enumerate(kept)}
+    t.vals = {new[st["id"]]: t.vals[st["id"]] for st in kept}
+    ren = lambda ref: (lambda base, sep, tail: f"step:{new[base[5:]]}" + sep + tail if base.startswith("step:") else ref)(*ref.partition("#"))
+    for st in kept:
+        st["inputs"] = [ren(i) for i in st["inputs"]]
+        if "after" in st:
+            aft = list(dict.fromkeys(ren(a) for a in resolve(st["after"])))
+            if aft:
+                st["after"] = aft
+            else:
+                del st["after"]
+        st["id"] = new[st["id"]]
+    t.steps[:] = kept
+    t.answer = [ren(a) for a in t.answer]
+
+
 def main():
     fams = families()
     (PROC / "families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
@@ -58,50 +138,43 @@ def main():
     bank.mkdir(exist_ok=True)
     for p in bank.glob("*.json"):
         p.unlink()
-    n = 0
+    written = []   # (problem without traces, [(method, Trace)])
     for st in STATEMENTS:
         key, fid, numbers = st["id"], st["family"], st["numbers"]
         g = instance(fid, st["givens"])
-        traces = []
-        for method, t in catalog.FAMILIES[fid].solve_all(g):
+        ts = list(catalog.FAMILIES[fid].solve_all(g))
+        for method, t in ts:
             if t.givens != g:
                 sys.exit(f"{key}: the solver changed the givens")
-            if t.answer != [f"step:{t.steps[-1]['id']}"]:
-                sys.exit(f"{key}: the trace does not end with the answer")
-            traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
-        q = {"id": key, "family": fid, "numbers": numbers, "givens": g, "traces": traces}
-        (bank / f"{key}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
-        n += 1
+        written.append(({"id": key, "family": fid, "numbers": numbers, "givens": g}, ts))
     # the bank extended by problems written by hand (§7.3 step 3, note 39 S6): a problem whose worked
-    # solution shows a step type no item's problem shows, a gate realization, or a stated-method
-    # realization (extend.json)
+    # solution shows a step type no item's problem shows, or a gate realization (extend.json)
     ext = PROC / "extend.json"
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
-        if e["type"] == "@stated":
-            # a stated-method realization (note 72 rule 2): an instance of the family with its method stated as a
-            # given (plan, not a parameter of Θ), a problem of the family storing that method's trace alone
-            plan = [list(x) for x in e["plan"]]
-            traces = [{"method": "taught", "answer": t.answer[0], "steps": t.steps} for m, t in catalog.FAMILIES[fid].solve_all(g)
-                      if m == e["method"]]
-            if len(traces) != 1:
-                sys.exit(f"{e['id']}: {len(traces)} methods follow the stated plan; rewrite it in extend.json")
-            q = {"id": e["id"], "family": fid,
-                 "numbers": f"written by hand as a stated-method realization of {fid} (note 72 rule 2)",
-                 "params": e.get("params", {}), "givens": {**g, "plan": [o for _, o in plan]}, "traces": traces}
-            (bank / f"{e['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
-            n += 1
-            continue
-        traces = [{"method": m, "answer": t.answer[0], "steps": t.steps} for m, t in catalog.FAMILIES[fid].solve_all(g)]
+        ts = list(catalog.FAMILIES[fid].solve_all(g))
+        written.append(({"id": e["id"], "family": fid, "numbers": (f"written by hand to extend the bank: it shows {e['type']}" if e["type"] != "@gate" else
+                         "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones"),
+                         "params": e.get("params", {}), "givens": g, "_type": e["type"]}, ts))
+    dropped = free_choices(written)
+    n = 0
+    for q, ts in written:
+        typ = q.pop("_type", None)
+        traces = []
+        for method, t in ts:
+            if t.answer != [f"step:{t.steps[-1]['id']}"]:
+                sys.exit(f"{q['id']}: the trace does not end with the answer")
+            traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
         # a gate realization (@gate) is chosen on the units of the split, which this stage writes after the
         # bank; whether its lesson adds one unit is decided again by procedure/dag.py (C7, C8)
-        if e["type"] != "@gate" and not any(s["rule"] == e["type"] for tr in traces for s in tr["steps"]):
-            sys.exit(f"{e['id']}: its worked solution no longer shows {e['type']}; rewrite it in extend.json")
-        q = {"id": e["id"], "family": fid, "numbers": (f"written by hand to extend the bank: it shows {e['type']}" if e["type"] != "@gate" else
-                    "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones"),
-             "params": e.get("params", {}), "givens": g, "traces": traces}
-        (bank / f"{e['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
+        if typ not in (None, "@gate") and not any(s["rule"] == typ for tr in traces for s in tr["steps"]):
+            sys.exit(f"{q['id']}: its worked solution no longer shows {typ}; rewrite it in extend.json")
+        q["traces"] = traces
+        (bank / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
+    if dropped:
+        print("method choices no learner can get wrong, not written (note 140):",
+              ", ".join(f"{r} {k}" for r, k in sorted(dropped.items())))
     print(f"{len(fams)} families, {n} bank problems")
 
 

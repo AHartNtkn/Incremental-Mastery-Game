@@ -79,6 +79,7 @@ class Trace:
         self.forced = {}   # method choices fixed for this trace: key -> option (see pick)
         self.taken = []    # method choices made on the way: (key, option, options, label)
         self.pending = None  # the decision just written, until the step it settles is written
+        self.vals = {}       # step id -> the values of its inputs (build.py's free-choice rule reads them; never stored)
 
     def pick(self, key, options, label):
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""
@@ -122,6 +123,7 @@ class Trace:
         if self.pending and not any(r.partition("#")[0] == f"step:{self.pending}" for r in st["inputs"]):
             st["after"] = [f"step:{self.pending}"]
         self.pending = sid if st.get("kind") == "decision" else None
+        self.vals[sid] = vals
         self.steps.append(st)
         return Ref(f"step:{sid}", result)
 
@@ -160,13 +162,8 @@ REL_WHY = {
     "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
 }
-METHOD = {"÷": "meth.divide", "×": "meth.recall_factor", "−": "meth.subtract", "+": "meth.recall_part"}
-METHOD_WHY = {"÷": lambda v: f"divide: {_n(v[0])} ÷ {_n(v[1])}", "×": lambda v: f"recall the fact: {_n(v[1])} × ? = {_n(v[0])}",
-              "−": lambda v: f"subtract: {_n(v[0])} − {_n(v[1])}", "+": lambda v: f"recall the fact: {_n(v[1])} + ? = {_n(v[0])}"}
 
 
-FEATURE = {"factor": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-           "part": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"}
 
 
 class Op:
@@ -196,12 +193,7 @@ def setup(t, part, i=0, extra=(), why=None, show=None, then=None):
     xs = [r[k] for k in range(len(q))]
     if then:      # what is done with the relation before it is worked (an equation written from it)
         then(Ref(r.ref, r.value), xs)
-    methods = P._methods(ask)
-    sym = t.pick(f"{part.ref}/{i}", methods, "the unknown from " + " and ".join(_n(x) for x in q))
-    if len(methods) == 1:
-        return Op(sym), xs
-    o = t.step(METHOD[sym], [r], METHOD_WHY[sym](q), (methods, FEATURE[pat]), result=sym)
-    return o, (xs if sym in ("÷", "−") else [xs[1], xs[0]])
+    return Op(P.INVERSE[pat]), xs
 
 
 def read_rel(t, sit, refs, why):
@@ -211,27 +203,15 @@ def read_rel(t, sit, refs, why):
     r = t.step(f"rel.{sit}", refs, why, result=q)
     xs = [r[k] for k in range(len(q))]
     ask = {"situation": sit, "q": q}
-    pat = P.PATTERN[sit]
-    methods = P._methods(ask)
-    sym = t.pick(f"{r.ref}/rel", methods, "the unknown from " + " and ".join(_n(x) for x in q))
-    if len(methods) == 1:
-        return Op(sym), xs
-    o = t.step(METHOD[sym], [r], METHOD_WHY[sym](q), (methods, FEATURE[pat]), result=sym)
-    return o, (xs if sym in ("÷", "−") else [xs[1], xs[0]])
+    return Op(P.INVERSE[P.PATTERN[sit]]), xs
 
 
 def unknown(t, sym, xs, inverse):
-    """The unknown of a missing-factor or missing-part clause: by the inverse operation (inverse(*xs)),
-    or, in the direct form, as a recalled fact."""
-    if sym == "×":
-        return t.step("mul.missing_fact", xs, f"{xs[0].value} × what is {xs[1].value}? {xs[1].value // xs[0].value}")
-    if sym == "+":
-        return t.step("add.missing_fact", xs, f"{xs[0].value} + what is {xs[1].value}? {xs[1].value - xs[0].value}")
-    t.chosen = True      # the method is already chosen: the quotient does not choose again
-    try:
-        return inverse(*xs)
-    finally:
-        t.chosen = False
+    """The unknown of a missing-factor or missing-part clause, by the inverse operation (inverse(*xs)).
+    Recalling `k × ? = total` or `k + ? = total` as a fact is not a second method: it takes the same inputs
+    to the same result as the quotient or difference fact, so it is the same step (P §7.3, "Ingredients":
+    one schema once the values are abstracted; LOG item 89)."""
+    return inverse(*xs)
 
 
 # ------------------------------------------------------------------ place value
@@ -596,14 +576,6 @@ def quotient(t, a, b, what="the number being divided"):
     if a.value == b.value:
         return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
     fact = b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0
-    if fact and not getattr(t, "chosen", False) and P._missing_mul(b.value, a.value):
-        # a missing factor within the facts: divide, or recall the times fact (LOG items 28, 73, 74), unless the
-        # relation read already chose (unknown)
-        ms = ["÷", "×"]
-        sym = t.pick(f"fact/{a.ref}/{b.ref}", ms, f"the factor from {a.value} and {b.value}")
-        t.step(METHOD[sym], [a, b], METHOD_WHY[sym]([a.value, b.value]), (ms, FEATURE["factor"]), result=sym)
-        if sym == "×":
-            return t.step("mul.missing_fact", [b, a], f"{b.value} × what is {a.value}? {a.value // b.value}")
     if b.value == 10 and a.value % 10 == 0 and a.value <= 990:
         return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
     if fact:
@@ -635,7 +607,7 @@ def divides(t, n, k, what="the number"):
 def partner(t, n, K):
     """The other factor of a pair, once K is known to divide n: a fact, or the quotient already found."""
     if n.value <= 10 * K.value:
-        return t.step("mul.missing_fact", [K, n], f"{K.value} × what is {n.value}? {n.value // K.value}")
+        return t.step("div.fact", [n, K], f"{K.value} × what is {n.value}? {n.value // K.value}")
     q = getattr(t, "last_quotient", None)
     if isinstance(q, list):
         return compose(t, q, "the quotient: the partner")
@@ -969,12 +941,6 @@ def make_wholes(t, n, d):
 def missing_part_fact(t, total, k, wa="the whole", wb="the known part"):
     """A missing part found where no clause poses it (LOG item 77): within the facts, subtract or recall the
     addition fact, as a missing factor is divided or recalled (item 73); otherwise subtract."""
-    if not getattr(t, "chosen", False) and P._missing_add(k.value, total.value):
-        ms = ["−", "+"]
-        sym = t.pick(f"part/{total.ref}/{k.ref}", ms, f"the part from {total.value} and {k.value}")
-        t.step(METHOD[sym], [total, k], METHOD_WHY[sym]([total.value, k.value]), (ms, FEATURE["part"]), result=sym)
-        if sym == "+":
-            return t.step("add.missing_fact", [k, total], f"{k.value} + what is {total.value}? {total.value - k.value}")
     return sub_any(t, total, k, wa, wb)
 
 

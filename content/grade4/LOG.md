@@ -1314,3 +1314,23 @@ failed the translation on one high finding and three medium ones.
       takes every form, each instance written in its own form. 30 written
       anchors' steps occur in more than one form; `pv.term_thousands` is
       back to 30, and 232 of 300 families hold 30 problems.
+
+89. **The skill bag after an independent review** (2026-12-06; decision
+    "Grade 4's skill bag rebuilt after an independent review").
+    - *Method choices no learner can get wrong are not written*
+      (`tools/build.py` `free_choices`, note 140): a pick among methods is
+      kept only where the option it takes could be wrong. Every grade 4
+      method choice offered only methods that work, so none is kept; the
+      traces part at their first differing step.
+    - *One schema, one step type* (P §7.3 "Ingredients"; replaces item 28's
+      second method). Recalling `k × ? = total` takes the same inputs to the
+      same result as `total ÷ k`, so it is `div.fact`; `k + ? = total` is
+      `sub.fact`. An equation for a missing factor or part is one step in
+      either form (`eq.write_quotient`, `eq.write_difference` accept both).
+    - *No stated-method gates.* The 28 `@stated` realizations are removed:
+      the stated method could not be checked at the end state. Families
+      whose methods share too little ship with alternatives (`anyOf`,
+      note 144). The `@gate` realization of mixed_sum_test with no whole
+      is removed: it was frac_sum_test.
+    - *What crosses to the problem side.* A written anchor's family no
+      longer carries `theta` (the bank's input tuples) in `families.json`.

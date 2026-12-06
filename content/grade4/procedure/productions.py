@@ -300,17 +300,6 @@ def _missing_add(k, total):
     with no second method (as `_missing_mul`; LOG item 78)."""
     return _int(k, total) and 1 <= k < total and _add_fact(k, total - k)
 
-def _methods(ask):
-    """The methods that find the unknown of an ask: its operation always; for a missing factor or part,
-    recalling it as a fact too when `k × ? = total` or `k + ? = total` is one (LOG item 28)."""
-    pat, q = PATTERN[ask["situation"]], ask["q"]
-    out = [INVERSE[pat]]
-    if pat == "factor" and len(q) == 2 and _missing_mul(q[1], q[0]):
-        out.append("×")
-    if pat == "part" and len(q) == 2 and _missing_add(q[1], q[0]):
-        out.append("+")
-    return out
-
 def _part(x):
     return isinstance(x, dict) and isinstance(x.get("asks"), list) and isinstance(x.get("text"), str)
 
@@ -334,19 +323,6 @@ def _relation(sit):
             return r == list(v)
         return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r or x == r for x in v[1:])
     return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and (_part(v[0]) or len(v) == 2 and _int(*v)), check=check)
-
-def _method(sym):
-    """Which method finds a missing factor or part where two are taught: the inverse operation, or
-    recalling the fact (`k × ? = total`, `k + ? = total`). Input: the relation's known quantities
-    [total, k]. Either is correct when the fact is one the learner knows; the step records the choice."""
-    def ok(v, r):
-        # the relation read (a list), or, where no clause or figure states one, the two quantities themselves
-        # (a scale factor, a side; review 14 M-1)
-        x = v[0] if len(v) == 1 else list(v)
-        if not (isinstance(x, list) and len(x) == 2 and r == sym):
-            return False
-        return {"÷": True, "×": _missing_mul(x[1], x[0]), "−": True, "+": _missing_add(x[1], x[0])}[sym]
-    return dict(role="choose", arity=None, picks=sym, in_bounds=lambda v: len(v) == 1 and isinstance(v[0], list) or len(v) == 2 and _int(*v), check=ok)
 
 def _rect_sides(v, r):
     """A rectangle's four sides from its length and width: two of each (opposite sides are equal). Read from
@@ -542,8 +518,6 @@ PRODUCTIONS = {
     "rem.decide_drop": _decision(lambda v: ("one more for what is left" if _leftover_kind(v[0]) == "must_fit" else "drop what is left") if v[1] > 0 else None,
                                  "drop what is left", 2, lambda v: _leftover_kind(v[0]) is not None and _int(v[1])),
     # the unknown of `k × ? = total` and `k + ? = total`, recalled (inputs: k, total)
-    "mul.missing_fact": dict(role="execute", arity=2, run=lambda v: v[1] // v[0], in_bounds=lambda v: _missing_mul(v[0], v[1])),
-    "add.missing_fact": dict(role="execute", arity=2, run=lambda v: v[1] - v[0], in_bounds=lambda v: _missing_add(v[0], v[1])),
 
     # ---- fractions
     "frac.decide_same": _decision(lambda v: _scale(v), "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
@@ -693,24 +667,19 @@ PRODUCTIONS = {
     # ---- equations
     # an equation written from a relation, one key per form (review 9 M-5; §7.15 item 13):
     # `total ÷ k = n`, `whole − k = n` (the letter alone on the right) …
-    "eq.write_quotient": dict(role="execute", arity=3, run=lambda v: f"{v[0]} ÷ {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str)),
-    "eq.write_difference": dict(role="execute", arity=3, run=lambda v: f"{v[0]} − {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str)),
-    # … `k × n = total`, `k + n = whole` (the letter in an operand slot) …
-    "eq.write_missing_factor": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[2]) and isinstance(v[1], str)),
-    "eq.write_missing_addend": dict(role="execute", arity=3, run=lambda v: f"{v[0]} + {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[2]) and isinstance(v[1], str)),
+    # an equation for a missing factor or part, the letter for the unknown (inputs: total or whole, the known
+    # factor or part, the letter). Any correct form is the step: `total ÷ k = x` and `k × x = total` take the
+    # same inputs to an equation of the same relation, so they are one schema (P §7.3 "Ingredients"; LOG item 89)
+    "eq.write_quotient": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
+                              check=lambda v, r: r in (f"{v[0]} ÷ {v[1]} = {v[2]}", f"{v[1]} × {v[2]} = {v[0]}")),
+    "eq.write_difference": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
+                                check=lambda v, r: r in (f"{v[0]} − {v[1]} = {v[2]}", f"{v[1]} + {v[2]} = {v[0]}")),
     # … or a product with its value found: `a × b = p`
     # … or a product with a letter for its value: `a × b = n` (inputs: a, b, the letter)
     "eq.write_total": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str)),
     "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2]),
-    # which equation to write for a missing part (inputs: the relation's whole and known part): either is a
-    # correct equation, whatever the numbers
     # a sum of fractions with its value: `a/d + b/d = s/d` (inputs: a, b, s, d)
     "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1),
-    # which equation to write for a missing factor (input: the relation's total and known factor)
-    "eq.decide_quotient": dict(role="choose", arity=1, picks="total ÷ factor", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
-                               check=lambda v, r: r == "total ÷ factor"),
-    "eq.decide_factor": dict(role="choose", arity=1, picks="factor × ? = total", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
-                             check=lambda v, r: r == "factor × ? = total"),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
     # a fraction read as a count of unit parts: n/d is n parts of size 1/d (review 11 S-1)
     "frac.unit_count": dict(role="recognize", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
@@ -722,11 +691,6 @@ PRODUCTIONS = {
     "frac.decide_num_scale": _decision(_num_scale, "scale one fraction", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_num_scale_both": _decision(_num_scale, "use the product of the numerators", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.as_whole": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
-    "eq.decide_difference": dict(role="choose", arity=1, picks="whole − part", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
-                                 check=lambda v, r: r == "whole − part"),
-    "eq.decide_addend": dict(role="choose", arity=1, picks="part + ? = whole", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
-                             check=lambda v, r: r == "part + ? = whole"),
-
     # a straight angle measures 180° (input: the clause that names it)
     "ang.straight": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: _part(v[0]) and any(a.get("named") == "straight" for a in v[0]["asks"])),
     # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
@@ -745,8 +709,6 @@ PRODUCTIONS = {
 
 for _sit in PATTERN:
     PRODUCTIONS[f"rel.{_sit}"] = _relation(_sit)
-for _sym, _name in (("÷", "divide"), ("×", "recall_factor"), ("−", "subtract"), ("+", "recall_part")):
-    PRODUCTIONS[f"meth.{_name}"] = _method(_sym)
 # a rectangle's perimeter (input: its four sides): add the four, or add a length and a width and double
 # the sum (2 × (l + w)); either always works (LOG item 46)
 _PERIM = lambda v: isinstance(v[0], list) and len(v[0]) == 4 and v[0][0] == v[0][2] and v[0][1] == v[0][3]
@@ -1096,7 +1058,6 @@ PORTS = {
     'add.decide_no_carry': [["number"]],
     'add.digit_on': [["number", "number"]],
     'add.fact': [["number", "number"]],
-    'add.missing_fact': [["number", "number"]],
     'ang.count_degrees': [["number"]],
     'ang.decide_inner': [["word"]],
     'ang.decide_outer': [["word"]],
@@ -1152,14 +1113,8 @@ PORTS = {
     'div.one': [["number", "number"]],
     'div.qdigit': [["number", "number"]],
     'div.self': [["number", "number"]],
-    'eq.decide_addend': [["numbers"]],
-    'eq.decide_difference': [["numbers"]],
-    'eq.decide_factor': [["numbers"]],
-    'eq.decide_quotient': [["numbers"]],
     'eq.write_difference': [["number", "number", "word"]],
     'eq.write_frac_sum': [["number", "number", "number", "number"]],
-    'eq.write_missing_addend': [["number", "word", "number"]],
-    'eq.write_missing_factor': [["number", "word", "number"]],
     'eq.write_product': [["number", "number", "number"]],
     'eq.write_quotient': [["number", "number", "word"]],
     'eq.write_total': [["number", "number", "word"]],
@@ -1205,12 +1160,8 @@ PORTS = {
     'meth.add_known_first': [["number*"]],
     'meth.add_sides': [["numbers"]],
     'meth.combine_first': [["clause", "clause", "clause"]],
-    'meth.divide': [["number*"], ["numbers*"]],
     'meth.double_sum': [["numbers"]],
     'meth.each_then_add': [["clause", "clause", "clause"]],
-    'meth.recall_factor': [["number*"], ["numbers*"]],
-    'meth.recall_part': [["number*"], ["numbers*"]],
-    'meth.subtract': [["number*"], ["numbers*"]],
     'meth.subtract_each': [["number*"]],
     'meth.sum_first': [["clause", "number*"]],
     'meth.times_each': [["clause", "number*"]],
@@ -1225,7 +1176,6 @@ PORTS = {
     'mix.meth_wholes': [["number*"]],
     'mul.double': [["number"]],
     'mul.fact': [["number", "number"]],
-    'mul.missing_fact': [["number", "number"]],
     'mul.one': [["number", "number"]],
     'mul.square_fact': [["number"]],
     'name.periods': [["word"]],

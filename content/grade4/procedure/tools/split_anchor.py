@@ -83,8 +83,10 @@ def main():
         rule = q["family"].split(":", 1)[1]
         fams.append({"id": q["family"], "givens": list(q["givens"]), "requested": f"the result of one step of {rule}",
                      "params": {}, "fixed": {}, "checker": q["family"], "method": None,
-                     "written": "anchor written where missing (P step 4)",
-                     **({"theta": q["theta"]} if "theta" in q else {})})
+                     # the anchor's theta (the bank's input tuples) stays on the skill side, in the bank: the family's
+                     # declaration is read by the problem side and carries no sampled value (procedure/tasks.md §3);
+                     # a step's declared domain is in the step library
+                     "written": "anchor written where missing (P step 4)"})
     fpath.write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")

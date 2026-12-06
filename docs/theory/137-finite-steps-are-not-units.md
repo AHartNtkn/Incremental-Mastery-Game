@@ -1,13 +1,9 @@
 # 137. A step whose whole input is a few symbols
 
-**Status:** resolution (Claude, 2026-12-03), built. Found when 26 grade 4
-single-step items failed G4 (note 136 §6) and the project lead asked what skill has
-only 2 or 3 problems (12-03 00:19). Governs: whether a step with a
-declared finite input domain is a unit (`procedure/construct.py`
-`finite_units`, `anchor_order`'s `local`; `procedure/dag.py`), and how a
-finite step that is a unit is posed (`interfaces/src/engine/skillfree.ts`
-`wholeRate`, `game/src/core/problems.ts` `scoredSeeds`). Limits P §7.3
-step 3 and §7.14 item 3; generalizes note 77 rule 3 step 3. Open: §6.
+**Status:** resolution (Claude, 2026-12-03); §2 (the bound g*) and §3 rule 2 (pose the whole
+domain) stand. §3 rule 1 (local steps) was withdrawn on 2026-12-03: every unit is a node (P "how
+skills are found"), and what certifies a step with g* > MAX_GUESS is open in
+[note 145](145-steps-no-posing-certifies.md). §4's results are those of the withdrawn rule.
 
 **The question.** P's split makes every step type its own atom, because
 each has a single-step problem in 𝒬 that contains it and nothing else

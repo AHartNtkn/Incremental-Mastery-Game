@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -54,25 +54,6 @@
     },
     {
      "id": "s4",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s2#1",
-      "step:s1#1"
-     ],
-     "result": "÷",
-     "reason": "divide: 100 ÷ 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
      "rule": "pv.div10",
      "inputs": [
       "step:s2#1",
@@ -81,52 +62,33 @@
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
-      "step:s4"
+      "step:s3"
      ]
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "pv.times_pow10",
      "inputs": [
       "step:s1#0",
-      "step:s5"
+      "step:s4"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s7",
-     "rule": "cnt.meth_next",
-     "inputs": [
-      "step:s6",
-      "step:s2#0"
-     ],
-     "result": "count one past the bound",
-     "reason": "count one past the bound",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
-    },
-    {
-     "id": "s8",
+     "id": "s6",
      "rule": "cnt.next",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": 31,
-     "reason": "one more: 31",
-     "after": [
-      "step:s7"
-     ]
+     "reason": "one more: 31"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s8",
+      "step:s6",
       "step:s2#1",
       "step:s2#0",
       "step:s2#1"
@@ -135,10 +97,10 @@
      "reason": "31 is less than 45"
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "dec.write",
      "inputs": [
-      "step:s8",
+      "step:s6",
       "step:s2#1"
      ],
      "result": "0.31",
@@ -148,177 +110,6 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s12",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "dec.read",
-     "inputs": [
-      "given:x"
-     ],
-     "result": [
-      3,
-      10
-     ],
-     "reason": "0.3: 3 tenths"
-    },
-    {
-     "id": "s2",
-     "rule": "dec.read",
-     "inputs": [
-      "given:y"
-     ],
-     "result": [
-      45,
-      100
-     ],
-     "reason": "0.45: 45 hundredths"
-    },
-    {
-     "id": "s3",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "step:s1#1",
-      "step:s2#1"
-     ],
-     "result": "scale one fraction",
-     "reason": "100 is a multiple of 10: rewrite the fraction in tenths as hundredths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
-    },
-    {
-     "id": "s4",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s2#1",
-      "step:s1#1"
-     ],
-     "result": "÷",
-     "reason": "divide: 100 ÷ 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "pv.div10",
-     "inputs": [
-      "step:s2#1",
-      "step:s1#1"
-     ],
-     "result": 10,
-     "reason": "100 ÷ 10: each digit moves one place down, 10",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s1#0",
-      "step:s5"
-     ],
-     "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up"
-    },
-    {
-     "id": "s7",
-     "rule": "cnt.meth_choose",
-     "inputs": [
-      "step:s6",
-      "step:s2#0"
-     ],
-     "result": "choose a number and check it",
-     "reason": "choose a number and check it",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
-    },
-    {
-     "id": "s8",
-     "rule": "cnt.choose",
-     "inputs": [
-      "step:s6",
-      "step:s2#0"
-     ],
-     "result": 37,
-     "reason": "try 37",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s8",
-      "step:s2#1",
-      "step:s6",
-      "step:s2#1"
-     ],
-     "result": ">",
-     "reason": "37 against 30"
-    },
-    {
-     "id": "s10",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s8",
-      "step:s2#1",
-      "step:s2#0",
-      "step:s2#1"
-     ],
-     "result": "<",
-     "reason": "37 against 45"
-    },
-    {
-     "id": "s11",
-     "rule": "cnt.decide_keep",
-     "inputs": [
-      "step:s9",
-      "step:s10"
-     ],
-     "result": "keep it",
-     "reason": "37 is inside the range: keep it",
-     "kind": "decision",
-     "options": [
-      "keep it",
-      "try another"
-     ],
-     "feature": "the number is above the lower bound and below the upper one"
-    },
-    {
-     "id": "s12",
-     "rule": "dec.write",
-     "inputs": [
-      "step:s8",
-      "step:s2#1"
-     ],
-     "result": "0.37",
-     "reason": "37 hundredths as a decimal",
-     "after": [
-      "step:s11"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 100 and 10 by ×",
    "answer": "step:s10",
    "steps": [
     {
@@ -364,231 +155,54 @@
     },
     {
      "id": "s4",
-     "rule": "meth.recall_factor",
+     "rule": "pv.div10",
      "inputs": [
       "step:s2#1",
       "step:s1#1"
      ],
-     "result": "×",
-     "reason": "recall the fact: 10 × ? = 100",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
       "step:s3"
      ]
     },
     {
      "id": "s5",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "10 × what is 100? 10",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
-     "id": "s6",
      "rule": "pv.times_pow10",
      "inputs": [
       "step:s1#0",
-      "step:s5"
+      "step:s4"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s7",
-     "rule": "cnt.meth_next",
-     "inputs": [
-      "step:s6",
-      "step:s2#0"
-     ],
-     "result": "count one past the bound",
-     "reason": "count one past the bound",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
-    },
-    {
-     "id": "s8",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 31,
-     "reason": "one more: 31",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s8",
-      "step:s2#1",
-      "step:s2#0",
-      "step:s2#1"
-     ],
-     "result": "<",
-     "reason": "31 is less than 45"
-    },
-    {
-     "id": "s10",
-     "rule": "dec.write",
-     "inputs": [
-      "step:s8",
-      "step:s2#1"
-     ],
-     "result": "0.31",
-     "reason": "31 hundredths as a decimal"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 100 and 10 by ×, any number in the range by choose a number and check it",
-   "answer": "step:s12",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "dec.read",
-     "inputs": [
-      "given:x"
-     ],
-     "result": [
-      3,
-      10
-     ],
-     "reason": "0.3: 3 tenths"
-    },
-    {
-     "id": "s2",
-     "rule": "dec.read",
-     "inputs": [
-      "given:y"
-     ],
-     "result": [
-      45,
-      100
-     ],
-     "reason": "0.45: 45 hundredths"
-    },
-    {
-     "id": "s3",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "step:s1#1",
-      "step:s2#1"
-     ],
-     "result": "scale one fraction",
-     "reason": "100 is a multiple of 10: rewrite the fraction in tenths as hundredths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
-    },
-    {
-     "id": "s4",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s2#1",
-      "step:s1#1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 10 × ? = 100",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "10 × what is 100? 10",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
      "id": "s6",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s1#0",
-      "step:s5"
-     ],
-     "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up"
-    },
-    {
-     "id": "s7",
-     "rule": "cnt.meth_choose",
-     "inputs": [
-      "step:s6",
-      "step:s2#0"
-     ],
-     "result": "choose a number and check it",
-     "reason": "choose a number and check it",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
-    },
-    {
-     "id": "s8",
      "rule": "cnt.choose",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "step:s2#0"
      ],
      "result": 37,
-     "reason": "try 37",
-     "after": [
-      "step:s7"
-     ]
+     "reason": "try 37"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s8",
-      "step:s2#1",
       "step:s6",
+      "step:s2#1",
+      "step:s5",
       "step:s2#1"
      ],
      "result": ">",
      "reason": "37 against 30"
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s8",
+      "step:s6",
       "step:s2#1",
       "step:s2#0",
       "step:s2#1"
@@ -597,11 +211,11 @@
      "reason": "37 against 45"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s9",
-      "step:s10"
+      "step:s7",
+      "step:s8"
      ],
      "result": "keep it",
      "reason": "37 is inside the range: keep it",
@@ -613,16 +227,16 @@
      "feature": "the number is above the lower bound and below the upper one"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "dec.write",
      "inputs": [
-      "step:s8",
+      "step:s6",
       "step:s2#1"
      ],
      "result": "0.37",
      "reason": "37 hundredths as a decimal",
      "after": [
-      "step:s11"
+      "step:s9"
      ]
     }
    ]

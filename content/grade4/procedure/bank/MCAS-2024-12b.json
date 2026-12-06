@@ -23,7 +23,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s3",
+   "answer": "step:s2",
    "steps": [
     {
      "id": "s1",
@@ -39,77 +39,13 @@
     },
     {
      "id": "s2",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "÷",
-     "reason": "divide: 42 ÷ 6",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
      "rule": "div.fact",
      "inputs": [
       "step:s1#0",
       "step:s1#1"
      ],
      "result": 7,
-     "reason": "42 ÷ 6: 6 × 7 = 42",
-     "after": [
-      "step:s2"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 42 and 6 by ×",
-   "answer": "step:s3",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      42,
-      6
-     ],
-     "reason": "a rectangle covers 42 square units and one side is 6: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 6 × ? = 42",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s1#0"
-     ],
-     "result": 7,
-     "reason": "6 × what is 42? 7",
-     "after": [
-      "step:s2"
-     ]
+     "reason": "42 ÷ 6: 6 × 7 = 42"
     }
    ]
   }

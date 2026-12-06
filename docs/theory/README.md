@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **144**.
+Next free number: **146**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -54,7 +54,7 @@ Next free number: **144**.
 | [65](65-the-items-readings-and-the-snaps-move.md) | Claude's research | Applied | The box's readings are a construction over the item's figure (the given points and lines, and the construction the statement fixes), fixed before any trace, so no method's choice gates a snap or cuts the box; every snap's move is measured on the points after the best similarity, whatever the relation, and must be within the margin; a point is named on a line where the item's figure puts it there, and a bend beside an arm within the margin is charged to that pair; the ratio rule binds the sides of the figure the item names, and J5's floor rests on the canvas fitting the whole figure. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [70](70-items-figure-closed-snaps-and-stop-grids.md) | Claude's research | Applied | The item's figure is note 59 D1's (the givens, what the hypothesis draws, the points the conclusion names, and a unique answer), built from each family's construction; a snap is closed (every declared relation is measured again after it, and snaps jointly or is left out); a snap's move is measured on the figure the reader is shown; a relation is snapped by the measure of the form its statement gives it, with the readings it bounds charged to it; edge grids cover every stated bound of the box, 500 draws within three margins of each. |
-| [72](72-stated-method-gates.md) | Claude's research | Rule (decision 2026-11-26, "Stated-method realizations for families no whole-outcome realization can ship") | the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2) |
+| [72](72-stated-method-gates.md) | Claude's research | Superseded by note 144 (2026-12-06) | the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2) |
 | [73](73-readings-through-known-lines.md) | Claude's research | Applied | The box is cut only by J2's readings over the item's figure (note 71's depth reading is withdrawn); a reading of three points on one line, two of them on a line the trace holds, is the reading of the third on that line, measured by the bend over that line's farthest named points; a meeting point's order is not measured twice. |
 | [74](74-one-relation-one-reading.md) | Claude's research | Applied | A reading whose boundary is a declared relation of the same points takes that relation's measure (J4 governs the rest); a reading through a line the trace holds is the third point's gap, the line's two points read apart; a stop grid counts only kept draws and reports short strips. |
 | [77](77-two-way-decisions-are-one-unit.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-6): a computed decision is keyed by goal, feature and option set; anchor_order takes a sampled anchor only if its restricted certified support shows every outcome, else writes step:<production> over the bank's inputs plus the production's declared input domain (refused if in_bounds or run fails on it); with no declared domain and one outcome on the bank, the decision is committed but is not a unit; item 13's option key stays for inference picks and method choices | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
@@ -66,6 +66,8 @@ Next free number: **144**.
 | [134](134-when-the-sample-has-every-skill.md) | Claude's research | In progress | How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution |
 | [140](140-free-method-choice.md) | Claude's research | Resolution, built | the plan decision of a stored worked solution (note 54 C4; content/euclid-book1/procedure/tools/solve.py solver) |
 | [141](141-book-one-solvability-by-models.md) | Claude's research | Resolution, applied | the C4 verdict of a screened part whose known solutions cite results outside the target (note 134; content/euclid-book1/procedure/domain/screen/) |
+| [144](144-alternative-methods-any-of.md) | Claude's research | Rule (decision 2026-12-06, "Grade 4's skill bag rebuilt after an independent review"); game frontier not built | procedure/dag.py anyOf; the frontier for a skill with alternative methods |
+| [145](145-steps-no-posing-certifies.md) | Claude's research | In progress | what certifies a unit whose whole domain is guessed above MAX_GUESS (P §7.3 step 3) |
 
 ## Interfaces
 

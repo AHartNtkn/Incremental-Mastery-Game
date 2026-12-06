@@ -37,7 +37,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -129,21 +129,6 @@
     },
     {
      "id": "s9",
-     "rule": "eq.decide_quotient",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": "total ÷ factor",
-     "reason": "write it as total ÷ factor",
-     "kind": "decision",
-     "options": [
-      "total ÷ factor",
-      "factor × ? = total"
-     ],
-     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
-    },
-    {
-     "id": "s10",
      "rule": "eq.write_quotient",
      "inputs": [
       "step:s8#0",
@@ -151,157 +136,18 @@
       "given:letter"
      ],
      "result": "48 ÷ 3 = c",
-     "reason": "write the equation, with the letter c for each friend's cards",
-     "after": [
-      "step:s9"
-     ]
+     "reason": "write the equation, with the letter c for each friend's cards"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "ans.state",
      "inputs": [
       "step:s7",
-      "step:s10"
+      "step:s9"
      ],
      "result": [
       "4 × 12 = 48",
       "48 ÷ 3 = c"
-     ],
-     "reason": "the two equations"
-    }
-   ]
-  },
-  {
-   "method": "taught: the equation by factor × ? = total",
-   "answer": "step:s11",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.equal_groups_total",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      4,
-      12
-     ],
-     "reason": "equal groups, 4 and 12, and the total is wanted: it is the product of the two"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s1#0",
-      "step:s2#1"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#0",
-      "step:s1#0"
-     ],
-     "result": 8,
-     "reason": "2 × 4 = 8"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s4",
-      "step:s5"
-     ],
-     "result": 48,
-     "reason": "no two of them share a place: write each digit in its place, 48"
-    },
-    {
-     "id": "s7",
-     "rule": "eq.write_product",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1",
-      "step:s6"
-     ],
-     "result": "4 × 12 = 48",
-     "reason": "write the first equation, with the number of cards found"
-    },
-    {
-     "id": "s8",
-     "rule": "rel.share_equally",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s6"
-     ],
-     "result": [
-      48,
-      3
-     ],
-     "reason": "48 shared equally among 3: one share times 3 makes 48, so the share is the missing factor"
-    },
-    {
-     "id": "s9",
-     "rule": "eq.decide_factor",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": "factor × ? = total",
-     "reason": "write it as factor × ? = total",
-     "kind": "decision",
-     "options": [
-      "total ÷ factor",
-      "factor × ? = total"
-     ],
-     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
-    },
-    {
-     "id": "s10",
-     "rule": "eq.write_missing_factor",
-     "inputs": [
-      "step:s8#1",
-      "given:letter",
-      "step:s8#0"
-     ],
-     "result": "3 × c = 48",
-     "reason": "write the equation, with the letter c for each friend's cards",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s7",
-      "step:s10"
-     ],
-     "result": [
-      "4 × 12 = 48",
-      "3 × c = 48"
      ],
      "reason": "the two equations"
     }

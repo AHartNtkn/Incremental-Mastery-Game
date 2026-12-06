@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -54,25 +54,6 @@
     },
     {
      "id": "s4",
-     "rule": "cnt.meth_next",
-     "inputs": [
-      "step:s1#0",
-      "step:s2#0"
-     ],
-     "result": "count one past the bound",
-     "reason": "count one past the bound",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
      "rule": "cnt.next",
      "inputs": [
       "step:s1#0"
@@ -80,14 +61,14 @@
      "result": 48,
      "reason": "one more: 48",
      "after": [
-      "step:s4"
+      "step:s3"
      ]
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "step:s1#1",
       "step:s2#0",
       "step:s1#1"
@@ -96,10 +77,10 @@
      "reason": "48 is less than 62"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "dec.write",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "step:s1#1"
      ],
      "result": "0.48",
@@ -109,7 +90,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s9",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -154,25 +135,6 @@
     },
     {
      "id": "s4",
-     "rule": "cnt.meth_choose",
-     "inputs": [
-      "step:s1#0",
-      "step:s2#0"
-     ],
-     "result": "choose a number and check it",
-     "reason": "choose a number and check it",
-     "kind": "decision",
-     "options": [
-      "count one past the bound",
-      "choose a number and check it"
-     ],
-     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
      "rule": "cnt.choose",
      "inputs": [
       "step:s1#0",
@@ -181,14 +143,14 @@
      "result": 54,
      "reason": "try 54",
      "after": [
-      "step:s4"
+      "step:s3"
      ]
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "step:s1#1",
       "step:s1#0",
       "step:s1#1"
@@ -197,10 +159,10 @@
      "reason": "54 against 47"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "step:s1#1",
       "step:s2#0",
       "step:s1#1"
@@ -209,11 +171,11 @@
      "reason": "54 against 62"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s6",
-      "step:s7"
+      "step:s5",
+      "step:s6"
      ],
      "result": "keep it",
      "reason": "54 is inside the range: keep it",
@@ -225,16 +187,16 @@
      "feature": "the number is above the lower bound and below the upper one"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "dec.write",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "step:s1#1"
      ],
      "result": "0.54",
      "reason": "54 hundredths as a decimal",
      "after": [
-      "step:s8"
+      "step:s7"
      ]
     }
    ]

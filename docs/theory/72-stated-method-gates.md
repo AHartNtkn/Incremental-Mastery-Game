@@ -1,6 +1,6 @@
 # 72. Families whose every route adds two or more units: stated-method realizations
 
-**Status:** research (Claude, 2026-11-26); a rule by the decision of 2026-11-26 "Stated-method realizations for families no whole-outcome realization can ship". Governs: the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** superseded by [note 144](144-alternative-methods-any-of.md) (2026-12-06). A stated method cannot be checked at the end state, so a stated-method gate admits every method and certifies a route the player need not take. Kept as research history; nothing builds on it.
 
 **The question.** `procedure/dag.py` (note 67) refuses a family when every
 realization has two or more admitted methods and each method has two or

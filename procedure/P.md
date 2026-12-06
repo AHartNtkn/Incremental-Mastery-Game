@@ -322,13 +322,13 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    recognitions always have a separating problem, their own single-step
    gate (§7.15 items 9–10), so they are never merged (§7.17 item 2).
    A step whose whole input domain V is finite and declared is a unit
-   only if some posing certifies it: recall is the skill there, the best
-   posing is all of V, and a player who knows how many tuples give each
-   result passes it with g* = Π_o n_o! / |V|!. Where g* > MAX_GUESS the
-   step is *local*: it stays on the traces and is committed, and it is
-   taught and graded as local work of every gate where it occurs (§7.14
-   item 3), with no node of its own. Where g* ≤ MAX_GUESS its item poses
-   all of V together ([note 137](../docs/theory/137-finite-steps-are-not-units.md)).
+   like any other, and its item poses all of V together: recall is the
+   skill there, and a player who knows how many tuples give each result
+   passes that posing with g* = Π_o n_o! / |V|!, the least of any posing
+   ([note 137](../docs/theory/137-finite-steps-are-not-units.md) §2).
+   Where g* > MAX_GUESS no posing of the step holds a player without it
+   to the bound; what certifies such a step is open
+   ([note 145](../docs/theory/145-steps-no-posing-certifies.md)).
 4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
    anchors where missing. The order is a *requirement* order relative to
    the declared problem formats, not a learning-gate order; the edges
@@ -1251,8 +1251,11 @@ open; [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md) and
    scored claim: a whole-outcome gate certifies the outcome and the common
    calls; a required-method gate must force its method (d₊ ≤ k < d₋, or
    d₋ = ∞ uncapped); split into method nodes only when each method has its
-   own scoreable whole gate. OR-prerequisites need an AND/OR graph
-   contract; under the DAG contract they are not available.
+   own scoreable whole gate. Where no realization has a route doable with
+   the common calls plus one unit, the node keeps the common calls as its
+   edges and lists, as alternatives (`anyOf`), each method's other parts;
+   it opens when one alternative is mastered and teaches only the
+   combination ([note 144](../docs/theory/144-alternative-methods-any-of.md)).
 3. **A step gets a dedicated gate iff one exists, and otherwise stays
    local.** x has a dedicated gate iff some unsupplied whole item has a
    success, every success executes x in its declared role, and every

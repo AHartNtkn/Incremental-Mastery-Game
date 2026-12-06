@@ -10,110 +10,33 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:D",
-      "given:a_d"
-     ],
-     "result": "÷",
-     "reason": "divide: 12 ÷ 3",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s2",
      "rule": "div.fact",
      "inputs": [
       "given:D",
       "given:a_d"
      ],
      "result": 4,
-     "reason": "12 ÷ 3: 3 × 4 = 12",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_n",
-      "step:s2"
-     ],
-     "result": 8,
-     "reason": "2 × 4"
-    },
-    {
-     "id": "s4",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s3",
-      "given:D"
-     ],
-     "result": [
-      8,
-      12
-     ],
-     "reason": "each part split into 4: 8/12"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 12 and 3 by ×",
-   "answer": "step:s4",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:D",
-      "given:a_d"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 3 × ? = 12",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+     "reason": "12 ÷ 3: 3 × 4 = 12"
     },
     {
      "id": "s2",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:a_d",
-      "given:D"
-     ],
-     "result": 4,
-     "reason": "3 × what is 12? 4",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s2"
+      "step:s1"
      ],
      "result": 8,
      "reason": "2 × 4"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:D"
      ],
      "result": [

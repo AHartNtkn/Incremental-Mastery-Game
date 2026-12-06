@@ -796,16 +796,6 @@ Residual (W9):
 
 **Governs:** note 69 §5
 
-## 2026-11-26. Stated-method realizations for families no whole-outcome realization can ship
-
-**Who:** Claude (grade 4 thread)
-
-**What.** Note 72 rule: a family whose every realization has two or more admitted methods, each adding two or more units outside the shared ones, gets (1) an instance with a method adding at most one if one exists, else (2) a stated-method realization (`F:@stated`): F's instance with the method's plan picks (or the method's name) stated as a given `plan`, storing that method's trace alone. build.py writes it.
-
-**Why.** Note 72 §2: at a whole-outcome gate the predecessors' components lie in the units common to all routes, so neither another graph nor written problems between the methods can make such a gate's lesson introduce one unit (§7.15 item 1); note 35 L2 item 1 then calls for another feasible whole realization of the outcome, and a stated-method task is one (note 72 §3).
-
-**Governs:** content/grade4/procedure/tools/build.py, translate.py
-
 ## 2026-11-26. Grade 4's registry equivalences are declared in productions.py
 
 **Who:** Claude (grade 4 thread)
@@ -2137,15 +2127,15 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the earlier stage filtered draws of four hand-designed kinds whose target rule had been tuned to pass, which is not generate-then-filter.
 - Supersedes: the card families of the decision "Grade 4's puzzles: card families, openings on the DAG, three monuments" above (its openings on the DAG and M4 stand).
 
-## 2026-12-03. A step whose whole input is a few symbols is a unit only where a posing certifies it
+## 2026-12-03. A step whose whole input is a few symbols is posed as its whole domain
 
 **Who.** Claude, from note 42's verdict rule and note 135 §2 (note 137); asked by the project lead, 12-03 00:19: "What is an example of a skill that only has 2 or 3 problems?"
 
-**What.** Where a step's production declares its whole input domain V (a relation sign, a truth value, a side, a digit), holding its answers on V is holding the step, so recall is not skill-free, and the best a player without it does is to know how many tuples give each result and guess which: g* = Π n_o! / |V|!, least on a posing of all of V. Where g* > MAX_GUESS no posing certifies the step and it is no unit: it stays on the traces, the player commits it, and it is taught and graded as local work of every gate where it occurs (P §7.14 item 3), with no node, anchor or lesson (`construct.finite_units`, `anchor_order`'s `local`, `dag.py`). Where g* ≤ MAX_GUESS its item poses all of V together every time (`skillfree.ts` `wholeRate`, `scoredSeeds`). A domain may be declared on any production with a run.
+**What.** Where a step's production declares its whole input domain V (a relation sign, a truth value, a side, a digit), holding its answers on V is holding the step, so recall is not skill-free, and the best a player without it does is to know how many tuples give each result and guess which: g* = Π n_o! / |V|!, least on a posing of all of V. Its item poses all of V together every time (`skillfree.ts` `wholeRate`, `scoredSeeds`). A domain may be declared on any production with a run.
 
 **Why.** P's split made every step type a unit because a single-step problem exists, without asking whether that problem can certify it. On grade 4 that made 23 units of rules over two to ten symbols, each with a domain of two to ten problems, which every player who knows the answers' make-up passes at 1/10 to 1/2 however the problems are posed.
 
-**Result.** Grade 4: 23 steps local (with `test.zero`, whose domain on D is a leftover 0 to 8, note 137 §5), 3 posed whole; 276 DAG nodes (was 301); G4 and G14 pass every item.
+**Amended 2026-12-03.** Making a step with g* > MAX_GUESS local work, which this entry also decided, was withdrawn the same day: every unit is a node (P "how skills are found"). What certifies such a step is open (note 145).
 
 **Supersedes.** The single-step unit of every step with a finite domain (P §7.3 step 3 as applied); note 77 rule 3 step 3 is the case g* = 1 of this rule.
 
@@ -2256,3 +2246,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a skill is mastered when its lesson is passed, and stays mastered while reviews keep it (design.md "Philosophy: mastery learning": shown, then kept), never when its stability reaches the memory model's cap. The skill price scale's "day after everything is mastered" (decision 2026-12-02 "Skill prices grow by one multiplier") is therefore the day with every skill just passed: every unit at S₀, reviewed once per S₀ days, so q^(N−1) = 10⁹·L₋·S₀/Σr_i. Grade 4 goes from q ≈ 1.0768 to q ≈ 1.0586. The cap stays in the memory model only because the planner's proofs need a finite one (note 09; note 49), and its value is set later by the goal that it changes nothing a player sees (design.md Part B). Note 138's Rule G, whose top coin level opens at the cap "at mastery", rests on the rejected reading; ask 126 and note 142 inherit it.
 - Why: our earlier reading put "everything mastered" at every unit at S_max, about 11 years of on-time reviews after a lesson; he rejects that as what mastery means.
 - Supersedes: in decision 2026-12-02 "Skill prices grow by one multiplier", the end harvest at S_max.
+
+## 2026-12-06: Grade 4's skill bag rebuilt after an independent review
+
+- Who: Claude (thread "Finalize the grade 4 skill bag"), on the project lead's question whether a critical reviewer would find problems in the bag (12-06 23:11); an independent reader working under procedure/tasks.md row 2 found ten.
+- What: (1) A method choice no learner can get wrong is not written on a trace (note 140, now applied to grade 4 by `tools/build.py` `free_choices`): where every option on the menu works, or the option picked works at every menu over the bank that offers it. (2) Steps with one schema are one step type (P §7.3 "Ingredients"): a missing factor by dividing or by recalling the times fact is `div.fact`, a missing part `sub.fact`; an equation for a missing factor or part in either form is one step (`eq.write_quotient`, `eq.write_difference`). (3) `procedure/dag.py` no longer makes a step on some routes of a gate a prerequisite; a skill whose methods share too little lists its methods' parts as alternatives (note 144). (4) The stated-method realizations (note 72 rule 2) are removed: a statement of the method cannot be checked at the end state, so the item still admits every method and the gate certified a route the player need not take. The gate realization of the mixed-number sum test with no whole is removed: it was the fraction sum test.
+- Why: the some-routes rule made a skill require every method (three perimeter methods to use one), contrary to the locked "every way of solving B's problems does A"; the free choices were 26 nodes no learner can fail, contrary to "something a learner can fail on its own".
+- Supersedes: note 72 rule 2 (stated-method realizations); LOG item 28's second method for missing factors and parts; the some-routes prerequisite rule in `dag.py`.
+

@@ -32,6 +32,1319 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s101",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      1004,
+      66,
+      52
+     ],
+     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      4,
+      0,
+      0,
+      1
+     ],
+     "reason": "write what is left so far, 1,004, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "write the next of the pieces put in, 66, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "regroup",
+     "reason": "4 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "look further left",
+     "reason": "the hundreds hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": "take one here",
+     "reason": "the thousands hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 0,
+     "reason": "take one from the thousands: 1 becomes 0",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 10,
+     "reason": "that one is ten hundreds: 0 becomes 10"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the tens: 10 becomes 9"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the ones: 4 becomes 14"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s13",
+      "step:s3#0"
+     ],
+     "result": 8,
+     "reason": "subtract the ones digits: 14 − 6"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12",
+      "step:s3#1"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 6, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s3#1"
+     ],
+     "result": 3,
+     "reason": "subtract the tens digits: 9 − 6",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 9,
+     "reason": "nothing else in the hundreds: bring the 9 down"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "write the next of the pieces put in, 52, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s14",
+      "step:s18#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s14",
+      "step:s18#0"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 8 − 2",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s16",
+      "step:s18#1"
+     ],
+     "result": "regroup",
+     "reason": "3 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 9: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 8,
+     "reason": "take one from the hundreds: 9 becomes 8",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 13,
+     "reason": "the ten you took joins the tens: 3 becomes 13"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s24",
+      "step:s18#1"
+     ],
+     "result": 8,
+     "reason": "subtract the tens digits: 13 − 5"
+    },
+    {
+     "id": "s26",
+     "rule": "copy",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 8,
+     "reason": "nothing else in the hundreds: bring the 8 down"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s26",
+      "step:s25",
+      "step:s20"
+     ],
+     "result": 886,
+     "reason": "read what is left off the chart: 886"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:cands#0",
+      "step:s27"
+     ],
+     "result": "<",
+     "reason": "is 850 above or below 886?"
+    },
+    {
+     "id": "s29",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "take it from the number",
+     "reason": "850 is below 886: the distance is 886 − 850",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "given:cands#0"
+     ],
+     "result": [
+      0,
+      5,
+      8
+     ],
+     "reason": "write the candidate, 850, in the place-value chart, one digit per place",
+     "after": [
+      "step:s29"
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s20",
+      "step:s30#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down"
+    },
+    {
+     "id": "s32",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s25",
+      "step:s30#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 5, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s33",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s25",
+      "step:s30#1"
+     ],
+     "result": 3,
+     "reason": "subtract the tens digits: 8 − 5",
+     "after": [
+      "step:s32"
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s26",
+      "step:s30#2"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s35",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s26",
+      "step:s30#2"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s34"
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s33",
+      "step:s31"
+     ],
+     "result": 36,
+     "reason": "read the difference off the chart: 36"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:cands#1",
+      "step:s27"
+     ],
+     "result": ">",
+     "reason": "is 900 above or below 886?"
+    },
+    {
+     "id": "s38",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "take the number from it",
+     "reason": "900 is above 886: the distance is 900 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "given:cands#1"
+     ],
+     "result": [
+      0,
+      0,
+      9
+     ],
+     "reason": "write the candidate, 900, in the place-value chart, one digit per place",
+     "after": [
+      "step:s38"
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s39#0",
+      "step:s20"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s41",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s39#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s40"
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s39#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 9: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s41"
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s39#2"
+     ],
+     "result": 8,
+     "reason": "take one from the hundreds: 9 becomes 8",
+     "after": [
+      "step:s42"
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s39#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10"
+    },
+    {
+     "id": "s45",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s39#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s47",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s46",
+      "step:s20"
+     ],
+     "result": 4,
+     "reason": "subtract the ones digits: 10 − 6"
+    },
+    {
+     "id": "s48",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s45",
+      "step:s25"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s49",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s45",
+      "step:s25"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 9 − 8",
+     "after": [
+      "step:s48"
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s43",
+      "step:s26"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s51",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s43",
+      "step:s26"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s50"
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s49",
+      "step:s47"
+     ],
+     "result": 14,
+     "reason": "read the difference off the chart: 14"
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s52",
+      "step:s36"
+     ],
+     "result": "<",
+     "reason": "14 pieces away, against 36 for the best so far"
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": "take the new one",
+     "reason": "900 is closer",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far"
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:cands#2",
+      "step:s27"
+     ],
+     "result": ">",
+     "reason": "is 1,000 above or below 886?",
+     "after": [
+      "step:s54"
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": "take the number from it",
+     "reason": "1,000 is above 886: the distance is 1,000 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s57",
+     "rule": "pv.split",
+     "inputs": [
+      "given:cands#2"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the candidate, 1,000, in the place-value chart, one digit per place",
+     "after": [
+      "step:s56"
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s57#0",
+      "step:s20"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s59",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s57#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s58"
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s57#2"
+     ],
+     "result": "look further left",
+     "reason": "the hundreds hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s59"
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s57#3"
+     ],
+     "result": "take one here",
+     "reason": "the thousands hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s60"
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s57#3"
+     ],
+     "result": 0,
+     "reason": "take one from the thousands: 1 becomes 0",
+     "after": [
+      "step:s61"
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s57#2"
+     ],
+     "result": 10,
+     "reason": "that one is ten hundreds: 0 becomes 10"
+    },
+    {
+     "id": "s64",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the tens: 10 becomes 9"
+    },
+    {
+     "id": "s65",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s57#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10"
+    },
+    {
+     "id": "s66",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9"
+    },
+    {
+     "id": "s67",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s57#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s68",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s67",
+      "step:s20"
+     ],
+     "result": 4,
+     "reason": "subtract the ones digits: 10 − 6"
+    },
+    {
+     "id": "s69",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s66",
+      "step:s25"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s70",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s66",
+      "step:s25"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 9 − 8",
+     "after": [
+      "step:s69"
+     ]
+    },
+    {
+     "id": "s71",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s64",
+      "step:s26"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 8, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s72",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s64",
+      "step:s26"
+     ],
+     "result": 1,
+     "reason": "subtract the hundreds digits: 9 − 8",
+     "after": [
+      "step:s71"
+     ]
+    },
+    {
+     "id": "s73",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s72",
+      "step:s70",
+      "step:s68"
+     ],
+     "result": 114,
+     "reason": "read the difference off the chart: 114"
+    },
+    {
+     "id": "s74",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s73",
+      "step:s52"
+     ],
+     "result": ">",
+     "reason": "114 pieces away, against 14 for the best so far"
+    },
+    {
+     "id": "s75",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "step:s74"
+     ],
+     "result": "keep the one you have",
+     "reason": "900 is still closer",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far"
+    },
+    {
+     "id": "s76",
+     "rule": "pv.split",
+     "inputs": [
+      "given:cands#3"
+     ],
+     "result": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s75"
+     ]
+    },
+    {
+     "id": "s77",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s76"
+     ],
+     "result": 4,
+     "reason": "count the places of the candidate: 4"
+    },
+    {
+     "id": "s78",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      6,
+      8,
+      8
+     ],
+     "reason": "write the number, 886, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s79",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s78"
+     ],
+     "result": 3,
+     "reason": "count the places of the number: 3"
+    },
+    {
+     "id": "s80",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s77",
+      "step:s79"
+     ],
+     "result": ">",
+     "reason": "4 places and 3 places"
+    },
+    {
+     "id": "s81",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s80"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s82",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s80"
+     ],
+     "result": "take the number from it",
+     "reason": "1,100 is above 886: the distance is 1,100 − 886",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "after": [
+      "step:s81"
+     ]
+    },
+    {
+     "id": "s83",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s76#0",
+      "step:s78#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s82"
+     ]
+    },
+    {
+     "id": "s84",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s76#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s83"
+     ]
+    },
+    {
+     "id": "s85",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s76#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s84"
+     ]
+    },
+    {
+     "id": "s86",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s76#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0",
+     "after": [
+      "step:s85"
+     ]
+    },
+    {
+     "id": "s87",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s76#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10"
+    },
+    {
+     "id": "s88",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s87"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9"
+    },
+    {
+     "id": "s89",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s76#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s90",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s89",
+      "step:s78#0"
+     ],
+     "result": 4,
+     "reason": "subtract the ones digits: 10 − 6"
+    },
+    {
+     "id": "s91",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s88",
+      "step:s78#1"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s92",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s88",
+      "step:s78#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 9 − 8",
+     "after": [
+      "step:s91"
+     ]
+    },
+    {
+     "id": "s93",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s86",
+      "step:s78#2"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 8, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s94",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s76#3"
+     ],
+     "result": "take one here",
+     "reason": "the thousands hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s93"
+     ]
+    },
+    {
+     "id": "s95",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s76#3"
+     ],
+     "result": 0,
+     "reason": "take one from the thousands: 1 becomes 0",
+     "after": [
+      "step:s94"
+     ]
+    },
+    {
+     "id": "s96",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s86"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the hundreds: 0 becomes 10"
+    },
+    {
+     "id": "s97",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s96",
+      "step:s78#2"
+     ],
+     "result": 2,
+     "reason": "subtract the hundreds digits: 10 − 8"
+    },
+    {
+     "id": "s98",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s97",
+      "step:s92",
+      "step:s90"
+     ],
+     "result": 214,
+     "reason": "read the difference off the chart: 214"
+    },
+    {
+     "id": "s99",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s98",
+      "step:s52"
+     ],
+     "result": ">",
+     "reason": "214 pieces away, against 14 for the best so far"
+    },
+    {
+     "id": "s100",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "step:s99"
+     ],
+     "result": "keep the one you have",
+     "reason": "900 is still closer",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far"
+    },
+    {
+     "id": "s101",
+     "rule": "ans.state",
+     "inputs": [
+      "given:cands#1"
+     ],
+     "result": 900,
+     "reason": "write the answer",
+     "after": [
+      "step:s100"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: the known parts by add the known parts first",
    "answer": "step:s102",
    "steps": [
     {
@@ -49,23 +1362,124 @@
     },
     {
      "id": "s2",
-     "rule": "meth.subtract_each",
+     "rule": "pv.split",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1",
-      "step:s1#2"
+      "step:s1#1"
      ],
-     "result": "take each away in turn",
-     "reason": "take each away in turn",
-     "kind": "decision",
-     "options": [
-      "take each away in turn",
-      "add the known parts first"
+     "result": [
+      6,
+      6
      ],
-     "feature": "either works: taking the parts away one by one or together leaves the same"
+     "reason": "write the first of the pieces put in, 66, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "write the second of the pieces put in, 52, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 8,
+     "reason": "add the ones digits: 6 + 2"
+    },
+    {
+     "id": "s5",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 11,
+     "reason": "add the tens digits: 6 + 5",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "carry",
+     "reason": "11 is 10 or more: carry to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 1,
+     "reason": "keep the 1 in the tens",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 11 goes to the hundreds as 1"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s8",
+      "step:s4"
+     ],
+     "result": 118,
+     "reason": "read the sum off the chart: 118"
+    },
+    {
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
       "step:s1#0"
@@ -76,32 +1490,17 @@
       0,
       1
      ],
-     "reason": "write what is left so far, 1,004, in the place-value chart, one digit per place",
-     "after": [
-      "step:s2"
-     ]
+     "reason": "write the whole, 1,004, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": [
-      6,
-      6
-     ],
-     "reason": "write the next of the pieces put in, 66, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s5",
+     "id": "s13",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s3#0",
-      "step:s4#0"
+      "step:s12#0",
+      "step:s4"
      ],
      "result": "regroup",
-     "reason": "4 is less than 6, so take a ten from the next place",
+     "reason": "4 is less than 8, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -110,10 +1509,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s6",
+     "id": "s14",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s3#1"
+      "step:s12#1"
      ],
      "result": "look further left",
      "reason": "the tens hold 0: look further left",
@@ -124,14 +1523,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s5"
+      "step:s13"
      ]
     },
     {
-     "id": "s7",
+     "id": "s15",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s3#2"
+      "step:s12#2"
      ],
      "result": "look further left",
      "reason": "the hundreds hold 0: look further left",
@@ -142,14 +1541,14 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s6"
+      "step:s14"
      ]
     },
     {
-     "id": "s8",
+     "id": "s16",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s3#3"
+      "step:s12#3"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -160,239 +1559,144 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s7"
+      "step:s15"
      ]
-    },
-    {
-     "id": "s9",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s3#3"
-     ],
-     "result": 0,
-     "reason": "take one from the thousands: 1 becomes 0",
-     "after": [
-      "step:s8"
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s3#2"
-     ],
-     "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
-    },
-    {
-     "id": "s11",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
-    },
-    {
-     "id": "s13",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": 14,
-     "reason": "the ten you took joins the ones: 4 becomes 14"
-    },
-    {
-     "id": "s15",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s14",
-      "step:s4#0"
-     ],
-     "result": 8,
-     "reason": "subtract the ones digits: 14 − 6"
-    },
-    {
-     "id": "s16",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s13",
-      "step:s4#1"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 6, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s17",
-     "rule": "sub.fact",
+     "rule": "sub.lend",
      "inputs": [
-      "step:s13",
-      "step:s4#1"
+      "step:s12#3"
      ],
-     "result": 3,
-     "reason": "subtract the tens digits: 9 − 6",
+     "result": 0,
+     "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s16"
      ]
     },
     {
      "id": "s18",
-     "rule": "copy",
+     "rule": "pv.add_ten",
      "inputs": [
-      "step:s11"
+      "step:s12#2"
      ],
-     "result": 9,
-     "reason": "nothing else in the hundreds: bring the 9 down"
+     "result": 10,
+     "reason": "that one is ten hundreds: 0 becomes 10"
     },
     {
      "id": "s19",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": [
-      2,
-      5
-     ],
-     "reason": "write the next of the pieces put in, 52, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s20",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s15",
-      "step:s19#0"
-     ],
-     "result": "no regroup",
-     "reason": "8 is at least 2, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s21",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s15",
-      "step:s19#0"
-     ],
-     "result": 6,
-     "reason": "subtract the ones digits: 8 − 2",
-     "after": [
-      "step:s20"
-     ]
-    },
-    {
-     "id": "s22",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s17",
-      "step:s19#1"
-     ],
-     "result": "regroup",
-     "reason": "3 is less than 5, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s23",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": "take one here",
-     "reason": "the hundreds hold 9: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s22"
-     ]
-    },
-    {
-     "id": "s24",
      "rule": "sub.lend",
      "inputs": [
       "step:s18"
      ],
-     "result": 8,
-     "reason": "take one from the hundreds: 9 becomes 8",
-     "after": [
-      "step:s23"
-     ]
+     "result": 9,
+     "reason": "lend one of them on to the tens: 10 becomes 9"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s12#0"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the ones: 4 becomes 14"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s22",
+      "step:s4"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 14 − 8"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s21",
+      "step:s8"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s25",
-     "rule": "pv.add_ten",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s17"
+      "step:s21",
+      "step:s8"
      ],
-     "result": 13,
-     "reason": "the ten you took joins the tens: 3 becomes 13"
+     "result": 8,
+     "reason": "subtract the tens digits: 9 − 1",
+     "after": [
+      "step:s24"
+     ]
     },
     {
      "id": "s26",
-     "rule": "sub.fact",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s25",
-      "step:s19#1"
+      "step:s19",
+      "step:s10"
      ],
-     "result": 8,
-     "reason": "subtract the tens digits: 13 − 5"
+     "result": "no regroup",
+     "reason": "9 is at least 1, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s27",
-     "rule": "copy",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s24"
+      "step:s19",
+      "step:s10"
      ],
      "result": 8,
-     "reason": "nothing else in the hundreds: bring the 8 down"
+     "reason": "subtract the hundreds digits: 9 − 1",
+     "after": [
+      "step:s26"
+     ]
     },
     {
      "id": "s28",
      "rule": "pv.compose",
      "inputs": [
       "step:s27",
-      "step:s26",
-      "step:s21"
+      "step:s25",
+      "step:s23"
      ],
      "result": 886,
-     "reason": "read what is left off the chart: 886"
+     "reason": "read the difference off the chart: 886"
     },
     {
      "id": "s29",
@@ -439,7 +1743,7 @@
      "id": "s32",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s21",
+      "step:s23",
       "step:s31#0"
      ],
      "result": 6,
@@ -449,7 +1753,7 @@
      "id": "s33",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "step:s31#1"
      ],
      "result": "no regroup",
@@ -465,7 +1769,7 @@
      "id": "s34",
      "rule": "sub.fact",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "step:s31#1"
      ],
      "result": 3,
@@ -559,7 +1863,7 @@
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s40#0",
-      "step:s21"
+      "step:s23"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -650,7 +1954,7 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s47",
-      "step:s21"
+      "step:s23"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
@@ -660,7 +1964,7 @@
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s46",
-      "step:s26"
+      "step:s25"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -676,7 +1980,7 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s46",
-      "step:s26"
+      "step:s25"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
@@ -798,7 +2102,7 @@
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s58#0",
-      "step:s21"
+      "step:s23"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -925,7 +2229,7 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s68",
-      "step:s21"
+      "step:s23"
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6"
@@ -935,7 +2239,7 @@
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s67",
-      "step:s26"
+      "step:s25"
      ],
      "result": "no regroup",
      "reason": "9 is at least 8, so subtract the tens as they are",
@@ -951,7 +2255,7 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s67",
-      "step:s26"
+      "step:s25"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 9 − 8",
@@ -1359,1350 +2663,6 @@
      "reason": "write the answer",
      "after": [
       "step:s101"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s103",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.missing_part",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      1004,
-      66,
-      52
-     ],
-     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.add_known_first",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1",
-      "step:s1#2"
-     ],
-     "result": "add the known parts first",
-     "reason": "add the known parts first",
-     "kind": "decision",
-     "options": [
-      "take each away in turn",
-      "add the known parts first"
-     ],
-     "feature": "either works: taking the parts away one by one or together leaves the same"
-    },
-    {
-     "id": "s3",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": [
-      6,
-      6
-     ],
-     "reason": "write the first of the pieces put in, 66, in the place-value chart, one digit per place",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": [
-      2,
-      5
-     ],
-     "reason": "write the second of the pieces put in, 52, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s5",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s3#0",
-      "step:s4#0"
-     ],
-     "result": 8,
-     "reason": "add the ones digits: 6 + 2"
-    },
-    {
-     "id": "s6",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "no carry",
-     "reason": "8 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s3#1",
-      "step:s4#1"
-     ],
-     "result": 11,
-     "reason": "add the tens digits: 6 + 5",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": "carry",
-     "reason": "11 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 1,
-     "reason": "keep the 1 in the tens",
-     "after": [
-      "step:s8"
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 11 goes to the hundreds as 1"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the hundreds"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9",
-      "step:s5"
-     ],
-     "result": 118,
-     "reason": "read the sum off the chart: 118"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": [
-      4,
-      0,
-      0,
-      1
-     ],
-     "reason": "write the whole, 1,004, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s14",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s13#0",
-      "step:s5"
-     ],
-     "result": "regroup",
-     "reason": "4 is less than 8, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s15",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s13#1"
-     ],
-     "result": "look further left",
-     "reason": "the tens hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s14"
-     ]
-    },
-    {
-     "id": "s16",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s13#2"
-     ],
-     "result": "look further left",
-     "reason": "the hundreds hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s13#3"
-     ],
-     "result": "take one here",
-     "reason": "the thousands hold 1: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s13#3"
-     ],
-     "result": 0,
-     "reason": "take one from the thousands: 1 becomes 0",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s13#2"
-     ],
-     "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
-    },
-    {
-     "id": "s20",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s19"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
-    },
-    {
-     "id": "s21",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s13#1"
-     ],
-     "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
-    },
-    {
-     "id": "s22",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s21"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s13#0"
-     ],
-     "result": 14,
-     "reason": "the ten you took joins the ones: 4 becomes 14"
-    },
-    {
-     "id": "s24",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s23",
-      "step:s5"
-     ],
-     "result": 6,
-     "reason": "subtract the ones digits: 14 − 8"
-    },
-    {
-     "id": "s25",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s22",
-      "step:s9"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s26",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s22",
-      "step:s9"
-     ],
-     "result": 8,
-     "reason": "subtract the tens digits: 9 − 1",
-     "after": [
-      "step:s25"
-     ]
-    },
-    {
-     "id": "s27",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s20",
-      "step:s11"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 1, so subtract the hundreds as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s28",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s20",
-      "step:s11"
-     ],
-     "result": 8,
-     "reason": "subtract the hundreds digits: 9 − 1",
-     "after": [
-      "step:s27"
-     ]
-    },
-    {
-     "id": "s29",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s28",
-      "step:s26",
-      "step:s24"
-     ],
-     "result": 886,
-     "reason": "read the difference off the chart: 886"
-    },
-    {
-     "id": "s30",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#0",
-      "step:s29"
-     ],
-     "result": "<",
-     "reason": "is 850 above or below 886?"
-    },
-    {
-     "id": "s31",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s30"
-     ],
-     "result": "take it from the number",
-     "reason": "850 is below 886: the distance is 886 − 850",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s32",
-     "rule": "pv.split",
-     "inputs": [
-      "given:cands#0"
-     ],
-     "result": [
-      0,
-      5,
-      8
-     ],
-     "reason": "write the candidate, 850, in the place-value chart, one digit per place",
-     "after": [
-      "step:s31"
-     ]
-    },
-    {
-     "id": "s33",
-     "rule": "pv.bring_down",
-     "inputs": [
-      "step:s24",
-      "step:s32#0"
-     ],
-     "result": 6,
-     "reason": "6 and a 0 in the ones: bring the 6 down"
-    },
-    {
-     "id": "s34",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s26",
-      "step:s32#1"
-     ],
-     "result": "no regroup",
-     "reason": "8 is at least 5, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s35",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s26",
-      "step:s32#1"
-     ],
-     "result": 3,
-     "reason": "subtract the tens digits: 8 − 5",
-     "after": [
-      "step:s34"
-     ]
-    },
-    {
-     "id": "s36",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s28",
-      "step:s32#2"
-     ],
-     "result": "no regroup",
-     "reason": "8 is at least 8, so subtract the hundreds as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s37",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s28",
-      "step:s32#2"
-     ],
-     "result": 0,
-     "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
-     "after": [
-      "step:s36"
-     ]
-    },
-    {
-     "id": "s38",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s35",
-      "step:s33"
-     ],
-     "result": 36,
-     "reason": "read the difference off the chart: 36"
-    },
-    {
-     "id": "s39",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#1",
-      "step:s29"
-     ],
-     "result": ">",
-     "reason": "is 900 above or below 886?"
-    },
-    {
-     "id": "s40",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s39"
-     ],
-     "result": "take the number from it",
-     "reason": "900 is above 886: the distance is 900 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s41",
-     "rule": "pv.split",
-     "inputs": [
-      "given:cands#1"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write the candidate, 900, in the place-value chart, one digit per place",
-     "after": [
-      "step:s40"
-     ]
-    },
-    {
-     "id": "s42",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s41#0",
-      "step:s24"
-     ],
-     "result": "regroup",
-     "reason": "0 is less than 6, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s43",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s41#1"
-     ],
-     "result": "look further left",
-     "reason": "the tens hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s42"
-     ]
-    },
-    {
-     "id": "s44",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s41#2"
-     ],
-     "result": "take one here",
-     "reason": "the hundreds hold 9: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s43"
-     ]
-    },
-    {
-     "id": "s45",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s41#2"
-     ],
-     "result": 8,
-     "reason": "take one from the hundreds: 9 becomes 8",
-     "after": [
-      "step:s44"
-     ]
-    },
-    {
-     "id": "s46",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s41#1"
-     ],
-     "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
-    },
-    {
-     "id": "s47",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
-    },
-    {
-     "id": "s48",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s41#0"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
-    },
-    {
-     "id": "s49",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s48",
-      "step:s24"
-     ],
-     "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
-    },
-    {
-     "id": "s50",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s47",
-      "step:s26"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 8, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s51",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s47",
-      "step:s26"
-     ],
-     "result": 1,
-     "reason": "subtract the tens digits: 9 − 8",
-     "after": [
-      "step:s50"
-     ]
-    },
-    {
-     "id": "s52",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s45",
-      "step:s28"
-     ],
-     "result": "no regroup",
-     "reason": "8 is at least 8, so subtract the hundreds as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s53",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s45",
-      "step:s28"
-     ],
-     "result": 0,
-     "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
-     "after": [
-      "step:s52"
-     ]
-    },
-    {
-     "id": "s54",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s51",
-      "step:s49"
-     ],
-     "result": 14,
-     "reason": "read the difference off the chart: 14"
-    },
-    {
-     "id": "s55",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s54",
-      "step:s38"
-     ],
-     "result": "<",
-     "reason": "14 pieces away, against 36 for the best so far"
-    },
-    {
-     "id": "s56",
-     "rule": "cmp.decide_keep",
-     "inputs": [
-      "step:s55"
-     ],
-     "result": "take the new one",
-     "reason": "900 is closer",
-     "kind": "decision",
-     "options": [
-      "take the new one",
-      "keep the one you have"
-     ],
-     "feature": "the new candidate is closer than the best so far"
-    },
-    {
-     "id": "s57",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:cands#2",
-      "step:s29"
-     ],
-     "result": ">",
-     "reason": "is 1,000 above or below 886?",
-     "after": [
-      "step:s56"
-     ]
-    },
-    {
-     "id": "s58",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s57"
-     ],
-     "result": "take the number from it",
-     "reason": "1,000 is above 886: the distance is 1,000 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number"
-    },
-    {
-     "id": "s59",
-     "rule": "pv.split",
-     "inputs": [
-      "given:cands#2"
-     ],
-     "result": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "reason": "write the candidate, 1,000, in the place-value chart, one digit per place",
-     "after": [
-      "step:s58"
-     ]
-    },
-    {
-     "id": "s60",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s59#0",
-      "step:s24"
-     ],
-     "result": "regroup",
-     "reason": "0 is less than 6, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s61",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s59#1"
-     ],
-     "result": "look further left",
-     "reason": "the tens hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s60"
-     ]
-    },
-    {
-     "id": "s62",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s59#2"
-     ],
-     "result": "look further left",
-     "reason": "the hundreds hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s61"
-     ]
-    },
-    {
-     "id": "s63",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s59#3"
-     ],
-     "result": "take one here",
-     "reason": "the thousands hold 1: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s62"
-     ]
-    },
-    {
-     "id": "s64",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s59#3"
-     ],
-     "result": 0,
-     "reason": "take one from the thousands: 1 becomes 0",
-     "after": [
-      "step:s63"
-     ]
-    },
-    {
-     "id": "s65",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s59#2"
-     ],
-     "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
-    },
-    {
-     "id": "s66",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s65"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
-    },
-    {
-     "id": "s67",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s59#1"
-     ],
-     "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
-    },
-    {
-     "id": "s68",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s67"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
-    },
-    {
-     "id": "s69",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s59#0"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
-    },
-    {
-     "id": "s70",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s69",
-      "step:s24"
-     ],
-     "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
-    },
-    {
-     "id": "s71",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s68",
-      "step:s26"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 8, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s72",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s68",
-      "step:s26"
-     ],
-     "result": 1,
-     "reason": "subtract the tens digits: 9 − 8",
-     "after": [
-      "step:s71"
-     ]
-    },
-    {
-     "id": "s73",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s66",
-      "step:s28"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 8, so subtract the hundreds as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s74",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s66",
-      "step:s28"
-     ],
-     "result": 1,
-     "reason": "subtract the hundreds digits: 9 − 8",
-     "after": [
-      "step:s73"
-     ]
-    },
-    {
-     "id": "s75",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s74",
-      "step:s72",
-      "step:s70"
-     ],
-     "result": 114,
-     "reason": "read the difference off the chart: 114"
-    },
-    {
-     "id": "s76",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s75",
-      "step:s54"
-     ],
-     "result": ">",
-     "reason": "114 pieces away, against 14 for the best so far"
-    },
-    {
-     "id": "s77",
-     "rule": "cmp.decide_keep",
-     "inputs": [
-      "step:s76"
-     ],
-     "result": "keep the one you have",
-     "reason": "900 is still closer",
-     "kind": "decision",
-     "options": [
-      "take the new one",
-      "keep the one you have"
-     ],
-     "feature": "the new candidate is closer than the best so far"
-    },
-    {
-     "id": "s78",
-     "rule": "pv.split",
-     "inputs": [
-      "given:cands#3"
-     ],
-     "result": [
-      0,
-      0,
-      1,
-      1
-     ],
-     "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s77"
-     ]
-    },
-    {
-     "id": "s79",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s78"
-     ],
-     "result": 4,
-     "reason": "count the places of the candidate: 4"
-    },
-    {
-     "id": "s80",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": [
-      6,
-      8,
-      8
-     ],
-     "reason": "write the number, 886, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s81",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s80"
-     ],
-     "result": 3,
-     "reason": "count the places of the number: 3"
-    },
-    {
-     "id": "s82",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s79",
-      "step:s81"
-     ],
-     "result": ">",
-     "reason": "4 places and 3 places"
-    },
-    {
-     "id": "s83",
-     "rule": "cmp.decide_more_places",
-     "inputs": [
-      "step:s82"
-     ],
-     "result": "more places wins",
-     "reason": "the number with more places is the larger",
-     "kind": "decision",
-     "options": [
-      "more places wins",
-      "line up the places"
-     ],
-     "feature": "one number has more places"
-    },
-    {
-     "id": "s84",
-     "rule": "dist.decide_from_candidate",
-     "inputs": [
-      "step:s82"
-     ],
-     "result": "take the number from it",
-     "reason": "1,100 is above 886: the distance is 1,100 − 886",
-     "kind": "decision",
-     "options": [
-      "take the number from it",
-      "take it from the number"
-     ],
-     "feature": "the candidate is above the number",
-     "after": [
-      "step:s83"
-     ]
-    },
-    {
-     "id": "s85",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s78#0",
-      "step:s80#0"
-     ],
-     "result": "regroup",
-     "reason": "0 is less than 6, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "after": [
-      "step:s84"
-     ]
-    },
-    {
-     "id": "s86",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s78#1"
-     ],
-     "result": "look further left",
-     "reason": "the tens hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s85"
-     ]
-    },
-    {
-     "id": "s87",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s78#2"
-     ],
-     "result": "take one here",
-     "reason": "the hundreds hold 1: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s86"
-     ]
-    },
-    {
-     "id": "s88",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s78#2"
-     ],
-     "result": 0,
-     "reason": "take one from the hundreds: 1 becomes 0",
-     "after": [
-      "step:s87"
-     ]
-    },
-    {
-     "id": "s89",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s78#1"
-     ],
-     "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
-    },
-    {
-     "id": "s90",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s89"
-     ],
-     "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
-    },
-    {
-     "id": "s91",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s78#0"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
-    },
-    {
-     "id": "s92",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s91",
-      "step:s80#0"
-     ],
-     "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
-    },
-    {
-     "id": "s93",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s90",
-      "step:s80#1"
-     ],
-     "result": "no regroup",
-     "reason": "9 is at least 8, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s94",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s90",
-      "step:s80#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens digits: 9 − 8",
-     "after": [
-      "step:s93"
-     ]
-    },
-    {
-     "id": "s95",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s88",
-      "step:s80#2"
-     ],
-     "result": "regroup",
-     "reason": "0 is less than 8, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s96",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s78#3"
-     ],
-     "result": "take one here",
-     "reason": "the thousands hold 1: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s95"
-     ]
-    },
-    {
-     "id": "s97",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s78#3"
-     ],
-     "result": 0,
-     "reason": "take one from the thousands: 1 becomes 0",
-     "after": [
-      "step:s96"
-     ]
-    },
-    {
-     "id": "s98",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s88"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the hundreds: 0 becomes 10"
-    },
-    {
-     "id": "s99",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s98",
-      "step:s80#2"
-     ],
-     "result": 2,
-     "reason": "subtract the hundreds digits: 10 − 8"
-    },
-    {
-     "id": "s100",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s99",
-      "step:s94",
-      "step:s92"
-     ],
-     "result": 214,
-     "reason": "read the difference off the chart: 214"
-    },
-    {
-     "id": "s101",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s100",
-      "step:s54"
-     ],
-     "result": ">",
-     "reason": "214 pieces away, against 14 for the best so far"
-    },
-    {
-     "id": "s102",
-     "rule": "cmp.decide_keep",
-     "inputs": [
-      "step:s101"
-     ],
-     "result": "keep the one you have",
-     "reason": "900 is still closer",
-     "kind": "decision",
-     "options": [
-      "take the new one",
-      "keep the one you have"
-     ],
-     "feature": "the new candidate is closer than the best so far"
-    },
-    {
-     "id": "s103",
-     "rule": "ans.state",
-     "inputs": [
-      "given:cands#1"
-     ],
-     "result": 900,
-     "reason": "write the answer",
-     "after": [
-      "step:s102"
      ]
     }
    ]

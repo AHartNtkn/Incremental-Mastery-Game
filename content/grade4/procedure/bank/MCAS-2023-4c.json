@@ -12,29 +12,10 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_same",
      "inputs": [
       "given:a_d",
@@ -48,32 +29,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": "÷",
-     "reason": "divide: 12 ÷ 2",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
+     "id": "s2",
      "rule": "div.fact",
      "inputs": [
       "given:a_d",
@@ -82,145 +41,36 @@
      "result": 6,
      "reason": "12 ÷ 2: 2 × 6 = 12",
      "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s4",
-      "given:c_n"
-     ],
-     "result": 6,
-     "reason": "1 × 6 is 6"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "step:s5",
-      "given:a_d"
-     ],
-     "result": "<",
-     "reason": "both in twelfths: compare how many, 5 and 6"
-    },
-    {
-     "id": "s7",
-     "rule": "test.relation",
-     "inputs": [
-      "step:s6",
-      "given:op"
-     ],
-     "result": true,
-     "reason": "the statement says <; the fractions say <"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 12 and 2 by ×",
-   "answer": "step:s7",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": "scale one fraction",
-     "reason": "12 is a multiple of 2: rewrite the fraction in halves as twelfths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 2 × ? = 12",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:c_d",
-      "given:a_d"
-     ],
-     "result": 6,
-     "reason": "2 × what is 12? 6",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
      "rule": "mul.one",
      "inputs": [
-      "step:s4",
+      "step:s2",
       "given:c_n"
      ],
      "result": 6,
      "reason": "1 × 6 is 6"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "frac.cmp_like",
      "inputs": [
       "given:a_n",
       "given:a_d",
-      "step:s5",
+      "step:s3",
       "given:a_d"
      ],
      "result": "<",
      "reason": "both in twelfths: compare how many, 5 and 6"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "test.relation",
      "inputs": [
-      "step:s6",
+      "step:s4",
       "given:op"
      ],
      "result": true,
@@ -230,29 +80,10 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s7",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "frac.decide_num_same",
      "inputs": [
       "given:a_n",
@@ -266,13 +97,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "div.one",
      "inputs": [
       "given:a_n",
@@ -281,46 +109,46 @@
      "result": 5,
      "reason": "5 ÷ 1 is 5",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.one",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:c_n"
      ],
      "result": 5,
      "reason": "1 × 5 is 5"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:c_d",
-      "step:s3"
+      "step:s2"
      ],
      "result": 10,
      "reason": "2 × 5"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_numerators",
      "inputs": [
       "given:a_n",
       "given:a_d",
-      "step:s4",
-      "step:s5"
+      "step:s3",
+      "step:s4"
      ],
      "result": "<",
      "reason": "the same number of parts: twelfths are smaller than tenths, so 5/12 is less than 5/10"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "test.relation",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "given:op"
      ],
      "result": true,
@@ -330,51 +158,29 @@
   },
   {
    "method": "taught: comparing by compare each with one half",
-   "answer": "step:s7",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
      "rule": "mul.double",
      "inputs": [
       "given:a_n"
      ],
      "result": 10,
-     "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
-     "after": [
-      "step:s1"
-     ]
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:a_d"
      ],
      "result": "<",
      "reason": "10 against the 12 parts of the whole: the first fraction is less than one half"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.double",
      "inputs": [
       "given:c_n"
@@ -383,30 +189,30 @@
      "reason": "the second fraction against one half: double its 1 part, 1 × 2"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:c_d"
      ],
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.via_benchmark",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s4"
      ],
      "result": "<",
      "reason": "where each falls against one half settles it"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "test.relation",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "given:op"
      ],
      "result": true,

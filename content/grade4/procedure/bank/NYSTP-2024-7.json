@@ -26,7 +26,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
@@ -52,21 +52,6 @@
     },
     {
      "id": "s3",
-     "rule": "eq.decide_difference",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": "whole − part",
-     "reason": "write it as whole − part",
-     "kind": "decision",
-     "options": [
-      "whole − part",
-      "part + ? = whole"
-     ],
-     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
-    },
-    {
-     "id": "s4",
      "rule": "eq.write_difference",
      "inputs": [
       "step:s2#0",
@@ -74,67 +59,7 @@
       "given:letter"
      ],
      "result": "180 − 70 = ?",
-     "reason": "write the equation, with ? for the other angle",
-     "after": [
-      "step:s3"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: the equation by part + ? = whole",
-   "answer": "step:s4",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "ang.straight",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": 180,
-     "reason": "a straight angle measures 180°"
-    },
-    {
-     "id": "s2",
-     "rule": "rel.missing_part",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
-     ],
-     "result": [
-      180,
-      70
-     ],
-     "reason": "180 in all, and 70 of it known: the rest is the missing part"
-    },
-    {
-     "id": "s3",
-     "rule": "eq.decide_addend",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": "part + ? = whole",
-     "reason": "write it as part + ? = whole",
-     "kind": "decision",
-     "options": [
-      "whole − part",
-      "part + ? = whole"
-     ],
-     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
-    },
-    {
-     "id": "s4",
-     "rule": "eq.write_missing_addend",
-     "inputs": [
-      "step:s2#1",
-      "given:letter",
-      "step:s2#0"
-     ],
-     "result": "70 + ? = 180",
-     "reason": "write the equation, with ? for the other angle",
-     "after": [
-      "step:s3"
-     ]
+     "reason": "write the equation, with ? for the other angle"
     }
    ]
   }

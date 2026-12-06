@@ -85,14 +85,20 @@ def resolve(anchor: str, theory: dict[str, str]) -> str | None:
     """None when the anchor resolves to a live answer, else why not."""
     path, _, needle = anchor.partition("::")
     f = ROOT / path
+    staged = None
     if not f.exists():
-        return f"{path} does not exist"
+        # a checkout narrowed to its task's row (procedure/tasks.md §4) leaves files out of the working tree
+        # that the index still holds: the answer is read from the index, and only a verdict is returned
+        r = subprocess.run(["git", "show", f":{path}"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            return f"{path} does not exist"
+        staged = r.stdout
     if not needle:
         s = theory.get(path, "")
         if (s.startswith("Withdrawn") or s.startswith("Superseded")) and "in part" not in s:
             return f"{path} is '{s[:60]}' in the theory index"
         return None
-    text = f.read_text(errors="replace")
+    text = staged if staged is not None else f.read_text(errors="replace")
     if needle not in text:
         return f"'{needle}' is no longer in {path}"
     if path == "docs/decisions.md":

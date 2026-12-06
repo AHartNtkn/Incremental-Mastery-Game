@@ -24,7 +24,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -40,21 +40,6 @@
     },
     {
      "id": "s2",
-     "rule": "eq.decide_quotient",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "total ÷ factor",
-     "reason": "write it as total ÷ factor",
-     "kind": "decision",
-     "options": [
-      "total ÷ factor",
-      "factor × ? = total"
-     ],
-     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
-    },
-    {
-     "id": "s3",
      "rule": "eq.write_quotient",
      "inputs": [
       "step:s1#0",
@@ -62,312 +47,27 @@
       "given:letter"
      ],
      "result": "36 ÷ 4 = b",
-     "reason": "write the equation, with the letter b for the number of pens",
-     "after": [
-      "step:s2"
-     ]
+     "reason": "write the equation, with the letter b for the number of pens"
     },
     {
-     "id": "s4",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "÷",
-     "reason": "divide: 36 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s5",
+     "id": "s3",
      "rule": "div.fact",
      "inputs": [
       "step:s1#0",
       "step:s1#1"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36",
-     "after": [
-      "step:s4"
-     ]
+     "reason": "36 ÷ 4: 4 × 9 = 36"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s2",
+      "step:s3"
      ],
      "result": [
       "36 ÷ 4 = b",
-      9
-     ],
-     "reason": "the equation and the number"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 36 and 4 by ×",
-   "answer": "step:s6",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.how_many_groups",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      36,
-      4
-     ],
-     "reason": "36 in groups of 4: 4 times the number of groups makes 36, so that number is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "eq.decide_quotient",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "total ÷ factor",
-     "reason": "write it as total ÷ factor",
-     "kind": "decision",
-     "options": [
-      "total ÷ factor",
-      "factor × ? = total"
-     ],
-     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
-    },
-    {
-     "id": "s3",
-     "rule": "eq.write_quotient",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1",
-      "given:letter"
-     ],
-     "result": "36 ÷ 4 = b",
-     "reason": "write the equation, with the letter b for the number of pens",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 36",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s1#0"
-     ],
-     "result": 9,
-     "reason": "4 × what is 36? 9",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": [
-      "36 ÷ 4 = b",
-      9
-     ],
-     "reason": "the equation and the number"
-    }
-   ]
-  },
-  {
-   "method": "taught: the equation by factor × ? = total",
-   "answer": "step:s6",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.how_many_groups",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      36,
-      4
-     ],
-     "reason": "36 in groups of 4: 4 times the number of groups makes 36, so that number is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "eq.decide_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "factor × ? = total",
-     "reason": "write it as factor × ? = total",
-     "kind": "decision",
-     "options": [
-      "total ÷ factor",
-      "factor × ? = total"
-     ],
-     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
-    },
-    {
-     "id": "s3",
-     "rule": "eq.write_missing_factor",
-     "inputs": [
-      "step:s1#1",
-      "given:letter",
-      "step:s1#0"
-     ],
-     "result": "4 × b = 36",
-     "reason": "write the equation, with the letter b for the number of pens",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "÷",
-     "reason": "divide: 36 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s5",
-     "rule": "div.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1"
-     ],
-     "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": [
-      "4 × b = 36",
-      9
-     ],
-     "reason": "the equation and the number"
-    }
-   ]
-  },
-  {
-   "method": "taught: the equation by factor × ? = total, the unknown from 36 and 4 by ×",
-   "answer": "step:s6",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.how_many_groups",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      36,
-      4
-     ],
-     "reason": "36 in groups of 4: 4 times the number of groups makes 36, so that number is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "eq.decide_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "factor × ? = total",
-     "reason": "write it as factor × ? = total",
-     "kind": "decision",
-     "options": [
-      "total ÷ factor",
-      "factor × ? = total"
-     ],
-     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
-    },
-    {
-     "id": "s3",
-     "rule": "eq.write_missing_factor",
-     "inputs": [
-      "step:s1#1",
-      "given:letter",
-      "step:s1#0"
-     ],
-     "result": "4 × b = 36",
-     "reason": "write the equation, with the letter b for the number of pens",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 36",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s1#0"
-     ],
-     "result": 9,
-     "reason": "4 × what is 36? 9",
-     "after": [
-      "step:s4"
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": [
-      "4 × b = 36",
       9
      ],
      "reason": "the equation and the number"
