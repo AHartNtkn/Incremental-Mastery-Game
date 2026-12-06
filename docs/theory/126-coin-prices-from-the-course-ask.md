@@ -1,6 +1,6 @@
 # 126. A real-time coin income that gives every player the same earnings by the end of its lessons
 
-**Status:** ask (Claude, 2026-12-02; rewritten 2026-12-03, and 2026-12-07 for the content ending at the last lesson). It is self-contained, so everything the question needs is stated below. On hold until the project lead chooses which goal gives way (note 138 §5): question 1 is the case where income falls once the lessons end, and is sent if he chooses that; question 2 applies whichever he chooses. Governs: design Part D item 3: coin income, gates and prices without a reference player.
+**Status:** ask (Claude, 2026-12-02; rewritten 2026-12-03, and 2026-12-07 for the content ending at the last lesson). It is self-contained, so everything the question needs is stated below. The project lead took the month's wall as a constraint and rising income as the input that gives way (12-06 23:53), so income falls once the lessons end (question 1). Open. Governs: design Part D item 3: coin income, gates and prices without a reference player.
 
 ## 1. The game, as far as this question needs it
 

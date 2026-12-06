@@ -574,7 +574,7 @@ A8 and A9 restate it; where they differ, that file's quotes govern.
   puzzles end up getting thrown away. But the plan isn't to generate a bunch
   of puzzles and throw them away. It's to generate puzzles until you have
   enough distinct and high quality puzzles" (12-03 01:38).
-- **How many: as many as the leave-one-out wall allows.** He expects the count to follow from the course: "The number of puzzles should be set by the total number of skills. Like that's already determined from past constraints" (12-06 23:09), and rejected "as many as can be made distinct and good, fewer than skills" (23:11). Missing one puzzle costs less income the more puzzles there are, so his leave-one-out wall caps the count: a course has the most puzzles for which every player missing one, whatever it studies a day, still waits a month past its own end ([note 142](theory/142-puzzle-count-from-the-walls.md)). With the content ending at the last lesson, that cap is at most (T + 30)/23 for a player whose lessons take T days unless income falls when the lessons end or coin buying runs on past them ([note 138](theory/138-coins-on-the-memory-clock.md) §3 and §5); which of his goals gives way is his choice, and grade 4's count waits on it.
+- **How many: as many as the leave-one-out wall allows.** He expects the count to follow from the course: "The number of puzzles should be set by the total number of skills. Like that's already determined from past constraints" (12-06 23:09), and rejected "as many as can be made distinct and good, fewer than skills" (23:11). Missing one puzzle costs less income the more puzzles there are, so his leave-one-out wall caps the count: a course has the most puzzles for which every player missing one, whatever it studies a day, still waits a month past its own end ([note 142](theory/142-puzzle-count-from-the-walls.md)). With the content ending at the last lesson, that cap is at most (T + 30)/23 for a player whose lessons take T days unless income falls when the lessons end or coin buying runs on past them ([note 138](theory/138-coins-on-the-memory-clock.md) §3 and §5); he took the month as the constraint and rising income as what gives way (12-06 23:53), so income falls when the lessons end, and grade 4's count waits on the production rule that does it.
 - **Several scores, combined so no solution undoes another.** "the income
   from a puzzle be, in some sense, like the convex hull of the different
   solutions ... you can fixate on one particular aspect ... without undoing
@@ -1000,8 +1000,8 @@ above, it says so)
    at an hour a day, 1 at three hours. The current production, rising
    with stability, allows 1. The ways out are income that falls when the
    lessons end, few puzzles, or coin buying that runs on past the
-   lessons; each gives up one of the project lead's goals, and the choice
-   is his (note 138 §5). Then open: players who return every 2 to 7 days,
+   lessons (note 138 §5). The project lead took the month as the
+   constraint (12-06 23:53), so income falls when the lessons end. Then open: players who return every 2 to 7 days,
    the mid-course price shape and monument
    prices. Asked, self-contained:
    [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
