@@ -229,12 +229,12 @@ describe("skill economy (decision 2026-12-02)", () => {
   });
   it("meets its three rules on the stub course", () => {
     const e = skillEconomy(nodes);
-    const m = Math.log1p(S0), M = Math.log1p(S_MAX), L = Math.min(...nodes.map((n) => n.lessonMin));
-    const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / S_MAX;
+    const m = Math.log1p(S0), L = Math.min(...nodes.map((n) => n.lessonMin));
+    const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / S0;
     // the first lesson (after one purchase, at the first stability) earns 1
     expect(e.s * e.q * m * L).toBeCloseTo(1, 12);
-    // the day after everything is mastered harvests a billion
-    expect(e.s * e.q ** nodes.length * M * V / 1e9).toBeCloseTo(1, 9);
+    // the day after everything is mastered (every unit just passed, at S₀) harvests a billion
+    expect(e.s * e.q ** nodes.length * m * V / 1e9).toBeCloseTo(1, 9);
     // option B: the shortest lesson's credit buys exactly q next prices' worth (a = q)
     expect((e.s * m * L) / e.P1).toBeCloseTo(e.q, 12);
     // the fund buys six skills back to back, and not a seventh

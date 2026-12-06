@@ -1952,14 +1952,14 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 
 **Who.** The project lead, 2026-12-02 00:49 and 00:56 UTC (no refund; first lesson earns 1; "~a billion inspiration per day" by the end, "what would you harvest the next day" with everything mastered; lessons keep paying for the next skill; "the first lesson to be free, and the first 5 or so reward enough to unlock the next") and 02:04 ("Let's do it B": a lesson's full harvest buys about one next skill). Derivation: design.md Part D item 2, from the 121 answer (Theorem 1, eqs. 7–9) and the 118 answer.
 
-**What.** After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). From the course (N skills, shortest lesson L₋, review minutes r_i) and the memory model (m = ln(1 + S₀), M = ln(1 + S_max)):
+**What.** After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). From the course (N skills, shortest lesson L₋, review minutes r_i) and the memory model (m = ln(1 + S₀)):
 - the first lesson earns 1: s·q·m·L₋ = 1;
-- the day after everything is mastered (every unit at S_max, reviewed once per S_max) harvests 10⁹: s·q^N·M·Σr_i/S_max = 10⁹, so q^(N−1) = 10⁹·m·L₋/(M·Σr_i/S_max);
+- the day after everything is mastered harvests 10⁹. As amended 2026-12-06 ("Mastered means passed", below): every unit at S₀, reviewed once per S₀ days, so s·q^N·m·Σr_i/S₀ = 10⁹ and q^(N−1) = 10⁹·L₋·S₀/Σr_i;
 - B, one lesson per ripening window always funded (121 answer eq. 8 with J = 1, f = 0): a = s·m·L₋/P₁ = q, so P₁ = 1/q²;
 - the starting fund buys the first six skills back to back (the free first and the "first 5 or so"): X = P₁·max((q⁶ − 1)/(q − 1), q + 1), the second term the least fund of eq. 9;
 - no share of the price is freed on a first attempt.
 
-Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads. On grade 4: q ≈ 1.0768, P₁ ≈ 0.86, a starting fund of about 7.3 first prices.
+Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads. On grade 4 (305 skills): q ≈ 1.0586, P₁ ≈ 0.89, a starting fund of about 6.95 first prices.
 
 **Supersedes.** The flat price (one mean lesson's minutes × the rate, posted at the day's start), the town-wide rate scale with its town-hall 1, the starting store of 48/25 buildings and the freed share of 2/25 (decision 2026-11-24 "Finishing a construction frees resources for the next", as to its size and existence).
 
@@ -2249,3 +2249,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: his answer.
 - Supersedes: nothing.
 
+## 2026-12-06: Mastered means passed; the stability cap is not mastery
+
+- Who: the project lead, 2026-12-06 23:30 UTC: "10 years is an INSANE requirement for mastery" (docs/vision/coins-in-the-project-leads-words.md §8). The reading of it and what follows are ours.
+- What: a skill is mastered when its lesson is passed (design.md "Philosophy: mastery learning": shown, then kept), never when its stability reaches the memory model's cap. The skill price scale's "day after everything is mastered" (decision 2026-12-02 "Skill prices grow by one multiplier") is therefore the day with every skill just passed: every unit at S₀, reviewed once per S₀ days, so q^(N−1) = 10⁹·L₋·S₀/Σr_i. Grade 4 goes from q ≈ 1.0768 to q ≈ 1.0586. The cap stays in the memory model only because the planner's proofs need a finite one (note 09; note 49), and its value is set later by the goal that it changes nothing a player sees (design.md Part B). Note 138's Rule G, whose top coin level opens at the cap "at mastery", rests on the rejected reading; ask 126 and note 142 inherit it.
+- Why: our earlier reading put "everything mastered" at every unit at S_max, about 11 years of on-time reviews after a lesson; he rejects that as what mastery means.
+- Supersedes: in decision 2026-12-02 "Skill prices grow by one multiplier", the end harvest at S_max.

@@ -158,7 +158,8 @@ once everything is mastered.** *Agreed.* "What if we set a specific rate
 by the time the game ends? Like ~a billion inspiration per day?" (12-02
 00:49); "Let's make the first be 1. Let's use the full scale ...
 Assuming everything is mastered, what would you harvest the next day?"
-(12-02 00:56).
+(12-02 00:56). Mastered means passed, not held for years: "10 years is an
+INSANE requirement for mastery" (12-06 23:30).
 
 **I10. The first lesson is free, the first five or so each pay for the
 next, and from then on one lesson's harvest always pays for the next
@@ -309,11 +310,11 @@ strictly optimal wait between 115,000 and 162,000 days at difficulty ten).
 | Number | Value | What the game uses it for | Source | For applying here | Against |
 |---|---|---|---|---|---|
 | Forgetting curve shape, FACT and DECAY | R(S, t) = (1 + 19/81 · t/S)^−0.5 | Every recall the planner, harvest and coins compute | FSRS-4.5 | A power-law curve fits forgetting across many kinds of material | Fitted to flashcards; never checked on procedural skills |
-| First-lesson stabilities (w0–w3) | 0.49, 1.40, 3.71, 13.82 days (Again, Hard, Good, Easy) | When the first review comes after a lesson; the skill price scale (m = ln(1 + S₀)); the 32 problems per skill | FSRS-4.5 defaults | None specific to us | A first exposure to a flashcard is not a passed lesson with scored problems |
+| First-lesson stabilities (w0–w3) | 0.49, 1.40, 3.71, 13.82 days (Again, Hard, Good, Easy) | When the first review comes after a lesson; the skill price scale (every unit at S₀ the day after everything is mastered); the 32 problems per skill | FSRS-4.5 defaults | None specific to us | A first exposure to a flashcard is not a passed lesson with scored problems |
 | Growth on success (w8–w10) and the Hard and Easy factors (w15, w16) | e^1.6474, 0.1367, 1.0461; 0.2272, 2.8755 | How much each review lengthens the next interval; with grading by time, how much speed matters | FSRS-4.5 defaults | None specific to us | Grades here come from time against par, not self-report |
 | Lapse (w11–w14) | 2.1072, 0.0793, 0.3246, 1.587 | Stability after a failed review | FSRS-4.5 defaults | None specific to us | As above |
 | One difficulty for every skill | 5 | Every update above | Our simplification (notes 01–10) | Keeps the proofs of notes 41–49 tractable | Skills plainly differ in difficulty |
-| Stability cap | 3,650 days | Bounds every interval; the end harvest (M = ln(1 + 3650)) and so the skill prices | Our choice (note 09), to tame the growth that breaks the review rule | Needed for the planner's guarantees | Ten years is a round number, not derived |
+| Stability cap | 3,650 days | Bounds every stability in the planner's proofs; `POOL_PROBLEMS` (32 at this cap, 31 at any cap from 4,090). Not what mastery means ("10 years is an INSANE requirement for mastery", 12-06 23:30) and no longer in the skill prices | Our choice (note 09), to tame the growth that breaks the review rule | The planner's proofs need a finite cap; they leave its value free | Ten years is a round number, not derived; to be set by the goal that it changes nothing a player sees (design Part B) |
 | Lesson success ceiling | 0.9 | The chance a ready player passes a lesson (note 41's lesson value) | Our assumption (note 41) | None measured | Not measured |
 
 These are brought to the project lead one row at a time, each with the

@@ -264,6 +264,10 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall.
 
+**2026-12-06 23:30 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV8wcr54GWhtG5JSTG6fsRsB`). *Answering (ours):* our answer that the skill price scale's "everything mastered" day puts every skill at the memory model's 10-year stability cap.
+
+> 10 years is an INSANE requirement for mastery.
+
 ### 9. Pace: how long a player plays a day does not matter
 
 He has answered this repeatedly. Do not ask it again.
