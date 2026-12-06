@@ -228,6 +228,16 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 *Note (ours):* Our answer: no total was calculated; 7 is the number of operation sets the card puzzles use, about 43 skills per puzzle (now 277 skills). His 11-26 19:32 "1 to 10" is explicitly not a target.
 
+**2026-12-06 23:09 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVNe7PKf73mU689Rkn5JMRNT`). *Answering (ours):* our "the count is settled by note 95 (as many as pass, fewer than skills), and it then forces the coin tail".
+
+> The number of puzzles should be set by the total number of skills. Like that's already determined from past constraints. If I'm mistaken about that, what's the actual free parameter?
+
+**2026-12-06 23:11 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVELQivdxWaUgcmHNRuvNAfE`). *Answering (ours):* our "as many puzzles as can be made distinct and good, always fewer than its skills."
+
+> "as many puzzles as can be made distinct and good, always fewer than its skills." I'm going to be staight up, that's not a good rule.
+
+*Note (ours):* Note 142 derives the count from his leave-one-out wall instead.
+
 ### 8. Balance: every mechanic pays, everything is bought about at the end, and the wall
 
 **2026-11-26 21:42 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVG1MUmnudxaKyvqELhrLv6Y`)

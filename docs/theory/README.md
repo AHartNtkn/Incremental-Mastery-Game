@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **142**.
+Next free number: **143**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -130,6 +130,7 @@ Next free number: **142**.
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
 | [126](126-coin-prices-from-the-course-ask.md) | Open ask | Open | design Part D item 3: a real-time coin income and gates whose earnings at mastery do not depend on how often the player returns; mid-course prices and monument prices (rewritten 12-03 from note 138) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | Rule G (levels open on the skill's stability, the top at mastery), the total coin price, the leave-one-out wall for daily returners at any course length (≈ 1700/P − T/2 days), the coin bound on the puzzle count; returns every 3–7 days open (ask 126) |
+| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows, grade 4 22 at F_max = 10; replaces note 95 P2 |
 
 ## Coordinating the work
 

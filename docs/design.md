@@ -572,6 +572,7 @@ A8 and A9 restate it; where they differ, that file's quotes govern.
   puzzles end up getting thrown away. But the plan isn't to generate a bunch
   of puzzles and throw them away. It's to generate puzzles until you have
   enough distinct and high quality puzzles" (12-03 01:38).
+- **How many: as many as the leave-one-out wall allows.** He expects the count to follow from the course: "The number of puzzles should be set by the total number of skills. Like that's already determined from past constraints" (12-06 23:09), and rejected "as many as can be made distinct and good, fewer than skills" (23:11). Missing one puzzle costs less income the more puzzles there are, so his leave-one-out wall caps the count. A course has the most puzzles for which a player missing one, studying 15 minutes a day, still waits a month past its own end ([note 142](theory/142-puzzle-count-from-the-walls.md)): grade 4, 22.
 - **Several scores, combined so no solution undoes another.** "the income
   from a puzzle be, in some sense, like the convex hull of the different
   solutions ... you can fixate on one particular aspect ... without undoing

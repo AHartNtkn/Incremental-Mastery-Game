@@ -2212,3 +2212,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: `procedure/tasks.md` lists every content-creation task, what each may and may never have in view, what crosses between them (made by tools, never typed), and how threads are organized: one thread per task type and subject, a thread never changes task type, briefs name paths and never paste content across a line, and each thread narrows its checkout to its row's paths. Its §5 lists where the current layout still crosses a line.
 - Why: five failures (posed exam problems, skills taken from standards, a DAG computed from presentation outputs, answer-field items, puzzles that were posed families) each happened because one thread held both the material and the task that must not depend on it. Taking the material away removes the cause; the checks that caught them treated symptoms.
 
+## 2026-12-06. The number of puzzles is the most the leave-one-out wall allows (note 142)
+
+- Who: the project lead rejected the old rule (12-06 23:11: "that's not a good rule"; 23:09: "The number of puzzles should be set by the total number of skills"); Claude derived the replacement (note 142).
+- What: a course has P* puzzles, the largest number for which some budget F_max gives every player missing one puzzle, whose lessons take as long as 15 minutes a day allows, a wall of at least a month past its own end; F_max is the budget reaching P* with the longest wall. Grade 4 (273 skills): 22 puzzles, F_max = 10. The puzzles stage generates designs until P* sets of skills have a passing puzzle.
+- Why: bonuses add, so missing one of P puzzles costs under 1/P of income, and the wall shrinks as P grows. More puzzles never reduce what there is to think about between lessons (note 95 §2), so the count is the cap.
+- Supersedes: note 95 P2 (a maximal feasible set, fewer than skills) in the decision of 2026-11-30 "A course's puzzles are a maximal feasible set (note 95)".
+

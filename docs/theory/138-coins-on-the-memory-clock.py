@@ -69,7 +69,7 @@ def table(free=3, delta=1, Fmax=2.0, courses=(2, 14, 60, 170, 365, 730), step=1.
     while a < M + max(courses) + 10:
         a += step
         cum.append(cum[-1] + step * x(a))
-    Cm = lambda A: cum[min(int(A / step), len(cum) - 1)]
+    Cm = lambda A: cum[min(max(int(A / step), 0), len(cum) - 1)]
     E = lambda T: Fmax * sum(Cm(T + M - T * i / N) for i in range(N))
     Yend = Fmax * N * x(M + 1)
     E0 = E(courses[0])
@@ -103,6 +103,54 @@ def wall(Fmax=2.0, P=7, free=3, deltas=(1, 2, 3, 4, 5, 6, 7), step=1.0):
     return {"delta_p": dp, "complete_day": t_done, "tau_star": t, "wall_days": t - t_done, "poorest_delta": dpoor}
 
 
+def own_walls(Fmax, Ps, T=0.0, delta=1, free=3, step=1.0):
+    """own_wall for several puzzle counts at once (the curves do not depend on P)."""
+    N = len(json.loads((ROOT / "content/grade4/dag.json").read_text())["nodes"])
+    k = Fmax ** (1 / 11)
+    full = []
+    for d in range(1, 8):
+        x, M = curve(free, k, d)
+        c, a = 0.0, 0.0
+        while a < M:
+            a += step
+            c += step * x(a)
+        full.append(Fmax * N * (c + 7 * x(M + 1)))
+    C_ = min(full)
+    x, M = curve(free, k, delta)
+    cum, a = [0.0], 0.0
+    while a < M + T + 3000:
+        a += step
+        cum.append(cum[-1] + step * x(a))
+    Cm = lambda A: cum[min(max(int(A / step), 0), len(cum) - 1)]
+    E = lambda t: Fmax * sum(Cm(t - T * i / N) for i in range(N))
+    tc = T + M
+    out = {}
+    for P in Ps:
+        dp = (Fmax - 1) / (P * Fmax)
+        lo, hi = -int(tc), 3000
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if (1 - dp) * E(tc + mid) >= C_:
+                hi = mid
+            else:
+                lo = mid + 1
+        out[P] = lo
+    return out
+
+
+def puzzle_count(T, wall, Fs=(2, 3, 5, 7, 10, 15, 20, 30), Ps=range(1, 61)):
+    """Note 139: the most puzzles for which a player missing one, whose lessons take T days, still waits at
+    least `wall` days past its own end, over the budgets F_max in Fs. Returns (P*, the F_max reaching it with the
+    longest wall at P*)."""
+    best = (0, -1, None)
+    for F in Fs:
+        w = own_walls(float(F), list(Ps), T)
+        ok = [P for P in Ps if w[P] >= wall]
+        if ok and (max(ok), w[max(ok)]) > best[:2]:
+            best = (max(ok), w[max(ok)], F)
+    return best[0], best[2]
+
+
 def own_wall(Fmax=2.0, P=7, T=0.0, delta=1, free=3, step=1.0):
     """§5: the leave-one-out wall measured from the player's own completion. Lessons spread evenly over T days,
     returns every `delta` days; C as in wall() (the poorest full player, every lesson at the start, over δ = 1..7).
@@ -125,7 +173,7 @@ def own_wall(Fmax=2.0, P=7, T=0.0, delta=1, free=3, step=1.0):
     while a < M + T + 3000:
         a += step
         cum.append(cum[-1] + step * x(a))
-    Cm = lambda A: cum[min(int(A / step), len(cum) - 1)]
+    Cm = lambda A: cum[min(max(int(A / step), 0), len(cum) - 1)]
     E = lambda t: Fmax * sum(Cm(t - T * i / N) for i in range(N))
     tc = T + M
     lo, hi = -int(tc), 3000
@@ -154,3 +202,8 @@ if __name__ == "__main__":
             print(f"F_max {Fmax:g}  P {P}  own-completion wall, daily returns: "
                   + "  ".join(f"T={T}: {own_wall(Fmax, P, T)} d" for T in (2, 60, 170, 365, 730))
                   + f"  weekly returns, T=2: {own_wall(Fmax, P, 2, 7)} d")
+    # Note 142: the puzzle count from the wall, for a player whose lessons take T = 2845 / 15 days (grade 4's
+    # lesson minutes on the 273-skill DAG, at 15 minutes a day).
+    for wall_days in (30, 8):
+        P, F = puzzle_count(2845 / 15, wall_days)
+        print(f"wall ≥ {wall_days} d: at most {P} puzzles, at F_max = {F}")
