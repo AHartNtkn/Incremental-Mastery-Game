@@ -4,7 +4,7 @@
 
 > **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. Mastery has to be shown and then kept. Each lesson adds exactly one new skill on top of skills already mastered.
+**What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews. Each lesson adds exactly one new skill on top of skills already mastered.
 
 **How this game adapts mastery learning:**
 - *Mastery includes fluency.* An attempt is graded by its time against par, so slow-but-correct shows up as weakness instead of passing silently.

@@ -276,6 +276,12 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > "The wall is about 6 days, not a month." Okay, so one of your input numbers is wrong. I think you're treating an input number as a constraint, and you're treating the month as an output instead of a constraint.
 
+> "while its skill is kept" What does that mean? (23:54)
+
+> "The locked mastery section uses the same words: "shown, then kept"." They better fucking not, because I don't know what the fuck that means. (23:54)
+
+> I approve that changed wording. (23:55, approving "A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews." for the locked mastery section)
+
 *Note (ours):* the month is a constraint the income rule is derived from. The input that gives way is ours: that a building's income keeps rising as its skill is kept (note 76's amplifier). Note 138 §5(i).
 
 ### 9. Pace: how long a player plays a day does not matter
