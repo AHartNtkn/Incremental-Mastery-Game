@@ -158,8 +158,9 @@ once everything is mastered.** *Agreed.* "What if we set a specific rate
 by the time the game ends? Like ~a billion inspiration per day?" (12-02
 00:49); "Let's make the first be 1. Let's use the full scale ...
 Assuming everything is mastered, what would you harvest the next day?"
-(12-02 00:56). Mastered means passed, not held for years: "10 years is an
-INSANE requirement for mastery" (12-06 23:30).
+(12-02 00:56). Mastery is not ten years of memory: "10 years is an INSANE requirement
+for mastery" (12-06 23:30). What it is instead is being researched; the
+prices read it as passed, provisionally.
 
 **I10. The first lesson is free, the first five or so each pay for the
 next, and from then on one lesson's harvest always pays for the next
