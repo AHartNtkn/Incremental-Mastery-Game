@@ -265,6 +265,8 @@ On the library, 2026-12-06 (project chat and thread):
 > ban the addition of non-skill components that may aid constructing
 > problems. (2026-12-06 23:24)
 
+> Approved. (2026-12-06 23:29, of the reworded puzzle sentence)
+
 ## 9. The common-sense test
 
 > There definitely does need to be a kind of common sense step for the
