@@ -38,21 +38,6 @@
    "read": "RHO"
   },
   {
-   "name": "LESSON_COST_RATIO",
-   "value": [
-    9,
-    1
-   ],
-   "source": "2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44",
-   "why": "Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44')."
-  },
-  {
-   "name": "LESSON_AGREEING_SCORED",
-   "value": 2,
-   "source": "docs/theory/archive/42-pass-rules-answer.md",
-   "why": "Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides."
-  },
-  {
    "name": "MA_KP_QUESTIONS",
    "value": 5,
    "source": "2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window",
@@ -160,13 +145,37 @@
    "why": "the project lead 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back."
   },
   {
-   "name": "MAX_GUESS",
-   "value": "1/20",
-   "source": "procedure/P.md",
-   "why": "P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it yet. interfaces/src/engine/presentation.ts reads it from here."
+   "name": "TUNING.ripenDays",
+   "value": 1,
+   "source": "docs/design.md",
+   "why": "Ripening window, about a day: the project lead accepted one town-wide window of about a day ('I'll accept your recommendation', 11-24 17:39; design.md A3)."
   }
  ],
  "provisional": [
+  {
+   "name": "LESSON_COST_RATIO",
+   "value": [
+    9,
+    1
+   ],
+   "source": "2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44",
+   "why": "Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1), declared by Claude when note 42 was applied; no goal of the project lead's fixes it. To be derived from the scheduler's objective (design.md Part D item 7).",
+   "readme_choice": 15
+  },
+  {
+   "name": "LESSON_AGREEING_SCORED",
+   "value": 2,
+   "source": "docs/theory/archive/42-pass-rules-answer.md",
+   "why": "Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Note 42 computed this profile at the declared cost ratio 9 : 1 and channel errors g, s <= 0.10, so it is provisional with LESSON_COST_RATIO (design.md Part D item 7).",
+   "readme_choice": 15
+  },
+  {
+   "name": "MAX_GUESS",
+   "value": "1/20",
+   "source": "procedure/P.md",
+   "why": "P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it. To be derived with the pass rule's tolerance (design.md Part D item 7). interfaces/src/engine/presentation.ts reads it from here.",
+   "readme_choice": 15
+  },
   {
    "name": "DELTA",
    "value": "1/180",
@@ -264,13 +273,6 @@
    "readme_choice": 5,
    "source": "docs/theory/75-planner-objective-below-hold.md",
    "why": "Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5)."
-  },
-  {
-   "name": "TUNING.ripenDays",
-   "value": 1,
-   "readme_choice": 4,
-   "source": "docs/design.md",
-   "why": "Ripening window, about a day (design.md A3: the project lead accepted one town-wide window of about a day, 11-24 17:39)."
   },
   {
    "name": "TUNING.standardDayMin",

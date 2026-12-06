@@ -378,6 +378,26 @@ These are about inspiration (the learning currency), not coins. They are here be
 
 *Note (ours):* The growth-rate objection (hundreds or thousands of buildings) applies to any exponential price, coins included.
 
+**2026-12-02 00:49 UTC**, the rest of the same message: what sets the skill price curve.
+
+> What if we set a specific rate by the time the game ends? Like ~a billion inspiration per day?
+>
+> > a player who fails one lesson in five hits a money wait at most once in ten times a lesson unlocks several topics (this caps it)
+>
+> This makes some sense, but this is hard to reason intuitively about. I don't know what the implications of this would be.
+>
+> > a typical lesson does, so a short lesson needs reviews to top up
+>
+> Keep in mind, the vast majority of learning activities a player will do will be reviews. In the long run, lessons should be fully purchasable with review inspiration. This only creates an issue early on when there are no reviews. I'm okay cheating a little here, allowing the first lesson to be free, and the first 5 or so reward enough to unlock the next lesson. But this should skew so lessons aren't enough for new lessons, requiring some number of reviews to make up the rest. In the long run, I'd like the sum of lessons and reviews to be able to unlock available reviews at any given time.
+>
+> > The refund on a first attempt
+>
+> None. The player should feel the cost, and they also have to wait for a review, anyway. If they have nothing saved at all, reviews+whatever next harvests will have to cover the next thing.
+
+**2026-12-02 02:04 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVKf3dEAnLR18DkS3mcaWQGU`). *Answering (ours):* the recommendation in thread "Decide how fast lesson runs stay affordable": option B, "Each lesson's harvest pays for the next skill", against "About 14 lessons a day always affordable".
+
+> Let's do it B.
+
 **2026-12-02 02:42 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV2fhiTU6MnYuoCJwhtbV3C4`). *Answering (ours):* our question whether a player may hold one paid lesson at a time or buy ahead.
 
 > I think it makes sense that buying immediately starts the initial lesson tutorial.

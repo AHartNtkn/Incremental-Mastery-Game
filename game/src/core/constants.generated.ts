@@ -21,12 +21,6 @@ export const S_MAX = 3650;
 /** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: sim/mastery_sim.py. */
 export const RHO = 0.9;
 
-/** sourced: Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44'). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
-export const LESSON_COST_RATIO = [9, 1];
-
-/** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/archive/42-pass-rules-answer.md. */
-export const LESSON_AGREEING_SCORED = 2;
-
 /** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
 export const MA_KP_QUESTIONS = 5;
 
@@ -75,7 +69,13 @@ export const END_HARVEST = 1000000000;
 /** sourced: the project lead 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const RAMP_SKILLS = 6;
 
-/** sourced: P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it yet. interfaces/src/engine/presentation.ts reads it from here. Source: procedure/P.md. */
+/** provisional: PROVISIONAL (game/README.md choice 15). Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1), declared by Claude when note 42 was applied; no goal of the project lead's fixes it. To be derived from the scheduler's objective (design.md Part D item 7). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
+export const LESSON_COST_RATIO = [9, 1];
+
+/** provisional: PROVISIONAL (game/README.md choice 15). Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Note 42 computed this profile at the declared cost ratio 9 : 1 and channel errors g, s <= 0.10, so it is provisional with LESSON_COST_RATIO (design.md Part D item 7). Source: docs/theory/archive/42-pass-rules-answer.md. */
+export const LESSON_AGREEING_SCORED = 2;
+
+/** provisional: PROVISIONAL (game/README.md choice 15). P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it. To be derived with the pass rule's tolerance (design.md Part D item 7). interfaces/src/engine/presentation.ts reads it from here. Source: procedure/P.md. */
 export const MAX_GUESS = 0.05;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md. Source: docs/decisions.md. */
@@ -144,16 +144,16 @@ export const S0_HARD = 1.4003;
 /** derived: FSRS-4.5 first-Easy stability w[3]. From W. */
 export const S0_EASY = 13.8206;
 
-/** derived: note 42 Q1: p* = C_P / (C_P + C_F). From LESSON_COST_RATIO. */
+/** provisional: PROVISIONAL (derived from provisional LESSON_COST_RATIO). note 42 Q1: p* = C_P / (C_P + C_F). From LESSON_COST_RATIO. */
 export const P_STAR = 0.9;
 
-/** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
 
-/** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** derived: theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET) within the days a problem solved Easy stays above MAX_GUESS recall. From W, DIFF, S_MAX, FSRS_HARD_PENALTY, FACT, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, MAX_GUESS. */
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED, MAX_GUESS). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET) within the days a problem solved Easy stays above MAX_GUESS recall. From W, DIFF, S_MAX, FSRS_HARD_PENALTY, FACT, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, MAX_GUESS. */
 export const POOL_PROBLEMS = 32;
 
 /** derived: note 49 day-log bound: the doubling stages' lengths from the floor to C. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */
@@ -181,11 +181,11 @@ export const PREFIX_V_FLOOR = 9.774253254717213;
 export const PREFIX_V_LESSON = 1.7629188051228863;
 
 export const TUNING = {
-  /** provisional: PROVISIONAL (game/README.md choice 4). Ripening window, about a day (design.md A3: the project lead accepted one town-wide window of about a day, 11-24 17:39). Source: docs/design.md. */
+  /** sourced: Ripening window, about a day: the project lead accepted one town-wide window of about a day ('I'll accept your recommendation', 11-24 17:39; design.md A3). Source: docs/design.md. */
   ripenDays: 1,
   /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (design.md A10: no daily goal; the planner assumes recent study time, at least 15 minutes). Source: docs/design.md. */
   standardDayMin: 15,
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.ripenDays", "TUNING.standardDayMin"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_LEAVES", "MAX_SCORED", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "POOL_PROBLEMS", "P_STAR", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;

@@ -118,13 +118,13 @@ Next free number: **143**.
 | [90](90-reference-path-member.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
 | [95](95-puzzle-set-objective.md) | Claude's research | Decided 2026-11-30 (the project lead approved) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
 | [116](116-puzzle-procedure-stress-test.md) | Claude's research | Procedure in use (grade 4 `puzzles` stage); the design space beyond whole-number operations, M3's threshold and the count's coin side open | how monument puzzles are generated, measured and chosen (note 76 §5, note 95) |
-| [118](archive/118-exponential-prices-on-the-study-clock-ask.md) | Claude's research | In progress | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
+| [118](archive/118-exponential-prices-on-the-study-clock-ask.md) | Answered ask | Answered | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
 | [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
-| [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | In progress | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
+| [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | Applied (decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest") | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
 | [121](archive/121-ripening-and-exponential-prices-ask.md) | Answered ask | Answered, superseded by ask 123 | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
 | [122](archive/122-coin-prices-in-what-has-been-bought-ask.md) | Answered ask | Answered, superseded by ask 124 | design Part D item 3: coin prices as a function of upgrades bought |
-| [121 answer](archive/121-ripening-and-exponential-prices-answer.md) | Answer | In progress | see the ask |
-| [122 answer](archive/122-coin-prices-in-what-has-been-bought-answer.md) | Answer | In progress | see the ask |
+| [121 answer](archive/121-ripening-and-exponential-prices-answer.md) | Answer | Applied (Theorem 1, eqs. 7–9: option B and the starting fund, same decision) | see the ask |
+| [122 answer](archive/122-coin-prices-in-what-has-been-bought-answer.md) | Answer | Superseded by the 123–124 answer | see the ask |
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
@@ -140,6 +140,25 @@ The research program on how content work is coordinated across Claude threads (n
 |---|---|---|---|
 | [92](92-coordination-research-program.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
 | [94](94-fixes-and-construction.md) | Claude's research | C3 decided 2026-11-30: no new automated guard on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
+
+## Numbers not in this folder
+
+Every number from 01 to 141 is either a note above, an ask or answer in
+[`archive/`](archive/), or one of these, deleted when its question was
+withdrawn or its content superseded (git keeps the text: `git show
+<commit>^:<path>`). None holds an answer still in force.
+
+| Numbers | What they were | Deleted in | Why |
+|---|---|---|---|
+| 23 (draft) | Procedure-inputs draft | dc4d9d55 | Renumbered as ask 24 |
+| 45 | Discount-rate problem | 1603d2fb | Replaced by note 46 (objective without a discount); the discount left below B_lesson is ask 120 |
+| 47 | Lesson menu size | 1603d2fb | Withdrawn: every ready lesson is offered (decision "No cap on the lessons a player takes") |
+| 71 | A figure's inside (Book I) | 1603d2fb | Its depth reading withdrawn by note 73 |
+| 87, 93, 96, 97, 103, 105–109, 111, 113–115 | Workflow and review-process research (note 92's programme) | 1603d2fb | Their questions were withdrawn by the project lead (questions.md "Questions withdrawn": Q-REVIEWROUNDS, Q-STALENESS, Q-LICENCE) or replaced by CLAUDE.md rule 11 (Q-ASKS) |
+| 117 | Burst question under unlimited lessons (the store cap's replacement) | 1603d2fb | Settled by exponential skill prices (decision 2026-12-02) |
+| 125 | Coin growth room | 60933421 | Rewritten as ask 126 |
+| 130 | When a repeat is harmful (ask) | 6c745674 | Settled inside note 129 §3 |
+| 132 | Family ranges | 6ef1ca03 | A pool is chosen, not drawn (no ranges to certify) |
 
 ## Other files
 
@@ -197,7 +216,7 @@ and the notes above, which cite them; the status column says where.
 | [48 resolution](archive/48-bias-terminal-value-answer.md) | Answer | Applied | No all-state discount threshold. The planner uses the certified singleton continuation and logs its C1 bounds. The quit payoff diverges. |
 | [49](archive/49-planner-certificates-and-quitting-ask.md) | Question | Answered | In the game model all three high-budget deficit ratios are below ten and all three low-budget gain gaps are below one node. From empty, gain-optimal policies exist with finite bias and their bias supremum is finite, selecting O+. The class-wide worst relative quit loss is 100%. [Research note](archive/49-planner-certificates-and-quitting-answer.md) · [2026-11-26 addendum](archive/49-planner-certificates-and-quitting-ask.md#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) |
 | [44 resolution](archive/44-standard-durations-answer.md) | Answer | Applied | `procedure/durations.py` (τ = U, budget charge H); decision of 2026-11-25 on notes 41–44. |
-| [11](archive/11-economy-pacing-ask.md) | Question | Answered by 12, 13; Q1's answer (the store cap) removed 2026-12-01, replacement in progress in 117 | [`questions.md`](../questions.md) Q-PACING |
+| [11](archive/11-economy-pacing-ask.md) | Question | Answered by 12, 13; Q1's answer (the store cap) removed 2026-12-01, replaced by exponential skill prices (decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest") | [`questions.md`](../questions.md) Q-PACING |
 | [12](archive/12-economy-pacing-answer.md) | Answer | Applied | Decisions on income and completion. |
 | [13](archive/13-performance-currencies-harvest-answer.md) | Answer | Applied | Study-funded capped harvest. |
 | [49 resolution](archive/49-planner-certificates-and-quitting-answer.md) | Answer | Applied | High-budget planner continuation (`game/src/core/prefix.ts`), low-budget maintenance rule, quitting result; decision 2026-11-26 "Problem 49 answered". |

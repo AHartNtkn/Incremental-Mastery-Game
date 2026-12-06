@@ -149,6 +149,7 @@ thread, name the design.md sections that govern its work.
 
 **What governs what, in order:** the locked philosophy sections;
 `docs/design.md` (goals, research, and the design derived from both, with
+`docs/constraints.md` as its goals listed one by one, agreed or proposed, and
 `docs/vision/` as his verbatim words and
 `docs/vision/interfaces-in-the-project-leads-words.md` as its interfaces part);
 `docs/questions.md` (each governing question and its current answer, each
