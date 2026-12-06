@@ -597,6 +597,10 @@ it*):
 
 ---
 
+**2026-12-06 23:40 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVWDuWzSvBo3sMQyYDtYZdBQ`). *Answering (ours):* "each unit holds the stability its lesson gives, about 4 days after a lesson" (the FSRS first-Good stability, 3.71 days).
+
+> "about 4 days after a lesson" so the student doesn't see an actual skill review until four days after the lesson? That's insane. What made that look reasonable?
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is
