@@ -4775,92 +4775,6 @@
    ]
   },
   {
-   "id": "kite_right_angles",
-   "title": "kite_right_angles",
-   "newUnit": "kite_right_angles",
-   "composite": true,
-   "prereqs": [
-    "ax.subtract",
-    "ax.trans"
-   ],
-   "components": [
-    "ax.subtract",
-    "ax.trans"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "I.47",
-     "lem.equal_squares",
-     "lem.sq_of_equal",
-     "pick:=:S:I.47",
-     "pick:=:S:ax.subtract",
-     "pick:=:S:ax.trans",
-     "pick:=:S:lem.sq_of_equal",
-     "pick:=:s:lem.equal_squares"
-    ],
-    [
-     "I.5",
-     "I.6",
-     "ax.subst",
-     "fig.ang_sum",
-     "pick:=:a:I.5",
-     "pick:=:a:ax.subst",
-     "pick:=:a:ax.subtract",
-     "pick:=:a:ax.trans",
-     "pick:=:a:fig.ang_sum",
-     "pick:=:s:I.6"
-    ]
-   ],
-   "families": [
-    "kite_right_angles"
-   ]
-  },
-  {
-   "id": "midpoints_line_parallel",
-   "title": "midpoints_line_parallel",
-   "newUnit": "midpoints_line_parallel",
-   "composite": true,
-   "prereqs": [
-    "ax.trans"
-   ],
-   "components": [
-    "ax.trans"
-   ],
-   "status": "provisional",
-   "anyOf": [
-    [
-     "I.38",
-     "I.39",
-     "c.I31.line",
-     "pick:=:t:I.38",
-     "pick:=:t:ax.trans",
-     "pick:par:I.39",
-     "pick:par:c.I31.line"
-    ],
-    [
-     "I.15",
-     "I.27",
-     "I.33",
-     "I.4",
-     "c.I3",
-     "fig.par_on_line",
-     "fig.same_angle",
-     "pick:=:a:I.15",
-     "pick:=:a:ax.trans",
-     "pick:=:a:fig.same_angle",
-     "pick:=:s:ax.trans",
-     "pick:=:s:c.I3",
-     "pick:par:I.27",
-     "pick:par:I.33",
-     "pick:par:fig.par_on_line"
-    ]
-   ],
-   "families": [
-    "midpoints_line_parallel"
-   ]
-  },
-  {
    "id": "pick:=:S:ax.trans",
    "title": "pick:=:S:ax.trans",
    "newUnit": "pick:=:S:ax.trans",
@@ -6642,43 +6556,25 @@
    "prereqs": [
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
+    "pick:>:a:I.16",
     "pick:>:a:ax.subst",
     "pick:>:s:I.19",
     "rec.ray"
    ],
    "components": [
+    "I.16",
     "I.19",
     "ax.subst",
     "ax.trans",
     "fig.same_angle",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
+    "pick:>:a:I.16",
     "pick:>:a:ax.subst",
     "pick:>:s:I.19",
     "rec.ray"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "I.16",
-     "pick:>:a:I.16"
-    ],
-    [
-     "I.17",
-     "ax.cancel",
-     "pick:>:a:I.17",
-     "pick:>:a:ax.cancel"
-    ],
-    [
-     "I.32.sum",
-     "ax.cancel",
-     "ax.whole_part_sum",
-     "pick:=:a:I.32.sum",
-     "pick:=:a:ax.cancel",
-     "pick:=:a:ax.subst",
-     "pick:>:a:ax.whole_part_sum"
-    ]
-   ],
    "families": [
     "perpendicular_shortest"
    ]
@@ -7021,6 +6917,32 @@
    ]
   },
   {
+   "id": "midpoints_line_parallel",
+   "title": "midpoints_line_parallel",
+   "newUnit": "midpoints_line_parallel",
+   "composite": true,
+   "prereqs": [
+    "pick:=:t:I.38",
+    "pick:=:t:ax.trans",
+    "pick:par:I.39",
+    "pick:par:c.I31.line"
+   ],
+   "components": [
+    "I.38",
+    "I.39",
+    "ax.trans",
+    "c.I31.line",
+    "pick:=:t:I.38",
+    "pick:=:t:ax.trans",
+    "pick:par:I.39",
+    "pick:par:c.I31.line"
+   ],
+   "status": "provisional",
+   "families": [
+    "midpoints_line_parallel"
+   ]
+  },
+  {
    "id": "rectangle_equal_to_triangle",
    "title": "rectangle_equal_to_triangle",
    "newUnit": "rectangle_equal_to_triangle",
@@ -7041,6 +6963,70 @@
    "status": "provisional",
    "families": [
     "rectangle_equal_to_triangle"
+   ]
+  },
+  {
+   "id": "circle_in_a_triangle",
+   "title": "circle_in_a_triangle",
+   "newUnit": "circle_in_a_triangle",
+   "composite": true,
+   "prereqs": [
+    "def.III.2",
+    "def.IV.5",
+    "def.circle",
+    "pick:=:a:I.13",
+    "pick:=:a:ax.cancel",
+    "pick:=:a:ax.subst",
+    "pick:=:a:ax.trans",
+    "pick:=:a:c.I12",
+    "pick:=:a:c.I9",
+    "pick:=:a:fig.same_angle",
+    "pick:=:s:I.26",
+    "pick:=:s:ax.common",
+    "pick:>:a:I.17",
+    "pick:>:a:ax.cancel",
+    "pick:>:a:ax.subst",
+    "pick:>:s:I.19",
+    "pick:>:s:ax.trans_unequal",
+    "rec.meets",
+    "rec.ray"
+   ],
+   "components": [
+    "I.13",
+    "I.17",
+    "I.19",
+    "I.26",
+    "ax.cancel",
+    "ax.common",
+    "ax.subst",
+    "ax.trans",
+    "ax.trans_unequal",
+    "c.I12",
+    "c.I9",
+    "def.III.2",
+    "def.IV.5",
+    "def.circle",
+    "fig.same_angle",
+    "pick:=:a:I.13",
+    "pick:=:a:ax.cancel",
+    "pick:=:a:ax.subst",
+    "pick:=:a:ax.trans",
+    "pick:=:a:c.I12",
+    "pick:=:a:c.I9",
+    "pick:=:a:fig.same_angle",
+    "pick:=:s:I.26",
+    "pick:=:s:ax.common",
+    "pick:>:a:I.17",
+    "pick:>:a:ax.cancel",
+    "pick:>:a:ax.subst",
+    "pick:>:s:I.19",
+    "pick:>:s:ax.trans_unequal",
+    "rec.meets",
+    "rec.ray"
+   ],
+   "status": "provisional",
+   "families": [
+    "circle_in_a_triangle"
    ]
   },
   {
@@ -7739,42 +7725,19 @@
    "newUnit": "square_opposite_sides_parallel",
    "composite": true,
    "prereqs": [
-    "pick:=:a:def.square"
+    "pick:=:a:ax.add",
+    "pick:=:a:def.square",
+    "pick:par:I.28.int"
    ],
    "components": [
+    "I.28.int",
+    "ax.add",
     "def.square",
-    "pick:=:a:def.square"
+    "pick:=:a:ax.add",
+    "pick:=:a:def.square",
+    "pick:par:I.28.int"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "I.28.int",
-     "ax.add",
-     "pick:=:a:ax.add",
-     "pick:par:I.28.int"
-    ],
-    [
-     "I.27",
-     "I.4",
-     "ax.trans",
-     "pick:=:a:I.4",
-     "pick:=:a:ax.trans",
-     "pick:=:s:def.square",
-     "pick:par:I.27"
-    ],
-    [
-     "I.13",
-     "I.28.ext",
-     "ax.cancel",
-     "ax.subst",
-     "ax.trans",
-     "pick:=:a:I.13",
-     "pick:=:a:ax.cancel",
-     "pick:=:a:ax.subst",
-     "pick:=:a:ax.trans",
-     "pick:par:I.28.ext"
-    ]
-   ],
    "families": [
     "square_opposite_sides_parallel"
    ]
@@ -7837,6 +7800,7 @@
     "pick:=:a:ax.halves",
     "pick:=:a:ax.subst",
     "pick:=:a:ax.trans",
+    "pick:=:a:c.I11",
     "pick:=:a:fig.ang_sum",
     "pick:=:a:fig.same_angle",
     "pick:=:s:ax.common",
@@ -7857,6 +7821,7 @@
     "ax.subst",
     "ax.trans",
     "c.I10",
+    "c.I11",
     "def.circle",
     "def.square_from",
     "fig.ang_sum",
@@ -7869,6 +7834,7 @@
     "pick:=:a:ax.halves",
     "pick:=:a:ax.subst",
     "pick:=:a:ax.trans",
+    "pick:=:a:c.I11",
     "pick:=:a:fig.ang_sum",
     "pick:=:a:fig.same_angle",
     "pick:=:s:ax.common",
@@ -7878,20 +7844,6 @@
     "pick:sq:def.square_from"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "c.I11",
-     "pick:=:a:c.I11"
-    ],
-    [
-     "I.8",
-     "c.I1",
-     "def.right",
-     "pick:=:a:I.8",
-     "pick:=:a:def.right",
-     "pick:=:s:c.I1"
-    ]
-   ],
    "families": [
     "square_on_diagonal"
    ]
@@ -7955,6 +7907,7 @@
    "composite": true,
    "prereqs": [
     "pick:=:a:I.29.alt",
+    "pick:=:a:I.29.ext",
     "pick:=:a:I.5",
     "pick:=:a:ax.trans",
     "pick:=:s:I.4",
@@ -7969,6 +7922,7 @@
    "components": [
     "I.20",
     "I.29.alt",
+    "I.29.ext",
     "I.4",
     "I.5",
     "ax.common",
@@ -7977,6 +7931,7 @@
     "c.I3",
     "fig.seg_sum",
     "pick:=:a:I.29.alt",
+    "pick:=:a:I.29.ext",
     "pick:=:a:I.5",
     "pick:=:a:ax.trans",
     "pick:=:s:I.4",
@@ -7989,21 +7944,6 @@
     "rec.side"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "I.29.ext",
-     "pick:=:a:I.29.ext"
-    ],
-    [
-     "I.13",
-     "I.29.int",
-     "ax.cancel",
-     "pick:=:a:I.13",
-     "pick:=:a:I.29.int",
-     "pick:=:a:ax.cancel",
-     "pick:=:a:ax.subst"
-    ]
-   ],
    "families": [
     "isosceles_least_perimeter"
    ]
@@ -8357,6 +8297,35 @@
    ]
   },
   {
+   "id": "kite_right_angles",
+   "title": "kite_right_angles",
+   "newUnit": "kite_right_angles",
+   "composite": true,
+   "prereqs": [
+    "pick:=:S:I.47",
+    "pick:=:S:ax.subtract",
+    "pick:=:S:ax.trans",
+    "pick:=:S:lem.sq_of_equal",
+    "pick:=:s:lem.equal_squares"
+   ],
+   "components": [
+    "I.47",
+    "ax.subtract",
+    "ax.trans",
+    "lem.equal_squares",
+    "lem.sq_of_equal",
+    "pick:=:S:I.47",
+    "pick:=:S:ax.subtract",
+    "pick:=:S:ax.trans",
+    "pick:=:S:lem.sq_of_equal",
+    "pick:=:s:lem.equal_squares"
+   ],
+   "status": "provisional",
+   "families": [
+    "kite_right_angles"
+   ]
+  },
+  {
    "id": "square_eight_times",
    "title": "square_eight_times",
    "newUnit": "square_eight_times",
@@ -8619,6 +8588,7 @@
    "composite": true,
    "prereqs": [
     "c.I31.line",
+    "pick:=:a:I.29.ext",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
     "pick:=:s:I.26",
@@ -8630,12 +8600,14 @@
    ],
    "components": [
     "I.26",
+    "I.29.ext",
     "I.34",
     "ax.trans",
     "c.I31.line",
     "def.parallelogram_from",
     "fig.par_on_line",
     "fig.same_angle",
+    "pick:=:a:I.29.ext",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
     "pick:=:s:I.26",
@@ -8646,16 +8618,6 @@
     "rec.meets"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "I.29.alt",
-     "pick:=:a:I.29.alt"
-    ],
-    [
-     "I.29.ext",
-     "pick:=:a:I.29.ext"
-    ]
-   ],
    "families": [
     "parallel_bisects_other_side"
    ]
@@ -9918,66 +9880,6 @@
    ]
   },
   {
-   "id": "circle_in_a_triangle",
-   "title": "circle_in_a_triangle",
-   "newUnit": "circle_in_a_triangle",
-   "composite": true,
-   "prereqs": [
-    "def.III.2",
-    "def.IV.5",
-    "def.circle",
-    "perpendicular_shortest",
-    "pick:=:a:I.13",
-    "pick:=:a:ax.cancel",
-    "pick:=:a:ax.subst",
-    "pick:=:a:c.I12",
-    "pick:=:a:c.I9",
-    "pick:=:s:I.26",
-    "pick:=:s:ax.common",
-    "pick:>:a:I.17",
-    "pick:>:a:ax.cancel",
-    "pick:>:s:ax.trans_unequal",
-    "rec.meets"
-   ],
-   "components": [
-    "I.13",
-    "I.17",
-    "I.19",
-    "I.26",
-    "ax.cancel",
-    "ax.common",
-    "ax.subst",
-    "ax.trans",
-    "ax.trans_unequal",
-    "c.I12",
-    "c.I9",
-    "def.III.2",
-    "def.IV.5",
-    "def.circle",
-    "fig.same_angle",
-    "pick:=:a:I.13",
-    "pick:=:a:ax.cancel",
-    "pick:=:a:ax.subst",
-    "pick:=:a:ax.trans",
-    "pick:=:a:c.I12",
-    "pick:=:a:c.I9",
-    "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
-    "pick:=:s:ax.common",
-    "pick:>:a:I.17",
-    "pick:>:a:ax.cancel",
-    "pick:>:a:ax.subst",
-    "pick:>:s:I.19",
-    "pick:>:s:ax.trans_unequal",
-    "rec.meets",
-    "rec.ray"
-   ],
-   "status": "provisional",
-   "families": [
-    "circle_in_a_triangle"
-   ]
-  },
-  {
    "id": "iv10_smaller_circle_equal",
    "title": "iv10_smaller_circle_equal",
    "newUnit": "iv10_smaller_circle_equal",
@@ -10000,7 +9902,6 @@
     "pick:=:a:I.48",
     "pick:=:a:I.5",
     "pick:=:a:I.8",
-    "pick:=:a:ax.add",
     "pick:=:a:ax.cancel",
     "pick:=:a:ax.halves",
     "pick:=:a:ax.subst",
@@ -10023,7 +9924,6 @@
     "pick:=:s:def.square",
     "pick:on:def.IV.6",
     "pick:on:def.IV.7",
-    "pick:par:I.28.int",
     "pick:par:I.30",
     "pick:par:c.I31.line",
     "pick:par:fig.par_on_line",
@@ -10131,7 +10031,6 @@
     "c.I46",
     "lem.square_figure",
     "pick:=:a:I.13",
-    "pick:=:a:ax.add",
     "pick:=:a:ax.cancel",
     "pick:=:a:ax.subst",
     "pick:=:a:ax.trans",
@@ -10142,7 +10041,6 @@
     "pick:=:r:lem.rect_of_equal",
     "pick:=:s:ax.common",
     "pick:=:s:def.square",
-    "pick:par:I.28.int",
     "pick:par:I.30",
     "pick:par:c.I31.line",
     "pick:par:fig.par_on_line",
@@ -10216,7 +10114,6 @@
     "pick:=:a:I.29.ext",
     "pick:=:a:I.48",
     "pick:=:a:I.5",
-    "pick:=:a:ax.add",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
     "pick:=:q:I.43",
@@ -10227,7 +10124,6 @@
     "pick:=:s:ax.common",
     "pick:=:s:ax.trans",
     "pick:=:s:def.square",
-    "pick:par:I.28.int",
     "pick:par:I.30",
     "pick:par:c.I31.line",
     "pick:par:fig.par_on_line",
@@ -10315,7 +10211,6 @@
     "pick:=:Sn:ax.trans",
     "pick:=:Snq:ax.subst",
     "pick:=:Sq:lem.square_figure",
-    "pick:=:a:ax.add",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
     "pick:=:nq:ax.subst",
@@ -10323,7 +10218,6 @@
     "pick:=:q:ax.subst",
     "pick:=:q:fig.area_split",
     "pick:=:s:def.circle",
-    "pick:par:I.28.int",
     "pick:pg:def.parallelogram_from",
     "square_opposite_sides_parallel"
    ],
@@ -10374,22 +10268,28 @@
    "composite": true,
    "prereqs": [
     "I.34",
-    "ax.doubles",
     "lem.square_figure",
+    "pick:=:S:I.47",
+    "pick:=:S:ax.add",
+    "pick:=:S:ax.subst",
+    "pick:=:S:lem.sq_of_equal",
+    "pick:=:Sq:ax.doubles",
+    "pick:=:Sq:ax.subst",
     "pick:=:Sq:ax.trans",
-    "pick:=:a:ax.add",
+    "pick:=:a:I.29.int",
     "pick:=:a:ax.cancel",
     "pick:=:a:ax.subst",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
+    "pick:=:q:I.36",
     "pick:=:q:ax.subst",
+    "pick:=:q:ax.trans",
     "pick:=:q:fig.area_split",
     "pick:=:s:ax.halves",
     "pick:=:s:ax.subst",
     "pick:=:s:ax.trans",
     "pick:=:s:def.square",
     "pick:=:s:fig.seg_sum",
-    "pick:par:I.28.int",
     "pick:par:I.30",
     "pick:par:I.33",
     "pick:pg:def.parallelogram_from",
@@ -10398,9 +10298,12 @@
    ],
    "components": [
     "I.28.int",
+    "I.29.int",
     "I.30",
     "I.33",
     "I.34",
+    "I.36",
+    "I.47",
     "ax.add",
     "ax.cancel",
     "ax.doubles",
@@ -10413,15 +10316,25 @@
     "fig.area_split",
     "fig.same_angle",
     "fig.seg_sum",
+    "lem.sq_of_equal",
     "lem.square_figure",
+    "pick:=:S:I.47",
+    "pick:=:S:ax.add",
+    "pick:=:S:ax.subst",
+    "pick:=:S:lem.sq_of_equal",
+    "pick:=:Sq:ax.doubles",
+    "pick:=:Sq:ax.subst",
     "pick:=:Sq:ax.trans",
+    "pick:=:a:I.29.int",
     "pick:=:a:ax.add",
     "pick:=:a:ax.cancel",
     "pick:=:a:ax.subst",
     "pick:=:a:ax.trans",
     "pick:=:a:def.square",
     "pick:=:a:fig.same_angle",
+    "pick:=:q:I.36",
     "pick:=:q:ax.subst",
+    "pick:=:q:ax.trans",
     "pick:=:q:fig.area_split",
     "pick:=:s:ax.halves",
     "pick:=:s:ax.subst",
@@ -10435,57 +10348,9 @@
     "pick:sq:def.square_from"
    ],
    "status": "provisional",
-   "anyOf": [
-    [
-     "I.29.int",
-     "I.36",
-     "I.47",
-     "lem.sq_of_equal",
-     "pick:=:S:I.47",
-     "pick:=:S:ax.add",
-     "pick:=:S:ax.subst",
-     "pick:=:S:lem.sq_of_equal",
-     "pick:=:Sq:ax.doubles",
-     "pick:=:Sq:ax.subst",
-     "pick:=:a:I.29.int",
-     "pick:=:q:I.36",
-     "pick:=:q:ax.trans"
-    ],
-    [
-     "I.13",
-     "I.32.sum",
-     "I.4",
-     "I.5",
-     "fig.ang_sum",
-     "fig.area_split_tri",
-     "pick:=:Sq:ax.add",
-     "pick:=:Sq:lem.square_figure",
-     "pick:=:a:I.13",
-     "pick:=:a:I.32.sum",
-     "pick:=:a:I.5",
-     "pick:=:a:ax.halves",
-     "pick:=:a:fig.ang_sum",
-     "pick:=:q:ax.doubles",
-     "pick:=:qt:ax.subst",
-     "pick:=:qt:fig.area_split",
-     "pick:=:s:I.4",
-     "pick:=:t:I.34",
-     "pick:=:t:fig.area_split_tri"
-    ]
-   ],
    "families": [
     "square_midpoint_squares"
    ]
   }
- ],
- "notes": [
-  "family isosceles_least_perimeter: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family kite_right_angles: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family midpoints_line_parallel: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family parallel_bisects_other_side: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family perpendicular_shortest: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family square_midpoint_squares: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family square_on_diagonal: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)",
-  "family square_opposite_sides_parallel: no realization has a route doable with what every route calls plus one unit, so it needs one of its methods' parts (anyOf; note 144)"
  ]
 }
