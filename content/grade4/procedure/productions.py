@@ -317,20 +317,25 @@ def _relation(sit):
     places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause, the earlier
     clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
     def check(v, r):
-        if not _part(v[0]):
-            # the relation read from a figure or from quantities already found, not from a clause (a part of
-            # a full turn, a tick's worth, units converted; review 13 S-2): its quantities are the inputs
-            return r == list(v)
         return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r or x == r for x in v[1:])
-    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and (_part(v[0]) or len(v) == 2 and _int(*v)), check=check)
+    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=check)
+
+# A relation read from quantities already found, not from a clause (a part of a full turn, a tick's worth,
+# units converted; review 13 S-2). Its premises are two numbers and what they count, not a clause, so it is
+# a step type of its own (P §7.3 "Ingredients": one schema, one type), and the clause-reading rel.* is not
+# held by a learner who holds it, nor the reverse. Three schemas, by where the unknown sits: so many of a
+# size (the total unknown), a whole cut into so many equal parts (the size unknown), a whole in parts of a
+# size (the count unknown). The result places the two quantities; which schema is read is the step.
+QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perimeter": "qty.groups_total",
+                "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
+                "geo.rect_sides": "geo.rect_sides_from"}
+PATTERN_OF_QTY = {"qty.groups_total": "product", "qty.share": "factor", "qty.how_many": "factor"}
 
 def _rect_sides(v, r):
     """A rectangle's four sides from its length and width: two of each (opposite sides are equal). Read from
     a clause, or from a length and width already found (review 12 M-3)."""
     if not (isinstance(r, list) and len(r) == 4 and r[0] == r[2] and r[1] == r[3]):
         return False
-    if not _part(v[0]):
-        return r[:2] == list(v)
     return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
 
 def _same_count(v):
@@ -744,7 +749,12 @@ PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line th
                                        check=lambda v, r: r == "line them up")
 PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert them one by one", in_bounds=lambda v: len(v) >= 2 and _int(*v),
                                       check=lambda v, r: r == "insert them one by one")
-PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and (_part(v[0]) or len(v) == 2 and _int(*v)), check=_rect_sides)
+PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
+# a rectangle's four sides from a length and a width already found (review 12 M-3): two of each
+PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
+                                          run=lambda v: [v[0], v[1], v[0], v[1]])
+for _q in PATTERN_OF_QTY:
+    PRODUCTIONS[_q] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1, check=lambda v, r: r == list(v))
 # equal rows of a number with none left over (input: the clause): the number of rows and the number in each
 # row are a factor pair of it, so the row sizes are its factors (review 12 M-2)
 PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),

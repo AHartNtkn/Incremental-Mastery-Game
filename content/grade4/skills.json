@@ -2113,6 +2113,20 @@
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
+  "step:geo.rect_sides_from": {
+   "checker": "step:geo.rect_sides_from",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of geo.rect_sides_from",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
   "step:geo.side_count": {
    "checker": "step:geo.side_count",
    "fixed": {},
@@ -2615,6 +2629,48 @@
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
+  "step:qty.groups_total": {
+   "checker": "step:qty.groups_total",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of qty.groups_total",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:qty.how_many": {
+   "checker": "step:qty.how_many",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of qty.how_many",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:qty.share": {
+   "checker": "step:qty.share",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of qty.share",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
   "step:rel.add_to_make": {
    "checker": "step:rel.add_to_make",
    "fixed": {},
@@ -2755,8 +2811,7 @@
    "checker": "step:rel.share_equally",
    "fixed": {},
    "givens": [
-    "in0",
-    "in1"
+    "in0"
    ],
    "in_scope": false,
    "method": null,
@@ -2783,7 +2838,9 @@
    "fixed": {},
    "givens": [
     "in0",
-    "in1"
+    "in1",
+    "in2",
+    "in3"
    ],
    "in_scope": false,
    "method": null,
@@ -4327,6 +4384,11 @@
     "rule": "geo.rect_sides"
    }
   },
+  "geo.rect_sides_from": {
+   "step": {
+    "rule": "geo.rect_sides_from"
+   }
+  },
   "geo.side_count": {
    "step": {
     "rule": "geo.side_count"
@@ -4631,6 +4693,21 @@
    },
    "step": {
     "rule": "pv.zero_out"
+   }
+  },
+  "qty.groups_total": {
+   "step": {
+    "rule": "qty.groups_total"
+   }
+  },
+  "qty.how_many": {
+   "step": {
+    "rule": "qty.how_many"
+   }
+  },
+  "qty.share": {
+   "step": {
+    "rule": "qty.share"
    }
   },
   "rel.add_to_make": {

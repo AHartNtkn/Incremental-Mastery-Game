@@ -15,6 +15,10 @@ def _j(x):
     return json.dumps(x, ensure_ascii=False)
 
 SAY = {
+    "qty.groups_total": lambda v, r: f"{v[0]} of a size {v[1]}: the total is {v[0]} groups of {v[1]}",
+    "qty.share": lambda v, r: f"{v[0]} cut into {v[1]} equal parts: one part times {v[1]} makes {v[0]}",
+    "qty.how_many": lambda v, r: f"{v[0]} in parts of {v[1]}: the number of parts times {v[1]} makes {v[0]}",
+    "geo.rect_sides_from": lambda v, r: f"a rectangle {v[0]} by {v[1]} has two sides of {v[0]} and two of {v[1]}",
     "add.decide_carry": lambda v, r: f"the column adds to {v[0]}, which is 10 or more: carry",
     "add.decide_no_carry": lambda v, r: f"the column adds to {v[0]}, less than 10: no carry",
     "ang.decide_inner": lambda v, r: f"the base ray points {v[0]}: read the scale that is 0 on that side, the inner one",

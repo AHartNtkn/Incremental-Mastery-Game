@@ -1,11 +1,22 @@
 {
  "id": "anchor-rel.equal_groups_total",
  "family": "step:rel.equal_groups_total",
- "numbers": "written (the inputs of MCAS-2018-26 step s2)",
+ "numbers": "written (the inputs of MCAS-2019-18 step s2)",
  "params": {},
  "givens": {
-  "in0": 3,
-  "in1": 1000
+  "in0": {
+   "text": "A runner runs 3/8 mile each day for 6 days. How many miles does the runner run, as a fraction?",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      6,
+      3
+     ]
+    }
+   ]
+  },
+  "in1": 3
  },
  "traces": [
   {
@@ -20,10 +31,10 @@
       "given:in1"
      ],
      "result": [
-      3,
-      1000
+      6,
+      3
      ],
-     "reason": "the clause reads: equal groups, 3 and 1,000, and the total is wanted: it is the product of the two"
+     "reason": "the clause reads: equal groups, 6 and 3, and the total is wanted: it is the product of the two"
     }
    ]
   }

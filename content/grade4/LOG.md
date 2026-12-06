@@ -1332,7 +1332,14 @@ failed the translation on one high finding and three medium ones.
       method of a problem is its own skill, and the bag keeps the methods
       that let every problem be solved with the fewest units, then steps
       (`dag.py` `choose_methods`, note 144); 19 units only other methods
-      use are not skills. The `@gate` realization of mixed_sum_test with no whole
+      use are not skills.
+    - *A relation read from quantities is its own step type.* `rel.*` and
+      `geo.rect_sides` read a clause; the same names were also used for
+      two numbers already found (units converted, a part of a turn, a
+      tick's worth), where the check accepted any relation name. Those are
+      now `qty.groups_total`, `qty.share`, `qty.how_many` and
+      `geo.rect_sides_from` (`productions.py` `QTY_RELATION`; one schema,
+      one type), and the clause steps' anchors pose a clause. The `@gate` realization of mixed_sum_test with no whole
       is removed: it was frac_sum_test.
     - *What crosses to the problem side.* A written anchor's family no
       longer carries `theta` (the bank's input tuples) in `families.json`.

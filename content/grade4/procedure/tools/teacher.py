@@ -96,8 +96,10 @@ class Trace:
         return Ref(f"given:{name}", self.givens[name])
 
     def step(self, rule, inputs, reason, decision=None, result=None):
-        prod = P.PRODUCTIONS[rule]
         vals = [i.value for i in inputs]
+        if rule in P.QTY_RELATION and not P._part(vals[0]):
+            rule = P.QTY_RELATION[rule]      # read from quantities, not a clause: its own step type
+        prod = P.PRODUCTIONS[rule]
         if "in_bounds" in prod and not prod["in_bounds"](vals):
             raise ValueError(f"{rule} out of bounds on {vals}")
         if "run" in prod:

@@ -1,0 +1,32 @@
+{
+ "id": "anchor-qty.groups_total",
+ "family": "step:qty.groups_total",
+ "numbers": "written (the inputs of MCAS-2018-26 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 3,
+  "in1": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "qty.groups_total",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      3,
+      1000
+     ],
+     "reason": "3 of a size 1000: the total is 3 groups of 1000"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "qty.groups_total"
+}

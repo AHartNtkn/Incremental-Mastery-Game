@@ -231,6 +231,10 @@
    "title": "sides of the rectangle",
    "role": "recognize"
   },
+  "geo.rect_sides_from": {
+   "title": "sides from a length and a width",
+   "role": "recognize"
+  },
   "geo.side_count": {
    "title": "number of sides",
    "role": "recognize"
@@ -386,6 +390,18 @@
   "pv.zero_out": {
    "title": "write a zero",
    "role": "execute"
+  },
+  "qty.groups_total": {
+   "title": "so many of a size",
+   "role": "recognize"
+  },
+  "qty.how_many": {
+   "title": "how many parts of a size",
+   "role": "recognize"
+  },
+  "qty.share": {
+   "title": "a whole cut into equal parts",
+   "role": "recognize"
   },
   "rel.add_to_make": {
    "title": "what makes the whole",
@@ -1192,17 +1208,17 @@
    ]
   },
   {
-   "id": "rel.equal_groups_total",
-   "title": "Total of equal groups",
-   "newUnit": "rel.equal_groups_total",
+   "id": "qty.groups_total",
+   "title": "So many of a size",
+   "newUnit": "qty.groups_total",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.equal_groups_total"
+    "qty.groups_total"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.equal_groups_total"
+    "step:qty.groups_total"
    ]
   },
   {
@@ -1458,6 +1474,20 @@
    ]
   },
   {
+   "id": "rel.equal_groups_total",
+   "title": "Total of equal groups",
+   "newUnit": "rel.equal_groups_total",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rel.equal_groups_total"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rel.equal_groups_total"
+   ]
+  },
+  {
    "id": "test.relation",
    "title": "The sign agrees",
    "newUnit": "test.relation",
@@ -1612,17 +1642,17 @@
    ]
   },
   {
-   "id": "rel.share_equally",
-   "title": "Share equally",
-   "newUnit": "rel.share_equally",
+   "id": "qty.share",
+   "title": "A whole cut into equal parts",
+   "newUnit": "qty.share",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.share_equally"
+    "qty.share"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.share_equally"
+    "step:qty.share"
    ]
   },
   {
@@ -1749,6 +1779,20 @@
    "status": "provisional",
    "families": [
     "step:pv.count_units"
+   ]
+  },
+  {
+   "id": "rel.share_equally",
+   "title": "Share equally",
+   "newUnit": "rel.share_equally",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rel.share_equally"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rel.share_equally"
    ]
   },
   {
@@ -2088,6 +2132,20 @@
    ]
   },
   {
+   "id": "geo.rect_sides_from",
+   "title": "Sides from a length and a width",
+   "newUnit": "geo.rect_sides_from",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "geo.rect_sides_from"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:geo.rect_sides_from"
+   ]
+  },
+  {
    "id": "geo.side_count",
    "title": "Number of sides",
    "newUnit": "geo.side_count",
@@ -2295,6 +2353,20 @@
    "status": "provisional",
    "families": [
     "regroup_units"
+   ]
+  },
+  {
+   "id": "qty.how_many",
+   "title": "How many parts of a size",
+   "newUnit": "qty.how_many",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "qty.how_many"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:qty.how_many"
    ]
   },
   {
@@ -2743,52 +2815,6 @@
    ]
   },
   {
-   "id": "compare_sum_group",
-   "title": "compare_sum_group",
-   "newUnit": "compare_sum_group",
-   "composite": true,
-   "prereqs": [
-    "add.decide_carry",
-    "add.fact",
-    "cnt.next",
-    "div.qdigit",
-    "mul.fact",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "rel.equal_groups_total",
-    "rel.how_many_groups",
-    "rel.join",
-    "rem.decide_drop",
-    "sub.decide_no_regroup",
-    "sub.self"
-   ],
-   "components": [
-    "add.decide_carry",
-    "add.fact",
-    "cnt.next",
-    "div.qdigit",
-    "mul.fact",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "rel.equal_groups_total",
-    "rel.how_many_groups",
-    "rel.join",
-    "rem.decide_drop",
-    "sub.decide_no_regroup",
-    "sub.self"
-   ],
-   "status": "provisional",
-   "families": [
-    "compare_sum_group"
-   ]
-  },
-  {
    "id": "between_units",
    "title": "Between two masses",
    "newUnit": "between_units",
@@ -2802,7 +2828,7 @@
     "pv.count_places",
     "pv.split",
     "pv.times_pow10",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "unit.factor"
    ],
    "components": [
@@ -2814,7 +2840,7 @@
     "pv.count_places",
     "pv.split",
     "pv.times_pow10",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "unit.factor"
    ],
    "status": "provisional",
@@ -2829,12 +2855,12 @@
    "composite": true,
    "prereqs": [
     "mul.fact",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "unit.factor"
    ],
    "components": [
     "mul.fact",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "unit.factor"
    ],
    "status": "provisional",
@@ -2988,6 +3014,52 @@
    "status": "provisional",
    "families": [
     "fracs_from_models"
+   ]
+  },
+  {
+   "id": "compare_sum_group",
+   "title": "compare_sum_group",
+   "newUnit": "compare_sum_group",
+   "composite": true,
+   "prereqs": [
+    "add.decide_carry",
+    "add.fact",
+    "cnt.next",
+    "div.qdigit",
+    "mul.fact",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "rel.equal_groups_total",
+    "rel.how_many_groups",
+    "rel.join",
+    "rem.decide_drop",
+    "sub.decide_no_regroup",
+    "sub.self"
+   ],
+   "components": [
+    "add.decide_carry",
+    "add.fact",
+    "cnt.next",
+    "div.qdigit",
+    "mul.fact",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "rel.equal_groups_total",
+    "rel.how_many_groups",
+    "rel.join",
+    "rem.decide_drop",
+    "sub.decide_no_regroup",
+    "sub.self"
+   ],
+   "status": "provisional",
+   "families": [
+    "compare_sum_group"
    ]
   },
   {
@@ -3269,7 +3341,7 @@
     "dec.read",
     "div.self",
     "line.count_on",
-    "rel.share_equally"
+    "qty.share"
    ],
    "components": [
     "cnt.intervals",
@@ -3277,7 +3349,7 @@
     "dec.read",
     "div.self",
     "line.count_on",
-    "rel.share_equally"
+    "qty.share"
    ],
    "status": "provisional",
    "families": [
@@ -3823,42 +3895,6 @@
    ]
   },
   {
-   "id": "other_rectangle",
-   "title": "Same area, other rectangle",
-   "newUnit": "other_rectangle",
-   "composite": true,
-   "prereqs": [
-    "add.decide_carry",
-    "add.digit_on",
-    "add.fact",
-    "div.fact",
-    "fac.one",
-    "geo.rect_sides",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "test.equal"
-   ],
-   "components": [
-    "add.decide_carry",
-    "add.digit_on",
-    "add.fact",
-    "div.fact",
-    "fac.one",
-    "geo.rect_sides",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "test.equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "other_rectangle"
-   ]
-  },
-  {
    "id": "factors",
    "title": "Finding factors",
    "newUnit": "factors",
@@ -3998,30 +4034,6 @@
    "status": "provisional",
    "families": [
     "whole_times"
-   ]
-  },
-  {
-   "id": "whole_times_missing",
-   "title": "whole_times_missing",
-   "newUnit": "whole_times_missing",
-   "composite": true,
-   "prereqs": [
-    "div.fact",
-    "frac.decide_same",
-    "frac.unit_count",
-    "mul.one",
-    "rel.how_many_groups"
-   ],
-   "components": [
-    "div.fact",
-    "frac.decide_same",
-    "frac.unit_count",
-    "mul.one",
-    "rel.how_many_groups"
-   ],
-   "status": "provisional",
-   "families": [
-    "whole_times_missing"
    ]
   },
   {
@@ -4188,6 +4200,42 @@
    "status": "provisional",
    "families": [
     "frac_compare_half"
+   ]
+  },
+  {
+   "id": "other_rectangle",
+   "title": "Same area, other rectangle",
+   "newUnit": "other_rectangle",
+   "composite": true,
+   "prereqs": [
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "div.fact",
+    "fac.one",
+    "geo.rect_sides_from",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "test.equal"
+   ],
+   "components": [
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "div.fact",
+    "fac.one",
+    "geo.rect_sides_from",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "test.equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "other_rectangle"
    ]
   },
   {
@@ -4533,6 +4581,30 @@
    ]
   },
   {
+   "id": "whole_times_missing",
+   "title": "whole_times_missing",
+   "newUnit": "whole_times_missing",
+   "composite": true,
+   "prereqs": [
+    "div.fact",
+    "frac.decide_same",
+    "frac.unit_count",
+    "mul.one",
+    "qty.how_many"
+   ],
+   "components": [
+    "div.fact",
+    "frac.decide_same",
+    "frac.unit_count",
+    "mul.one",
+    "qty.how_many"
+   ],
+   "status": "provisional",
+   "families": [
+    "whole_times_missing"
+   ]
+  },
+  {
    "id": "rect_area_units",
    "title": "Area of a rectangle",
    "newUnit": "rect_area_units",
@@ -4607,14 +4679,14 @@
     "cnt.intervals",
     "cnt.level",
     "div.fact",
-    "rel.share_equally",
+    "qty.share",
     "scale.one_interval"
    ],
    "components": [
     "cnt.intervals",
     "cnt.level",
     "div.fact",
-    "rel.share_equally",
+    "qty.share",
     "scale.one_interval"
    ],
    "status": "provisional",
@@ -4930,7 +5002,7 @@
     "pv.compose",
     "pv.count_units",
     "pv.split",
-    "rel.share_equally"
+    "qty.share"
    ],
    "components": [
     "ang.full_turn",
@@ -4940,7 +5012,7 @@
     "pv.compose",
     "pv.count_units",
     "pv.split",
-    "rel.share_equally",
+    "qty.share",
     "sub.self"
    ],
    "status": "provisional",
@@ -5152,7 +5224,7 @@
     "pv.split",
     "pv.tens",
     "pv.term_tens",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "unit.factor"
    ],
    "status": "provisional",
@@ -5171,7 +5243,7 @@
     "mul_tens_by_ones",
     "pv.bring_down",
     "pv.compose",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "rel.join",
     "unit.factor"
    ],
@@ -5183,7 +5255,7 @@
     "pv.compose",
     "pv.split",
     "pv.term_tens",
-    "rel.equal_groups_total",
+    "qty.groups_total",
     "rel.join",
     "unit.factor"
    ],
@@ -5207,8 +5279,8 @@
     "pv.bring_down",
     "pv.compose",
     "pv.count_units",
-    "rel.equal_groups_total",
-    "rel.share_equally",
+    "qty.groups_total",
+    "qty.share",
     "sub.fact",
     "unit.factor"
    ],
@@ -5224,8 +5296,8 @@
     "pv.count_units",
     "pv.split",
     "pv.term_tens",
-    "rel.equal_groups_total",
-    "rel.share_equally",
+    "qty.groups_total",
+    "qty.share",
     "sub.fact",
     "sub.self",
     "unit.factor"

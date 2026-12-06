@@ -1,11 +1,50 @@
 {
  "id": "anchor-rel.square_perimeter",
  "family": "step:rel.square_perimeter",
- "numbers": "written (the inputs of MCAS-2024-12c step s11)",
+ "numbers": "written (the inputs of NYSTP-2026-44 step s11)",
  "params": {},
  "givens": {
-  "in0": 4,
-  "in1": 6
+  "in0": {
+   "text": "What is the perimeter of each shape, and which perimeter is greater?",
+   "asks": [
+    {
+     "situation": "perimeter",
+     "q": [
+      4,
+      8,
+      4,
+      8
+     ]
+    },
+    {
+     "situation": "square_perimeter",
+     "q": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 25 square units.",
+   "asks": [
+    {
+     "situation": "area_side",
+     "q": [
+      32,
+      4
+     ]
+    },
+    {
+     "situation": "square_area",
+     "q": [
+      25
+     ]
+    }
+   ]
+  },
+  "in2": 4,
+  "in3": 5
  },
  "traces": [
   {
@@ -17,13 +56,15 @@
      "rule": "rel.square_perimeter",
      "inputs": [
       "given:in0",
-      "given:in1"
+      "given:in1",
+      "given:in2",
+      "given:in3"
      ],
      "result": [
       4,
-      6
+      5
      ],
-     "reason": "the clause reads: a square has 4 equal sides of 6: the distance around is 4 times the side"
+     "reason": "the clause reads: a square has 4 equal sides of 5: the distance around is 4 times the side"
     }
    ]
   }

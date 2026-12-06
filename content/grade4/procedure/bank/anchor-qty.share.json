@@ -1,0 +1,32 @@
+{
+ "id": "anchor-qty.share",
+ "family": "step:qty.share",
+ "numbers": "written (the inputs of MCAS-2018-38 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 360,
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "qty.share",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      360,
+      4
+     ],
+     "reason": "360 cut into 4 equal parts: one part times 4 makes 360"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "qty.share"
+}
