@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **143**.
+Next free number: **144**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -104,6 +104,7 @@ Next free number: **143**.
 | [46](46-the-learning-objective.md) | Claude's research | Decided | The scheduler's objective: gain first, then bias. δ is a computational device. Decision 2026-11-25. |
 | [75](75-planner-objective-below-hold.md) | Claude's research | Rule | Below the hold budget the planner scores rollouts undiscounted, as the average-reward improvement step on the basket rule, with the basket rule's relative value at the leaf; gain at least the basket rule's. `game/src/core/value.ts`, `planner.ts`; decision 2026-11-26. |
 | [120](120-planner-discount-horizon-rollouts.md) | Claude's research | Open: ask for the outside researchers (δ below B_lesson, which scores 169 of grade 4's 172 days; H and K by the loss they allow) | DELTA, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS (game/constants.inputs.json); game/src/core/value.ts, planner.ts |
+| [143](143-mastery-in-other-systems.md) | Reference | Survey done: no system ends a skill at a long memory horizon; our constraints favour mastered = lesson passed and kept (end-harvest state: every unit at S₀) | What "mastered" means for the end harvest (I9) and the stability cap's role (K5) |
 
 ## Economy (governs `game/src/core/economy.ts`)
 
