@@ -576,6 +576,15 @@ it*):
 
 > Create a fresh reviewer for the current DAG and the existing standards. Get its recommendations, and send them back to the stress test thread to make the final decision on what to do with those recommendations.
 
+**2026-12-06 23:21 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV7hdr4v4s2N7UB33xjYfzef`). *Answering (ours):* the six proposed constraints of `docs/constraints.md` (P1 the scheduler's objective, P2 pass and guess tolerances from P1, P3 the harvest's interval is the scheduled one, P4 memory numbers measured, P5 grading scale, P6 approximations never change what is offered).
+
+> 1. Yes, I think that's right. I'm not sure what the alternative would be.
+> 2. If you can do that, sure. Anything determined by a deeper principle shouldn't be given a separate decision; that would lead to an overall inconsistent system.
+> 3. Yes? I don't know what the alternative interpretation would be.
+> 4. It depends on what they are used for. You have to give these to me on a case by case basis. I do NOT want to trust something just because it's an aesthetically similar system to ours and is published. Application may not be appropriate, or the published thing could simply be wrong, which we already discovered in some instances as part of previous research.
+> 5. Hmm... yes, I can accept that.
+> 6. Correct.
+
 ---
 
 ## 12. Working arrangements

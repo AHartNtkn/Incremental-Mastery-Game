@@ -1,9 +1,8 @@
 # The constraints the design is computed from
 
-**Status: draft for the project lead's sign-off (2026-12-06).** Nothing
-here is locked yet. Once he signs it off, the agreed constraints are
-locked the way the philosophy sections are, and each proposed one becomes
-agreed, is rewritten, or is dropped, as he says.
+**Status (2026-12-06):** he answered the six proposed constraints on
+12-06 23:21; five are agreed below (K3, K4, I2's reading, L1's scale, N3).
+The memory model's numbers go to him case by case (K5, table at the end).
 
 **What this file is.** Every mechanism and number in the game is either a
 constraint the project lead has agreed to, or computed from those
@@ -15,8 +14,8 @@ them, the ones values are computed from.
 
 **How to read it.** Each constraint is stated in our words, then sourced
 to his own words with the date and time (UTC). *Agreed* means he said it
-or picked it. *Proposed* means a value in the game rests on it but he has
-never agreed to it; those are collected at the end for his yes or no. A
+or picked it. Anything a value rests on that he has not agreed to is
+listed at the end for him. A
 value that rests on anything else is listed in design.md Part B as
 having no derivation, and is marked provisional in the code.
 
@@ -36,6 +35,26 @@ way to model the concept of skill overlap" (11-23 21:19); "The
 mathematical research has settled the design. I don't believe what math
 academy does is actually the correct thing" (11-24 19:44).
 
+**K3. The scheduler maximises how many skills the player can recall in
+the long run, every skill counting the same; among plans equal there, the
+one that holds the most knowledge along the way.** *Agreed* (note 46).
+"Yes, I think that's right" (12-06 23:21).
+
+**K4. Nothing a deeper principle determines gets a decision of its own.**
+How sure a lesson must be before it passes, and how often a player without
+the skill may pass a problem, are worked out from K3, not set as
+tolerances of their own. *Agreed.* "Anything determined by a deeper
+principle shouldn't be given a separate decision; that would lead to an
+overall inconsistent system" (12-06 23:21). Design.md Part D item 7.
+
+**K5. No published number is trusted because it is published.** Each
+memory-model number is taken only once it is shown, for what the game uses
+it for, to apply here; each goes to the project lead case by case.
+*Agreed.* "I do NOT want to trust something just because it's an
+aesthetically similar system to ours and is published. Application may not
+be appropriate, or the published thing could simply be wrong" (12-06
+23:21). The cases are listed at the end of this file.
+
 ## Lessons, grading and reviews
 
 **L1. A lesson or review is graded by its time against the time the
@@ -46,7 +65,8 @@ particular lesson should be used to calculate how well they did, mapping
 onto analogs of, easy, medium, and hard Anki ratings ... If they get
 within a small multiple of that, or better, it's considered easy ... the
 usage of undo ... wouldn't undo the amount of time that's taken" (12-01
-19:07).
+19:07). On log time, Medium's edge is as far past Easy's as Easy's is past
+par: "yes, I can accept that" (12-06 23:21).
 
 **L2. Blame and credit go to the sub-skill, including on a failed
 lesson.** *Agreed.* "we can distribute blame across the different skill
@@ -82,7 +102,7 @@ solving it very quickly" (11-24 23:18).
 **L9. Random input must rarely solve a problem.** *Agreed.* "how likely is
 randomized input actually going to solve the problem? And if it has a
 very high likelihood ... the interactable ... needs to be redesigned"
-(12-01 18:18). How rarely is not stated (P2 below).
+(12-01 18:18). How rarely follows from K3 (K4).
 
 ## Inspiration (the learning currency)
 
@@ -96,8 +116,10 @@ that the player has to return to harvest negates that" (11-24 17:35).
 the rate log(1 + I).** *Agreed.* "the amount you get per harvest should
 be explicitly tied to the amount of time until the next review. So that
 the longer the time, the more you harvest" (11-24 17:39); log(1 + I) was
-his pick on a decision card (11-24 18:37). What I is in the code is P3
-below.
+his pick on a decision card (11-24 18:37). I is the interval the game
+actually schedules: "Yes? I don't know what the alternative interpretation
+would be" (12-06 23:21). The code still uses the memory model's stability
+(design.md Part D item 8).
 
 **I3. Performing well raises the rate; failing lowers it.** *Agreed.*
 "reviews should be treated as kind of upgrades that increase the rate ...
@@ -254,40 +276,40 @@ suggestions by me" (12-02 00:30).
 
 ---
 
-## Proposed: for the project lead's yes or no
+**N3. Approximations never change what the player is offered.** Every
+shortcut in the engine's computation (rollout counts, look-ahead, grids) is
+accurate enough that the exact computation would offer the same tasks.
+*Agreed.* "Correct" (12-06 23:21).
 
-Each of these is behind a value in the game today, and none was agreed.
-Until he answers, the values resting on them are provisional (design.md
-Part B).
+---
 
-**P1. What the scheduler maximises.** *Proposed.* In the long run, the
-player can recall as many skills as possible, every skill counting the
-same; among plans that do equally well there, the one that holds the
-most knowledge along the way. (Note 46. Every planner choice rests on
-it.)
+## Memory-model numbers, case by case (K5)
 
-**P2. Lesson pass and guess tolerances come from P1.** *Proposed.* How
-sure a lesson must be before it passes, and how often a player without
-the skill may pass a problem, are set by what serves P1, not by tolerances
-of their own. (Replaces the declared 9 : 1 ratio and the 1-in-20 guess
-bound; design.md Part D item 7.)
+None of these is agreed yet. Each is listed with what the game uses it
+for, where it comes from, and what speaks for and against it applying
+here. Every value computed from them is provisional until its row is
+settled.
 
-**P3. What "time until the next review" means in I2's harvest.**
-*Proposed reading.* It is the interval the game actually schedules. (The
-code uses the memory model's stability instead, which is the same only
-for reviews at 90% recall; design.md Part D item 8.)
+What speaks against all of them at once: the published FSRS-4.5 defaults
+are a population fit to Anki flashcard logs, where one card is one fact,
+the same card comes back each time, and the learner grades themself. Here
+a skill is a procedure, a review poses a different problem each time, a
+composite skill's practice also counts for its components, and the grade
+is computed from time against par. Our own research has already found the
+model misbehaving at its edges: FSRS's unbounded stability growth breaks
+the structure an optimal review rule needs (note 09), and even with a cap
+the rule reverses at very high stability (the answer to ask 06: a
+strictly optimal wait between 115,000 and 162,000 days at difficulty ten).
 
-**P4. Memory numbers are measured, never chosen.** *Proposed.* The
-memory model uses published population values until the game has its
-own players' data, then values fitted to that data. (Today: FSRS-4.5's
-defaults, plus our own assumptions of one difficulty for every skill, a
-ten-year cap on memory and a 90% ceiling on a lesson's success.)
+| Number | Value | What the game uses it for | Source | For applying here | Against |
+|---|---|---|---|---|---|
+| Forgetting curve shape, FACT and DECAY | R(S, t) = (1 + 19/81 · t/S)^−0.5 | Every recall the planner, harvest and coins compute | FSRS-4.5 | A power-law curve fits forgetting across many kinds of material | Fitted to flashcards; never checked on procedural skills |
+| First-lesson stabilities (w0–w3) | 0.49, 1.40, 3.71, 13.82 days (Again, Hard, Good, Easy) | When the first review comes after a lesson; the skill price scale (m = ln(1 + S₀)); the 32 problems per skill | FSRS-4.5 defaults | None specific to us | A first exposure to a flashcard is not a passed lesson with scored problems |
+| Growth on success (w8–w10) and the Hard and Easy factors (w15, w16) | e^1.6474, 0.1367, 1.0461; 0.2272, 2.8755 | How much each review lengthens the next interval; with grading by time, how much speed matters | FSRS-4.5 defaults | None specific to us | Grades here come from time against par, not self-report |
+| Lapse (w11–w14) | 2.1072, 0.0793, 0.3246, 1.587 | Stability after a failed review | FSRS-4.5 defaults | None specific to us | As above |
+| One difficulty for every skill | 5 | Every update above | Our simplification (notes 01–10) | Keeps the proofs of notes 41–49 tractable | Skills plainly differ in difficulty |
+| Stability cap | 3,650 days | Bounds every interval; the end harvest (M = ln(1 + 3650)) and so the skill prices | Our choice (note 09), to tame the growth that breaks the review rule | Needed for the planner's guarantees | Ten years is a round number, not derived |
+| Lesson success ceiling | 0.9 | The chance a ready player passes a lesson (note 41's lesson value) | Our assumption (note 41) | None measured | Not measured |
 
-**P5. Medium and hard are evenly spaced past Easy.** *Proposed reading of
-L1's "a scale".* On log time, Medium's edge is as far past Easy's as
-Easy's is past par.
-
-**P6. Approximations never change what the player is offered.**
-*Proposed.* Every shortcut in the engine's computation (rollout counts,
-look-ahead, grids) is accurate enough that the exact computation would
-offer the same tasks.
+These are brought to the project lead one row at a time, each with the
+derivation or measurement that would settle it.

@@ -125,6 +125,12 @@ done.
     (12-06 23:09); "as many puzzles as can be made distinct and good, always
     fewer than its skills ... that's not a good rule" (23:11). The count is
     the most the leave-one-out wall allows (A9, note 142).
+9. **Nothing a deeper principle determines gets its own decision, and no
+    published number is trusted for being published.** Tolerances such as
+    the pass threshold and the guess bound are derived from the
+    scheduler's objective; each published memory-model number goes to him
+    case by case with what it is used for and why it applies
+    ([`docs/constraints.md`](docs/constraints.md) K3–K5, 12-06 23:21).
 
 **A ruling is recorded in the turn he gives it.** Whoever receives it
 puts his message, verbatim with the date and time (UTC), in `docs/vision/`,
@@ -149,7 +155,7 @@ thread, name the design.md sections that govern its work.
 
 **What governs what, in order:** the locked philosophy sections;
 `docs/design.md` (goals, research, and the design derived from both, with
-`docs/constraints.md` as its goals listed one by one, agreed or proposed, and
+`docs/constraints.md` as its goals listed one by one, each sourced, and
 `docs/vision/` as his verbatim words and
 `docs/vision/interfaces-in-the-project-leads-words.md` as its interfaces part);
 `docs/questions.md` (each governing question and its current answer, each

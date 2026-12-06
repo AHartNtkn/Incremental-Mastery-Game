@@ -81,7 +81,7 @@ the design has three layers:
 1. **Goals** (Part A): what the project lead wants the game to be and do,
    in his words with the date and time (UTC). They set the constraints.
    [`constraints.md`](constraints.md) lists those constraints one by one,
-   each sourced, with the ones he has not agreed to marked proposed.
+   each sourced, with what he has not yet agreed to listed at its end.
 2. **Research** (Part R): the resolved results that settle the design
    within those goals, our notes and the outside researchers' answers
    (archived in [`theory/archive/`](theory/archive/)). Where a result
@@ -800,7 +800,7 @@ this table is the summary by area and must agree with it.
 |---|---|---|
 | Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-skill gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
 | Scheduler | Notes [01](theory/01-formulation.md), [02–08](theory/archive/), [09](theory/09-status-after-three-rounds.md), [10](theory/10-simulation-results.md) | A rollout planner over capped component FSRS, not Math Academy's rules. |
-| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Gain first, then bias; terminal values; planner certificates. The objective itself is a goal the project lead has not stated ([`constraints.md`](constraints.md) P1). |
+| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Gain first, then bias; terminal values; planner certificates. The objective is agreed ([`constraints.md`](constraints.md) K3, 12-06 23:21). |
 | Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled, all given a cost ratio between a false pass and a false fail that no goal fixes (Part B; Part D item 7). Note 44's durations were set aside on 12-01; the planned durations in use are in Part B. |
 | Credit assignment | Note [25](theory/archive/25-interface-composition-answer.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
@@ -872,21 +872,23 @@ computed from it)
   each posing's group size (note 136), `POOL_PROBLEMS` = 32 (note 129 §3)
   and the puzzles' M3 threshold. Part D item 7.
 - The scheduler's objective (note 46: gain first, then bias, every skill
-  worth 1). It is a goal, so it waits on the project lead
-  ([`constraints.md`](constraints.md), proposed constraint P1).
+  worth 1). Agreed by the project lead 12-06 23:21 ([`constraints.md`](constraints.md)
+  K3); no longer a gap.
 - The memory model's numbers: FSRS-4.5's published default weights (`W`,
   `FSRS_HARD_PENALTY`, `FSRS_EASY_BONUS`), the fixed difficulty 5, the
   stability cap 3650 days and the lesson success ceiling 0.9
   (`sim/mastery_sim.py`). They are a population fit and modelling
-  assumptions of notes 01–10, not measurements of this game's players
-  (proposed constraint P4).
+  assumptions of notes 01–10, not measurements of this game's players.
+  Each goes to the project lead case by case ([`constraints.md`](constraints.md)
+  K5 and its table).
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review
   minutes Σr_i, the skill price multiplier q.
 - The computational limits: `CELLS`, `LAMBDA_BISECTIONS`, `MAX_LEAVES`,
   `LEAF_GRID_PER_DOUBLING`, `LEAF_CYCLES`, `FIRST_DATES`, `LP_TOLERANCE`.
-  No error they allow is measured or bounded (proposed constraint P6).
+  No error they allow is measured or bounded; K3's companion N3 (agreed
+  12-06) asks that none changes what the player is offered.
 
 **Mechanisms with no goal and no derivation**
 - Hiding the coin side until a level past the opening exists.
@@ -921,7 +923,7 @@ above, it says so)
   words supply, so "a scale for medium and hard past that" puts medium's
   edge one step further, at r². Decision 2026-12-01 "Lessons and reviews
   are graded by time against par". The Easy edge is his; the r² edge is
-  our reading of "a scale", put to him as proposed constraint P5.
+  our reading of "a scale", which he accepted (12-06 23:21, constraints.md L1).
 - Three wrong answers before a lesson waits: computed from Math
   Academy's published window, a failed lesson when mastery is not shown
   "within 2-5 questions" (A6, "we can copy what Math Academy does"). After
@@ -1026,15 +1028,15 @@ above, it says so)
    g of a player without the skill for which note 42's certificate still
    holds at p*. That g replaces MAX_GUESS everywhere, including the recall
    below which a repeated problem stops counting as remembered (item 6).
-   It rests on proposed constraint P1 (the objective).
+   He agreed this is to be derived (constraints.md K3, K4, 12-06 23:21).
 8. **What "time until the next review" means for the harvest.** A3's rate
    is g(I) with I each building's time until its next review; the code
    uses the mean over learned units of ln(1 + S), S the stability, which
    equals the interval only for reviews at recall 0.9, while the planner
-   times reviews by its own objective. Put to the project lead as a
-   question of meaning (proposed constraint P3); if I is the scheduled
-   interval, the rate changes with the plan and the price curve (Part R,
-   "Skill prices") must be recomputed with it.
+   times reviews by its own objective. The project lead confirmed I is
+   the scheduled interval (12-06 23:21, constraints.md I2), so the rate
+   changes with the plan, and the price curve (Part R, "Skill prices")
+   must be recomputed with it: the code is to follow.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the
