@@ -526,7 +526,12 @@ def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
     else:
         far, near = (Dn, Cn) if how == f"beyond {Dn}" else (Cn, Dn)
         seen_order(t, near, far, name)
-    return t.step("g.mark", [o1, o2, Pr, K, Cr, Dr], f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
+    # a drawn line reused for either straight line may end at a point other
+    # than the four that name the lines (DC's part DF, ED's part DH): the mark
+    # reads where that drawn line's ends are, so they are its inputs too
+    ends = [k for o in (o1, o2) for k in (o.value.get("seg") or o.value.get("ray") or [])]
+    extra = [t.points[k] for k in dict.fromkeys(ends) if k not in (Pn, Kn, Cn, Dn)]
+    return t.step("g.mark", [o1, o2, Pr, K, Cr, Dr] + extra, f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
 
 
 def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None, free=None, then=()):
@@ -562,12 +567,14 @@ def _apart(t, k, x):
     return not P.within_margin(P.gap_deg(P.dist(k, x), t.scale))
 
 
-def free_point(t, rule, inputs, name, reason, avoid=(), free=None, avoid_lines=()):
+def free_point(t, rule, inputs, name, reason, avoid=(), free=None, avoid_lines=(), past=()):
     """A construction whose point only names its line (P.FREE_ON): the point is
     taken where the learner chooses on that line (note 61 F3), at the default
     place when that is apart from every drawn point and every point in `avoid`
     (the points the method will mark), else at the first of a few places along
-    the line that is."""
+    the line that is. A point in `past` (one the method marks on the segment
+    from the fixed point to this one) must fall between them, so the place is
+    taken farther from the fixed point than each."""
     vals = [x.value for x in inputs]
     at0 = P.WANT[rule](vals, name)[0]
     o, ray = P.FREE_ON[rule]
@@ -585,7 +592,8 @@ def free_point(t, rule, inputs, name, reason, avoid=(), free=None, avoid_lines=(
     off = lambda at: all(not P.within_margin(_gap_deg(_line_gap(at, x, y), t.scale)) for x, y in avoid_lines)
     for k in ks:
         at = (O[0] + k * d[0], O[1] + k * d[1])
-        if all(_apart(t, at, x) for x in others) and off(at):
+        if all(_apart(t, at, x) for x in others) and off(at) and \
+                all(math.dist(at, O) > math.dist(x, O) for x in past):
             return t.tool(rule, inputs, name, reason, free=free, at=at)
     raise AssertionError(f"{rule}: no place on the line apart from the figure")
 

@@ -89,7 +89,7 @@ def obtuse_from_greater_square(params):
     u = P.sub(at0, m["A"])
     k = b / math.hypot(*u)
     D0 = (m["A"][0] + k * u[0], m["A"][1] + k * u[1])
-    K = free_point(t, "c.I11", [A, C, A], "K", "at A draw AK at right angles to AC, on the side away from B", avoid=[D0])
+    K = free_point(t, "c.I11", [A, C, A], "K", "at A draw AK at right angles to AC, on the side away from B", avoid=[D0], past=[D0])
     jK = t.step("g.join", [A, K], "join AK")
     circ = t.step("g.circle", [A, B], "with centre A and distance AB describe a circle")
     D = t.step("g.mark", [circ, jK, A, B, A, K], "mark D where the circle meets AK", result=pt("D", *D0))
