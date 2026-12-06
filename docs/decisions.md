@@ -2260,3 +2260,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: P's locked paragraph "Edges come from the same solutions" now reads "A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges." Built by `procedure/dag.py` `choose_methods` (note 144).
 - Why: the old wording defined edges by the ways of solving a problem, which treats a problem type with several methods as one skill, and disagreed with the locked "The graph" ("an edge from A to B when doing B always involves doing A").
 - Supersedes: "A comes before B when every way of solving B's problems does A"; note 144's first answer (`anyOf`).
+
+## 2026-12-06: The memory model is FSRS-6
+
+- Who: the project lead, 2026-12-06 23:47 UTC: "'Move to FSRS-6, the current published version' thats what we should have been using from the begining. 'so some planner proofs have to be redone.' so be it. If you have trouble, make an external researcher note and inform me so I can send it off." (docs/vision/project-lead-in-own-words.md §11).
+- What: the memory model is FSRS-6 with its published default weights (fsrs 6.3.4, `DEFAULT_PARAMETERS` w0–w20): the curve R(S, t) = (1 + FACT·t/S)^(−w20) with FACT = 0.9^(−1/w20) − 1, the same-day update S·e^{w17(G − 3 + w18)}·S^{−w19} (never lowered by Hard, Good or Easy), and the lapse capped at S/e^{w17·w18}. A lesson's first rating is the grade at the skill's first presentation, and its scored items are same-day reviews (note 146). The fixed difficulty 5, the cap and the success ceiling stay as before and stay open (constraints.md K5). Every certificate computed for FSRS-4.5's square-root curve is re-derived for this one, or, where that fails, asked of the outside researchers.
+- Supersedes: decision 2026-12-06 "FSRS's published defaults are the memory model" as to the version (FSRS-4.5).

@@ -83,9 +83,12 @@ def build(topics):
 build(TOPICS)
 
 # ---------------------------------------------------------------- memory model
-W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474,
-     0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587]
-FACT, DECAY = 19 / 81, -0.5
+# FSRS-6, the current published version: fsrs 6.3.4's DEFAULT_PARAMETERS w0..w20 (decision 2026-12-06
+# "The memory model is FSRS-6"). w20 is the curve's decay; FACT makes R(S, S) = 0.9 exactly.
+W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
+     1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542]
+DECAY = -0.1542
+FACT = 0.9 ** (1 / DECAY) - 1
 DIFF = 5.0
 S0 = W[2]          # initial stability after a passed lesson (FSRS 'Good')
 S_MAX = 3650.0     # stability cap (docs/theory/09: cap growth)
@@ -103,7 +106,7 @@ def s_success(s, r):
 
 
 def s_lapse(s, r):
-    return np.minimum(s, W[11] * DIFF ** (-W[12]) * ((s + 1) ** W[13] - 1)
+    return np.minimum(s / math.exp(W[17] * W[18]), W[11] * DIFF ** (-W[12]) * ((s + 1) ** W[13] - 1)
                       * np.exp(W[14] * (1 - r)))
 
 

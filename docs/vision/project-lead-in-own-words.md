@@ -617,6 +617,10 @@ it*):
 
 > "good" would actually be fine, as long as we can actually measure that meaningfully. That would be for a lesson for a skill the person already had, so four days is reasonable, then. It's emphatically NOT reasonable for a genuinely new skill they aren't good on.
 
+**2026-12-06 23:47 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVAFRMdyKYSZk9hmdkkT6uF2`). *Answering (ours):* note 146's proposal to move to FSRS-6 and redo the planner proofs that use the FSRS-4.5 curve.
+
+> "Move to FSRS-6, the current published version" thats what we should have been using from the begining. "so some planner proofs have to be redone." so be it. If you have trouble, make an external researcher note and inform me so I can send it off.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is
