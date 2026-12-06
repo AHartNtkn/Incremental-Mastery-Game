@@ -601,6 +601,10 @@ it*):
 
 > "about 4 days after a lesson" so the student doesn't see an actual skill review until four days after the lesson? That's insane. What made that look reasonable?
 
+**2026-12-06 23:41 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVCPNMX26aaCoqFJZR8PhQFR`). *Answering (ours):* the FSRS "Good" first-lesson stability of about 4 days.
+
+> "good" would actually be fine, as long as we can actually measure that meaningfully. That would be for a lesson for a skill the person already had, so four days is reasonable, then. It's emphatically NOT reasonable for a genuinely new skill they aren't good on.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is

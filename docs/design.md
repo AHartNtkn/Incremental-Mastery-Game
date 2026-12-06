@@ -882,6 +882,13 @@ computed from it)
   The FSRS defaults (curve, weights, Hard and Easy factors) are agreed
   (12-06 23:28, [`constraints.md`](constraints.md) K5); the fixed
   difficulty, the cap and the success ceiling are ours and still open.
+  The stability a passed lesson leaves is wrong as built: it applies the
+  lesson's grade as FSRS's first rating, giving first reviews 2 to 14 days
+  out for a new skill, which the project lead rejects (12-06 23:40, 23:41).
+  [Note 146](theory/146-first-review-after-a-lesson.md) works out the fix:
+  a new skill's first rating is Again, the lesson's scored items are
+  same-day reviews under FSRS-6's published defaults, and only a first
+  problem solved before the example counts as a skill already had.
   The cap is not what mastery means (the project lead 12-06 23:30) and no
   longer sets prices. The planner's proofs need some finite cap (note 09;
   note 49's continuation trains every unit to it), but leave its value
