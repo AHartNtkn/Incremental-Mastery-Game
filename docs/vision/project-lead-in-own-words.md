@@ -585,6 +585,16 @@ it*):
 > 5. Hmm... yes, I can accept that.
 > 6. Correct.
 
+**2026-12-06 23:28 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV4T68WxvWPnpDYZzq6ebakg`). *Answering (ours):* the memory-model numbers listed one by one (curve shape, first-lesson stabilities, success growth, lapse, one difficulty, the 10-year cap, the 90% lesson success ceiling).
+
+> We do need to fix a model for our memory related calculations to be meaningful. Published FSRS defaults are fine.
+>
+> "A 10-year cap on memory strength" is a cap really needed? This seems like something where a lack of cap would be indistinguishable, in practice, from a system with a cap, so why have one?
+>
+> "One difficulty for every skill" I don't know what this means.
+>
+> "A 90% lesson pass rate for a ready player" ya, we do need to set it somewhere, and requiring actual perfection could be annoying as it may punish minor mistakes. I'm not sure what all is going into that 90% calculation, though. 90% across different skills? And what does that number feed into?
+
 ---
 
 ## 12. Working arrangements

@@ -2,7 +2,8 @@
 
 **Status (2026-12-06):** he answered the six proposed constraints on
 12-06 23:21; five are agreed below (K3, K4, I2's reading, L1's scale, N3).
-The memory model's numbers go to him case by case (K5, table at the end).
+FSRS's published defaults are agreed (12-06 23:28); the three memory
+numbers of our own are open (K5, table at the end).
 
 **What this file is.** Every mechanism and number in the game is either a
 constraint the project lead has agreed to, or computed from those
@@ -285,7 +286,11 @@ accurate enough that the exact computation would offer the same tasks.
 
 ## Memory-model numbers, case by case (K5)
 
-None of these is agreed yet. Each is listed with what the game uses it
+The published FSRS-4.5 defaults are agreed: "We do need to fix a model for
+our memory related calculations to be meaningful. Published FSRS defaults
+are fine" (12-06 23:28). That settles the first four rows. The last three
+are ours, not FSRS's, and stay open: he asked why a cap is needed, what one
+difficulty means, and what the 90% feeds into (12-06 23:28). Each is listed with what the game uses it
 for, where it comes from, and what speaks for and against it applying
 here. Every value computed from them is provisional until its row is
 settled.

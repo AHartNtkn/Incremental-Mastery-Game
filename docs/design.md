@@ -879,8 +879,9 @@ computed from it)
   stability cap 3650 days and the lesson success ceiling 0.9
   (`sim/mastery_sim.py`). They are a population fit and modelling
   assumptions of notes 01–10, not measurements of this game's players.
-  Each goes to the project lead case by case ([`constraints.md`](constraints.md)
-  K5 and its table).
+  The FSRS defaults (curve, weights, Hard and Easy factors) are agreed
+  (12-06 23:28, [`constraints.md`](constraints.md) K5); the fixed
+  difficulty, the cap and the success ceiling are ours and still open.
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review

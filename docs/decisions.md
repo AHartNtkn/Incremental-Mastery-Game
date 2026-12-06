@@ -2241,3 +2241,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the locked text said every skill and puzzle uses one library but not how it is organized, and grade 4 was built with 17 general templates filled per item from stored solutions, which met the words and missed their purpose.
 - Open: the puzzles philosophy sentence (proposal B) was not approved as worded: puzzles may add non-skill connective pieces or decoration, never anything that would be a skill. A rewording is with him.
 - Supersedes: the earlier "One kit for everything" paragraph.
+
+## 2026-12-06: FSRS's published defaults are the memory model
+
+- Who: the project lead, 12-06 23:28 UTC ("Published FSRS defaults are fine"; verbatim in `docs/vision/project-lead-in-own-words.md` §11).
+- What: the forgetting curve (FACT, DECAY), the weights W and the Hard and Easy factors are FSRS-4.5's published defaults, agreed. Open, as ours: one fixed difficulty for every skill, the 3650-day stability cap and the lesson success ceiling 0.9 (`docs/constraints.md` K5).
+- Why: his answer.
+- Supersedes: nothing.
+
