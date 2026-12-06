@@ -120,6 +120,11 @@ done.
     Each skill's own definition determines what its problems are and what
     form they take; every rule, gate and tool applies the same way to every
     skill, whatever its structure (the project lead, 12-03 13:10, 13:17, 13:18; A6).
+8. **The puzzle count follows from the course, not from how many pass.**
+    "The number of puzzles should be set by the total number of skills"
+    (12-06 23:09); "as many puzzles as can be made distinct and good, always
+    fewer than its skills ... that's not a good rule" (23:11). The count is
+    the most the leave-one-out wall allows (A9, note 142).
 
 **A ruling is recorded in the turn he gives it.** Whoever receives it
 puts his message, verbatim with the date and time (UTC), in `docs/vision/`,
