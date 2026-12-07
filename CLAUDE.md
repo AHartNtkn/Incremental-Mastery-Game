@@ -63,47 +63,6 @@
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
 
-## Order of work for a subject
-
-From P §7.16. A run that skips or reorders these is not following P.
-Each step is done by the thread type that
-[`procedure/tasks.md`](procedure/tasks.md) assigns it, with only the
-inputs its row allows: start a new thread rather than hand a thread a
-task whose row excludes something it has already seen.
-Each subject's `procedure/pipeline.json` declares these steps as stages,
-and `python3 procedure/pipeline.py status <subject>` walks them.
-
-1. **Sample** the domain (note 39) into `content/<subject>/procedure/domain/`.
-2. **Trace** every bank problem as a stored worked solution, step-checked.
-   Read them yourself: would a careful teacher accept this?
-3. **Split** and **anchor**: units are labels on trace steps.
-4. **Translate** each family into hands-on items (P §7.18): publish
-   the instrument conventions, choose one mode and template per step type
-   by evidence, lay out the givens, pose a small pool of instances per
-   family and compute its properties (P §7.18 rule 12 as amended), select
-   the build jointly; record it in `procedure/translation.json`.
-5. **Component library, then interfaces.** Every skill gets its
-   component in the library, and items are assembled from the library
-   (interfaces/README.md: "One kit for everything" and the three paragraphs
-   after it). No tool builds this yet: today `interfaces/src/engine/compile.ts`
-   compiles items from the traces, the translation and a per-subject
-   template kit, which is not that library, so a subject built this way
-   is not finished.
-6. **Gates**, including P, G10 solvability and G11 presentation
-   (`npm run gates` in `interfaces/`).
-7. **DAG** by containment, built only by builders that take their
-   units from `construct.split` and call `procedure/guard.py` first.
-
-`python3 procedure/check.py content/<subject>` must pass before step 4,
-and `python3 procedure/check.py content/<subject> --stage translate`
-before step 5 (the pipeline's `check` and `check-translate` stages).
-Both run in seconds.
-
-## Status of the work
-
-`python3 procedure/pipeline.py status` lists every pipeline's stages; git
-log says what ran last. No status file is kept.
-
 ## What stays and why
 
 Each piece of process that survived decision 2026-12-01, with the failure
