@@ -1,4 +1,62 @@
 {
  "node": "rel.times_as_many",
- "problems": []
+ "problems": [
+  {
+   "page": [
+    {
+     "text": "Leo found 14 shells, Ana found 23 and Kim found 16.",
+     "asks": []
+    },
+    {
+     "text": "Mia found 3 times as many shells as Ana.",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        3,
+        23
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ben found 4 times as many shells as Leo.",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        4,
+        14
+       ]
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "inputs": [
+      1,
+      0
+     ],
+     "result": [
+      "×",
+      3,
+      23
+     ]
+    },
+    {
+     "inputs": [
+      2,
+      0
+     ],
+     "result": [
+      "×",
+      4,
+      14
+     ]
+    }
+   ],
+   "why": "The worked example: a comparison names whose quantity it multiplies, and the reading finds that quantity by name. Three children's counts are given in one sentence and two comparisons follow, each its own sentence; the problem asks both relations and is right only when both are. Mia's sentence is read with the counts sentence: \"as Ana\" points to Ana's 23, so [\"×\", 3, 23]; Ben's: \"as Leo\" points to Leo's 14, so [\"×\", 4, 14] (the factors in either order). The referents cross the order of the counts (the first comparison takes the second count, the second takes the first) and neither takes Kim's 16, the count just before the comparisons, so pairing comparisons with counts in order, or taking the nearest count, fails. Multiplying every number shown because the text says \"times\" fails; the number before \"times\" with another number shown at random passes each comparison 1 time in 4, the problem 1 in 16; pressing × and two of the five numbers passes 1 in 100. Reading \"times as many\" as \"more\" gives + and fails. 3 × 23 and 4 × 14 are not recalled facts, so the page asks for the relations, not products the player already knows."
+  }
+ ]
 }

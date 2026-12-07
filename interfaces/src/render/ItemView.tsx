@@ -308,7 +308,12 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     if (Array.isArray(whole) && relSigns.has(members[0] as string)) {
       const sign = String(members[0]);
       const qs = members.slice(1).map((v, i) => { const c = parts.find((x) => x.id === `${g.id}#${i + 1}`); return c ? carrier(c) : <span key={i} className="static">{face(g.template, v)}</span>; });
-      return <div key={g.id} className="parts relation" aria-label="relation"><span className="unknown">? =</span>
+      // where the page has more than one clause, the relation is written beside the clause it was read from,
+      // so each unknown is known by the sentence that asks it
+      const from = g.reads?.length ? display.find((c) => c.id === g.reads![0] && c.template === "phrase-card") : undefined;
+      const source = from && givens.filter((c) => c.template === "phrase-card").length > 1 ? from : undefined;
+      return <div key={g.id} className={`parts relation${source ? " sourced" : ""}`} aria-label="relation">
+        {source && <span className="source">{face(source.template, source.value)}</span>}<span className="unknown">? =</span>
         {sign === ROOT_SIGN ? <><span className="sign">{sign}</span>{qs}</> : qs.flatMap((q, i) => (i ? [<span key={`s${i}`} className="sign">{sign}</span>, q] : [q]))}</div>;
     }
     return <div key={g.id} className="parts">{members.map((v, i) => {

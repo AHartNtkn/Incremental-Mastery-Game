@@ -370,7 +370,7 @@ REL_WHY = {
     "add_to_make": lambda v: f"what is added to {_n(v[1])} to make {_n(v[0])} is the missing part",
     "equation_addend": lambda v: f"the equation: {_n(_amounts(v)[1])} and the unknown make {_n(_amounts(v)[0])}, so the unknown is the missing part",
     "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
-    "times_as_many": lambda v: f"one quantity is {_n(v[0])} times as many as {_n(v[1])}: it is the product of the two",
+    "times_as_many": lambda v: f"the comparison says {_n(v[0])} times as many as the {_n(v[1])} it points to: that quantity is {_n(v[0])} × {_n(v[1])}",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
 }
 

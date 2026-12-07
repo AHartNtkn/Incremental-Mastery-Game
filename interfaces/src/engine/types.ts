@@ -107,6 +107,8 @@ export type Translation = {
  *  `origin` says where its content comes from: `given:<name>`, `product:<product id>` (a commit's
  *  product), `floor:<kind>` (a declared floor effect), `goal`, or `prompt` (incidental text). */
 export type Carrier = { id: string; template: string; value?: string | number; origin: string;
+  /** For an act's product: the carriers the act took, in the order picked. */
+  reads?: string[];
   /** The chart cell the carrier sits in (ChartLayout), or `row:<k>` for the k-th number written into
    *  the chart; absent off a chart. */
   at?: string };

@@ -6,7 +6,8 @@ A skill's problems are written for it in problems/<node>.json:
 
     {"node": "<node id>", "problems": [{"inputs": [...], "why": "..."}, ...]}
 
-for a node that is one step posed alone (the step's inputs; `result` too where the step's production
+for a node that is one step posed alone (the step's inputs, or for a problem that asks several steps of the
+skill at once its `page` and `steps`, as solve_steps reads them; `result` too where the step's production
 has no `run` that computes it, and the production's check then accepts it; `options` and `feature` where
 the step's definition leaves them to each problem, skills.json), and
 
@@ -165,6 +166,60 @@ def solve_step(rule, prob):
     return g, traces, passes
 
 
+def solve_steps(rule, prob):
+    """A problem that asks several steps of the skill at once (P, "The problem writer is free": getting it right
+    takes several correct decisions), scored as one result: right only when every step asked is right. `page`
+    is what the page shows, in its stated order; each of `steps` names its inputs by their places on the page
+    (and its `result` where the production has no `run`). Each step is worked as one step posed alone; an
+    answer is one result per step, in the order written."""
+    page, asked = prob.get("page"), prob.get("steps")
+    if not isinstance(page, list) or not isinstance(asked, list) or len(asked) < 2:
+        raise Refused("a problem of several steps writes its `page` and two or more `steps`")
+    if any(not isinstance(i, int) or not 0 <= i < len(page) for st in asked for i in st.get("inputs", [])):
+        raise Refused("a step's inputs name places on the page")
+    if set(range(len(page))) - {i for st in asked for i in st["inputs"]}:
+        raise Refused("every value on the page is an input of some step asked")
+    steps, checks = [], []
+    for k, st in enumerate(asked, 1):
+        one = {"inputs": [page[i] for i in st["inputs"]], **{x: st[x] for x in ("result", "options", "feature") if x in st}}
+        _, traces, passes = solve_step(rule, one)
+        s = dict(traces[0]["steps"][0], id=f"s{k}", inputs=[f"given:in{i}" for i in st["inputs"]])
+        steps.append(s)
+        checks.append(passes)
+    if len({key(sorted(st["inputs"])) for st in asked}) < len(asked):
+        raise Refused("two steps asked take the same inputs, so one answer would do for both")
+    g = {f"in{i}": v for i, v in enumerate(page)}
+    traces = [{"method": "taught", "answer": [f"step:{s['id']}" for s in steps], "steps": steps}]
+
+    def passes(a):
+        return isinstance(a, list) and len(a) == len(checks) and all(c(x) for c, x in zip(checks, a))
+    passes.each = checks
+    return g, traces, passes
+
+
+def wrong_rate(w, prob, passes):
+    """How often a wrong method passes a problem: 1 or 0 where it gives one answer, the share of its ways
+    that pass where it leaves a choice open (wrong.Any, each way equally likely). On a problem of several
+    steps it is applied to each step, reading the step's inputs first and then the rest of the page (the
+    statement it reads is the whole page), and passes the problem only where it passes every step: the
+    product of its rates."""
+    def one(arg, ok):
+        try:
+            a = w["answer"](arg)
+        except Exception:
+            return 0.0
+        if isinstance(a, W.Any):
+            return sum(1 for x in a.ways if ok(x)) / max(1, len(a.ways))
+        return float(a is not None and ok(a))
+    if "steps" not in prob:
+        return one(prob.get("inputs"), passes)
+    r = 1.0
+    for st, ok in zip(prob["steps"], passes.each):
+        rest = [v for i, v in enumerate(prob["page"]) if i not in st["inputs"]]
+        r *= one([prob["page"][i] for i in st["inputs"]] + rest, ok)
+    return r
+
+
 # ---- a where-step: choosing an operation's inputs among the work on the page (note 151 §5)
 
 def where_page(key, prob):
@@ -305,6 +360,9 @@ def build(nid, nodes, base):
             if node["newUnit"].startswith("aux:"):
                 g, traces, passes = solve_where(node["newUnit"], p)
                 k = key([p["kind"], p["host"], p.get("method", "taught"), p.get("at", 0)])
+            elif "steps" in p:
+                g, traces, passes = solve_steps(node["newUnit"], p)
+                k = key([p["page"], [st["inputs"] for st in p["steps"]]])
             else:
                 g, traces, passes = solve_step(node["newUnit"], p)
                 k = key(p["inputs"])
@@ -322,25 +380,17 @@ def build(nid, nodes, base):
                     for y in (nodes[x] for x in sorted(inside) if nodes[x]["composite"]):
                         if used <= set(y["components"]) | base:
                             raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which is in the problem's prerequisites")
-            arg = p.get("inputs") if step else g
             for w in wrongs:
-                try:
-                    a = w["answer"](arg)
-                except Exception:
-                    a = None
-                if isinstance(a, W.Any):
-                    # a wrong method that leaves a choice open, each way equally likely: it passes as often as
-                    # its ways that pass, and may do so no more often than guessing may (MAX_GUESS)
-                    hit = sum(1 for x in a.ways if passes(x)) / max(1, len(a.ways))
-                    if hit > MAX_GUESS:
-                        raise Refused(f"the wrong method '{w['name']}' passes it {hit:.3g} of the time, above {MAX_GUESS}")
-                elif a is not None and passes(a):
-                    raise Refused(f"the wrong method '{w['name']}' passes it (answer {a!r})")
+                hit = wrong_rate(w, p, passes)
+                # a wrong method passes as often as its ways that pass, and may do so no more often than
+                # guessing may (MAX_GUESS); one that gives one answer passes always or never
+                if hit > MAX_GUESS:
+                    raise Refused(f"the wrong method '{w['name']}' passes it" + (f" {hit:.3g} of the time, above {MAX_GUESS}" if hit < 1 else ""))
             seen.add(k)
             seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", ""),
                           **({"posed": {"requested": goal_of(node["newUnit"])}} if step else {}), **({"needs": needs} if needs else {})})
         except Refused as e:
-            refused.append(f"problem {i} {json.dumps(p.get('inputs', p.get('givens')), ensure_ascii=False)}: {e}")
+            refused.append(f"problem {i} {json.dumps(p.get('inputs', p.get('page', p.get('givens'))), ensure_ascii=False)}: {e}")
     # the worked example (seed 1) is the problem that shows the most of the skill: the most of its units and
     # decision outcomes, among those the lesson can open on; the rest keep the order written
     def shows(e):

@@ -35,9 +35,13 @@ import type { Carrier, Item, Move, MoveSpec, ScriptStep, SkillModule, TraceStep 
 export type Component = { template: string; options?: unknown[]; base?: boolean };
 
 /** One of a skill's problems as the problems stage stores it: the page's values and the worked solution,
- *  whose step `answer` is the step the problem asks for. `needs`: skills beyond the skill's own
- *  prerequisites that the problem uses (the game poses it only once they are learned). */
-export type SkillProblem = { givens: Record<string, unknown>; steps: TraceStep[]; answer: string; needs?: string[] };
+ *  whose step `answer` is the step the problem asks for, or the steps where it asks several at once (one
+ *  result: right only when every one is). `needs`: skills beyond the skill's own prerequisites that the
+ *  problem uses (the game poses it only once they are learned). */
+export type SkillProblem = { givens: Record<string, unknown>; steps: TraceStep[]; answer: string | string[]; needs?: string[] };
+
+/** The steps a problem asks for: its one asked step, or each of several. */
+export const answersOf = (q: Pick<SkillProblem, "answer">): string[] => (Array.isArray(q.answer) ? q.answer : q.answer === "" ? [] : [q.answer]);
 
 /** A skill's item record (items.json, written by scripts/package_items.ts). Seeds are indices into
  *  `problems`; seed 0 is the worked example. */
@@ -71,8 +75,8 @@ type Posing = {
   problems: SkillProblem[];
   /** every carrier of the page, by id: its value, the problem it belongs to, and its published carrier */
   page: Map<string, { value: unknown; member: number; template: string }>;
-  /** per problem: the step asked for, its rule, and the values it is asked on */
-  asks: { rule: string; inputs: unknown[] }[];
+  /** each step asked for: its rule, the values it is asked on, and the problem it belongs to */
+  asks: { rule: string; inputs: unknown[]; member: number }[];
   script: ScriptStep[];
   budget: number;
 };
@@ -199,9 +203,9 @@ export class SkillBook {
   judge(s: SState): { ok: boolean; error?: string; faulty: string[]; missing: string[] } {
     const p = this.posings.get(s.posing)!;
     const sorted = (xs: unknown[]) => xs.map(canon).sort().join("\n");
-    const answered = p.asks.map((ask, j) => s.acts.some((a, k) =>
+    const answered = p.asks.map((ask) => s.acts.some((a, k) =>
       a.rule === ask.rule && a.verdict === "right" && this.valid(s, `act:${k}`)
-      && [...this.membersOf(s, `act:${k}`)].every((x) => x === j)
+      && [...this.membersOf(s, `act:${k}`)].every((x) => x === ask.member)
       && sorted(a.bind.map((i) => this.valueOf(s, i))) === sorted(ask.inputs)
       && (this.rules?.judge(ask.rule, ask.inputs, parse(a.response)) === "right")));
     if (answered.every(Boolean)) return { ok: true, faulty: [], missing: [] };
@@ -226,7 +230,7 @@ export class SkillBook {
     for (const [id, c] of p.page) out.push({ id, template: c.template, value: /#\d+$/.test(id) && scalar(c.value) ? (c.value as string | number) : shown(c.value), origin: id.startsWith("place:") ? `given:${id}` : `given:${id.slice(6)}` });
     s.acts.forEach((a, k) => {
       const v = parse(a.response), id = `act:${k}`, template = this.kit.product(this.components[a.rule].template);
-      out.push({ id, template, value: shown(v), origin: `product:${id}` });
+      out.push({ id, template, value: shown(v), origin: `product:${id}`, reads: a.bind });
       if (Array.isArray(v)) v.forEach((x, i) => out.push({ id: `${id}#${i}`, template, value: scalar(x) ? (x as string | number) : shown(x), origin: `product:${id}` }));
     });
     return out;
@@ -272,7 +276,7 @@ export class SkillBook {
       };
       for (const st of q.steps) {
         values.set(st.id, st.result);
-        if (!this.components[st.rule] || (this.components[st.rule].base && `step:${st.id}` !== q.answer)) {
+        if (!this.components[st.rule] || (this.components[st.rule].base && !answersOf(q).includes(`step:${st.id}`))) {
           // a step with no component (the base `copy`: a value taken as it is) is no act: its result is its input's carrier
           if (st.inputs.length !== 1) throw new Error(`${key}: step ${st.id} (${st.rule}) is no act and is not a copy of one value`);
           at.set(st.id, carrierOf(st.inputs[0]));
@@ -281,10 +285,12 @@ export class SkillBook {
         script.push({ move: { kind: st.rule, args: [bindingKey(st.inputs.map(carrierOf), true), canon(st.result)] }, instructional: true, goal: st.reason, direction: st.reason });
         at.set(st.id, `act:${acts++}`);
       }
-      if (q.answer === "") return; // a page that asks no one step (a puzzle): its solutions are read off `made`
-      const ask = q.steps.find((x) => `step:${x.id}` === q.answer);
-      if (!ask) throw new Error(`${key}: the asked step ${q.answer} is not in its worked solution`);
-      asks.push({ rule: ask.rule, inputs: ask.inputs.map(valueOfRef) });
+      // a page that asks no one step (a puzzle) has no answer: its solutions are read off `made`
+      for (const ref of answersOf(q)) {
+        const ask = q.steps.find((x) => `step:${x.id}` === ref);
+        if (!ask) throw new Error(`${key}: the asked step ${ref} is not in its worked solution`);
+        asks.push({ rule: ask.rule, inputs: ask.inputs.map(valueOfRef), member: j });
+      }
     });
     const posing: Posing = { key, problems, page, asks, script, budget: Math.max(1, script.length) };
     this.posings.set(key, posing);

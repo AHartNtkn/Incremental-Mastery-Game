@@ -29,7 +29,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 
 import { join, resolve } from "node:path";
 import { MAX_GUESS } from "../../game/src/core/constants.generated";
 import { atLesson, posingRate, type Draw } from "../src/engine/skillfree";
-import type { Component, SkillProblem, SkillRecord } from "../src/engine/skill";
+import { answersOf, type Component, type SkillProblem, type SkillRecord } from "../src/engine/skill";
 import type { TraceStep } from "../src/engine/types";
 import { indexSource } from "./index_source";
 
@@ -52,7 +52,7 @@ type Law = { pick: { binds: string; order?: string; state: string }; drop: null 
 const types = JSON.parse(readFileSync(TYPES, "utf8")) as { conventions: { laws: Record<string, Law>; field_templates: Record<string, { parse: string; places?: string[]; signs?: string[] }>; canvas?: { board_positions?: [number, number] } }; types: Record<string, TypeRow> };
 const conv = types.conventions;
 const NAMES = existsSync(join(PROC, "..", "names.json")) ? (JSON.parse(readFileSync(join(PROC, "..", "names.json"), "utf8")) as { types?: Record<string, string> }).types ?? {} : {};
-type Solved = { node: string; seeds: { seed: number; givens: Record<string, unknown>; traces: { method: string; answer: string; steps: TraceStep[] }[]; needs?: string[]; posed?: { requested?: string } }[]; uncovered?: string[]; short?: number };
+type Solved = { node: string; seeds: { seed: number; givens: Record<string, unknown>; traces: { method: string; answer: string | string[]; steps: TraceStep[] }[]; needs?: string[]; posed?: { requested?: string } }[]; uncovered?: string[]; short?: number };
 type Seed = Solved["seeds"][number];
 const SOLVED = join(PROC, "solved");
 const solved: Solved[] = existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as Solved).filter((f) => ONLY === undefined || f.node === ONLY) : [];
@@ -122,24 +122,26 @@ for (const f of solved) {
   const missing = [...new Set(f.seeds.flatMap((x) => x.traces[0].steps.map((s) => s.rule)))].filter((r) => !components[r]);
   if (missing.length) { findings.push(`${f.node}: no component for ${missing.join(", ")}`); continue; }
   // a problem whose asked step has no component (a value taken as it is) poses no act that could answer it
-  const askedRule = (x: Seed) => x.traces[0].steps.find((s) => `step:${s.id}` === x.traces[0].answer)?.rule;
-  const unaskable = f.seeds.filter((x) => !components[askedRule(x) ?? ""]);
-  if (unaskable.length) findings.push(`${f.node}: ${unaskable.length} of its ${f.seeds.length} problems ask a step with no component (${[...new Set(unaskable.map(askedRule))].join(", ")}), and are left out`);
+  const askedRules = (x: Seed) => answersOf(x.traces[0]).map((a) => x.traces[0].steps.find((s) => `step:${s.id}` === a)?.rule);
+  const unaskable = f.seeds.filter((x) => askedRules(x).some((r) => !components[r ?? ""]));
+  if (unaskable.length) findings.push(`${f.node}: ${unaskable.length} of its ${f.seeds.length} problems ask a step with no component (${[...new Set(unaskable.flatMap(askedRules))].filter((r) => !components[r ?? ""]).join(", ")}), and are left out`);
   f.seeds = f.seeds.filter((x) => !unaskable.includes(x));
   if (!f.seeds.length) continue;
   const problems: SkillProblem[] = f.seeds.map((x) => ({ givens: x.givens, steps: x.traces[0].steps, answer: x.traces[0].answer, ...(x.needs?.length ? { needs: x.needs } : {}) }));
-  const asked = problems.map((q) => q.steps.find((s) => `step:${s.id}` === q.answer)!);
+  // each problem's asked steps: one, or several asked at once (right only when every one is)
+  const askedAll = problems.map((q) => answersOf(q).map((a) => q.steps.find((s) => `step:${s.id}` === a)!));
+  const asked = askedAll.map((xs) => xs[0]);
   // the answer classes: problems one fixed answer passes together are one class. For a step, its result. For
   // a choice of what to use (a where-step), the player holds the operation, so a fixed answer is a fixed
   // pick: the carriers taken, by where they stand on the page
   const where = f.node.startsWith("aux:");
   const keys: string[] = [];
-  const classes = asked.map((st) => { const k = canon(where ? [...st.inputs].sort() : st.result); const i = keys.indexOf(k); return i >= 0 ? i : keys.push(k) - 1; });
+  const classes = askedAll.map((xs) => { const k = canon(where ? [...xs[0].inputs].sort() : xs.length > 1 ? xs.map((st) => st.result) : xs[0].result); const i = keys.indexOf(k); return i >= 0 ? i : keys.push(k) - 1; });
   // random play on one problem: every act it asks guessed, each at its component's rate (a copy step not asked
   // is no act, engine/skill.ts pose); for a where-step, the pick alone (the operation on what was picked is held)
   const g = asked.map((st, k) => {
-    if (!where) return problems[k].steps.filter((x) => components[x.rule] && !(components[x.rule].base && x !== st))
-      .reduce((p, x) => p * actRate(x, problems[k], asked), 1);
+    if (!where) return problems[k].steps.filter((x) => components[x.rule] && !(components[x.rule].base && !askedAll[k].includes(x)))
+      .reduce((p, x) => p * actRate(x, problems[k], askedAll.flat()), 1);
     const gs = types.types[st.rule]?.g ?? 1;
     const page = Object.values(problems[k].givens).flatMap((v) => (Array.isArray(v) ? [v, ...v] : [v])).map(canon);
     const want = st.inputs.map((i) => {
