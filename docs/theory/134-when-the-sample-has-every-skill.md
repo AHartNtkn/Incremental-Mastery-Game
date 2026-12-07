@@ -158,7 +158,7 @@ c.I45 (the I.14 and I.24 witnesses are unsure until traced). Three parts
 first read as witnesses are not: there I.19, I.20 and I.25 conclude an
 inequality that no later proposition takes as an input. The one part whose
 bound held aux:I.7 is sketched, and I.7 is a final step there. The bound
-clears all but 563 in-D parts: the 67 of C9, and parts whose bound holds
+clears all but 517 in-D parts: the 67 of C9, and parts whose bound holds
 aux:I.19, I.20, I.21, I.25 or I.35, all unfound; each is sketched until a
 witness turns up or every such part shows the key absent.
 
