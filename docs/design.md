@@ -203,50 +203,8 @@ available, they should dominate the other options" (11-26 18:58).
 
 ### A9. Monuments and puzzles
 
-- **Puzzles are open-ended optimization problems in a drag slot.** "what we
-  actually have is basically a little slot to put in a declarative dragging
-  interface. And then the API for that declarative dragging interface is
-  basically a puzzle that could be solved in a bunch of different ways. And
-  then based on the solution, you get a number out ... the better the
-  solution, the higher the rate of return" (11-26 19:26). A puzzle opens
-  with the skills it uses: "it's tied to a construction, which is unlocked
-  after we have a certain number of lessons" (same).
-- **Hand-made and curated as a set, Zachtronics style, after the skill
-  graph.** "we do want the puzzles to become handwork per topic" (11-26
-  19:32); "complete the full mastery DAG so that we have a complete kit of
-  declarative dragging interfaces ... The standards really are the
-  collection of puzzles as a whole" (11-26 19:35). Puzzles are generated until there are enough
-  distinct, high-quality ones: "make lots and lots, sometimes hundreds of
-  different puzzles ... pick the ones which are best, as well as which ones
-  are the most unique" (11-26 19:35). Different puzzles are different
-  designs, generated broadly from the kit; a generator is never tuned to its
-  filter ("It's not actually following the procedure we established before,
-  which is to say generating a whole bunch of things and then filtering
-  after?", 12-03 01:26). There is no cap and no batch size: "I think having
-  a limit on the number of generations is probably the wrong approach. It is
-  an observation from Zach-like development that a significant number of
-  puzzles end up getting thrown away. But the plan isn't to generate a bunch
-  of puzzles and throw them away. It's to generate puzzles until you have
-  enough distinct and high quality puzzles" (12-03 01:38).
-- **How many: as many as the leave-one-out wall allows.** He expects the count to follow from the course: "The number of puzzles should be set by the total number of skills. Like that's already determined from past constraints" (12-06 23:09), and rejected "as many as can be made distinct and good, fewer than skills" (23:11). Missing one puzzle costs less income the more puzzles there are, so his leave-one-out wall caps the count: a course has the most puzzles for which every player missing one, whatever it studies a day, still waits a month past its own end ([note 142](theory/142-puzzle-count-from-the-walls.md)). With the content ending at the last lesson, that cap is at most (T + 30)/23 for a player whose lessons take T days unless income falls when the lessons end or coin buying runs on past them ([note 138](theory/138-coins-on-the-memory-clock.md) §3 and §5); he wants reviews to raise rates permanently (12-06 23:57), so income does not fall, and the wall's length comes from a defined method rather than his example of a month (12-07 00:06; [note 148](theory/148-unreasonable-wait.md)); grade 4's count waits on it.
-- **Several scores, combined so no solution undoes another.** "the income
-  from a puzzle be, in some sense, like the convex hull of the different
-  solutions ... you can fixate on one particular aspect ... without undoing
-  previous progress" (11-26 19:38). On 12-01 20:02 he accepted the area of
-  the region the solutions dominate in its place, shown as a radial chart:
-  "I'm actually perfectly fine with that. That's intuitive and fairly
-  easily viewable". A hint of how much better a solution can get is welcome
-  (11-26 19:38).
-- **Puzzle bonuses add, then multiply coin income.** "the multipliers from
-  all of the different problems add together, but it's a fixed multiplier
-  over the coin economy, which gives the problems an outsized effect ... We
-  want them to be the best upgrades possible" (11-26 22:10). Every puzzle's
-  contribution is "of the same nature", so old puzzles stay worth
-  revisiting (11-26 22:07).
-- **One puzzle per monument; a monument is its place.** "'it's puzzles'
-  should be one per monument. That was my idea. Monuments were just a
-  diegetic location for puzzles that's distinct from other kinds of
-  buildings" (11-27 00:43).
+**How puzzles pay.** Each puzzle earns a bonus that grows with how well it's solved. The bonuses from all puzzles are added together, and the total multiplies the town's whole coin income. So a bit of extra bonus is worth the same whichever puzzle it comes from.
+
 - **Monuments are bought with coins, saved for, at most about one a
   session.** "Having the monuments with their associated problems
   purchasable only through the secondary currency, I think makes sense"
@@ -255,10 +213,6 @@ available, they should dominate the other options" (11-26 18:58).
   excessively. Specifically, the player should be able to get one per
   gameplay session, if they desire. But it should be a meaningful cost"
   (11-27 01:09).
-- **The wonder is replaced by these.** The single capstone project (11-23
-  21:08) gave way: "this Zach-like open-ended problem idea, I think it has
-  more legs ... I'm less and less enthusiastic" about the project monument
-  (11-26 19:26).
 
 ### A10. The town and the screen
 
