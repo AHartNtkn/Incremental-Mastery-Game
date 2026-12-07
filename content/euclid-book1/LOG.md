@@ -8,8 +8,11 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
 2. **A statement with separable cases is one skill per case.** The angle-side-angle and
    angle-angle-side cases of one proposition are two productions; a step names the statement and the
    case its inputs satisfy is applied (`productions.CASES`, `tools/trace.py`).
-3. **A pick is tested both ways.** Each pick unit's problems hold sites where the card applies and
-   sites where it does not, the negative committed by `pick.not` (note 149).
+3. **A pick is tested both ways.** Each pick unit's definition (skills.json) states both outcomes and
+   the union of the menus at which any worked solution makes the pick (P §7.15 item 13); the problems
+   the problem side writes for it hold sites of both outcomes, the negative committed by `pick.not`
+   (note 149). Its written anchor isolates the atom for the split (P step 4) and shows the positive
+   outcome only; it is not the gate a player meets.
 4. **Where a step is applied, and what for, is a skill.** Every base gesture and every proposition,
    taught construction or lemma whose result a later one reaches carries `aux: {for, at}`
    (`tools/purposes.py`), keyed `aux:<step>:<what it is for>` (note 147 §4). A join that only draws a

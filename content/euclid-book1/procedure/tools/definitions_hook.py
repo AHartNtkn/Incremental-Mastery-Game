@@ -11,6 +11,30 @@ commits that it is not the card. Nothing here reads the anchor's figure.
 """
 
 
+_MENUS = {}
+
+
+def union_menu(unit, proc):
+    """The union of the menus at which any stored worked solution makes this pick: the cards its problems
+    present (P §7.15 item 13: "The choice's gate must present the union of the menus at which any caller
+    makes that pick"). Rule names only, nothing of any figure."""
+    if not _MENUS:
+        import json
+
+        def walk(sts):
+            for x in sts:
+                yield x
+                yield from walk(x.get("expansion") or [])
+        for f in sorted((proc / "bank").glob("*.json")):
+            for t in json.loads(f.read_text())["traces"]:
+                for x in walk(t["steps"]):
+                    pk = x.get("pick")
+                    if isinstance(pk, dict) and isinstance(pk.get("menu"), list):
+                        k = f"pick:{pk.get('goal')}:{pk.get('card') or x.get('rule')}"
+                        _MENUS.setdefault(k, set()).update(pk["menu"])
+    return sorted(_MENUS.get(unit, ()))
+
+
 def step_extra(anchor, proc):
     unit = anchor.get("written_anchor") or ""
     if unit.startswith("aux:"):
@@ -26,7 +50,7 @@ def step_extra(anchor, proc):
     if not unit.startswith("pick:"):
         return {}
     goal, rule = unit[len("pick:"):].rsplit(":", 1)   # a goal may hold a colon, a rule never does
-    return {"outcomes": {
+    return {"menu": union_menu(unit, proc), "outcomes": {
         "applies": f"{rule}, on some binding, concludes the statement of kind {goal} that is needed; "
                    f"the player commits {rule} with that binding",
         "does_not_apply": f"{rule} has a binding concluding a statement of kind {goal}, but none concluding "
