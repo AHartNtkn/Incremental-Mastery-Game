@@ -254,7 +254,7 @@ def method_of(problem, trace):
                 row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
                 if st.get("pick"):
                     row["pick"] = construct.pick_key(st)
-                if st.get("aux"):
+                if construct.aux_key(st):      # an empty field is aux:<rule>
                     row["aux"] = construct.aux_key(st)
                 out.append(row)
             sig_of[st["id"]] = sig
