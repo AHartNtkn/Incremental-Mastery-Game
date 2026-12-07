@@ -63,7 +63,7 @@ export function CoinHud({ g, nodes }: { g: GameState; nodes: Node[] }) {
       <div className="coinrow">
         <b>{coins(g.coins.m)}</b>
         <span className="rate">{y > 0 ? `+${coins(perHour(y))} an hour` : "Open a workshop to earn."}</span>
-        <span className="rate" title="Knowledge: what lessons and research add up to">{`${KNOWLEDGE} ${Math.floor(g.coins.L).toLocaleString()}`}</span>
+        <span className="rate" title="Knowledge: what you have learned">{`${KNOWLEDGE} ${Math.floor(g.coins.L).toLocaleString()}`}</span>
       </div>
     </div>
   );
