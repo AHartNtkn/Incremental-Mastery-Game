@@ -40,18 +40,6 @@ there is no way to review a skill early.** *Agreed*; his reading, 12-07
 important that the player doesn't have full control over when reviews
 are available" (11-23 20:48).
 
-**K3. Constraint. A skill's review is due when FSRS-6 predicts its
-recall has fallen to 0.9.** A unit last practised on day t₀ with
-stability S is due on every day t ≥ t₀ + I(S), where I(S) is FSRS-6's
-interval at desired retention 0.9, rounded to whole days, at least 1 and
-at most 36,500 (fsrs 6.3.4's defaults). The player does any number of the
-due reviews, including none; nothing of ours changes the schedule, and a
-player who does fewer bears the cost. *Agreed* with FSRS's published
-defaults (12-06 23:28), confirmed 12-07 02:30 and 02:32 ("FSRS already
-had a default that I had already approved"); "if a player wants to
-handicap themselves by not reviewing everything, I don't see why we need
-to fuck up our own design to compensate" (12-07 02:26).
-
 ## Lessons, grading and reviews
 
 **L1. Constraint. A lesson or review item is rated by its time t against
@@ -101,12 +89,6 @@ model order" (12-07 02:37).
 **L6. Constraint. Buying a skill starts its lesson at once.** *Agreed.*
 "I think it makes sense that buying immediately starts the initial lesson
 tutorial" (12-02 02:42).
-
-**L7. Constraint. An overdue review is rated like any other.** Its rating
-comes from the player's performance alone, and FSRS-6 is updated with the
-days actually elapsed; lateness earns no leniency. *Agreed.* "should
-overdue reviews be scored honestly or gently? I think the answer is
-honestly" (11-23 21:08).
 
 **L8. Constraint. A player may skip a lesson's worked example and
 practice and go straight to its scored problems.** Passing that way also
