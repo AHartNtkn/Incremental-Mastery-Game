@@ -642,7 +642,7 @@ it*):
 
 > Chose "Only combinations needing something new".
 
-**2026-12-07 00:19 UTC**, same thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVGqKWnyJjchEEbyGQ2hGr3V`). *Answering (ours):* the new wording for item 24 (each problem's own prerequisite set).
+**2026-12-07 00:19 UTC**, thread "Rewrite unclear philosophy sections plainly" (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVGqKWnyJjchEEbyGQ2hGr3V`). *Answering (ours):* the new wording for item 24 (each problem's own prerequisite set).
 
 > 24 is correct, though I suspect this one paragraph has information that should be elsewhere?
 
