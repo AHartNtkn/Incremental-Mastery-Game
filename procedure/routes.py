@@ -17,13 +17,11 @@ Q-FORCING, "Answers removed").
 
 What it is run for (`separation`, from dag.py for every node): a route of the node's gate, under the gate's
 mask (the base, what a player holds when the gate is posed, and the node's unit; P §7.15 item 10), that never
-makes the node's new unit and passes is a shortcut (§7.16 rule 11), when it derives its answer: a move (an act
-whose result is one of its inputs) computes nothing, so an answer picked out of what the page shows is a guess,
-G14's (P §7.18 rule 9); a step posed alone is replayed on its other stored instances, and a route that fails on
-one is a coincidence of the anchor's numbers, as is one ending on the one value every instance has; a
-where-step's gate is its operation done on a choice, which no route without the operation reaches (note 158
-§1). A gate item's route set is certified when that search finishes with none over every valid derivation
-(note 158 §3). Each route found is returned in the
+makes the node's new unit and passes is a shortcut (§7.16 rule 11) when, as a skill-free strategy (the same
+steps on the same places of whatever problem is posed), it passes more of the skill's instances than the guess
+bound allows (MAX_GUESS; a step posed alone is replayed on its production's other stored applications; a move
+is a step like any other). A gate item's route set is certified when that search finishes with none over every
+valid derivation (note 158 §3). Each route found is returned in the
 stored trace format, so it can be checked against the stored traces; the search never supplies a trace.
 
 The seeds (P §7.3, "the route search over the step library that P §7.3 seeds with the traces"): the stored
@@ -293,18 +291,17 @@ class Closure:
                         if self._type(rule, vals) not in self.may:
                             continue
                         rs = self.lib.results(rule, vals, self.vals, self.seeds)
-                        # several results on the same inputs: the step chooses one (a number to try, an order)
-                        chosen = len(rs) > 1 and not all(passes(x) for x in rs)
-                        for r in rs:
-                            # judged as the last step of a route, whether or not the value is already on the page;
-                            # a route whose answer is chosen, not derived, is a guess (note 158 §3)
+                        # several results on the same inputs: the step chooses one (a number to try, an order), and
+                        # the route records which, so that replayed elsewhere it makes the same choice
+                        for k, r in enumerate(rs):
+                            # judged as the last step of a route, whether or not the value is already on the page
+                            ch = k if len(rs) > 1 else None
                             if passes(r):
-                                if not chosen and not self._guess(rule, tup, r):
-                                    route = self._route(rule, tup, r)
-                                    if holds is None or holds(route):
-                                        return "passed", route
+                                route = self._route(rule, tup, r, ch)
+                                if holds is None or holds(route):
+                                    return "passed", route
                             if not last:
-                                self._add(r, ("step", rule, tup, len(rs) > 1))
+                                self._add(r, ("step", rule, tup, ch))
             j += 1
         return "finished", None
 
@@ -319,53 +316,12 @@ class Closure:
             pools = [lower[i] for i in range(p)] + [[j]] + [upto[i] for i in range(p + 1, n)]
             yield from itertools.product(*pools)
 
-    def _moves(self, rule, vals, r):
-        """True for an application whose result is one of its inputs, or its inputs written out in order: it
-        hands on a value already there and makes none (a copy; an answer written from the page; a digit brought
-        down past a 0; a number divided by 1). Which value it hands on is a choice, not something it computes."""
-        k = _key(r)
-        return any(k == _key(x) for x in vals) or k == _key(list(vals))
-
-    def _computed(self, j):
-        """True when carrier j is the whole result of a step that is not a move and gives that one result on its
-        inputs, or a move of such a result: a value derived, not chosen. A given, a cell of anything (one part
-        picked out of a value), one of several results a step accepts (a number to try) and a move of any of
-        them are chosen."""
-        while True:
-            pv = self.prov[j]
-            if pv[0] != "step" or pv[3]:      # a given, a cell, or one of several results the step chose among
-                return False
-            ins = [self.vals[t] for t in pv[2]]
-            if not self._moves(pv[1], ins, self.vals[j]):
-                return True
-            k = _key(self.vals[j])
-            same = [t for t in pv[2] if _key(self.vals[t]) == k]
-            if not same:        # the inputs written out together: derived when one of them is
-                return any(self._computed(t) for t in pv[2])
-            j = same[0]
-
-    def _guess(self, rule, tup, r):
-        """True when the route ending in r (a step of `rule` on carriers tup) does not derive r. A move computes
-        nothing: what it writes is chosen (copy's own declaration: "which value and where are separate
-        steps"). So a route derives its answer when the answer is the result of a step that is not a move, or a
-        move of such a result, or (an answer of several parts) the parts written together with at least one of
-        them derived. Otherwise the answer is picked out of what the page shows (a given, a part of a value),
-        which is a guess among them, not a derivation; how often a guess passes is gate G14's (P §7.18 rule 9),
-        and the search is over derivations (note 158 §3)."""
-        vals = [self.vals[t] for t in tup]
-        if not self._moves(rule, vals, r):
-            return False
-        k = _key(r)
-        same = [t for t in tup if _key(self.vals[t]) == k]
-        if same:
-            return not self._computed(same[0])
-        return not any(self._computed(t) for t in tup)
-
-    def _route(self, rule, tup, r):
+    def _route(self, rule, tup, r, choice=None):
         """The route ending in a step of `rule` on carriers tup (an answer step, not kept as a carrier)."""
         steps = self._steps(set(tup))
         ids = {s["_at"]: s["id"] for s in steps}
-        last = {"id": f"r{len(steps) + 1}", "rule": rule, "inputs": [self._ref(t, ids) for t in tup], "result": r}
+        last = {"id": f"r{len(steps) + 1}", "rule": rule, "inputs": [self._ref(t, ids) for t in tup], "result": r,
+                **({"choice": choice} if choice is not None else {})}
         return [{k: v for k, v in s.items() if k != "_at"} for s in steps] + [last]
 
     def route(self, j):
@@ -384,7 +340,8 @@ class Closure:
                 stack.extend(pv[2])
         ids = {x: f"r{k + 1}" for k, x in enumerate(sorted(need))}
         return [{"_at": x, "id": ids[x], "rule": self.prov[x][1],
-                 "inputs": [self._ref(t, ids) for t in self.prov[x][2]], "result": self.vals[x]}
+                 "inputs": [self._ref(t, ids) for t in self.prov[x][2]], "result": self.vals[x],
+                 **({"choice": self.prov[x][3]} if self.prov[x][3] is not None else {})}
                 for x in sorted(need)]
 
     def _ref(self, x, ids):
@@ -525,8 +482,8 @@ def unit_steps(unit, split, gate_steps, forms=None):
 
 
 def replay(lib, route, givens, passes):
-    """Does the route, its steps on the same places, pass on another problem's givens? A step that gives several
-    results tries each."""
+    """Does the route, its steps on the same places, pass on another problem's givens? A step that chose among
+    several results makes the same choice (the same place in its results): the route is one fixed strategy."""
     def val(ref, res):
         base, _, comp = str(ref).partition("#")
         kind, _, name = base.partition(":")
@@ -542,7 +499,10 @@ def replay(lib, route, givens, passes):
         vals = [val(r, res) for r in st["inputs"]]
         if any(v is None for v in vals):
             return False
-        for r in lib.results(st["rule"], vals, []):
+        rs = lib.results(st["rule"], vals, [])
+        if "choice" in st:
+            rs = rs[st["choice"]:st["choice"] + 1]
+        for r in rs:
             if k == len(route) - 1:
                 if passes(r):
                     return True
@@ -586,11 +546,11 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, oth
                f"the stored ones")
     cl = Closure(lib, problem.get("givens", {}), set(allowed) - set(made_by), limit, answer_boxes(problem),
                  seeds_of(problem))
-    # the skill's other instances (its step's other stored applications): a route is a shortcut when it passes
-    # on each of them too, a way to pass without the unit and not a coincidence of this problem's numbers; how
-    # often a coincidence passes is gate G14's, as a guess's is. Where the answer it ends on is right on every
-    # instance (the skill's answer is one value, as 0 ÷ n is 0), making that value is no more than writing it:
-    # a guess of the one value (note 158 §3)
+    # the skill's other instances (its step's other stored applications): a route found is a skill-free strategy,
+    # the same steps on the same places of whatever problem is posed, and it is a shortcut when it passes more of
+    # the instances than the guess bound allows a player without the skill (decision 2026-12-07 "The guess bound
+    # is FSRS's own 1 in 10"; note 158 §3). A move is a step like any other: copying the number n × 1 gives
+    # passes every instance. With no other instance, a route that passes is a shortcut of the gate as posed.
     ends = []
     for g in others:
         f = end_state(P, hook, family, {**problem, "givens": g})[0]
@@ -598,8 +558,8 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, oth
             ends.append((g, f))
 
     def holds(rt):
-        r = rt[-1]["result"]
-        return not all(f(r) for _, f in ends) and all(replay(lib, rt, g, f) for g, f in ends)
+        hits = 1 + sum(1 for g, f in ends if replay(lib, rt, g, f))     # the gate's own problem passes
+        return hits / (1 + len(ends)) > construct.guess_bound()
     holds = holds if ends else None
     status, route = cl.run(passes, holds)
     if status == "passed":
@@ -632,13 +592,6 @@ def _job(job):
     fam = c["families"].get(q.get("family")) or {"id": q.get("family"), "checker": q.get("family")}
     gate_steps = (q.get("traces") or [{}])[0].get("steps") or []
     made_by = unit_steps(unit, c["split"], gate_steps, c["lib"].forms)
-    if unit.startswith("aux:") and made_by:
-        # a where-step's end state is its operation done on a choice of inputs, the choice judged by what the
-        # operation gives on it (note 151 §5): a route that never does the operation makes no choice and does
-        # not reach it, whatever value it ends on. How often a wrong choice passes is the anchor's `passing` and
-        # gate G14's, not a route's.
-        return (v, i), {"status": "separated", "moves": 0, "made_by": sorted(made_by),
-                        "why": "a choice of the operation's inputs: no route without the operation reaches it"}
     if not made_by:
         return (v, i), {"status": "unsearched", "why": f"no production makes the unit {unit} on the gate's trace", "moves": 0}
     aof, P = c["aof"], c["P"]

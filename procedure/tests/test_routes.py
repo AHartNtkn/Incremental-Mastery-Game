@@ -54,16 +54,28 @@ class Search(unittest.TestCase):
         self.assertEqual(r["route"][-1]["result"], 7)
         self.assertFalse(routes.stored(r["route"], problem({"a": 3, "b": 4}, ADD)))
 
-    def test_answer_read_off_the_page_is_a_guess(self):
-        # the answer is a given: copying it computes nothing, and which value to copy is a choice, a guess among
-        # what the page shows (gate G14's), not a derivation (note 158 §3)
-        r = self.sep({"a": 7, "b": 0}, {"copy", "ans", "add"}, {"add"})
+    def test_copying_an_input_that_is_always_the_answer_is_a_shortcut(self):
+        # n + 0: copying n passes every instance without `add`; a move is a step like any other (note 158 §3)
+        q = problem({"a": 7, "b": 0}, ADD)
+        P2 = types.SimpleNamespace(**{**vars(P), "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
+        r = routes.separation(routes.Library(P2, BANK), P2, None, q, {"id": "F", "checker": "sum"},
+                              {"copy", "ans", "add"}, {"add"}, others=[{"a": k, "b": 0} for k in range(1, 12)])
+        self.assertEqual(r["status"], "shortcut")
+        self.assertEqual(r["route"][0]["rule"], "copy")
+
+    def test_copying_a_value_that_is_right_by_chance_is_not(self):
+        # 7 + 0 copied from a: on instances whose b is not 0 the copy fails; at 1 in 12 it is within the guess bound
+        q = problem({"a": 7, "b": 0}, ADD)
+        P2 = types.SimpleNamespace(**{**vars(P), "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
+        r = routes.separation(routes.Library(P2, BANK), P2, None, q, {"id": "F", "checker": "sum"},
+                              {"copy", "ans", "add"}, {"add"}, others=[{"a": k, "b": 1} for k in range(1, 12)])
         self.assertEqual(r["status"], "separated")
 
-    def test_answer_written_from_the_page_is_a_guess(self):
+    def test_answer_written_from_the_page_passes_the_gate_as_posed(self):
+        # with no other instance, the answer written straight from the givens passes the gate as posed
         two = {"id": "s1", "rule": "ans", "inputs": ["given:a", "given:b"], "result": [3, 4]}
         r = self.sep({"a": 3, "b": 4}, {"copy", "ans", "add"}, {"add"}, checker="pair", traced=two)
-        self.assertEqual(r["status"], "separated")
+        self.assertEqual(r["status"], "shortcut")
 
     def test_answer_step_with_a_derived_part_is_a_route(self):
         # one box derived (2 + 2 = 4 needs `dbl` or `add`), the other copied: the parts written together derive it
@@ -73,16 +85,17 @@ class Search(unittest.TestCase):
         self.assertEqual(r["route"][-1]["rule"], "ans")
 
     def test_a_coincidence_of_one_problem_is_not_a_shortcut(self):
-        # on 3 + 4, double 3 then one more is 7, and 4 counted on three times is 7; on 2 + 5 the same steps give
-        # 5 and 8. Neither is a way to pass without `add`, only this problem's numbers
+        # on 3 + 4, double 3 then one more is 7; on other sums the same steps fail. Passing 1 of 12 instances is
+        # within the guess bound (1 in 10); passing 1 of 2 is not
         P2 = types.SimpleNamespace(**{**vars(P), "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
-        r = routes.separation(routes.Library(P2, BANK), P2, None, problem({"a": 3, "b": 4}, ADD),
-                              {"id": "F", "checker": "sum"}, {"copy", "ans", "dbl", "inc"}, {"add"},
-                              others=[{"a": 2, "b": 5}])
+        lib = routes.Library(P2, BANK)
+        many = [{"a": 2, "b": k} for k in range(5, 9)] + [{"a": 1, "b": k} for k in range(5, 9)] + [{"a": 4, "b": k} for k in range(1, 4)]
+        r = routes.separation(lib, P2, None, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "sum"},
+                              {"copy", "ans", "dbl", "inc"}, {"add"}, others=many)
         self.assertNotEqual(r["status"], "shortcut")
-        r = routes.separation(routes.Library(P2, BANK), P2, None, problem({"a": 3, "b": 4}, ADD),
-                              {"id": "F", "checker": "sum"}, {"copy", "ans", "dbl", "inc"}, {"add"})
-        self.assertEqual(r["status"], "shortcut")      # with no other instance to try it on, it counts
+        r = routes.separation(lib, P2, None, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "sum"},
+                              {"copy", "ans", "dbl", "inc"}, {"add"}, others=[{"a": 2, "b": 5}])
+        self.assertEqual(r["status"], "shortcut")
 
     def test_a_route_on_every_instance_is_a_shortcut(self):
         # where the two addends are always equal, a + a by doubling passes every instance without `add`
@@ -96,21 +109,22 @@ class Search(unittest.TestCase):
         self.assertEqual(r["status"], "shortcut")
         self.assertEqual(r["route"][-1]["rule"], "twice")
 
-    def test_one_answer_on_every_instance_is_a_guess(self):
-        # every instance's answer is 7: making 7 is no more than writing it
+    def test_one_answer_on_every_instance_is_a_shortcut(self):
+        # every instance's answer is 7: a route making 7 passes all of them (an answer sheet does too, note 136)
         r = routes.separation(self.lib, P, None, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "is7"},
                               {"copy", "ans", "inc"}, {"add"}, others=[{"a": 2, "b": 5}, {"a": 6, "b": 1}])
-        self.assertNotEqual(r["status"], "shortcut")
+        self.assertEqual(r["status"], "shortcut")
 
-    def test_one_of_several_results_is_chosen(self):
-        # a step that accepts any of several results on its inputs (a number to try) chooses one: writing 7 by
-        # it is a guess, not a derivation
+    def test_a_chosen_result_is_replayed_as_the_same_choice(self):
+        # a step that accepts any of several results (a number to try) chooses one; replayed, it chooses the same
+        # place among its results, so writing 7 by it passes only where 7 is the answer
         P2 = types.SimpleNamespace(**{**vars(P), "PRODUCTIONS": {**P.PRODUCTIONS, "try": {
             "role": "recognize", "arity": 1, "check": lambda v, r: 2 <= r <= 9, "options": lambda v: list(range(2, 10)),
-            "ports": [["number"]]}}})
+            "ports": [["number"]]}}, "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
+        many = [{"a": 1, "b": k} for k in range(1, 6)] + [{"a": 2, "b": k} for k in range(6, 9)] + [{"a": 9, "b": 0}] * 3
         r = routes.separation(routes.Library(P2, BANK), P2, None, problem({"a": 3, "b": 4}, ADD),
-                              {"id": "F", "checker": "is7"}, {"copy", "ans", "try"}, {"add"})
-        self.assertEqual(r["status"], "separated")
+                              {"id": "F", "checker": "sum"}, {"copy", "ans", "try"}, {"add"}, others=many)
+        self.assertNotEqual(r["status"], "shortcut")
 
     def test_an_act_is_typed_by_the_subjects_canonical(self):
         # `inc` on 6 is typed `add` here (a law the subject declares): it makes the unit, so it is not a route

@@ -1438,13 +1438,13 @@ rules that close them:
     is every valid derivation (no scope the search does not open, no step
     the step builder completes, no production whose results it cannot
     list); a node is certified when all its gate items are. A shortcut
-    is a derivation, a way to pass without the unit: its answer is
-    computed, not picked out of what the page shows (a move, an act whose
-    result is one of its inputs, computes nothing), it passes on every
-    stored instance of a step posed alone, not only on the anchor's
-    numbers, and it is not the one value every instance has; a
-    where-step's gate is its operation done on a choice, which no route
-    without the operation reaches. How often a guess passes is G14's
+    is a skill-free strategy (the route's steps on the same places of
+    whatever problem is posed) that passes more of the skill's instances
+    than the guess bound allows: for a step posed alone, its own problem
+    and its production's other stored applications, the route replayed on
+    each; where a gate has no other instance, its own problem. A move (a
+    copy, the givens written as the answer) is a step like any other, and
+    a where-step is searched like any other unit
     (note 158 §3). A shortcut found is reported in the subject's
     `procedure/routes.json`.
 14. **A statement is one production per separable case** (2026-12-07,
