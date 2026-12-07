@@ -96,22 +96,45 @@ def covered(k, have, P):
 NEVER_REACHED = {"I.14"}
 
 
-def _takes_gt(rule, kind, P):
-    """Whether a step of `rule` can take an inequality of this kind (`>:s`, `>:a`) as an input."""
+def _cls(kind):
+    """The magnitude a kind of statement is about: lines (s), angles (a), or areas (every other `=:` or `>:`
+    kind: a parallelogram, a triangle, a square, a rectangle, and sums of them); a figure or relation fact
+    (`par`, `pg`, `line`, ...) is its own class."""
+    if kind.startswith(("=:", ">:")):
+        m = kind[2:]
+        return m if m in ("s", "a") else "area"
+    return kind
+
+
+def _takes(rule, kind, P):
+    """Whether a step of `rule` can take, through restatements, what a step concluding `kind` concludes.
+    The common notions combine only like magnitudes, so a restatement keeps a statement's magnitude; an
+    inequality stays an inequality outside a reductio (and nothing inside a reductio reaches past it),
+    while an equality can feed either. A declared bare `fact` input takes an equality or a relation of any
+    kind but no inequality: the productions that take an inequality declare it (I.18, I.19, I.24, I.25,
+    c.I22, c.I3.on), and those left bare (I.5, I.6, I.13, I.28.int, I.47 and the lemmas) take equal lines,
+    equal angles, angles making two right angles or a right angle."""
     d = P.DECL.get(rule)
-    toks = {t for sig in (d[0] if d else []) for t in sig}
-    return any(kind in t.split("|") or t == f"fact:{kind}" for t in toks)
+    for sig in (d[0] if d else []):
+        for t in sig:
+            if t == "fact":
+                if not kind.startswith(">:"):
+                    return True
+                continue
+            if not t.startswith("fact:"):
+                continue
+            for k in t[5:].split("|"):
+                if _cls(k) == _cls(kind) and (not kind.startswith(">:") or k.startswith(">:")):
+                    return True
+    return False
 
 
 def bound(keys, P):
     """note 134 C6: every where-to-apply key a solution applying these productions could have. A key is
     the choosing rule alone (note 151 §4); a proposition-level step chooses only when a later
     proposition-level step reaches it (note 147 §4), so only when the sketch has another one that can
-    take what it concludes. An inequality stays an inequality of its kind through every restatement
-    outside a reductio (and a reductio's inside reaches nothing outside it), so a step concluding only
-    inequalities chooses only when S has a step that takes an inequality of that kind (productions.DECL).
-    The gestures are
-    always possible."""
+    take what it concludes (`_takes`, from productions.DECL). A taught construction also makes points,
+    which any later step can take. The gestures are always possible."""
     # a sketch's key names its production and every reading of it (I.26: I.26.asa, I.26.aas; c.I3: c.I3,
     # c.I3.on), since a sketch does not say which reading its trace will use
     keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
@@ -121,10 +144,10 @@ def bound(keys, P):
     for c in pl - NEVER_REACHED:
         d = P.DECL.get(c)
         kinds = d[1] if d else None
-        if kinds and all(k.startswith(">:") for k in kinds):
-            if any(_takes_gt(t, k, P) for t in pl for k in kinds):
+        if c.startswith("c.") or not kinds:
+            if pl - {c}:
                 out.add(f"aux:{c}")
-        elif pl - {c}:
+        elif any(_takes(t, k, P) for t in pl for k in kinds):
             out.add(f"aux:{c}")
     return out
 

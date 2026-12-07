@@ -128,17 +128,11 @@ use 49 (2026-12-07). C2 cannot stop the screen yet.
 **C6. How an untraced item's keys are found, and the bound.** A sketch S
 that lists productions bounds the item's where-to-apply keys by
 
-  B(S) = { aux:g : g a gesture } ∪ { aux:c : c ∈ S proposition-level, S having another proposition-level step },
+  B(S) = { aux:g : g a gesture } ∪ { aux:c : c ∈ S proposition-level, S having another proposition-level step that can take what c concludes },
 
-because every choosing step is a gesture or a production of S,
-and a proposition-level step chooses only when a later one reaches it. A
-step whose conclusions are all inequalities is in B(S) only when S has a
-step that takes an inequality of the same kind (of lines, or of angles):
-outside a reductio the restatements keep an inequality an inequality of
-its kind, and nothing inside a reductio reaches past it. Which steps take
-an inequality is read from the productions' declared inputs
-(`productions.DECL`); for I.18 and I.19, which declare a bare fact,
-`screen.py` names the kind with its reason. An
+because every choosing step is a gesture or a production of S, and a
+proposition-level step chooses only when a later one reaches it (what a
+step can take is read from the productions' declared inputs, C7). An
 item whose B(S) holds no key that a trace or a witness has not already
 found adds no key. Otherwise it gets a sketch at the grain of its choices:
 the production sketch plus every choosing step with the step it is for,
@@ -152,28 +146,37 @@ production keys only, so it is sketched at the grain of its choices like
 any other.
 
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
-`screen.py` reports it). Witnesses in `choices.tsv` find 9 keys that no
-trace had: aux:I.19, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and
-c.I45. Full traces have confirmed six of them (aux:I.19, I.24, I.32.cor1,
-I.39, I.41 and c.I22). Some first reads
-were wrong:
-- In two parts first read as witnesses, I.20 and I.25 conclude an
-  inequality that no later proposition takes as an input.
-- In the part first read for aux:I.14, the full trace shows that no step
-  cites I.14's line. That holds for every part: I.14's inputs are two drawn
-  straight lines through a point, so the line it proves is a reading of the
-  figure, posed only when the statement states it (note 65 K1), and then
-  I.14 has nothing to prove. `screen.py` therefore never counts I.14 as a
-  choice.
-- The one part whose bound held aux:I.7 is sketched, and I.7 is a final
-  step there.
+`screen.py` reports it). Every one of the 6,441 sketched in-D parts is
+screened for where-to-apply keys. The bound clears 6,392 of them, and the
+other 49 are sketched at the grain of their choices in `choices.tsv`.
 
-A sketch's key stands for every reading of its production (`c.I3` for I.3
-on a ray or on a line, which takes the greater line as an input). The bound
-clears all but 211 in-D parts: the 67 of C9, and 144 whose bound holds
-aux:I.20, I.21, I.25 or I.35, none found yet (2026-12-07 01:58; `screen.py` gives the current count). Each of those parts is
-sketched until a witness turns up, or until every one of them shows the key
-absent.
+- **Keys found.** The witnesses find 11 keys that no trace had: aux:I.19,
+  I.20, I.21, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and c.I45.
+  Full traces have confirmed six of them (aux:I.19, I.24, I.32.cor1, I.39,
+  I.41 and c.I22). The aux:I.20 and aux:I.21 witnesses are the least sure.
+- **Choosing rules shown not to be keys.** I.7, I.14, I.25 and I.35 are
+  none. Every part whose bound held one of them is sketched, and in each
+  the step concludes, sits inside a reductio, or is not on the shortest
+  route. I.14 is never a key, since its inputs are two drawn straight lines
+  through a point: the line it proves is a reading of the figure, posed
+  only when the statement states it (note 65 K1), and then I.14 has nothing
+  to prove.
+- **Readings choose nothing**, since a production reads the positions it
+  needs off the figure.
+- **First reads corrected by traces.** Three first reads were wrong and
+  are corrected. A part read as I.25 feeding I.19 has a shorter route
+  without I.25. In a part read as I.20 feeding I.3, I.3 there takes only
+  points. In the part read as I.14 feeding I.41, no step cites I.14's line.
+
+The bound reads a sketch's key as every reading of its production (`c.I3`
+for I.3 on a ray or on a line, which takes the greater line as an input).
+It counts a proposition as choosing only when the sketch has another step
+that can take what it concludes, read from `productions.DECL`. The common
+notions combine only like magnitudes, so a restatement keeps a statement's
+magnitude, and an inequality stays an inequality outside a reductio.
+
+Left for where-to-apply keys: the 67 parts of C9, and the traces of the
+five unconfirmed witnesses.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
