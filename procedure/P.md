@@ -272,24 +272,6 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    (§7.18 rule 12).
 2. *Trace.* Write τ(q) for every q in the bank, at the grain of a person's
    steps, and verify each.
-4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
-   anchors where missing. The order is a *requirement* order relative to
-   the declared problem formats, not a learning-gate order; the edges
-   shipped are the containment edges of §7.13, and the pricing of §7.9
-   item 2 applies only to the choices containment leaves open (§7.17
-   item 1).
-5. *Fill gaps.* For every admissible atom set that will be taught, find a
-   chain from the base to it that adds one atom at a time through atom sets
-   that real problems have, adding problems where needed (Proposition 9b).
-   This needs hypothesis (Acc) of §7.4: anchors alone do not guarantee it.
-6. *Package.* A stage is a set of bank problems with the same atom set.
-   Every DAG node is one skill with one new unit, taught by one lesson
-   (decision 2026-11-25 "One new unit per lesson"); nothing groups stages
-   or skills into topics (design.md, Skill: the project lead 12-02 01:06, "I have
-   no clue what a topic is, and I never approved such a thing"). Every
-   integrative atom is taught by the stage whose problems first contain
-   it.
-
 Nothing in P reads a name. A proposer (an LLM, an expert) is used only for
 local, checkable tasks: write a trace, write a problem whose trace contains
 one given step and not another, write a problem between two given problems.
