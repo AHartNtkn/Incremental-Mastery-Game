@@ -1,15 +1,7 @@
 # Long-term wish list
 
-Things deliberately left out of the current version, so they are not built by
-accident and not forgotten. Each line says who put it here and where its
-groundwork is.
+**The wish list.** These are things deliberately left out of the current version, listed so they aren't built by accident and aren't forgotten. Each one says where any work already done on it can be found.
 
-- **Placement** (the project lead, 2026-12-01: "we're not implementing placement for
-  this version. We can put it on the long distance wish list"). Placing a
-  player who already holds units on the fixed DAG by note 43 Q3's chain
-  search. Groundwork and its cost on grade 4: decision 2026-12-01 "A player
-  who holds a skill skips to the items that count; placement is dominated on
-  grade 4". Until then a player who knows a skill uses a lesson's "Skip to
-  the ones that count".
+**Placement.** A player who already knows part of a subject could be tested at the start and placed partway up the skill graph, instead of starting at the bottom. The groundwork is note 43, which works out how to search the graph for where a player stands. Until then, a player who already knows a skill can skip a lesson's worked example and practice and go straight to the problems that are scored.
 
 **Showing the graph in the town.** Roads could join each building to the buildings it builds on, so the town quietly shows which skills lead to which. Parts of the town could stay unexplored until the player reaches them, so each new area is a surprise.

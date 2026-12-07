@@ -205,10 +205,10 @@ export function Card(props: {
   // The project lead 2026-11-24 23:18). The release rule is unchanged: note 42's certificate bounds both conditional
   // errors uniformly over every teaching outcome, so it holds with the worked example and practice skipped.
   const skippable = kind === "build" && !!scored && (stage === "walk" || stage === "try");
-  const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
+  const caption = stage === "walk" ? "Follow the guide."
     : stage === "try" ? (wrongTries === 0 ? `Your turn. Undo anything; ${LESSON_WRONG_ANSWERS} wrong answers end it for today.` : `A new one. ${LESSON_WRONG_ANSWERS - wrongTries === 1 ? "One more wrong answer ends" : `${LESSON_WRONG_ANSWERS - wrongTries} more wrong answers end`} it for today.`)
     : stage === "fix" ? (fix?.c.restore.length ? "Not quite. Here's how it goes from where it went wrong." : "Not quite. Here's how it goes.")
-    : stage === "count" ? (counts.length > 1 ? "One more to decide. This one counts." : "This one counts.")
+    : stage === "count" ? (counts.length > 1 ? "One more test problem." : kind === "build" ? "Now the test." : "")
     : stage === "show" ? (fix?.c.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
 
   return (
