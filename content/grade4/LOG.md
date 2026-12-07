@@ -1392,11 +1392,11 @@ failed the translation on one high finding and three medium ones.
       anchor poses the choice and its checker holds the rule on its
       instance.
     - *Every where-step has only its operation as a prerequisite* (eighth
-      review). Kept: edges are containment in execution (P §7.13); a
-      one-step skill contains no other step, and a where-step's anchor
-      has every earlier result on the page, so it executes only its
-      operation. That no node has two prerequisites follows from ruling
-      10 (a combination is a skill only for the step it adds).
+      review). Replaced (eleventh and twelfth reviews): a choice a taught
+      method's text fixes comes after what every execution of that call
+      reads, back to the givens; other skills keep the edges their
+      anchors give, since their inputs can come from anywhere in the
+      subject (note 156 states what is open).
     - *A containment cycle.* Multiplying tens by ones is the task of
       multiplying by one digit (`checkers.SAME_TASK`).
     - *Assumed structure.* `card.put`'s place is counted from the ones,
@@ -1457,10 +1457,12 @@ failed the translation on one high finding and three medium ones.
       depended on how a skill is presented (depth 1, against the locked
       "independent of how any skill is presented" and P §7.9 item 1 as
       §7.13 restricts it). `procedure/dag.py` now also reads them off
-      every use of a skill on the domain's problems: a skill comes after
+      every use of a choice a taught method's text fixes: it comes after
       the units of the steps whose products that use reads, followed back
       to the givens, and of the decisions it follows, wherever every use
-      does (P §7.13 item 2). A choice no learner can get wrong is not
+      does (P §7.13 item 2). Twelfth review: read so for every skill, the
+      bank's few uses made co-occurrence an edge, so other skills are not
+      (note 156). A choice no learner can get wrong is not
       written: every way to take its inputs from the page that the
       operation applies to gives the method's result (`tools/build.py`
       `no_rival`; the one picture on the page, a digit that becomes 0
@@ -1469,14 +1471,10 @@ failed the translation on one high finding and three medium ones.
       numbers compared is no choice however the chart came to be written.
       A where-step's checker refuses inputs its operation does not apply
       to (`productions.where_ok`). "Take one from" covers the places
-      looked at on the way. The tens of a multiple of ten are that number
-      ÷ 10 (`productions.canonical`, as an exact share is the fact): one
-      move, one type. Kept: ten hundredths as a tenth is its own step,
-      since it renames a unit, which a learner who can divide by ten can
-      still get wrong. Titles of an operation's choice say "what to use";
+      looked at on the way. Titles of an operation's choice say "what to use";
       nine anchors' reasons now say what they show.
     The bag, on 364 problems: 221 skills (120 one-step, 101 where-steps,
-    57 of them `aux:<operation>`) and 233 edges, 6 deep. Four unit sets
+    57 of them `aux:<operation>`) and 157 edges, 2 deep. Four unit sets
     of 221 tie on units; steps pick one (5,489 steps over the bank
     against 5,498 to 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is

@@ -352,8 +352,6 @@ def canonical(rule, v):
         return "pv.combine"
     if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
         rule = "div.fact"
-    if rule == "pv.tens_count" and len(v) == 1 and _int(v[0]) and v[0] % 10 == 0:
-        return "pv.div10"       # the tens of a multiple of ten are the number ÷ 10, as an exact share is the fact
     if rule == "mul.fact" and _int(*v) and v[1] == 1:
         return "mul.one"
     if rule == "div.fact" and _int(*v) and v[1] == 1:
