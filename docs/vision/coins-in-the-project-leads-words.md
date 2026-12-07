@@ -292,6 +292,14 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 > 9-13 are good. for  14 "one who is three times as fast can earn at about three times the rate." is an insane constraint that we can't actually design around. That would make any currency accumulate WAY to fast. I don't recall the quote, but I was likely exaggerating to pump intuition. We want a multiplier, but the size of that multiplier needs to come from outside constraints. On 15, a month was my example of a long time. I feel like the actual point of diminishing returns may have a more objective answer, like the elbow of a curve or something. This issue MUST have come up in the past, of using an exponential curve to characterize an imagined wall past which it's unreasonable to go. We should use well defined methods, not rely on an example from my gut. 16 is fine.
 
 *Note (ours):* on coins this says two things. A faster player earns at a higher rate, but "three times" (11-24 16:47) was an illustration: the multiplier's size comes from other constraints. A month was his example of an unreasonable wait: the wall's length is found by a well-defined method, such as where returns diminish on the price curve, not taken from the example (note 148).
+**2026-12-07 00:23 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV7pggmHFVwxZsdPGMLCTKBQ` and `cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVRS8VoFSrMk6VRB82DfzR7b`). *Answering (ours):* the locked mastery sentence approved 12-06 23:55, quoted in a report as "mastered when its lesson is passed".
+
+> "mastered when its lesson is passed" I didn't approve that. I don't know what "passed" means here. (00:23:05)
+
+> I can accept some analog of getting a good rating on either the lesson or a review. (00:23:42)
+
+*Note (ours):* He withdrew his understanding of the 23:55 approval, so what "mastered" means is open until he approves new wording. His direction: mastery is shown by something like a Good rating, in a lesson or in a review. With his 12-06 23:41 ("good" is right for a skill the player already had, "emphatically NOT reasonable for a genuinely new skill"), a lesson's rating counts only when its teaching was skipped.
+
 
 ### 9. Pace: how long a player plays a day does not matter
 

@@ -2246,6 +2246,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a skill is mastered when its lesson is passed, and stays mastered while reviews keep it (design.md "Philosophy: mastery learning": "A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews"), never when its stability reaches the memory model's cap. The skill price scale's "day after everything is mastered" (decision 2026-12-02 "Skill prices grow by one multiplier") is therefore the day with every skill just passed: every unit at S₀, reviewed once per max(S₀, 1) days, so q^(N−1) = 10⁹·L₋·max(S₀, 1)/Σr_i. Grade 4 goes from q ≈ 1.0768 to q ≈ 1.0666 (with FSRS-6's lesson stability, decision "The memory model is FSRS-6"). The cap stays in the memory model only because the planner's proofs need a finite one (note 09; note 49), and its value is set later by the goal that it changes nothing a player sees (design.md Part B). Note 138's Rule G, whose top coin level opens at the cap "at mastery", rests on the rejected reading; ask 126 and note 142 inherit it.
 - Why: our earlier reading put "everything mastered" at every unit at S_max, about 11 years of on-time reviews after a lesson; he rejects that as what mastery means.
 - Supersedes: in decision 2026-12-02 "Skill prices grow by one multiplier", the end harvest at S_max.
+- Open again 2026-12-07 00:23 UTC: the project lead said he did not approve "mastered when its lesson is passed" and does not know what "passed" means there; he can accept "some analog of getting a good rating on either the lesson or a review" (docs/vision/coins-in-the-project-leads-words.md §8). Until he approves new wording for the locked sentence, everything here that rests on "mastered means passed" (the end harvest's state, q, note 138's end at the last lesson) is provisional; the stability cap stays out of mastery either way.
 
 ## 2026-12-06: Grade 4's skill bag rebuilt after an independent review
 
@@ -2273,6 +2274,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: the locked mastery section's sentence "Mastery has to be shown and then kept" is replaced by "A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews." Note 143 and the "Mastered means passed" entry use the same words.
 - Why: the old sentence was unclear to the person who approved it; the new one states what the game already does.
 - Supersedes: that sentence of the locked section approved 12-03.
+- Open again 2026-12-07 00:23 UTC: he said he had not understood "passed" in it (entry "Mastered means passed and kept", above). New wording is proposed to him.
 
 ## 2026-12-07: Locked mastery, game-loop and economy sections in plain words
 
