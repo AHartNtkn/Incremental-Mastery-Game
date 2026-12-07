@@ -1,0 +1,77 @@
+{
+ "id": "equation_div.7fae34d4",
+ "family": "equation_div",
+ "givens": {
+  "total": 27,
+  "each": 3,
+  "letter": "b",
+  "story": [
+   {
+    "text": "Pens cost $3 each, and Sam spends $27 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       27,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.how_many_groups",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      27,
+      3
+     ],
+     "reason": "27 in groups of 3: 3 times the number of groups makes 27, so that number is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.write_quotient",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "27 ÷ 3 = b",
+     "reason": "write the equation, with the letter b for the number of pens"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 9,
+     "reason": "27 ÷ 3: 3 × 9 = 27"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "27 ÷ 3 = b",
+      9
+     ],
+     "reason": "the equation and the number"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8692 @@
+{
+ "id": "squares_sum_constant_circle",
+ "family": "squares_sum_constant_circle",
+ "params": {
+  "AB": 0.6,
+  "OP": 0.15,
+  "P_deg": 70,
+  "Q_deg": 30,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.154698292,
+    0.446011527
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.754698292,
+    0.446011527
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.506001313,
+    0.58696542
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.584602103,
+    0.521011527
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sPA": {
+   "seg": "AP"
+  },
+  "sPB": {
+   "seg": "BP"
+  },
+  "sQA": {
+   "seg": "AQ"
+  },
+  "sQB": {
+   "seg": "BQ"
+  },
+  "h1": [
+   "=",
+   [
+    "S:AP",
+    "S:BP"
+   ],
+   [
+    "S:AQ",
+    "S:BQ"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "apollonius_by_II9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.454698292,
+       0.446011527
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:BO"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect AB at O",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I11",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.454698292,
+       1.046011527
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AOK"
+        ]
+       ]
+      ]
+     },
+     "reason": "at O draw OK at right angles to AB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "KO"
+     },
+     "reason": "join OK"
+    },
+    {
+     "id": "s4",
+     "rule": "g.circle",
+     "inputs": [
+      "step:s1",
+      "given:A"
+     ],
+     "result": {
+      "circle": [
+       "O",
+       "A"
+      ]
+     },
+     "reason": "with centre O and distance OA describe a circle, so that: EO stands on AB: the angles EOA, EOB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s4",
+      "step:s3",
+      "step:s1",
+      "given:A",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.454698292,
+       0.746011527
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "seg": "KO"
+       }
+      ]
+     },
+     "reason": "mark E where the circle meets OK"
+    },
+    {
+     "id": "s6",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s4",
+      "step:s1",
+      "given:A",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OE is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "given:A",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOE"
+      ],
+      [
+       "a:AOK"
+      ]
+     ],
+     "reason": "E is on OK, so the angle AOE is the angle AOK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s2#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AOE"
+      ]
+     ],
+     "reason": "so the angle AOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "I.13",
+     "inputs": [
+      "step:s5",
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOE",
+       "a:BOE"
+      ]
+     ],
+     "reason": "EO stands on AB: the angles EOA, EOB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BOE"
+      ]
+     ],
+     "reason": "the angle AOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BOE"
+      ]
+     ],
+     "reason": "take a right angle from both: the angle BOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s6",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OE equals OA, which equals OB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "g.join",
+     "inputs": [
+      "step:s5",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AE"
+     },
+     "reason": "join EA, so that: the three angles of the triangle AOE together equal two right angles",
+     "aux": {
+      "for": "I.32.sum",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "g.join",
+     "inputs": [
+      "step:s5",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join EB, so that: the three angles of the triangle BOE together equal two right angles",
+     "aux": {
+      "for": "I.32.sum",
+      "at": "s21"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:AOE",
+       "a:EAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s15",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AEO",
+       "a:EAO"
+      ]
+     ],
+     "reason": "the angle AOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:EAO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OAE and OEA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "I.5",
+     "inputs": [
+      "step:s6",
+      "given:A",
+      "step:s5",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEO"
+      ],
+      [
+       "a:EAO"
+      ]
+     ],
+     "reason": "OA equals OE, so the angles OAE and OEA at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s17",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:AEO"
+      ]
+     ],
+     "reason": "put the angle OEA for its equal OAE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s17",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EAO",
+       "a:EAO"
+      ]
+     ],
+     "reason": "put the angle OAE for its equal OEA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BEO",
+       "a:BOE",
+       "a:EBO"
+      ]
+     ],
+     "reason": "the three angles of the triangle BOE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s21",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BEO",
+       "a:EBO"
+      ]
+     ],
+     "reason": "the angle BOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEO",
+       "a:EBO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OBE and OEB together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "I.5",
+     "inputs": [
+      "step:s12",
+      "given:B",
+      "step:s5",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BEO"
+      ],
+      [
+       "a:EBO"
+      ]
+     ],
+     "reason": "OB equals OE, so the angles OBE and OEB at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s23",
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "put the angle OEB for its equal OBE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s23",
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBO",
+       "a:EBO"
+      ]
+     ],
+     "reason": "put the angle OBE for its equal OEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "step:s5",
+      "given:B",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEB"
+      ],
+      [
+       "a:AEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "O lies inside the angle AEB: it is the angles AEO, OEB together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s19",
+      "step:s25"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:AEO",
+       "a:BEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "twice OEA and twice OEB together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "halving: the angles OEA, OEB together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s27",
+      "step:s29"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEB"
+      ]
+     ],
+     "reason": "so the angle AEB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "I.47",
+     "inputs": [
+      "step:s8",
+      "given:A",
+      "step:s5",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE"
+      ],
+      [
+       "S:AO",
+       "S:EO"
+      ]
+     ],
+     "reason": "AOE is right-angled at O: the square on AE equals the squares on AO, OE",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO"
+      ],
+      [
+       "S:EO"
+      ]
+     ],
+     "reason": "OE equals OA, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s31",
+      "step:s32"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE"
+      ],
+      [
+       "S:AO",
+       "S:AO"
+      ]
+     ],
+     "reason": "so the square on AE is twice the square on AO",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "c.I12",
+     "inputs": [
+      "given:P",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "N",
+      "at": [
+       0.506001313,
+       0.446011527
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:ANP"
+        ]
+       ]
+      ]
+     },
+     "reason": "from P draw PN perpendicular to AB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "c.I12",
+     "inputs": [
+      "given:Q",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.584602103,
+       0.446011527
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AMQ"
+        ]
+       ]
+      ]
+     },
+     "reason": "from Q draw QM perpendicular to AB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "step:s34"
+     ],
+     "result": {
+      "seg": "NP"
+     },
+     "reason": "join PN"
+    },
+    {
+     "id": "s37",
+     "rule": "I.13",
+     "inputs": [
+      "given:P",
+      "step:s34",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ANP",
+       "a:BNP"
+      ]
+     ],
+     "reason": "PN stands on AB: the angles PNA, PNB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s37",
+      "step:s34#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BNP"
+      ]
+     ],
+     "reason": "the angle PNA is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BNP"
+      ]
+     ],
+     "reason": "take a right angle from both: the angle PNB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "step:s5",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:EON"
+      ]
+     ],
+     "reason": "N is on OB, so the angle NOE is the angle BOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s40",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EON"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s39",
+      "step:s41"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BNP"
+      ],
+      [
+       "a:EON"
+      ]
+     ],
+     "reason": "the exterior angle BNP and the interior opposite angle NOE are both right, so they are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "I.28.ext",
+     "inputs": [
+      "step:s42",
+      "step:s34",
+      "given:P",
+      "step:s1",
+      "step:s5",
+      "step:s34",
+      "step:s1",
+      "given:B"
+     ],
+     "result": [
+      "par",
+      "EO",
+      "NP"
+     ],
+     "reason": "AB falls on NP and OE making the exterior angle BNP equal to the interior opposite angle NOE: NP is parallel to OE",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s34",
+      "given:P",
+      "step:s5",
+      "given:B"
+     ],
+     "result": "beyond P, between E and B",
+     "reason": "the straight line NP meets EB beyond P, between E and B",
+     "kind": "decision",
+     "options": [
+      "between N and P, between E and B",
+      "between N and P, beyond B",
+      "between N and P, beyond E",
+      "between N and P, at E",
+      "between N and P, at B",
+      "beyond P, between E and B",
+      "beyond P, beyond B",
+      "beyond P, beyond E",
+      "beyond P, at E",
+      "beyond P, at B",
+      "beyond N, between E and B",
+      "beyond N, beyond B",
+      "beyond N, beyond E",
+      "beyond N, at E",
+      "beyond N, at B",
+      "at N, between E and B",
+      "at N, beyond B",
+      "at N, beyond E",
+      "at P, between E and B",
+      "at P, beyond B",
+      "at P, beyond E"
+     ],
+     "feature": "where the straight line NP meets the straight line EB: between N and P, beyond P, beyond N or at either, and between E and B, beyond either end or at either"
+    },
+    {
+     "id": "s45",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s36",
+      "step:s34",
+      "given:P"
+     ],
+     "result": {
+      "ray": [
+       "N",
+       "P"
+      ]
+     },
+     "reason": "produce NP beyond P, towards EB, so that: through F draw FV parallel to AB",
+     "aux": {
+      "for": "c.I31.line",
+      "at": "s48"
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s45",
+      "step:s14",
+      "step:s34",
+      "given:P",
+      "step:s5",
+      "given:B"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.506001313,
+       0.694708506
+      ],
+      "on": [
+       {
+        "ray": [
+         "N",
+         "P"
+        ]
+       },
+       {
+        "seg": "BE"
+       }
+      ]
+     },
+     "reason": "mark F where it meets EB"
+    },
+    {
+     "id": "s47",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s43",
+      "step:s34",
+      "given:P",
+      "step:s46"
+     ],
+     "result": [
+      "par",
+      "EO",
+      "FN"
+     ],
+     "reason": "F is on NP, so NF is parallel to OE",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "c.I31.line",
+     "inputs": [
+      "step:s46",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "V",
+      "at": [
+       1.106001313,
+       0.694708506
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "FV"
+       ]
+      ]
+     },
+     "reason": "through F draw FV parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s46",
+      "step:s48",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "beyond F, between O and K",
+     "reason": "the straight line FV meets OK beyond F, between O and K",
+     "kind": "decision",
+     "options": [
+      "between F and V, between O and K",
+      "between F and V, beyond K",
+      "between F and V, beyond O",
+      "between F and V, at O",
+      "between F and V, at K",
+      "beyond V, between O and K",
+      "beyond V, beyond K",
+      "beyond V, beyond O",
+      "beyond V, at O",
+      "beyond V, at K",
+      "beyond F, between O and K",
+      "beyond F, beyond K",
+      "beyond F, beyond O",
+      "beyond F, at O",
+      "beyond F, at K",
+      "at F, between O and K",
+      "at F, beyond K",
+      "at F, beyond O",
+      "at V, between O and K",
+      "at V, beyond K",
+      "at V, beyond O"
+     ],
+     "feature": "where the straight line FV meets the straight line OK: between F and V, beyond V, beyond F or at either, and between O and K, beyond either end or at either"
+    },
+    {
+     "id": "s50",
+     "rule": "g.join",
+     "inputs": [
+      "step:s48",
+      "step:s46"
+     ],
+     "result": {
+      "seg": "FV"
+     },
+     "reason": "join VF"
+    },
+    {
+     "id": "s51",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s50",
+      "step:s48",
+      "step:s46"
+     ],
+     "result": {
+      "ray": [
+       "V",
+       "F"
+      ]
+     },
+     "reason": "produce VF beyond F, towards OK, so that: the opposite sides GF and ON of the parallelogram are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s58"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s51",
+      "step:s3",
+      "step:s46",
+      "step:s48",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.454698292,
+       0.694708506
+      ],
+      "on": [
+       {
+        "ray": [
+         "V",
+         "F"
+        ]
+       },
+       {
+        "seg": "KO"
+       }
+      ]
+     },
+     "reason": "mark G where it meets OK"
+    },
+    {
+     "id": "s53",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s48#0",
+      "step:s46",
+      "step:s48",
+      "step:s52"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "FG"
+     ],
+     "reason": "G is on FV, so FG is parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s53",
+      "given:B",
+      "given:A",
+      "step:s1"
+     ],
+     "result": [
+      "par",
+      "BO",
+      "FG"
+     ],
+     "reason": "O is on AB, so BO is parallel to FG",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s54",
+      "step:s1",
+      "given:B",
+      "step:s34"
+     ],
+     "result": [
+      "par",
+      "FG",
+      "NO"
+     ],
+     "reason": "N is on OB, so ON is parallel to FG",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s47",
+      "step:s1",
+      "step:s5",
+      "step:s52"
+     ],
+     "result": [
+      "par",
+      "FN",
+      "GO"
+     ],
+     "reason": "G is on OE, so OG is parallel to NF",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "step:s1",
+      "step:s52",
+      "step:s46",
+      "step:s34",
+      "step:s56",
+      "step:s55"
+     ],
+     "result": [
+      "pg",
+      "FGON"
+     ],
+     "reason": "OGFN has its opposite sides parallel: it is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "I.34",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:FG"
+       ],
+       [
+        "s:NO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:FN"
+       ],
+       [
+        "s:GO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:GFN"
+       ],
+       [
+        "a:GON"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:FGO"
+       ],
+       [
+        "a:FNO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:FGO"
+       ],
+       [
+        "t:FNO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:FGN"
+       ],
+       [
+        "t:GNO"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides GF and ON of the parallelogram are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s47",
+      "given:P",
+      "step:s46",
+      "step:s2",
+      "step:s5",
+      "step:s34",
+      "step:s1",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BNF"
+      ],
+      [
+       "a:EON"
+      ]
+     ],
+     "reason": "NF is parallel to OE and AB falls on them: the exterior angle BNF equals the interior opposite angle NOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "step:s5",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:EON"
+      ]
+     ],
+     "reason": "N is on OB, so the angle NOE is the angle BOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s59",
+      "step:s60"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BNF"
+      ],
+      [
+       "a:BOE"
+      ]
+     ],
+     "reason": "so the angle BNF equals the angle BOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s61",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BNF"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "step:s5",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EBN"
+      ],
+      [
+       "a:EBO"
+      ]
+     ],
+     "reason": "N is on BO, so the angle OBE is the angle NBE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s5",
+      "given:B",
+      "step:s34",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EBN"
+      ],
+      [
+       "a:FBN"
+      ]
+     ],
+     "reason": "F is on BE, so the angle EBN is the angle FBN",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s26",
+      "step:s63"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBN",
+       "a:EBO"
+      ]
+     ],
+     "reason": "put the angle NBE for OBE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s65",
+      "step:s63"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBN",
+       "a:EBN"
+      ]
+     ],
+     "reason": "and for the other",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s66",
+      "step:s64"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBN",
+       "a:FBN"
+      ]
+     ],
+     "reason": "put the angle FBN for EBN",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s67",
+      "step:s64"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:FBN",
+       "a:FBN"
+      ]
+     ],
+     "reason": "and for the other: twice the angle NBF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "I.32.sum",
+     "inputs": [
+      "step:s34",
+      "step:s46",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BFN",
+       "a:BNF",
+       "a:FBN"
+      ]
+     ],
+     "reason": "the three angles of the triangle NFB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s70",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s69",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BFN",
+       "a:FBN"
+      ]
+     ],
+     "reason": "the angle FNB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s71",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s70"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BFN",
+       "a:FBN"
+      ]
+     ],
+     "reason": "take a right angle from both: the angles NFB, NBF together make a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s72",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s71",
+      "step:s68"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BFN",
+       "a:FBN"
+      ],
+      [
+       "a:FBN",
+       "a:FBN"
+      ]
+     ],
+     "reason": "as twice the angle NBF does",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s73",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s72"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BFN"
+      ],
+      [
+       "a:FBN"
+      ]
+     ],
+     "reason": "take the angle NBF from both: the angles NFB and NBF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s74",
+     "rule": "I.6",
+     "inputs": [
+      "step:s73",
+      "given:B",
+      "step:s46",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BN"
+      ],
+      [
+       "s:FN"
+      ]
+     ],
+     "reason": "so the sides NF and NB opposite them are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s75",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s53",
+      "step:s48",
+      "step:s46",
+      "given:A",
+      "given:B",
+      "step:s52",
+      "step:s1",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOG"
+      ],
+      [
+       "a:EGF"
+      ]
+     ],
+     "reason": "GF is parallel to AB and OE falls on them: the exterior angle EGF equals the interior opposite angle GOB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s76",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s5",
+      "step:s1",
+      "given:B",
+      "step:s52"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:BOG"
+      ]
+     ],
+     "reason": "G is on OE, so the angle GOB is the angle EOB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s77",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s75",
+      "step:s76"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:EGF"
+      ]
+     ],
+     "reason": "so the angle EGF equals the angle EOB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s78",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s77",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EGF"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s79",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s1",
+      "step:s5",
+      "given:B",
+      "step:s52"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BEG"
+      ],
+      [
+       "a:BEO"
+      ]
+     ],
+     "reason": "G is on EO, so the angle OEB is the angle GEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s80",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s5",
+      "step:s52",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BEG"
+      ],
+      [
+       "a:FEG"
+      ]
+     ],
+     "reason": "F is on EB, so the angle BEG is the angle FEG",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s81",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s25",
+      "step:s79"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEG",
+       "a:BEO"
+      ]
+     ],
+     "reason": "put the angle GEB for OEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s82",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s81",
+      "step:s79"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEG",
+       "a:BEG"
+      ]
+     ],
+     "reason": "and for the other",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s83",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s82",
+      "step:s80"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEG",
+       "a:FEG"
+      ]
+     ],
+     "reason": "put the angle FEG for BEG",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s84",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s83",
+      "step:s80"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:FEG",
+       "a:FEG"
+      ]
+     ],
+     "reason": "and for the other: twice the angle GEF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s85",
+     "rule": "I.32.sum",
+     "inputs": [
+      "step:s5",
+      "step:s52",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EFG",
+       "a:EGF",
+       "a:FEG"
+      ]
+     ],
+     "reason": "the three angles of the triangle EGF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s86",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s85",
+      "step:s78"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:EFG",
+       "a:FEG"
+      ]
+     ],
+     "reason": "the angle EGF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s87",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s86"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EFG",
+       "a:FEG"
+      ]
+     ],
+     "reason": "take a right angle from both: the angles GEF, EFG together make a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s88",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s87",
+      "step:s84"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFG",
+       "a:FEG"
+      ],
+      [
+       "a:FEG",
+       "a:FEG"
+      ]
+     ],
+     "reason": "as twice the angle GEF does",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s89",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s88"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFG"
+      ],
+      [
+       "a:FEG"
+      ]
+     ],
+     "reason": "take the angle GEF from both: the angles EFG and GEF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s90",
+     "rule": "I.6",
+     "inputs": [
+      "step:s89",
+      "step:s5",
+      "step:s46",
+      "step:s52"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EG"
+      ],
+      [
+       "s:FG"
+      ]
+     ],
+     "reason": "so the sides GE and GF opposite them are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s91",
+     "rule": "I.47",
+     "inputs": [
+      "step:s78",
+      "step:s5",
+      "step:s46",
+      "step:s52"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EF"
+      ],
+      [
+       "S:EG",
+       "S:FG"
+      ]
+     ],
+     "reason": "EGF is right-angled at G: the square on EF equals the squares on EG, GF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s92",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s90"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EG"
+      ],
+      [
+       "S:FG"
+      ]
+     ],
+     "reason": "GE equals GF, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s93",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s91",
+      "step:s92"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EF"
+      ],
+      [
+       "S:FG",
+       "S:FG"
+      ]
+     ],
+     "reason": "so the square on EF is twice the square on GF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s94",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s58#0"
+     ],
+     "result": [
+      "=",
+      [
+       "S:FG"
+      ],
+      [
+       "S:NO"
+      ]
+     ],
+     "reason": "GF equals ON, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s95",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s93",
+      "step:s94"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EF"
+      ],
+      [
+       "S:FG",
+       "S:NO"
+      ]
+     ],
+     "reason": "put the square on ON for the square on GF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s96",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s95",
+      "step:s94"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EF"
+      ],
+      [
+       "S:NO",
+       "S:NO"
+      ]
+     ],
+     "reason": "and for the other: the square on EF is twice the square on ON",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s97",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s46"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "join AF, so that: AEF is right-angled at E: the square on AF equals the squares on AE, EF",
+     "aux": {
+      "for": "I.47",
+      "at": "s100"
+     }
+    },
+    {
+     "id": "s98",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s5",
+      "given:A",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEB"
+      ],
+      [
+       "a:AEF"
+      ]
+     ],
+     "reason": "F is on EB, so the angle AEF is the angle AEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s99",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s98",
+      "step:s30"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEF"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s100",
+     "rule": "I.47",
+     "inputs": [
+      "step:s99",
+      "given:A",
+      "step:s5",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EF"
+      ],
+      [
+       "S:AF"
+      ]
+     ],
+     "reason": "AEF is right-angled at E: the square on AF equals the squares on AE, EF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s101",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s100",
+      "step:s33"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AF"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:EF"
+      ]
+     ],
+     "reason": "put twice the square on AO for the square on AE",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s102",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s101",
+      "step:s96"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AF"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:NO",
+       "S:NO"
+      ]
+     ],
+     "reason": "and twice the square on ON for the square on EF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s103",
+     "rule": "I.13",
+     "inputs": [
+      "step:s46",
+      "step:s34",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ANF",
+       "a:BNF"
+      ]
+     ],
+     "reason": "FN stands on AB: the angles FNA, FNB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s104",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s103",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ANF"
+      ]
+     ],
+     "reason": "the angle FNB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s105",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s104"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ANF"
+      ]
+     ],
+     "reason": "take a right angle from both: the angle ANF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s106",
+     "rule": "I.47",
+     "inputs": [
+      "step:s105",
+      "given:A",
+      "step:s46",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AF"
+      ],
+      [
+       "S:AN",
+       "S:FN"
+      ]
+     ],
+     "reason": "ANF is right-angled at N: the square on AF equals the squares on AN, NF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s107",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s74"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BN"
+      ],
+      [
+       "S:FN"
+      ]
+     ],
+     "reason": "NF equals NB, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s108",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s106",
+      "step:s107"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AF"
+      ],
+      [
+       "S:AN",
+       "S:BN"
+      ]
+     ],
+     "reason": "put the square on NB for the square on NF",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s109",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s108",
+      "step:s102"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AN",
+       "S:BN"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:NO",
+       "S:NO"
+      ]
+     ],
+     "reason": "so the squares on AN, NB together are twice the squares on AO, ON (II.9)",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s110",
+     "rule": "g.join",
+     "inputs": [
+      "given:Q",
+      "step:s35"
+     ],
+     "result": {
+      "seg": "MQ"
+     },
+     "reason": "join QM"
+    },
+    {
+     "id": "s111",
+     "rule": "I.13",
+     "inputs": [
+      "given:Q",
+      "step:s35",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AMQ",
+       "a:BMQ"
+      ]
+     ],
+     "reason": "QM stands on AB: the angles QMA, QMB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s112",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s111",
+      "step:s35#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BMQ"
+      ]
+     ],
+     "reason": "the angle QMA is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s113",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s112"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BMQ"
+      ]
+     ],
+     "reason": "take a right angle from both: the angle QMB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s114",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "step:s5",
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:EOM"
+      ]
+     ],
+     "reason": "M is on OB, so the angle MOE is the angle BOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s115",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s114",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EOM"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s116",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s113",
+      "step:s115"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BMQ"
+      ],
+      [
+       "a:EOM"
+      ]
+     ],
+     "reason": "the exterior angle BMQ and the interior opposite angle MOE are both right, so they are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s117",
+     "rule": "I.28.ext",
+     "inputs": [
+      "step:s116",
+      "step:s35",
+      "given:Q",
+      "step:s1",
+      "step:s5",
+      "step:s35",
+      "step:s1",
+      "given:B"
+     ],
+     "result": [
+      "par",
+      "EO",
+      "MQ"
+     ],
+     "reason": "AB falls on MQ and OE making the exterior angle BMQ equal to the interior opposite angle MOE: MQ is parallel to OE",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s118",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s35",
+      "given:Q",
+      "step:s5",
+      "given:B"
+     ],
+     "result": "beyond Q, between E and B",
+     "reason": "the straight line MQ meets EB beyond Q, between E and B",
+     "kind": "decision",
+     "options": [
+      "between M and Q, between E and B",
+      "between M and Q, beyond B",
+      "between M and Q, beyond E",
+      "between M and Q, at E",
+      "between M and Q, at B",
+      "beyond Q, between E and B",
+      "beyond Q, beyond B",
+      "beyond Q, beyond E",
+      "beyond Q, at E",
+      "beyond Q, at B",
+      "beyond M, between E and B",
+      "beyond M, beyond B",
+      "beyond M, beyond E",
+      "beyond M, at E",
+      "beyond M, at B",
+      "at M, between E and B",
+      "at M, beyond B",
+      "at M, beyond E",
+      "at Q, between E and B",
+      "at Q, beyond B",
+      "at Q, beyond E"
+     ],
+     "feature": "where the straight line MQ meets the straight line EB: between M and Q, beyond Q, beyond M or at either, and between E and B, beyond either end or at either"
+    },
+    {
+     "id": "s119",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s110",
+      "step:s35",
+      "given:Q"
+     ],
+     "result": {
+      "ray": [
+       "M",
+       "Q"
+      ]
+     },
+     "reason": "produce MQ beyond Q, towards EB, so that: through H draw HX parallel to AB",
+     "aux": {
+      "for": "c.I31.line",
+      "at": "s122"
+     }
+    },
+    {
+     "id": "s120",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s119",
+      "step:s14",
+      "step:s35",
+      "given:Q",
+      "step:s5",
+      "given:B"
+     ],
+     "result": {
+      "pt": "H",
+      "at": [
+       0.584602103,
+       0.616107716
+      ],
+      "on": [
+       {
+        "ray": [
+         "M",
+         "Q"
+        ]
+       },
+       {
+        "seg": "BE"
+       }
+      ]
+     },
+     "reason": "mark H where it meets EB"
+    },
+    {
+     "id": "s121",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s117",
+      "step:s35",
+      "given:Q",
+      "step:s120"
+     ],
+     "result": [
+      "par",
+      "EO",
+      "HM"
+     ],
+     "reason": "H is on MQ, so MH is parallel to OE",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s122",
+     "rule": "c.I31.line",
+     "inputs": [
+      "step:s120",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "X",
+      "at": [
+       1.184602103,
+       0.616107716
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "HX"
+       ]
+      ]
+     },
+     "reason": "through H draw HX parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s123",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s120",
+      "step:s122",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "beyond H, between O and K",
+     "reason": "the straight line HX meets OK beyond H, between O and K",
+     "kind": "decision",
+     "options": [
+      "between H and X, between O and K",
+      "between H and X, beyond K",
+      "between H and X, beyond O",
+      "between H and X, at O",
+      "between H and X, at K",
+      "beyond X, between O and K",
+      "beyond X, beyond K",
+      "beyond X, beyond O",
+      "beyond X, at O",
+      "beyond X, at K",
+      "beyond H, between O and K",
+      "beyond H, beyond K",
+      "beyond H, beyond O",
+      "beyond H, at O",
+      "beyond H, at K",
+      "at H, between O and K",
+      "at H, beyond K",
+      "at H, beyond O",
+      "at X, between O and K",
+      "at X, beyond K",
+      "at X, beyond O"
+     ],
+     "feature": "where the straight line HX meets the straight line OK: between H and X, beyond X, beyond H or at either, and between O and K, beyond either end or at either"
+    },
+    {
+     "id": "s124",
+     "rule": "g.join",
+     "inputs": [
+      "step:s122",
+      "step:s120"
+     ],
+     "result": {
+      "seg": "HX"
+     },
+     "reason": "join XH"
+    },
+    {
+     "id": "s125",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s124",
+      "step:s122",
+      "step:s120"
+     ],
+     "result": {
+      "ray": [
+       "X",
+       "H"
+      ]
+     },
+     "reason": "produce XH beyond H, towards OK, so that: the opposite sides LH and OM of the parallelogram are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s132"
+     }
+    },
+    {
+     "id": "s126",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s125",
+      "step:s3",
+      "step:s120",
+      "step:s122",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       0.454698292,
+       0.616107716
+      ],
+      "on": [
+       {
+        "ray": [
+         "X",
+         "H"
+        ]
+       },
+       {
+        "seg": "KO"
+       }
+      ]
+     },
+     "reason": "mark L where it meets OK"
+    },
+    {
+     "id": "s127",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s122#0",
+      "step:s120",
+      "step:s122",
+      "step:s126"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "HL"
+     ],
+     "reason": "L is on HX, so HL is parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s128",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s127",
+      "given:B",
+      "given:A",
+      "step:s1"
+     ],
+     "result": [
+      "par",
+      "BO",
+      "HL"
+     ],
+     "reason": "O is on AB, so BO is parallel to HL",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s129",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s128",
+      "step:s1",
+      "given:B",
+      "step:s35"
+     ],
+     "result": [
+      "par",
+      "HL",
+      "MO"
+     ],
+     "reason": "M is on OB, so OM is parallel to HL",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s130",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s121",
+      "step:s1",
+      "step:s5",
+      "step:s126"
+     ],
+     "result": [
+      "par",
+      "HM",
+      "LO"
+     ],
+     "reason": "L is on OE, so OL is parallel to MH",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s131",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "step:s1",
+      "step:s126",
+      "step:s120",
+      "step:s35",
+      "step:s130",
+      "step:s129"
+     ],
+     "result": [
+      "pg",
+      "HLOM"
+     ],
+     "reason": "OLHM has its opposite sides parallel: it is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s132",
+     "rule": "I.34",
+     "inputs": [
+      "step:s131"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:HL"
+       ],
+       [
+        "s:MO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:HM"
+       ],
+       [
+        "s:LO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:LHM"
+       ],
+       [
+        "a:LOM"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:HLO"
+       ],
+       [
+        "a:HMO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:HLO"
+       ],
+       [
+        "t:HMO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:HLM"
+       ],
+       [
+        "t:LMO"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides LH and OM of the parallelogram are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s133",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s121",
+      "given:Q",
+      "step:s120",
+      "step:s2",
+      "step:s5",
+      "step:s35",
+      "step:s1",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BMH"
+      ],
+      [
+       "a:EOM"
+      ]
+     ],
+     "reason": "MH is parallel to OE and AB falls on them: the exterior angle BMH equals the interior opposite angle MOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s134",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "step:s5",
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:EOM"
+      ]
+     ],
+     "reason": "M is on OB, so the angle MOE is the angle BOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s135",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s133",
+      "step:s134"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BMH"
+      ],
+      [
+       "a:BOE"
+      ]
+     ],
+     "reason": "so the angle BMH equals the angle BOE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s136",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s135",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BMH"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s137",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "step:s5",
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EBM"
+      ],
+      [
+       "a:EBO"
+      ]
+     ],
+     "reason": "M is on BO, so the angle OBE is the angle MBE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s138",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s5",
+      "given:B",
+      "step:s35",
+      "step:s120"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EBM"
+      ],
+      [
+       "a:HBM"
+      ]
+     ],
+     "reason": "H is on BE, so the angle EBM is the angle HBM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s139",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s26",
+      "step:s137"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBM",
+       "a:EBO"
+      ]
+     ],
+     "reason": "put the angle MBE for OBE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s140",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s139",
+      "step:s137"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBM",
+       "a:EBM"
+      ]
+     ],
+     "reason": "and for the other",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s141",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s140",
+      "step:s138"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBM",
+       "a:HBM"
+      ]
+     ],
+     "reason": "put the angle HBM for EBM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s142",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s141",
+      "step:s138"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:HBM",
+       "a:HBM"
+      ]
+     ],
+     "reason": "and for the other: twice the angle MBH is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s143",
+     "rule": "I.32.sum",
+     "inputs": [
+      "step:s35",
+      "step:s120",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BHM",
+       "a:BMH",
+       "a:HBM"
+      ]
+     ],
+     "reason": "the three angles of the triangle MHB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s144",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s143",
+      "step:s136"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BHM",
+       "a:HBM"
+      ]
+     ],
+     "reason": "the angle HMB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s145",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s144"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BHM",
+       "a:HBM"
+      ]
+     ],
+     "reason": "take a right angle from both: the angles MHB, MBH together make a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s146",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s145",
+      "step:s142"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BHM",
+       "a:HBM"
+      ],
+      [
+       "a:HBM",
+       "a:HBM"
+      ]
+     ],
+     "reason": "as twice the angle MBH does",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s147",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s146"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BHM"
+      ],
+      [
+       "a:HBM"
+      ]
+     ],
+     "reason": "take the angle MBH from both: the angles MHB and MBH are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s148",
+     "rule": "I.6",
+     "inputs": [
+      "step:s147",
+      "given:B",
+      "step:s120",
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BM"
+      ],
+      [
+       "s:HM"
+      ]
+     ],
+     "reason": "so the sides MH and MB opposite them are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s149",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s127",
+      "step:s122",
+      "step:s120",
+      "given:A",
+      "given:B",
+      "step:s126",
+      "step:s1",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOL"
+      ],
+      [
+       "a:ELH"
+      ]
+     ],
+     "reason": "LH is parallel to AB and OE falls on them: the exterior angle ELH equals the interior opposite angle LOB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s150",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s5",
+      "step:s1",
+      "given:B",
+      "step:s126"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:BOL"
+      ]
+     ],
+     "reason": "L is on OE, so the angle LOB is the angle EOB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s151",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s149",
+      "step:s150"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:ELH"
+      ]
+     ],
+     "reason": "so the angle ELH equals the angle EOB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s152",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s151",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ELH"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s153",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s1",
+      "step:s5",
+      "given:B",
+      "step:s126"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BEL"
+      ],
+      [
+       "a:BEO"
+      ]
+     ],
+     "reason": "L is on EO, so the angle OEB is the angle LEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s154",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s5",
+      "step:s126",
+      "step:s120"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BEL"
+      ],
+      [
+       "a:HEL"
+      ]
+     ],
+     "reason": "H is on EB, so the angle BEL is the angle HEL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s155",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s25",
+      "step:s153"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEL",
+       "a:BEO"
+      ]
+     ],
+     "reason": "put the angle LEB for OEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s156",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s155",
+      "step:s153"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEL",
+       "a:BEL"
+      ]
+     ],
+     "reason": "and for the other",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s157",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s156",
+      "step:s154"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEL",
+       "a:HEL"
+      ]
+     ],
+     "reason": "put the angle HEL for BEL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s158",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s157",
+      "step:s154"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:HEL",
+       "a:HEL"
+      ]
+     ],
+     "reason": "and for the other: twice the angle LEH is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s159",
+     "rule": "I.32.sum",
+     "inputs": [
+      "step:s5",
+      "step:s126",
+      "step:s120"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EHL",
+       "a:ELH",
+       "a:HEL"
+      ]
+     ],
+     "reason": "the three angles of the triangle ELH together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s160",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s159",
+      "step:s152"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:EHL",
+       "a:HEL"
+      ]
+     ],
+     "reason": "the angle ELH is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s161",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s160"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EHL",
+       "a:HEL"
+      ]
+     ],
+     "reason": "take a right angle from both: the angles LEH, EHL together make a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s162",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s161",
+      "step:s158"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EHL",
+       "a:HEL"
+      ],
+      [
+       "a:HEL",
+       "a:HEL"
+      ]
+     ],
+     "reason": "as twice the angle LEH does",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s163",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s162"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EHL"
+      ],
+      [
+       "a:HEL"
+      ]
+     ],
+     "reason": "take the angle LEH from both: the angles EHL and LEH are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s164",
+     "rule": "I.6",
+     "inputs": [
+      "step:s163",
+      "step:s5",
+      "step:s120",
+      "step:s126"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EL"
+      ],
+      [
+       "s:HL"
+      ]
+     ],
+     "reason": "so the sides LE and LH opposite them are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s165",
+     "rule": "I.47",
+     "inputs": [
+      "step:s152",
+      "step:s5",
+      "step:s120",
+      "step:s126"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH"
+      ],
+      [
+       "S:EL",
+       "S:HL"
+      ]
+     ],
+     "reason": "ELH is right-angled at L: the square on EH equals the squares on EL, LH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s166",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s164"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EL"
+      ],
+      [
+       "S:HL"
+      ]
+     ],
+     "reason": "LE equals LH, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s167",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s165",
+      "step:s166"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH"
+      ],
+      [
+       "S:HL",
+       "S:HL"
+      ]
+     ],
+     "reason": "so the square on EH is twice the square on LH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s168",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s132#0"
+     ],
+     "result": [
+      "=",
+      [
+       "S:HL"
+      ],
+      [
+       "S:MO"
+      ]
+     ],
+     "reason": "LH equals OM, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s169",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s167",
+      "step:s168"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH"
+      ],
+      [
+       "S:HL",
+       "S:MO"
+      ]
+     ],
+     "reason": "put the square on OM for the square on LH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s170",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s169",
+      "step:s168"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH"
+      ],
+      [
+       "S:MO",
+       "S:MO"
+      ]
+     ],
+     "reason": "and for the other: the square on EH is twice the square on OM",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s171",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s120"
+     ],
+     "result": {
+      "seg": "AH"
+     },
+     "reason": "join AH, so that: AEH is right-angled at E: the square on AH equals the squares on AE, EH",
+     "aux": {
+      "for": "I.47",
+      "at": "s174"
+     }
+    },
+    {
+     "id": "s172",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "step:s5",
+      "given:A",
+      "step:s120"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEB"
+      ],
+      [
+       "a:AEH"
+      ]
+     ],
+     "reason": "H is on EB, so the angle AEH is the angle AEB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s173",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s172",
+      "step:s30"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEH"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s174",
+     "rule": "I.47",
+     "inputs": [
+      "step:s173",
+      "given:A",
+      "step:s5",
+      "step:s120"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EH"
+      ],
+      [
+       "S:AH"
+      ]
+     ],
+     "reason": "AEH is right-angled at E: the square on AH equals the squares on AE, EH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s175",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s174",
+      "step:s33"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AH"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:EH"
+      ]
+     ],
+     "reason": "put twice the square on AO for the square on AE",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s176",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s175",
+      "step:s170"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AH"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:MO",
+       "S:MO"
+      ]
+     ],
+     "reason": "and twice the square on OM for the square on EH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s177",
+     "rule": "I.13",
+     "inputs": [
+      "step:s120",
+      "step:s35",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AMH",
+       "a:BMH"
+      ]
+     ],
+     "reason": "HM stands on AB: the angles HMA, HMB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s178",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s177",
+      "step:s136"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AMH"
+      ]
+     ],
+     "reason": "the angle HMB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s179",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s178"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AMH"
+      ]
+     ],
+     "reason": "take a right angle from both: the angle AMH is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s180",
+     "rule": "I.47",
+     "inputs": [
+      "step:s179",
+      "given:A",
+      "step:s120",
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AH"
+      ],
+      [
+       "S:AM",
+       "S:HM"
+      ]
+     ],
+     "reason": "AMH is right-angled at M: the square on AH equals the squares on AM, MH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s181",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s148"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BM"
+      ],
+      [
+       "S:HM"
+      ]
+     ],
+     "reason": "MH equals MB, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s182",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s180",
+      "step:s181"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AH"
+      ],
+      [
+       "S:AM",
+       "S:BM"
+      ]
+     ],
+     "reason": "put the square on MB for the square on MH",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s183",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s182",
+      "step:s176"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AM",
+       "S:BM"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:MO",
+       "S:MO"
+      ]
+     ],
+     "reason": "so the squares on AM, MB together are twice the squares on AO, OM (II.9)",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s184",
+     "rule": "I.47",
+     "inputs": [
+      "step:s34#0",
+      "given:A",
+      "step:s34",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AN",
+       "S:NP"
+      ],
+      [
+       "S:AP"
+      ]
+     ],
+     "reason": "PNA is right-angled at N: the square on PA equals the squares on PN, NA",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s185",
+     "rule": "I.47",
+     "inputs": [
+      "step:s39",
+      "given:B",
+      "step:s34",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BN",
+       "S:NP"
+      ],
+      [
+       "S:BP"
+      ]
+     ],
+     "reason": "PNB is right-angled at N: the square on PB equals the squares on PN, NB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s186",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "step:s34",
+      "given:P",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ANP"
+      ],
+      [
+       "a:ONP"
+      ]
+     ],
+     "reason": "O is on NA, so the angle ANP is the angle ONP",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s187",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s186",
+      "step:s34#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ONP"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s188",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "OP"
+     },
+     "reason": "join PO, so that: PNO is right-angled at N: the square on PO equals the squares on PN, NO",
+     "aux": {
+      "for": "I.47",
+      "at": "s189"
+     }
+    },
+    {
+     "id": "s189",
+     "rule": "I.47",
+     "inputs": [
+      "step:s187",
+      "step:s34",
+      "step:s1",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "S:NO",
+       "S:NP"
+      ],
+      [
+       "S:OP"
+      ]
+     ],
+     "reason": "PNO is right-angled at N: the square on PO equals the squares on PN, NO",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s190",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s184",
+      "step:s185"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AN",
+       "S:BN",
+       "S:NP",
+       "S:NP"
+      ],
+      [
+       "S:AP",
+       "S:BP"
+      ]
+     ],
+     "reason": "the squares on PA, PB together equal twice the square on PN with the squares on AN, NB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s191",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s190",
+      "step:s109"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO",
+       "S:AO",
+       "S:NO",
+       "S:NO",
+       "S:NP",
+       "S:NP"
+      ],
+      [
+       "S:AP",
+       "S:BP"
+      ]
+     ],
+     "reason": "put twice the squares on AO, ON for the squares on AN, NB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s192",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s189"
+     ],
+     "result": [
+      "=",
+      [
+       "S:NO",
+       "S:NO",
+       "S:NP",
+       "S:NP"
+      ],
+      [
+       "S:OP",
+       "S:OP"
+      ]
+     ],
+     "reason": "doubles of equals: twice the square on PO is twice the squares on PN, NO",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s193",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s191",
+      "step:s192"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO",
+       "S:AO",
+       "S:OP",
+       "S:OP"
+      ],
+      [
+       "S:AP",
+       "S:BP"
+      ]
+     ],
+     "reason": "so the squares on PA, PB together are twice the squares on AO, OP",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s194",
+     "rule": "I.47",
+     "inputs": [
+      "step:s35#0",
+      "given:A",
+      "step:s35",
+      "given:Q"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AM",
+       "S:MQ"
+      ],
+      [
+       "S:AQ"
+      ]
+     ],
+     "reason": "QMA is right-angled at M: the square on QA equals the squares on QM, MA",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s195",
+     "rule": "I.47",
+     "inputs": [
+      "step:s113",
+      "given:B",
+      "step:s35",
+      "given:Q"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BM",
+       "S:MQ"
+      ],
+      [
+       "S:BQ"
+      ]
+     ],
+     "reason": "QMB is right-angled at M: the square on QB equals the squares on QM, MB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s196",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "step:s35",
+      "given:Q",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AMQ"
+      ],
+      [
+       "a:OMQ"
+      ]
+     ],
+     "reason": "O is on MA, so the angle AMQ is the angle OMQ",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s197",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s196",
+      "step:s35#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:OMQ"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s198",
+     "rule": "g.join",
+     "inputs": [
+      "given:Q",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "OQ"
+     },
+     "reason": "join QO, so that: QMO is right-angled at M: the square on QO equals the squares on QM, MO",
+     "aux": {
+      "for": "I.47",
+      "at": "s199"
+     }
+    },
+    {
+     "id": "s199",
+     "rule": "I.47",
+     "inputs": [
+      "step:s197",
+      "step:s35",
+      "step:s1",
+      "given:Q"
+     ],
+     "result": [
+      "=",
+      [
+       "S:MO",
+       "S:MQ"
+      ],
+      [
+       "S:OQ"
+      ]
+     ],
+     "reason": "QMO is right-angled at M: the square on QO equals the squares on QM, MO",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s200",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s194",
+      "step:s195"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AM",
+       "S:BM",
+       "S:MQ",
+       "S:MQ"
+      ],
+      [
+       "S:AQ",
+       "S:BQ"
+      ]
+     ],
+     "reason": "the squares on QA, QB together equal twice the square on QM with the squares on AM, MB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s201",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s200",
+      "step:s183"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO",
+       "S:AO",
+       "S:MO",
+       "S:MO",
+       "S:MQ",
+       "S:MQ"
+      ],
+      [
+       "S:AQ",
+       "S:BQ"
+      ]
+     ],
+     "reason": "put twice the squares on AO, OM for the squares on AM, MB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s202",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s199"
+     ],
+     "result": [
+      "=",
+      [
+       "S:MO",
+       "S:MO",
+       "S:MQ",
+       "S:MQ"
+      ],
+      [
+       "S:OQ",
+       "S:OQ"
+      ]
+     ],
+     "reason": "doubles of equals: twice the square on QO is twice the squares on QM, MO",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s203",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s201",
+      "step:s202"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO",
+       "S:AO",
+       "S:OQ",
+       "S:OQ"
+      ],
+      [
+       "S:AQ",
+       "S:BQ"
+      ]
+     ],
+     "reason": "so the squares on QA, QB together are twice the squares on AO, OQ",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s204",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s193",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO",
+       "S:AO",
+       "S:OP",
+       "S:OP"
+      ],
+      [
+       "S:AQ",
+       "S:BQ"
+      ]
+     ],
+     "reason": "the squares on PA, PB together equal the squares on QA, QB: so twice the squares on AO, OP equal the squares on QA, QB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s205",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s204",
+      "step:s203"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO",
+       "S:AO",
+       "S:OP",
+       "S:OP"
+      ],
+      [
+       "S:AO",
+       "S:AO",
+       "S:OQ",
+       "S:OQ"
+      ]
+     ],
+     "reason": "which are twice the squares on AO, OQ",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s206",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s205"
+     ],
+     "result": [
+      "=",
+      [
+       "S:OP",
+       "S:OP"
+      ],
+      [
+       "S:OQ",
+       "S:OQ"
+      ]
+     ],
+     "reason": "take twice the square on AO from both: twice the square on OP equals twice the square on OQ",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s207",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s206"
+     ],
+     "result": [
+      "=",
+      [
+       "S:OP"
+      ],
+      [
+       "S:OQ"
+      ]
+     ],
+     "reason": "halves of equals are equal: the square on OP equals the square on OQ",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s208",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "step:s207"
+     ],
+     "result": [
+      "=",
+      [
+       "s:OP"
+      ],
+      [
+       "s:OQ"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

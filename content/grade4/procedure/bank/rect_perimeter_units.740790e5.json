@@ -1,0 +1,279 @@
+{
+ "id": "rect_perimeter_units.740790e5",
+ "family": "rect_perimeter_units",
+ "givens": {
+  "l": 5,
+  "w": 4,
+  "unit": "inches",
+  "story": [
+   {
+    "text": "A rectangle is 5 inches long and 4 inches wide. What is its perimeter, and in what unit?",
+    "asks": [
+     {
+      "situation": "perimeter",
+      "q": [
+       5,
+       4,
+       5,
+       4
+      ]
+     }
+    ],
+    "unit": "inches"
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      5,
+      4,
+      5,
+      4
+     ],
+     "reason": "a rectangle has two sides of 5 and two of 4"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      5,
+      4,
+      5,
+      4
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 9,
+     "reason": "5 + 4"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s2#2"
+     ],
+     "result": 14,
+     "reason": "9 + 5"
+    },
+    {
+     "id": "s5",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s4",
+      "step:s2#3"
+     ],
+     "result": 18,
+     "reason": "14 + 4"
+    },
+    {
+     "id": "s6",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "inches",
+     "reason": "the sides are in inches, so the distance around is in inches"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      18,
+      "inches"
+     ],
+     "reason": "the perimeter and its unit"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double each side and add",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      5,
+      4,
+      5,
+      4
+     ],
+     "reason": "a rectangle has two sides of 5 and two of 4"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      5,
+      4,
+      5,
+      4
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "5 + 5"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 18,
+     "reason": "10 + 8"
+    },
+    {
+     "id": "s6",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "inches",
+     "reason": "the sides are in inches, so the distance around is in inches"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      18,
+      "inches"
+     ],
+     "reason": "the perimeter and its unit"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double a length plus a width",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      5,
+      4,
+      5,
+      4
+     ],
+     "reason": "a rectangle has two sides of 5 and two of 4"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      5,
+      4,
+      5,
+      4
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 9,
+     "reason": "5 + 4"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s3"
+     ],
+     "result": 18,
+     "reason": "9 + 9"
+    },
+    {
+     "id": "s5",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "inches",
+     "reason": "the sides are in inches, so the distance around is in inches"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      18,
+      "inches"
+     ],
+     "reason": "the perimeter and its unit"
+    }
+   ]
+  }
+ ]
+}

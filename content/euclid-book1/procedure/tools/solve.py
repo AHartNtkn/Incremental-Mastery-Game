@@ -1495,7 +1495,7 @@ def _right_transfer(t, R, F, Y0, Z0, Y, Z, fact):
 
 class RectParts:
     """What the hypothesis of a rectangle gives, put on the trace when first needed.
-    Two readings (DOMAIN.md, Editions): "right-angled parallelogram" (Book II
+    Two readings (DOMAIN.md, Readings): "right-angled parallelogram" (Book II
     Def. 1: a parallelogram with the angle DAB right; the other right angles by
     I.29) and the oblong (Book I Def.: all four angles right; the parallels by
     I.28)."""

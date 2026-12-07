@@ -1,0 +1,410 @@
+{
+ "id": "mixed_sum_test.d17f4ccb",
+ "family": "mixed_sum_test",
+ "givens": {
+  "wholes": 0,
+  "nums": [
+   6,
+   6,
+   1,
+   1,
+   1,
+   1
+  ],
+  "d": 6,
+  "t_w": 2,
+  "t_n": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "6/6 is 6 parts of size 1/6",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "6/6 is 6 parts of size 1/6"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#2",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#3",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#4",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#5",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:t_n",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/6 is 4 parts of size 1/6"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.as_whole",
+     "inputs": [
+      "step:s2",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "6/6 is 1 whole"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.as_whole",
+     "inputs": [
+      "step:s3",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "6/6 is 1 whole"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "1 + 1"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "1 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "2 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "3 + 1"
+    },
+    {
+     "id": "s15",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s14",
+      "given:d"
+     ],
+     "result": "keep the fraction",
+     "reason": "4 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s16",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s11",
+      "given:t_w"
+     ],
+     "result": true,
+     "reason": "2 wholes and 2 wholes",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s14",
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "4 parts over and 4 parts over"
+    },
+    {
+     "id": "s18",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": true,
+     "reason": "equal when both the wholes and the parts over match"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "6/6 is 6 parts of size 1/6",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "6/6 is 6 parts of size 1/6"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#2",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#3",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#4",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#5",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/6 is 1 part of size 1/6"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:t_n",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/6 is 4 parts of size 1/6"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s10",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s9",
+      "step:s4"
+     ],
+     "result": 13,
+     "reason": "12 + 1"
+    },
+    {
+     "id": "s11",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s10",
+      "step:s5"
+     ],
+     "result": 14,
+     "reason": "13 + 1"
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "step:s6"
+     ],
+     "result": 15,
+     "reason": "14 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s12",
+      "step:s7"
+     ],
+     "result": 16,
+     "reason": "15 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "a whole is 6/6"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:t_w",
+      "step:s14"
+     ],
+     "result": 12,
+     "reason": "2 × 6"
+    },
+    {
+     "id": "s16",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s15",
+      "step:s8"
+     ],
+     "result": 16,
+     "reason": "12 + 4"
+    },
+    {
+     "id": "s17",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s13",
+      "step:s16"
+     ],
+     "result": true,
+     "reason": "16 parts and 16 parts"
+    }
+   ]
+  }
+ ]
+}

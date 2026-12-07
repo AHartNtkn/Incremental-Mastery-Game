@@ -1,0 +1,106 @@
+{
+ "id": "digit_ratio_test.53f952e5",
+ "family": "digit_ratio_test",
+ "givens": {
+  "a": 9176,
+  "b": 3724,
+  "digit": 7,
+  "ratio": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      6,
+      7,
+      1,
+      9
+     ],
+     "reason": "write the first number, 9,176, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 1,
+     "reason": "find the 7 in the first number: it is in the tens"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 70,
+     "reason": "a 7 in the tens is worth 70"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      4,
+      2,
+      7,
+      3
+     ],
+     "reason": "write the second number, 3,724, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:digit"
+     ],
+     "result": 2,
+     "reason": "find the 7 in the second number: it is in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4#2",
+      "step:s5"
+     ],
+     "result": 700,
+     "reason": "a 7 in the hundreds is worth 700"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "700 is 10 times 70: each place is ten times the one to its right"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:ratio"
+     ],
+     "result": true,
+     "reason": "it is 10 times; the statement says 10 times"
+    }
+   ]
+  }
+ ]
+}

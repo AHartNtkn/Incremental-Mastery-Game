@@ -1,0 +1,225 @@
+{
+ "id": "angle_sum.010fa211",
+ "family": "angle_sum",
+ "givens": {
+  "parts": [
+   65,
+   49,
+   28
+  ],
+  "story": [
+   {
+    "text": "An angle is made of parts that measure 65°, 49° and 28°. How many degrees is the whole angle?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       65,
+       49,
+       28
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      65,
+      49,
+      28
+     ],
+     "reason": "65 and 49 and 28 are put together: the total is their sum"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      5,
+      6
+     ],
+     "reason": "write one of the parts, 65, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      9,
+      4
+     ],
+     "reason": "write one of the parts, 49, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": [
+      8,
+      2
+     ],
+     "reason": "write one of the parts, 28, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 5 + 9"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "step:s4#0"
+     ],
+     "result": 22,
+     "reason": "and the next ones digit: 14 + 8"
+    },
+    {
+     "id": "s7",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "carry",
+     "reason": "22 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the ones",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "the 2 tens of 22 go to the tens as 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 6 + 4"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s10",
+      "step:s4#1"
+     ],
+     "result": 12,
+     "reason": "and the next tens digit: 10 + 2"
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 14,
+     "reason": "and the 2 carried into the tens: 12 + 2"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the tens",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the hundreds as 1"
+    },
+    {
+     "id": "s16",
+     "rule": "copy",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s14",
+      "step:s8"
+     ],
+     "result": 142,
+     "reason": "read the sum off the chart: 142"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "id": "equations_mul_div.fba311f4",
+ "family": "equations_mul_div",
+ "givens": {
+  "a": 6,
+  "b": 12,
+  "c": 4,
+  "letter": "c",
+  "story": [
+   {
+    "text": "Sam buys 6 packs with 12 cards in each,",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       6,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and shares all the cards equally among 4 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       72,
+       4
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      6,
+      12
+     ],
+     "reason": "equal groups, 6 and 12, and the total is wanted: it is the product of the two"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#1"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 60,
+     "reason": "1 ten × 6 = 6 tens, which is 60"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 12,
+     "reason": "2 × 6 = 12"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the first of the partial products, 60, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the second of the partial products, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s7#0",
+      "step:s6#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "result": 7,
+     "reason": "add the tens digits: 6 + 1"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": 72,
+     "reason": "read the sum off the chart: 72",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "eq.write_product",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s11"
+     ],
+     "result": "6 × 12 = 72",
+     "reason": "write the first equation, with the number of cards found"
+    },
+    {
+     "id": "s13",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s11"
+     ],
+     "result": [
+      72,
+      4
+     ],
+     "reason": "72 shared equally among 4: one share times 4 makes 72, so the share is the missing factor"
+    },
+    {
+     "id": "s14",
+     "rule": "eq.write_quotient",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1",
+      "given:letter"
+     ],
+     "result": "72 ÷ 4 = c",
+     "reason": "write the equation, with the letter c for each friend's cards"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": [
+      "6 × 12 = 72",
+      "72 ÷ 4 = c"
+     ],
+     "reason": "the two equations"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "id": "digit_ratio.5e246eba",
+ "family": "digit_ratio",
+ "givens": {
+  "a": 3451,
+  "b": 3526,
+  "digit": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      1,
+      5,
+      4,
+      3
+     ],
+     "reason": "write the first number, 3,451, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 1,
+     "reason": "find the 5 in the first number: it is in the tens"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 50,
+     "reason": "a 5 in the tens is worth 50"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      6,
+      2,
+      5,
+      3
+     ],
+     "reason": "write the second number, 3,526, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:digit"
+     ],
+     "result": 2,
+     "reason": "find the 5 in the second number: it is in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4#2",
+      "step:s5"
+     ],
+     "result": 500,
+     "reason": "a 5 in the hundreds is worth 500"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "500 is 10 times 50: each place is ten times the one to its right"
+    }
+   ]
+  }
+ ]
+}

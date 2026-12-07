@@ -4,25 +4,25 @@
  "item": null,
  "anchor_of": "ax.trans_unequal",
  "written_anchor": "pick:>:s:ax.trans_unequal",
- "taken_from": "hulme1882_154",
+ "taken_from": "circle_in_a_triangle",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:VX"
+    "s:FY"
    ],
    [
-    "s:NX"
+    "s:FH"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:MX"
+    "s:FG"
    ],
    [
-    "s:NX"
+    "s:FH"
    ]
   ]
  },
@@ -40,24 +40,23 @@
      "result": [
       ">",
       [
-       "s:VX"
+       "s:FY"
       ],
       [
-       "s:MX"
+       "s:FG"
       ]
      ],
-     "reason": "and XN equals XM, the radius: so XV is greater than XM",
+     "reason": "and FH equals FG, the radius: so FY is greater than FG",
      "pick": {
       "goal": ">:s",
       "menu": [
+       "I.19",
        "I.20",
        "I.21",
        "ax.add_unequal",
        "ax.subst",
-       "ax.subtract_unequal",
        "ax.trans_unequal",
        "ax.whole_part_seg",
-       "ax.whole_part_sum",
        "def.circle"
       ]
      }

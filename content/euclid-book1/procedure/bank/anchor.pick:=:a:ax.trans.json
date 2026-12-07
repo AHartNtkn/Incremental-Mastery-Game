@@ -4,27 +4,29 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:a:ax.trans",
- "taken_from": "cop1888_3b_bisectors",
+ "taken_from": "bisector_bisects_reentrant",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:ABE",
-    "a:ABF"
+    "R",
+    "R"
    ],
    [
-    "a:EBF"
+    "a:BAD",
+    "a:BAE"
    ]
   ],
   "h2": [
    "=",
    [
+    "R",
     "R"
    ],
    [
-    "a:ABE",
-    "a:ABF"
+    "a:CAD",
+    "a:CAE"
    ]
   ]
  },
@@ -42,13 +44,15 @@
      "result": [
       "=",
       [
-       "R"
+       "a:BAD",
+       "a:BAE"
       ],
       [
-       "a:EBF"
+       "a:CAD",
+       "a:CAE"
       ]
      ],
-     "reason": "so the angle EBF is a right angle",
+     "reason": "both equal two right angles",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -59,9 +63,7 @@
        "ax.add",
        "ax.common",
        "ax.doubles",
-       "ax.halves",
        "ax.subst",
-       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",

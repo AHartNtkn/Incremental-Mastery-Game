@@ -4,40 +4,62 @@
  "item": null,
  "anchor_of": "I.37",
  "written_anchor": "I.37",
- "taken_from": "sa1878_10",
+ "taken_from": "isosceles_equal_to_triangle",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AB",
-   "CD"
+   "AF",
+   "BC"
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.27625,
-    0.31625
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.77625,
-    0.31625
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.32625,
-    0.66625
+    0.15,
+    0.2
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.62625,
-    0.66625
+    0.85,
+    0.3
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.8
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.419,
+    0.817
+   ],
+   "on": [
+    {
+     "seg": "DK"
+    },
+    {
+     "seg": "AF"
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    1.0,
+    0.9
+   ],
+   "facts": [
+    [
+     "par",
+     "AF",
+     "BC"
+    ]
    ]
   },
   "d1": {
@@ -47,32 +69,46 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "CD"
-  },
-  "d4": {
-   "seg": "AD"
-  },
-  "d5": {
    "seg": "AC"
   },
-  "d6": {
-   "seg": "BD"
+  "d4": {
+   "seg": "AF"
   },
-  "O": {
-   "pt": "O",
+  "d5": {
+   "seg": "BE"
+  },
+  "d6": {
+   "seg": "CE"
+  },
+  "D": {
+   "pt": "D",
    "at": [
-    0.495,
-    0.535
+    0.5,
+    0.25
    ]
   },
   "l1": [
    "line",
-   "AOC"
+   "BDC"
   ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.4,
+    0.95
+   ]
+  },
   "l2": [
    "line",
-   "BOD"
-  ]
+   "DEK"
+  ],
+  "l3": [
+   "line",
+   "AEF"
+  ],
+  "d7": {
+   "seg": "DK"
+  }
  },
  "traces": [
   {
@@ -83,10 +119,11 @@
      "rule": "I.37",
      "inputs": [
       "given:h1",
-      "given:A",
       "given:B",
-      "given:D",
-      "given:C"
+      "given:C",
+      "given:A",
+      "given:E",
+      "given:F"
      ],
      "result": [
       "=",
@@ -94,10 +131,10 @@
        "t:ABC"
       ],
       [
-       "t:ABD"
+       "t:BCE"
       ]
      ],
-     "reason": "the triangles ABD and ABC are on the same base AB and between the same parallels AB and DC: they are equal"
+     "reason": "the triangles ABC and EBC are on the same base BC and between the same parallels BC and AF: they are equal"
     }
    ]
   }

@@ -1,0 +1,59 @@
+{
+ "id": "to_improper.b0e2978b",
+ "family": "to_improper",
+ "givens": {
+  "w": 3,
+  "n": 1,
+  "d": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "a whole is 4/4"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w",
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "3 × 4"
+    },
+    {
+     "id": "s3",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s2",
+      "given:n"
+     ],
+     "result": 13,
+     "reason": "12 + 1"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:d"
+     ],
+     "result": [
+      13,
+      4
+     ],
+     "reason": "13 parts of size 1/4 is 13/4"
+    }
+   ]
+  }
+ ]
+}

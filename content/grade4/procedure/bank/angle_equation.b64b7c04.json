@@ -1,0 +1,56 @@
+{
+ "id": "angle_equation.b64b7c04",
+ "family": "angle_equation",
+ "givens": {
+  "whole": 135,
+  "known": [
+   48
+  ],
+  "letter": "x",
+  "story": [
+   {
+    "text": "An angle of 135° is made of two angles, and one of them measures 48°. Write an equation with the letter x for the measure of the other angle.",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       135,
+       48
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      135,
+      48
+     ],
+     "reason": "135 in all, and 48 of it known: the rest is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.write_difference",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "135 − 48 = x",
+     "reason": "write the equation, with the letter x for the unknown angle"
+    }
+   ]
+  }
+ ]
+}

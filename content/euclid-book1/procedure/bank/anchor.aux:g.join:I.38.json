@@ -4,76 +4,87 @@
  "item": null,
  "anchor_of": "g.join",
  "written_anchor": "aux:g.join:I.38",
- "taken_from": "hulme1882_300b",
+ "taken_from": "quadrilateral_half_the_triangle",
  "params": {},
  "givens": {
-  "Q": {
-   "pt": "Q",
+  "D": {
+   "pt": "D",
    "at": [
-    0.9,
+    0.455,
+    0.35
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.35,
+    0.575
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.455,
     0.8
    ]
   },
-  "X": {
-   "pt": "X",
+  "B": {
+   "pt": "B",
    "at": [
-    0.483333333333,
-    0.991666666667
+    0.245,
+    0.35
    ]
   },
   "h1": [
-   "pg",
-   "MPYX"
-  ],
-  "M": {
-   "pt": "M",
-   "at": [
-    0.6,
-    0.8
-   ]
-  },
-  "P": {
-   "pt": "P",
-   "at": [
-    0.3,
-    0.8
-   ]
-  },
-  "Y": {
-   "pt": "Y",
-   "at": [
-    0.183333333333,
-    0.991666666667
-   ]
-  },
-  "h2": [
    "=",
    [
-    "s:MP"
+    "s:AE"
    ],
    [
-    "s:MQ"
+    "s:BE"
    ]
   ],
   "d1": {
-   "seg": "PQ"
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.845,
+    0.35
+   ]
   },
   "d2": {
-   "seg": "MX"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "XY"
+   "seg": "AC"
   },
   "d4": {
-   "seg": "PY"
-  },
-  "d5": {
-   "seg": "PX"
+   "seg": "AD"
   },
   "l1": [
    "line",
-   "PMQ"
-  ]
+   "BDC"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.65,
+    0.575
+   ]
+  },
+  "l3": [
+   "line",
+   "AFC"
+  ],
+  "d5": {
+   "seg": "DF"
+  }
  },
  "traces": [
   {
@@ -83,55 +94,78 @@
      "id": "s1",
      "rule": "g.join",
      "inputs": [
-      "given:Q",
-      "given:X"
+      "given:D",
+      "given:E"
      ],
      "result": {
-      "seg": "QX"
+      "seg": "DE"
      },
-     "reason": "join QX, so that: the triangles PMX and MQX are on the equal bases PM and MQ in one straight line and between the same parallels: they are equal",
+     "reason": "join DE, so that: AE equals EB, on one straight line, and D is on the parallel to AB: the triangles AED and EBD are equal",
      "aux": {
       "for": "I.38",
-      "at": "s10"
+      "at": "s7"
      }
     },
     {
      "id": "s2",
-     "rule": "def.parallelogram",
+     "rule": "c.I31.line",
      "inputs": [
-      "given:h1"
+      "given:D",
+      "given:A",
+      "given:B"
      ],
-     "result": [
-      "par",
-      "MP",
-      "XY"
-     ],
-     "reason": "the opposite sides PM and XY of the parallelogram are parallel"
+     "result": {
+      "pt": "K",
+      "at": [
+       0.245,
+       -0.1
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "DK"
+       ]
+      ]
+     },
+     "reason": "through D draw a straight line parallel to AB, so that AED and EBD lie between the same parallels"
     },
     {
      "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "draw the parallel DK"
+    },
+    {
+     "id": "s4",
      "rule": "I.38",
      "inputs": [
-      "given:h2",
-      "step:s2",
-      "given:P",
-      "given:M",
-      "given:M",
-      "given:Q",
-      "given:X",
-      "given:X",
-      "given:Y"
+      "given:h1",
+      "step:s2#0",
+      "given:A",
+      "given:E",
+      "given:E",
+      "given:B",
+      "given:D",
+      "given:D",
+      "step:s2"
      ],
      "result": [
       "=",
       [
-       "t:MPX"
+       "t:ADE"
       ],
       [
-       "t:MQX"
+       "t:BDE"
       ]
      ],
-     "reason": "the triangles PMX and MQX are on the equal bases PM and MQ in one straight line and between the same parallels: they are equal"
+     "reason": "AE equals EB, on one straight line, and D is on the parallel to AB: the triangles AED and EBD are equal"
     }
    ]
   }

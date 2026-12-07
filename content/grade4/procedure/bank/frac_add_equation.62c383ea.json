@@ -1,0 +1,109 @@
+{
+ "id": "frac_add_equation.62c383ea",
+ "family": "frac_add_equation",
+ "givens": {
+  "nums": [
+   3,
+   2
+  ],
+  "d": 7,
+  "story": [
+   {
+    "text": "A recipe uses 3/7 cup of milk and 2/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       3,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sevenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/7 is 3 parts of size 1/7",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/7 is 2 parts of size 1/7"
+    },
+    {
+     "id": "s4",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      3,
+      2
+     ],
+     "reason": "3 and 2 are put together: the total is their sum (3/7 + 2/7)"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": 5,
+     "reason": "3 + 2"
+    },
+    {
+     "id": "s6",
+     "rule": "eq.write_frac_sum",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1",
+      "step:s5",
+      "given:d"
+     ],
+     "result": "3/7 + 2/7 = 5/7",
+     "reason": "same-size parts: 3/7 + 2/7 = 5/7"
+    }
+   ]
+  }
+ ]
+}

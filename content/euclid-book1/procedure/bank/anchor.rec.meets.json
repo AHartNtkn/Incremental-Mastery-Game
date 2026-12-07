@@ -4,61 +4,80 @@
  "item": null,
  "anchor_of": "rec.meets",
  "written_anchor": "rec.meets",
- "taken_from": "bom1879_matric_8",
+ "taken_from": "circle_about_a_triangle",
  "params": {},
  "givens": {
-  "B": {
-   "pt": "B",
-   "at": [
-    0.31,
-    0.39
-   ]
-  },
   "D": {
    "pt": "D",
    "at": [
-    0.626943542336,
-    0.583253178425
+    0.395,
+    0.555
    ],
    "facts": [
     [
      "=",
      [
-      "a:ABD"
+      "s:AD"
      ],
      [
-      "a:CBD"
+      "s:BD"
      ]
     ]
    ]
   },
-  "C": {
-   "pt": "C",
+  "K": {
+   "pt": "K",
    "at": [
-    0.71,
-    0.39
+    0.725,
+    0.385
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ADK"
+     ]
+    ]
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.380915642441,
-    0.561765787076
+    0.595,
+    0.555
    ],
    "facts": [
     [
      "=",
      [
-      "a:ACE"
+      "s:AE"
      ],
      [
-      "a:BCE"
+      "s:CE"
      ]
     ]
    ]
   },
-  "d1": {
-   "seg": "BC"
+  "L": {
+   "pt": "L",
+   "at": [
+    0.925,
+    0.785
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEL"
+     ]
+    ]
+   ]
   }
  },
  "traces": [
@@ -69,38 +88,38 @@
      "id": "s1",
      "rule": "rec.meets",
      "inputs": [
-      "given:B",
       "given:D",
-      "given:C",
-      "given:E"
+      "given:K",
+      "given:E",
+      "given:L"
      ],
-     "result": "between B and D, between C and E",
-     "reason": "the straight line BD meets CE between B and D, between C and E",
+     "result": "between D and K, beyond E",
+     "reason": "the straight line DK meets EL between D and K, beyond E",
      "kind": "decision",
      "options": [
-      "between B and D, between C and E",
-      "between B and D, beyond E",
-      "between B and D, beyond C",
-      "between B and D, at C",
-      "between B and D, at E",
-      "beyond D, between C and E",
+      "between D and K, between E and L",
+      "between D and K, beyond L",
+      "between D and K, beyond E",
+      "between D and K, at E",
+      "between D and K, at L",
+      "beyond K, between E and L",
+      "beyond K, beyond L",
+      "beyond K, beyond E",
+      "beyond K, at E",
+      "beyond K, at L",
+      "beyond D, between E and L",
+      "beyond D, beyond L",
       "beyond D, beyond E",
-      "beyond D, beyond C",
-      "beyond D, at C",
       "beyond D, at E",
-      "beyond B, between C and E",
-      "beyond B, beyond E",
-      "beyond B, beyond C",
-      "beyond B, at C",
-      "beyond B, at E",
-      "at B, between C and E",
-      "at B, beyond E",
-      "at B, beyond C",
-      "at D, between C and E",
+      "beyond D, at L",
+      "at D, between E and L",
+      "at D, beyond L",
       "at D, beyond E",
-      "at D, beyond C"
+      "at K, between E and L",
+      "at K, beyond L",
+      "at K, beyond E"
      ],
-     "feature": "where the straight line BD meets the straight line CE: between B and D, beyond D, beyond B or at either, and between C and E, beyond either end or at either"
+     "feature": "where the straight line DK meets the straight line EL: between D and K, beyond K, beyond D or at either, and between E and L, beyond either end or at either"
     }
    ]
   }

@@ -1,64 +1,31 @@
-# 4th-grade domain: where the sample problems come from
+# 4th-grade domain: what the skill side reads
 
-2026-11-25. The first input of the 4th-grade restart (the earlier DAG was
-deleted to start over). It applies
-[note 39](../../docs/theory/39-sampling-the-domain.md) (rules
-S1–S5) to the prototype's content decision of 2026-11-24 ("4th-grade math"). The bank itself (procedure P step 1) is
-pending. Translation of its sampled families follows the
-[resolution of problem 38](../../docs/theory/archive/38-hands-on-task-answer.md).
+D is grade 4 mathematics in the part the demo covers: asked "Should the
+grade 4 demo cover all of grade 4 math?", the project lead chose "Keep the
+current part" (12-02 16:58): "The grade 4 choice comes from me feeling its
+adequate in size. If this was intended for real release, I would have
+picked the other option." The sample stage (`procedure/tasks.md` row 1)
+samples D and writes all of it that the skill side reads into
+`procedure/domain/statements.json`; its sources, scope and calls are its
+own record (`procedure/domain/README.md` and `LOG.md` there), which the
+skill side never opens (`procedure/tasks.md` row 2).
 
-## Sources (S1, S2)
+## What `statements.json` holds
 
-Two state end-of-grade tests that publish, every year, released items and
-a table of every operational item with its standard. Both are aligned to
-frameworks built on the Common Core grade-4 standards, so their tags use
-the same numbering.
+One entry per sampled problem: `id` (its family and a digest of its
+givens), `family`, `givens` (the problem's numbers and the other inputs
+its family declares) and `weight` (the item parts that pose it, an item of
+several parts sharing its one part among them, note 39 S4). The weights
+are D's frequencies. Nothing in an entry, its id or the order of the file
+says where a problem was found.
 
-| Source | Administrations | What each year gives | Licence |
-|---|---|---|---|
-| Massachusetts MCAS, grade 4 mathematics ([releases](https://www.doe.mass.edu/mcas/release.html)) | 2018, 2019, 2021–2026 (Massachusetts Curriculum Framework, 2017; no test in 2020). 2018 and 2019 are read from Rhode Island's release of the same form (RICAS), since Massachusetts no longer posts them | All 40 operational items: reporting category, standard, item type, one-line description; about half released in full with answer keys | "Permission is hereby granted to copy for non-commercial educational purposes" (from each release document) |
-| New York State Testing Program, grade 4 mathematics ([releases](https://www.nysedregents.org/ei/ei-math.html)) | 2023–2026 (Next Generation Learning Standards, first tested in 2023) | Released items (about 28 to 38 a year) with a map: type, key, credits, standard, and the share of students who answered correctly | Copyright NYSED; no general reproduction grant found |
+## The families (S4, S5)
 
-Considered and not used as the sample:
-
-- *Curricula and textbooks* (open ones included): practice material, so a
-  biased estimator of the target (S1). They can still be read for nothing:
-  traces are written in P step 2, not taken from a book.
-- *NAEP grade 4*: not used. The demo's scope is the part already built
-  (the project lead, 12-02 16:58), so no further instrument is sampled for it.
-- *Smarter Balanced*: publishes sample and practice items, not operational
-  forms with a full item table.
-
-Because of the licences, the repository stores no item text from either
-source: each item is a row with its reference, and each in-scope item a
-family written in our own words (S4).
-
-## Scope (S3)
-
-The goal is the grade 4 demo as built: asked "Should the grade 4 demo cover
-all of grade 4 math?", the project lead chose "Keep the current part" (12-02 16:58):
-"The grade 4 choice comes from me feeling its adequate in size. If this
-was intended for real release, I would have picked the other option."
-So D is the 360 rows of `procedure/domain/items.csv` with `in_scope = yes`;
-the other 129 rows stay out by his choice of goal, not by their tags. No
-standard or tag decides an item's scope (note 39 S3, design A6); the
-`standard` column is the source's record and nothing reads it.
-
-S2 pools every administration under the current specifications: eight
-MCAS forms and four New York releases, 442 items (489 rows once
-constructed-response parts are split). LOG item 88 records how the
-2018–2023 forms were added.
-
-## What the bank will store (S4, S5)
-
-`content/grade4/procedure/domain/` (when P step 1 runs), in the layout
-`procedure/check.py` checks (see `procedure/README.md`): `sources.csv` (one
-row per source and year), `items.csv` (source, year, item number, standard,
-type, `in_scope`, key, publisher's percent correct where given, `family`)
-and `families.json` (each family's id, givens, requested result and checker, in our own
-words), with
-`families.md` as its prose companion. Answer options and other scoring
-formats are recorded on the item row only (S5); the family is the problem.
+`procedure/families.json` holds each family's id, givens, requested result
+and checker, in our own words, with `procedure/families.md` as its prose
+companion; both are written by `procedure/tools/build.py` from the taught
+methods (`procedure/tools/catalog.py`). A family is the problem, never a
+source's format.
 
 The base (the step types a 4th grader already performs reliably, note 15
-§7.3) is a separate input, still to be declared for the restart.
+§7.3) is declared in `procedure/productions.py`.

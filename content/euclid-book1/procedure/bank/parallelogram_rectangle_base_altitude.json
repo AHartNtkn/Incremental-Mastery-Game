@@ -1,0 +1,381 @@
+{
+ "id": "parallelogram_rectangle_base_altitude",
+ "family": "parallelogram_rectangle_base_altitude",
+ "params": {
+  "AB": 0.5,
+  "AD": 0.35,
+  "angle_A_deg": 65,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.240833443,
+    0.309675365
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.740833443,
+    0.309675365
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.888749835,
+    0.62688309
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.388749835,
+    0.62688309
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.240833443,
+    0.62688309
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "sAF": {
+   "seg": "AF"
+  },
+  "sDF": {
+   "seg": "DF"
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BAF"
+   ]
+  ],
+  "l1": [
+   "line",
+   "CDF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "same_base_rectangle",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:F"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.740833443,
+       0.7854869525
+      ],
+      "facts": [
+       [
+        "par",
+        "AF",
+        "BK"
+       ]
+      ]
+     },
+     "reason": "through B draw BK parallel to AF",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "given:D",
+      "given:C"
+     ],
+     "result": "between B and K, between D and C",
+     "reason": "the straight line BK meets DC between B and K, between D and C",
+     "kind": "decision",
+     "options": [
+      "between B and K, between D and C",
+      "between B and K, beyond C",
+      "between B and K, beyond D",
+      "between B and K, at D",
+      "between B and K, at C",
+      "beyond K, between D and C",
+      "beyond K, beyond C",
+      "beyond K, beyond D",
+      "beyond K, at D",
+      "beyond K, at C",
+      "beyond B, between D and C",
+      "beyond B, beyond C",
+      "beyond B, beyond D",
+      "beyond B, at D",
+      "beyond B, at C",
+      "at B, between D and C",
+      "at B, beyond C",
+      "at B, beyond D",
+      "at K, between D and C",
+      "at K, beyond C",
+      "at K, beyond D"
+     ],
+     "feature": "where the straight line BK meets the straight line DC: between B and K, beyond K, beyond B or at either, and between D and C, beyond either end or at either"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "BK"
+     },
+     "reason": "join BK"
+    },
+    {
+     "id": "s4",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s3",
+      "given:sCD",
+      "given:B",
+      "step:s1",
+      "given:D",
+      "given:C"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.740833443,
+       0.62688309
+      ],
+      "on": [
+       {
+        "seg": "BK"
+       },
+       {
+        "seg": "CD"
+       }
+      ]
+     },
+     "reason": "mark G where it meets DC"
+    },
+    {
+     "id": "s5",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s1#0",
+      "given:B",
+      "step:s1",
+      "step:s4"
+     ],
+     "result": [
+      "par",
+      "AF",
+      "BG"
+     ],
+     "reason": "G is on the parallel through B, so BG is parallel to AF",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "the opposite sides AB and DC of the parallelogram are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "step:s4",
+      "given:F",
+      "step:s6",
+      "step:s5",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "pg",
+      "ABGF"
+     ],
+     "reason": "AB is parallel to FG, which is on DC, and AF to BG: ABGF is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.II.1",
+     "inputs": [
+      "step:s7",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABGF"
+      ],
+      [
+       "r:ABAF"
+      ]
+     ],
+     "reason": "the angle FAB of the parallelogram ABGF is a right angle, so ABGF is the rectangle contained by AB and AF"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AB"
+      ]
+     ],
+     "reason": "AB is the base of both parallelograms",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "I.35",
+     "inputs": [
+      "step:s9",
+      "step:s6",
+      "given:h1",
+      "step:s7",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:A",
+      "given:B",
+      "step:s4",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:ABGF"
+      ]
+     ],
+     "reason": "the parallelograms ABCD and ABGF are on the same base AB and between the same parallels AB and DC: they are equal",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "ax.common_figure",
+       "c.I45"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s10",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "r:ABAF"
+      ]
+     ],
+     "reason": "so the parallelogram ABCD equals the rectangle contained by its base AB and its altitude AF",
+     "pick": {
+      "goal": "=:qr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "def.II.1"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

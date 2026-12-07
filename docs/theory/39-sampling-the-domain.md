@@ -3,7 +3,7 @@
 2026-11-25. Procedure only: no subject content. Answers a question the
 procedure leaves open, under the decision of 2026-11-25 that unsettled
 questions are research questions. The application to grade 4 is
-in [`content/grade4/DOMAIN.md`](../../content/grade4/DOMAIN.md).
+in [`content/grade4/procedure/domain/README.md`](../../content/grade4/procedure/domain/README.md).
 
 ## The question
 

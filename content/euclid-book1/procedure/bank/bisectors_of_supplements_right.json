@@ -1,0 +1,530 @@
+{
+ "id": "bisectors_of_supplements_right",
+ "family": "bisectors_of_supplements_right",
+ "params": {
+  "angle_deg": 55,
+  "turn_deg": 0
+ },
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.450058067,
+    0.391604425
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.750058067,
+    0.391604425
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.150058067,
+    0.391604425
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.622130998,
+    0.637350039
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.716161317,
+    0.530129009
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.311533483,
+    0.657707675
+   ]
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBE": {
+   "seg": "BE"
+  },
+  "sBF": {
+   "seg": "BF"
+  },
+  "h1": [
+   "=",
+   [
+    "a:ABE"
+   ],
+   [
+    "a:CBE"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:ABF"
+   ],
+   [
+    "a:DBF"
+   ]
+  ],
+  "l1": [
+   "line",
+   "DBC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "halves_of_two_right",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ABD"
+      ]
+     ],
+     "reason": "AB stands on the straight line CD: the angles ABC and ABD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABE",
+       "a:CBE"
+      ]
+     ],
+     "reason": "BE lies inside the angle ABC, so that angle is made up of ABE and EBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:ABF",
+       "a:DBF"
+      ]
+     ],
+     "reason": "BF lies inside the angle ABD, so that angle is made up of ABF and FBD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABD",
+       "a:ABE",
+       "a:CBE"
+      ]
+     ],
+     "reason": "write the angle ABC as its two parts",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABE",
+       "a:ABF",
+       "a:CBE",
+       "a:DBF"
+      ]
+     ],
+     "reason": "write the angle ABD as its two parts",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABE",
+       "a:ABE",
+       "a:ABF",
+       "a:DBF"
+      ]
+     ],
+     "reason": "put the angle ABE for its equal EBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s6",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABE",
+       "a:ABE",
+       "a:ABF",
+       "a:ABF"
+      ]
+     ],
+     "reason": "put the angle ABF for its equal FBD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABE",
+       "a:ABF"
+      ]
+     ],
+     "reason": "halves of equals: ABE and ABF together equal one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:E",
+      "given:B",
+      "given:F",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABE",
+       "a:ABF"
+      ],
+      [
+       "a:EBF"
+      ]
+     ],
+     "reason": "BA lies inside the angle EBF, so that angle is made up of EBA and ABF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBF"
+      ]
+     ],
+     "reason": "so the angle EBF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

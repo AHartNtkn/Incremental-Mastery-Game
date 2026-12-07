@@ -4,25 +4,31 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:>:a:ax.subst",
- "taken_from": "cop1889_5b",
+ "taken_from": "angle_exceeds_the_others_obtuse",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "R"
+    "a:BAC",
+    "a:BAC"
    ],
    [
-    "a:PRQ"
+    "a:ABC",
+    "a:ACB",
+    "a:BAC"
    ]
   ],
   "h2": [
    "=",
    [
+    "R",
     "R"
    ],
    [
-    "a:PQR"
+    "a:ABC",
+    "a:ACB",
+    "a:BAC"
    ]
   ]
  },
@@ -40,23 +46,24 @@
      "result": [
       ">",
       [
-       "a:PQR"
+       "a:BAC",
+       "a:BAC"
       ],
       [
-       "a:PRQ"
+       "R",
+       "R"
       ]
      ],
-     "reason": "so the angle PQR, a right angle, is greater than the angle PRQ",
+     "reason": "put two right angles for the three angles: BAC taken twice is greater than two right angles",
      "pick": {
       "goal": ">:a",
       "menu": [
-       "I.16",
        "I.17",
        "ax.add_unequal",
+       "ax.cancel",
        "ax.subst",
-       "ax.trans_unequal",
-       "ax.whole_part_ang",
-       "ax.whole_part_sum"
+       "ax.subtract_unequal",
+       "ax.trans_unequal"
       ]
      }
     }

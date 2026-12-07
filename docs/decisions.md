@@ -385,7 +385,7 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
 - **Applied (Claude):** in D, items that reproduce the text weigh 0; using
   and new items keep the frequencies the sampled forms give (weight 1 each,
   alternatives sharing one slot). Classes are assigned by note 50 H4. The
-  application is in `content/euclid-book1/DOMAIN.md`.
+  application is in `content/euclid-book1/procedure/domain/README.md`.
 - **Why the whole reproducing class (Claude's reading of the card):** the
   card names proofs, but its target is using results and solving new
   problems, and its reason is that the text is practice material, not
@@ -1302,7 +1302,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** At unit.perimeter and unit.area, an option-drop item lists the two options as this context's words: the results of the unit.perimeter and unit.area productions on the step's inputs (for example feet and square feet). The vocabulary in tools/translate.py still names them by role, the length unit or its square, which fixes m = 2 and the option set's carrier, so the evidence and the certificates are unchanged. Implemented in tools/record.py listed().
 
-**Why.** Note 15 §7.18 rules 8 and 9: the responses an item lists are the options the template offers, and the right response is one of them. The record listed the role labels while the production's result is the context's word, so the right response was not listed and the item compiler refused rect_area_units MCAS-2026-21 and rect_perimeter_units MCAS-2025-4. Each listed word is computed by the production that implements its rule (note 56), not typed.
+**Why.** Note 15 §7.18 rules 8 and 9: the responses an item lists are the options the template offers, and the right response is one of them. The record listed the role labels while the production's result is the context's word, so the right response was not listed and the item compiler refused rect_area_units rect_area_units.8873753c and rect_perimeter_units rect_perimeter_units.53d67075. Each listed word is computed by the production that implements its rule (note 56), not typed.
 
 **Governs:** content/grade4/procedure/tools/record.py; content/grade4/TRANSLATE.md §3
 
@@ -1322,7 +1322,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 101's rules are adopted for chart families whose instances have more than one worked solution. Rule K: a family takes instance keys (ordinals over the instance's distinct products, first occurrence, traces in stored order) when at every play over Θ they need no more copy commits than trace keys, and somewhere fewer; otherwise trace keys (place_of's today). Rule C″: within each (column, row) of an instance, the per-trace rank is kept when it gives each shared commit one cell and conflicting commits (one trace holds both, or one state can offer both) different cells; otherwise the lexicographically least among the least colourings of the conflict graph. Counts are maxima over Θ. compile.ts assigns cells by Rule C″ and no longer refuses a commit whose traces rank it differently; chart.test.ts tests it. Grade 4's chart.py (place_of with the family's kind of keys, Tally per instance), certify.py and prove.py, and compile_items.ts's call of place_of, carry Rule K and the counts.
 
-**Why.** Note 101: rule 7(a) is per state, so commits never offered together may share a cell; under the adopted model of notes 80 and 81 cells are unpriced and the cell dimension ties, so by research-asks A1 the per-trace rule keeps running where valid and the least colouring changes what it draws least where it is not; copy commits are priced, so keys are chosen by dominance per play. Grade 4's 4 refused problems (closest_left ×2, MCAS-2024-40, MCAS-2025-38) then build, and no problem that builds today changes its cells.
+**Why.** Note 101: rule 7(a) is per state, so commits never offered together may share a cell; under the adopted model of notes 80 and 81 cells are unpriced and the cell dimension ties, so by research-asks A1 the per-trace rule keeps running where valid and the least colouring changes what it draws least where it is not; copy commits are priced, so keys are chosen by dominance per play. Grade 4's 4 refused problems (closest_left ×2, estimate_total.5e616103, equiv_test.f740124d) then build, and no problem that builds today changes its cells.
 
 **Governs:** interfaces/src/engine/compile.ts; content/grade4/procedure/tools/chart.py; note 79 §2.2; note 78 §2
 
@@ -1395,7 +1395,7 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 **What.** In compile.ts the answer-cell rule (note 79 §2.2) adds an after edge from an answer cell's step to a decision that shares an input with it only when that decision does not itself wait, through deps or after, on the cell's step. Such a decision comes later and is not the decision on the value the cell is written from. compileItem then refuses any item whose method's steps cannot all be ordered under deps and after.
 
-**Why.** Durations review 2 D5: in GEN-closest_left-cmp.decide_more_places (both methods) and NYSTP-2026-19 (taught) the rule closed a cycle (43 and 37 steps), so the method had no execution and note 44's L was undefined, yet the item compiled. With the edge restricted, both compile and their methods order. With the old edge, the new refusal names both problems (measured). The refusal makes 'every method is executable' a construction of the compiler rather than a check left to durations (note 56).
+**Why.** Durations review 2 D5: in GEN-closest_left-cmp.decide_more_places (both methods) and closest_left.fd7cf8e9 (taught) the rule closed a cycle (43 and 37 steps), so the method had no execution and note 44's L was undefined, yet the item compiled. With the edge restricted, both compile and their methods order. With the old edge, the new refusal names both problems (measured). The refusal makes 'every method is executable' a construction of the compiler rather than a check left to durations (note 56).
 
 **Governs:** interfaces/src/engine/compile.ts (answer-cell after edges)
 
@@ -1425,7 +1425,7 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 **What.** compile.ts builds an item's script along a route: at each point, the earliest trace step whose deps and after edges are all committed. Trace order is kept wherever the session offers it. A step that an answer cell's after edge holds back waits until what it follows is committed.
 
-**Why.** Durations review 3 found that 9 chart items' scripts direct a step before its after edges allow it (for example MCAS-2025-12, step 2). The guided walk accepts only the directed move, so it would stop at a move the session does not offer. Note 15 §7.16 rule 5 says the route takes the trace's steps in an order the trace allows. The order is now built that way, not checked afterwards (note 56). After the fix, all 9 problems' scripts follow their edges (measured on their 7 families); interfaces 70/70.
+**Why.** Durations review 3 found that 9 chart items' scripts direct a step before its after edges allow it (for example sub_multi.89c02002, step 2). The guided walk accepts only the directed move, so it would stop at a move the session does not offer. Note 15 §7.16 rule 5 says the route takes the trace's steps in an order the trace allows. The order is now built that way, not checked afterwards (note 56). After the fix, all 9 problems' scripts follow their edges (measured on their 7 families); interfaces 70/70.
 
 **Governs:** interfaces/src/engine/compile.ts (script order)
 
@@ -1523,7 +1523,7 @@ The Session poses the item at its seed (Item.at), with that instance's givens, b
 
 **What.** Where an item draws two or more step types of one template whose drop is among a type's vocabulary or a type's board (grade 4 TRANSLATE.md §1: 'one chip of the type's option vocabulary', 'one detent of the type's board'), each row or board is captioned with the subject's words for its step type, TemplateKit.typeName(rule), published in items.json's instrument as names. The worked direction names the row ('onto "<=" under "<name>"') or board ('on the "<name>" number board'). The interfaces stage refuses an item that needs a caption the kit does not give. The rows and boards stay drawn whole for the item.
 
-**Why.** Review 4 (C2) measured NYSTP-2026-16 drawing eight unlabelled boards and four identical rows of method chips, with the worked direction saying 'onto 2 on the number board'. The record poses one vocabulary row and one board per step type, so a row's place is the step it serves and has to be legible. Showing a row only at its step would say what comes next, which the instrument drawn whole avoids (ItemView). The words are the subject's (the compiler holds none, as with face and goal).
+**Why.** Review 4 (C2) measured frac_compare_test.a45d139b drawing eight unlabelled boards and four identical rows of method chips, with the worked direction saying 'onto 2 on the number board'. The record poses one vocabulary row and one board per step type, so a row's place is the step it serves and has to be legible. Showing a row only at its step would say what comes next, which the instrument drawn whole avoids (ItemView). The words are the subject's (the compiler holds none, as with face and goal).
 
 **Governs:** interfaces/src/engine/compile.ts (TemplateKit.typeName, directions); interfaces/scripts/compile_items.ts (instrument.names); interfaces/src/render/ItemView.tsx
 
@@ -1549,7 +1549,7 @@ Measured on 2026-12-01:
 - **Grade 4's bank.** The legal groups at one context reach 10^116, so the acts are judged by a predicate (accepts), not listed.
 - **Grade 4 compile.** Under a copy of the record with the ordered law, every grade 4 bank problem compiles except where the kit gives no caption. 41 field step types need captions: 25 on number-field, 5 on equation-field, 12 on relation-field. 91 of 296 bank items have two field types that share a template and a sort word.
 - **Reproduction.** check_bindings agrees with tools/bindings.py on 5,329 contexts' counts and 15,152 groups' decodings.
-- **Book I.** 147 of 158 Book I families compile, with no timeout. Book I's record states no order. Four families whose steps bind one point twice are refused under the set law: anchor.rec.on_line, csc1873aug_6, csc1874jan_6 and its oblong variant. Its renderer draws an ordered strip, so this is a finding for Book I's translate stage.
+- **Book I.** 147 of 158 Book I families compile, with no timeout. Book I's record states no order. Four families whose steps bind one point twice are refused under the set law: anchor.rec.on_line, square_secant_exceeds_diagonal, rectangle_point_squares and its oblong variant. Its renderer draws an ordered strip, so this is a finding for Book I's translate stage.
 
 The listed acts stay the search's space. Rule 5 needs the productions run on other bindings, and too many bindings to list.
 
@@ -1633,7 +1633,7 @@ A digest used as a key for data (for example to deduplicate instances) is not a 
 
 **What.** Where a ports type's count of legal groups, its m (that count times the type's responses) or the item's commit sites pass the largest double, the item compiler holds the value at `Number.MAX_VALUE` (`compile.ts` `big`) instead of refusing the item.
 
-**Why.** Tool review 8's finding R8-1: countFree returns Infinity past about 1.8e308, and Infinity silently turned presentation's 1 − a/m into 1. Refusing the item kept Infinity out, but it also refused valid stored problems, such as four `estimate_total` problems and MCAS-2024-40, whose displays only have very many legal groups. The count is at least the largest double, so holding it there gives a lower bound on m. Then a/m is an upper bound on the guess rate and 1 − a/m a lower bound on the evidence, the conservative direction for every gate, and no Infinity reaches them.
+**Why.** Tool review 8's finding R8-1: countFree returns Infinity past about 1.8e308, and Infinity silently turned presentation's 1 − a/m into 1. Refusing the item kept Infinity out, but it also refused valid stored problems, such as four `estimate_total` problems and estimate_total.5e616103, whose displays only have very many legal groups. The count is at least the largest double, so holding it there gives a lower bound on m. Then a/m is an upper bound on the guess rate and 1 − a/m a lower bound on the evidence, the conservative direction for every gate, and no Infinity reaches them.
 
 **Governs:** interfaces stage; item compiler
 
@@ -2343,3 +2343,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: the locked mastery section now says a skill is learned when its lesson is passed (two scored problems right, unaided; a third if they split; two wrong scored problems or three wrong answers end it for the day), and mastered once one of its problems is solved correctly, unaided and rated medium (Good) or easy, in a review on a later day or in a lesson whose worked example and practice were skipped; a failed review takes mastery away until the next review rated medium or easy. Built: `memory.ts` `SkillMem.mastered` and `observe` (a later-day success at Good or Easy masters, any failure unmasters, Hard keeps what was there); `game.ts` `lessonMasters` (an untaught lesson whose first scored problem was Good or Easy); the frontier (`planner.ts` `frontier`, `course-schedule.ts`, `sim/mastery_sim.py`) offers a lesson only when every skill below it, transitively, is mastered; the planner's model rates its reviews Good, so a simulated success masters. A failed lesson blamed on a prerequisite on a later day than its last practice is a failed review of it, so the lesson waits for a review that restores it (Q-REMEDIATE). The price scale's "everything mastered" day puts every unit at `S_MASTERED` ≈ 2.72 days (a taught lesson, then the first review at Good the next day): q^(N−1) = 10⁹·L₋·m·max(S_M, 1)/(m_M·Σr_i); grade 4's current 129 skills give q ≈ 1.139.
 - Why: his rulings. A just-taught skill's same-day success shows what was just shown, not what was kept, so it never masters.
 - Supersedes: decisions 2026-12-06 "Mastered means passed and kept" (the end state) and "The mastery philosophy's “shown and then kept” says what it means" (the sentence).
+
+## 2026-12-07: What the skill side reads of the sample tells nothing of where it came from
+
+- Who: Claude, applying `procedure/tasks.md` row 2 (the skill side never sees the sources or the provenance record) after the Book I skill-bag thread found that it still did.
+- What: each subject's `domain/statements.json` names a sampled problem by an id that carries none of its provenance (Book I: its family, one per family; grade 4: its family and a digest of its givens; Book I's untraced results: a digest of their words), merges the parts that pose the same problem into one entry with their weights summed, and is written in the order of the ids. Book I's screen stores each part's requested result (`result`) apart from the screener's notes (`remark`), and `domain/build.py` refuses a requested result that cites a numbered statement, a book, a paper, a document or a year; 254 results that did were rewritten from the papers. Grade 4's statements and bank no longer say whether an item's numbers were released. Each subject's `DOMAIN.md` keeps only what the skill side reads; its sources, search, screen and the sample stage's calls are in `domain/README.md` (and grade 4's `domain/LOG.md`), which rows 2–3 never open. Grade 4's `LOG.md` and code comments no longer name sources, items or standards; the log's reasons that cited a standard are reworded without it, and the calls whose reason was a standard or a published curriculum (items 22, 53, 63, 70, 76 and 77) are for the skill side to re-derive. The traced bank, split, anchors and DAG were rebuilt; both DAGs are unchanged.
+- Why: an id, a requested result or a document the skill side reads that names its source lets skills be fitted to a source's structure, which row 2 exists to make impossible (`procedure/tasks.md` §1: what crosses a line is made by a tool that cannot carry the excluded material).
+- Supersedes: the source-coded ids of both subjects' sampled problems (`adm1911_07_8b`, `MCAS-2018-2` and the like) and Book I's `d<n>` ids in source order; the screen's single `note` column.

@@ -1,0 +1,230 @@
+{
+ "id": "div_1digit.a4c15386",
+ "family": "div_1digit",
+ "givens": {
+  "a": 3642,
+  "b": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      4,
+      6,
+      3
+     ],
+     "reason": "write the number being divided, 3,642, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "3 thousands is less than 4: no group of 4 thousands",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#3",
+      "step:s1#2"
+     ],
+     "result": 36,
+     "reason": "3 thousands left and 6 hundreds make 36 hundreds",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "36 hundreds is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "how many 4s fit in 36 hundreds? 9, so 9 in the hundreds of the quotient",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:b"
+     ],
+     "result": 36,
+     "reason": "9 × 4 = 36 hundreds used"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 0,
+     "reason": "36 − 36: nothing is left"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "nothing left over, so the tens are just the 4 tens"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.self",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 4 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b",
+      "step:s10"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "4 − 4: nothing is left"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "nothing left over, so the ones are just the 2 ones"
+    },
+    {
+     "id": "s14",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "2 ones is less than 4: no group of 4 ones",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s15",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10",
+      "step:s15"
+     ],
+     "result": 910,
+     "reason": "read the quotient: the groups from each place off the chart: 910"
+    },
+    {
+     "id": "s17",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s16",
+      "step:s13"
+     ],
+     "result": [
+      910,
+      2
+     ],
+     "reason": "3,642 ÷ 4 is 910 with 2 left over"
+    }
+   ]
+  }
+ ]
+}

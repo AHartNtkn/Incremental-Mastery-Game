@@ -1,0 +1,169 @@
+{
+ "id": "frac_compare_test.8b89fbf9",
+ "family": "frac_compare_test",
+ "givens": {
+  "a_n": 7,
+  "a_d": 10,
+  "c_n": 2,
+  "c_d": 3,
+  "op": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 10 nor 3 is a multiple of the other: use 10 × 3",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_d",
+      "given:a_d"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 21,
+     "reason": "7 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s3",
+      "step:s2",
+      "step:s4",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "both in thirtieths: compare how many, 21 and 20"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 7 nor 2 is a multiple of the other: use 7 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 14,
+     "reason": "7 × 2",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 21,
+     "reason": "3 × 7"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s2",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: twentieths are larger than twenty-firsts, so 14/20 is greater than 14/21"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
+    }
+   ]
+  }
+ ]
+}

@@ -77,7 +77,7 @@ catch it. The defect is in the key.
 When F wins, measured (review 1 F5): of the 55 grouped units with an
 anchor, 41 anchors contain no instance of a sibling outcome, so F passes
 those units' lessons. In the other 14 (for example `pv.decide_no_term`
-at MCAS-2024-7b), the anchor does test the feature, but under the
+at expanded.1ee617ae), the anchor does test the feature, but under the
 later-taught outcome's node. The first-taught outcome's node is the
 vacuous one.
 

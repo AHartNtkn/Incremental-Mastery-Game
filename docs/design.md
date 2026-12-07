@@ -397,7 +397,7 @@ available, they should dominate the other options" (11-26 18:58).
   uses only the target's content (note 39 S3, rewritten 12-02; note 50
   H1). For the grade 4 demo the project lead kept the part
   already built ("Keep the current part", 12-02 16:58): its scope is his
-  goal, not the tags that first picked it (`content/grade4/DOMAIN.md`).
+  goal, not the tags that first picked it (`content/grade4/procedure/domain/README.md`).
 - **An item is in a subject's domain when the subject alone solves it.**
   Asked "Which later-book exam problems count as Book I problems?",
   the project lead chose "Any solvable with Book I alone" (12-02 18:24 UTC) over

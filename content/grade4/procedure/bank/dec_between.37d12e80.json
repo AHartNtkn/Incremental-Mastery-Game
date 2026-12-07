@@ -1,0 +1,244 @@
+{
+ "id": "dec_between.37d12e80",
+ "family": "dec_between",
+ "givens": {
+  "x": "1.2",
+  "y": "1.35"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      12,
+      10
+     ],
+     "reason": "1.2: 12 tenths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      135,
+      100
+     ],
+     "reason": "1.35: 135 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: rewrite the fraction in tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s4"
+     ],
+     "result": 120,
+     "reason": "12 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 121,
+     "reason": "one more: 121"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s6",
+      "step:s2#1",
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "121 is less than 135"
+    },
+    {
+     "id": "s8",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": "1.21",
+     "reason": "121 hundredths as a decimal"
+    }
+   ]
+  },
+  {
+   "method": "taught: any number in the range by choose a number and check it",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      12,
+      10
+     ],
+     "reason": "1.2: 12 tenths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      135,
+      100
+     ],
+     "reason": "1.35: 135 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: rewrite the fraction in tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s4"
+     ],
+     "result": 120,
+     "reason": "12 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s5",
+      "step:s2#0"
+     ],
+     "result": 127,
+     "reason": "try 127"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s6",
+      "step:s2#1",
+      "step:s5",
+      "step:s2#1"
+     ],
+     "result": ">",
+     "reason": "127 against 120"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s6",
+      "step:s2#1",
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "127 against 135"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": "keep it",
+     "reason": "127 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s10",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": "1.27",
+     "reason": "127 hundredths as a decimal",
+     "after": [
+      "step:s9"
+     ]
+    }
+   ]
+  }
+ ]
+}

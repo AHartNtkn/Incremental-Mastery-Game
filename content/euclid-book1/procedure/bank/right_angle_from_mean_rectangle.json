@@ -1,0 +1,4476 @@
+{
+ "id": "right_angle_from_mean_rectangle",
+ "family": "right_angle_from_mean_rectangle",
+ "params": {
+  "BD": 0.15,
+  "DC": 0.35,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.45,
+    0.671846589
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.3,
+    0.442717804
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.8,
+    0.442717804
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.45,
+    0.442717804
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sAC": {
+   "seg": "AC"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sAD": {
+   "seg": "AD"
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ADB"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ADC"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "S:AD"
+   ],
+   [
+    "r:BDCD"
+   ]
+  ],
+  "l1": [
+   "line",
+   "BDC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "square_on_the_base",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.47",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB"
+      ],
+      [
+       "S:AD",
+       "S:BD"
+      ]
+     ],
+     "reason": "ADB is right-angled at D: the square on AB equals the squares on AD and DB"
+    },
+    {
+     "id": "s2",
+     "rule": "I.47",
+     "inputs": [
+      "given:h2",
+      "given:A",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AC"
+      ],
+      [
+       "S:AD",
+       "S:CD"
+      ]
+     ],
+     "reason": "ADC is right-angled at D: the square on AC equals the squares on AD and DC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "c.I46",
+     "inputs": [
+      "given:C",
+      "given:B"
+     ],
+     "result": {
+      "points": {
+       "X": [
+        0.3,
+        -0.057282196
+       ],
+       "Y": [
+        0.8,
+        -0.057282196
+       ]
+      },
+      "facts": [
+       [
+        "sq",
+        "BCYX"
+       ]
+      ]
+     },
+     "reason": "on CB describe the square CBXY, on the side away from A"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": {
+      "seg": "BX"
+     },
+     "reason": "join BX"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3#X",
+      "step:s3#Y"
+     ],
+     "result": {
+      "seg": "XY"
+     },
+     "reason": "join XY"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3#Y",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CY"
+     },
+     "reason": "join YC"
+    },
+    {
+     "id": "s7",
+     "rule": "def.square",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCY"
+      ]
+     ],
+     "reason": "CBXY is a square, so its angle YCB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.square",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CBX"
+      ]
+     ],
+     "reason": "CBXY is a square, so its angle CBX is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "def.square",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BXY"
+      ]
+     ],
+     "reason": "CBXY is a square, so its angle BXY is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCY",
+       "a:CBX"
+      ]
+     ],
+     "reason": "the angles YCB and CBX together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "I.28.int",
+     "inputs": [
+      "step:s10",
+      "given:C",
+      "step:s3#Y",
+      "given:B",
+      "step:s3#X",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      "par",
+      "BX",
+      "CY"
+     ],
+     "reason": "CB falls on CY and BX making the interior angles on one side two right angles: CY is parallel to BX",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BXY",
+       "a:CBX"
+      ]
+     ],
+     "reason": "the angles CBX and BXY together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "I.28.int",
+     "inputs": [
+      "step:s12",
+      "given:B",
+      "given:C",
+      "step:s3#X",
+      "step:s3#Y",
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "XY"
+     ],
+     "reason": "BX falls on BC and XY making the interior angles on one side two right angles: CB is parallel to YX",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "step:s3#X",
+      "step:s3#Y",
+      "step:s13",
+      "step:s11"
+     ],
+     "result": [
+      "pg",
+      "BCYX"
+     ],
+     "reason": "both pairs of opposite sides of CBXY are parallel, so it is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "def.square",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:BX"
+      ]
+     ],
+     "reason": "the sides CB and BX of the square are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3#X",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CX"
+     },
+     "reason": "join the diameter XC, so that: through G draw GN parallel to BC",
+     "aux": {
+      "for": "c.I31.line",
+      "at": "s25"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.45,
+       -0.307282196
+      ],
+      "facts": [
+       [
+        "par",
+        "BX",
+        "DM"
+       ]
+      ]
+     },
+     "reason": "through D draw DM parallel to BX",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:D",
+      "step:s17",
+      "step:s3#X",
+      "given:C"
+     ],
+     "result": "between D and M, between X and C",
+     "reason": "the straight line DM meets XC between D and M, between X and C",
+     "kind": "decision",
+     "options": [
+      "between D and M, between X and C",
+      "between D and M, beyond C",
+      "between D and M, beyond X",
+      "between D and M, at X",
+      "between D and M, at C",
+      "beyond M, between X and C",
+      "beyond M, beyond C",
+      "beyond M, beyond X",
+      "beyond M, at X",
+      "beyond M, at C",
+      "beyond D, between X and C",
+      "beyond D, beyond C",
+      "beyond D, beyond X",
+      "beyond D, at X",
+      "beyond D, at C",
+      "at D, between X and C",
+      "at D, beyond C",
+      "at D, beyond X",
+      "at M, between X and C",
+      "at M, beyond C",
+      "at M, beyond X"
+     ],
+     "feature": "where the straight line DM meets the straight line XC: between D and M, beyond M, beyond D or at either, and between X and C, beyond either end or at either"
+    },
+    {
+     "id": "s19",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s17"
+     ],
+     "result": {
+      "seg": "DM"
+     },
+     "reason": "join DM"
+    },
+    {
+     "id": "s20",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s19",
+      "step:s16",
+      "given:D",
+      "step:s17",
+      "step:s3#X",
+      "given:C"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.45,
+       0.092717804
+      ],
+      "on": [
+       {
+        "seg": "DM"
+       },
+       {
+        "seg": "CX"
+       }
+      ]
+     },
+     "reason": "mark G where it meets XC"
+    },
+    {
+     "id": "s21",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:D",
+      "step:s17",
+      "step:s3#X",
+      "step:s3#Y"
+     ],
+     "result": "between D and M, between X and Y",
+     "reason": "the straight line DM meets XY between D and M, between X and Y",
+     "kind": "decision",
+     "options": [
+      "between D and M, between X and Y",
+      "between D and M, beyond Y",
+      "between D and M, beyond X",
+      "between D and M, at X",
+      "between D and M, at Y",
+      "beyond M, between X and Y",
+      "beyond M, beyond Y",
+      "beyond M, beyond X",
+      "beyond M, at X",
+      "beyond M, at Y",
+      "beyond D, between X and Y",
+      "beyond D, beyond Y",
+      "beyond D, beyond X",
+      "beyond D, at X",
+      "beyond D, at Y",
+      "at D, between X and Y",
+      "at D, beyond Y",
+      "at D, beyond X",
+      "at M, between X and Y",
+      "at M, beyond Y",
+      "at M, beyond X"
+     ],
+     "feature": "where the straight line DM meets the straight line XY: between D and M, beyond M, beyond D or at either, and between X and Y, beyond either end or at either"
+    },
+    {
+     "id": "s22",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s19",
+      "step:s5",
+      "given:D",
+      "step:s17",
+      "step:s3#X",
+      "step:s3#Y"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.45,
+       -0.057282196
+      ],
+      "on": [
+       {
+        "seg": "DM"
+       },
+       {
+        "seg": "XY"
+       }
+      ]
+     },
+     "reason": "mark F where it meets XY"
+    },
+    {
+     "id": "s23",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s17#0",
+      "given:D",
+      "step:s17",
+      "step:s20"
+     ],
+     "result": [
+      "par",
+      "BX",
+      "DG"
+     ],
+     "reason": "G is on the parallel through D, so DG is parallel to BX",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s17#0",
+      "given:D",
+      "step:s17",
+      "step:s22"
+     ],
+     "result": [
+      "par",
+      "BX",
+      "DF"
+     ],
+     "reason": "F is on the parallel through D, so DF is parallel to BX",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "c.I31.line",
+     "inputs": [
+      "step:s20",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "N",
+      "at": [
+       0.95,
+       0.092717804
+      ],
+      "facts": [
+       [
+        "par",
+        "BC",
+        "GN"
+       ]
+      ]
+     },
+     "reason": "through G draw GN parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s20",
+      "step:s25",
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": "beyond G, between B and X",
+     "reason": "the straight line GN meets BX beyond G, between B and X",
+     "kind": "decision",
+     "options": [
+      "between G and N, between B and X",
+      "between G and N, beyond X",
+      "between G and N, beyond B",
+      "between G and N, at B",
+      "between G and N, at X",
+      "beyond N, between B and X",
+      "beyond N, beyond X",
+      "beyond N, beyond B",
+      "beyond N, at B",
+      "beyond N, at X",
+      "beyond G, between B and X",
+      "beyond G, beyond X",
+      "beyond G, beyond B",
+      "beyond G, at B",
+      "beyond G, at X",
+      "at G, between B and X",
+      "at G, beyond X",
+      "at G, beyond B",
+      "at N, between B and X",
+      "at N, beyond X",
+      "at N, beyond B"
+     ],
+     "feature": "where the straight line GN meets the straight line BX: between G and N, beyond N, beyond G or at either, and between B and X, beyond either end or at either"
+    },
+    {
+     "id": "s27",
+     "rule": "g.join",
+     "inputs": [
+      "step:s25",
+      "step:s20"
+     ],
+     "result": {
+      "seg": "GN"
+     },
+     "reason": "join NG"
+    },
+    {
+     "id": "s28",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s27",
+      "step:s25",
+      "step:s20"
+     ],
+     "result": {
+      "ray": [
+       "N",
+       "G"
+      ]
+     },
+     "reason": "produce NG beyond G, towards BX, so that: GH is parallel to BC and XC falls on them: the exterior angle XGH equals the interior opposite angle GCB",
+     "aux": {
+      "for": "I.29.ext",
+      "at": "s44"
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s28",
+      "step:s4",
+      "step:s20",
+      "step:s25",
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": {
+      "pt": "H",
+      "at": [
+       0.3,
+       0.092717804
+      ],
+      "on": [
+       {
+        "ray": [
+         "N",
+         "G"
+        ]
+       },
+       {
+        "seg": "BX"
+       }
+      ]
+     },
+     "reason": "mark H where it meets BX"
+    },
+    {
+     "id": "s30",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s20",
+      "step:s25",
+      "given:C",
+      "step:s3#Y"
+     ],
+     "result": "between G and N, between C and Y",
+     "reason": "the straight line GN meets CY between G and N, between C and Y",
+     "kind": "decision",
+     "options": [
+      "between G and N, between C and Y",
+      "between G and N, beyond Y",
+      "between G and N, beyond C",
+      "between G and N, at C",
+      "between G and N, at Y",
+      "beyond N, between C and Y",
+      "beyond N, beyond Y",
+      "beyond N, beyond C",
+      "beyond N, at C",
+      "beyond N, at Y",
+      "beyond G, between C and Y",
+      "beyond G, beyond Y",
+      "beyond G, beyond C",
+      "beyond G, at C",
+      "beyond G, at Y",
+      "at G, between C and Y",
+      "at G, beyond Y",
+      "at G, beyond C",
+      "at N, between C and Y",
+      "at N, beyond Y",
+      "at N, beyond C"
+     ],
+     "feature": "where the straight line GN meets the straight line CY: between G and N, beyond N, beyond G or at either, and between C and Y, beyond either end or at either"
+    },
+    {
+     "id": "s31",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s27",
+      "step:s6",
+      "step:s20",
+      "step:s25",
+      "given:C",
+      "step:s3#Y"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.8,
+       0.092717804
+      ],
+      "on": [
+       {
+        "seg": "GN"
+       },
+       {
+        "seg": "CY"
+       }
+      ]
+     },
+     "reason": "mark K where it meets CY"
+    },
+    {
+     "id": "s32",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s25#0",
+      "step:s20",
+      "step:s25",
+      "step:s29"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "GH"
+     ],
+     "reason": "H is on the parallel through G, so GH is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s25#0",
+      "step:s20",
+      "step:s25",
+      "step:s31"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "GK"
+     ],
+     "reason": "K is on the parallel through G, so GK is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "I.5",
+     "inputs": [
+      "step:s15",
+      "given:B",
+      "given:C",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCX"
+      ],
+      [
+       "a:BXC"
+      ]
+     ],
+     "reason": "BC equals BX, so the angles BCX and BXC at the base of the triangle BCX are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s23",
+      "step:s20",
+      "given:D",
+      "step:s3#X",
+      "given:B",
+      "step:s20",
+      "step:s3#X",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXG"
+      ],
+      [
+       "a:CGD"
+      ]
+     ],
+     "reason": "DG is parallel to BX and CX falls on them: the exterior angle CGD equals the interior opposite angle GXB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s20",
+      "step:s3#X",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXC"
+      ],
+      [
+       "a:BXG"
+      ]
+     ],
+     "reason": "G is on XC, so the angle GXB is the angle CXB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s20",
+      "given:C",
+      "given:D",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DCG"
+      ],
+      [
+       "a:DCX"
+      ]
+     ],
+     "reason": "G is on CX, so the angle DCG is the angle DCX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "step:s3#X",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCX"
+      ],
+      [
+       "a:DCX"
+      ]
+     ],
+     "reason": "D is on CB, so the angle DCX is the angle BCX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s35",
+      "step:s36"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXC"
+      ],
+      [
+       "a:CGD"
+      ]
+     ],
+     "reason": "so the angle CGD equals the angle CXB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s39",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCX"
+      ],
+      [
+       "a:CGD"
+      ]
+     ],
+     "reason": "which equals the angle BCX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s40",
+      "step:s38"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CGD"
+      ],
+      [
+       "a:DCX"
+      ]
+     ],
+     "reason": "which is the angle DCX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s41",
+      "step:s37"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CGD"
+      ],
+      [
+       "a:DCG"
+      ]
+     ],
+     "reason": "which is the angle DCG: the angles CGD and DCG are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "I.6",
+     "inputs": [
+      "step:s42",
+      "given:C",
+      "given:D",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CD"
+      ],
+      [
+       "s:DG"
+      ]
+     ],
+     "reason": "the angles DGC and DCG of the triangle DGC are equal, so the sides opposite them, DC and DG, are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s32",
+      "step:s20",
+      "step:s29",
+      "given:C",
+      "given:B",
+      "step:s20",
+      "given:C",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCG"
+      ],
+      [
+       "a:HGX"
+      ]
+     ],
+     "reason": "GH is parallel to BC and XC falls on them: the exterior angle XGH equals the interior opposite angle GCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s20",
+      "given:C",
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCG"
+      ],
+      [
+       "a:BCX"
+      ]
+     ],
+     "reason": "G is on CX, so the angle GCB is the angle XCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s29",
+      "step:s3#X",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXC"
+      ],
+      [
+       "a:CXH"
+      ]
+     ],
+     "reason": "H is on XB, so the angle CXH is the angle CXB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s20",
+      "step:s3#X",
+      "step:s29",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CXH"
+      ],
+      [
+       "a:GXH"
+      ]
+     ],
+     "reason": "G is on XC, so the angle HXG is the angle HXC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s44",
+      "step:s45"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCX"
+      ],
+      [
+       "a:HGX"
+      ]
+     ],
+     "reason": "so the angle XGH equals the angle XCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s48",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXC"
+      ],
+      [
+       "a:HGX"
+      ]
+     ],
+     "reason": "which equals the angle BXC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s49",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CXH"
+      ],
+      [
+       "a:HGX"
+      ]
+     ],
+     "reason": "which is the angle HXC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s50",
+      "step:s47"
+     ],
+     "result": [
+      "=",
+      [
+       "a:GXH"
+      ],
+      [
+       "a:HGX"
+      ]
+     ],
+     "reason": "which is the angle HXG: the angles XGH and HXG are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "I.6",
+     "inputs": [
+      "step:s51",
+      "step:s20",
+      "step:s29",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "s:GH"
+      ],
+      [
+       "s:HX"
+      ]
+     ],
+     "reason": "the angles XGH and GXH of the triangle GHX are equal, so the sides opposite them, HX and HG, are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "I.30",
+     "inputs": [
+      "step:s23",
+      "step:s11",
+      "given:B",
+      "step:s3#X",
+      "given:D",
+      "step:s20",
+      "given:C",
+      "step:s3#Y"
+     ],
+     "result": [
+      "par",
+      "CY",
+      "DG"
+     ],
+     "reason": "DG and CY are both parallel to BX, so they are parallel to one another",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "I.30",
+     "inputs": [
+      "step:s32",
+      "step:s13",
+      "given:B",
+      "given:C",
+      "step:s20",
+      "step:s29",
+      "step:s3#X",
+      "step:s3#Y"
+     ],
+     "result": [
+      "par",
+      "GH",
+      "XY"
+     ],
+     "reason": "GH and XY are both parallel to BC, so they are parallel to one another",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.28.int",
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:D",
+      "step:s20",
+      "step:s31",
+      "given:C",
+      "step:s53",
+      "step:s33",
+      "step:s3#Y",
+      "given:B"
+     ],
+     "result": [
+      "pg",
+      "CDGK"
+     ],
+     "reason": "DG is parallel to CK and GK to DC: DGKC is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "step:s29",
+      "step:s3#X",
+      "step:s22",
+      "step:s20",
+      "step:s24",
+      "step:s54",
+      "given:B",
+      "given:D",
+      "step:s3#Y"
+     ],
+     "result": [
+      "pg",
+      "FGHX"
+     ],
+     "reason": "HX is parallel to GF and HG to XF: HXFG is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "step:s20",
+      "step:s29",
+      "step:s32",
+      "step:s23",
+      "given:C",
+      "step:s3#X"
+     ],
+     "result": [
+      "pg",
+      "BDGH"
+     ],
+     "reason": "BD is parallel to HG and BH to DG: BDGH is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "I.34",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:CD"
+       ],
+       [
+        "s:GK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:CK"
+       ],
+       [
+        "s:DG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DCK"
+       ],
+       [
+        "a:DGK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:CDG"
+       ],
+       [
+        "a:CKG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:CDG"
+       ],
+       [
+        "t:CGK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:CDK"
+       ],
+       [
+        "t:DGK"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides and angles of the parallelogram DGKC are equal"
+    },
+    {
+     "id": "s59",
+     "rule": "I.34",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:FG"
+       ],
+       [
+        "s:HX"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:FX"
+       ],
+       [
+        "s:GH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:GFX"
+       ],
+       [
+        "a:GHX"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:FGH"
+       ],
+       [
+        "a:FXH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:FGH"
+       ],
+       [
+        "t:FHX"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:FGX"
+       ],
+       [
+        "t:GHX"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides and angles of the parallelogram HXFG are equal",
+     "pick": {
+      "goal": "=:a+=:s",
+      "menu": [
+       "I.34",
+       "I.4"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "I.34",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BD"
+       ],
+       [
+        "s:GH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BH"
+       ],
+       [
+        "s:DG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DBH"
+       ],
+       [
+        "a:DGH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BDG"
+       ],
+       [
+        "a:BHG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BDG"
+       ],
+       [
+        "t:BGH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BDH"
+       ],
+       [
+        "t:DGH"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram BDGH are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s23",
+      "given:D",
+      "step:s20",
+      "given:B",
+      "step:s3#X",
+      "given:D",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDG"
+      ],
+      [
+       "a:DBX"
+      ]
+     ],
+     "reason": "DG is parallel to BX and CB falls on them: the exterior angle CDG equals the interior opposite angle DBX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "step:s3#X",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBX"
+      ],
+      [
+       "a:DBX"
+      ]
+     ],
+     "reason": "D is on BC, so the angle DBX is the angle CBX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s61",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBX"
+      ],
+      [
+       "a:CDG"
+      ]
+     ],
+     "reason": "so the angle CDG equals the angle CBX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s63",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CDG"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "step:s3#Y",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCY"
+      ],
+      [
+       "a:DCY"
+      ]
+     ],
+     "reason": "D is on CB, so the angle DCY is the angle BCY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s31",
+      "given:C",
+      "given:D",
+      "step:s3#Y"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DCK"
+      ],
+      [
+       "a:DCY"
+      ]
+     ],
+     "reason": "K is on CY, so the angle DCK is the angle DCY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s66",
+      "step:s65"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCY"
+      ],
+      [
+       "a:DCK"
+      ]
+     ],
+     "reason": "so the angle DCK is the angle BCY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s67",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DCK"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s58#2",
+      "step:s68"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DGK"
+      ]
+     ],
+     "reason": "the angle DGK equals its opposite angle KCD, a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s70",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s58#3",
+      "step:s64"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CKG"
+      ]
+     ],
+     "reason": "the angle GKC equals its opposite angle CDG, a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s71",
+     "rule": "def.square_from",
+     "inputs": [
+      "given:D",
+      "step:s20",
+      "step:s31",
+      "given:C",
+      "step:s43",
+      "step:s58#0",
+      "step:s58#1",
+      "step:s64",
+      "step:s69",
+      "step:s70",
+      "step:s68"
+     ],
+     "result": [
+      "sq",
+      "CDGK"
+     ],
+     "reason": "DGKC has its four sides equal and its four angles right: it is a square",
+     "pick": {
+      "goal": "sq",
+      "menu": [
+       "c.I46",
+       "def.square_from"
+      ]
+     }
+    },
+    {
+     "id": "s72",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "step:s71",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CD"
+      ],
+      [
+       "q:CDGK"
+      ]
+     ],
+     "reason": "the figure DGKC is the square on DC"
+    },
+    {
+     "id": "s73",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s29",
+      "step:s3#X",
+      "step:s3#Y",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXY"
+      ],
+      [
+       "a:HXY"
+      ]
+     ],
+     "reason": "H is on XB, so the angle HXY is the angle BXY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s74",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s22",
+      "step:s3#X",
+      "step:s29",
+      "step:s3#Y"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FXH"
+      ],
+      [
+       "a:HXY"
+      ]
+     ],
+     "reason": "F is on XY, so the angle HXF is the angle HXY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s75",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s74",
+      "step:s73"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BXY"
+      ],
+      [
+       "a:FXH"
+      ]
+     ],
+     "reason": "so the angle HXF is the angle BXY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s76",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s75",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:FXH"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s77",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s32",
+      "step:s29",
+      "step:s20",
+      "given:B",
+      "given:C",
+      "step:s29",
+      "given:B",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBH"
+      ],
+      [
+       "a:GHX"
+      ]
+     ],
+     "reason": "HG is parallel to BC and XB falls on them: the exterior angle XHG equals the interior opposite angle HBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s78",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s29",
+      "given:B",
+      "given:C",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBH"
+      ],
+      [
+       "a:CBX"
+      ]
+     ],
+     "reason": "H is on BX, so the angle HBC is the angle XBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s79",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s77",
+      "step:s78"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBX"
+      ],
+      [
+       "a:GHX"
+      ]
+     ],
+     "reason": "so the angle XHG equals the angle XBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s80",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s79",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:GHX"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s81",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s59#2",
+      "step:s80"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:GFX"
+      ]
+     ],
+     "reason": "the angle XFG equals its opposite angle GHX, a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s82",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s59#3",
+      "step:s76"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:FGH"
+      ]
+     ],
+     "reason": "the angle FGH equals its opposite angle HXF, a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s83",
+     "rule": "def.square_from",
+     "inputs": [
+      "step:s29",
+      "step:s3#X",
+      "step:s22",
+      "step:s20",
+      "step:s52",
+      "step:s59#0",
+      "step:s59#1",
+      "step:s80",
+      "step:s76",
+      "step:s81",
+      "step:s82"
+     ],
+     "result": [
+      "sq",
+      "FGHX"
+     ],
+     "reason": "HXFG has its four sides equal and its four angles right: it is a square",
+     "pick": {
+      "goal": "sq",
+      "menu": [
+       "c.I46",
+       "def.square_from"
+      ]
+     }
+    },
+    {
+     "id": "s84",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "step:s83",
+      "step:s29",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "S:GH"
+      ],
+      [
+       "q:FGHX"
+      ]
+     ],
+     "reason": "the figure HXFG is the square on HG",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "lem.square_figure"
+      ]
+     }
+    },
+    {
+     "id": "s85",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s60#0"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD"
+      ],
+      [
+       "S:GH"
+      ]
+     ],
+     "reason": "HG equals BD, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s86",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s29",
+      "given:B",
+      "given:D",
+      "step:s3#X"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DBH"
+      ],
+      [
+       "a:DBX"
+      ]
+     ],
+     "reason": "H is on BX, so the angle DBH is the angle DBX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s87",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s86",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBX"
+      ],
+      [
+       "a:DBH"
+      ]
+     ],
+     "reason": "so the angle DBH is the angle CBX",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s88",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s87",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DBH"
+      ]
+     ],
+     "reason": "which is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s89",
+     "rule": "def.II.1",
+     "inputs": [
+      "step:s57",
+      "step:s88"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BDGH"
+      ],
+      [
+       "r:BDBH"
+      ]
+     ],
+     "reason": "BDGH is right-angled at B: it is the rectangle contained by BD and BH"
+    },
+    {
+     "id": "s90",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s60#1",
+      "step:s43"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BH"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "BH equals DG, which equals DC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s91",
+     "rule": "ax.common",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "BD is a side of both rectangles",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s92",
+     "rule": "lem.rect_of_equal",
+     "inputs": [
+      "step:s91",
+      "step:s90"
+     ],
+     "result": [
+      "=",
+      [
+       "r:BDBH"
+      ],
+      [
+       "r:BDCD"
+      ]
+     ],
+     "reason": "BD is BD and BH equals DC: the rectangle BD, BH is the rectangle BD, DC"
+    },
+    {
+     "id": "s93",
+     "rule": "I.43",
+     "inputs": [
+      "step:s14",
+      "step:s55",
+      "step:s56",
+      "given:C",
+      "step:s3#Y",
+      "step:s3#X",
+      "given:B",
+      "step:s31",
+      "step:s22",
+      "step:s29",
+      "given:D",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BDGH"
+      ],
+      [
+       "q:FGKY"
+      ]
+     ],
+     "reason": "DGKC and HXFG are the parallelograms about the diameter CX of the square: their complements GKYF and BDGH are equal",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.43",
+       "ax.common_figure",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s94",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "step:s3#X",
+      "step:s3#Y",
+      "given:D",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCYX"
+      ],
+      [
+       "q:BDFX",
+       "q:CDFY"
+      ]
+     ],
+     "reason": "DF cuts the square CBXY into CDFY and DBXF",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s95",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "step:s3#X",
+      "step:s22",
+      "step:s29",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BDFX"
+      ],
+      [
+       "q:BDGH",
+       "q:FGHX"
+      ]
+     ],
+     "reason": "HG cuts DBXF into DBHG and HXFG",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s96",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:C",
+      "given:D",
+      "step:s22",
+      "step:s3#Y",
+      "step:s20",
+      "step:s31"
+     ],
+     "result": [
+      "=",
+      [
+       "q:CDFY"
+      ],
+      [
+       "q:CDGK",
+       "q:FGKY"
+      ]
+     ],
+     "reason": "GK cuts CDFY into CDGK and GFYK",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s97",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s94",
+      "step:s95"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCYX"
+      ],
+      [
+       "q:BDGH",
+       "q:CDFY",
+       "q:FGHX"
+      ]
+     ],
+     "reason": "put DBHG and HXFG for DBXF",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s98",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s97",
+      "step:s96"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCYX"
+      ],
+      [
+       "q:BDGH",
+       "q:CDGK",
+       "q:FGHX",
+       "q:FGKY"
+      ]
+     ],
+     "reason": "put CDGK and GFYK for CDFY: the square CBXY is the four figures",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s99",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s98",
+      "step:s72"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CD",
+       "q:BDGH",
+       "q:FGHX",
+       "q:FGKY"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put the square on DC for DGKC",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    },
+    {
+     "id": "s100",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s99",
+      "step:s84"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CD",
+       "S:GH",
+       "q:BDGH",
+       "q:FGKY"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put the square on HG for HXFG",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    },
+    {
+     "id": "s101",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s100",
+      "step:s85"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD",
+       "S:CD",
+       "q:BDGH",
+       "q:FGKY"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put the square on BD for the square on HG",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    },
+    {
+     "id": "s102",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s101",
+      "step:s93"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD",
+       "S:CD",
+       "q:BDGH",
+       "q:BDGH"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put BDGH for its equal GFYK",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    },
+    {
+     "id": "s103",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s102",
+      "step:s89"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD",
+       "S:CD",
+       "q:BDGH",
+       "r:BDBH"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put the rectangle BD, BH for BDGH",
+     "pick": {
+      "goal": "=:Sqr",
+      "menu": [
+       "ax.add",
+       "ax.subst"
+      ]
+     }
+    },
+    {
+     "id": "s104",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s103",
+      "step:s89"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD",
+       "S:CD",
+       "r:BDBH",
+       "r:BDBH"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "and for the other BDGH",
+     "pick": {
+      "goal": "=:Sqr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans"
+      ]
+     }
+    },
+    {
+     "id": "s105",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s104",
+      "step:s92"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD",
+       "S:CD",
+       "r:BDBH",
+       "r:BDCD"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put the rectangle BD, DC for the rectangle BD, BH",
+     "pick": {
+      "goal": "=:Sqr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans"
+      ]
+     }
+    },
+    {
+     "id": "s106",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s105",
+      "step:s92"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD",
+       "S:CD",
+       "r:BDCD",
+       "r:BDCD"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "and for the other",
+     "pick": {
+      "goal": "=:Sqr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans"
+      ]
+     }
+    },
+    {
+     "id": "s107",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "step:s3#0",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BC"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "the figure CBXY is the square on CB",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    },
+    {
+     "id": "s108",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s106",
+      "step:s107"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BC"
+      ],
+      [
+       "S:BD",
+       "S:CD",
+       "r:BDCD",
+       "r:BDCD"
+      ]
+     ],
+     "reason": "the square on BC equals the squares on BD, DC with twice the rectangle BD, DC",
+     "pick": {
+      "goal": "=:Sr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans"
+      ]
+     }
+    },
+    {
+     "id": "s109",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s108",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AD",
+       "S:BD",
+       "S:CD",
+       "r:BDCD"
+      ],
+      [
+       "S:BC"
+      ]
+     ],
+     "reason": "put the square on AD for the rectangle BD, DC",
+     "pick": {
+      "goal": "=:Sr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans"
+      ]
+     }
+    },
+    {
+     "id": "s110",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s109",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AD",
+       "S:AD",
+       "S:BD",
+       "S:CD"
+      ],
+      [
+       "S:BC"
+      ]
+     ],
+     "reason": "and for the other: the square on BC is the squares on BD, DC and twice the square on AD",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s111",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:AC"
+      ],
+      [
+       "S:AD",
+       "S:AD",
+       "S:BD",
+       "S:CD"
+      ]
+     ],
+     "reason": "the squares on AB and AC together are the squares on BD, DC and twice the square on AD",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s112",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s110",
+      "step:s111"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:AC"
+      ],
+      [
+       "S:BC"
+      ]
+     ],
+     "reason": "so the square on BC equals the squares on AB and AC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s113",
+     "rule": "I.48",
+     "inputs": [
+      "step:s112",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

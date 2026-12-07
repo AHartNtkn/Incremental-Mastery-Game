@@ -1,0 +1,54 @@
+{
+ "id": "equation_product.5a08293e",
+ "family": "equation_product",
+ "givens": {
+  "k": 3,
+  "each": 12,
+  "letter": "n",
+  "story": [
+   {
+    "text": "Tim has 3 packs of markers, and each pack has 12 markers. Write an equation with the letter n for the number of markers Tim has.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       12
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      3,
+      12
+     ],
+     "reason": "equal groups, 3 and 12, and the total is wanted: it is the product of the two"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.write_total",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "3 × 12 = n",
+     "reason": "equal groups: the total is the product, so write 3 × 12 = n"
+    }
+   ]
+  }
+ ]
+}

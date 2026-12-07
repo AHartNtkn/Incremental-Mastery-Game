@@ -1,0 +1,44 @@
+{
+ "id": "angle_measure.c7bcf68e",
+ "family": "angle_measure",
+ "givens": {
+  "base": "left",
+  "ray": [
+   22,
+   158
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.decide_inner",
+     "inputs": [
+      "given:base"
+     ],
+     "result": "outer scale",
+     "reason": "the base ray points left, where the outer scale reads 0",
+     "kind": "decision",
+     "options": [
+      "inner scale",
+      "outer scale"
+     ],
+     "feature": "which scale reads 0 where the base ray lies"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.read",
+     "inputs": [
+      "given:ray",
+      "step:s1"
+     ],
+     "result": 158,
+     "reason": "read that scale where the other ray crosses it"
+    }
+   ]
+  }
+ ]
+}

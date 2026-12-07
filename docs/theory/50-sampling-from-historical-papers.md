@@ -4,7 +4,7 @@
 that note 39 leaves open when the target is a classical text and its
 instruments are examination papers no longer set. Under the decision of
 2026-11-25 these are research questions. They arose in the Book I restart;
-the application is in `content/euclid-book1/DOMAIN.md`.
+the application is in `content/euclid-book1/procedure/domain/README.md`.
 
 ## The questions
 

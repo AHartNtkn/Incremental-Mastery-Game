@@ -1,0 +1,268 @@
+{
+ "id": "equilateral_at_point",
+ "family": "equilateral_at_point",
+ "params": {
+  "Ax": 0.3,
+  "Ay": 0.6,
+  "Bx": 0.6,
+  "By": 0.3,
+  "Cx": 0.85,
+  "Cy": 0.45
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.6
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.6,
+    0.3
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.45
+   ]
+  },
+  "sBC": {
+   "seg": "BC"
+  }
+ },
+ "traces": [
+  {
+   "method": "I.2_then_I.1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I2",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.018386648646,
+       0.524541929927
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AE"
+        ],
+        [
+         "s:BC"
+        ]
+       ]
+      ]
+     },
+     "reason": "at the point A place AE equal to the given straight line BC",
+     "free": "the end of BC A is joined to, and the side of the equilateral triangle: the same argument",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AE"
+     },
+     "reason": "draw AE"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I1",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.224541929927,
+       0.318386648646
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AE"
+        ],
+        [
+         "s:AF"
+        ]
+       ],
+       [
+        "=",
+        [
+         "s:AE"
+        ],
+        [
+         "s:EF"
+        ]
+       ]
+      ]
+     },
+     "reason": "on AE describe the equilateral triangle AEF",
+     "free": "either side of AE: the same argument",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "draw its side AF"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "EF"
+     },
+     "reason": "draw its side EF"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s3#0",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AF"
+      ],
+      [
+       "s:BC"
+      ]
+     ],
+     "reason": "AF equals AE, and AE equals BC: AF equals BC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s3#1",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "EF equals AE, and AE equals BC: EF equals BC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "g.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s6",
+      "step:s7"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AE"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AF"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:EF"
+       ]
+      ]
+     ],
+     "reason": "the triangle AEF has its three sides each equal to BC, and its corner A at the given point"
+    }
+   ]
+  }
+ ]
+}

@@ -43,7 +43,7 @@ Nothing in the repo is kept as a historical record (the project lead, 2026-12-01
 
 | Path | What it holds |
 | --- | --- |
-| [`content/grade4/`](content/grade4/) | The 4th-grade subject under procedure P: domain plan (`DOMAIN.md`), bank, traces and translation. Tasks follow the [task construction from note 38](docs/theory/archive/38-hands-on-task-answer.md). |
+| [`content/grade4/`](content/grade4/) | The 4th-grade subject under procedure P: domain (`DOMAIN.md`, and the sample stage's record in `procedure/domain/`), bank, traces and translation. Tasks follow the [task construction from note 38](docs/theory/archive/38-hands-on-task-answer.md). |
 | [`content/euclid-book1/`](content/euclid-book1/) | Book I under procedure P (note 15 §7.16). Subject content: the project lead does not read it. |
 | [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, item compiler and the gate suite (`npm run gates`). |
 | [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine. Runs the grade 4 DAG, the demo DAG. |

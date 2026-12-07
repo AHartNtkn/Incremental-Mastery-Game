@@ -1,0 +1,50 @@
+{
+ "id": "regroup_units.6a8fff74",
+ "family": "regroup_units",
+ "givens": {
+  "count": 10,
+  "from_unit": 10,
+  "to_unit": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:to_unit",
+      "given:from_unit"
+     ],
+     "result": 10,
+     "reason": "how many 10s make one 100? 10"
+    },
+    {
+     "id": "s2",
+     "rule": "qty.how_many",
+     "inputs": [
+      "given:count",
+      "step:s1"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "10 10s in groups of 10: each group makes one 100"
+    },
+    {
+     "id": "s3",
+     "rule": "div.self",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 1,
+     "reason": "10 ÷ 10 is 1"
+    }
+   ]
+  }
+ ]
+}

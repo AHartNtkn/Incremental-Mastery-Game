@@ -241,8 +241,8 @@ it needs.
    expanded, §7.16 rule 8) and suppositions (note 51); then Book I's
    hand-written modules are replaced by compiled items with a figure kit.
 8. **Six grade 4 bank problems** whose methods contain other methods
-   (`MCAS-2024-12c`, `MCAS-2024-28b`, `MCAS-2025-13`, `MCAS-2025-14d`,
-   `MCAS-2026-12a`, `MCAS-2026-12d`): either the longer method is a lesson
+   (`other_rectangle.9d84c0cf`, `dec_between.37d12e80`, `dec_less_model.4b0db178`, `between_units.cc504a6a`,
+   `round_cards.e2441603`, `round_cards.99f4ada2`): either the longer method is a lesson
    variation, not an admitted method, or the shorter one is not admitted
    under the item's palette. §7.16 rule 11 decides, applied by the grade 4
    thread.

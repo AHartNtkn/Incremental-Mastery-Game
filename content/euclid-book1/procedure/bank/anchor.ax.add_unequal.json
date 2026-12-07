@@ -4,26 +4,27 @@
  "item": null,
  "anchor_of": "ax.add_unequal",
  "written_anchor": "ax.add_unequal",
- "taken_from": "adm1911_07_8b",
+ "taken_from": "quad_sides_exceed_diagonals",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "a:BAC"
+    "s:AB",
+    "s:BC"
    ],
    [
-    "a:ABC",
-    "a:ACB"
+    "s:AC"
    ]
   ],
   "h2": [
-   "=",
+   ">",
    [
-    "a:BAC"
+    "s:AD",
+    "s:CD"
    ],
    [
-    "a:BAC"
+    "s:AC"
    ]
   ]
  },
@@ -41,16 +42,17 @@
      "result": [
       ">",
       [
-       "a:BAC",
-       "a:BAC"
+       "s:AB",
+       "s:AD",
+       "s:BC",
+       "s:CD"
       ],
       [
-       "a:ABC",
-       "a:ACB",
-       "a:BAC"
+       "s:AC",
+       "s:AC"
       ]
      ],
-     "reason": "add the angle BAC to both: BAC taken twice is greater than the three angles BAC, ABC, ACB together"
+     "reason": "adding: the four sides are together greater than twice AC"
     }
    ]
   }

@@ -1,22 +1,56 @@
 {
  "id": "anchor-rel.equal_groups_total",
  "family": "step:rel.equal_groups_total",
- "numbers": "written (the inputs of MCAS-2019-18 step s2)",
+ "numbers": "written (the inputs of W-sum_times-gate step s8)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "A runner runs 3/8 mile each day for 6 days. How many miles does the runner run, as a fraction?",
+   "text": "How many miles does the runner run in 4 days?",
    "asks": [
     {
      "situation": "equal_groups_total",
      "q": [
-      6,
-      3
+      4,
+      5
+     ]
+    },
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      4,
+      1
+     ]
+    },
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      4,
+      2
+     ]
+    },
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      4,
+      2
      ]
     }
    ]
   },
-  "in1": 3
+  "in1": {
+   "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 2/5 mile.",
+   "asks": [
+    {
+     "situation": "join",
+     "q": [
+      1,
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  "in2": 5
  },
  "traces": [
   {
@@ -28,13 +62,14 @@
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:in0",
-      "given:in1"
+      "given:in1",
+      "given:in2"
      ],
      "result": [
-      6,
-      3
+      4,
+      5
      ],
-     "reason": "the clause reads: equal groups, 6 and 3, and the total is wanted: it is the product of the two"
+     "reason": "the clause reads: equal groups, 4 and 5, and the total is wanted: it is the product of the two"
     }
    ]
   }

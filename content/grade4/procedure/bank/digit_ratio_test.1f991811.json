@@ -1,0 +1,107 @@
+{
+ "id": "digit_ratio_test.1f991811",
+ "family": "digit_ratio_test",
+ "givens": {
+  "a": 7193,
+  "b": 39025,
+  "digit": 9,
+  "ratio": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      3,
+      9,
+      1,
+      7
+     ],
+     "reason": "write the first number, 7,193, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 1,
+     "reason": "find the 9 in the first number: it is in the tens"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 90,
+     "reason": "a 9 in the tens is worth 90"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      5,
+      2,
+      0,
+      9,
+      3
+     ],
+     "reason": "write the second number, 39,025, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:digit"
+     ],
+     "result": 3,
+     "reason": "find the 9 in the second number: it is in the thousands"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s4#3",
+      "step:s5"
+     ],
+     "result": 9000,
+     "reason": "a 9 in the thousands is worth 9,000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 100,
+     "reason": "9,000 is 100 times 90: each place is ten times the one to its right"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:ratio"
+     ],
+     "result": true,
+     "reason": "it is 100 times; the statement says 100 times"
+    }
+   ]
+  }
+ ]
+}

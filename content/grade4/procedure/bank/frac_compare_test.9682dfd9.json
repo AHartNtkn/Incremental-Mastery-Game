@@ -1,0 +1,290 @@
+{
+ "id": "frac_compare_test.9682dfd9",
+ "family": "frac_compare_test",
+ "givens": {
+  "a_n": 3,
+  "a_d": 6,
+  "c_n": 2,
+  "c_d": 5,
+  "op": "="
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 5 is a multiple of the other: use 6 × 5",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 30,
+     "reason": "6 × 5",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 15,
+     "reason": "3 × 5"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 12,
+     "reason": "2 × 6"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s3",
+      "step:s2",
+      "step:s4",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "both in thirtieths: compare how many, 15 and 12"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says =; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 6,
+     "reason": "3 × 2",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_n"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s2",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: twelfths are larger than fifteenths, so 6/12 is greater than 6/15"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says =; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:a_d",
+      "given:a_n"
+     ],
+     "result": 3,
+     "reason": "6 − 3"
+    },
+    {
+     "id": "s2",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:c_d",
+      "given:c_n"
+     ],
+     "result": 3,
+     "reason": "5 − 2"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s1",
+      "given:a_d",
+      "step:s2",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "each is 3 parts short of a whole: sixths are smaller than fifths, so the first piece missing is smaller"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": ">",
+     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+    },
+    {
+     "id": "s5",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s4",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says =; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": "=",
+     "reason": "6 against the 6 parts of the whole: the first fraction is exactly one half"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.double",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "4 against the 5 parts of the whole: the second fraction is less than one half"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says =; the fractions say >"
+    }
+   ]
+  }
+ ]
+}

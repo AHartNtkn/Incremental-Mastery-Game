@@ -1,0 +1,797 @@
+{
+ "id": "rect_perimeter_units.53d67075",
+ "family": "rect_perimeter_units",
+ "givens": {
+  "l": 15,
+  "w": 12,
+  "unit": "feet",
+  "story": [
+   {
+    "text": "A rectangle is 15 feet long and 12 feet wide. What is its perimeter, and in what unit?",
+    "asks": [
+     {
+      "situation": "perimeter",
+      "q": [
+       15,
+       12,
+       15,
+       12
+      ]
+     }
+    ],
+    "unit": "feet"
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      15,
+      12,
+      15,
+      12
+     ],
+     "reason": "a rectangle has two sides of 15 and two of 12"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      15,
+      12,
+      15,
+      12
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one of the sides, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one of the sides, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 7,
+     "reason": "add the ones digits: 5 + 2"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s5#0"
+     ],
+     "result": 12,
+     "reason": "and the next ones digit: 7 + 5"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "step:s6#0"
+     ],
+     "result": 14,
+     "reason": "and the next ones digit: 12 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13",
+      "step:s5#1"
+     ],
+     "result": 3,
+     "reason": "and the next tens digit: 2 + 1"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14",
+      "step:s6#1"
+     ],
+     "result": 4,
+     "reason": "and the next tens digit: 3 + 1"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15",
+      "step:s12"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the tens: 4 + 1"
+    },
+    {
+     "id": "s17",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s11"
+     ],
+     "result": 54,
+     "reason": "read the sum off the chart: 54",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "feet",
+     "reason": "the sides are in feet, so the distance around is in feet"
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s18",
+      "step:s19"
+     ],
+     "result": [
+      54,
+      "feet"
+     ],
+     "reason": "the perimeter and its unit"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double each side and add",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      15,
+      12,
+      15,
+      12
+     ],
+     "reason": "a rectangle has two sides of 15 and two of 12"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      15,
+      12,
+      15,
+      12
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the length, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 5 + 5"
+    },
+    {
+     "id": "s5",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s6"
+     ],
+     "result": 30,
+     "reason": "read the sum off the chart: 30",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s12#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s12#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s13"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s13",
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "4 and a 0 in the ones: bring the 4 down"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s15"
+     ],
+     "result": 5,
+     "reason": "add the tens digits: 3 + 2"
+    },
+    {
+     "id": "s20",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s18"
+     ],
+     "result": 54,
+     "reason": "read the sum off the chart: 54",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "feet",
+     "reason": "the sides are in feet, so the distance around is in feet"
+    },
+    {
+     "id": "s23",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s21",
+      "step:s22"
+     ],
+     "result": [
+      54,
+      "feet"
+     ],
+     "reason": "the perimeter and its unit"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double a length plus a width",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      15,
+      12,
+      15,
+      12
+     ],
+     "reason": "a rectangle has two sides of 15 and two of 12"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      15,
+      12,
+      15,
+      12
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the length, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 7,
+     "reason": "add the ones digits: 5 + 2"
+    },
+    {
+     "id": "s6",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s5"
+     ],
+     "result": 27,
+     "reason": "read the sum off the chart: 27",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "step:s5"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 7 + 7"
+    },
+    {
+     "id": "s11",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "add the tens digits: 2 + 2"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the tens: 4 + 1"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s12"
+     ],
+     "result": 54,
+     "reason": "read the sum off the chart: 54",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "feet",
+     "reason": "the sides are in feet, so the distance around is in feet"
+    },
+    {
+     "id": "s19",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17",
+      "step:s18"
+     ],
+     "result": [
+      54,
+      "feet"
+     ],
+     "reason": "the perimeter and its unit"
+    }
+   ]
+  }
+ ]
+}

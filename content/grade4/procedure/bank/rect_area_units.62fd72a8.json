@@ -1,0 +1,76 @@
+{
+ "id": "rect_area_units.62fd72a8",
+ "family": "rect_area_units",
+ "givens": {
+  "l": 8,
+  "w": 4,
+  "unit": "feet",
+  "story": [
+   {
+    "text": "A rectangle is 8 feet long and 4 feet wide. What is its area, and in what unit?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       8,
+       4
+      ]
+     }
+    ],
+    "unit": "feet"
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "a rectangle 8 by 4 is covered by rows of unit squares: its area is the product of the length and the width"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 32,
+     "reason": "8 × 4"
+    },
+    {
+     "id": "s3",
+     "rule": "unit.area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "square feet",
+     "reason": "the sides are in feet, so the area is in square feet"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      32,
+      "square feet"
+     ],
+     "reason": "the area and its unit"
+    }
+   ]
+  }
+ ]
+}

@@ -6,45 +6,37 @@ reference; nothing here is a rule beyond this subject.
 
 ## Sample (P step 1)
 
-1. **Sources and scope** are in [`DOMAIN.md`](DOMAIN.md) (note 39 S1–S3).
-   The item table is `procedure/domain/items.csv`: 214 items, 154 in
-   scope (86 Massachusetts, 68 New York). It stores no item text (licences).
+1. **Sources and scope** are the sample stage's (`procedure/domain/README.md`
+   and `procedure/domain/LOG.md`, which this side does not open). What
+   this side reads of the sample is `procedure/domain/statements.json`
+   ([`DOMAIN.md`](DOMAIN.md)).
 2. **A stem that quantifies over its answer options** ("which comparison is
    true?", "which number rounds to 17,000?") samples a test of one
    statement. Its family is that test on one candidate, and the candidate
    stored is the first option the key marks correct (S5: the options are
-   the publisher's scoring format, not the problem). Where the options are
+   the source's scoring format, not the problem). Where the options are
    needed to state the problem at all ("which decimal is closest to x?"),
    the candidates are givens of the family (`dec_closest`).
 3. **A constructed-response item that asks several things** is one item
    with several parts. Each part is a row of `items.csv` with its own
    family, and the item's weight 1 is split equally among its parts, so
    the item still counts once in D.
-4. **Instances.** New York's released items keep their own numbers.
-   Massachusetts' released items keep theirs where the release shows them
-   legibly; the rest of Massachusetts' items are described, not released,
-   and their instances are generated from the family and the description
-   (S2), seeded by the item key so the bank is reproducible. Each bank
-   problem records which (`numbers`). Where a description or key fixes a
-   number (a quotient and remainder from the key, a total angle), the draw
-   respects it (`params` on the bank problem).
-5. **Description bleed.** The Massachusetts item tables wrap descriptions
-   across rows. Where an item's description had to be reassembled, the
-   family was chosen from the reassembled text. The calls that were not
-   clear-cut: MCAS-2024-7d ("critique an estimate based on place value",
-   taken as a rounding test); ~~MCAS-2024-34 (addition and subtraction of
-   mixed numbers in a word problem, one answer, taken as addition)~~
-   MCAS-2024-34 is `mixed_add_sub`, both operations (trace review 1,
-   finding 31); MCAS-2024-22 (an equivalent fraction with a given
-   denominator).
+4. **Instances.** Each sampled problem's numbers are the item's own where
+   its source shows them, and otherwise written from the item by the
+   sample stage (its record says which). Where a family fixes a number
+   from the item (a quotient and remainder, a total angle), the bank
+   problem records it (`params`).
+5. **Families chosen from an item's description** are the sample
+   stage's calls (its log). Two were corrected by review:
+   mixed_add_sub.fdf5f89c is `mixed_add_sub`, both operations (trace review 1,
+   finding 31).
 6. **A requested form.** Grade 4 does not require lowest terms, so
    fraction answers keep the denominator their method produces. Where an
-   item asks for an improper fraction (NYSTP-2026-30), the family asks for
+   item asks for an improper fraction (frac_from_model.9221e487), the family asks for
    one; where it asks for a mixed number, the family does.
-7. ~~**"Closest to"** in NYSTP-2026-19 is the option format around an exact
+7. ~~**"Closest to"** in closest_left.fd7cf8e9 is the option format around an exact
    two-step subtraction; the family is the subtraction (S5).~~ Superseded:
-   the item's standard (NY-4.OA.3b) is assessing reasonableness by
-   ~~estimation, so the family is `estimate_left` (round each amount to the
+   ~~the item assesses reasonableness by estimation, so the family is `estimate_left` (round each amount to the
    nearest ten, then subtract), the estimate the item scores (trace review
    1, finding 34).~~ Superseded by item 59.
 
@@ -87,8 +79,7 @@ reference; nothing here is a rule beyond this subject.
 14. ~~**Stories** are displayed as sentences. Each sentence is a given with
     its text and the situation its text describes; recognising the
     operation is a decision whose input is the sentence (`op.*`, keyed by
-    the option picked). The situation types follow the problem structures
-    of the standards: join, take away, missing part (part–whole with the
+    the option picked). The situation types are: join, take away, missing part (part–whole with the
     part unknown), equal groups (total unknown), share equally, how many
     groups, missing factor (area ÷ side), area, perimeter; and a leftover
     sentence says what to do with a remainder.~~ *Superseded by item 27 (trace review 2, A1–A3).*
@@ -98,8 +89,8 @@ reference; nothing here is a rule beyond this subject.
     reading is [inner, outer] where the ray crosses, a pair of rays is
     their two directions. What is counted or read off them is a step.
 16. **Methods.** Multiplication is partial products and division is
-    partial quotients, place by place (4.NBT.5, 4.NBT.6); addition and
-    subtraction are the column methods (4.NBT.4). A step is a fact only
+    partial quotients, place by place; addition and
+    subtraction are the column methods. A step is a fact only
     inside the facts: `add.fact` (one addend at most 9, sum at most 19),
     `sub.fact`, `mul.fact` (one-digit factors), `div.fact` (exact, quotient
     at most 10), `test.divides` (n at most 10k).
@@ -121,13 +112,12 @@ reference; nothing here is a rule beyond this subject.
     (total ÷ each = letter). The multiplication form (each × letter = total)
     is the same equation solved the same way; it is not traced, for the
     reason in item 18 (open gap for the second review).~~ *Not sound (trace review 2, A4): superseded by item 28.*
-20. **The letter** in NYSTP-2026-41 is stored as `n`; the release's own
-    letter was not recorded in the item table. Any letter is the same task.
+20. **The letter** in equation_div.7fae34d4 is stored as `n`. Any letter is the same task.
 21. ~~**Several right answers.** Where a family's problem admits several
     answers (`round_cards` with "any", `other_rectangle`), each answer has
     its own trace, named by the answer.~~ *Superseded for `other_rectangle` by item 39, and for ranges and `round_cards` by item 41.*
-22. **MCAS-2026-6** is generated with two ticks per third (n = 5, d = 3),
-    so the equivalence its standard (4.NF.A.1) samples is on the trace.
+22. **frac_plot.10885a5e** is generated with two ticks per third (n = 5, d = 3),
+    so the equivalence the item asks for is on the trace.
 23. **No wholes.** A mixed-number answer with 0 wholes is written as the
     fraction alone.
 
@@ -182,7 +172,7 @@ reviews/trace-review-2.md. The rules adopted:
     written (`fac.decide_pair` / `fac.decide_go_on`), and the partner is
     the missing-factor fact or the quotient already found. The prime test
     stops at the first factor other than 1.
-30. **Divisibility** (4.OA.4): a fact when n is in k's facts (n ≤ 10k);
+30. **Divisibility**: a fact when n is in k's facts (n ≤ 10k);
     beyond the facts, 2, 5 and 10 by the ones digit (`test.even`,
     `test.ends_0_or_5`, `test.ends_0`); any other k by dividing and
     looking at what is left. For 2, 5 and 10 beyond the facts both the
@@ -242,11 +232,10 @@ reviews/trace-review-2.md. The rules adopted:
     that the parts match, that the rectangle is a different one) stays a
     step though no later step takes it as input. Anchors' reasons are
     rewritten from their own inputs (amended by item 44).
-37. **NYSTP-2024-44** (review 2, C21). The publisher's scoring guide
-    (2024 grade 4 scoring materials, question 44, guide paper 1) credits
-    the exact answer, 15, found by computing the total, dividing and
-    interpreting the remainder. The family keeps its exact answer. Guide
-    paper 2 also credits a drawing with repeated addition; the trace
+37. **mul_then_group.26ff2880** (review 2, C21). The item is credited for
+    the exact answer, found by computing the total, dividing and
+    interpreting the remainder (the sample stage's record). The family keeps its exact answer. A drawing with repeated addition
+    is credited too; the trace
     follows multiply then divide and that route is refused (§7.16 rule
     11).
 
@@ -281,7 +270,7 @@ that the bank does not pass. These rules answer it.
     fractions: over a common denominator, which is written (4 × 5 = 20),
     always; against one half (`frac.meth_half`, `frac.via_benchmark`) when
     that settles it (the fractions fall on different sides of one half,
-    or both are one half). Adding or subtracting mixed numbers (4.NF.3c):
+    or both are one half). Adding or subtracting mixed numbers:
     wholes and parts separately, or each turned into parts first
     (`mix.meth_wholes`, `mix.meth_convert`); this covers `mixed_sub`,
     `mixed_add_sub` and `mixed_sum_test`. The choice is a decision step
@@ -330,10 +319,10 @@ that the bank does not pass. These rules answer it.
     sum, factor, part) still fixes how the known quantities are placed and
     which methods apply. A clause's step takes the earlier clauses that
     set its scene as inputs, so the quantities it places are on its inputs.
-46. **Perimeter: two taught methods** (4.MD.3; §7.16 rule 11): add the
+46. **Perimeter: two taught methods** (§7.16 rule 11): add the
     four sides, or add a length and a width and double the sum
     (`meth.add_sides`, `meth.double_sum`). Both are traced. **Comparing
-    fractions with the same numerator** (4.NF.2) by the sizes of the parts
+    fractions with the same numerator** by the sizes of the parts
     (`frac.meth_numerators`, `frac.via_numerators`) is a third traced
     method where it applies. `mixed_missing` has both mixed-number methods
     (item 40).
@@ -371,7 +360,7 @@ one severe and three medium findings.
     rectangle's route is a decision keyed by the option picked
     (`rect.meth_one`, `rect.meth_recall`, `rect.meth_divide`); recalling a
     fact is an option only when the area has another pair in the times
-    tables. **Creating common numerators** (4.NF.2) joins item 46's
+    tables. **Creating common numerators** joins item 46's
     part-size method: where one numerator is a multiple of the other, the
     fraction with the smaller one is scaled to match, then the sizes of
     the parts decide ~~(and only then)~~ (item 70: where neither is a
@@ -383,16 +372,15 @@ one severe and three medium findings.
 51. **Smaller rules from review 5.** A plain fraction (m = 1 in
     `whole_times_test`) and a count of 1 are not multiplied. One whole in
     the parts of a mixed number is `frac.whole_as` wherever it is
-    written. A square's sides are one check. MCAS-2026-8's key marks true
-    statements, so its instance is drawn true (`holds`); NYSTP-2024-24's
+    written. A square's sides are one check. whole_times_test.a994be7d's key marks true
+    statements, so its instance is drawn true (`holds`); whole_times_test.173ddda0's
     stem asks which equation is not true and its key marks 5 × 3/4 =
     15/20, so the stored statement is false. **Kept, with reasons:**
     whole numbers are compared two digits at once (`cmp.digits`) and
     otherwise place by place, one way for every size (item 89: the
-    earlier one-step comparison up to 1,000 was set by a standard's grade
-    level, which decides nothing); whether k divides n
+    earlier one-step comparison up to 1,000 had no reason of its own); whether k divides n
     is recalled within the facts and found by dividing beyond them (item
-    30); NYSTP-2026-19 rounds every number its story gives, as its item
+    30); closest_left.fd7cf8e9 rounds every number its story gives, as its item
     does. **Refused** (§7.16 rule 11): comparing decimals place by place;
     the bank compares them as counts of one unit (item 36)~~, and the
     interface asks for those counts~~ (reason replaced by item 77).
@@ -407,8 +395,8 @@ severe findings and three medium ones.
     sum away (`meth.subtract_each`, `meth.add_known_first`). Two kinds
     bought in the same number: multiply each and add, or add the prices
     and multiply once (`meth.each_then_add`, `meth.combine_first`, with
-    `rel.same_count` reading the two clauses as groups of one of each;
-    4.OA.3 with the distributive property). The generator draws two
+    `rel.same_count` reading the two clauses as groups of one of each,
+    with the distributive property). The generator draws two
     different prices. **Part sizes after creating common numerators**
     (amends item 50): the part-size step decides every case, equal parts
     included, so "equal" follows from the parts being the same size.
@@ -424,7 +412,7 @@ severe findings and three medium ones.
     fills two answer boxes and then submits the three answers as one
     record; `mul_area_model`'s model shows how the factors split, and
     its parts are the partial products the trace computes; a common
-    denominator need not be the least (4.NF.2).
+    denominator need not be the least.
 
 ## Trace rework after review 7 (P step 2)
 
@@ -462,7 +450,7 @@ two medium findings and five low ones.
     and the parts and shaded parts are counted off them (`frac_sub_like`,
     `equiv_numerator_model`, `equiv_test_model`). A whole in a story is
     written as parts (`frac.whole_as`) before the missing part is found.
-    NYSTP-2026-44's shape B is a square given by its area: its side is the
+    larger_perimeter.43f0e847's shape B is a square given by its area: its side is the
     number that times itself makes the area (`rel.square_area`,
     `mul.square_fact`), and its four sides are equal. In the times-each
     route of `sum_times` the days clause is read once per amount, since
@@ -480,8 +468,8 @@ two medium findings and five low ones.
     learner makes the same check in every column or place, and skipping it
     would need its own recognition that the rival cannot happen, which is
     a decision in itself (unlike a 0 below, which leaves nothing to
-    subtract, item 31). ~~NYSTP-2026-19 keeps the estimate to the nearest
-    ten (item 7): the item's key, 350, is an option of the publisher's
+    subtract, item 31). ~~closest_left.fd7cf8e9 keeps the estimate to the nearest
+    ten (item 7): the item's key, 350, is an option of the source's
     scoring format (S5, item 2), and the bank problem states its rounding,
     so its answer is 340; the step types sampled are the same.~~
     Superseded by item 59.
@@ -489,31 +477,30 @@ two medium findings and five low ones.
 ## Trace rework after review 9 (P step 2)
 
 Review 9 (reviews/trace-review-9.md) found
-one severe and five medium findings. Three New York items were checked
-against the released test (nysedregents.org, 2024–2026 grade 4 released
-items); only the facts used are recorded here.
+one severe and five medium findings. Three items were checked against
+their source by the sample stage; only the facts used are recorded here.
 
 58. **What the item shows decides what is read** (extends item 56).
     A straight angle that is named, not measured, is recognised as 180°
-    (`ang.straight`; NYSTP-2024-7, whose item asks for the equation). An
+    (`ang.straight`; angle_equation_straight.a92e86c7, whose item asks for the equation). An
     item that asks for an equation has it written, one key per form
     (`eq.write_difference`, `eq.write_missing_addend`,
     `eq.write_quotient`, `eq.write_missing_factor`, `eq.write_product`;
     `eq.write`/`eq.write_missing` are gone): for a missing part either
     form is correct, so the form is a decision (`eq.decide_difference`,
-    `eq.decide_addend`; MCAS-2025-23, NYSTP-2025-43, NYSTP-2024-7); a
+    `eq.decide_addend`; angle_equation.b64b7c04, angle_equation_solve.0f9f17e3, angle_equation_straight.a92e86c7); a
     two-step story whose options are equations writes the product found
-    and then the share (NYSTP-2025-17). An item shown as an equation is a
+    and then the share (equations_mul_div.c56f8d8c). An item shown as an equation is a
     clause that is the equation, read as one (`rel.equation_addend`;
-    MCAS-2024-5, MCAS-2026-19, NYSTP-2025-27). Items that show fraction
+    th_missing.62c7be0d, th_missing.ff9670fe, mixed_missing_eq.50f7a3bb). Items that show fraction
     or decimal models give the models (`frac_compare_model`,
     `frac_compare_model_write`, `equiv_test_model`, `dec_less_model` with
     `dec.read_model`). Items that ask for the unit of a perimeter or area
     give it (`unit.perimeter`, `unit.area`). Generated instances follow
-    their descriptions (a unit fraction in MCAS-2025-30, fractions
-    greater than 1 in MCAS-2025-38).
-59. **NYSTP-2026-19** (replaces item 7 and the item 57 sentence on it).
-    The released item gives four options, 250, 300, 350 and 400, which
+    their descriptions (a unit fraction in model_product_test.2a1445c5, fractions
+    greater than 1 in equiv_test.f740124d).
+59. **closest_left.fd7cf8e9** (replaces item 7 and the item 57 sentence on it).
+    The item gives four options, 250, 300, 350 and 400, which
     are needed to state it, so they are givens (item 2's second case):
     `closest_left` finds what is left and keeps the nearest option
     (`cmp.decide_take`/`keep`). Working it out exactly always settles it;
@@ -550,32 +537,32 @@ three severe and three medium findings.
 
 62. **Equations, all of them** (extends item 58). An item that asks for an
     equation for a sum of fractions writes it with its sum
-    (`eq.write_frac_sum`; MCAS-2025-39). For a missing factor the
+    (`eq.write_frac_sum`; frac_add_equation.c91f89bd). For a missing factor the
     equation's form (`total ÷ k = x` or `k × x = total`) is a decision of
     its own (`eq.decide_quotient`, `eq.decide_factor`), made after the
     relation is read and before it is solved, so every form meets every
-    solving method (NYSTP-2026-41, MCAS-2025-29b, NYSTP-2025-17); the
+    solving method (equation_div.7fae34d4, equation_div.737cf918, equations_mul_div.c56f8d8c); the
     method keys (`meth.divide`, `meth.recall_factor`) record only how the
-    unknown is found. NYSTP-2026-41 uses the item's letter, b. "Which
+    unknown is found. equation_div.7fae34d4 uses the item's letter, b. "Which
     fraction can be added to 4/12 to make 1 whole?" is its own reading
     (`rel.add_to_make`), after writing the whole as parts, with both of
     item 28's routes (`meth.subtract`, `meth.recall_part` with
-    `add.missing_fact`; NYSTP-2024-11, family `to_whole`). **Closest
+    `add.missing_fact`; to_whole.da2b7b3c, family `to_whole`). **Closest
     option:** rounding first is withdrawn as a method (item 59): whether it
     picks the right option cannot be read at the choice, only checked
     after, so it is refused and the exact route is the one traced.
     **Expressions in hundredths:** an item that asks for the equivalent
-    expression answers with it (`th_expr`, MCAS-2025-28; `th_expr_model`,
-    which reads the two models, MCAS-2026-3). "Which model shows the
+    expression answers with it (`th_expr`, th_expr.361d2adc; `th_expr_model`,
+    which reads the two models, th_expr_model.47a4af3e). "Which model shows the
     product" is a test of the keyed model (item 2; `model_product_test`,
-    MCAS-2025-30).
+    model_product_test.2a1445c5).
 63. **Smaller rules from review 10.** Counts of tenths or hundredths are
     compared with their unit as an input everywhere (`frac.cmp_like`).
     A sum of fractions with whole terms (6/6) has a wholes-first route that
-    reads each as 1 whole (`frac.as_whole`; NYSTP-2024-35). **Reason for
+    reads each as 1 whole (`frac.as_whole`; mixed_sum_test.d17f4ccb). **Reason for
     refusing to add a square's four sides** (item 60): the square's sides
     are one length four times, so their sum is 4 × side by the meaning of
-    multiplication as equal groups (3.OA.1), and 4.MD.3 gives the square's
+    multiplication as equal groups, which gives the square's
     perimeter by its formula; the rectangle, whose sides differ, keeps the
     adding route. **Kept:** a one-place quotient below ten groups stays one
     `div.qdigit` (review 6 L-5); the order of trying cards for "any" is
@@ -589,7 +576,7 @@ Review 11 (reviews/trace-review-11.md) found
 two severe and four medium findings.
 
 64. **A fraction is read as parts of a unit fraction, and a count of parts
-    is named as a fraction** (4.NF.3a, 4.NF.4a–b). Wherever fractions are
+    is named as a fraction**. Wherever fractions are
     worked as counts (adding, taking away, multiplying by a whole number,
     testing a sum), each is first read as n parts of size 1/d
     (`frac.unit_count`), and a count found is named as a fraction with
@@ -600,7 +587,7 @@ two severe and four medium findings.
     (`frac.decide_scale_one`; `th_expr`, `th_expr_model`, `th_missing`).
     Creating common numerators has its own decision
     (`frac.decide_num_same`, `frac.decide_num_scale`).
-65. **Smaller rules from review 11.** MCAS-2026-24 asks two things and is
+65. **Smaller rules from review 11.** One item asks two things and is
     two parts (item 3): the fractions the models show (`fracs_from_models`)
     and their comparison (`frac_compare_model`), each weight 0.5; the
     "reason about the size" it asks for is the comparison's traced method.
@@ -637,11 +624,9 @@ Review: `reviews/trace-review-12.md`.
     the reverse, `frac.via_gap`). A gap route with unequal gaps is
     refused: comparing the missing pieces is then itself a comparison of
     two fractions with different numerators and denominators, so the
-    route does not shorten anything~~, and 4.NF.2 names only common
-    denominators, common numerators and benchmark fractions as methods~~
-    (struck by item 72: the equal-gap route is not named there either).
+    route does not shorten anything.
     Each method is a choice keyed by the option picked (§7.15 item 13).
-67. **The different perimeter is found** (MCAS-2024-12c; supersedes the
+67. **The different perimeter is found** (other_rectangle.9d84c0cf; supersedes the
     reasons kept in items 61, 63 and 65). After the new sides are checked
     to differ, both rectangles' perimeters are found by one of the three
     taught methods (item 60), chosen once for both, from their four sides
@@ -660,10 +645,10 @@ Review: `reviews/trace-review-12.md`.
     the same number of parts are decided the same size by
     `frac.decide_same`, the one key for that recognition, no longer by
     `test.equal`. Two word problems become stories (item 56):
-    MCAS-2024-34 reads a join clause and a take-away clause
-    (`mixed_add_sub`), and MCAS-2024-30 reads equal rows with none left
-    over as a factor pair (`factors_story`, `rel.arrays`; the item is
-    unreleased, so the context is the one its description names).
+    mixed_add_sub.fdf5f89c reads a join clause and a take-away clause
+    (`mixed_add_sub`), and factors_story.8df482e0 reads equal rows with none left
+    over as a factor pair (`factors_story`, `rel.arrays`; the context is the one the
+    sampled problem names).
 69. **Why the ones digit is sometimes a step** (restates the item 65
     reason, which did not describe the bank). ~~Where the place of a digit
     is found by a step (`pv.place_of`, in value-of-a-digit and ratio
@@ -685,8 +670,8 @@ Review: `reviews/trace-review-12.md`.
 Review: `reviews/trace-review-13.md`.
 
 70. **Taught routes added, one key per recognition** (review 13 S-1, M-3,
-    M-4). *Common numerators*: 4.NF.2 says "creating common denominators
-    or numerators" with no multiple condition, so where neither numerator
+    M-4). *Common numerators*: creating common numerators needs no multiple
+    condition, so where neither numerator
     is a multiple of the other, each fraction is scaled by the other's
     numerator (`frac.decide_num_scale_both`, the rival of "already the
     same" and "scale one fraction"); the part-size route is offered
@@ -699,8 +684,7 @@ Review: `reviews/trace-review-13.md`.
     by transfer), and over-splitting is harmless for the units (Theorem
     2a), so the finer grain is kept; in the ones the digit is its value
     (item 69). *Rounding*: the halfway number between the two multiples
-    is taught for 4.NBT.3 (EngageNY grade 4 module 1, topic D, vertical
-    number lines), so `round_to` offers it beside the next-digit rule
+    is a taught method, so `round_to` offers it beside the next-digit rule
     (`rnd.meth_digit`, `rnd.meth_halfway`): the multiple below, half a
     unit added, the number compared with that (`compare_big`), then up
     (`rnd.decide_up_half`, adding one unit) or down
@@ -731,8 +715,8 @@ Review: `reviews/trace-review-13.md`.
     first reason alone (item 66; review 13 L-2). Anchor reasons for
     `frac.decide_same`, `cmp.decide_take`, `fac.decide_go_on` and the
     rounding methods are written from their inputs (item 49). ~~**Kept:**
-    MCAS-2025-22 stays a "needs/has" story read as a missing part
-    (review 13 L-3): the item is unreleased and its one-line description
+    add_missing.e694eadf stays a "needs/has" story read as a missing part
+    (review 13 L-3): the sampled problem
     names an addend and a sum, which both readings fit; the recognition
     (`rel.missing_part` against `rel.equation_addend`) has the same
     pattern sought, a missing part.~~ (withdrawn by item 73)
@@ -754,7 +738,7 @@ Review: `reviews/trace-review-14.md`.
     *A count of a place's units* is that place's term key everywhere
     (`from_units`; item 70); `pv.times_pow10` stays for a product shown
     as "× 10,000" and for unit conversions. *Halfway rounding* compares
-    numbers below 1,000 in one step (`cmp.whole`, item 51). *MCAS-2025-22*
+    numbers below 1,000 in one step (`cmp.whole`, item 51). *add_missing.e694eadf*
     names an addend and a sum and no context, so it is an equation read
     by `rel.equation_addend` (item 58), not an invented story. The
     `other_rectangle` comment and item 72 now say what the item's
@@ -786,7 +770,7 @@ Review: `reviews/trace-review-15.md`.
     place found (`pv.unit_product`) as an input (M-3). *Whole number
     times a fraction by repeated addition is refused* (M-4), for the
     reason item 63 refuses adding a square's sides: k × n/d means k equal
-    groups of n parts of size 1/d (4.NF.4a, 4.NF.4b, 3.OA.1), so the
+    groups of n parts of size 1/d, so the
     parts are counted by k × n; the bank multiplies, and the interface
     takes the multiplication. *Smaller:* a row added to itself keeps its
     twin as a 0 in a column (`pv.all_zero`, items 31, 55); rounding
@@ -803,15 +787,15 @@ Review: `reviews/trace-review-16.md`.
     quotient offers the choice there (item 74). `th_missing` finds its
     tenths through the quotient, so its ÷ 10 gets the choice. Where the
     count is exactly the units that make one larger unit, the answer is 1
-    by `div.self`~~, with no relation read~~ (NYSTP-2026-17; the relation
+    by `div.self`~~, with no relation read~~ (regroup_units.6a8fff74; the relation
     is read, item 76). *The divide
     route of `other_rectangle` within the facts* recalls the partner from
     the fact it tested (`partner`, as the factor search does; M-2).
     *Tenths as hundredths* (M-3): an equivalent fraction from tenths to
     hundredths has two methods, finding the scale or "each tenth is ten
-    hundredths" (4.NF.5), chosen by `frac.meth_find_scale` /
+    hundredths", chosen by `frac.meth_find_scale` /
     `frac.meth_tenths`. *Test items are drawn true* (L-1; items 2, 51):
-    MCAS-2024-31, MCAS-2025-17 and MCAS-2025-27 now take `holds`. The
+    frac_compare_test.7c5d51ff, decimal_test.a39f42cb and div_place_test.93ce87c5 now take `holds`. The
     common numerator of the scale-both route is written once (L-2).
     **Kept:** doubling to compare with one half stays `mul.double` (M-4,
     judgment): whether it is the same recognition as a times fact or as
@@ -835,10 +819,10 @@ Review: `reviews/trace-review-17.md`.
     `frac.meth_find_scale` / `frac.meth_tenths` is posed each time (M-1).
     *Amounts used up from a whole are taken away* (item 50; M-2):
     `frac_from_whole_story` reads its clause as `rel.take_away`, as
-    MCAS-2024-34 does. *Test items drawn true* (item 75) include
-    MCAS-2024-20 (`straight_test`, L-1). *A count of units in a larger
+    mixed_add_sub.fdf5f89c does. *Test items drawn true* (item 75) include
+    straight_test.4ed15c43 (`straight_test`, L-1). *A count of units in a larger
     unit is read as how many groups* even when the count makes exactly
-    one (NYSTP-2026-17, item 71; L-2): the relation step stays and the
+    one (regroup_units.6a8fff74, item 71; L-2): the relation step stays and the
     quotient is `div.self`, with no method choice (item 75). **Kept:**
     "choose a side and divide" within the facts tests the side and
     recalls its partner (L-3): dividing within the facts is recalling the
@@ -856,7 +840,7 @@ Review: `reviews/trace-review-17.md`.
     as one fact family (1.OA.4, 2.OA.2), so the learner's recall is the
     same either way.~~ (withdrawn by item 77.) The product of the denominators stays a taught
     common denominator where neither is a multiple of the other (L-5;
-    item 53): 4.NF.1–2 do not ask for the least.
+    item 53): equivalence does not ask for the least.
 
 ## Trace rework after review 18 (P step 2)
 
@@ -864,9 +848,8 @@ Review: `reviews/trace-review-18.md`.
 
 77. **Rules from review 18.** *A missing part found within the facts poses
     subtract-or-recall wherever it is found* (M-2; withdraws the item 76
-    reason). 1.OA.4 and 3.OA.6 are parallel ("subtraction as an
-    unknown-addend problem", "division as an unknown-factor problem"),
-    so a missing part is treated as item 73 treats a missing factor:
+    reason). Subtraction is an unknown-addend problem as division is an
+    unknown-factor problem, so a missing part is treated as item 73 treats a missing factor:
     the two keys stay apart (whether they are one recognition is not
     decidable from the bank, note 15 §7.8 table, and over-splitting is
     harmless, Theorem 2a), and the choice is posed wherever a missing
@@ -912,7 +895,7 @@ Review: `reviews/trace-review-19.md`.
     rectangle, which is never a square. *A whole written as parts is
     written once per denominator* in the "turn each into parts" routes
     and reused (L-2). **Kept:** a distance on a number line from its
-    start (MCAS-2026-36 s13) is a difference found by subtracting, not a
+    start (dec_plot.0a83b502 s13) is a difference found by subtracting, not a
     missing part (L-1, judgment): the learner takes the start away from
     the number, as item 36 traces it. A one-digit difference is its ones
     digit, with nothing to compose (L-3): a commit with one possible
@@ -931,7 +914,7 @@ Review: `reviews/trace-review-20.md`.
     method's feature says it works for a rectangle, not "for both" (L-1).
     A whole written as parts is one helper (`whole_as`), once per
     denominator, in `mixed_sum_test` too (L-2). Instances follow their
-    item descriptions: NYSTP-2026-38 reads an obtuse angle, MCAS-2024-29
+    item descriptions: angle_measure.d88a9941 reads an obtuse angle, dec_plot.596af91b
     is a zoomed line from one tenth to the next (L-3, L-4). **Kept:**
     a number written into its place in an insertion is a new written
     number, charted when it is next compared (L-5, judgment; item 57).
@@ -1054,8 +1037,8 @@ recorded.
     to 9 and b 24 to 60, and `other_rectangle` A 6 to 72.
 
     Those two supports are too large to enumerate and are certified by
-    proof (`proofs/`). A generated (not released)
-    bank problem of a widened family is drawn again from the new draw.
+    proof (`proofs/`). A sampled
+    bank problem written from its item's description of a widened family is drawn again from the new draw.
 
     The wider draws reached three solver gaps, fixed at their causes:
     - *Comparing by the sizes of the parts* is offered with one numerator
@@ -1248,34 +1231,24 @@ failed the translation on one high finding and three medium ones.
 ## Every form under the current specifications (P step 1, 2026-12-02)
 
 88. **The sample pools every administration under the current
-    specifications** (note 39 S2). The bank had been drawn from MCAS and
-    New York 2024–2026 only. S2 asks for every administration under the
-    current specifications, so the forms added are MCAS 2018, 2019 and
-    2021–2023 (the 2017 framework; no test in 2020) and New York 2023 (the
-    first Next Generation test). Massachusetts no longer posts its 2018
-    and 2019 release documents; Rhode Island's RICAS release of each year
-    is the same form, and its item table and keys were checked against
-    the Massachusetts item numbering (`sources.csv` cites the RICAS
-    documents). 228 items, 159 of them in the slice (187 rows with
-    constructed-response parts split, LOG item 3), are added; the bank
-    holds 405 problems in 126 families (from 218 in 108).
-    - *Items mapped to families already built*, with the released numbers
-      where legible (LOG item 4). Parts that ask the player to explain,
-      critique or name a reason are folded into the part whose answer they
-      justify, as before (2018-7c's criteria, 2019-3's shortest trail,
-      2021-24 and 2023-4's critiques, 2022-8d). Related-fact items are
-      the quotient they ask for (2022-7); a place where two decimals
-      differ is their comparison (2018-14: a place-by-place comparison
-      step was refused in LOG items 51 and 77); a term asked for its
-      definition is the family whose items use the term (2023-36).
-    - *New families* (`tools/catalog.py`, "families of the items sampled
-      from the 2018–2023 forms"): compare_whole, compare_sum_group, add_then_div, add_sub_story, to_improper,
+    specifications** (note 39 S2; which forms were added is the sample
+    stage's record). The bank holds 405 problems in 126 families (from 218
+    in 108).
+    - *Items mapped to families already built* (LOG item 4). Parts that
+      ask the player to explain, critique or name a reason are folded into
+      the part whose answer they justify, as before. Related-fact items are
+      the quotient they ask for; a place where two decimals differ is their
+      comparison (a place-by-place comparison step was refused in LOG
+      items 51 and 77); a term asked for its definition is the family whose
+      items use the term.
+    - *New families* (`tools/catalog.py`, "families of the items added
+      by the pooled sample"): compare_whole, compare_sum_group, add_then_div, add_sub_story, to_improper,
       to_mixed, mixed_add, mixed_add_story, hours_fraction, order_lengths,
       dec_order, order_fractions, from_expanded, whole_times_missing,
       equation_product, whole_minus_times, circle_degrees. Each takes its
-      parameter ranges from its items and the standard's grade-4 bounds
+      parameter ranges from its items
       (LOG item 83: Θ contains every sampled problem). A square's area
-      (2021-7) is rect_area_units with equal sides: a family of its own
+      is rect_area_units with equal sides: a family of its own
       made a containment cycle with rect_area_units in the DAG (§7.13
       item 2), since each executes the other's whole contract.
     - *Draws widened* where a new item falls outside its family's Θ
@@ -1309,7 +1282,7 @@ failed the translation on one high finding and three medium ones.
       others' inputs are fixed by their meaning (`pv.all_zero` reads only
       zeros, `pv.half_unit` a place's unit, `test.zero` a remainder under
       the divisor). The written anchor of `pv.term_thousands` now comes
-      from MCAS-2018-37 (the first use in bank order, §7.3 step 4), whose
+      from digit_ratio.b6577297 (the first use in bank order, §7.3 step 4), whose
       form takes a digit and its place. Its pool had kept only tuples of
       that form, and fell from 30 to 8. The pool's tuples were restricted
       to the anchor's own arity (`tools/instances.py`), which note 77 rule

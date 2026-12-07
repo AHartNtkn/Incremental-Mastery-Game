@@ -1,0 +1,37 @@
+{
+ "id": "div_place_test.93ce87c5",
+ "family": "div_place_test",
+ "givens": {
+  "a": 60000,
+  "b": 60,
+  "c": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 1000,
+     "reason": "60,000 is 60 with its digits moved 3 places left"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:c"
+     ],
+     "result": true,
+     "reason": "the quotient is 1,000; the equation says 1,000"
+    }
+   ]
+  }
+ ]
+}

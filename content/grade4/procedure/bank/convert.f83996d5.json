@@ -1,0 +1,50 @@
+{
+ "id": "convert.f83996d5",
+ "family": "convert",
+ "givens": {
+  "q": 6,
+  "to": "g",
+  "from": "kg"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "how many g in one kg?"
+    },
+    {
+     "id": "s2",
+     "rule": "qty.groups_total",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      1000
+     ],
+     "reason": "6 of the large unit is 6 groups of 1,000 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 6000,
+     "reason": "6 × 1,000"
+    }
+   ]
+  }
+ ]
+}

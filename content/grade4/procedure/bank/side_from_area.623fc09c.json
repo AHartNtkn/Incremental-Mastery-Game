@@ -1,0 +1,52 @@
+{
+ "id": "side_from_area.623fc09c",
+ "family": "side_from_area",
+ "givens": {
+  "A": 35,
+  "l": 5,
+  "story": [
+   {
+    "text": "A rectangle covers 35 square units and is 5 units long. How many units wide is it?",
+    "asks": [
+     {
+      "situation": "area_side",
+      "q": [
+       35,
+       5
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      35,
+      5
+     ],
+     "reason": "a rectangle covers 35 square units and one side is 5: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 7,
+     "reason": "35 ÷ 5: 5 × 7 = 35"
+    }
+   ]
+  }
+ ]
+}

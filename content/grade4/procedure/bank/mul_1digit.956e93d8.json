@@ -1,0 +1,231 @@
+{
+ "id": "mul_1digit.956e93d8",
+ "family": "mul_1digit",
+ "givens": {
+  "a": 10317,
+  "b": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      7,
+      1,
+      3,
+      0,
+      1
+     ],
+     "reason": "write the first factor, 10,317, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b",
+      "step:s1#4"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 30000,
+     "reason": "1 ten-thousand × 3 = 3 ten-thousands, which is 30,000"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "3 × 3 = 9"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 900,
+     "reason": "3 hundreds × 3 = 9 hundreds, which is 900"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b",
+      "step:s1#1"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 21,
+     "reason": "7 × 3 = 21"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 30,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      9
+     ],
+     "reason": "write one of the partial products, 900, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "write one of the partial products, 21, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s12#0",
+      "step:s9#0",
+      "step:s10#0",
+      "step:s11#0"
+     ],
+     "result": 1,
+     "reason": "1 and only 0s in the ones: bring the 1 down"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#1",
+      "step:s12#1"
+     ],
+     "result": 5,
+     "reason": "add the tens digits: 3 + 2"
+    },
+    {
+     "id": "s15",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#2",
+      "step:s9#2"
+     ],
+     "result": 9,
+     "reason": "9 and a 0 in the hundreds: bring the 9 down",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#3"
+     ],
+     "result": 0,
+     "reason": "nothing else in the thousands: bring the 0 down"
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#4"
+     ],
+     "result": 3,
+     "reason": "nothing else in the ten-thousands: bring the 3 down"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17",
+      "step:s16",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 30951,
+     "reason": "read the sum off the chart: 30951"
+    }
+   ]
+  }
+ ]
+}

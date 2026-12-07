@@ -1,0 +1,50 @@
+{
+ "id": "equiv_numerator.f8e880bf",
+ "family": "equiv_numerator",
+ "givens": {
+  "a_n": 5,
+  "a_d": 6,
+  "D": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 2,
+     "reason": "12 ÷ 6: 6 × 2 = 12"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      10,
+      12
+     ],
+     "reason": "each part split into 2: 10/12"
+    }
+   ]
+  }
+ ]
+}

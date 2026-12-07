@@ -1,0 +1,218 @@
+{
+ "id": "mul_1digit.97319b63",
+ "family": "mul_1digit",
+ "givens": {
+  "a": 2470,
+  "b": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      7,
+      4,
+      2
+     ],
+     "reason": "write the first factor, 2,470, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 6000,
+     "reason": "2 thousands × 3 = 6 thousands, which is 6,000"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 12,
+     "reason": "4 × 3 = 12"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1200,
+     "reason": "4 hundreds × 3 = 12 hundreds, which is 1,200"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:b"
+     ],
+     "result": 21,
+     "reason": "7 × 3 = 21"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 210,
+     "reason": "7 tens × 3 = 21 tens, which is 210"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the partial products, 6,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      1,
+      2
+     ],
+     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s8#0",
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#1",
+      "step:s8#1",
+      "step:s9#1"
+     ],
+     "result": 1,
+     "reason": "1 and only 0s in the tens: bring the 1 down"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#2",
+      "step:s10#2"
+     ],
+     "result": 4,
+     "reason": "add the hundreds digits: 2 + 2"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#3",
+      "step:s9#3"
+     ],
+     "result": 7,
+     "reason": "add the thousands digits: 6 + 1",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s13",
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 7410,
+     "reason": "read the sum off the chart: 7410",
+     "after": [
+      "step:s16"
+     ]
+    }
+   ]
+  }
+ ]
+}

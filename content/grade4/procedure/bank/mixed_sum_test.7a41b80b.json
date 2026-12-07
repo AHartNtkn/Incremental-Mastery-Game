@@ -1,0 +1,236 @@
+{
+ "id": "mixed_sum_test.7a41b80b",
+ "family": "mixed_sum_test",
+ "givens": {
+  "wholes": 1,
+  "nums": [
+   4,
+   3
+  ],
+  "d": 8,
+  "t_w": 1,
+  "t_n": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/8 is 4 parts of size 1/8",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/8 is 3 parts of size 1/8"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:t_n",
+      "given:d"
+     ],
+     "result": 7,
+     "reason": "7/8 is 7 parts of size 1/8"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 7,
+     "reason": "4 + 3"
+    },
+    {
+     "id": "s6",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s5",
+      "given:d"
+     ],
+     "result": "keep the fraction",
+     "reason": "7 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s7",
+     "rule": "test.equal",
+     "inputs": [
+      "given:wholes",
+      "given:t_w"
+     ],
+     "result": true,
+     "reason": "1 whole and 1 whole",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "7 parts over and 7 parts over"
+    },
+    {
+     "id": "s9",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "equal when both the wholes and the parts over match"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/8 is 4 parts of size 1/8",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/8 is 3 parts of size 1/8"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:t_n",
+      "given:d"
+     ],
+     "result": 7,
+     "reason": "7/8 is 7 parts of size 1/8"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 8,
+     "reason": "a whole is 8/8"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "step:s2"
+     ],
+     "result": 12,
+     "reason": "8 + 4"
+    },
+    {
+     "id": "s7",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 15,
+     "reason": "12 + 3"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 15,
+     "reason": "8 + 7"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "15 parts and 15 parts"
+    }
+   ]
+  }
+ ]
+}

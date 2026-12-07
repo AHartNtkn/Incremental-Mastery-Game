@@ -1,0 +1,1183 @@
+{
+ "id": "bisect_parallelogram_from_point",
+ "family": "bisect_parallelogram_from_point",
+ "params": {
+  "AB": 0.5,
+  "AD": 0.35,
+  "angle_A_deg": 65,
+  "turn_deg": 0,
+  "u": 0.3,
+  "v": 0.85
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.185687657,
+    0.319191596
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.685687657,
+    0.319191596
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.833604048,
+    0.636399322
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.333604048,
+    0.636399322
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.46141659,
+    0.588818163
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "through_the_centre",
+   "case": "E off the diagonals; EO meets AB beyond O, CD beyond E",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rec.on_line",
+     "inputs": [
+      "given:E",
+      "given:A",
+      "given:C",
+      "given:B",
+      "given:D"
+     ],
+     "result": "none",
+     "reason": "see whether E lies on a diagonal",
+     "kind": "decision",
+     "options": [
+      "AC",
+      "BD",
+      "AC+BD",
+      "none"
+     ],
+     "feature": "whether E lies on a diagonal, and which"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join a diagonal, AC, so that: bisect the diagonal AC at O",
+     "free": "either diagonal: AC or BD, the same argument with B, D for A, C",
+     "aux": {
+      "for": "c.I10",
+      "at": "s3"
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.5096458525,
+       0.477795459
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:CO"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect the diagonal AC at O",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "rec.sector",
+     "inputs": [
+      "step:s3",
+      "given:E",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": "COD",
+     "reason": "OE falls in the angle COD",
+     "kind": "decision",
+     "options": [
+      "AOB",
+      "BOC",
+      "COD",
+      "DOA"
+     ],
+     "feature": "which of the angles AOB, BOC, COD, DOA the straight line OE falls in"
+    },
+    {
+     "id": "s5",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:E",
+      "step:s3",
+      "given:A",
+      "given:B"
+     ],
+     "result": "beyond O, between A and B",
+     "reason": "the straight line EO meets AB beyond O, between A and B",
+     "kind": "decision",
+     "options": [
+      "between E and O, between A and B",
+      "between E and O, beyond B",
+      "between E and O, beyond A",
+      "between E and O, at A",
+      "between E and O, at B",
+      "beyond O, between A and B",
+      "beyond O, beyond B",
+      "beyond O, beyond A",
+      "beyond O, at A",
+      "beyond O, at B",
+      "beyond E, between A and B",
+      "beyond E, beyond B",
+      "beyond E, beyond A",
+      "beyond E, at A",
+      "beyond E, at B",
+      "at E, between A and B",
+      "at E, beyond B",
+      "at E, beyond A",
+      "at O, between A and B",
+      "at O, beyond B",
+      "at O, beyond A"
+     ],
+     "feature": "where the straight line EO meets the straight line AB: between E and O, beyond O, beyond E or at either, and between A and B, beyond either end or at either"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join EO, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal",
+     "aux": {
+      "for": "I.29.alt",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s6",
+      "given:E",
+      "step:s3"
+     ],
+     "result": {
+      "ray": [
+       "E",
+       "O"
+      ]
+     },
+     "reason": "produce EO beyond O, towards AB, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal",
+     "aux": {
+      "for": "I.29.alt",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s7",
+      "given:sAB",
+      "given:E",
+      "step:s3",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "X",
+      "at": [
+       0.578544799,
+       0.319191596
+      ],
+      "on": [
+       {
+        "ray": [
+         "E",
+         "O"
+        ]
+       },
+       {
+        "seg": "AB"
+       }
+      ]
+     },
+     "reason": "mark X where it meets AB"
+    },
+    {
+     "id": "s9",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:E",
+      "step:s3",
+      "given:C",
+      "given:D"
+     ],
+     "result": "beyond E, between C and D",
+     "reason": "the straight line EO meets CD beyond E, between C and D",
+     "kind": "decision",
+     "options": [
+      "between E and O, between C and D",
+      "between E and O, beyond D",
+      "between E and O, beyond C",
+      "between E and O, at C",
+      "between E and O, at D",
+      "beyond O, between C and D",
+      "beyond O, beyond D",
+      "beyond O, beyond C",
+      "beyond O, at C",
+      "beyond O, at D",
+      "beyond E, between C and D",
+      "beyond E, beyond D",
+      "beyond E, beyond C",
+      "beyond E, at C",
+      "beyond E, at D",
+      "at E, between C and D",
+      "at E, beyond D",
+      "at E, beyond C",
+      "at O, between C and D",
+      "at O, beyond D",
+      "at O, beyond C"
+     ],
+     "feature": "where the straight line EO meets the straight line CD: between E and O, beyond O, beyond E or at either, and between C and D, beyond either end or at either"
+    },
+    {
+     "id": "s10",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s6",
+      "step:s3",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "O",
+       "E"
+      ]
+     },
+     "reason": "produce OE beyond E, towards CD, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal",
+     "aux": {
+      "for": "I.29.alt",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s10",
+      "given:sCD",
+      "given:E",
+      "step:s3",
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "pt": "Y",
+      "at": [
+       0.440746906,
+       0.636399322
+      ],
+      "on": [
+       {
+        "ray": [
+         "O",
+         "E"
+        ]
+       },
+       {
+        "seg": "CD"
+       }
+      ]
+     },
+     "reason": "mark Y where it meets CD"
+    },
+    {
+     "id": "s12",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "AB is parallel to DC, the opposite side",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s12",
+      "step:s8",
+      "given:B",
+      "given:D",
+      "step:s11",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACY"
+      ],
+      [
+       "a:CAX"
+      ]
+     ],
+     "reason": "AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "step:s8",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAX"
+      ],
+      [
+       "a:OAX"
+      ]
+     ],
+     "reason": "O is on AC, so the angle XAO is the angle XAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:C",
+      "step:s11",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACY"
+      ],
+      [
+       "a:OCY"
+      ]
+     ],
+     "reason": "O is on CA, so the angle YCO is the angle YCA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACY"
+      ],
+      [
+       "a:OAX"
+      ]
+     ],
+     "reason": "so the angle XAO equals the angle ACY",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s16",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "a:OAX"
+      ],
+      [
+       "a:OCY"
+      ]
+     ],
+     "reason": "and so equals the angle YCO",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "I.15",
+     "inputs": [
+      "step:s8",
+      "step:s11",
+      "given:A",
+      "given:C",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOX"
+      ],
+      [
+       "a:COY"
+      ]
+     ],
+     "reason": "XY and AC cut at O: the vertical angles XOA and YOC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "I.26.asa",
+     "inputs": [
+      "step:s17",
+      "step:s18",
+      "step:s3#0",
+      "given:A",
+      "step:s3",
+      "step:s8",
+      "given:C",
+      "step:s3",
+      "step:s11"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:OX"
+       ],
+       [
+        "s:OY"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AX"
+       ],
+       [
+        "s:CY"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AXO"
+       ],
+       [
+        "a:CYO"
+       ]
+      ]
+     ],
+     "reason": "the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.asa",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "I.4",
+     "inputs": [
+      "step:s3#0",
+      "step:s19#0",
+      "step:s18",
+      "given:A",
+      "step:s3",
+      "step:s8",
+      "given:C",
+      "step:s3",
+      "step:s11"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AX"
+       ],
+       [
+        "s:CY"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:OAX"
+       ],
+       [
+        "a:OCY"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AXO"
+       ],
+       [
+        "a:CYO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:AOX"
+       ],
+       [
+        "t:COY"
+       ]
+      ]
+     ],
+     "reason": "AO, OX equal CO, OY and contain equal angles: the triangles AOX and COY are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.4",
+       "ax.common_figure",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "I.34",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:BCD"
+       ]
+      ]
+     ],
+     "reason": "the diagonal AC bisects the parallelogram",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "step:s8",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCOX",
+       "t:AOX"
+      ],
+      [
+       "t:ABC"
+      ]
+     ],
+     "reason": "XO cuts the triangle ABC into AXO and XBCO",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "fig.area_split",
+     "inputs": [
+      "step:s8",
+      "given:B",
+      "given:C",
+      "step:s11",
+      "step:s3",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCOX",
+       "t:COY"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "OC cuts XBCY into XBCO and OCY",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s23",
+      "step:s20#3"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCOX",
+       "t:AOX"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "put AOX for its equal COY",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s24",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCYX"
+      ],
+      [
+       "t:ABC"
+      ]
+     ],
+     "reason": "XBCO and AOX together make the triangle ABC",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:C",
+      "given:D",
+      "given:A",
+      "step:s11",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADYO",
+       "t:COY"
+      ],
+      [
+       "t:ACD"
+      ]
+     ],
+     "reason": "YO cuts the triangle CDA into CYO and YDAO",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "fig.area_split",
+     "inputs": [
+      "step:s11",
+      "given:D",
+      "given:A",
+      "step:s8",
+      "step:s3",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADYO",
+       "t:AOX"
+      ],
+      [
+       "q:ADYX"
+      ]
+     ],
+     "reason": "OA cuts YDAX into YDAO and OAX",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s27",
+      "step:s20#3"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADYO",
+       "t:COY"
+      ],
+      [
+       "q:ADYX"
+      ]
+     ],
+     "reason": "put COY for its equal AOX",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s28",
+      "step:s26"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADYX"
+      ],
+      [
+       "t:ACD"
+      ]
+     ],
+     "reason": "YDAO and COY together make the triangle CDA",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s25",
+      "step:s21#4"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCYX"
+      ],
+      [
+       "t:ACD"
+      ]
+     ],
+     "reason": "XBCY equals the triangle ABC, which is half the parallelogram",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s30",
+      "step:s29"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADYX"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "and YDAX equals the other half: the line XY divides the parallelogram into equal parts",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "ax.common_figure",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

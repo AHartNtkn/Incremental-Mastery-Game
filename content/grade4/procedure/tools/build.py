@@ -140,13 +140,13 @@ def main():
         p.unlink()
     written = []   # (problem without traces, [(method, Trace)])
     for st in STATEMENTS:
-        key, fid, numbers = st["id"], st["family"], st["numbers"]
+        key, fid = st["id"], st["family"]
         g = instance(fid, st["givens"])
         ts = list(catalog.FAMILIES[fid].solve_all(g))
         for method, t in ts:
             if t.givens != g:
                 sys.exit(f"{key}: the solver changed the givens")
-        written.append(({"id": key, "family": fid, "numbers": numbers, "givens": g}, ts))
+        written.append(({"id": key, "family": fid, "givens": g}, ts))
     # the bank extended by problems written by hand (§7.3 step 3, note 39 S6): a problem whose worked
     # solution shows a step type no item's problem shows, or a gate realization (extend.json)
     ext = PROC / "extend.json"

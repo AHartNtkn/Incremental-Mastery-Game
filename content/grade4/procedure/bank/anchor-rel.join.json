@@ -1,22 +1,25 @@
 {
  "id": "anchor-rel.join",
  "family": "step:rel.join",
- "numbers": "written (the inputs of MCAS-2018-17 step s1)",
+ "numbers": "written (the inputs of W-sum_times-gate step s5)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
+   "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 2/5 mile.",
    "asks": [
     {
      "situation": "join",
      "q": [
-      3618,
-      2475,
-      1907
+      1,
+      2,
+      2
      ]
     }
    ]
-  }
+  },
+  "in1": 1,
+  "in2": 2,
+  "in3": 2
  },
  "traces": [
   {
@@ -27,14 +30,17 @@
      "id": "s1",
      "rule": "rel.join",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
      ],
      "result": [
-      3618,
-      2475,
-      1907
+      1,
+      2,
+      2
      ],
-     "reason": "the clause reads: 3,618 and 2,475 and 1,907 are put together: the total is their sum"
+     "reason": "the clause reads: 1 and 2 and 2 are put together: the total is their sum"
     }
    ]
   }

@@ -1,0 +1,46 @@
+{
+ "id": "from_units.c34e83ef",
+ "family": "from_units",
+ "givens": {
+  "c1": 4,
+  "u1": 1000,
+  "c2": 30,
+  "u2": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "given:c1"
+     ],
+     "result": 4000,
+     "reason": "4 1,000s is 4,000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:c2"
+     ],
+     "result": 300,
+     "reason": "30 10s is 300"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 4300,
+     "reason": "no two of them share a place: write each digit in its place, 4,300"
+    }
+   ]
+  }
+ ]
+}

@@ -11,10 +11,21 @@ undecided (U), with the verdict in class_reason. Every part in D has
 weight 1 (note 39 S1, S2) and is in the support of D; it names a family
 when it has one (a bank problem's item), and otherwise is traced when its
 family is built for a pool (note 134 C3). The text of a screened part is
-the screen's note: the requested result in our words.
+the screen's `result`: the requested result in our words; its `remark` stays
+on this side.
+
+statements.json, all the skill side reads of the domain, names a problem by
+an id that carries none of its provenance (procedure/tasks.md row 2): a
+traced problem by its family, one per family, and an untraced result by a
+digest of its words, the parts that ask for the same result in the same
+words being one problem with their weights summed. A result that cites a
+numbered statement, a book, a paper, a document or a year is refused: it is
+rewritten in the screen.
 """
 import csv
+import hashlib
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -33,6 +44,14 @@ REPRINTS = {
 }
 
 FORM_REPRINT = {"CSC-FA": "arnett1874"}
+
+# what a requested result handed to the skill side must not carry: a numbered statement (I.47, II.11), a
+# book, a paper's or document's own label, a year, or the screener's remarks on the text
+LEAK = re.compile(r"(?<![A-Za-z])(?:I|II|III|IV|V|VI|XI|XII)\.\s?\d+"
+                  r"|(?i:\bbooks?\b|\beuclid|\bprop\.|\bpropositions?\b|\bcorollar|\bnote \d|\bocr\b|\bmodel test\b"
+                  r"|\bprinted\b|\bprints\b|\bthis copy\b|\bquestion text\b|\blines in\b|\bexercise \d|\bex\. ?\d|\bp\. ?\d|\bitem \d"
+                  r"|\bas read\b|\bgarbled\b|\bstated as\b)"
+                  r"|\b1[5-9]\d\d\b|\b[A-Z]{2,}-[A-Z0-9]")
 
 
 def main():
@@ -59,7 +78,7 @@ def main():
         for it in form["items"]:
             if "verdict" in it:   # a part outside the Book I run, screened by the trace test
                 irows.append(screen_row(src, admin, form["tag"], it["item"], it.get("part", ""),
-                                        it["verdict"], it["text"], fams))
+                                        it["verdict"], it["text"], it.get("remark", ""), fams))
                 continue
             cls = it["class"]
             in_scope = cls == "N"
@@ -94,6 +113,7 @@ def main():
                     "choice": it.get("choice", ""),
                     "reading": reading,
                     "text": it["text"],
+                    "remark": "",
                 })
     screened(srows, irows, fams)
     with open(HERE / "sources.csv", "w", newline="") as fh:
@@ -119,23 +139,34 @@ def main():
 
 def statements(irows):
     """statements.json, all the skill side reads of the domain (procedure/tasks.md row 1): each traced
-    problem's id, family, figure (its parameters) and weight, the in-scope weight of its family's parts; and
-    each in-scope part no family names yet, by an id of its own, with its weight and its requested result in
-    our words (the screen's note), to be traced when its family is built. Never a part's source, year,
-    heading, class or reference."""
+    problem, by its family, with its figure (its parameters) and weight, the in-scope weight of its family's
+    parts; and each requested result no family names yet, by a digest of its words, with its weight (the
+    parts asking for it summed) and the result itself, to be traced when its family is built. Never a part's
+    source, year, heading, class, reference or remark, and nothing in an id or in the order that tells them."""
     bank = json.loads((HERE / "bank_params.json").read_text())
-    w, rest = {}, []
+    w, rest, bad = {}, {}, []
     for r in irows:
         if r["in_scope"] != "yes":
             continue
         if r["family"]:
             w[r["family"]] = w.get(r["family"], 0.0) + float(r["weight"])
+        elif not r["text"] or LEAK.search(r["text"]):
+            bad.append(f"{r['source']} {r['item']}{r['part']}: {r['text']!r}")
         else:
-            rest.append({"id": f"d{len(rest) + 1}", "family": None, "statement": r["text"], "weight": float(r["weight"])})
-    out = [{"id": qid, "family": spec["family"], "params": spec["params"], "weight": w.get(spec["family"], 0.0)}
-           for qid, spec in sorted(bank.items())]
-    assert all(x["weight"] > 0 for x in out), "a traced problem whose family no in-scope part names"
-    (HERE / "statements.json").write_text(json.dumps(out + rest, indent=0, ensure_ascii=False) + "\n")
+            rest[r["text"]] = rest.get(r["text"], 0.0) + float(r["weight"])
+    assert not bad, "requested results that cite their source or are empty (rewrite them in screen/):\n  " + "\n  ".join(bad)
+    fams = [spec["family"] for spec in bank.values()]
+    assert len(set(fams)) == len(fams), "two traced problems of one family: give the id a second part"
+    traced = [{"id": spec["family"], "family": spec["family"], "params": spec["params"], "weight": w.get(spec["family"], 0.0)}
+              for spec in bank.values()]
+    assert all(x["weight"] > 0 for x in traced), "a traced problem whose family no in-scope part names"
+    untraced = {}
+    for text, weight in rest.items():
+        uid = "u" + hashlib.sha256(text.encode()).hexdigest()[:10]
+        assert uid not in untraced, f"two results share the id {uid}"
+        untraced[uid] = {"id": uid, "family": None, "statement": text, "weight": weight}
+    out = sorted(traced, key=lambda x: x["id"]) + [untraced[k] for k in sorted(untraced)]
+    (HERE / "statements.json").write_text(json.dumps(out, indent=0, ensure_ascii=False) + "\n")
 
 
 def _fam_of():
@@ -146,7 +177,7 @@ def _fam_of():
 FAM_OF = None
 
 
-def screen_row(form, admin, heading, item, part, verdict, note, fams):
+def screen_row(form, admin, heading, item, part, verdict, result, remark, fams):
     """One items.csv row for a screened part (note 134 C4; screen/screen.py's verdicts)."""
     global FAM_OF
     if FAM_OF is None:
@@ -170,7 +201,8 @@ def screen_row(form, admin, heading, item, part, verdict, note, fams):
         "family": fam if kind == "D" and fam in fams else "",
         "choice": "",
         "reading": "",
-        "text": note or (f"states {body}" if kind == "R" else ""),
+        "text": result or (f"states {body}" if kind == "R" else ""),
+        "remark": remark,
     }
 
 
@@ -198,7 +230,7 @@ def screened(srows, irows, fams):
                 assert r["form"] in forms, f"{path.name}: form {r['form']} is not in screen/forms.tsv"
                 irows.append(screen_row(r["form"], forms[r["form"]]["administration"],
                                         forms[r["form"]]["heading"], r["item"], r["part"], r["verdict"],
-                                        r["note"], fams))
+                                        r["result"], r["remark"], fams))
 
 
 if __name__ == "__main__":

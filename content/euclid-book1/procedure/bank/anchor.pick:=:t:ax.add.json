@@ -4,25 +4,27 @@
  "item": null,
  "anchor_of": "ax.add",
  "written_anchor": "pick:=:t:ax.add",
- "taken_from": "ont1873a_7",
+ "taken_from": "quadrilateral_half_the_triangle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "t:ADM"
+    "t:ABD"
    ],
    [
-    "t:BCM"
+    "t:ADE",
+    "t:ADE"
    ]
   ],
   "h2": [
    "=",
    [
-    "t:CMN"
+    "t:ACD"
    ],
    [
-    "t:DMN"
+    "t:ADF",
+    "t:ADF"
    ]
   ]
  },
@@ -40,15 +42,17 @@
      "result": [
       "=",
       [
-       "t:ADM",
-       "t:DMN"
+       "t:ABD",
+       "t:ACD"
       ],
       [
-       "t:BCM",
-       "t:CMN"
+       "t:ADE",
+       "t:ADE",
+       "t:ADF",
+       "t:ADF"
       ]
      ],
-     "reason": "add the equals: AMD and DNM together equal MBC and NCM together",
+     "reason": "add the equals: the triangles ABD and ACD together are double of AED and AFD together",
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -57,6 +61,8 @@
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
+       "ax.subst",
+       "ax.trans",
        "fig.area_split",
        "fig.area_split_tri"
       ]

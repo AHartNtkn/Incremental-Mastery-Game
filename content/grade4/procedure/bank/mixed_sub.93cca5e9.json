@@ -1,0 +1,338 @@
+{
+ "id": "mixed_sub.93cca5e9",
+ "family": "mixed_sub",
+ "givens": {
+  "w1": 4,
+  "n1": 1,
+  "w2": 2,
+  "n2": 2,
+  "d": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n1",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/4 is 1 part of size 1/4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/4 is 2 parts of size 1/4"
+    },
+    {
+     "id": "s4",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": "trade a whole",
+     "reason": "1 part is fewer than 2: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:w1"
+     ],
+     "result": 3,
+     "reason": "one whole fewer: 4 − 1",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "the whole traded is 4/4"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "1 + 4"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5",
+      "given:w2"
+     ],
+     "result": 1,
+     "reason": "3 − 2"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "5 − 2"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s9",
+      "given:d"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "the 3 parts over, of size 1/4, are 3/4"
+    },
+    {
+     "id": "s11",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": [
+      1,
+      [
+       3,
+       4
+      ]
+     ],
+     "reason": "1 3/4"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n1",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/4 is 1 part of size 1/4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/4 is 2 parts of size 1/4"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "a whole is 4/4"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w1",
+      "step:s4"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "step:s2"
+     ],
+     "result": 17,
+     "reason": "16 + 1"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w2",
+      "step:s4"
+     ],
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "8 + 2"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": 7,
+     "reason": "17 − 10"
+    },
+    {
+     "id": "s10",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s9",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "7 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 7? 1",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "given:d",
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 3,
+     "reason": "7 − 4"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s13",
+      "given:d"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "the 3 parts over, of size 1/4, are 3/4"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11",
+      "step:s14"
+     ],
+     "result": [
+      1,
+      [
+       3,
+       4
+      ]
+     ],
+     "reason": "1 3/4"
+    }
+   ]
+  }
+ ]
+}

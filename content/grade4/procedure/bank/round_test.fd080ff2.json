@@ -1,0 +1,396 @@
+{
+ "id": "round_test.fd080ff2",
+ "family": "round_test",
+ "givens": {
+  "n": 7349,
+  "unit": 100,
+  "target": 7400
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      4,
+      3,
+      7
+     ],
+     "reason": "write the number, 7,349, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 2,
+     "reason": "rounding to the nearest 100: the hundreds place"
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 4, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 3,
+     "reason": "the hundreds stay 3"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 7,
+     "reason": "the thousands stay 7"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 7300,
+     "reason": "read the rounded number off the chart: 7300"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s8",
+      "given:target"
+     ],
+     "result": false,
+     "reason": "it rounds to 7,300; the statement says 7,400"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 7,349 by find the halfway number",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      4,
+      3,
+      7
+     ],
+     "reason": "write the number, 7,349, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 2,
+     "reason": "rounding to the nearest 100: the hundreds place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the hundreds stay 3",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 7,
+     "reason": "the multiple below: the thousands stay 7",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 7300,
+     "reason": "read the multiple below off the chart: 7300"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 7350,
+     "reason": "no two of them share a place: write each digit in its place, 7,350"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "count the places of the number: 4"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      5,
+      3,
+      7
+     ],
+     "reason": "write the halfway number, 7,350, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "count the places of the halfway number: 4"
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s11#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 7 and 7",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#2",
+      "step:s11#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 3 and 3",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 5",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s21",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "round down",
+     "reason": "7,349 is below the halfway number 7,350: round down to 7,300",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:target"
+     ],
+     "result": false,
+     "reason": "it rounds to 7,300; the statement says 7,400",
+     "after": [
+      "step:s21"
+     ]
+    }
+   ]
+  }
+ ]
+}

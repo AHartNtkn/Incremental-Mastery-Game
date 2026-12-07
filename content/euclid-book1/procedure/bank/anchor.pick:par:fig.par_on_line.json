@@ -4,62 +4,56 @@
  "item": null,
  "anchor_of": "fig.par_on_line",
  "written_anchor": "pick:par:fig.par_on_line",
- "taken_from": "ocsb1911_6b",
+ "taken_from": "parallel_bisects_other_side",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AQ",
-   "KP"
+   "AB",
+   "EK"
   ],
-  "P": {
-   "pt": "P",
+  "E": {
+   "pt": "E",
    "at": [
-    0.681510451,
-    0.460349034
+    0.625,
+    0.475
    ]
   },
   "K": {
    "pt": "K",
    "at": [
-    1.129426842,
-    0.777556759
+    0.375,
+    1.125
    ],
    "facts": [
     [
      "par",
-     "AQ",
-     "KP"
+     "AB",
+     "EK"
     ]
    ]
   },
-  "X": {
-   "pt": "X",
+  "F": {
+   "pt": "F",
    "at": [
-    0.479948075,
-    0.317605558
+    0.5,
+    0.8
    ],
    "on": [
     {
-     "ray": [
-      "K",
-      "P"
-     ]
+     "seg": "EK"
     },
     {
-     "seg": "AB"
+     "seg": "BC"
     }
    ]
   },
   "d1": {
-   "seg": "KP"
-  },
-  "d2": {
-   "seg": "KX"
+   "seg": "EK"
   },
   "l1": [
    "line",
-   "KPX"
+   "EFK"
   ]
  },
  "traces": [
@@ -71,22 +65,20 @@
      "rule": "fig.par_on_line",
      "inputs": [
       "given:h1",
-      "given:P",
+      "given:E",
       "given:K",
-      "given:X"
+      "given:F"
      ],
      "result": [
       "par",
-      "AQ",
-      "PX"
+      "AB",
+      "EF"
      ],
-     "reason": "X is on the parallel through P, so PX is parallel to AQ",
+     "reason": "F is on the parallel through E, so EF is parallel to AB",
      "pick": {
       "goal": "par",
       "menu": [
-       "I.39",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }

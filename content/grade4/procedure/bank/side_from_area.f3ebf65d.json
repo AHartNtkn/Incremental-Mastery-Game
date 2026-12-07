@@ -1,0 +1,52 @@
+{
+ "id": "side_from_area.f3ebf65d",
+ "family": "side_from_area",
+ "givens": {
+  "A": 24,
+  "l": 6,
+  "story": [
+   {
+    "text": "A rectangle covers 24 square units and is 6 units long. How many units wide is it?",
+    "asks": [
+     {
+      "situation": "area_side",
+      "q": [
+       24,
+       6
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      24,
+      6
+     ],
+     "reason": "a rectangle covers 24 square units and one side is 6: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "24 ÷ 6: 6 × 4 = 24"
+    }
+   ]
+  }
+ ]
+}

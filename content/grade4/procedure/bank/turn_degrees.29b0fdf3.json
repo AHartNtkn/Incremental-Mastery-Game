@@ -1,0 +1,191 @@
+{
+ "id": "turn_degrees.29b0fdf3",
+ "family": "turn_degrees",
+ "givens": {
+  "n": 1,
+  "d": 3,
+  "turn": "circle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360 degrees"
+    },
+    {
+     "id": "s2",
+     "rule": "qty.share",
+     "inputs": [
+      "step:s1",
+      "given:d"
+     ],
+     "result": [
+      360,
+      3
+     ],
+     "reason": "1/3 of a full turn: the 360 degrees cut into 3 equal parts, so one part times 3 makes 360"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      6,
+      3
+     ],
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3#2",
+      "step:s2#1"
+     ],
+     "result": "divide",
+     "reason": "3 hundreds is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s5",
+     "rule": "div.self",
+     "inputs": [
+      "step:s3#2",
+      "step:s2#1"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2#1",
+      "step:s5"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 hundreds used"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3#2",
+      "step:s6"
+     ],
+     "result": 0,
+     "reason": "3 − 3: nothing is left"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": 6,
+     "reason": "nothing left over, so the tens are just the 6 tens"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "step:s2#1"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s8",
+      "step:s2#1"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 6 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "step:s2#1"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "6 − 6: nothing is left"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones"
+    },
+    {
+     "id": "s14",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s13",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10",
+      "step:s14"
+     ],
+     "result": 120,
+     "reason": "read the quotient: the groups from each place off the chart: 120"
+    }
+   ]
+  }
+ ]
+}

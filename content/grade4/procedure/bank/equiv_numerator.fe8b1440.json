@@ -1,0 +1,78 @@
+{
+ "id": "equiv_numerator.fe8b1440",
+ "family": "equiv_numerator",
+ "givens": {
+  "a_n": 3,
+  "a_d": 10,
+  "D": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:a_n",
+      "step:s1"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      30,
+      100
+     ],
+     "reason": "30/100"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 30,
+     "reason": "each tenth is ten hundredths: 3 tenths = 30 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:D"
+     ],
+     "result": [
+      30,
+      100
+     ],
+     "reason": "30/100"
+    }
+   ]
+  }
+ ]
+}

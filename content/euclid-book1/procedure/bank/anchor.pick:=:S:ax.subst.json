@@ -4,26 +4,29 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:=:S:ax.subst",
- "taken_from": "cop1889_9",
+ "taken_from": "rectangle_point_squares",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:BE",
-    "S:BF"
+    "S:AE",
+    "S:CG",
+    "S:EP",
+    "S:GP"
    ],
    [
-    "S:EF"
+    "S:AP",
+    "S:CP"
    ]
   ],
   "h2": [
    "=",
    [
-    "S:AE"
+    "S:BE"
    ],
    [
-    "S:BE"
+    "S:CG"
    ]
   ]
  },
@@ -42,13 +45,16 @@
       "=",
       [
        "S:AE",
-       "S:BF"
+       "S:BE",
+       "S:EP",
+       "S:GP"
       ],
       [
-       "S:EF"
+       "S:AP",
+       "S:CP"
       ]
      ],
-     "reason": "put the square on AE for its equal",
+     "reason": "put the square on EB for its equal, the square on GC",
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -56,7 +62,7 @@
        "ax.add",
        "ax.doubles",
        "ax.subst",
-       "ax.trans",
+       "ax.subtract",
        "lem.sq_of_equal"
       ]
      }

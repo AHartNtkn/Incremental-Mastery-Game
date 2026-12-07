@@ -1,0 +1,50 @@
+{
+ "id": "convert.2fd57001",
+ "family": "convert",
+ "givens": {
+  "q": 5,
+  "from": "yd",
+  "to": "ft"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 3,
+     "reason": "how many ft in one yd?"
+    },
+    {
+     "id": "s2",
+     "rule": "qty.groups_total",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "5 of the large unit is 5 groups of 3 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    }
+   ]
+  }
+ ]
+}

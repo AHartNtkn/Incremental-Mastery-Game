@@ -1,6 +1,6 @@
 """Grade 4 families (note 39 S4): each sampled item's problem in our own words.
 
-A family is the problem, not the publisher's format (S5; note 15 §7.18
+A family is the problem, not the source's format (S5; note 15 §7.18
 rule 1). Where the source asks for a value, the family asks for that
 value. Where the source's stem quantifies over its answer options ("which
 comparison is true?", "which number rounds to 17,000?"), the obligation it
@@ -1995,8 +1995,8 @@ class DivPlaceTest:
         return ans(t, [t.step("test.equal", [k, t.g("c")], f"the quotient is {k.value:,}; the equation says {t.givens['c']:,}")])
 
 
-# ============================================================ families of the items sampled from the 2018–2023 forms
-# (note 39 S2: MCAS 2018, 2019, 2021–2023 and NYSTP 2023 pooled with the forms already sampled; LOG item 88).
+# ============================================================ families of the items the pooled sample added
+# (note 39 S2: every administration under the current specifications; LOG item 88).
 # Each is an item's problem in our own words, worked by the methods the families above already teach.
 @family("compare_whole", ["a", "b"], "the relation between the whole numbers a and b", "relation")
 class CompareWhole:

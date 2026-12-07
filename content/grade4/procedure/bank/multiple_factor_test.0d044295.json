@@ -1,0 +1,48 @@
+{
+ "id": "multiple_factor_test.0d044295",
+ "family": "multiple_factor_test",
+ "givens": {
+  "m": 8,
+  "of": 4,
+  "b": 36,
+  "factor": false
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:m",
+      "given:of"
+     ],
+     "result": true,
+     "reason": "is 8 in the 4s facts?"
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:b",
+      "given:m"
+     ],
+     "result": false,
+     "reason": "is 36 in the 8s facts?"
+    },
+    {
+     "id": "s3",
+     "rule": "logic.and_not",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "the statement asks for both: a multiple, and not a factor"
+    }
+   ]
+  }
+ ]
+}

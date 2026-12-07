@@ -1,0 +1,194 @@
+{
+ "id": "equiv_test_model.7f18d0a9",
+ "family": "equiv_test_model",
+ "givens": {
+  "a_n": 2,
+  "a_d": 3,
+  "model": [
+   12,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "step:s1"
+     ],
+     "result": "scale one fraction",
+     "reason": "12 is a multiple of 3: rewrite the fraction in thirds as twelfths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": 4,
+     "reason": "12 ÷ 3: 3 × 4 = 12",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s4"
+     ],
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s5",
+      "step:s1",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "both in twelfths: compare how many, 8 and 8"
+    },
+    {
+     "id": "s7",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": "scale one fraction",
+     "reason": "8 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": 4,
+     "reason": "8 ÷ 2: 2 × 4 = 8",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s4"
+     ],
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s4"
+     ],
+     "result": 12,
+     "reason": "3 × 4"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s5",
+      "step:s6",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  }
+ ]
+}

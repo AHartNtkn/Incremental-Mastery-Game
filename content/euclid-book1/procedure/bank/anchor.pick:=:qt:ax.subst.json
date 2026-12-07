@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:=:qt:ax.subst",
- "taken_from": "wool1894_06_2b",
+ "taken_from": "parallelograms_two_sides_and_angle",
  "params": {},
  "givens": {
   "h1": [
@@ -13,18 +13,17 @@
     "q:ABCD"
    ],
    [
-    "t:CDE",
-    "t:CDE"
+    "t:ABD",
+    "t:BCD"
    ]
   ],
   "h2": [
    "=",
    [
-    "t:CDE"
+    "t:ABD"
    ],
    [
-    "t:CDG",
-    "t:DEG"
+    "t:BCD"
    ]
   ]
  },
@@ -45,12 +44,11 @@
        "q:ABCD"
       ],
       [
-       "t:CDE",
-       "t:CDG",
-       "t:DEG"
+       "t:ABD",
+       "t:ABD"
       ]
      ],
-     "reason": "put EDG and GDC for one of the two triangles EDC",
+     "reason": "the triangle BCD equals ABD: ABCD is twice the triangle ABD",
      "pick": {
       "goal": "=:qt",
       "menu": [
@@ -58,7 +56,6 @@
        "ax.add",
        "ax.doubles",
        "ax.subst",
-       "ax.trans",
        "c.I42",
        "c.I44",
        "fig.area_split"

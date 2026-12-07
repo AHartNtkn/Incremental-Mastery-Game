@@ -30,7 +30,7 @@ trace, so the cell index is per trace.
 
 | Quantity, under O1 | Value |
 |---|---|
-| problems where a shared commit gets two cells (compile.ts refuses) | 4: `closest_left` ×2, `estimate_total` (MCAS-2024-40), `equiv_test` (MCAS-2025-38) |
+| problems where a shared commit gets two cells (compile.ts refuses) | 4: `closest_left` ×2, `estimate_total` (estimate_total.5e616103), `equiv_test` (equiv_test.f740124d) |
 | distinct commits with two or more cells | 25 |
 | shared commits whose traces give them different rows | 0 |
 | cells holding two or more distinct commits | 114, in 13 problems |
@@ -232,7 +232,7 @@ instance keys the rows change under either option, so no item's display is kept 
   least colouring. Over Θ it adds no more cells to any (column, row)'s count than any other valid
   assignment, since each instance's count is least. On the bank, under the family's Rule K keys, it
   adds 0 cells in `angle_missing`, `larger_perimeter`, `rect_perimeter_units` and `sum_times`, 10 in
-  `equiv_test` and 18 in `estimate_total`, to what the valid problems draw. O2′ at MCAS-2024-40 alone
+  `equiv_test` and 18 in `estimate_total`, to what the valid problems draw. O2′ at estimate_total.5e616103 alone
   would take `estimate_total`'s column 2 working row from 5 cells to 22 under trace keys. In
   `closest_left` both bank problems are refused, so the bank has no running item there. Its Θ does
   (review 17 EE1). `closest_left` is certified by a proof, so its Θ is not enumerated. Of the
@@ -268,7 +268,7 @@ Under the adopted model only copies are priced, so:
 - **7 families take instance keys:** the 4 dominated ones above, and `closest_left` (copies 10 to 2),
   `estimate_total` (19 to 4) and `rect_perimeter_units` (6 to 2). In each of the 7, at every
   occurrence, instance keys need no more copies and somewhere fewer, so no play costs more.
-- **`mul_then_add` stays on trace keys.** Its two differences are both in MCAS-2025-29a, one in each
+- **`mul_then_add` stays on trace keys.** Its two differences are both in mul_then_add.bf37fd46, one in each
   method. A play of one method gains a copy and a play of the other loses one. Which is better depends
   on how often each method is played, which is player behaviour. CLAUDE.md rule 9 keeps learner data
   out of research asks, and no source the project uses fixes a method mix (review 12 M2). So nothing

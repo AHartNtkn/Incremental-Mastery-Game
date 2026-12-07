@@ -619,7 +619,7 @@ def four_centres_circles_equal(params):
     return g, [("supplementary_angles", t)]
 
 
-# ---------------------------------------------------------------- iv10_smaller_circle_equal (def.IV.7 reading "on")
+# ---------------------------------------------------------------- isosceles_double_angle_circles_equal (def.IV.7 reading "on")
 
 def _segs_ii6(t, A, C, B, G, R):
     """II.6 by Book I on the straight line ACB, G the middle point of AC: the
@@ -756,8 +756,8 @@ def _segs_ii6(t, A, C, B, G, R):
     return dict(w1=w1, w2=w2, w3=w3, cpl=cpl, e36=e36, r1=r1, r2=r2, fL=fL, sLH=sLH, sqf=sqf, right=right)
 
 
-@solver("iv10_smaller_circle_equal")
-def iv10_smaller_circle_equal(params):
+@solver("isosceles_double_angle_circles_equal")
+def isosceles_double_angle_circles_equal(params):
     b, turn = params["AB"], params["turn_deg"]
     c = b * (math.sqrt(5) - 1) / 2
     dx = b - c * c / (2 * b)
@@ -843,7 +843,7 @@ def iv10_smaller_circle_equal(params):
     v = t.step("ax.subst", [rD_, aB], "so the angles FDC, CDB together are a right angle", out=ang("F", "D", "B"))
     v = t.step("ax.trans", [fd, v], "the angle FDC with the angle CAD, and with the angle CDB, makes a right angle")
     v = t.step("ax.cancel", [v], "take away the angle FDC: the angle CAD equals the angle CDB")
-    # IV.10: DB equals DC
+    # DB equals DC
     e1 = t.step("fig.ang_sum", [B, D, A, C], "DC is within the angle BDA: it is the angles BDC, CDA together")
     e1 = t.step("ax.subst", [e1, v], "the angle BDC equals the angle CAD: the angle BDA is the angles CAD, CDA", out=ang("B", "D", "C"))
     x = t.step("I.32.ext", [D, A, C, B], "AC of the triangle DAC is produced to B: the exterior angle DCB equals the angles CAD, CDA")

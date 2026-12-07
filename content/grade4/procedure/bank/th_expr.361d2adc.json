@@ -1,0 +1,119 @@
+{
+ "id": "th_expr.361d2adc",
+ "family": "th_expr",
+ "givens": {
+  "a": 8,
+  "b": 30,
+  "tenths": 10,
+  "hundredths": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:tenths",
+      "given:hundredths"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:hundredths",
+      "given:tenths"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:a",
+      "step:s2"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": [
+      80,
+      30
+     ],
+     "reason": "80/100 + 30/100"
+    }
+   ]
+  },
+  {
+   "method": "taught: 8 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:tenths",
+      "given:hundredths"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a"
+     ],
+     "result": 80,
+     "reason": "each tenth is ten hundredths: 8 tenths = 80 hundredths",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:b"
+     ],
+     "result": [
+      80,
+      30
+     ],
+     "reason": "80/100 + 30/100"
+    }
+   ]
+  }
+ ]
+}

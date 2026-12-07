@@ -2376,7 +2376,7 @@ def with_triangles(fn, nfacts, ntri, tris_of, of_facts=False):
         for i in range(ntri):
             assert triangle(*(xy(p) for p in pts[3 * i:3 * i + 3])), "not a triangle"
         # the enunciations speak of two triangles; no edition searched applies
-        # one to itself (DOMAIN.md, Editions: self-pairing)
+        # one to itself (DOMAIN.md, Readings: self-pairing)
         assert ntri < 2 or len(set(want)) == ntri, "a triangle paired with itself"
         return r
     return run

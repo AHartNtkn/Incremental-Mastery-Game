@@ -1,0 +1,195 @@
+{
+ "id": "whole_times_mixed.10f5e59c",
+ "family": "whole_times_mixed",
+ "givens": {
+  "k": 7,
+  "a_n": 5,
+  "a_d": 6,
+  "story": [
+   {
+    "text": "Each piece of ribbon is 5/6 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       7,
+       5
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 5,
+     "reason": "5/6 is 5 parts of size 1/6"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      7,
+      5
+     ],
+     "reason": "equal groups, 7 and 5, and the total is wanted: it is the product of the two (7 × 5/6)"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 35,
+     "reason": "7 × 5"
+    },
+    {
+     "id": "s4",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s3",
+      "given:a_d"
+     ],
+     "result": "make a whole",
+     "reason": "35 parts are at least 6: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3",
+      "given:a_d"
+     ],
+     "result": 5,
+     "reason": "how many 6s fit in 35? 5",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:a_d"
+     ],
+     "result": 30,
+     "reason": "5 groups of 6 use up 30"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "write what there is, 35, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write what is used, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7#1",
+      "step:s8#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7#1",
+      "step:s8#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s9",
+      "given:a_d"
+     ],
+     "result": [
+      5,
+      6
+     ],
+     "reason": "the 5 parts over, of size 1/6, are 5/6"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s12"
+     ],
+     "result": [
+      5,
+      [
+       5,
+       6
+      ]
+     ],
+     "reason": "5 5/6"
+    }
+   ]
+  }
+ ]
+}

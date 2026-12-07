@@ -4,145 +4,133 @@
  "item": null,
  "anchor_of": "I.41",
  "written_anchor": "pick:=:qt:I.41",
- "taken_from": "bom1888_matric_2b",
+ "taken_from": "parallelogram_double_triangles_cut_off",
  "params": {},
  "givens": {
   "h1": [
    "par",
    "AB",
-   "EF"
+   "CD"
   ],
   "h2": [
    "pg",
-   "ABFE"
+   "ABCD"
   ],
-  "A": {
-   "pt": "A",
+  "D": {
+   "pt": "D",
    "at": [
-    0.149700213,
-    0.323337787
+    0.316877989,
+    0.717173406
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.866877989,
+    0.717173406
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.699700213,
-    0.323337787
+    0.730069931,
+    0.341296357
    ]
   },
-  "F": {
-   "pt": "F",
+  "A": {
+   "pt": "A",
    "at": [
-    0.747583033,
-    0.454894754
-   ],
-   "on": [
-    {
-     "seg": "KP"
-    },
-    {
-     "seg": "BC"
-    }
+    0.180069931,
+    0.341296357
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.197583033,
-    0.454894754
-   ],
-   "on": [
-    {
-     "ray": [
-      "K",
-      "P"
-     ]
-    },
-    {
-     "seg": "AD"
-    }
-   ]
-  },
-  "P": {
-   "pt": "P",
-   "at": [
-    0.527583033,
-    0.454894754
+    0.400069931,
+    0.341296357
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.83650827,
-    0.699214836
-   ]
-  },
   "d2": {
    "seg": "BC"
   },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.28650827,
-    0.699214836
-   ]
-  },
   "d3": {
-   "seg": "AD"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "AP"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "BP"
+   "seg": "DE"
   },
   "d6": {
-   "seg": "CP"
-  },
-  "d7": {
-   "seg": "DP"
-  },
-  "K": {
-   "pt": "K",
-   "at": [
-    1.077583033,
-    0.454894754
-   ]
-  },
-  "d8": {
-   "seg": "KP"
-  },
-  "d9": {
-   "seg": "EK"
+   "seg": "CE"
   },
   "l1": [
    "line",
-   "EPK"
+   "AEB"
   ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.241633557,
+    0.510441029
+   ]
+  },
   "l2": [
    "line",
-   "AED"
+   "AHD"
   ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.791633557,
+    0.510441029
+   ]
+  },
   "l3": [
    "line",
-   "PFK"
+   "BKC"
   ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.362633557,
+    0.510441029
+   ]
+  },
   "l4": [
    "line",
-   "BFC"
+   "DFE"
   ],
-  "d10": {
-   "seg": "CD"
-  },
-  "d11": {
-   "seg": "EF"
+  "G": {
+   "pt": "G",
+   "at": [
+    0.610133557,
+    0.510441029
+   ]
   },
   "l5": [
    "line",
-   "KFPE"
+   "CGE"
+  ],
+  "l6": [
+   "line",
+   "HFK"
+  ],
+  "l7": [
+   "line",
+   "HGK"
+  ],
+  "d7": {
+   "seg": "HK"
+  },
+  "l8": [
+   "line",
+   "HFGK"
   ]
  },
  "traces": [
@@ -155,23 +143,23 @@
      "inputs": [
       "given:h1",
       "given:h2",
-      "given:A",
+      "given:D",
+      "given:C",
       "given:B",
-      "given:F",
-      "given:E",
-      "given:P"
+      "given:A",
+      "given:E"
      ],
      "result": [
       "=",
       [
-       "q:ABFE"
+       "q:ABCD"
       ],
       [
-       "t:ABP",
-       "t:ABP"
+       "t:CDE",
+       "t:CDE"
       ]
      ],
-     "reason": "the parallelogram ABFE and the triangle PAB are on the same base AB and between the same parallels AB and EF: the parallelogram is double of the triangle",
+     "reason": "the parallelogram ABCD and the triangle EDC are on the same base DC and between the same parallels DC and AB: the parallelogram is double of the triangle",
      "pick": {
       "goal": "=:qt",
       "menu": [

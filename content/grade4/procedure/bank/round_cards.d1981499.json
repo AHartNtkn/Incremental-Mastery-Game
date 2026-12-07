@@ -1,0 +1,603 @@
+{
+ "id": "round_cards.d1981499",
+ "family": "round_cards",
+ "givens": {
+  "cards": [
+   9,
+   3,
+   8,
+   5
+  ],
+  "target": 4000,
+  "unit": 1000,
+  "want": "greatest"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s44",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 500,
+     "reason": "half of 1,000 is 500"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "reason": "write the target, 4,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      0,
+      5
+     ],
+     "reason": "write half the unit, 500, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#2",
+      "step:s3#2"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": "take one here",
+     "reason": "the thousands hold 4: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 3,
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the hundreds: 0 becomes 10"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s3#2"
+     ],
+     "result": 5,
+     "reason": "subtract the hundreds digits: 10 − 5"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 3,
+     "reason": "nothing else in the thousands: bring the 3 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:target",
+      "step:s1"
+     ],
+     "result": 4500,
+     "reason": "no two of them share a place: write each digit in its place, 4,500"
+    },
+    {
+     "id": "s13",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 4499,
+     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      9,
+      9,
+      4,
+      4
+     ],
+     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "card.largest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3"
+     ],
+     "result": 9,
+     "reason": "the largest card not yet tried here: 9"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s11"
+     ],
+     "result": ">",
+     "reason": "9 against 3, the thousands of 3,500"
+    },
+    {
+     "id": "s17",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "it fits",
+     "reason": "9 is not less than 3",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s14#3"
+     ],
+     "result": ">",
+     "reason": "9 against 4, the thousands of 4,499",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "too big",
+     "reason": "9 is more than 4: the number would be above 4,499",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s20",
+     "rule": "card.largest_left",
+     "inputs": [
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3"
+     ],
+     "result": 8,
+     "reason": "the largest card not yet tried here: 8",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s11"
+     ],
+     "result": ">",
+     "reason": "8 against 3, the thousands of 3,500"
+    },
+    {
+     "id": "s22",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "it fits",
+     "reason": "8 is not less than 3",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s14#3"
+     ],
+     "result": ">",
+     "reason": "8 against 4, the thousands of 4,499",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "too big",
+     "reason": "8 is more than 4: the number would be above 4,499",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s25",
+     "rule": "card.largest_left",
+     "inputs": [
+      "given:cards#1",
+      "given:cards#3"
+     ],
+     "result": 5,
+     "reason": "the largest card not yet tried here: 5",
+     "after": [
+      "step:s24"
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s11"
+     ],
+     "result": ">",
+     "reason": "5 against 3, the thousands of 3,500"
+    },
+    {
+     "id": "s27",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "it fits",
+     "reason": "5 is not less than 3",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s14#3"
+     ],
+     "result": ">",
+     "reason": "5 against 4, the thousands of 4,499",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "too big",
+     "reason": "5 is more than 4: the number would be above 4,499",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "3 against 3, the thousands of 3,500",
+     "after": [
+      "step:s29"
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "it fits",
+     "reason": "3 is not less than 3",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s14#3"
+     ],
+     "result": "<",
+     "reason": "3 against 4, the thousands of 4,499",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "it fits",
+     "reason": "3 is not more than 4",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s34",
+     "rule": "card.put",
+     "inputs": [
+      "given:cards#1",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
+      "step:s31",
+      "step:s33"
+     ],
+     "result": [
+      3,
+      0
+     ],
+     "reason": "put the 3 in the thousands"
+    },
+    {
+     "id": "s35",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "still binds",
+     "reason": "3 equals 3: the least number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s36",
+     "rule": "card.decide_high_binds",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "no longer binds",
+     "reason": "3 is less than 4: the number is below 4,499 whatever comes next",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s35"
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "card.largest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#2",
+      "given:cards#3"
+     ],
+     "result": 9,
+     "reason": "the largest card not yet tried here: 9",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "9 against 5, the hundreds of 3,500"
+    },
+    {
+     "id": "s39",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "it fits",
+     "reason": "9 is not less than 5",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s40",
+     "rule": "card.put",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#0",
+      "given:cards#2",
+      "given:cards#3",
+      "step:s39",
+      "step:s36"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "put the 9 in the hundreds"
+    },
+    {
+     "id": "s41",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "no longer binds",
+     "reason": "9 is more than 5: the number is above 3,500 whatever comes next",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s42",
+     "rule": "card.largest_left",
+     "inputs": [
+      "given:cards#2",
+      "given:cards#3"
+     ],
+     "result": 8,
+     "reason": "the largest card not yet tried here: 8",
+     "after": [
+      "step:s41"
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "card.put",
+     "inputs": [
+      "given:cards#2",
+      "given:cards#2",
+      "given:cards#3",
+      "step:s36",
+      "step:s41"
+     ],
+     "result": [
+      8,
+      2
+     ],
+     "reason": "put the 8 in the tens: the number is already inside the range, so the card fits"
+    },
+    {
+     "id": "s44",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s34#0",
+      "step:s40#0",
+      "step:s43#0",
+      "given:cards#3"
+     ],
+     "result": 3985,
+     "reason": "read the number off the chart: 3985"
+    }
+   ]
+  }
+ ]
+}

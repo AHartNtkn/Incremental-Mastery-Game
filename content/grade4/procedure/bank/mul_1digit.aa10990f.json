@@ -1,0 +1,238 @@
+{
+ "id": "mul_1digit.aa10990f",
+ "family": "mul_1digit",
+ "givens": {
+  "a": 3807,
+  "b": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      7,
+      0,
+      8,
+      3
+     ],
+     "reason": "write the first factor, 3,807, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 18,
+     "reason": "3 × 6 = 18"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 18000,
+     "reason": "3 thousands × 6 = 18 thousands, which is 18,000"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 48,
+     "reason": "8 × 6 = 48"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 4800,
+     "reason": "8 hundreds × 6 = 48 hundreds, which is 4,800"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 42,
+     "reason": "7 × 6 = 42"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      8,
+      1
+     ],
+     "reason": "write one of the partial products, 18,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      8,
+      4
+     ],
+     "reason": "write one of the partial products, 4,800, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s9#0",
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 2,
+     "reason": "2 and only 0s in the ones: bring the 2 down"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s9#1",
+      "step:s7#1",
+      "step:s8#1"
+     ],
+     "result": 4,
+     "reason": "4 and only 0s in the tens: bring the 4 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s8#2",
+      "step:s7#2"
+     ],
+     "result": 8,
+     "reason": "8 and a 0 in the hundreds: bring the 8 down"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#3",
+      "step:s8#3"
+     ],
+     "result": 12,
+     "reason": "add the thousands digits: 8 + 4"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry to the ten-thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the thousands",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the ten-thousands as 1"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#4",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the ten-thousands: 1 + 1"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the ten-thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15",
+      "step:s12",
+      "step:s11",
+      "step:s10"
+     ],
+     "result": 22842,
+     "reason": "read the sum off the chart: 22842",
+     "after": [
+      "step:s18"
+     ]
+    }
+   ]
+  }
+ ]
+}

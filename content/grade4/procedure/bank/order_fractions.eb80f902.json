@@ -1,0 +1,2017 @@
+{
+ "id": "order_fractions.eb80f902",
+ "family": "order_fractions",
+ "givens": {
+  "f1": [
+   1,
+   2
+  ],
+  "f2": [
+   4,
+   10
+  ],
+  "f3": [
+   3,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:f2#1",
+      "given:f1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 2: rewrite the fraction in halves as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:f2#1",
+      "given:f1#1"
+     ],
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:f2#0",
+      "given:f2#1",
+      "step:s3",
+      "given:f2#1"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 4 and 5"
+    },
+    {
+     "id": "s5",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s6",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 5 nor 2 is a multiple of the other: use 5 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#1"
+     ],
+     "result": 10,
+     "reason": "5 × 2",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#1"
+     ],
+     "result": 6,
+     "reason": "3 × 2"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s9",
+      "step:s8",
+      "step:s10",
+      "step:s8"
+     ],
+     "result": ">",
+     "reason": "both in tenths: compare how many, 6 and 5"
+    },
+    {
+     "id": "s12",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s13",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s6",
+      "step:s13"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:f2#1",
+      "given:f1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 2: rewrite the fraction in halves as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:f2#1",
+      "given:f1#1"
+     ],
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:f2#0",
+      "given:f2#1",
+      "step:s3",
+      "given:f2#1"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 4 and 5"
+    },
+    {
+     "id": "s5",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s6",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "3 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s8",
+     "rule": "div.one",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#0"
+     ],
+     "result": 3,
+     "reason": "3 ÷ 1 is 3",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s8",
+      "given:f1#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f1#1",
+      "step:s8"
+     ],
+     "result": 6,
+     "reason": "2 × 3"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:f3#0",
+      "given:f3#1",
+      "step:s9",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: fifths are larger than sixths, so 3/5 is greater than 3/6"
+    },
+    {
+     "id": "s12",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s13",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s6",
+      "step:s13"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:f2#1",
+      "given:f1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 2: rewrite the fraction in halves as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:f2#1",
+      "given:f1#1"
+     ],
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:f2#0",
+      "given:f2#1",
+      "step:s3",
+      "given:f2#1"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 4 and 5"
+    },
+    {
+     "id": "s5",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s6",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f3#0"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:f3#1"
+     ],
+     "result": ">",
+     "reason": "6 against the 5 parts of the whole: the first fraction is more than one half"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f1#0"
+     ],
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9",
+      "given:f1#1"
+     ],
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s12",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s13",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s6",
+      "step:s13"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts (2)",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:f2#0",
+      "given:f1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.one",
+     "inputs": [
+      "given:f2#0",
+      "given:f1#0"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:f1#0"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f1#1",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:f2#0",
+      "given:f2#1",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: tenths are smaller than eighths, so 4/10 is less than 4/8"
+    },
+    {
+     "id": "s6",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s7",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 5 nor 2 is a multiple of the other: use 5 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#1"
+     ],
+     "result": 10,
+     "reason": "5 × 2",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#1"
+     ],
+     "result": 6,
+     "reason": "3 × 2"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.one",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s10",
+      "step:s9",
+      "step:s11",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "both in tenths: compare how many, 6 and 5"
+    },
+    {
+     "id": "s13",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s14",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s7",
+      "step:s14"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts, comparing by compare the sizes of the parts",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:f2#0",
+      "given:f1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.one",
+     "inputs": [
+      "given:f2#0",
+      "given:f1#0"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:f1#0"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f1#1",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:f2#0",
+      "given:f2#1",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: tenths are smaller than eighths, so 4/10 is less than 4/8"
+    },
+    {
+     "id": "s6",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s7",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "3 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s9",
+     "rule": "div.one",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#0"
+     ],
+     "result": 3,
+     "reason": "3 ÷ 1 is 3",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s9",
+      "given:f1#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f1#1",
+      "step:s9"
+     ],
+     "result": 6,
+     "reason": "2 × 3"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:f3#0",
+      "given:f3#1",
+      "step:s10",
+      "step:s11"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: fifths are larger than sixths, so 3/5 is greater than 3/6"
+    },
+    {
+     "id": "s13",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s14",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s7",
+      "step:s14"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts, comparing by compare each with one half",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:f2#0",
+      "given:f1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.one",
+     "inputs": [
+      "given:f2#0",
+      "given:f1#0"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:f1#0"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f1#1",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:f2#0",
+      "given:f2#1",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: tenths are smaller than eighths, so 4/10 is less than 4/8"
+    },
+    {
+     "id": "s6",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s7",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f3#0"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "given:f3#1"
+     ],
+     "result": ">",
+     "reason": "6 against the 5 parts of the whole: the first fraction is more than one half"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f1#0"
+     ],
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "given:f1#1"
+     ],
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s9",
+      "step:s11"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s13",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s14",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s7",
+      "step:s14"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half (2)",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f2#0"
+     ],
+     "result": 8,
+     "reason": "the first fraction against one half: double its 4 parts, 4 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:f2#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f1#0"
+     ],
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "given:f1#1"
+     ],
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s11",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s12",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 5 nor 2 is a multiple of the other: use 5 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#1"
+     ],
+     "result": 10,
+     "reason": "5 × 2",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#1"
+     ],
+     "result": 6,
+     "reason": "3 × 2"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.one",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s14",
+      "step:s16",
+      "step:s14"
+     ],
+     "result": ">",
+     "reason": "both in tenths: compare how many, 6 and 5"
+    },
+    {
+     "id": "s18",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s19",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s12",
+      "step:s19"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half, comparing by compare the sizes of the parts",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f2#0"
+     ],
+     "result": 8,
+     "reason": "the first fraction against one half: double its 4 parts, 4 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:f2#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f1#0"
+     ],
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "given:f1#1"
+     ],
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s11",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s12",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "3 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s14",
+     "rule": "div.one",
+     "inputs": [
+      "given:f3#0",
+      "given:f1#0"
+     ],
+     "result": 3,
+     "reason": "3 ÷ 1 is 3",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s14",
+      "given:f1#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:f1#1",
+      "step:s14"
+     ],
+     "result": 6,
+     "reason": "2 × 3"
+    },
+    {
+     "id": "s17",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:f3#0",
+      "given:f3#1",
+      "step:s15",
+      "step:s16"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: fifths are larger than sixths, so 3/5 is greater than 3/6"
+    },
+    {
+     "id": "s18",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s19",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s12",
+      "step:s19"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half, comparing by compare each with one half",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f2#0"
+     ],
+     "result": 8,
+     "reason": "the first fraction against one half: double its 4 parts, 4 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:f2#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f1#0"
+     ],
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "given:f1#1"
+     ],
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s11",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "go lower",
+     "reason": "4/10 is less than 1/2: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s12",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "place 4/10 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mul.double",
+     "inputs": [
+      "given:f3#0"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13",
+      "given:f3#1"
+     ],
+     "result": ">",
+     "reason": "6 against the 5 parts of the whole: the first fraction is more than one half"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s14",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s16",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "place it here",
+     "reason": "3/5 is greater than 1/2: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s17",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "step:s15"
+     ],
+     "result": 2,
+     "reason": "place 3/5 just after 1/2: gap 2 of the row from its start",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "given:f2",
+      "given:f1",
+      "given:f3"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "least to greatest",
+     "after": [
+      "step:s12",
+      "step:s17"
+     ]
+    }
+   ]
+  }
+ ]
+}

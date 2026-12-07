@@ -1,0 +1,77 @@
+{
+ "id": "whole_times_story.1414675c",
+ "family": "whole_times_story",
+ "givens": {
+  "k": 7,
+  "a_n": 8,
+  "a_d": 10,
+  "story": [
+   {
+    "text": "A runner runs 8/10 mile each day for 7 days. How many miles does the runner run, as a fraction?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       7,
+       8
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 8,
+     "reason": "8/10 is 8 parts of size 1/10"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      7,
+      8
+     ],
+     "reason": "equal groups, 7 and 8, and the total is wanted: it is the product of the two (7 × 8/10)"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 56,
+     "reason": "7 × 8"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:a_d"
+     ],
+     "result": [
+      56,
+      10
+     ],
+     "reason": "56 parts of size 1/10 is 56/10"
+    }
+   ]
+  }
+ ]
+}

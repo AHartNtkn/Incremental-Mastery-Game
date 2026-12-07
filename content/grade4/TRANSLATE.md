@@ -85,16 +85,16 @@ commit of every instance of every family (§4).
 - **Choices** (`*.decide_*`, `*.meth_*`): option-drop on the trace's
   options, or a word-field on the same words.
 - **Signs, yes or no, names**: option-drop on the vocabulary: <, =, >;
-  yes, no; square, not a square; the five figure names of 4.G.1; the
+  yes, no; square, not a square; the five figure names (point, line, line segment, ray, angle); the
   length unit or its square, which an item lists as the context's own
   words (feet and square feet), each the result of the matching
   production on the step's inputs.
 - **Written forms.** A step whose act is writing a form gets fields only.
   A board of finished values would supply a recognition response instead
   (resolution §3 (c)–(d)). These are the numeral (`pv.compose`,
-  `pv.combine`, `name.read`), expanded form (`pv.term_*`, 4.NBT.2), the
-  chart (`pv.split`, 4.NBT.1), a fraction (`frac.of_parts`, 4.NF), a
-  decimal (`dec.write`, 4.NF.6) and an equation (`eq.write_*`, 4.OA.2–3).
+  `pv.combine`, `name.read`), expanded form (`pv.term_*`), the
+  chart (`pv.split`), a fraction (`frac.of_parts`), a
+  decimal (`dec.write`) and an equation (`eq.write_*`).
 - **Whole numbers**: the type's number board (§1) when R_T lies in 0 to
   199 and has two or more values, and a number-field always. Tile-to-cell
   applies when every occurrence of the type has a chart cell (rule 7(d)).

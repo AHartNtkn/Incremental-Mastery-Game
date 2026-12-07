@@ -1,0 +1,38 @@
+{
+ "id": "circle_fraction.849e001a",
+ "family": "circle_fraction",
+ "givens": {
+  "deg": 90,
+  "turn": "circle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360 one-degree turns"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:deg",
+      "step:s1"
+     ],
+     "result": [
+      90,
+      360
+     ],
+     "reason": "90 of the 360 one-degree turns, each 1/360 of the turn: 90/360"
+    }
+   ]
+  }
+ ]
+}

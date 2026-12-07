@@ -55,7 +55,7 @@ files, the anchors' problems, split and anchor records, and the subject's
 
 | # | Task | Produces | May see | Never sees | What the separation makes impossible |
 |---|---|---|---|---|---|
-| 1 | **Sample** the domain: choose the instruments, transcribe every item, and write problems where sets are thin (note 39 S1–S6, note 50) | each problem's statement and answer, stripped of its name, chapter, standard, tags and answer format (S5); a provenance record | the sources whole; the subject's goal | — | nothing: it is the one task that reads the sources, and its output carries none of what row 2 must not see |
+| 1 | **Sample** the domain: choose the instruments, transcribe every item, and write problems where sets are thin (note 39 S1–S6, note 50) | each problem's statement and answer, stripped of its name, chapter, standard, tags and answer format (S5), under an id and in an order that tell none of them; a provenance record | the sources whole; the subject's goal | — | nothing: it is the one task that reads the sources, and its output carries none of what row 2 must not see |
 | 2 | **Find the skills**: trace every bank problem, split, anchor, fill gaps, declare the base (P §7.3 steps 2–5, §7.15 item 6) | the step library (productions), taught methods, traces, split and anchors | the stripped statements and answers from 1; P; the step library | the sources and the provenance record (names, chapters, standards, tags, answer formats); posed problems, the kit, compiled items, gate reports, durations, puzzles | skills copied from a table of contents or a standard (locked: "Its name, chapter, standard, tags and answer format decide nothing"; P §7.2: "the named partition cannot be reproduced if it is never read"); a graph fitted to how skills are presented (locked: "independent of how any skill is presented") |
 | 3 | **Build the DAG and the skill definitions** (P §7.13; `procedure/dag.py`) | `dag.json`; each skill's definition as the handoff of §3 | what 2 produced | as 2 | as 2 |
 | 4 | **List each skill's well-known wrong methods** (locked "A skill's problems": "It must take the skill to pass") | executable wrong methods, each with its source in the research on learners' errors | skill definitions; the step library; published research on errors | sampled material; any skill's problems | wrong methods chosen to match what written problems already defeat, which would make the test pass on wrong work (locked: "A check that passes on wrong work is a wrong check") |
@@ -167,9 +167,10 @@ whose constructor poses one step alone). Row 9 also excludes `problems/`,
 `gate_work.json`.
 Rows 2–3 exclude the sources and the item table (all of `domain/`
 but `domain/statements.json`: grade 4's `sources.csv`, `items.csv`,
-`mapping.py`, `transcribed.json` and `statements.py`; Book I's
-`sources.csv`, `items.csv`, `dropped.csv`, `forms.json`, `screen/`,
-`search/`, `bank_params.json` and `build.py`) and read
+`mapping.py`, `transcribed.json`, `statements.py`, `README.md` and
+`LOG.md`; Book I's `sources.csv`, `items.csv`, `dropped.csv`,
+`forms.json`, `screen/`, `search/`, `bank_params.json`, `build.py` and
+`README.md`) and read
 `domain/statements.json`, and they exclude everything the problem side
 writes: `problems/`, `solved/`, `translation*.json`, `bounds.json`,
 `gates/`, `gate_work.json`, `instance_commits.json`, `durations*.json`,
@@ -194,10 +195,20 @@ held by these tools:
 - the sample stage writes only what the skill side reads of the domain,
   `domain/statements.json` (grade 4's `domain/statements.py`, Book I's
   `domain/build.py`: each sampled problem's id, family, givens or figure
-  and weight, and Book I's untraced parts' requested results; never the
-  item table's sources, standards, headings, references, tags or answer
-  formats); the standards codes once cited in grade 4's step library and
-  taught methods are gone;
+  and weight, and Book I's untraced requested results in our words; never
+  the item table's sources, standards, headings, references, tags or
+  answer formats). An id is the family (Book I, one sampled problem per
+  family), the family and a digest of the givens (grade 4), or a digest
+  of the requested result (Book I's untraced results); parts that pose
+  the same problem are one entry with their weights summed, and the file
+  is in the order of the ids, so neither an id nor the order tells where a
+  problem was found. Book I's build refuses a requested result that cites
+  a numbered statement, a book, a paper, a document or a year. Each
+  subject's `DOMAIN.md` holds only what the skill side reads of the
+  domain; the sources, the search, the screen and the sample stage's calls
+  are in `domain/README.md` (and grade 4's `domain/LOG.md`). The standards
+  codes once cited in grade 4's step library, taught methods and log are
+  gone;
 - every sampled problem and what was written from it sits in `domain/`,
   `bank/` and the anchor records; the families' declarations, which are
   the skills' definitions, sit in `families.json`, outside `domain/`;

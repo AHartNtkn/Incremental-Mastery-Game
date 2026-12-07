@@ -108,6 +108,6 @@ problems and `anchor-frac.cmp_like` 3. Gates against the run before:
   members' stored solutions as one problem, the one `together()` builds
   (`scripts/run_gates.ts`). The 4 left are earlier failures.
 - `together()` did not rename a step's `after` references, so a group of
-  a family whose steps wait on a decision did not compile (NYSTP-2026-6);
+  a family whose steps wait on a decision did not compile (multiple_factor_test.0d044295);
   it now does.
 - G14 (387, 2) and G16 (195, 194) unchanged.

@@ -8,7 +8,7 @@ commands declared in `procedure/pipeline.json`. Run
 `python3 procedure/pipeline.py status euclid-book1` from the repository root
 to see each stage, whether it is current, and what runs next.
 
-- `DOMAIN.md`: the domain D, its sources, families and bounds.
+- `DOMAIN.md`: the domain D as the skill side reads it: the sample's file, the trace test, the readings, families and bounds. Its sources, search and screen are the sample stage's, in `procedure/domain/README.md`.
 - `procedure/domain/`: the chosen inputs (sources, items, families).
 - `procedure/productions.py`: the productions, the box and the readings.
 - `procedure/tools/solve.py`: the trace stage, which writes `procedure/bank/`.

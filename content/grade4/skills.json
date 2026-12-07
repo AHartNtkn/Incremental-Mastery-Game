@@ -289,7 +289,7 @@
   "frac_compare_test": {
    "in_scope": true,
    "kind": "domain",
-   "weight": 10.833300000000001
+   "weight": 10.8333
   },
   "frac_from_model": {
    "in_scope": true,
@@ -1972,19 +1972,6 @@
    }
   },
   "add.digit_on": {
-   "source_family": "add_sub_story",
-   "source_key": {
-    "instance": [
-     0,
-     "add.digit_on",
-     0
-    ],
-    "trace": [
-     0,
-     "add.digit_on",
-     0
-    ]
-   },
    "step": {
     "rule": "add.digit_on"
    }
@@ -2149,7 +2136,7 @@
    }
   },
   "cnt.prev": {
-   "source_family": "div_exact",
+   "source_family": "closest_left",
    "source_key": {
     "instance": [
      3,
@@ -2411,7 +2398,7 @@
    }
   },
   "pv.add_ten": {
-   "source_family": "div_exact",
+   "source_family": "closest_left",
    "source_key": {
     "instance": [
      2,
@@ -2429,7 +2416,7 @@
    }
   },
   "pv.all_zero": {
-   "source_family": "add_sub_story",
+   "source_family": "area_perimeter",
    "source_key": {
     "instance": [
      0,
@@ -2447,7 +2434,7 @@
    }
   },
   "pv.bring_down": {
-   "source_family": "angle_missing",
+   "source_family": "closest_left",
    "source_key": {
     "instance": [
      0,
@@ -2496,7 +2483,7 @@
    }
   },
   "pv.ones": {
-   "source_family": "add_sub_story",
+   "source_family": "area_perimeter",
    "source_key": {
     "instance": [
      0,
@@ -2534,7 +2521,7 @@
    }
   },
   "pv.tens_count": {
-   "source_family": "add_sub_story",
+   "source_family": "area_perimeter",
    "source_key": {
     "instance": [
      0,
@@ -2600,7 +2587,7 @@
    }
   },
   "pv.zero_out": {
-   "source_family": "round_test",
+   "source_family": "estimate_total",
    "source_key": {
     "instance": [
      0,
@@ -2757,11 +2744,37 @@
    }
   },
   "sub.fact": {
+   "source_family": "closest_left",
+   "source_key": {
+    "instance": [
+     0,
+     "sub.fact",
+     0
+    ],
+    "trace": [
+     0,
+     "sub.fact",
+     0
+    ]
+   },
    "step": {
     "rule": "sub.fact"
    }
   },
   "sub.self": {
+   "source_family": "closest_left",
+   "source_key": {
+    "instance": [
+     2,
+     "sub.self",
+     0
+    ],
+    "trace": [
+     2,
+     "sub.self",
+     0
+    ]
+   },
    "step": {
     "rule": "sub.self"
    }
@@ -2818,5 +2831,5 @@
   }
  },
  "subject": "grade4",
- "weight_of": 312.9993
+ "weight_of": 312.9993000000002
 }

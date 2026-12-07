@@ -1,0 +1,50 @@
+{
+ "id": "equiv_numerator.f1ef5b9c",
+ "family": "equiv_numerator",
+ "givens": {
+  "a_n": 1,
+  "a_d": 2,
+  "D": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:a_n"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      5,
+      10
+     ],
+     "reason": "each part split into 5: 5/10"
+    }
+   ]
+  }
+ ]
+}

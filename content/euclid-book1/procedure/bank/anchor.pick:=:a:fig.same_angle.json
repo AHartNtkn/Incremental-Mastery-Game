@@ -4,83 +4,86 @@
  "item": null,
  "anchor_of": "fig.same_angle",
  "written_anchor": "pick:=:a:fig.same_angle",
- "taken_from": "ont1874_6",
+ "taken_from": "lines_from_a_point_on_a_diameter",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
+  "B": {
+   "pt": "B",
    "at": [
-    0.5,
-    0.5375
+    0.775255694,
+    0.440144736
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.5,
-    0.8875
+    0.476397284,
+    0.413998013
+   ]
+  },
+  "S": {
+   "pt": "S",
+   "at": [
+    0.326397284,
+    0.673805634
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.595940648,
+    0.424456702
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.25,
-    0.2875
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.5,
-    0.2875
-   ],
-   "on": [
-    {
-     "ray": [
-      "C",
-      "D"
-     ]
-    },
-    {
-     "seg": "AB"
-    }
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.75,
-    0.2875
+    0.177538875,
+    0.38785129
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "AC"
+   "seg": "CS"
   },
   "d3": {
-   "seg": "BC"
+   "circle": [
+    "C",
+    "A"
+   ]
   },
   "d4": {
-   "seg": "AD"
-  },
-  "d5": {
-   "seg": "BD"
-  },
-  "d6": {
-   "seg": "CD"
-  },
-  "d7": {
-   "seg": "CE"
+   "seg": "OS"
   },
   "l1": [
    "line",
-   "CDE"
+   "ACB"
   ],
   "l2": [
    "line",
-   "AEB"
+   "BOC"
+  ],
+  "l3": [
+   "line",
+   "ACOB"
   ]
  },
  "traces": [
@@ -91,21 +94,21 @@
      "id": "s1",
      "rule": "fig.same_angle",
      "inputs": [
-      "given:D",
+      "given:B",
       "given:C",
-      "given:A",
-      "given:E"
+      "given:S",
+      "given:O"
      ],
      "result": [
       "=",
       [
-       "a:ACD"
+       "a:BCS"
       ],
       [
-       "a:ACE"
+       "a:OCS"
       ]
      ],
-     "reason": "E is on CD produced, so the angle ACE is the angle ACD",
+     "reason": "O is on CB, so the angle BCS is the angle OCS",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -113,9 +116,6 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
-       "I.4",
-       "I.5",
-       "I.8",
        "ax.add",
        "ax.common",
        "ax.doubles",
@@ -124,6 +124,7 @@
        "c.I23",
        "c.I42",
        "c.I44",
+       "c.I45",
        "c.I9",
        "fig.ang_sum",
        "fig.same_angle"

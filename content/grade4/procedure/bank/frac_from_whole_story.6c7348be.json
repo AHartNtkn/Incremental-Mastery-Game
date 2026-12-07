@@ -1,0 +1,236 @@
+{
+ "id": "frac_from_whole_story.6c7348be",
+ "family": "frac_from_whole_story",
+ "givens": {
+  "nums": [
+   2,
+   3
+  ],
+  "d": 6,
+  "story": [
+   {
+    "text": "A bag holds 1 pound of flour. A baker uses 2/6 pound and then 3/6 pound. How much flour is left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       6,
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "1 pound is 6/6"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/6 is 2 parts of size 1/6",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/6 is 3 parts of size 1/6"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.take_away",
+     "inputs": [
+      "given:story#0",
+      "step:s1",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      6,
+      2,
+      3
+     ],
+     "reason": "2 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 4,
+     "reason": "6 − 2"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6",
+      "step:s5#2"
+     ],
+     "result": 1,
+     "reason": "4 − 3"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:d"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "1 part of size 1/6 is left: 1/6"
+    }
+   ]
+  },
+  {
+   "method": "taught: the known parts by add the known parts first",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "1 pound is 6/6"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/6 is 2 parts of size 1/6",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/6 is 3 parts of size 1/6"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.take_away",
+     "inputs": [
+      "given:story#0",
+      "step:s1",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      6,
+      2,
+      3
+     ],
+     "reason": "2 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s5#2"
+     ],
+     "result": 5,
+     "reason": "2 + 3"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s6"
+     ],
+     "result": 1,
+     "reason": "6 − 5"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:d"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "1 part of size 1/6 is left: 1/6"
+    }
+   ]
+  }
+ ]
+}

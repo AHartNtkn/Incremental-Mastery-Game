@@ -1,0 +1,142 @@
+{
+ "id": "whole_times_mixed.93200b12",
+ "family": "whole_times_mixed",
+ "givens": {
+  "k": 5,
+  "a_n": 3,
+  "a_d": 4,
+  "story": [
+   {
+    "text": "Each piece of ribbon is 3/4 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/4)"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s3",
+      "given:a_d"
+     ],
+     "result": "make a whole",
+     "reason": "15 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 15? 3",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:a_d"
+     ],
+     "result": 12,
+     "reason": "3 groups of 4 use up 12"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "15 − 12"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:a_d"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "the 3 parts over, of size 1/4, are 3/4"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s8"
+     ],
+     "result": [
+      3,
+      [
+       3,
+       4
+      ]
+     ],
+     "reason": "3 3/4"
+    }
+   ]
+  }
+ ]
+}

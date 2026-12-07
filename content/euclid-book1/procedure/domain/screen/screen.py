@@ -15,7 +15,10 @@ forms that document prints, with these tab-separated columns:
              U:<why>        no Book-I-only solution written yet: undecided
              D:<keys>       in D: a Book-I-only solution exists; its sketch,
                             the productions it applies, comma-separated
-    note     free text: the requested result in our words for a D row
+    result   for a D row, the requested result in our words: the whole statement, with
+             no reference to a numbered statement, book, paper, document or year
+             (build.py refuses one that has; it is all the skill side reads of the row)
+    remark   the screener's notes: references, readings, the state of the text, routes
 
 With an OCR folder, the item text is read from the lines given and printed
 with any row whose span is empty. Without one, the script counts verdicts
@@ -30,7 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-COLS = ["form", "item", "part", "lines", "verdict", "note"]
+COLS = ["form", "item", "part", "lines", "verdict", "result", "remark"]
 
 
 def rows():
@@ -39,7 +42,9 @@ def rows():
         if f.endswith("forms.tsv"):
             continue
         with open(f, newline="") as fh:
-            for r in csv.DictReader(fh, delimiter="\t"):
+            rd = csv.DictReader(fh, delimiter="\t")
+            assert rd.fieldnames == COLS, f"{Path(f).name}: columns {rd.fieldnames}, not {COLS}"
+            for r in rd:
                 r["doc"] = Path(f).stem
                 out.append(r)
     return out

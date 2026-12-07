@@ -1,0 +1,1964 @@
+{
+ "id": "equilateral_in_circle_is_equiangular",
+ "family": "equilateral_in_circle_is_equiangular",
+ "params": {
+  "OA": 0.3,
+  "turn_deg": 0
+ },
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.5,
+    0.8
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.214683045,
+    0.592705098
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.323664424,
+    0.257294902
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.676335576,
+    0.257294902
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.785316955,
+    0.592705098
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDE": {
+   "seg": "DE"
+  },
+  "sEA": {
+   "seg": "AE"
+  },
+  "k": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h0": [
+   "in_circle",
+   "ABCDE",
+   "OA"
+  ],
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:CD"
+   ],
+   [
+    "s:DE"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:DE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "radii_and_I.8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AO"
+     },
+     "reason": "join OA, so that: in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB",
+     "aux": {
+      "for": "I.8",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BO"
+     },
+     "reason": "join OB, so that: in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB",
+     "aux": {
+      "for": "I.8",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CO"
+     },
+     "reason": "join OC, so that: in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB",
+     "aux": {
+      "for": "I.8",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DO"
+     },
+     "reason": "join OD, so that: in the triangles OBC, OCD: OB, BC equal OC, CD, and the bases OC, OD are equal: the angle OBC equals the angle OCD",
+     "aux": {
+      "for": "I.8",
+      "at": "s17"
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:E"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join OE, so that: in the triangles OCD, ODE: OC, CD equal OD, DE, and the bases OD, OE are equal: the angle OCD equals the angle ODE",
+     "aux": {
+      "for": "I.8",
+      "at": "s25"
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "def.IV.3",
+     "inputs": [
+      "given:h0",
+      "given:B"
+     ],
+     "result": [
+      "on",
+      "B",
+      "OA"
+     ],
+     "reason": "the figure is inscribed in the circle: its angle B lies on the circumference"
+    },
+    {
+     "id": "s7",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:B",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "B is on the circle: OB equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.IV.3",
+     "inputs": [
+      "given:h0",
+      "given:C"
+     ],
+     "result": [
+      "on",
+      "C",
+      "OA"
+     ],
+     "reason": "the figure is inscribed in the circle: its angle C lies on the circumference",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.3",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:C",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "C is on the circle: OC equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "def.IV.3",
+     "inputs": [
+      "given:h0",
+      "given:D"
+     ],
+     "result": [
+      "on",
+      "D",
+      "OA"
+     ],
+     "reason": "the figure is inscribed in the circle: its angle D lies on the circumference",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.3",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:D",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "D is on the circle: OD equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "def.IV.3",
+     "inputs": [
+      "given:h0",
+      "given:E"
+     ],
+     "result": [
+      "on",
+      "E",
+      "OA"
+     ],
+     "reason": "the figure is inscribed in the circle: its angle E lies on the circumference",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.3",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:E",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "E is on the circle: OE equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "OB and OC both equal OA: OB equals OC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "I.8",
+     "inputs": [
+      "step:s14",
+      "given:h1",
+      "step:s7",
+      "given:A",
+      "given:B",
+      "given:O",
+      "given:B",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:BCO"
+      ]
+     ],
+     "reason": "in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s9",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OC and OD both equal OA: OC equals OD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "I.8",
+     "inputs": [
+      "step:s14",
+      "given:h2",
+      "step:s16",
+      "given:C",
+      "given:B",
+      "given:O",
+      "given:D",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBO"
+      ],
+      [
+       "a:DCO"
+      ]
+     ],
+     "reason": "in the triangles OBC, OCD: OB, BC equal OC, CD, and the bases OC, OD are equal: the angle OBC equals the angle OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "the angle ABC is the angles ABO, OBC together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "the angle BCD is the angles BCO, OCD together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s15",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO",
+       "a:CBO"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "add: the angles OBA, OBC together equal the angles OCB, OCD together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "so the angle ABC equals the angles OCB, OCD together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "and they make up the angle BCD: the angle ABC equals the angle BCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "I.8",
+     "inputs": [
+      "step:s16",
+      "given:h2",
+      "step:s14",
+      "given:B",
+      "given:C",
+      "given:O",
+      "given:C",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCO"
+      ],
+      [
+       "a:CDO"
+      ]
+     ],
+     "reason": "in the triangles OCB, ODC: OC, CB equal OD, DC, and the bases OB, OC are equal: the angle OCB equals the angle ODC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OD and OE both equal OA: OD equals OE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "I.8",
+     "inputs": [
+      "step:s16",
+      "given:h3",
+      "step:s24",
+      "given:D",
+      "given:C",
+      "given:O",
+      "given:E",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DCO"
+      ],
+      [
+       "a:EDO"
+      ]
+     ],
+     "reason": "in the triangles OCD, ODE: OC, CD equal OD, DE, and the bases OD, OE are equal: the angle OCD equals the angle ODE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "the angle BCD is the angles BCO, OCD together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:C",
+      "given:D",
+      "given:E",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDE"
+      ],
+      [
+       "a:CDO",
+       "a:EDO"
+      ]
+     ],
+     "reason": "the angle CDE is the angles CDO, ODE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s23",
+      "step:s25"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCO",
+       "a:DCO"
+      ],
+      [
+       "a:CDO",
+       "a:EDO"
+      ]
+     ],
+     "reason": "add: the angles OCB, OCD together equal the angles ODC, ODE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s26",
+      "step:s28"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:CDO",
+       "a:EDO"
+      ]
+     ],
+     "reason": "so the angle BCD equals the angles ODC, ODE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s29",
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:CDE"
+      ]
+     ],
+     "reason": "and they make up the angle CDE: the angle BCD equals the angle CDE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "I.8",
+     "inputs": [
+      "step:s24",
+      "given:h3",
+      "step:s16",
+      "given:C",
+      "given:D",
+      "given:O",
+      "given:D",
+      "given:E",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDO"
+      ],
+      [
+       "a:DEO"
+      ]
+     ],
+     "reason": "in the triangles ODC, OED: OD, DC equal OE, ED, and the bases OC, OD are equal: the angle ODC equals the angle OED",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "I.8",
+     "inputs": [
+      "step:s24",
+      "given:h4",
+      "step:s13",
+      "given:A",
+      "given:E",
+      "given:O",
+      "given:E",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEO"
+      ],
+      [
+       "a:EDO"
+      ]
+     ],
+     "reason": "in the triangles ODE, OEA: OD, DE equal OE, EA, and the bases OE, OA are equal: the angle ODE equals the angle OEA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:C",
+      "given:D",
+      "given:E",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDE"
+      ],
+      [
+       "a:CDO",
+       "a:EDO"
+      ]
+     ],
+     "reason": "the angle CDE is the angles CDO, ODE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:E",
+      "given:A",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:AEO",
+       "a:DEO"
+      ]
+     ],
+     "reason": "the angle DEA is the angles DEO, OEA together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s31",
+      "step:s32"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEO",
+       "a:DEO"
+      ],
+      [
+       "a:CDO",
+       "a:EDO"
+      ]
+     ],
+     "reason": "add: the angles ODC, ODE together equal the angles OED, OEA together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s33",
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEO",
+       "a:DEO"
+      ],
+      [
+       "a:CDE"
+      ]
+     ],
+     "reason": "so the angle CDE equals the angles OED, OEA together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s36",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:CDE"
+      ]
+     ],
+     "reason": "and they make up the angle DEA: the angle CDE equals the angle DEA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "I.8",
+     "inputs": [
+      "step:s13",
+      "given:h4",
+      "step:s24",
+      "given:D",
+      "given:E",
+      "given:O",
+      "given:E",
+      "given:A",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEO"
+      ],
+      [
+       "a:EAO"
+      ]
+     ],
+     "reason": "in the triangles OED, OAE: OE, ED equal OA, AE, and the bases OD, OE are equal: the angle OED equals the angle OAE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "AB equals BC and BC equals CD: AB equals CD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s39",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:DE"
+      ]
+     ],
+     "reason": "and CD equals DE: AB equals DE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h4",
+      "step:s40"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "and DE equals EA: EA equals AB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "I.8",
+     "inputs": [
+      "step:s13",
+      "step:s41",
+      "step:s7",
+      "given:A",
+      "given:E",
+      "given:O",
+      "given:B",
+      "given:A",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEO"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "in the triangles OEA, OAB: OE, EA equal OA, AB, and the bases OA, OB are equal: the angle OEA equals the angle OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:E",
+      "given:A",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:AEO",
+       "a:DEO"
+      ]
+     ],
+     "reason": "the angle DEA is the angles DEO, OEA together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:E",
+      "given:A",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAE"
+      ],
+      [
+       "a:BAO",
+       "a:EAO"
+      ]
+     ],
+     "reason": "the angle EAB is the angles EAO, OAB together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s38",
+      "step:s42"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEO",
+       "a:DEO"
+      ],
+      [
+       "a:BAO",
+       "a:EAO"
+      ]
+     ],
+     "reason": "add: the angles OED, OEA together equal the angles OAE, OAB together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s43",
+      "step:s45"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:BAO",
+       "a:EAO"
+      ]
+     ],
+     "reason": "so the angle DEA equals the angles OAE, OAB together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s46",
+      "step:s44"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:BAE"
+      ]
+     ],
+     "reason": "and they make up the angle EAB: the angle DEA equals the angle EAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "g.state",
+     "inputs": [
+      "step:s22",
+      "step:s30",
+      "step:s37",
+      "step:s47"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCD"
+       ],
+       [
+        "a:CDE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AED"
+       ],
+       [
+        "a:CDE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AED"
+       ],
+       [
+        "a:BAE"
+       ]
+      ]
+     ],
+     "reason": "so the angles at B, C, D, E are equal in turn, and the angle at A with them: the figure is equiangular"
+    }
+   ]
+  }
+ ]
+}

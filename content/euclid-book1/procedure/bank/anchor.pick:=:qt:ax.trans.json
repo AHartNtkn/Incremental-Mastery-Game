@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:qt:ax.trans",
- "taken_from": "bom1888_matric_2b",
+ "taken_from": "parallelograms_two_sides_and_angle",
  "params": {},
  "givens": {
   "h1": [
@@ -13,21 +13,19 @@
     "q:ABCD"
    ],
    [
-    "q:ABFE",
-    "q:CDEF"
+    "t:ABD",
+    "t:ABD"
    ]
   ],
   "h2": [
    "=",
    [
-    "q:ABFE",
-    "q:CDEF"
+    "t:ABD",
+    "t:ABD"
    ],
    [
-    "t:ABP",
-    "t:ABP",
-    "t:CDP",
-    "t:CDP"
+    "t:EFH",
+    "t:EFH"
    ]
   ]
  },
@@ -48,13 +46,11 @@
        "q:ABCD"
       ],
       [
-       "t:ABP",
-       "t:ABP",
-       "t:CDP",
-       "t:CDP"
+       "t:EFH",
+       "t:EFH"
       ]
      ],
-     "reason": "so the parallelogram ABCD is double of the triangles PAB and PCD together: they are half of it",
+     "reason": "so ABCD is twice the triangle EFH",
      "pick": {
       "goal": "=:qt",
       "menu": [
@@ -62,7 +58,6 @@
        "ax.add",
        "ax.doubles",
        "ax.subst",
-       "ax.subtract",
        "ax.trans",
        "c.I42",
        "c.I44",

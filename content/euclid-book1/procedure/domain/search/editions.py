@@ -104,7 +104,7 @@ def euclid_numbering(t):
     return False
 
 
-# Each kept paper's year (DOMAIN.md), keyed as in items.csv.
+# Each kept paper's year (README.md in the domain folder), keyed as in items.csv.
 PAPERS = {("ONT-2C", "1873 (a)"): 1873, ("ONT-2C", "1873 (b)"): 1873, ("ONT-2C", "1874"): 1874,
           ("ONT-2C", "1875"): 1875, ("CSC-FA", "1873-05"): 1873, ("CSC-FA", "1873-08"): 1873,
           ("CSC-FA", "1874-01"): 1874, ("COP-2C", "1888-12 Pupils'"): 1888,

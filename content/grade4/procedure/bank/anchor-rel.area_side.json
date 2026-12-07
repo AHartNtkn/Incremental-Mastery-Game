@@ -1,17 +1,23 @@
 {
  "id": "anchor-rel.area_side",
  "family": "step:rel.area_side",
- "numbers": "written (the inputs of MCAS-2022-8b step s1)",
+ "numbers": "written (the inputs of larger_perimeter.43f0e847 step s1)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "A rectangle covers 35 square units and is 5 units long. How many units wide is it?",
+   "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 25 square units.",
    "asks": [
     {
      "situation": "area_side",
      "q": [
-      35,
-      5
+      32,
+      4
+     ]
+    },
+    {
+     "situation": "square_area",
+     "q": [
+      25
      ]
     }
    ]
@@ -29,10 +35,10 @@
       "given:in0"
      ],
      "result": [
-      35,
-      5
+      32,
+      4
      ],
-     "reason": "the clause reads: a rectangle covers 35 square units and one side is 5: that side times the other makes the area, so the other side is the missing factor"
+     "reason": "the clause reads: a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
     }
    ]
   }

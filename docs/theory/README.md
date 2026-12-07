@@ -33,7 +33,7 @@ Next free number: **152**.
 | Note | Kind | Status | Governs / carried into |
 |---|---|---|---|
 | [15](15-skill-structure-formulation.md) | Formulation and procedure | **Binding (§7)** | What the skills are and how to find them. §7.3 procedure P; §7.16 order of work and worked-solution rules; §7.17 conflict resolutions. §§0–6 and 8 are background; §9 is a to-do list partly struck. |
-| [39](39-sampling-the-domain.md) | Claude's research | Applied | Sampling the domain (S1–S6); `procedure/` step 1 artefacts; `content/grade4/DOMAIN.md`. |
+| [39](39-sampling-the-domain.md) | Claude's research | Applied | Sampling the domain (S1–S6); `procedure/` step 1 artefacts; `content/grade4/procedure/domain/README.md`. |
 | [50](50-sampling-from-historical-papers.md) | Claude's research | Applied | Sampling when the instruments are historical papers (H1–H4, H4 amended after domain review 3: a closed set of editions, every reproducing part matched in each); `content/euclid-book1/DOMAIN.md`, `content/euclid-book1/procedure/domain/search/editions.py`. |
 | [51](51-indirect-proofs-in-traces.md) | Claude's research | Applied | How a worked solution that argues by contradiction is stored and checked: `kind: "suppose"` scopes in `procedure/check.py` and `procedure/README.md`. |
 | [52](52-supposing-a-position.md) | Claude's research | Applied | An indirect proof that supposes a position the figure cannot show: the supposition alone stands for the figure (`POSITIONAL_FACTS`, `procedure/check.py`). |

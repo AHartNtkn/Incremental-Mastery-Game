@@ -40,7 +40,7 @@ def first(steps, rule):
 class Menus(unittest.TestCase):
     def test_listed_results_are_rivals(self):
         """A production whose results are listed, not run (ax.subst), is found."""
-        q, pal = problem("cop1888_10b")
+        q, pal = problem("square_on_hypotenuse_angles")
         steps = copy.deepcopy(q["traces"][0]["steps"])
         menus(q, steps, pal)
         st = next(s for s in steps if s["rule"] == "I.32.sum" and s["id"] != steps[0]["id"])
@@ -49,7 +49,7 @@ class Menus(unittest.TestCase):
 
     def test_scoped_step_ids(self):
         """A supposition's step ids do not take the outer trace's uses."""
-        q, pal = problem("cop1889_2")
+        q, pal = problem("equiangular_is_equilateral")
         steps = copy.deepcopy(q["traces"][0]["steps"])
         menus(q, steps, pal)
         sup = next(s for s in steps if s.get("kind") == "suppose")
@@ -58,7 +58,7 @@ class Menus(unittest.TestCase):
 
     def test_unsearchable_is_incomplete(self):
         """A palette production the search cannot evaluate marks the menu incomplete."""
-        q, pal = problem("cop1888_10b")
+        q, pal = problem("square_on_hypotenuse_angles")
         P.PRODUCTIONS["test.opaque"] = {"role": "infer", "check": lambda v, r: True}
         try:
             steps = copy.deepcopy(q["traces"][0]["steps"])
@@ -86,7 +86,7 @@ class Menus(unittest.TestCase):
 
     def test_faulted_is_incomplete(self):
         """A production that fails other than by refusing marks the menu incomplete (review 4 M2)."""
-        q, pal = problem("cop1888_10b")
+        q, pal = problem("square_on_hypotenuse_angles")
         P.PRODUCTIONS["test.faulty"] = {"role": "infer", "run": lambda v: {}["x"],
                                         "ports": [["pt"]], "concludes": None}
         try:
@@ -98,7 +98,7 @@ class Menus(unittest.TestCase):
 
     def test_last_goal_is_what_the_check_reads(self):
         """The last step's goal is the kinds the family's check reads (note 58)."""
-        q, pal = problem("ont1875_6")
+        q, pal = problem("parallel_bisects_other_side")
         for tr in q["traces"]:
             last = tr["steps"][-1]
             self.assertEqual(last["pick"]["goal"], "=:s")
@@ -273,7 +273,7 @@ class Menus(unittest.TestCase):
         saved = f["hyp"]["lines"]
         # the traced problem's own parameters, from the bank (the sample stage's domain/bank_params.json is
         # outside the skill side's checkout, procedure/tasks.md §4)
-        spec = json.loads((HERE.parent / "bank" / "ont1873a_8.json").read_text())
+        spec = json.loads((HERE.parent / "bank" / "midpoints_line_parallel.json").read_text())
         try:
             f["hyp"]["lines"] = []
             with self.assertRaises(ValueError):

@@ -1,0 +1,2790 @@
+{
+ "id": "equilateral_parallelogram_greatest",
+ "family": "equilateral_parallelogram_greatest",
+ "params": {
+  "side": 0.4,
+  "x_frac": 0.35,
+  "angle_A_deg": 65,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.131532893,
+    0.321004212
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.531532893,
+    0.321004212
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.700580198,
+    0.683527327
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.300580198,
+    0.683527327
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.671532893,
+    0.321004212
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.781413641,
+    0.556644237
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.241413641,
+    0.556644237
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.641413641,
+    0.556644237
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "sBE": {
+   "seg": "BE"
+  },
+  "sEF": {
+   "seg": "EF"
+  },
+  "sFG": {
+   "seg": "FG"
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ],
+  "h2": [
+   "pg",
+   "AEFG"
+  ],
+  "h3": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AD"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:AB",
+    "s:AD",
+    "s:BC",
+    "s:CD"
+   ],
+   [
+    "s:AE",
+    "s:AG",
+    "s:EF",
+    "s:FG"
+   ]
+  ],
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "l3": [
+   "line",
+   "GKF"
+  ],
+  "l4": [
+   "line",
+   "BKC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "complements",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.34",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:BCD"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram ABCD are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.34",
+     "inputs": [
+      "given:h2"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AE"
+       ],
+       [
+        "s:FG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AG"
+       ],
+       [
+        "s:EF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:EAG"
+       ],
+       [
+        "a:EFG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AEF"
+       ],
+       [
+        "a:AGF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:AEF"
+       ],
+       [
+        "t:AFG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:AEG"
+       ],
+       [
+        "t:EFG"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram AEFG are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h4",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:AB",
+       "s:AD",
+       "s:BC"
+      ],
+      [
+       "s:AE",
+       "s:AG",
+       "s:EF",
+       "s:FG"
+      ]
+     ],
+     "reason": "put AB for its equal CD in the perimeter of ABCD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "step:s1#1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:AB",
+       "s:AD",
+       "s:AD"
+      ],
+      [
+       "s:AE",
+       "s:AG",
+       "s:EF",
+       "s:FG"
+      ]
+     ],
+     "reason": "and AD for BC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s2#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:AB",
+       "s:AD",
+       "s:AD"
+      ],
+      [
+       "s:AE",
+       "s:AE",
+       "s:AG",
+       "s:EF"
+      ]
+     ],
+     "reason": "put AE for its equal FG in the perimeter of AEFG",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s2#1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:AB",
+       "s:AD",
+       "s:AD"
+      ],
+      [
+       "s:AE",
+       "s:AE",
+       "s:AG",
+       "s:AG"
+      ]
+     ],
+     "reason": "and AG for EF: twice AB and AD equal twice AE and AG",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:AD"
+      ],
+      [
+       "s:AE",
+       "s:AG"
+      ]
+     ],
+     "reason": "halves of equals are equal: AB and AD together equal AE and AG together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:BE"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "B is on AE: AE is AB and BE together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:AD"
+      ],
+      [
+       "s:AB",
+       "s:AG",
+       "s:BE"
+      ]
+     ],
+     "reason": "put AB and BE for AE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD"
+      ],
+      [
+       "s:AG",
+       "s:BE"
+      ]
+     ],
+     "reason": "take away AB from both: AD equals AG and BE together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s10",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AG",
+       "s:BE"
+      ]
+     ],
+     "reason": "AD equals AB: AB equals AG and BE together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join AC, the diameter, so that: the triangles BAC and DAC have AB, AC equal to AD, AC and the base BC equal to DC: the angle BAC equals the angle DAC",
+     "aux": {
+      "for": "I.8",
+      "at": "s16"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s1#1",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:BC"
+      ]
+     ],
+     "reason": "BC equals AD, which equals AB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s13",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "and AB equals CD: BC equals CD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AC"
+      ]
+     ],
+     "reason": "AC is a side of both triangles ABC and ADC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "I.8",
+     "inputs": [
+      "given:h3",
+      "step:s15",
+      "step:s14",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:C",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "the triangles BAC and DAC have AB, AC equal to AD, AC and the base BC equal to DC: the angle BAC equals the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:A",
+      "given:C",
+      "given:G",
+      "given:F"
+     ],
+     "result": "between A and C, between G and F",
+     "reason": "the straight line AC meets GF between A and C, between G and F",
+     "kind": "decision",
+     "options": [
+      "between A and C, between G and F",
+      "between A and C, beyond F",
+      "between A and C, beyond G",
+      "between A and C, at G",
+      "between A and C, at F",
+      "beyond C, between G and F",
+      "beyond C, beyond F",
+      "beyond C, beyond G",
+      "beyond C, at G",
+      "beyond C, at F",
+      "beyond A, between G and F",
+      "beyond A, beyond F",
+      "beyond A, beyond G",
+      "beyond A, at G",
+      "beyond A, at F",
+      "at A, between G and F",
+      "at A, beyond F",
+      "at A, beyond G",
+      "at C, between G and F",
+      "at C, beyond F",
+      "at C, beyond G"
+     ],
+     "feature": "where the straight line AC meets the straight line GF: between A and C, beyond C, beyond A or at either, and between G and F, beyond either end or at either"
+    },
+    {
+     "id": "s18",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s12",
+      "given:sFG",
+      "given:A",
+      "given:C",
+      "given:G",
+      "given:F"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       0.501413642,
+       0.556644237
+      ],
+      "on": [
+       {
+        "seg": "AC"
+       },
+       {
+        "seg": "FG"
+       }
+      ]
+     },
+     "reason": "mark L where it meets GF"
+    },
+    {
+     "id": "s19",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "the opposite sides AB and DC of ABCD are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "and AD and BC are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h2"
+     ],
+     "result": [
+      "par",
+      "AE",
+      "FG"
+     ],
+     "reason": "the opposite sides AE and GF of AEFG are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h2"
+     ],
+     "result": [
+      "par",
+      "AG",
+      "EF"
+     ],
+     "reason": "and AG and EF are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s21",
+      "given:B",
+      "given:A",
+      "given:K",
+      "given:G",
+      "given:A",
+      "step:s18",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ALG"
+      ],
+      [
+       "a:BAL"
+      ]
+     ],
+     "reason": "AL falls on the parallels AB and GK: the alternate angles BAL and ALG are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:B",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:BAL"
+      ]
+     ],
+     "reason": "L is on AC: the angle BAL is the angle BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAD"
+      ],
+      [
+       "a:CAG"
+      ]
+     ],
+     "reason": "G is on AD: the angle DAC is the angle GAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:G",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAG"
+      ],
+      [
+       "a:GAL"
+      ]
+     ],
+     "reason": "L is on AC: the angle GAC is the angle GAL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s23",
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ALG"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "so the angle ALG equals the angle BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s27",
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ALG"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "which equals the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s28",
+      "step:s25"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ALG"
+      ],
+      [
+       "a:CAG"
+      ]
+     ],
+     "reason": "which is the angle GAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s29",
+      "step:s26"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ALG"
+      ],
+      [
+       "a:GAL"
+      ]
+     ],
+     "reason": "which is the angle GAL: the angles GLA and GAL are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26.aas",
+       "I.26.asa",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "I.6",
+     "inputs": [
+      "step:s30",
+      "given:A",
+      "given:G",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AG"
+      ],
+      [
+       "s:GL"
+      ]
+     ],
+     "reason": "the angles GAL, GLA of the triangle AGL are equal: GL equals GA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:K",
+      "given:G",
+      "step:s21",
+      "step:s20",
+      "given:E",
+      "given:F",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "ABKG"
+     ],
+     "reason": "AB is parallel to GK and AG to BK: ABKG is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "I.34",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:GK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AG"
+       ],
+       [
+        "s:BK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAG"
+       ],
+       [
+        "a:BKG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABK"
+       ],
+       [
+        "a:AGK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABK"
+       ],
+       [
+        "t:AGK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABG"
+       ],
+       [
+        "t:BGK"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of ABKG are equal: GK equals AB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:G",
+      "step:s18",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "s:GK"
+      ],
+      [
+       "s:GL",
+       "s:KL"
+      ]
+     ],
+     "reason": "L is on GK: GK is GL and LK together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s33#0",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:GL",
+       "s:KL"
+      ]
+     ],
+     "reason": "AB equals GL and LK together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s35",
+      "step:s31"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AG",
+       "s:KL"
+      ]
+     ],
+     "reason": "put AG for its equal GL: AB equals AG and LK together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s36",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AG",
+       "s:BE"
+      ],
+      [
+       "s:AG",
+       "s:KL"
+      ]
+     ],
+     "reason": "and AB equals AG and BE together: AG with LK equals AG with BE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BE"
+      ],
+      [
+       "s:KL"
+      ]
+     ],
+     "reason": "take away AG from both: LK equals BE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "c.I31.line",
+     "inputs": [
+      "step:s18",
+      "given:A",
+      "given:D"
+     ],
+     "result": {
+      "pt": "Y",
+      "at": [
+       0.670460947,
+       0.919167352
+      ],
+      "facts": [
+       [
+        "par",
+        "AD",
+        "LY"
+       ]
+      ]
+     },
+     "reason": "through L draw a straight line parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s18",
+      "step:s39",
+      "given:A",
+      "given:B"
+     ],
+     "result": "beyond L, between A and B",
+     "reason": "the straight line LY meets AB beyond L, between A and B",
+     "kind": "decision",
+     "options": [
+      "between L and Y, between A and B",
+      "between L and Y, beyond B",
+      "between L and Y, beyond A",
+      "between L and Y, at A",
+      "between L and Y, at B",
+      "beyond Y, between A and B",
+      "beyond Y, beyond B",
+      "beyond Y, beyond A",
+      "beyond Y, at A",
+      "beyond Y, at B",
+      "beyond L, between A and B",
+      "beyond L, beyond B",
+      "beyond L, beyond A",
+      "beyond L, at A",
+      "beyond L, at B",
+      "at L, between A and B",
+      "at L, beyond B",
+      "at L, beyond A",
+      "at Y, between A and B",
+      "at Y, beyond B",
+      "at Y, beyond A"
+     ],
+     "feature": "where the straight line LY meets the straight line AB: between L and Y, beyond Y, beyond L or at either, and between A and B, beyond either end or at either"
+    },
+    {
+     "id": "s41",
+     "rule": "g.join",
+     "inputs": [
+      "step:s39",
+      "step:s18"
+     ],
+     "result": {
+      "seg": "LY"
+     },
+     "reason": "join YL"
+    },
+    {
+     "id": "s42",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s41",
+      "step:s39",
+      "step:s18"
+     ],
+     "result": {
+      "ray": [
+       "Y",
+       "L"
+      ]
+     },
+     "reason": "produce YL beyond L, towards AB, so that: LN and BC are both parallel to AD, so they are parallel to one another",
+     "aux": {
+      "for": "I.30",
+      "at": "s48"
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s42",
+      "given:sAB",
+      "step:s18",
+      "step:s39",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "N",
+      "at": [
+       0.391532894,
+       0.321004212
+      ],
+      "on": [
+       {
+        "ray": [
+         "Y",
+         "L"
+        ]
+       },
+       {
+        "seg": "AB"
+       }
+      ]
+     },
+     "reason": "mark N where it meets AB"
+    },
+    {
+     "id": "s44",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s18",
+      "step:s39",
+      "given:D",
+      "given:C"
+     ],
+     "result": "between L and Y, between D and C",
+     "reason": "the straight line LY meets DC between L and Y, between D and C",
+     "kind": "decision",
+     "options": [
+      "between L and Y, between D and C",
+      "between L and Y, beyond C",
+      "between L and Y, beyond D",
+      "between L and Y, at D",
+      "between L and Y, at C",
+      "beyond Y, between D and C",
+      "beyond Y, beyond C",
+      "beyond Y, beyond D",
+      "beyond Y, at D",
+      "beyond Y, at C",
+      "beyond L, between D and C",
+      "beyond L, beyond C",
+      "beyond L, beyond D",
+      "beyond L, at D",
+      "beyond L, at C",
+      "at L, between D and C",
+      "at L, beyond C",
+      "at L, beyond D",
+      "at Y, between D and C",
+      "at Y, beyond C",
+      "at Y, beyond D"
+     ],
+     "feature": "where the straight line LY meets the straight line DC: between L and Y, beyond Y, beyond L or at either, and between D and C, beyond either end or at either"
+    },
+    {
+     "id": "s45",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s41",
+      "given:sCD",
+      "step:s18",
+      "step:s39",
+      "given:D",
+      "given:C"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.560580199,
+       0.683527327
+      ],
+      "on": [
+       {
+        "seg": "LY"
+       },
+       {
+        "seg": "CD"
+       }
+      ]
+     },
+     "reason": "mark M where it meets DC"
+    },
+    {
+     "id": "s46",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s39#0",
+      "step:s18",
+      "step:s39",
+      "step:s43"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "LN"
+     ],
+     "reason": "N is on the parallel through L, so LN is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s39#0",
+      "step:s18",
+      "step:s39",
+      "step:s45"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "LM"
+     ],
+     "reason": "M is on the parallel through L, so LM is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "I.30",
+     "inputs": [
+      "step:s46",
+      "step:s20",
+      "given:A",
+      "given:D",
+      "step:s18",
+      "step:s43",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "LN"
+     ],
+     "reason": "LN and BC are both parallel to AD, so they are parallel to one another",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "I.30",
+     "inputs": [
+      "step:s47",
+      "step:s20",
+      "given:A",
+      "given:D",
+      "step:s18",
+      "step:s45",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "LM"
+     ],
+     "reason": "LM and BC are both parallel to AD, so they are parallel to one another",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "I.30",
+     "inputs": [
+      "step:s21",
+      "step:s19",
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:G",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "par",
+      "CD",
+      "FG"
+     ],
+     "reason": "GF and DC are both parallel to AB, so they are parallel to one another",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "I.30",
+     "inputs": [
+      "step:s20",
+      "step:s22",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:G",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "EF"
+     ],
+     "reason": "BC and EF are both parallel to AD, so they are parallel to one another",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "step:s43",
+      "step:s18",
+      "given:G",
+      "step:s21",
+      "step:s46",
+      "given:E",
+      "given:F",
+      "given:D"
+     ],
+     "result": [
+      "pg",
+      "AGLN"
+     ],
+     "reason": "AN is parallel to GL and AG to NL: ANLG is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "step:s18",
+      "given:K",
+      "given:C",
+      "step:s45",
+      "step:s50",
+      "step:s49",
+      "given:D",
+      "given:F",
+      "given:G",
+      "given:B"
+     ],
+     "result": [
+      "pg",
+      "CKLM"
+     ],
+     "reason": "LK is parallel to MC and LM to KC: LKCM is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "step:s43",
+      "given:B",
+      "given:K",
+      "step:s18",
+      "step:s21",
+      "step:s48",
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:G",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "BKLN"
+     ],
+     "reason": "NB is parallel to LK and NL to BK: NBKL is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:B",
+      "given:E",
+      "given:F",
+      "given:K",
+      "step:s21",
+      "step:s51",
+      "given:A",
+      "given:G",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "BEFK"
+     ],
+     "reason": "BE is parallel to KF and BK to EF: BEFK is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "I.43",
+     "inputs": [
+      "given:h1",
+      "step:s52",
+      "step:s53",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "step:s43",
+      "given:K",
+      "step:s45",
+      "given:G",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BKLN"
+      ],
+      [
+       "q:DGLM"
+      ]
+     ],
+     "reason": "ANLG and LKCM are the parallelograms about the diameter AC of ABCD: their complements NBKL and GLMD are equal",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.43",
+       "ax.common_figure",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "I.34",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BK"
+       ],
+       [
+        "s:LN"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BN"
+       ],
+       [
+        "s:KL"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:KBN"
+       ],
+       [
+        "a:KLN"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BKL"
+       ],
+       [
+        "a:BNL"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BKL"
+       ],
+       [
+        "t:BLN"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BKN"
+       ],
+       [
+        "t:KLN"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of NBKL are equal: NB equals LK",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s57#1",
+      "step:s38"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BE"
+      ],
+      [
+       "s:BN"
+      ]
+     ],
+     "reason": "and LK equals BE: NB equals BE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26.aas",
+       "I.26.asa",
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "I.36",
+     "inputs": [
+      "step:s58",
+      "step:s21",
+      "step:s54",
+      "step:s55",
+      "step:s43",
+      "given:B",
+      "given:K",
+      "step:s18",
+      "given:B",
+      "given:E",
+      "given:F",
+      "given:K",
+      "given:A",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BEFK"
+      ],
+      [
+       "q:BKLN"
+      ]
+     ],
+     "reason": "NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:G",
+      "given:K",
+      "given:C",
+      "given:D",
+      "step:s18",
+      "step:s45"
+     ],
+     "result": [
+      "=",
+      [
+       "q:CDGK"
+      ],
+      [
+       "q:CKLM",
+       "q:DGLM"
+      ]
+     ],
+     "reason": "LM cuts GKCD into GLMD and LKCM",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "q:CDGK"
+       ],
+       [
+        "q:CKLM"
+       ]
+      ],
+      [
+       ">",
+       [
+        "q:CDGK"
+       ],
+       [
+        "q:DGLM"
+       ]
+      ]
+     ],
+     "reason": "the whole GKCD is greater than its part GLMD"
+    },
+    {
+     "id": "s62",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s61#1",
+      "step:s56"
+     ],
+     "result": [
+      ">",
+      [
+       "q:CDGK"
+      ],
+      [
+       "q:BKLN"
+      ]
+     ],
+     "reason": "put NBKL for its equal GLMD: GKCD is greater than NBKL",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s62",
+      "step:s59"
+     ],
+     "result": [
+      ">",
+      [
+       "q:CDGK"
+      ],
+      [
+       "q:BEFK"
+      ]
+     ],
+     "reason": "put BEFK for its equal NBKL: GKCD is greater than BEFK",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "ax.common_figure",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:K",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABKG"
+      ],
+      [
+       "q:ABKG"
+      ]
+     ],
+     "reason": "the parallelogram ABKG is common to both figures",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s63",
+      "step:s64"
+     ],
+     "result": [
+      ">",
+      [
+       "q:ABKG",
+       "q:CDGK"
+      ],
+      [
+       "q:ABKG",
+       "q:BEFK"
+      ]
+     ],
+     "reason": "add ABKG to both: ABKG with GKCD is greater than ABKG with BEFK",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:G",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:ABKG",
+       "q:CDGK"
+      ]
+     ],
+     "reason": "GK cuts ABCD into ABKG and GKCD",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:G",
+      "given:B",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABKG",
+       "q:BEFK"
+      ],
+      [
+       "q:AEFG"
+      ]
+     ],
+     "reason": "BK cuts AEFG into ABKG and BEFK",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s65",
+      "step:s66"
+     ],
+     "result": [
+      ">",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:ABKG",
+       "q:BEFK"
+      ]
+     ],
+     "reason": "ABKG with GKCD is the parallelogram ABCD",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s68",
+      "step:s67"
+     ],
+     "result": [
+      ">",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:AEFG"
+      ]
+     ],
+     "reason": "and ABKG with BEFK is AEFG: the equilateral parallelogram ABCD is greater than AEFG",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

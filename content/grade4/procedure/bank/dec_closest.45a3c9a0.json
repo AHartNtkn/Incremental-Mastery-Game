@@ -1,0 +1,579 @@
+{
+ "id": "dec_closest.45a3c9a0",
+ "family": "dec_closest",
+ "givens": {
+  "x": "0.24",
+  "cands": [
+   "0.30",
+   "0.19",
+   "0.40"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s42",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      24,
+      100
+     ],
+     "reason": "0.24: 24 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:cands#0"
+     ],
+     "result": [
+      30,
+      100
+     ],
+     "reason": "0.30: 30 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": ">",
+     "reason": "is 30 above or below 24?"
+    },
+    {
+     "id": "s4",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": "take the number from it",
+     "reason": "30 is above 24: the distance is 30 − 24",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the candidate, 30, in the place-value chart, one digit per place",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write the number, 24, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 4, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s5#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 3: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s5#1"
+     ],
+     "result": 2,
+     "reason": "take one from the tens: 3 becomes 2",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s10",
+      "step:s6#0"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 10 − 4"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s9",
+      "step:s6#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s9",
+      "step:s6#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "dec.read",
+     "inputs": [
+      "given:cands#1"
+     ],
+     "result": [
+      19,
+      100
+     ],
+     "reason": "0.19: 19 hundredths"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s14#0",
+      "step:s14#1",
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "is 19 above or below 24?"
+    },
+    {
+     "id": "s16",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "take it from the number",
+     "reason": "19 is below 24: the distance is 24 − 19",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14#0"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write the candidate, 19, in the place-value chart, one digit per place",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6#0",
+      "step:s17#0"
+     ],
+     "result": "regroup",
+     "reason": "4 is less than 9, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 2: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": 1,
+     "reason": "take one from the tens: 2 becomes 1",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the ones: 4 becomes 14"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s21",
+      "step:s17#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 14 − 9"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s20",
+      "step:s17#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s20",
+      "step:s17#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s22",
+      "step:s1#1",
+      "step:s11",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "5 hundredths away, against 6 for the best so far"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "take the new one",
+     "reason": "0.19 is closer",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far"
+    },
+    {
+     "id": "s27",
+     "rule": "dec.read",
+     "inputs": [
+      "given:cands#2"
+     ],
+     "result": [
+      40,
+      100
+     ],
+     "reason": "0.40: 40 hundredths",
+     "after": [
+      "step:s26"
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s27#0",
+      "step:s27#1",
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": ">",
+     "reason": "is 40 above or below 24?"
+    },
+    {
+     "id": "s29",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "take the number from it",
+     "reason": "40 is above 24: the distance is 40 − 24",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27#0"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the candidate, 40, in the place-value chart, one digit per place",
+     "after": [
+      "step:s29"
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write the number, 24, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s32",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s30#0",
+      "step:s31#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 4, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s33",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s30#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 4: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s32"
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s30#1"
+     ],
+     "result": 3,
+     "reason": "take one from the tens: 4 becomes 3",
+     "after": [
+      "step:s33"
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s30#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s35",
+      "step:s31#0"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 10 − 4"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s34",
+      "step:s31#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s38",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s34",
+      "step:s31#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 3 − 2",
+     "after": [
+      "step:s37"
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s38",
+      "step:s36"
+     ],
+     "result": 16,
+     "reason": "read the difference off the chart: 16"
+    },
+    {
+     "id": "s40",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s39",
+      "step:s1#1",
+      "step:s22",
+      "step:s1#1"
+     ],
+     "result": ">",
+     "reason": "16 hundredths away, against 5 for the best so far"
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": "keep the one you have",
+     "reason": "0.19 is still closer",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far"
+    },
+    {
+     "id": "s42",
+     "rule": "ans.state",
+     "inputs": [
+      "given:cands#1"
+     ],
+     "result": "0.19",
+     "reason": "0.19 is the closest",
+     "after": [
+      "step:s41"
+     ]
+    }
+   ]
+  }
+ ]
+}
