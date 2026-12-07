@@ -44,7 +44,7 @@
 
 ## Philosophy: puzzles
 
-> **Locked.** Approved by the project lead on 2026-12-03; the library sentences on 2026-12-06. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; the library sentences on 2026-12-06; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **What a puzzle is.** A puzzle is an open-ended problem built from the same components as the skills. Puzzles are designed from a subject's finished component library, once every skill has its component. A puzzle never adds anything that would be a skill, but it may add connective pieces or decoration that no skill uses where a larger puzzle needs them. It has many solutions and several scores that pull against each other, such as fewer moves against fewer pieces. There is no single right answer, only better and worse trade-offs.
 
@@ -54,13 +54,13 @@
 
 **There's something to find.** The best solutions are rare. Casual fiddling shouldn't reach them; finding them takes real thought.
 
-**A set chosen for quality and variety.** Each puzzle is a genuinely different design, not a variation of another, and no two ask for the same combination of skills. Designs keep being made until there are enough good, distinct ones, and the set kept is the best and most varied of them.
+**A set chosen for quality and variety.** Each puzzle is a genuinely different design, not a variation of another. No two are so alike that keeping both makes the set worse. Designs keep being made until there are as many good, distinct ones as the course needs, and the set kept is the best and most varied of them. How many the course needs follows from its skills.
 
 **Each puzzle has a home.** Every puzzle lives in its own monument, bought with coins, and pays a lasting boost to coin income that grows with how well it's solved.
 
 ## Philosophy: the player's screen
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
 
@@ -71,7 +71,7 @@
 **Only essential text.** Text is short and plain, at most two sentences at a time, and written for people. Nothing on screen is there just because the game has it, such as a log or internal numbers.
 
 **The machinery stays out of sight.** The player never sees the scheduler, the skill graph or their memory estimates. What needs their attention is shown as something to do, not as data about them.
-- *Memory:* The player sees it as things growing and needing tending, not as numbers.
+- *Memory:* the player sees it as each building's bar filling up toward its next review, never as a memory number.
 
 **Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 

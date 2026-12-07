@@ -2,7 +2,7 @@
 
 ## Philosophy: puzzle design and quality
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **What puzzles are for.** Lessons and reviews teach the skills and check them. Puzzles are where the player gets to use those skills freely. Each puzzle is a building problem: the player puts together their own solution out of the tools they've learned, and any solution that works counts. The pleasure is in making something that's yours, and then finding a cleverer way to make it.
 
@@ -20,7 +20,7 @@
 
 **Judged as part of the set.** A puzzle is kept for what it adds to the whole collection. Two good puzzles that ask for the same thought make the set worse than one of them alone.
 
-**Playing it is the final test.** Measurements can't tell whether a puzzle is interesting. Someone has to play it and see whether it asks for a thought worth having.
+**Playing it is the final test.** Measurements can't tell whether a puzzle is interesting. Before a puzzle is kept, we play it through in the game and judge whether it asks for a thought worth having.
 
 **Status:** procedure in use (Claude, 2026-12-01; rebuilt 2026-12-03 to generate designs and filter them, note 116 "Puzzle design and quality"). It runs as grade 4's `puzzles` stage. Open: M3's threshold, and the coin side of the count (ask 126). Governs: how monument puzzles are generated, measured and chosen (note 76 §5, note 95).
 

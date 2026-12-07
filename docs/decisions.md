@@ -2287,3 +2287,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a faster player earns at a higher rate, by a multiplier derived from other constraints, never set to 3. The leave-one-out wall is a constraint; its length is found by a well-defined method (for example where returns diminish on the exponential price curve), not set to a month.
 - Why: both numbers were illustrations in his messages (11-24 16:47; 12-03 01:59) that we had taken as targets.
 - Supersedes: the month as the wall's length in note 138 §3–§5 and design.md Part D's coin item; the coins file's "a fast player can earn at three times the rate".
+
+## 2026-12-07: Locked puzzle, screen and project sections in plain words
+
+- Who: the project lead approved items 17–21 of the plain-wording audit, 12-07 00:07 UTC ("Batch 3 is fine").
+- What: puzzles are kept distinct by "no two so alike that keeping both makes the set worse" (his 11-26 19:35), not by "no two ask for the same combination of skills", which was ours; designs are made until there are as many good, distinct ones as the course needs, a count that follows from its skills (his 12-06 23:09); before a puzzle is kept we play it through in the game (note 116); memory on screen is each building's bar filling toward its next review; Book I is finished when every skill has its lesson in the game.
+- Why: "the same combination of skills" and "enough" were readings beyond his words, and note 142's count rests on the first.
+- Supersedes: those sentences as approved 12-03. Note 142's count of distinct skill sets has to be rederived against "no two so alike that keeping both makes the set worse".

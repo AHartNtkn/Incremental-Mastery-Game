@@ -626,6 +626,10 @@ it*):
 > I approve 1-5. 6's suggestion is obscure and I can't understand what you intend by a skill "doing work". 7 and 8 are fine.
 > 9-13 are good. for  14 "one who is three times as fast can earn at about three times the rate." is an insane constraint that we can't actually design around. That would make any currency accumulate WAY to fast. I don't recall the quote, but I was likely exaggerating to pump intuition. We want a multiplier, but the size of that multiplier needs to come from outside constraints. On 15, a month was my example of a long time. I feel like the actual point of diminishing returns may have a more objective answer, like the elbow of a curve or something. This issue MUST have come up in the past, of using an exponential curve to characterize an imagined wall past which it's unreasonable to go. We should use well defined methods, not rely on an example from my gut. 16 is fine.
 
+**2026-12-07 00:07 UTC**, same thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBKf9GgCAdKK71CwA35hrP5`). *Answering (ours):* batch 3 of the audit, items 17–21 (puzzle variety and count, who plays a puzzle before it is kept, memory on screen, when Book I is finished).
+
+> Batch 3 is fine.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is
