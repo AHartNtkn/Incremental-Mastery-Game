@@ -57,11 +57,6 @@ than I would actually ask for" (11-27 00:12).
 
 ## Puzzles and monuments
 
-**Z1. Constraint. A puzzle's bonus B_p is computed from the region its
-solutions dominate, shown as a radial chart.** *Agreed.* "I'm actually
-perfectly fine with that. That's intuitive and fairly easily viewable"
-(12-01 20:02).
-
 **Z2. Constraint. F = 1 + Σ B_p multiplies all coin income.** Ours, not
 his: the equal shares B̄_p = (F_max − 1)/P. *Agreed.* "the multipliers
 from all of the different problems add together, but it's a fixed
