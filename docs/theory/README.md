@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **147**.
+Next free number: **148**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -68,6 +68,7 @@ Next free number: **147**.
 | [141](141-book-one-solvability-by-models.md) | Claude's research | Resolution, applied | the C4 verdict of a screened part whose known solutions cite results outside the target (note 134; content/euclid-book1/procedure/domain/screen/) |
 | [144](144-one-method-per-problem.md) | Claude's research | Rule (decision 2026-12-06 "Grade 4's skill bag rebuilt after an independent review"; locked edges wording approved 12-06 23:47) | procedure/dag.py choose_methods: which methods a skill bag teaches |
 | [145](145-steps-no-posing-certifies.md) | Claude's research | In progress | what certifies a unit whose whole domain is guessed above MAX_GUESS (P §7.3 step 3) |
+| [147](147-combination-skills.md) | Claude's research | In progress | Which composite nodes a bag teaches; what a composite skill's definition is; P §7.3 steps 5-6, §7.13 item 1, §7.15 item 1 |
 
 ## Interfaces
 
