@@ -116,44 +116,6 @@ entries unless dated otherwise). The decision text is the authority; this
 is a pointer to it.
 
 2. **Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold mathematics and research only. Rules for how the work is done don't go in them.
-4. **Skills come only from procedure P** (P §7.3, in the order of
-   work of §7.16) run on stored, step-checked worked solutions of sampled
-   problems. Never from topic lists, standards, syllabus headings, chapter
-   names or your own sense of what the topics are.
-   `procedure/construct.py` derives the units from the stored traces;
-   `procedure/check.py` reproduces that construction.
-5. **Items are playgrounds built from one library of skill components,
-   not replays of one stored method** (decision 2026-12-01 "Items are
-   playgrounds, not replays of one stored method"). Read
-   [`docs/vision/interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md)
-   before building or changing any interface, item, lesson, test, guide
-   or puzzle; it is the project lead's own statement and it governs. No mode
-   refuses a move; an act is right when its production gives its
-   response on its actual inputs; an attempt is judged by its end state
-   (any valid derivation passes); wrong moves cost only time; undo is
-   free; the stored worked solution is the intended solution (guide,
-   solvability, par), never the only accepted route.
-   **Problems are hands-on tasks in the game's interfaces, not textbook
-   exercises with an answer field.** Source exercises only estimate the
-   target distribution (P §7.2). Construct tasks using the
-   rules of P §7.18 (from the
-   [resolution of problem 38](docs/theory/archive/38-hands-on-task-answer.md)).
-   Every step is a drag; there is no text input (P §7.18 rule 8). Random
-   play must rarely reach a passing end state (gate G14, P §7.18 rule 9); a high
-   guess rate means redesigning the drag. A template that looks wrong when rendered is
-   changed: "would you be proud of this?" is the test.
-6. **The worked solution comes first.** The stored trace (every step a
-   learner takes, with inputs, rule, result and reason) is the primary
-   artefact. Interfaces are derived from it (their components, givens,
-   goal and intended solution), never the reverse, and they accept every
-   other valid route as well. An
-   answer-only step ("Write 66.") cannot be stored.
-7. **The DAG is fixed up front from content analysis.** One DAG for
-   everyone; learner data never add, remove or reorder an edge. Edges are
-   containment in execution only (P §7.13); there is no other kind
-   of edge. One new unit per lesson.
-8. **Interfaces never perform a step that is a skill** (2026-11-24). The
-   player commits every step, base steps included.
 12. **Construct, don't check** ([note 56](docs/theory/56-correct-by-construction.md)).
     A value a rule determines is computed by the function that implements
     the rule (`procedure/construct.py`, the subject step builders,
