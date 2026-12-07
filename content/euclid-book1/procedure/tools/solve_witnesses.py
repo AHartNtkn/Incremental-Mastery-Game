@@ -895,3 +895,52 @@ def one_equilateral_on_a_side(params):
                  "then on AB the straight lines AC, BC from its ends, meeting at C, would equal AD, BD meeting at D on the same side of it, which I.7 shows impossible")
     t.suppose(sup, fig, [s1, t.g("h2")], "suppose BD also equalled AB, so that ABD too were equilateral", argue)
     return g, [("I.7", t)]
+
+
+# ---------------------------------------------------------------- equilateral_sides_produced_angles (I.5.under)
+
+@solver("equilateral_sides_produced_angles")
+def equilateral_sides_produced_angles(params):
+    """ABC equilateral, each side produced both ways: AB beyond A to D and
+    beyond B to E, BC beyond B to F and beyond C to G, CA beyond C to H and
+    beyond A to K. The outer acute angles DAK, EBF, GCH are equal, being
+    vertical to the triangle's angles, which I.5 shows equal; the six obtuse
+    angles are equal, each pair at two ends of a side being under the base of
+    the triangle seen as isosceles on that side (I.5's second conclusion), and
+    the pairs joined at the vertices by I.15."""
+    a = params["AB"]
+    A0, B0 = (0.0, 0.0), (a, 0.0)
+    C0 = (a / 2, a * math.sqrt(3) / 2)
+
+    def beyond(p, q, k):
+        return (q[0] + k * (q[0] - p[0]), q[1] + k * (q[1] - p[1]))
+    pts = [("A", A0), ("B", B0), ("C", C0),
+           ("D", beyond(B0, A0, params["AD_over_AB"])), ("E", beyond(A0, B0, params["BE_over_AB"])),
+           ("F", beyond(C0, B0, params["BF_over_AB"])), ("G", beyond(B0, C0, params["CG_over_AB"])),
+           ("H", beyond(A0, C0, params["CH_over_AB"])), ("K", beyond(C0, A0, params["AK_over_AB"]))]
+    g = place(pts, params["turn_deg"])
+    g.update(segs("AB", "BC", "CA", "AD", "BE", "BF", "CG", "CH", "AK"))
+    g.update(h1=eq([seg("A", "B")], [seg("B", "C")]), h2=eq([seg("B", "C")], [seg("C", "A")]))
+    t, (A, B, C, D, E, F, G, H, K) = setup(g, *"ABCDEFGHK")
+    i1 = t.step("I.5", [t.g("h1")], "BA equals BC, so the angles BAC and BCA at the base are equal")
+    i2 = t.step("I.5", [t.g("h2")], "CB equals CA, so the angles CBA and CAB at the base are equal")
+    v1 = t.step("I.15", [D, B, K, C, A], "DB and KC cut at A: the vertical angles DAK and BAC are equal")
+    v2 = t.step("I.15", [E, A, F, C, B], "EA and FC cut at B: the vertical angles EBF and ABC are equal")
+    v3 = t.step("I.15", [G, B, H, A, C], "GB and HA cut at C: the vertical angles GCH and BCA are equal")
+    x1 = t.step("ax.trans", [v1, i2], "so the angle DAK equals the angle CBA")
+    k1 = t.step("ax.trans", [x1, v2], "and so equals the angle EBF")
+    x2 = t.step("ax.trans", [v1, i1], "the angle DAK also equals the angle BCA")
+    x3 = t.step("ax.trans", [x2, v3], "and so equals the angle GCH")
+    k2 = t.step("ax.trans", [k1, x3], "so the angle EBF equals the angle GCH")
+    eAB = t.step("ax.trans", [t.g("h1"), t.g("h2")], "AB and CA each equal BC, so AB equals CA")
+    u1 = t.step("I.5.under", [t.g("h1"), D, G, A, B, C],
+                "BA, BC produced beyond A and C to D and G: the angles CAD and ACG under the base are equal")
+    u2 = t.step("I.5.under", [t.g("h2"), F, K, A, B, C],
+                "CB, CA produced beyond B and A to F and K: the angles ABF and BAK under the base are equal")
+    u3 = t.step("I.5.under", [eAB, E, H, A, B, C],
+                "AB, AC produced beyond B and C to E and H: the angles CBE and BCH under the base are equal")
+    w1 = t.step("I.15", [D, B, C, K, A], "DB and CK cut at A: the vertical angles DAC and BAK are equal")
+    w2 = t.step("I.15", [A, E, F, C, B], "AE and FC cut at B: the vertical angles ABF and EBC are equal")
+    t.step("g.state", [k1, k2, u1, w1, u2, w2, u3],
+           "so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal")
+    return g, [("under_the_base", t)]

@@ -12602,5 +12602,206 @@
    "mask": []
   },
   "figure": {}
+ },
+ {
+  "id": "equilateral_sides_produced_angles",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K"
+  ],
+  "requested": "ABC an equilateral triangle, AB produced beyond A to D and beyond B to E, BC beyond B to F and beyond C to G, CA beyond C to H and beyond A to K: the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles CAD, BAK, ABF, CBE, BCH, ACG are equal",
+  "params": {
+   "AB": {
+    "range": [
+     0.25,
+     0.45
+    ],
+    "real": true
+   },
+   "AD_over_AB": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "BE_over_AB": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "BF_over_AB": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "CG_over_AB": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "CH_over_AB": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "AK_over_AB": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the equilateral triangle stated by two equalities of its sides, A at (0, 0), B at (AB, 0); each side produced both ways by its stated fraction of AB",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:BC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BC"
+     ]
+    ]
+   ],
+   "lines": [
+    "DAB",
+    "ABE",
+    "FBC",
+    "BCG",
+    "HCA",
+    "CAK"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "a:DAK"
+    ],
+    [
+     "a:EBF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:EBF"
+    ],
+    [
+     "a:GCH"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ACG"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BAK"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:BAK"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:CBE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BCH"
+    ],
+    [
+     "a:CBE"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "on_lines": [
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "K"
+   ]
+  }
  }
 ]
