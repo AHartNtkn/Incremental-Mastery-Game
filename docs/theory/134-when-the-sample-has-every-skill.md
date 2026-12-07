@@ -188,7 +188,7 @@ key the split lacks, apart from aux:I.25 and aux:I.43 (below).
   its sides: a reductio puts a second point on a diagonal, with I.43 about
   each), deferred as a large construction. For aux:I.25 no sampled
   statement was found whose short solution has I.25 with a second binding:
-  its 7 sketches compare one pair each. Showing either absent would need a
+  its 5 untraced sketches compare one pair each. Showing either absent would need a
   sketch at the grain of bindings of every part that holds it.
 - **I.14 is never a key**, since its inputs are two drawn straight lines
   through a point: the line it proves is a reading of the figure, posed
@@ -288,18 +288,20 @@ solution and one step shorter, so the shortest solution a part stores
 differ, which is that step's own key (note 140, note 147 §4). screen.json
 records it under "absent" as "choice".
 
-On Book I the bound clears 4,782 of the 6,441 sketched parts. The other
-1,659 hold one or more of 7 keys no trace in the split has:
+On Book I, 82 parts are traced, and their keys are their traces' own, read
+off the menus (`screen.json` "aux_from": "trace"). Of the other sketched
+parts the bound clears 4,713; 1,646 hold one or more of 7 keys no trace in
+the split has:
 
 | key | parts | rival | state |
 |---|---|---|---|
-| pick:any:ax.not_not | 1,392 | the cards of the kinds a reductio can prove | open |
-| pick:any:ax.absurd | 1,383 | I.7 | open |
-| pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it), for the kind not:in | open |
-| pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes | open |
-| pick:>:a:I.21 | 43 | I.16, I.18, I.25 and the common notions of inequality | open |
-| pick:any:def.I.23 | 10 | ax.absurd and I.7, the other closers | open; its witness is being traced |
-| pick:any:I.7 | 3 | ax.absurd | two of the three parts are traced and their I.7 steps have no rival; one left |
+| pick:any:ax.not_not | 1,383 | the cards of the kinds a reductio can prove | open |
+| pick:any:ax.absurd | 1,376 | I.7 | open |
+| pick:any:def.III.3 | 322 | def.III.2 (a line touching a circle, or not cutting it), for the kind not:in | open |
+| pick:any:c.I45 | 169 | the angle and area cards, through the angle or the area it concludes | open |
+| pick:>:a:I.21 | 42 | I.16, I.18, I.25 and the common notions of inequality | open |
+| pick:any:def.I.23 | 9 | ax.absurd and I.7, the other closers | open; the traced part (perpendicular_off_the_middle) has no rival at its def.I.23 step |
+| pick:any:I.7 | 1 | ax.absurd | open; the two traced parts have no rival at their I.7 steps |
 
 pick:=:a:I.26.asa and pick:any:I.5.under, open before, are in the split
 from witness traces. The dag stage reads `domain/screen.json` and records

@@ -65,6 +65,12 @@ def rows():
     return out
 
 
+def traced_parts():
+    """The parts a bank family traces (domain/bank_params.json): their keys are their stored solution's, read
+    off the trace, so no bound stands for them (note 134 C4, C10)."""
+    return {spec["item"] for spec in json.loads((HERE.parent / "bank_params.json").read_text()).values()}
+
+
 def productions():
     sys.path.insert(0, str(HERE.parent.parent))
     import productions as P  # noqa: E402
@@ -313,9 +319,13 @@ def main():
     cleared = pending = 0
     found = have   # a sketched witness proposes its key; only a trace finds it (sketches cannot see bindings)
     waiting = Counter()
+    traced = traced_parts()
+    ntraced = 0
     for r in d:
         key = (r["doc"], r["form"], r["item"], r["part"])
-        if key in ch:
+        if f"{r['form']} {r['item']}{r['part']}" in traced:
+            ntraced += 1
+        elif key in ch:
             for k in ch[key] - have:
                 aux_new.setdefault(k, []).append(f"{r['form']}/{r['item']}{r['part']}")
         elif sketch_keys(r) and not (bound(sketch_keys(r), P) - found):
@@ -324,7 +334,7 @@ def main():
             pending += 1
             for k in (bound(sketch_keys(r), P) - found) if sketch_keys(r) else ["(no production sketch)"]:
                 waiting[k] += 1
-    print(f"where-to-apply keys: {len(d)} D rows; {len(ch)} sketched at the grain of their choices, "
+    print(f"where-to-apply keys: {len(d)} D rows; {ntraced} traced; {len(ch)} sketched at the grain of their choices, "
           f"{cleared} cleared by the bound, {pending} still to sketch; the sketches add {len(aux_new)} keys:")
     for k, w in sorted(aux_new.items()):
         print(f"  {k}: {len(w)} ({', '.join(w[:4])})")
@@ -336,7 +346,7 @@ def main():
     pcleared = 0
     pwaiting = Counter()
     for r in d:
-        if not sketch_keys(r):
+        if not sketch_keys(r) or f"{r['form']} {r['item']}{r['part']}" in traced:
             continue
         b = pick_bound(sketch_keys(r), P, several) - have - ABSENT
         if not b:
@@ -361,7 +371,8 @@ def record():
     C7, C10). One entry per in-scope part, by the id statements.json gives its problem (its family, or the
     digest of its requested result), with the productions its sketch applies, every where-to-apply and pick
     key its bound holds (or, for a part sketched at the grain of its choices, the keys that sketch has
-    beyond those a full trace already has), and nothing of its source. "absent" lists keys shown never to
+    beyond those a full trace already has), and nothing of its source. A part a bank family traces has its
+    trace's keys, which are units of the split, so its aux and pick are empty ("aux_from": "trace"). "absent" lists keys shown never to
     occur (note 134 C7, C10). "signature" lists the productions the sketches were written against: a production
     not in it is unscreened, not unused. A part is complete when each of its keys is a unit of the split or shown absent."""
     import hashlib
@@ -379,7 +390,9 @@ def record():
         sk = sketch_keys(r)
         key = (r["doc"], r["form"], r["item"], r["part"])
         e = {"id": pid, "sketch": expand(sk, P) if sk else sk}
-        if not sk:
+        if fam:
+            e["aux"], e["pick"], e["aux_from"] = [], [], "trace"
+        elif not sk:
             e["aux"] = e["pick"] = None
         else:
             e["aux"] = sorted(ch[key]) if key in ch else sorted(bound(sk, P))
