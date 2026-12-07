@@ -6,7 +6,7 @@
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **160**.
+Next free number: **161**.
 
 ## Skill structure and the DAG (governs content builds)
 
