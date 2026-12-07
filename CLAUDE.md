@@ -19,6 +19,8 @@
 3. Why the step would have caught that failure, at a cost well below what the failure cost.
 4. A test for removing it again, such as "removed if it catches no real problem in its first 20 uses."
 
+**Read what exists first.** Before working on an open question, read the research already done on it, including the outside researchers' answers. Work that already settles the question is used, or replaced for a stated reason, never overlooked.
+
 ## Philosophy: quality standards
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
@@ -60,30 +62,6 @@
 **Documents say what's true now.** When something changes, the old text is rewritten or deleted, not kept alongside the new. The repository's history keeps the past.
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
-
-## How to settle an open question
-
-1. Read every researched answer to the question and the notes they
-   cite before deriving anything. A
-   construction that exists is applied or replaced with a reason, never
-   missed (note 13's exponential prices were, on 12-01).
-   Then search the governing documents (`docs/decisions.md`, P §7,
-   the theory index). Many "open" questions are already answered in a
-   later section or a resolution note.
-2. If the texts conflict, settle it from the results themselves, not by
-   recency, and record it where the conflict lives (as P §7.17 did),
-   editing the earlier text to point at the resolution.
-3. If nothing settles it, research it: create a theory note with
-   `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
-   (it takes the next free number and writes the index row), stating the question and working it out
-   from the existing results and literature. If a well-defined question
-   can clear it up, it goes to the outside researchers ("Research" at the top of this file). Do not settle by your own design what a
-   researcher can settle by a well-defined question; if it rests on
-   several decisions, open a program index note (note 92 is the pattern).
-4. When the result settles a rule, update the note's index row and carry the rule into
-   P §7 (`procedure/P.md`), `procedure/`, or `docs/decisions.md` (by hand:
-   date, who decided, what, why). Add a check only under the rule at the
-   top.
 
 ## Order of work for a subject
 
