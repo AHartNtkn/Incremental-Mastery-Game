@@ -68,34 +68,11 @@
 
 ### 7.9 Rules from the first trial run
 
-> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 2 (choosing the DAG by expected cost) and 4 (move budgets that force a derived move) are withdrawn. Edges are containment in the worked solution (§7.13), which leaves nothing to price, and no item carries a move or time cap: nobody asked for one and no failure called for it.
-
 A trial of P on a real subject ([note 21](../docs/theory/archive/21-trial-run-euclid-book-one-ask.md),
 answered in [note 22](../docs/theory/archive/22-euclid-book-one-answer.md)) found choices P left
 open. The answers turn each into a rule that needs no researcher. Only the
 general rules are recorded here.
 
-1. **Declare the formats before computing anything.** For each problem,
-   list the format operators allowed on it (supply any set of step
-   instances, supply a prefix, supply a decision, probe one decision alone)
-   and take the reachable masks of active step instances. Atoms are the
-   types with equal occurrence supports over those masks; a requires b when
-   every mask containing b contains a. Consequences: with free supply of
-   any instances every type is its own atom and there is *no* requirement
-   order; with prefix supply only, later steps are required by earlier
-   ones (backward-chaining order); whole problems alone give the
-   composition order. Adding formats can only split atoms and remove
-   implications. Publish the requirement order *and* the minimal contexts
-   in which each atom can be introduced, since the order alone does not say
-   which introductions are feasible. If supplied work must be read or used,
-   give each supplied type a reading type (the same unit, a separate unit,
-   or base) and compute rows with it. None of this identifies a learning
-   gate.
-   **Restricted by §7.13:** gate and target problems are whole problems
-   (supplied work appears only in lessons' worked examples, decision
-   2026-11-24), so the requirement order that fixes the DAG is the
-   whole-problem composition order. Formats with supplied work shape
-   lessons only and never remove an edge.
 3. **Type steps by a declared key, not by unrestricted generalization.** A
    step instance's key is (role: execute, infer, recognize, choose or
    manage proof scope; typed conclusion predicate; multiset of typed premise
@@ -110,102 +87,13 @@ general rules are recorded here.
    generalities is admissible, pick the partition minimizing certification
    cost plus expected teaching cost (for a tree, the minimum below v is
    min{J(v), Σ children}).
-4. **Derived moves need a budget to be tested.** A move m with a valid
-   expansion is never forced by a correctness-only item. With a move or
-   time budget b it is forced exactly when d_m ≤ b < d₀ (cheapest solution
-   with m, cheapest without). The response law with a budget is
-   p = g + (1−s−g) Σ_X Pr(X) H_b(X), H_b the chance the search and execution
-   succeed by the deadline from recalled set X. The alternative design, a
-   restricted tool palette, certifies use only in that tool context. Check
-   every route, including other results that bypass m.
-5. **Lesson and test interfaces must satisfy coverage and evidence.**
-   Subtract interface-computed step *instances* (a whole type only when all
-   its instances are supplied) and use one vocabulary across lessons, gates
-   and targets. Coverage: every row used as a target or gate requires only
-   units practised by then. Evidence: each unit introduced at a stage has a
-   scored gate row containing it with all its other requirements earlier,
-   and the gate's pass must actually depend on that row. Ending a stage in
-   test mode suffices only if its final practice meets both conditions and
-   introduces one new unit. A gesture that bundles separately learned units
-   is a leap invisible at gesture grain; certifying it needs probes that
-   separate the parts.
-6. **Traces depend on the repertoire.** Index rows by (problem, available
-   tools S, solution strategy π). Atoms are equal columns over all feasible
-   rows. Plan no-leap teaching on the state graph of (S, mastered units),
-   with each tool's unlock rule; accessibility of rows pooled across states
-   is not enough, because an unlocked shortcut can remove the only one-unit
-   route. Recognizing which move applies costs one decision unit per
-   independently trained applicability detector (m anchors for m moves)
-   under a per-move model, and up to one per confusable pair under a
-   pairwise model; per-move scores fit pairwise choices only if log-odds
-   sum to zero around every cycle.
-7. **Coverage of new problems needs a search model.** For problems solved
-   by search, p = g + (1−s−g) Σ_X K_b(q, X) Pr(X), K_b the chance the search
-   policy finds and executes a proof within budget from recalled set X; with
-   recall ≥ r on a taught route and its heuristics W_q, and conditional
-   success ≥ α_q, p's calibrated part is at least α_q r^{|W_q|}. A sound,
-   complete search gives no fixed-budget guarantee. A finite plateau of
-   decision types on a generator is evidence only with a proof that the
-   generator's signature space is finite. The logical dependency graph of a
-   deductive subject enters only as the legality of citations within a
-   problem; proving a result and using it can have disjoint rows. How much
-   D weighs using, reproducing and new problems is a design input.
-8. **Long items have a pass ceiling.** With n_u uses of atom u, each
-   executing correctly with probability d_u,
-   p = g + (1−s−g) ∏ R_u ∏ d_u^{n_u}. Check every whole-item pass target
-   p*: it needs ∏R ≥ (p*−g)/[(1−s−g)∏ d_u^{n_u}], and a value above 1
-   means the target is infeasible (40 uses at 0.99 cap a pass at 0.67).
-   Whole-item outcomes cannot separate per-use error from item slip. A
-   move log's likelihood is a forward recursion over latent states; it adds
-   information beyond pass/fail exactly when the log's law given the
-   outcome differs between hypotheses. Logs need opportunity onset, drag
-   start and release times, alternatives offered and censoring, and
-   latency alone gives no absolute recall.
-9. **Answers that are procedures are checked by replay with exact branch
-   semantics.** Record each branch choice by an orientation sign relative to
-   ordered named operands, so replay is continuous away from degenerate
-   cases. Correctness on a distribution of instances is decidable when the
-   distribution is a stated mixture of semialgebraic strata (a failure set
-   of lower dimension); in general it is not. m ≥ log(1/δ)/(−log(1−ε))
-   replays on fresh held-out instances bound the failure rate by ε; no
-   finite replay certifies zero. Configuration cases are separable exactly
-   when the two occurrence flags can differ on a legal instance, an
-   existential real-feasibility question.
-10. **Practice and probe incidence may differ.** If transfer is asymmetric,
-    model T = M diag(γ) Nᵀ, M what practice exercises and N what probes
-    require; the smallest model is found by enumerating supports with a
-    linear program. A chain of requirement sets is not a teaching chain:
-    a stage teaches u only if its practice exercises exactly one new unit,
-    u, and its gate requires it.
 
 ### 7.10 Rules for the inputs the procedure takes on trust
-
-> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing gates and edges, flat-versus-structure gain, tool-unlock pricing) and 7 are withdrawn. Containment fixes the edges. Distraction levels are not a required field on every problem; extra pieces that are not useful for the problem are an optional way to lower the guess rate (§7.18 rule 9).
 
 [Note 24](../docs/theory/archive/24-procedure-inputs-ask.md) asked how to set the inputs
 §7.9 assumes; [note 26](../docs/theory/archive/26-procedure-inputs-answer.md) answers. The
 rules, each applied by the builder alone:
 
-1. **Gates are not in the traces.** No trace-only rule can identify a
-   learning gate. As a probability forecast, use 1/2. As a decision, with d
-   the cost of a false edge and f of a missing gate, include an isolated
-   edge iff d ≤ f (worst loss min{d, f}). For coupled decisions, tabulate
-   loss for each design against each trace-compatible world and take the
-   row with the smallest maximum (or solve the design-lottery LP, whose
-   dual is the least-favourable prior).
-2. **Flat first, then structure.** Check that every atom has a feasible
-   anchor in the base alone. With w_e = p_e f_e − (1−p_e) d_e and C(G) the
-   remaining whole-graph cost, the gain over flat is
-   B(G) = Σ_{e∈G} w_e − [C(G) − C(∅)]; flat is optimal iff no feasible
-   nonempty G has B(G) > 0. Single-edge tests can miss a profitable group.
-   *(Width cap, banner 2026-11-25: the cap below answers the conditional
-   in note 24 Q2, whose premise that a game needs unlock structure "for a
-   sense of progression" no decision or result supports. It is not a rule
-   until one does; see `docs/reviews/research-question-quality.md`,
-   pattern 4.)* To cap how many atoms are open at once at k, the worst-case frontier is
-   the width (largest antichain) of the remaining order, so require width
-   ≤ k and minimize cost under it; with only an equal cost per arc, the
-   minimum is k chains using n − k arcs.
 3. **Keys come from a published signature.** Give sorts, predicates, goals,
    features, answer kinds and productions stable identifiers, each
    production a typed local template with ports, guard and symmetries. A
@@ -216,14 +104,6 @@ rules, each applied by the builder alone:
    canonical serialization of the template (least encoding over declared
    symmetries), never a caption. Two writers with the same signature and
    traces then get the same keys, and keys are stable as the bank grows.
-4. **Unlock a tool at the best suffix.** With λ_t displaced inline uses at
-   opportunity t, s_t minutes saved and v_t downstream practice lost per
-   use, c_t menu cost and U_τ the unlock cost,
-   F(τ) = Σ_{t≥τ} [λ_t(s_t − v_t) − c_t] − U_τ; unlock at the largest F,
-   "never" included. If practice changes later success, use the two-value
-   recursion over (locked, open) states instead. A common rule has no
-   bounded price against each player's informed optimum; who controls the
-   route is an input.
 5. **New problems come from a typed constructor grammar.** One nonterminal
    per admitted (configuration, goal) pair; each constructor builds an
    instance and composes child solutions, emitting a fixed finite list of
@@ -234,19 +114,8 @@ rules, each applied by the builder alone:
    among completable productions). Certify coverage with
    N = ⌈log(J/δ)/(−log(1−ε))⌉ draws, or replay one witness per decision
    type for certainty.
-6. **Default search model.** Breadth-first over simple paths in a declared
-   order of moves; cost = paths inspected + moves executed;
-   K_b = 1{T(X) ≤ b}. The minimum budget for a pass target is read off the
-   sorted completion times. Any other within-depth order needs at most
-   (B+1) times the budget at branching B, and conversely.
-7. **Distraction levels.** Keep the distraction level as an observable field
-   on every practice and probe. With no promised transfer between levels,
-   covering m target levels needs lessons at all m. With a lesson costing c
-   and a repair h, plan all m levels when c < h and one when c > h.
 
 ### 7.11 Rules for gates, generators and ties
-
-> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing every ordered pair, self-pricing edges, choosing tool dates with the DAG) and 5's forcing condition are withdrawn, for the reasons given at §7.9. Items 8 and 9 hold over the routes a bounded search finds (§7.15 item 12).
 
 [Note 27](../docs/theory/archive/27-gates-generators-ties-ask.md) asked what §7.10 left
 open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answers. The rules:
@@ -258,14 +127,6 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
    a registered composite production (typed ports, ordered production
    references, wiring, guards, scopes); choosing it is one decision, and its
    key is its canonical definition.
-5. **Realizing a derivation as an item needs a concrete domain.** Declare
-   the configurations, a replay test and the deployed checker; run the
-   breadth-first queue on each candidate realization; accept one whose
-   first goal has the intended trace within budget. For a route to be
-   *forced* for any solver, require c_match ≤ b < c_other. A sufficient
-   construction: path-shaped gadgets with private state and a single
-   control token, composed in trace order (budget 2d + 1). No general
-   algorithm decides realizability.
 6. **Derive the generator from the registry.** One nonterminal per type;
    for each production p with inputs s₁…s_k and output s, a constructor
    D_s → p(D_{s₁}, …, D_{s_k}); hypothesis leaves for givens; emit each
@@ -277,24 +138,8 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
    with u ⇝* r. Specialize each sort by r, drop constructors citing a
    forbidden result, trim; cost O(R + J + g). A subproof with its own
    obligation adds its own forbidden set.
-8. **A tied item certifies only what every route shares.** A pass shows
-   the atoms common to all admitted successful routes, or the disjunction
-   "some route's atoms are known". To gate one rule a, a separating budget
-   must exist: c_a ≤ b < c_0; equal-length routes cannot be separated by a
-   move cap. Price dropping, keeping as a disjunction, and forcing as
-   alternative designs. Scope steps (assume the negation, discharge) take a
-   polymorphic proposition, so they are one key across sorts; a step that
-   derives a contradiction from two specific predicates keys on those
-   predicates.
-9. **Items that accept any valid answer.** Keep a trace per method and gate
-   the disjunction; use a single trace as a certificate only when the
-   format, palette or budget forces it; use the common atoms for necessity
-   claims. Knowing a learner's method has a value priced by a regret table,
-   with no universal bound.
 
 ### 7.12 Rules for pricing the DAG, decisions, forcing with coupled givens, and readings
-
-> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1 and 2 (DAG search and the reference play law) and 6 and 7 (the two-distance forcing test and its remedies) are withdrawn. Items 3, 4, 5 and 8 stand.
 
 [Note 29](../docs/theory/archive/29-scale-delays-decisions-ask.md) and
 [note 30](../docs/theory/archive/30-rigid-realization-ask.md) asked what §7.11 left open;
@@ -329,27 +174,6 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
    alternative changes the decision record, not the plan's identity. At
    each unlock check the one-new-unit condition on practice and probe in
    the palette where each actually occurs.
-6. **Forcing is a two-distance test on each realization.** Define the
-   claim as a predicate P on successful histories (for a combination atom:
-   the parent consumed the child's output at the named port). Search the
-   product of the replay state and a finite monitor for P, one charged move
-   per edge (never one saturation round per move), and get d₊ and d₋.
-   Unique shortest: d₊ < d₋; capped pass: d₊ ≤ b < d₋; correctness-only:
-   d₋ = ∞. Exhaust realizations by a finite partition whose cells fix the
-   replay graph. In any domain whose givens cannot be varied independently
-   (consistency, conservation or incidence constraints), fixing the givens
-   one step needs constrains the rest, so some cells are empty and the
-   path-gadget construction of §7.11 item 5 may be unavailable; the
-   two-distance test still applies. No finite closure bound
-   decides the outer search in general.
-7. **When no item forces an atom, price the remedies.** Drop it, merge it
-   into a coarser atom some anchor forces, restrict the palette, or keep
-   the tied item and certify only the disjunction; price each as a whole
-   design against the same full-palette target. A palette mask is a format
-   operator: declare it, enforce it in the checker, recompute routes and
-   rows under the intersection. A restricted pass earns structural credit
-   in its own format; no full-palette credit follows without a joint law
-   (the sharp range is [0, 1]).
 8. **Free readings are declared, global and certified.** The base grants
    stated givens and the literal outputs of declared readers of public
    cues; no unmarked reading unless declared. Each reader must be sound on
