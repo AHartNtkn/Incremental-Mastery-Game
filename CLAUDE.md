@@ -12,6 +12,13 @@
 
 **Researchers' answers.** Answers from the outside researchers are kept exactly as they arrived, in `docs/theory/archive/`. They are not documentation. When an answer settles something, what it settles is written as a paragraph for the project lead to accept, and that paragraph can cite the answer.
 
+**Adding a step to the work.** A new check, review or required step is added only with these four things written beside it:
+
+1. A failure that actually happened here.
+2. Why the failure can't be prevented instead, either by fixing what caused it (often a badly written rule) or by a tool that produces the right result.
+3. Why the step would have caught that failure, at a cost well below what the failure cost.
+4. A test for removing it again, such as "removed if it catches no real problem in its first 20 uses."
+
 ## Philosophy: quality standards
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
@@ -54,29 +61,6 @@
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
 
-## Process has to earn its place (read first)
-
-The principle is the paragraph of the same name under "how the
-work is done" above, with decision 2026-12-01 "Process has to earn its
-place". This section is how it is applied.
-
-**A new procedure** (a check, gate, review, required record or rule about
-how work is done) is not added unless it has all four:
-
-1. a failure that actually happened here, not one that could happen;
-2. a reason why fixing that failure's cause directly, or a tool that makes
-   the right thing easy, would not serve better;
-3. an argument that it would have caught that failure, at a cost per use
-   well below the failure's cost;
-4. a trial with a stated removal test written beside it (for example:
-   removed if it catches no real problem in its first 20 uses).
-
-The default is not to add it. The reason: a procedure's cost is certain
-and paid on every use, while its benefit is a guess until a real failure
-shows it. A hypothetical failure can justify any amount of process, so
-it justifies none. A trial with a removal test keeps a procedure that
-turned out useless from staying just because nobody went back to check.
-
 ## Find what governs your task
 
 Before starting, read every document in the row for your task, then the
@@ -98,7 +82,7 @@ against `docs/design.md`.
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-the-project-leads-words.md`](docs/vision/gameplay-in-the-project-leads-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/design.md`](docs/design.md) "Philosophy: the player's screen" | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | "What research questions may contain" at the top of this file; decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only) and [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) | — |
-| Change the workflow | [“Process has to earn its place”](#process-has-to-earn-its-place-read-first) and its decision | — |
+| Change the workflow | "Adding a step to the work" at the top of this file | — |
 | Read someone else's work (when asked) | The rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
