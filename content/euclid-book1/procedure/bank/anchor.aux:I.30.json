@@ -1,0 +1,159 @@
+{
+ "id": "anchor.aux:I.30",
+ "family": "anchor.aux:I.30",
+ "item": null,
+ "anchor_of": "I.30",
+ "written_anchor": "aux:I.30",
+ "taken_from": "parallels_through_outer_point",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AD",
+   "CG"
+  ],
+  "h2": [
+   "par",
+   "BE",
+   "CG"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.375745079,
+    0.302408259
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.344488407,
+    0.479673655
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.478509067,
+    0.584749996
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.447252395,
+    0.762015391
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.692630861,
+    0.346943652
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.661374189,
+    0.524209047
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:BE"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "CG"
+  },
+  "d5": {
+   "seg": "DG"
+  },
+  "d6": {
+   "seg": "EG"
+  },
+  "d7": {
+   "seg": "AD"
+  },
+  "d8": {
+   "seg": "BE"
+  },
+  "d9": {
+   "seg": "DE"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.30",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:D",
+      "given:C",
+      "given:G",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BE"
+     ],
+     "reason": "AD and BE are both parallel to CG, so AD is parallel to BE, so that: AD and BE are equal and parallel, and AB, DE join their ends towards the same parts: so DE equals AB",
+     "aux": {
+      "for": "I.33",
+      "at": "s8"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.33",
+     "inputs": [
+      "given:h3",
+      "step:s1",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "par",
+       "AB",
+       "DE"
+      ]
+     ],
+     "reason": "AD and BE are equal and parallel, and AB, DE join their ends towards the same parts: so DE equals AB"
+    }
+   ]
+  }
+ ]
+}

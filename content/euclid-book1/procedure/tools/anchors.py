@@ -111,11 +111,9 @@ def _usable(vals):
 
 def _matches(st, t):
     if t.startswith("aux:"):
-        ax = st.get("aux")
-        return isinstance(ax, dict) and f"aux:{st.get('rule')}:{ax.get('for')}" == t
+        return construct.aux_key(st) == t
     if t.startswith("pick:"):
-        pk = st.get("pick")
-        return isinstance(pk, dict) and f"pick:{pk.get('goal')}:{st.get('rule')}" == t
+        return construct.pick_key(st) == t
     return st.get("rule") == t
 
 

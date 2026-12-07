@@ -146,7 +146,7 @@ def nearer_chord_greater(params):
     # the perpendiculars, then their squares
     gOF = t.step("def.III.5", [t.g("h1"), rE, rF, O, E, A, B, O, F, C, D],
                  "CD is farther from the centre than AB: the perpendicular OF on CD is greater than the perpendicular OE on AB (III Def. 5)")
-    sqO = t.step("lem.sq_greater", [gOF], "the greater straight line has the greater square: the square on OF is greater than the square on OE")
+    sqO = greater_square(t, gOF)
     sq1 = t.step("lem.sq_of_equal", [rC], "OC equals OA, so the squares on them are equal")
     s4 = t.step("ax.trans", [q1, sq1], "so the square on OC equals the squares on OE and EA")
     s4 = t.step("ax.trans", [s4, q2], "so the squares on OE, EA together equal the squares on OF, FC together")
@@ -156,7 +156,7 @@ def nearer_chord_greater(params):
     s6 = t.step("ax.subst", [s5, s4], "the squares on OF, FC together equal the squares on OE, EA together: so the squares on OE, EA together are greater than the squares on OE, CF together",
                 result=gt([P.sq("A", "E"), P.sq("E", "O")], [P.sq("C", "F"), P.sq("E", "O")]))
     s7 = t.step("ax.cancel", [s6], "take the square on OE from both: the square on AE is greater than the square on CF")
-    gAC = t.step("lem.sq_greater", [s7], "the greater square stands on the greater straight line: AE is greater than CF")
+    gAC = greater_line(t, s7, "AE is neither equal to CF nor less than it: AE is greater than CF")
     # AB, CD are the doubles of AE, CF
     s8 = t.step("ax.add_unequal", [gAC, gAC], "add the greater AE to the greater: twice AE is greater than twice CF")
     s1 = t.step("fig.seg_sum", [A, E, B], "E is on AB: AB is AE and EB together")

@@ -4,26 +4,26 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:=:s:ax.subst",
- "taken_from": "rhombus_greatest_given_diagonals",
+ "taken_from": "three_equal_circles_touching",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:EF"
+    "s:NX",
+    "s:NZ"
    ],
    [
-    "s:EO",
-    "s:FO"
+    "s:XZ"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AO"
+    "s:NX"
    ],
    [
-    "s:EO"
+    "s:NZ"
    ]
   ]
  },
@@ -41,22 +41,17 @@
      "result": [
       "=",
       [
-       "s:AO",
-       "s:FO"
+       "s:NX",
+       "s:NX"
       ],
       [
-       "s:EF"
+       "s:XZ"
       ]
      ],
-     "reason": "put OA for its equal OE",
+     "reason": "NZ equals XN: so XZ is twice XN",
      "pick": {
       "goal": "=:s",
       "menu": [
-       "I.26.aas",
-       "I.26.asa",
-       "I.33",
-       "I.34",
-       "I.4",
        "ax.add",
        "ax.common",
        "ax.doubles",
@@ -65,7 +60,6 @@
        "c.I1",
        "c.I10",
        "c.I2",
-       "c.I3",
        "fig.seg_sum"
       ]
      }

@@ -4,27 +4,26 @@
  "item": null,
  "anchor_of": "ax.add_unequal",
  "written_anchor": "ax.add_unequal",
- "taken_from": "quad_sides_exceed_diagonals",
+ "taken_from": "angle_exceeds_the_others_obtuse",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:AB",
-    "s:BC"
+    "a:BAC"
    ],
    [
-    "s:AC"
+    "a:ABC",
+    "a:ACB"
    ]
   ],
   "h2": [
-   ">",
+   "=",
    [
-    "s:AD",
-    "s:CD"
+    "a:BAC"
    ],
    [
-    "s:AC"
+    "a:BAC"
    ]
   ]
  },
@@ -42,17 +41,16 @@
      "result": [
       ">",
       [
-       "s:AB",
-       "s:AD",
-       "s:BC",
-       "s:CD"
+       "a:BAC",
+       "a:BAC"
       ],
       [
-       "s:AC",
-       "s:AC"
+       "a:ABC",
+       "a:ACB",
+       "a:BAC"
       ]
      ],
-     "reason": "adding: the four sides are together greater than twice AC"
+     "reason": "add the angle BAC to both: BAC taken twice is greater than the three angles BAC, ABC, ACB together"
     }
    ]
   }

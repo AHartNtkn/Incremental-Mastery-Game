@@ -1208,51 +1208,347 @@
     },
     {
      "id": "s36",
-     "rule": "lem.sq_greater",
+     "rule": "c.I3.on",
      "inputs": [
+      "step:s2",
+      "given:O",
+      "given:O",
+      "step:s1",
       "step:s35"
      ],
-     "result": [
-      ">",
-      [
-       "S:FO"
+     "result": {
+      "pt": "G",
+      "at": [
+       0.564851947528,
+       0.617856268811
       ],
-      [
-       "S:EO"
+      "facts": [
+       [
+        "=",
+        [
+         "s:EO"
+        ],
+        [
+         "s:GO"
+        ]
+       ]
       ]
-     ],
-     "reason": "the greater straight line has the greater square: the square on OF is greater than the square on OE, so that: the greater square stands on the greater straight line: AE is greater than CF",
+     },
+     "reason": "from OF cut off OG equal to OE, so that: at G draw GH at right angles to OF",
      "aux": {
-      "for": "lem.sq_greater",
-      "at": "s45"
+      "for": "c.I11",
+      "at": "s37"
      },
      "pick": {
-      "goal": ">:S",
+      "goal": "=:s",
       "menu": [
-       "ax.whole_part_sum",
-       "lem.sq_greater"
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
       ]
      }
     },
     {
      "id": "s37",
-     "rule": "lem.sq_of_equal",
+     "rule": "c.I11",
      "inputs": [
-      "step:s27"
+      "step:s36",
+      "given:O",
+      "step:s2"
+     ],
+     "result": {
+      "pt": "H",
+      "at": [
+       0.38047940789,
+       0.753895845447
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:HGO"
+        ]
+       ]
+      ]
+     },
+     "reason": "at G draw GH at right angles to OF, so that: OGK is right-angled at G: the square on OK equals the squares on OG and GK",
+     "aux": {
+      "for": "I.47",
+      "at": "s45"
+     },
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "g.join",
+     "inputs": [
+      "step:s36",
+      "step:s37"
+     ],
+     "result": {
+      "seg": "GH"
+     },
+     "reason": "join GH"
+    },
+    {
+     "id": "s39",
+     "rule": "g.circle",
+     "inputs": [
+      "given:O",
+      "step:s2"
+     ],
+     "result": {
+      "circle": [
+       "O",
+       "F"
+      ]
+     },
+     "reason": "with centre O and distance OF describe a circle, so that: OGK is right-angled at G: the square on OK equals the squares on OG and GK",
+     "aux": {
+      "for": "I.47",
+      "at": "s45"
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s39",
+      "step:s38",
+      "given:O",
+      "step:s2",
+      "step:s36",
+      "step:s37"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.434853898,
+       0.71377554
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "F"
+        ]
+       },
+       {
+        "seg": "GH"
+       }
+      ]
+     },
+     "reason": "mark K where the circle meets GH, so that: OGK is right-angled at G: the square on OK equals the squares on OG and GK",
+     "aux": {
+      "for": "I.47",
+      "at": "s45"
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s39",
+      "given:O",
+      "step:s2",
+      "step:s40"
      ],
      "result": [
       "=",
       [
-       "S:AO"
+       "s:FO"
       ],
       [
-       "S:CO"
+       "s:KO"
       ]
      ],
-     "reason": "OC equals OA, so the squares on them are equal, so that: the greater square stands on the greater straight line: AE is greater than CF",
+     "reason": "OK is drawn from the centre to the circle, so it equals OF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "step:s40"
+     ],
+     "result": {
+      "seg": "KO"
+     },
+     "reason": "join OK, so that: OGK is right-angled at G: the square on OK equals the squares on OG and GK",
      "aux": {
-      "for": "lem.sq_greater",
+      "for": "I.47",
       "at": "s45"
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s37",
+      "step:s36",
+      "given:O",
+      "step:s40"
+     ],
+     "result": [
+      "=",
+      [
+       "a:HGO"
+      ],
+      [
+       "a:KGO"
+      ]
+     ],
+     "reason": "K is on GH, so the angle OGK is the angle OGH",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s43",
+      "step:s37#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:KGO"
+      ]
+     ],
+     "reason": "so the angle OGK is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "I.47",
+     "inputs": [
+      "step:s44",
+      "step:s36",
+      "step:s40",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "S:GK",
+       "S:GO"
+      ],
+      [
+       "S:KO"
+      ]
+     ],
+     "reason": "OGK is right-angled at G: the square on OK equals the squares on OG and GK, so that: then the squares on AE and CF would be equal",
+     "aux": {
+      "for": "lem.sq_of_equal",
+      "at": "s59/s1"
      },
      "pick": {
       "goal": "=:S",
@@ -1269,11 +1565,204 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s46",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "S:KO"
+       ],
+       [
+        "S:GK"
+       ]
+      ],
+      [
+       ">",
+       [
+        "S:KO"
+       ],
+       [
+        "S:GO"
+       ]
+      ]
+     ],
+     "reason": "so the square on OK is greater than the square on OG, the whole than its part",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": [
+      "=",
+      [
+       "S:FO"
+      ],
+      [
+       "S:KO"
+      ]
+     ],
+     "reason": "OK equals OF, so the squares on them are equal, so that: then the squares on AE and CF would be equal",
+     "aux": {
+      "for": "lem.sq_of_equal",
+      "at": "s59/s1"
+     },
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s36#0"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EO"
+      ],
+      [
+       "S:GO"
+      ]
+     ],
+     "reason": "OG equals OE, so the squares on them are equal, so that: then the squares on AE and CF would be equal",
+     "aux": {
+      "for": "lem.sq_of_equal",
+      "at": "s59/s1"
+     },
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s46#1",
+      "step:s47"
+     ],
+     "result": [
+      ">",
+      [
+       "S:FO"
+      ],
+      [
+       "S:GO"
+      ]
+     ],
+     "reason": "put the square on OF for the square on OK",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s49",
+      "step:s48"
+     ],
+     "result": [
+      ">",
+      [
+       "S:FO"
+      ],
+      [
+       "S:EO"
+      ]
+     ],
+     "reason": "and the square on OE for the square on OG: the square on OF is greater than the square on OE",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO"
+      ],
+      [
+       "S:CO"
+      ]
+     ],
+     "reason": "OC equals OA, so the squares on them are equal, so that: then the squares on AE and CF would be equal",
+     "aux": {
+      "for": "lem.sq_of_equal",
+      "at": "s59/s1"
+     },
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s52",
      "rule": "ax.trans",
      "inputs": [
       "step:s13",
-      "step:s37"
+      "step:s51"
      ],
      "result": [
       "=",
@@ -1301,10 +1790,10 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s53",
      "rule": "ax.trans",
      "inputs": [
-      "step:s38",
+      "step:s52",
       "step:s25"
      ],
      "result": [
@@ -1334,7 +1823,7 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s54",
      "rule": "ax.common",
      "inputs": [
       "given:C",
@@ -1368,10 +1857,10 @@
      }
     },
     {
-     "id": "s41",
+     "id": "s55",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s40"
+      "step:s54"
      ],
      "result": [
       "=",
@@ -1382,10 +1871,10 @@
        "S:CF"
       ]
      ],
-     "reason": "so the square on CF is the square on CF, so that: the greater square stands on the greater straight line: AE is greater than CF",
+     "reason": "so the square on CF is the square on CF, so that: then the squares on AE and CF would be equal",
      "aux": {
-      "for": "lem.sq_greater",
-      "at": "s45"
+      "for": "lem.sq_of_equal",
+      "at": "s59/s1"
      },
      "pick": {
       "goal": "=:S",
@@ -1402,11 +1891,11 @@
      }
     },
     {
-     "id": "s42",
+     "id": "s56",
      "rule": "ax.add_unequal",
      "inputs": [
-      "step:s36",
-      "step:s41"
+      "step:s50",
+      "step:s55"
      ],
      "result": [
       ">",
@@ -1424,17 +1913,19 @@
       "goal": ">:S",
       "menu": [
        "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
        "ax.whole_part_sum",
        "lem.sq_greater"
       ]
      }
     },
     {
-     "id": "s43",
+     "id": "s57",
      "rule": "ax.subst",
      "inputs": [
-      "step:s42",
-      "step:s39"
+      "step:s56",
+      "step:s53"
      ],
      "result": [
       ">",
@@ -1462,10 +1953,10 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s58",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s43"
+      "step:s57"
      ],
      "result": [
       ">",
@@ -1491,10 +1982,657 @@
      }
     },
     {
-     "id": "s45",
-     "rule": "lem.sq_greater",
+     "id": "s59",
+     "rule": "suppose",
+     "kind": "suppose",
      "inputs": [
-      "step:s44"
+      "step:s58"
+     ],
+     "supposed": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "figure": {
+      "A": {
+       "pt": "A",
+       "at": [
+        0.233459835,
+        0.401608201
+       ]
+      },
+      "E": {
+       "pt": "E",
+       "at": [
+        0.411385937,
+        0.334957606
+       ]
+      },
+      "C": {
+       "pt": "C",
+       "at": [
+        0.684889341,
+        0.612113237
+       ]
+      },
+      "F": {
+       "pt": "F",
+       "at": [
+        0.532002472,
+        0.724921061
+       ]
+      },
+      "sAE": {
+       "seg": "AE"
+      },
+      "sCF": {
+       "seg": "CF"
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "lem.sq_of_equal",
+       "inputs": [
+        "arg:0"
+       ],
+       "result": [
+        "=",
+        [
+         "S:AE"
+        ],
+        [
+         "S:CF"
+        ]
+       ],
+       "reason": "then the squares on AE and CF would be equal"
+      },
+      {
+       "id": "s2",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s1",
+        "arg:1"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "but the square on AE is greater than the square on CF: impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       "=",
+       [
+        "s:AE"
+       ],
+       [
+        "s:CF"
+       ]
+      ]
+     ],
+     "reason": "suppose AE were equal to CF"
+    },
+    {
+     "id": "s60",
+     "rule": "suppose",
+     "kind": "suppose",
+     "inputs": [
+      "step:s58"
+     ],
+     "supposed": [
+      ">",
+      [
+       "s:CF"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "figure": {
+      "A": {
+       "pt": "A",
+       "at": [
+        0.233459835,
+        0.401608201
+       ]
+      },
+      "E": {
+       "pt": "E",
+       "at": [
+        0.289647026,
+        0.380560644
+       ]
+      },
+      "C": {
+       "pt": "C",
+       "at": [
+        0.684889341,
+        0.612113237
+       ]
+      },
+      "F": {
+       "pt": "F",
+       "at": [
+        0.604422567,
+        0.671485777
+       ]
+      },
+      "sAE": {
+       "seg": "AE"
+      },
+      "sCF": {
+       "seg": "CF"
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "c.I3.on",
+       "inputs": [
+        "fig:F",
+        "fig:C",
+        "fig:A",
+        "fig:E",
+        "arg:0"
+       ],
+       "result": {
+        "pt": "G",
+        "at": [
+         0.63660927655,
+         0.647736761037
+        ],
+        "facts": [
+         [
+          "=",
+          [
+           "s:AE"
+          ],
+          [
+           "s:CG"
+          ]
+         ]
+        ]
+       },
+       "reason": "from CF cut off CG equal to AE, so that: at G draw GH at right angles to CF",
+       "aux": {
+        "for": "c.I11",
+        "at": "s60/s2"
+       },
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "c.I2",
+         "c.I3.on"
+        ]
+       }
+      },
+      {
+       "id": "s2",
+       "rule": "c.I11",
+       "inputs": [
+        "step:s1",
+        "fig:C",
+        "fig:F"
+       ],
+       "result": {
+        "pt": "H",
+        "at": [
+         0.57723673655,
+         0.567269987037
+        ],
+        "facts": [
+         [
+          "=",
+          [
+           "R"
+          ],
+          [
+           "a:CGH"
+          ]
+         ]
+        ]
+       },
+       "reason": "at G draw GH at right angles to CF, so that: CGK is right-angled at G: the square on CK equals the squares on CG and GK",
+       "aux": {
+        "for": "I.47",
+        "at": "s60/s10"
+       },
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s3",
+       "rule": "g.join",
+       "inputs": [
+        "step:s1",
+        "step:s2"
+       ],
+       "result": {
+        "seg": "GH"
+       },
+       "reason": "join GH"
+      },
+      {
+       "id": "s4",
+       "rule": "g.circle",
+       "inputs": [
+        "fig:C",
+        "fig:F"
+       ],
+       "result": {
+        "circle": [
+         "C",
+         "F"
+        ]
+       },
+       "reason": "with centre C and distance CF describe a circle, so that: CGK is right-angled at G: the square on CK equals the squares on CG and GK",
+       "aux": {
+        "for": "I.47",
+        "at": "s60/s10"
+       }
+      },
+      {
+       "id": "s5",
+       "rule": "g.mark",
+       "inputs": [
+        "step:s4",
+        "step:s3",
+        "fig:C",
+        "fig:F",
+        "step:s1",
+        "step:s2"
+       ],
+       "result": {
+        "pt": "K",
+        "at": [
+         0.589111245,
+         0.583363342
+        ],
+        "on": [
+         {
+          "circle": [
+           "C",
+           "F"
+          ]
+         },
+         {
+          "seg": "GH"
+         }
+        ]
+       },
+       "reason": "mark K where the circle meets GH, so that: CGK is right-angled at G: the square on CK equals the squares on CG and GK",
+       "aux": {
+        "for": "I.47",
+        "at": "s60/s10"
+       }
+      },
+      {
+       "id": "s6",
+       "rule": "def.circle",
+       "inputs": [
+        "step:s4",
+        "fig:C",
+        "fig:F",
+        "step:s5"
+       ],
+       "result": [
+        "=",
+        [
+         "s:CF"
+        ],
+        [
+         "s:CK"
+        ]
+       ],
+       "reason": "CK is drawn from the centre to the circle, so it equals CF",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I1",
+         "c.I10",
+         "c.I2",
+         "c.I3.on",
+         "def.circle",
+         "fig.seg_sum"
+        ]
+       }
+      },
+      {
+       "id": "s7",
+       "rule": "g.join",
+       "inputs": [
+        "fig:C",
+        "step:s5"
+       ],
+       "result": {
+        "seg": "CK"
+       },
+       "reason": "join CK, so that: CGK is right-angled at G: the square on CK equals the squares on CG and GK",
+       "aux": {
+        "for": "I.47",
+        "at": "s60/s10"
+       }
+      },
+      {
+       "id": "s8",
+       "rule": "fig.same_angle",
+       "inputs": [
+        "step:s2",
+        "step:s1",
+        "fig:C",
+        "step:s5"
+       ],
+       "result": [
+        "=",
+        [
+         "a:CGH"
+        ],
+        [
+         "a:CGK"
+        ]
+       ],
+       "reason": "K is on GH, so the angle CGK is the angle CGH",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s9",
+       "rule": "ax.trans",
+       "inputs": [
+        "step:s8",
+        "step:s2#0"
+       ],
+       "result": [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:CGK"
+        ]
+       ],
+       "reason": "so the angle CGK is a right angle",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "ax.subst",
+         "ax.trans",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s10",
+       "rule": "I.47",
+       "inputs": [
+        "step:s9",
+        "fig:C",
+        "step:s1",
+        "step:s5"
+       ],
+       "result": [
+        "=",
+        [
+         "S:CG",
+         "S:GK"
+        ],
+        [
+         "S:CK"
+        ]
+       ],
+       "reason": "CGK is right-angled at G: the square on CK equals the squares on CG and GK",
+       "pick": {
+        "goal": "=:S",
+        "menu": [
+         "I.47",
+         "lem.sq_of_equal"
+        ]
+       }
+      },
+      {
+       "id": "s11",
+       "rule": "ax.whole_part_sum",
+       "inputs": [
+        "step:s10"
+       ],
+       "result": [
+        [
+         ">",
+         [
+          "S:CK"
+         ],
+         [
+          "S:CG"
+         ]
+        ],
+        [
+         ">",
+         [
+          "S:CK"
+         ],
+         [
+          "S:GK"
+         ]
+        ]
+       ],
+       "reason": "so the square on CK is greater than the square on CG, the whole than its part",
+       "pick": {
+        "goal": ">:S",
+        "menu": [
+         "ax.add_unequal",
+         "ax.whole_part_sum",
+         "lem.sq_greater"
+        ]
+       }
+      },
+      {
+       "id": "s12",
+       "rule": "lem.sq_of_equal",
+       "inputs": [
+        "step:s6"
+       ],
+       "result": [
+        "=",
+        [
+         "S:CF"
+        ],
+        [
+         "S:CK"
+        ]
+       ],
+       "reason": "CK equals CF, so the squares on them are equal",
+       "pick": {
+        "goal": "=:S",
+        "menu": [
+         "I.47",
+         "ax.add",
+         "ax.doubles",
+         "lem.sq_of_equal"
+        ]
+       }
+      },
+      {
+       "id": "s13",
+       "rule": "lem.sq_of_equal",
+       "inputs": [
+        "step:s1#0"
+       ],
+       "result": [
+        "=",
+        [
+         "S:AE"
+        ],
+        [
+         "S:CG"
+        ]
+       ],
+       "reason": "CG equals AE, so the squares on them are equal",
+       "pick": {
+        "goal": "=:S",
+        "menu": [
+         "I.47",
+         "ax.add",
+         "ax.doubles",
+         "ax.subst",
+         "ax.trans",
+         "lem.sq_of_equal"
+        ]
+       }
+      },
+      {
+       "id": "s14",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s11#0",
+        "step:s12"
+       ],
+       "result": [
+        ">",
+        [
+         "S:CF"
+        ],
+        [
+         "S:CG"
+        ]
+       ],
+       "reason": "put the square on CF for the square on CK",
+       "pick": {
+        "goal": ">:S",
+        "menu": [
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_sum",
+         "lem.sq_greater"
+        ]
+       }
+      },
+      {
+       "id": "s15",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s14",
+        "step:s13"
+       ],
+       "result": [
+        ">",
+        [
+         "S:CF"
+        ],
+        [
+         "S:AE"
+        ]
+       ],
+       "reason": "and the square on AE for the square on CG: the square on CF is greater than the square on AE",
+       "pick": {
+        "goal": ">:S",
+        "menu": [
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_sum",
+         "lem.sq_greater"
+        ]
+       }
+      },
+      {
+       "id": "s16",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s15",
+        "arg:1"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "but the square on AE is greater than the square on CF: impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "s:CF"
+       ],
+       [
+        "s:AE"
+       ]
+      ]
+     ],
+     "reason": "suppose AE were less than CF"
+    },
+    {
+     "id": "s61",
+     "rule": "ax.trichotomy",
+     "inputs": [
+      "step:s59",
+      "step:s60"
      ],
      "result": [
       ">",
@@ -1505,13 +2643,16 @@
        "s:CF"
       ]
      ],
-     "reason": "the greater square stands on the greater straight line: AE is greater than CF",
+     "reason": "AE is neither equal to CF nor less than it: AE is greater than CF",
      "pick": {
       "goal": ">:s",
       "menu": [
        "I.20",
        "I.21",
        "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.trichotomy",
        "ax.whole_part_seg",
        "def.III.5",
        "lem.sq_greater"
@@ -1519,11 +2660,11 @@
      }
     },
     {
-     "id": "s46",
+     "id": "s62",
      "rule": "ax.add_unequal",
      "inputs": [
-      "step:s45",
-      "step:s45"
+      "step:s61",
+      "step:s61"
      ],
      "result": [
       ">",
@@ -1545,6 +2686,7 @@
        "ax.add_unequal",
        "ax.subst",
        "ax.trans_unequal",
+       "ax.trichotomy",
        "ax.whole_part_seg",
        "def.III.5",
        "lem.sq_greater"
@@ -1552,7 +2694,7 @@
      }
     },
     {
-     "id": "s47",
+     "id": "s63",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
@@ -1588,10 +2730,10 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s64",
      "rule": "ax.subst",
      "inputs": [
-      "step:s47",
+      "step:s63",
       "step:s20"
      ],
      "result": [
@@ -1623,7 +2765,7 @@
      }
     },
     {
-     "id": "s49",
+     "id": "s65",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:C",
@@ -1659,10 +2801,10 @@
      }
     },
     {
-     "id": "s50",
+     "id": "s66",
      "rule": "ax.subst",
      "inputs": [
-      "step:s49",
+      "step:s65",
       "step:s34"
      ],
      "result": [
@@ -1694,11 +2836,11 @@
      }
     },
     {
-     "id": "s51",
+     "id": "s67",
      "rule": "ax.subst",
      "inputs": [
-      "step:s46",
-      "step:s48"
+      "step:s62",
+      "step:s64"
      ],
      "result": [
       ">",
@@ -1720,6 +2862,7 @@
        "ax.halves_unequal",
        "ax.subst",
        "ax.trans_unequal",
+       "ax.trichotomy",
        "ax.whole_part_seg",
        "ax.whole_part_sum",
        "def.III.5",
@@ -1728,11 +2871,11 @@
      }
     },
     {
-     "id": "s52",
+     "id": "s68",
      "rule": "ax.subst",
      "inputs": [
-      "step:s51",
-      "step:s50"
+      "step:s67",
+      "step:s66"
      ],
      "result": [
       ">",
@@ -1753,6 +2896,7 @@
        "ax.halves_unequal",
        "ax.subst",
        "ax.trans_unequal",
+       "ax.trichotomy",
        "ax.whole_part_seg",
        "ax.whole_part_sum",
        "def.III.5",

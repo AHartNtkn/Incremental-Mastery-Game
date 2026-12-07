@@ -470,19 +470,6 @@ class CircleDefinitions(unittest.TestCase):
         self.assertEqual(P._lines_named(["touch", "OA", "AU"]), [("A", "U")])
         self.assertEqual(P._lines_named(["segment", "OA", "ADB"]), [("A", "B")])
 
-    def test_sq_greater(self):
-        """The greater line has the greater square, and back; true on the coordinates."""
-        s, q = P.seg, P.sq
-        run = P.PRODUCTIONS["lem.sq_greater"]["run"]
-        self.assertEqual(run([P.gt([s("A", "B")], [s("C", "D")])]), P.gt([q("A", "B")], [q("C", "D")]))
-        self.assertEqual(run([P.gt([q("A", "B")], [q("C", "D")])]), P.gt([s("A", "B")], [s("C", "D")]))
-        with self.assertRaises(AssertionError):                 # a sum is not one line
-            run([P.gt([s("A", "B"), s("B", "C")], [s("C", "D")])])
-        with self.assertRaises(AssertionError):                 # an equality is not an inequality
-            run([P.eq([s("A", "B")], [s("C", "D")])])
-        m = {"A": (0, 0), "B": (3, 0), "C": (0, 1), "D": (2, 1)}
-        self.assertTrue(T.numeric(run([P.gt([s("A", "B")], [s("C", "D")])]), m))
-
     def test_I24_at_one_vertex(self):
         """I.24 with both angles at one point (two triangles sharing a vertex
         and a side, as from a point on a diameter): the greater base."""

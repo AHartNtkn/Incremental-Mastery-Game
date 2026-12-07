@@ -4,29 +4,25 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:>:S:ax.subst",
- "taken_from": "less_chord_farther",
+ "taken_from": "square_diagonal_less_than_rectangle",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "S:AE",
-    "S:EO"
+    "S:EH"
    ],
    [
-    "S:CF",
-    "S:EO"
+    "S:EF"
    ]
   ],
   "h2": [
    "=",
    [
-    "S:AE",
-    "S:EO"
+    "S:EH"
    ],
    [
-    "S:CF",
-    "S:FO"
+    "S:EX"
    ]
   ]
  },
@@ -44,22 +40,18 @@
      "result": [
       ">",
       [
-       "S:CF",
-       "S:FO"
+       "S:EX"
       ],
       [
-       "S:CF",
-       "S:EO"
+       "S:EF"
       ]
      ],
-     "reason": "the squares on OE, EA together equal the squares on OF, FC together: so the squares on OF, FC together are greater than the squares on CF, OE together",
+     "reason": "put the square on EX for the square on EH",
      "pick": {
       "goal": ">:S",
       "menu": [
        "ax.add_unequal",
-       "ax.cancel",
        "ax.subst",
-       "ax.subtract_unequal",
        "ax.trans_unequal",
        "ax.whole_part_sum",
        "lem.sq_greater"

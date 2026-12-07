@@ -4,35 +4,38 @@
  "item": null,
  "anchor_of": "c.I9",
  "written_anchor": "pick:=:a:c.I9",
- "taken_from": "quad_bisectors_angle",
+ "taken_from": "circle_in_a_triangle",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
-   "at": [
-    0.3,
-    0.8
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.15,
-    0.2
+    0.48,
+    0.72
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.85,
-    0.2
+    0.31,
+    0.39
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.71,
+    0.39
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "AD"
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
   }
  },
  "traces": [
@@ -43,29 +46,29 @@
      "id": "s1",
      "rule": "c.I9",
      "inputs": [
-      "given:D",
       "given:A",
-      "given:B"
+      "given:B",
+      "given:C"
      ],
      "result": {
-      "pt": "K",
+      "pt": "D",
       "at": [
-       0.685312785691,
-       0.617959593114
+       0.626943542336,
+       0.583253178425
       ],
       "facts": [
        [
         "=",
         [
-         "a:BAK"
+         "a:ABD"
         ],
         [
-         "a:DAK"
+         "a:CBD"
         ]
        ]
       ]
      },
-     "reason": "bisect the angle DAB: AK is its bisector, so that: the three angles of the triangle AOB together equal two right angles",
+     "reason": "bisect the angle ABC by the straight line BD, so that: from F draw FG perpendicular to BC",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -77,9 +80,7 @@
        "c.I23",
        "c.I42",
        "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum"
+       "c.I9"
       ]
      }
     },
@@ -87,13 +88,13 @@
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:B",
       "step:s1"
      ],
      "result": {
-      "seg": "AK"
+      "seg": "BD"
      },
-     "reason": "join AK"
+     "reason": "join BD"
     }
    ]
   }

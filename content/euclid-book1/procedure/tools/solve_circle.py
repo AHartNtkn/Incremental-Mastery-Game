@@ -925,7 +925,7 @@ def less_chord_farther(params):
     s3 = t.step("ax.subst", [s3, s2], "and CD is twice CF", out=seg("C", "D"))
     gAC = t.step("ax.halves_unequal", [s3], "the halves of unequals are unequal in the same order: AE is greater than CF")
     # the squares
-    sqA = t.step("lem.sq_greater", [gAC], "the greater straight line has the greater square: the square on AE is greater than the square on CF")
+    sqA = greater_square(t, gAC)
     sq1 = t.step("lem.sq_of_equal", [rC], "OC equals OA, so the squares on them are equal")
     s4 = t.step("ax.trans", [q1, sq1], "so the square on OC equals the squares on OE and EA")
     s4 = t.step("ax.trans", [s4, q2], "so the squares on OE, EA together equal the squares on OF, FC together")
@@ -935,7 +935,7 @@ def less_chord_farther(params):
     s6 = t.step("ax.subst", [s5, s4], "the squares on OE, EA together equal the squares on OF, FC together: so the squares on OF, FC together are greater than the squares on CF, OE together",
                 result=gt([P.sq("C", "F"), P.sq("F", "O")], [P.sq("C", "F"), P.sq("E", "O")]))
     s7 = t.step("ax.cancel", [s6], "take the square on CF from both: the square on OF is greater than the square on OE")
-    s8 = t.step("lem.sq_greater", [s7], "the greater square stands on the greater straight line: OF is greater than OE")
+    s8 = greater_line(t, s7, "OF is neither equal to OE nor less than it: OF is greater than OE")
     t.step("def.III.5", [s8, rE, rF, O, E, A, B, O, F, C, D],
            "the perpendicular OF from the centre on CD is greater than the perpendicular OE on AB: CD, the less, is farther from the centre (III Def. 5)")
     return g, [("perpendiculars_from_the_centre", t)]

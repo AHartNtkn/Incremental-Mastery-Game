@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "I.47",
  "written_anchor": "I.47",
- "taken_from": "kite_right_angles",
+ "taken_from": "rectangle_point_squares",
  "params": {},
  "givens": {
   "h1": [
@@ -13,39 +13,104 @@
     "R"
    ],
    [
-    "a:ABC"
+    "a:AEP"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.297966087,
-    0.426465669
+    0.247,
+    0.288
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.412,
+    0.288
+   ],
+   "on": [
+    {
+     "ray": [
+      "K",
+      "P"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.412,
+    0.548
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.385025924,
-    0.713555524
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.767812397,
-    0.597475741
+    0.797,
+    0.288
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AP"
   },
   "d3": {
-   "seg": "AC"
-  }
+   "seg": "BP"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.412,
+    0.948
+   ]
+  },
+  "d4": {
+   "seg": "KP"
+  },
+  "d5": {
+   "seg": "EK"
+  },
+  "l1": [
+   "line",
+   "EPK"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.412,
+    0.688
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "l3": [
+   "line",
+   "PGK"
+  ],
+  "d6": {
+   "seg": "EP"
+  },
+  "l4": [
+   "line",
+   "KGPE"
+  ]
  },
  "traces": [
   {
@@ -57,20 +122,20 @@
      "inputs": [
       "given:h1",
       "given:A",
-      "given:B",
-      "given:C"
+      "given:E",
+      "given:P"
      ],
      "result": [
       "=",
       [
-       "S:AB",
-       "S:BC"
+       "S:AE",
+       "S:EP"
       ],
       [
-       "S:AC"
+       "S:AP"
       ]
      ],
-     "reason": "ABC is right-angled at B, so the square on AC equals the squares on AB and BC, so that: equal squares stand on equal straight lines, so CB equals CD"
+     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA"
     }
    ]
   }

@@ -1,8 +1,9 @@
 """What Book I's skill definitions add for a step posed alone (procedure/definitions.py, step_extra).
 
-A where-to-apply unit aux:<step>:<rule> is the choice of where to apply the step (a construction, a mark,
-or a proposition's binding) so that <rule> can be applied after it (tools/purposes.py; note 147 §4): its
-problems pose the step with what it is for. Supposing the contrary is posed with its argument (note 51).
+A where-to-apply unit aux:<step> is the choice of where to apply the step (a construction, a mark, or a
+proposition's binding) so that the step it is for can be applied after it: one rule, whose argument is
+that step (note 151 §4; tools/purposes.py finds the step). Its problems pose the step with what it is for,
+across the steps it is made for in the stored worked solutions. Supposing the contrary is posed with its argument (note 51).
 
 A pick unit pick:<goal>:<rule> is tested both ways (note 149 R2): its problems hold sites where the
 rule, on some binding, concludes the statement the goal needs, and sites where it has a binding
@@ -11,39 +12,55 @@ commits that it is not the card. Nothing here reads the anchor's figure.
 """
 
 
-_MENUS = {}
+_MENUS, _FOR = {}, {}
+
+
+def _read(proc):
+    """The menus at which each pick is made and the steps each where-to-apply choice is made for, over the
+    stored worked solutions. Rule names only, nothing of any figure."""
+    if _MENUS or _FOR:
+        return
+    import json
+    import construct
+
+    def walk(sts):
+        for x in sts:
+            yield x
+            yield from walk(x.get("expansion") or [])
+    for f in sorted((proc / "bank").glob("*.json")):
+        for t in json.loads(f.read_text())["traces"]:
+            for x in walk(t["steps"]):
+                pk = x.get("pick")
+                if isinstance(pk, dict) and isinstance(pk.get("menu"), list):
+                    _MENUS.setdefault(construct.pick_key(x), set()).update(pk["menu"])
+                if construct.aux_key(x):
+                    _FOR.setdefault(construct.aux_key(x), set()).add(x["aux"]["for"])
 
 
 def union_menu(unit, proc):
     """The union of the menus at which any stored worked solution makes this pick: the cards its problems
     present (P §7.15 item 13: "The choice's gate must present the union of the menus at which any caller
-    makes that pick"). Rule names only, nothing of any figure."""
-    if not _MENUS:
-        import json
-
-        def walk(sts):
-            for x in sts:
-                yield x
-                yield from walk(x.get("expansion") or [])
-        for f in sorted((proc / "bank").glob("*.json")):
-            for t in json.loads(f.read_text())["traces"]:
-                for x in walk(t["steps"]):
-                    pk = x.get("pick")
-                    if isinstance(pk, dict) and isinstance(pk.get("menu"), list):
-                        k = f"pick:{pk.get('goal')}:{pk.get('card') or x.get('rule')}"
-                        _MENUS.setdefault(k, set()).update(pk["menu"])
+    makes that pick")."""
+    _read(proc)
     return sorted(_MENUS.get(unit, ()))
+
+
+def made_for(unit, proc):
+    """The steps the stored worked solutions make this choice for: the targets its problems range over."""
+    _read(proc)
+    return sorted(_FOR.get(unit, ()))
 
 
 def step_extra(anchor, proc):
     unit = anchor.get("written_anchor") or ""
     if unit.startswith("aux:"):
-        rule, purpose = unit[len("aux:"):].split(":", 1)
-        return {"aux": {"step": rule, "for": purpose,
+        rule = unit[len("aux:"):]
+        return {"aux": {"step": rule, "for": made_for(unit, proc),
                         "skill": f"choosing where to apply {rule} (which points, lines or premises it takes, or where "
-                                 f"its object is made) so that {purpose} can be applied after it; each problem poses "
-                                 f"the step with what it is for, the step {purpose} and the readings between them, the "
-                                 f"inputs of {rule} left for the player to choose (note 147 §4)"}}
+                                 f"its object is made) so that the step it is made for can be applied after it; each "
+                                 f"problem poses the step with what it is for and the readings between them, the "
+                                 f"inputs of {rule} left for the player to choose, and the problems range over the "
+                                 f"steps listed under for (note 147 §4; note 151 §4)"}}
     if unit == "suppose":
         return {"suppose": "supposing the contrary of the statement needed, on its own figure, and arguing from it to "
                            "a contradiction; each problem poses the supposition with the argument it opens (note 51)"}

@@ -381,6 +381,23 @@ def _negative(s):
     return isinstance(pk, dict) and pk.get("card") not in (None, s.get("rule"))
 
 
+def pick_key(s):
+    """A step's pick unit (note 54 C2; note 149 R2), or None: keyed by goal and card, a commit that a card
+    is not the one being that card's pick."""
+    pk = s.get("pick")
+    return f"pick:{pk.get('goal')}:{pk.get('card') or s.get('rule')}" if isinstance(pk, dict) else None
+
+
+def aux_key(s):
+    """A step's where-to-apply unit (P §7.15 item 6; note 147 §4), or None. One rule makes one binding
+    skill (note 151 §4): keyed by the taught method's rule where a method fixed the inputs (aux.key), else
+    by the operation alone; what the step is for is not in the key."""
+    ax = s.get("aux")
+    if not isinstance(ax, dict):
+        return None
+    return f"aux:{s.get('rule')}:{ax['key']}" if ax.get("key") else f"aux:{s.get('rule')}"
+
+
 def step_types(steps, P):
     """The step types a trace uses: calls as their callee node, a supposition as the step of
     supposing plus its argument's steps (note 51), base steps excluded."""
@@ -396,18 +413,8 @@ def step_types(steps, P):
                 out.append(t)
         elif s.get("rule") not in P.BASE and s.get("rule") not in out and not _negative(s):
             out.append(s.get("rule"))
-        if isinstance(s.get("pick"), dict):
-            # note 54 C2: a pick among rival results is its own step type, keyed by goal and option; a commit
-            # that a card is not the one is that card's pick, tested both ways (note 149 R2)
-            t = f"pick:{s['pick'].get('goal')}:{s['pick'].get('card') or s.get('rule')}"
-            if t not in out:
-                out.append(t)
-        if isinstance(s.get("aux"), dict):
-            # choosing a step's inputs is a step of its own (P §7.15 item 6; note 151 §4): keyed by the rule
-            # that makes the choice, the operation alone where no taught method fixes the inputs
-            k = s["aux"].get("key")
-            t = f"aux:{s.get('rule')}:{k}" if k else f"aux:{s.get('rule')}"
-            if t not in out:
+        for t in (pick_key(s), aux_key(s)):
+            if t and t not in out:
                 out.append(t)
     return out
 

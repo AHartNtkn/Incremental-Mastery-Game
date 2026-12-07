@@ -4,76 +4,62 @@
  "item": null,
  "anchor_of": "I.8",
  "written_anchor": "pick:=:a:I.8",
- "taken_from": "sss_equal_in_every_respect",
+ "taken_from": "equilateral_in_circle_is_equiangular",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AB"
+    "s:BO"
    ],
    [
-    "s:DE"
+    "s:CO"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AC"
+    "s:AB"
    ],
    [
-    "s:DF"
+    "s:BC"
    ]
   ],
   "h3": [
    "=",
    [
-    "s:BC"
+    "s:AO"
    ],
    [
-    "s:EF"
+    "s:BO"
    ]
   ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.444781812,
-    0.424474351
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.144781812,
-    0.424474351
+    0.5,
+    0.8
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.214683045,
+    0.592705098
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.250436377,
-    0.651051298
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.894777142,
-    0.548063703
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.664963809,
-    0.35522742
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.600259048,
-    0.596708877
+    0.323664424,
+    0.257294902
    ]
   },
   "d1": {
@@ -83,16 +69,19 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "AC"
+   "circle": [
+    "O",
+    "A"
+   ]
   },
   "d4": {
-   "seg": "DE"
+   "seg": "AO"
   },
   "d5": {
-   "seg": "EF"
+   "seg": "BO"
   },
   "d6": {
-   "seg": "DF"
+   "seg": "CO"
   }
  },
  "traces": [
@@ -106,28 +95,29 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:B",
       "given:A",
+      "given:B",
+      "given:O",
+      "given:B",
       "given:C",
-      "given:E",
-      "given:D",
-      "given:F"
+      "given:O"
      ],
      "result": [
       "=",
       [
-       "a:BAC"
+       "a:ABO"
       ],
       [
-       "a:EDF"
+       "a:BCO"
       ]
      ],
-     "reason": "the three sides are equal each to each, so the angles BAC and EDF, contained by the equal sides, are equal, so that: two sides and the included angle are now equal, so the remaining angles are equal each to each and the triangles are equal",
+     "reason": "in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.32.cor1",
        "I.32.sum",
+       "I.5",
        "I.8",
        "ax.common",
        "c.I11",

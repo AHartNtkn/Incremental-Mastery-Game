@@ -4,48 +4,77 @@
  "item": null,
  "anchor_of": "c.I3.on",
  "written_anchor": "c.I3.on",
- "taken_from": "difference_of_two_sides",
+ "taken_from": "chord_equal_to_line",
  "params": {},
  "givens": {
-  "C": {
-   "pt": "C",
-   "at": [
-    0.746190539,
-    0.427495377
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.326190539,
-    0.427495377
+    0.274221517,
+    0.61105859
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.427618922,
-    0.645009246
+    0.774221517,
+    0.61105859
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.299221517,
+    0.27355859
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.628113934,
+    0.39326564
    ]
   },
   "h1": [
    ">",
    [
-    "s:AC"
+    "s:AB"
    ],
    [
-    "s:AB"
+    "s:XY"
    ]
   ],
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "XY"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.524221517,
+    0.61105859
+   ]
   },
   "d3": {
-   "seg": "AC"
-  }
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "l1": [
+   "line",
+   "AOB"
+  ]
  },
  "traces": [
   {
@@ -55,31 +84,31 @@
      "id": "s1",
      "rule": "c.I3.on",
      "inputs": [
-      "given:C",
-      "given:A",
       "given:A",
       "given:B",
+      "given:X",
+      "given:Y",
       "given:h1"
      ],
      "result": {
-      "pt": "D",
+      "pt": "E",
       "at": [
-       0.566190539178,
-       0.427495377
+       0.424221517315,
+       0.61105859
       ],
       "facts": [
        [
         "=",
         [
-         "s:AB"
+         "s:BE"
         ],
         [
-         "s:AD"
+         "s:XY"
         ]
        ]
       ]
      },
-     "reason": "AC is the greater: from AC cut off AD equal to AB; DC is the difference of AC and AB"
+     "reason": "the diameter BA is greater than XY: from B along BA cut off BE equal to XY"
     }
    ]
   }

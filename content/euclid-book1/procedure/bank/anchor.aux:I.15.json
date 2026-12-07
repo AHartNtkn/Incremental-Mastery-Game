@@ -1,0 +1,164 @@
+{
+ "id": "anchor.aux:I.15",
+ "family": "anchor.aux:I.15",
+ "item": null,
+ "anchor_of": "I.15",
+ "written_anchor": "aux:I.15",
+ "taken_from": "crossed_triangles_equal",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.289753449,
+    0.252674821
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.638837473,
+    0.720398398
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.29415476,
+    0.659621535
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.782157326,
+    0.33949891
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.495096993,
+    0.527806337
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "a:ACR"
+   ],
+   [
+    "a:BDR"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AC"
+   ],
+   [
+    "s:BD"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "BD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "BC"
+  },
+  "l1": [
+   "line",
+   "ARD"
+  ],
+  "l2": [
+   "line",
+   "BRC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.15",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:C",
+      "given:B",
+      "given:R"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ARC"
+      ],
+      [
+       "a:BRD"
+      ]
+     ],
+     "reason": "AD and BC cut at R: the vertical angles ARC and BRD are equal, so that: the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal",
+     "aux": {
+      "for": "I.26.aas",
+      "at": "s8"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.26.aas",
+     "inputs": [
+      "step:s1",
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:R",
+      "given:C",
+      "given:B",
+      "given:R",
+      "given:D"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AR"
+       ],
+       [
+        "s:BR"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:CR"
+       ],
+       [
+        "s:DR"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:CAR"
+       ],
+       [
+        "a:DBR"
+       ]
+      ]
+     ],
+     "reason": "the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal"
+    }
+   ]
+  }
+ ]
+}

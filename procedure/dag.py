@@ -78,7 +78,7 @@ def route_of(method):
         # the same inputs: the choice is a unit of its own, the inference its predecessor (P §7.15 item 13)
         if s.get("pick"):
             out.append((s["sig"] + "#pick", s["pick"], "pick", list(s.get("inputs") or []), deps))
-        # where to make a construction, and what for, is its own step type on the same inputs (note 147 §4)
+        # where to apply a step is its own step type on the same inputs (note 147 §4; note 151 §4)
         if s.get("aux"):
             out.append((s["sig"] + "#aux", s["aux"], "aux", list(s.get("inputs") or []), deps))
     return out
@@ -237,10 +237,9 @@ def method_of(problem, trace):
                 sig = sig_for(st["rule"], ins, _canon(st.get("result")))
                 row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
                 if st.get("pick"):
-                    row["pick"] = f"pick:{st['pick']['goal']}:{st['rule']}"
+                    row["pick"] = construct.pick_key(st)
                 if st.get("aux"):
-                    k = st["aux"].get("key")
-                    row["aux"] = f"aux:{st['rule']}:{k}" if k else f"aux:{st['rule']}"
+                    row["aux"] = construct.aux_key(st)
                 out.append(row)
             sig_of[st["id"]] = sig
 

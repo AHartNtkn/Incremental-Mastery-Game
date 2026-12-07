@@ -4,37 +4,37 @@
  "item": null,
  "anchor_of": "c.I1",
  "written_anchor": "c.I1",
- "taken_from": "equilateral_at_point",
+ "taken_from": "square_on_diagonal",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
     0.3,
-    0.6
+    0.55
    ]
   },
-  "E": {
-   "pt": "E",
+  "C": {
+   "pt": "C",
    "at": [
-    0.018386648646,
-    0.524541929927
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AE"
-     ],
-     [
-      "s:BC"
-     ]
-    ]
+    0.72,
+    0.4
    ]
   },
   "d1": {
-   "seg": "AE"
-  }
+   "seg": "AC"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.51,
+    0.475
+   ]
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ]
  },
  "traces": [
   {
@@ -45,19 +45,19 @@
      "rule": "c.I1",
      "inputs": [
       "given:A",
-      "given:E"
+      "given:C"
      ],
      "result": {
       "pt": "F",
       "at": [
-       0.224541929927,
-       0.318386648646
+       0.639903810568,
+       0.838730669589
       ],
       "facts": [
        [
         "=",
         [
-         "s:AE"
+         "s:AC"
         ],
         [
          "s:AF"
@@ -66,28 +66,28 @@
        [
         "=",
         [
-         "s:AE"
+         "s:AC"
         ],
         [
-         "s:EF"
+         "s:CF"
         ]
        ]
       ]
      },
-     "reason": "on AE describe the equilateral triangle AEF",
-     "free": "either side of AE: the same argument"
+     "reason": "on AC describe the equilateral triangle AFC, so that: AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal",
+     "free": "either side of AC: the same argument"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:E",
+      "given:C",
       "step:s1"
      ],
      "result": {
-      "seg": "EF"
+      "seg": "CF"
      },
-     "reason": "join EF"
+     "reason": "join CF"
     },
     {
      "id": "s3",

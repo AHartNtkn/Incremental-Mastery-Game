@@ -4,31 +4,25 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:>:a:ax.subst",
- "taken_from": "angle_exceeds_the_others_obtuse",
+ "taken_from": "lines_from_a_point_on_a_diameter",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "a:BAC",
-    "a:BAC"
+    "a:BCS"
    ],
    [
-    "a:ABC",
-    "a:ACB",
-    "a:BAC"
+    "a:BCR"
    ]
   ],
   "h2": [
    "=",
    [
-    "R",
-    "R"
+    "a:BCS"
    ],
    [
-    "a:ABC",
-    "a:ACB",
-    "a:BAC"
+    "a:OCS"
    ]
   ]
  },
@@ -46,24 +40,23 @@
      "result": [
       ">",
       [
-       "a:BAC",
-       "a:BAC"
+       "a:OCS"
       ],
       [
-       "R",
-       "R"
+       "a:BCR"
       ]
      ],
-     "reason": "put two right angles for the three angles: BAC taken twice is greater than two right angles",
+     "reason": "so the angle OCS is greater than the angle BCR",
      "pick": {
       "goal": ">:a",
       "menu": [
+       "I.16",
        "I.17",
        "ax.add_unequal",
-       "ax.cancel",
        "ax.subst",
-       "ax.subtract_unequal",
-       "ax.trans_unequal"
+       "ax.trans_unequal",
+       "ax.whole_part_ang",
+       "ax.whole_part_sum"
       ]
      }
     }

@@ -4,32 +4,43 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:Sq:ax.trans",
- "taken_from": "square_eight_times",
+ "taken_from": "square_midpoint_squares",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:AF"
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE"
    ],
    [
-    "q:AFXY"
+    "S:EF",
+    "S:EH",
+    "S:FG",
+    "S:GH"
    ]
   ],
   "h2": [
    "=",
    [
-    "S:AB",
-    "S:AB",
-    "S:AB",
-    "S:AB",
-    "S:AB",
-    "S:AB",
-    "S:AB",
-    "S:AB"
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE",
+    "S:AE"
    ],
    [
-    "S:AF"
+    "q:ABCD",
+    "q:ABCD"
    ]
   ]
  },
@@ -47,26 +58,25 @@
      "result": [
       "=",
       [
-       "S:AB",
-       "S:AB",
-       "S:AB",
-       "S:AB",
-       "S:AB",
-       "S:AB",
-       "S:AB",
-       "S:AB"
+       "S:EF",
+       "S:EH",
+       "S:FG",
+       "S:GH"
       ],
       [
-       "q:AFXY"
+       "q:ABCD",
+       "q:ABCD"
       ]
      ],
-     "reason": "so the square AFXY is eight times the square on AB",
+     "reason": "both are eight times the square on AE: the squares on EF, FG, GH, HE together are twice the square ABCD",
      "pick": {
       "goal": "=:Sq",
       "menu": [
        "ax.add",
        "ax.doubles",
+       "ax.halves",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "lem.square_figure"
       ]

@@ -4,16 +4,16 @@
  "item": null,
  "anchor_of": "suppose",
  "written_anchor": "suppose",
- "taken_from": "circles_meet_once_on_a_side",
+ "taken_from": "less_chord_farther",
  "params": {},
  "givens": {
   "h1": [
-   "=",
+   ">",
    [
-    "s:AC"
+    "S:FO"
    ],
    [
-    "s:AD"
+    "S:EO"
    ]
   ]
  },
@@ -30,103 +30,84 @@
      "result": [
       "not",
       [
-       "on",
-       "D",
-       "BC"
+       "=",
+       [
+        "s:EO"
+       ],
+       [
+        "s:FO"
+       ]
       ]
      ],
-     "reason": "suppose D, a point of the first circle on the same side of AB as C, were also on the second circle",
+     "reason": "suppose FO were equal to EO",
      "kind": "suppose",
      "supposed": [
-      "on",
-      "D",
-      "BC"
+      "=",
+      [
+       "s:EO"
+      ],
+      [
+       "s:FO"
+      ]
      ],
      "figure": {
-      "A": {
-       "pt": "A",
+      "F": {
+       "pt": "F",
        "at": [
-        0,
-        0
+        0.604422567,
+        0.671485777
        ]
       },
-      "B": {
-       "pt": "B",
+      "O": {
+       "pt": "O",
        "at": [
-        0.6,
-        0
+        0.46838299,
+        0.487113237
        ]
       },
-      "C": {
-       "pt": "C",
+      "E": {
+       "pt": "E",
        "at": [
-        0.2,
-        0.4
+        0.388006306,
+        0.27254486
        ]
       },
-      "D": {
-       "pt": "D",
-       "at": [
-        0.4,
-        0.35
-       ]
+      "sFO": {
+       "seg": "FO"
       },
-      "k2": {
-       "circle": [
-        "B",
-        "C"
-       ]
+      "sEO": {
+       "seg": "EO"
       }
      },
      "expansion": [
       {
        "id": "s1",
-       "rule": "def.circle",
+       "rule": "lem.sq_of_equal",
        "inputs": [
-        "fig:k2",
-        "fig:B",
-        "fig:C",
-        "fig:D",
         "arg:0"
        ],
        "result": [
         "=",
         [
-         "s:BC"
+         "S:EO"
         ],
         [
-         "s:BD"
+         "S:FO"
         ]
        ],
-       "reason": "if D were on the circle with centre B through C, BD would equal BC",
-       "pick": {
-        "goal": "=:s",
-        "menu": [
-         "ax.add",
-         "ax.common",
-         "ax.doubles",
-         "c.I1",
-         "c.I10",
-         "c.I2",
-         "def.circle"
-        ]
-       }
+       "reason": "then the squares on FO and EO would be equal"
       },
       {
        "id": "s2",
-       "rule": "I.7",
+       "rule": "ax.absurd",
        "inputs": [
-        "arg:1",
         "step:s1",
-        "fig:A",
-        "fig:B",
-        "fig:C",
-        "fig:D"
+        "arg:1"
        ],
        "result": [
         "absurd"
        ],
-       "reason": "then on AB the straight lines AC, BC from its ends, meeting at C, would equal AD, BD meeting at D on the same side of it, which I.7 shows impossible"
+       "reason": "but the square on FO is greater than the square on EO: impossible"
       }
      ]
     }

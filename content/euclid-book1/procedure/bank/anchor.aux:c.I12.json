@@ -1,0 +1,147 @@
+{
+ "id": "anchor.aux:c.I12",
+ "family": "anchor.aux:c.I12",
+ "item": null,
+ "anchor_of": "c.I12",
+ "written_anchor": "aux:c.I12",
+ "taken_from": "circle_in_a_triangle",
+ "params": {},
+ "givens": {
+  "F": {
+   "pt": "F",
+   "at": [
+    0.494485258,
+    0.502488055
+   ],
+   "on": [
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "CE"
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.48,
+    0.72
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.31,
+    0.39
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.626943542336,
+    0.583253178425
+   ]
+  },
+  "d2": {
+   "seg": "BD"
+  },
+  "l1": [
+   "line",
+   "BFD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I12",
+     "inputs": [
+      "given:F",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.39448623978,
+       0.55400270075
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AKF"
+        ]
+       ]
+      ]
+     },
+     "reason": "from F draw FK perpendicular to AB, so that: FK stands on the straight line AB: the angles FKA and FKB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s22"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:F",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "FK"
+     },
+     "reason": "join FK"
+    },
+    {
+     "id": "s3",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": "opposite",
+     "reason": "B lies on the straight line KA: on the ray KA, or beyond K",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether B lies on the ray from K through A or on the ray opposite"
+    },
+    {
+     "id": "s4",
+     "rule": "I.13",
+     "inputs": [
+      "given:F",
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AKF",
+       "a:BKF"
+      ]
+     ],
+     "reason": "FK stands on the straight line AB: the angles FKA and FKB together equal two right angles, so that: two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG"
+    }
+   ]
+  }
+ ]
+}

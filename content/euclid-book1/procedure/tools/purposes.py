@@ -13,8 +13,9 @@ feeds. A construction reaches a step when the step takes its product, or the pro
 reached, as an input; a straight line joined is reached by a step that takes both its ends.
 
 The step gets `aux: {"for": <that rule>, "at": <that step's path of ids>}` (a step inside a supposition is
-reached through what the supposition takes in) and its reason says what it is for:
-the unit `aux:<construction>:<rule>` (construct.step_types). A base gesture that reaches no such step
+reached through what the supposition takes in) and its reason says what it is for.
+The unit is `aux:<construction>` (construct.aux_key): one rule, whose argument is the step it is for,
+makes every such choice (note 151 §4), so the purpose goes into the reason and the anchor, not the key. A base gesture that reaches no such step
 gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field, nor
 does a proposition-level step that reaches no later one (note 147 §4).
 A join that draws a straight line the taught construction making one of its ends

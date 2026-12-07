@@ -1,0 +1,206 @@
+{
+ "id": "anchor.aux:I.8",
+ "family": "anchor.aux:I.8",
+ "item": null,
+ "anchor_of": "I.8",
+ "written_anchor": "aux:I.8",
+ "taken_from": "sss_equal_in_every_respect",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:DE"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AC"
+   ],
+   [
+    "s:DF"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.444781812,
+    0.424474351
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.144781812,
+    0.424474351
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.250436377,
+    0.651051298
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.894777142,
+    0.548063703
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.664963809,
+    0.35522742
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.600259048,
+    0.596708877
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:DE"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "s:AC"
+   ],
+   [
+    "s:DF"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "DE"
+  },
+  "d5": {
+   "seg": "EF"
+  },
+  "d6": {
+   "seg": "DF"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:E",
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:EDF"
+      ]
+     ],
+     "reason": "the three sides are equal each to each, so the angles BAC and EDF, contained by the equal sides, are equal, so that: two sides and the included angle are now equal, so the remaining angles are equal each to each and the triangles are equal",
+     "aux": {
+      "for": "I.4",
+      "at": "s2"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.4",
+     "inputs": [
+      "given:h4",
+      "given:h5",
+      "step:s1",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:EF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:DEF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACB"
+       ],
+       [
+        "a:DFE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:DEF"
+       ]
+      ]
+     ],
+     "reason": "two sides and the included angle are now equal, so the remaining angles are equal each to each and the triangles are equal"
+    }
+   ]
+  }
+ ]
+}

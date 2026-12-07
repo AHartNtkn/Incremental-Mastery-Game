@@ -4,27 +4,33 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:S:ax.trans",
- "taken_from": "kite_right_angles",
+ "taken_from": "rectangle_point_squares",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:AB",
-    "S:BC"
+    "S:AE",
+    "S:BE",
+    "S:EP",
+    "S:GP"
    ],
    [
-    "S:AC"
+    "S:AP",
+    "S:CP"
    ]
   ],
   "h2": [
    "=",
    [
-    "S:AC"
+    "S:AE",
+    "S:BE",
+    "S:EP",
+    "S:GP"
    ],
    [
-    "S:AD",
-    "S:CD"
+    "S:BP",
+    "S:DP"
    ]
   ]
  },
@@ -42,15 +48,15 @@
      "result": [
       "=",
       [
-       "S:AB",
-       "S:BC"
+       "S:AP",
+       "S:CP"
       ],
       [
-       "S:AD",
-       "S:CD"
+       "S:BP",
+       "S:DP"
       ]
      ],
-     "reason": "both equal the square on AC, so the squares on AB, BC together equal the squares on AD, DC",
+     "reason": "both equal the squares on PE, PG, AE and EB: the squares on PA and PC together equal the squares on PB and PD",
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -58,6 +64,7 @@
        "ax.add",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "lem.sq_of_equal"
       ]

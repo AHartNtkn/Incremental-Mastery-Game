@@ -4,26 +4,27 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:>:s:ax.subst",
- "taken_from": "point_on_diameter_greatest_least",
+ "taken_from": "difference_of_two_sides",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:EF",
-    "s:EG"
+    "s:AB",
+    "s:BC"
    ],
    [
-    "s:FG"
+    "s:AC"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AE"
+    "s:AC"
    ],
    [
-    "s:EG"
+    "s:AD",
+    "s:CD"
    ]
   ]
  },
@@ -41,21 +42,24 @@
      "result": [
       ">",
       [
-       "s:AE",
-       "s:EF"
+       "s:AB",
+       "s:BC"
       ],
       [
-       "s:FG"
+       "s:AD",
+       "s:CD"
       ]
      ],
-     "reason": "EG equals EA: so FE, EA together are greater than FG",
+     "reason": "so AB, BC together are greater than AD, DC together",
      "pick": {
       "goal": ">:s",
       "menu": [
        "I.20",
        "ax.add_unequal",
        "ax.subst",
-       "ax.whole_part_seg"
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
       ]
      }
     }

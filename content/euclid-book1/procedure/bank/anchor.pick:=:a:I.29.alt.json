@@ -4,61 +4,76 @@
  "item": null,
  "anchor_of": "I.29.alt",
  "written_anchor": "pick:=:a:I.29.alt",
- "taken_from": "parallel_bisects_other_side",
+ "taken_from": "bisect_parallelogram_from_point",
  "params": {},
  "givens": {
   "h1": [
    "par",
    "AB",
-   "CF"
+   "CD"
   ],
+  "X": {
+   "pt": "X",
+   "at": [
+    0.578544799,
+    0.319191596
+   ],
+   "on": [
+    {
+     "ray": [
+      "E",
+      "O"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
   "B": {
    "pt": "B",
    "at": [
-    0.15,
-    0.8
+    0.685687657,
+    0.319191596
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.275,
-    0.475
+    0.333604048,
+    0.636399322
    ]
   },
-  "C": {
-   "pt": "C",
+  "Y": {
+   "pt": "Y",
    "at": [
-    0.85,
-    0.8
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.975,
-    0.475
+    0.440746906,
+    0.636399322
    ],
    "on": [
     {
      "ray": [
-      "K",
-      "C"
+      "O",
+      "E"
      ]
     },
     {
-     "ray": [
-      "D",
-      "E"
-     ]
+     "seg": "CD"
     }
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.4,
-    0.15
+    0.185687657,
+    0.319191596
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.833604048,
+    0.636399322
    ]
   },
   "d1": {
@@ -68,53 +83,61 @@
    "seg": "BC"
   },
   "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
    "seg": "AC"
   },
   "E": {
    "pt": "E",
    "at": [
-    0.625,
-    0.475
+    0.46141659,
+    0.588818163
    ]
   },
-  "d4": {
-   "seg": "DE"
-  },
-  "K": {
-   "pt": "K",
+  "O": {
+   "pt": "O",
    "at": [
-    0.6,
-    1.45
+    0.5096458525,
+    0.477795459
    ]
-  },
-  "d5": {
-   "seg": "CK"
   },
   "d6": {
-   "seg": "FK"
+   "seg": "EO"
   },
   "d7": {
-   "seg": "DF"
+   "seg": "EX"
+  },
+  "d8": {
+   "seg": "OY"
   },
   "l1": [
    "line",
-   "ADB"
+   "AOC"
   ],
   "l2": [
    "line",
-   "AEC"
+   "EOX"
   ],
   "l3": [
    "line",
-   "FCK"
+   "AXB"
   ],
   "l4": [
    "line",
-   "DEF"
+   "YEO"
   ],
-  "d8": {
-   "seg": "CF"
-  }
+  "l5": [
+   "line",
+   "CYD"
+  ],
+  "l6": [
+   "line",
+   "YEOX"
+  ]
  },
  "traces": [
   {
@@ -125,39 +148,35 @@
      "rule": "I.29.alt",
      "inputs": [
       "given:h1",
+      "given:X",
       "given:B",
       "given:D",
-      "given:C",
-      "given:F",
+      "given:Y",
       "given:A",
       "given:C"
      ],
      "result": [
       "=",
       [
-       "a:ACF"
+       "a:ACY"
       ],
       [
-       "a:BAC"
+       "a:CAX"
       ]
      ],
-     "reason": "AC falls on the parallels AB and CF: the alternate angles BAC and ACF are equal, so that: the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE",
+     "reason": "AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal, so that: the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
        "I.15",
        "I.29.alt",
-       "I.29.ext",
        "I.29.int",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.34",
-       "I.4",
-       "ax.add",
        "ax.common",
-       "ax.doubles",
        "c.I11",
        "c.I12",
        "c.I23",

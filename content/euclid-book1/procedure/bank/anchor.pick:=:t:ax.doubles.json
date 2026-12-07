@@ -4,16 +4,17 @@
  "item": null,
  "anchor_of": "ax.doubles",
  "written_anchor": "pick:=:t:ax.doubles",
- "taken_from": "parallelograms_two_sides_and_angle",
+ "taken_from": "vertex_twice_as_far_triangle_double",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "t:ABD"
+    "t:BCD"
    ],
    [
-    "t:EFH"
+    "t:BDE",
+    "t:CDE"
    ]
   ]
  },
@@ -30,26 +31,29 @@
      "result": [
       "=",
       [
-       "t:ABD",
-       "t:ABD"
+       "t:BCD",
+       "t:BCD"
       ],
       [
-       "t:EFH",
-       "t:EFH"
+       "t:BDE",
+       "t:BDE",
+       "t:CDE",
+       "t:CDE"
       ]
      ],
-     "reason": "doubles of equals: twice the triangle ABD equals twice the triangle EFH",
+     "reason": "doubles of equals are equal: twice DBC is twice DBE with twice DEC",
      "pick": {
       "goal": "=:t",
       "menu": [
-       "I.34",
        "I.37",
-       "I.4",
+       "I.38",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
        "ax.subst",
-       "ax.trans"
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
       ]
      }
     }

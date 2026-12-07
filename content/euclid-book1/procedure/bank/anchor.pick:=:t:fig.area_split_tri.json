@@ -4,64 +4,70 @@
  "item": null,
  "anchor_of": "fig.area_split_tri",
  "written_anchor": "pick:=:t:fig.area_split_tri",
- "taken_from": "equiangular_is_equilateral",
+ "taken_from": "trapezium_diagonal_triangles",
  "params": {},
  "givens": {
-  "C": {
-   "pt": "C",
-   "at": [
-    0.75,
-    0.3
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.5,
-    0.85
+    0.27625,
+    0.31625
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.1,
-    0.15
+    0.77625,
+    0.31625
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.399743480073,
-    0.674551090127
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AC"
-     ],
-     [
-      "s:BD"
-     ]
-    ]
+    0.32625,
+    0.66625
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.495,
+    0.535
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AD"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.62625,
+    0.66625
+   ]
   },
   "d3": {
    "seg": "AC"
   },
   "d4": {
-   "seg": "CD"
+   "seg": "BD"
   },
   "l1": [
    "line",
-   "ADB"
-  ]
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ],
+  "d5": {
+   "seg": "BC"
+  },
+  "d6": {
+   "seg": "CD"
+  }
  },
  "traces": [
   {
@@ -71,26 +77,26 @@
      "id": "s1",
      "rule": "fig.area_split_tri",
      "inputs": [
-      "given:C",
       "given:A",
       "given:B",
-      "given:D"
+      "given:D",
+      "given:O"
      ],
      "result": [
       "=",
       [
-       "t:ABC"
+       "t:ABD"
       ],
       [
-       "t:ACD",
-       "t:BCD"
+       "t:ABO",
+       "t:ADO"
       ]
      ],
-     "reason": "D is on AB: the triangle ABC is made up of CAD and CDB",
+     "reason": "O is on BD: the triangle ABD is made up of ABO and AOD",
      "pick": {
       "goal": "=:t",
       "menu": [
-       "I.4",
+       "I.37",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",

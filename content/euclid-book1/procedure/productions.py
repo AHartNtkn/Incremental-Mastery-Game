@@ -4209,30 +4209,6 @@ reg("def.III.8", "infer", arity=None, run=_angle_in)
 reg("def.III.11", "infer", arity=3, run=_similar)
 
 
-def _sq_greater(v):
-    """The greater straight line has the greater square, and the greater
-    square stands on the greater straight line: the inequality counterpart of
-    lem.sq_of_equal and lem.equal_squares. Book I proves it inline: on the
-    greater AB cut off AE equal to the less CD (I.3) and describe on AB and AE,
-    at A and on one side, the squares ABGF and AEKH (I.46); AH falls on AF and
-    the square on AE lies within the square on AB, so it is the less, the
-    whole being greater than its part (Axiom 8). Conversely, a greater square
-    stands neither on an equal line (lem.sq_of_equal: the squares would be
-    equal) nor on a less one (the first part: its square would be the less),
-    so on the greater. Input one inequality of two straight lines, or of the
-    squares on them; result the other."""
-    f = one_fact(v[0])
-    assert f is not None and f[0] == ">" and len(f[1]) == 1 and len(f[2]) == 1, "not one thing greater than another"
-    x, y = f[1][0], f[2][0]
-    if x.startswith("s:") and y.startswith("s:"):
-        return gt(["S:" + letters(x)], ["S:" + letters(y)])
-    assert x.startswith("S:") and y.startswith("S:"), "not two straight lines nor the squares on them"
-    return gt(["s:" + letters(x)], ["s:" + letters(y)])
-
-
-reg("lem.sq_greater", "infer", arity=1, run=_sq_greater)
-
-
 def arc_term(cn, b, x, c):
     """The arc of the circle cn from b to c through x, as a magnitude term."""
     return "u:" + cn + seg_name(b, x, c)
@@ -4606,7 +4582,6 @@ DECL = {
                   {"farther", ">:s"}),
     "def.III.6": ([[OB + ":circle"] + _P3 + ["fact:on"] * k for k in range(4)], {"segment"}),
     "def.III.8": ([["fact:segment"] + _P4 + ["fact:on"] * k for k in range(2)], {"angle_in"}),
-    "lem.sq_greater": ([["fact:>:s|>:S"]], {">:s", ">:S"}),
     "def.III.10": ([[OB + ":circle", PT] + _P3 + ["fact:on"] * k for k in range(4)], {"sector"}),
     "def.III.1.arc": ([[OB + ":circle", PT, OB + ":circle", PT, "fact:=:a|>:a"] + _P6,
                        [OB + ":circle", PT, OB + ":circle", PT, "fact:=:c", "fact:=:a|>:a"] + _P6], {"=:u", ">:u"}),

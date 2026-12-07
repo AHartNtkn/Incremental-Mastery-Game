@@ -114,8 +114,8 @@ chooses its binding: which triangles, which angle, which line it is applied to, 
 of its statement it brings about. Its pick unit (note 149) tests that it is the card for a statement
 already known to be needed; it does not test choosing, before that statement is in hand, the instance
 a later step will need, and that is the step a learner holding every rule and every pick still lacks
-in a rider (the "deciding how they fit" of the project lead's card). So it is keyed the same way, by
-the step and what it is for, and a proposition-level step whose result no later proposition-level
+in a rider (the "deciding how they fit" of the project lead's card). So it is a where-to-apply unit too,
+keyed as the key paragraph below says, and a proposition-level step whose result no later proposition-level
 step reaches (the one that concludes the goal) has none: its instance is the goal's, which its pick
 tests. A restatement (definition, axiom, reading, recognition) chooses nothing of its own: its
 instance is fixed by the statement it is wanted for, and its pick tests that.
@@ -126,8 +126,7 @@ operation is a separate step"). A choice that a method determines is still a cho
 atoms are posed with their inputs given, so what fixes the inputs (the next column, the digit pair, the
 place the product is written) is exactly what a learner holding every atom still lacks, and it is where
 the familiar errors are made with every fact right. Its feature is the method's rule. A subject's trace
-records the choice wherever it is made, and its unit is keyed the same way, by the operation and the
-step it is for; what counts as base and as proposition-level is each subject's own declaration of its
+records the choice wherever it is made, and its unit is keyed as the key paragraph below says; what counts as base and as proposition-level is each subject's own declaration of its
 productions (Book I: `productions.PURPOSEFUL`).
 
 This is computed, never typed. Book I's `tools/purposes.py` runs as each worked solution is written,

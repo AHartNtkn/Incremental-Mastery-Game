@@ -1,0 +1,183 @@
+{
+ "id": "anchor.aux:I.32.ext",
+ "family": "anchor.aux:I.32.ext",
+ "item": null,
+ "anchor_of": "I.32.ext",
+ "written_anchor": "aux:I.32.ext",
+ "taken_from": "isosceles_double_angle_circles_equal",
+ "params": {},
+ "givens": {
+  "D": {
+   "pt": "D",
+   "at": [
+    0.602715692,
+    0.825020514
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24149334,
+    0.450963818
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.557988565,
+    0.506770465
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.753593371,
+    0.54126087
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:ADC",
+    "a:CAD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:CBD"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "d5": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ]
+  },
+  "l2": [
+   "line",
+   "AGC"
+  ],
+  "l3": [
+   "line",
+   "AGCB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.32.ext",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADC",
+       "a:CAD"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "AC of the triangle DAC is produced to B: the exterior angle DCB equals the angles CAD, CDA, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
+     "aux": {
+      "for": "I.6",
+      "at": "s175"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADB"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "so the angle BDA equals the angle DCB"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h2",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:CBD"
+      ]
+     ],
+     "reason": "which equals the angle DCB: the angles CBD and BCD are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "I.6",
+     "inputs": [
+      "step:s3",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "the angles at B and C of the triangle DBC are equal: DC equals DB, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects"
+    }
+   ]
+  }
+ ]
+}

@@ -4,38 +4,108 @@
  "item": null,
  "anchor_of": "ax.common",
  "written_anchor": "pick:=:a:ax.common",
- "taken_from": "angle_exceeds_the_others_obtuse",
+ "taken_from": "four_centres_circles_equal",
  "params": {},
  "givens": {
+  "E": {
+   "pt": "E",
+   "at": [
+    0.756969748,
+    0.775050086
+   ]
+  },
+  "I": {
+   "pt": "I",
+   "at": [
+    0.475975829,
+    0.494056167
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.193154176,
+    0.569838
+   ]
+  },
   "B": {
    "pt": "B",
    "at": [
-    0.894859434,
-    0.462782089
+    0.372455919,
+    0.390536257
    ]
   },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.402455558,
-    0.375958
-   ]
+  "d1": {
+   "seg": "BE"
   },
   "C": {
    "pt": "C",
    "at": [
-    0.202685008,
-    0.661259911
+    0.667898245,
+    0.44263071
    ]
   },
-  "d1": {
-   "seg": "AB"
-  },
   "d2": {
-   "seg": "BC"
+   "seg": "CF"
   },
   "d3": {
+   "seg": "EF"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.594455082,
+    0.168537094
+   ]
+  },
+  "d4": {
+   "seg": "DF"
+  },
+  "d5": {
+   "seg": "DE"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.418536168,
+    0.651870337
+   ]
+  },
+  "l1": [
+   "line",
+   "AID"
+  ],
+  "l2": [
+   "line",
+   "BIE"
+  ],
+  "l3": [
+   "line",
+   "CIF"
+  ],
+  "l4": [
+   "line",
+   "FAE"
+  ],
+  "l5": [
+   "line",
+   "FBD"
+  ],
+  "l6": [
+   "line",
+   "DCE"
+  ],
+  "d6": {
+   "seg": "AB"
+  },
+  "d7": {
+   "seg": "BC"
+  },
+  "d8": {
    "seg": "AC"
+  },
+  "d9": {
+   "seg": "AD"
   }
  },
  "traces": [
@@ -46,32 +116,46 @@
      "id": "s1",
      "rule": "ax.common",
      "inputs": [
-      "given:B",
-      "given:A",
-      "given:C"
+      "given:E",
+      "given:I",
+      "given:F"
      ],
      "result": [
       "=",
       [
-       "a:BAC"
+       "a:EIF"
       ],
       [
-       "a:BAC"
+       "a:EIF"
       ]
      ],
-     "reason": "the angle BAC equals itself",
+     "reason": "the angle EIF equals itself",
      "pick": {
       "goal": "=:a",
       "menu": [
+       "I.13",
+       "I.15",
        "I.32.cor1",
+       "I.32.ext",
        "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
        "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
        "c.I11",
        "c.I12",
        "c.I23",
        "c.I42",
        "c.I44",
-       "c.I9"
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
      }
     }

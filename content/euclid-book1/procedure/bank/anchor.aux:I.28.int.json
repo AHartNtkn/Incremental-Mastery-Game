@@ -1,0 +1,196 @@
+{
+ "id": "anchor.aux:I.28.int",
+ "family": "anchor.aux:I.28.int",
+ "item": null,
+ "anchor_of": "I.28.int",
+ "written_anchor": "aux:I.28.int",
+ "taken_from": "isosceles_double_angle_circles_equal",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "R",
+    "R"
+   ],
+   [
+    "a:BGP",
+    "a:GBQ"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.753593371,
+    0.54126087
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.8159870995,
+    0.1874084515
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AG"
+     ],
+     [
+      "s:CG"
+     ]
+    ]
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.462134681,
+    0.125014723
+   ]
+  },
+  "h2": [
+   "par",
+   "BQ",
+   "CH"
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.557988565,
+    0.506770465
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.59247897,
+    0.311165659
+   ],
+   "on": [
+    {
+     "seg": "CT"
+    },
+    {
+     "seg": "BP"
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24149334,
+    0.450963818
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "d3": {
+   "seg": "GP"
+  },
+  "d4": {
+   "seg": "PQ"
+  },
+  "d5": {
+   "seg": "BQ"
+  },
+  "d6": {
+   "seg": "BP"
+  },
+  "T": {
+   "pt": "T",
+   "at": [
+    0.65157915775,
+    -0.02400816275
+   ]
+  },
+  "d7": {
+   "seg": "CT"
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ],
+  "l2": [
+   "line",
+   "AGC"
+  ],
+  "l3": [
+   "line",
+   "AGCB"
+  ],
+  "l4": [
+   "line",
+   "BHP"
+  ],
+  "l5": [
+   "line",
+   "CHT"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.28.int",
+     "inputs": [
+      "given:h1",
+      "given:B",
+      "given:Q",
+      "given:G",
+      "given:P",
+      "given:B",
+      "given:G"
+     ],
+     "result": [
+      "par",
+      "BQ",
+      "GP"
+     ],
+     "reason": "BG falls on BQ and GP making the interior angles on one side two right angles: BQ is parallel to GP, so that: CH and GP are both parallel to BQ, so they are parallel to one another",
+     "aux": {
+      "for": "I.30",
+      "at": "s75"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.30",
+     "inputs": [
+      "given:h2",
+      "step:s1",
+      "given:B",
+      "given:Q",
+      "given:C",
+      "given:H",
+      "given:G",
+      "given:P"
+     ],
+     "result": [
+      "par",
+      "CH",
+      "GP"
+     ],
+     "reason": "CH and GP are both parallel to BQ, so they are parallel to one another, so that: CH is parallel to GP and BP falls on them: the exterior angle BHC equals the interior opposite angle HPG"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "anchor.aux:I.13",
+ "family": "anchor.aux:I.13",
+ "item": null,
+ "anchor_of": "I.13",
+ "written_anchor": "aux:I.13",
+ "taken_from": "equal_chords_equally_distant",
+ "params": {},
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.362074331,
+    0.522986893
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.297895275138,
+    0.410376730706
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.202326586,
+    0.464843469
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.393463965,
+    0.355909992
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:AEO"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d3": {
+   "seg": "EO"
+  },
+  "d4": {
+   "seg": "AO"
+  },
+  "d5": {
+   "seg": "BO"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:O",
+      "given:E",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles, so that: the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB",
+     "aux": {
+      "for": "I.47",
+      "at": "s14"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BEO"
+      ]
+     ],
+     "reason": "the angle AEO is a right angle"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle BEO is a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "I.47",
+     "inputs": [
+      "step:s3",
+      "given:B",
+      "given:E",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BE",
+       "S:EO"
+      ],
+      [
+       "S:BO"
+      ]
+     ],
+     "reason": "the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB, so that: equal squares stand on equal straight lines: AE equals EB"
+    }
+   ]
+  }
+ ]
+}

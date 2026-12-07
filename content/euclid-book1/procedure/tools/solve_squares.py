@@ -103,7 +103,7 @@ def obtuse_from_greater_square(params):
                out=P.sq("A", "D"))
     w = t.step("ax.trans_unequal", [t.g("h1"), q],
                "the square on BC is greater than the squares on AB, AC, which together equal the square on CD: so it is greater than the square on CD")
-    w = t.step("lem.sq_greater", [w], "the greater square stands on the greater straight line: BC is greater than CD")
+    w = greater_line(t, w, "BC is neither equal to CD nor less than it: BC is greater than CD")
     cA = t.step("ax.common", [A, C], "AC is common to the triangles BAC and DAC")
     a = t.step("I.25", [eD, cA, w],
                "the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC")
@@ -471,5 +471,5 @@ def square_diagonal_less_than_rectangle(params):
     q = t.step("ax.subst", [q, d], "so the square on BD is the square on EX with four times the square on GE",
                result=eq([P.sq("B", "D")], [P.sq("E", "X")] + [P.sq("E", "G")] * 4))
     w = t.step("ax.whole_part_sum", [q], "the whole is greater than its part: the square on BD is greater than the square on EX")
-    t.step("lem.sq_greater", [pick(w, gt([P.sq("B", "D")], [P.sq("E", "X")]))], "the greater square stands on the greater straight line: the diagonal BD of the rectangle is greater than the diagonal EX of the square")
+    greater_line(t, pick(w, gt([P.sq("B", "D")], [P.sq("E", "X")])), "BD is neither equal to EX nor less than it: the diagonal BD of the rectangle is greater than the diagonal EX of the square")
     return g, [("ii9_at_E", t)]

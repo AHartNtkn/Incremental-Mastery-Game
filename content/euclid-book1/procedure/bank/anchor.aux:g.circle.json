@@ -1,0 +1,172 @@
+{
+ "id": "anchor.aux:g.circle",
+ "family": "anchor.aux:g.circle",
+ "item": null,
+ "anchor_of": "g.circle",
+ "written_anchor": "aux:g.circle",
+ "taken_from": "chord_equal_to_line",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.774221517,
+    0.61105859
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.424221517315,
+    0.61105859
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:BE"
+     ],
+     [
+      "s:XY"
+     ]
+    ]
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.274221517,
+    0.61105859
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.524221517,
+    0.61105859
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "l1": [
+   "line",
+   "AOB"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "l3": [
+   "line",
+   "AEOB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.circle",
+     "inputs": [
+      "given:B",
+      "given:E"
+     ],
+     "result": {
+      "circle": [
+       "B",
+       "E"
+      ]
+     },
+     "reason": "with centre B and distance BE describe a circle, so that: F is on the circle with centre B through E, so BF equals BE",
+     "aux": {
+      "for": "def.circle",
+      "at": "s5"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "given:o1",
+      "given:B",
+      "given:E",
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.529221517,
+       0.361108595
+      ],
+      "on": [
+       {
+        "circle": [
+         "B",
+         "E"
+        ]
+       },
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       }
+      ]
+     },
+     "reason": "mark F where the two circles meet, so that: F is on the circle with centre B through E, so BF equals BE",
+     "free": "either meeting of the circles: the same argument"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "BF"
+     },
+     "reason": "join BF, so that: F is on the circle with centre B through E, so BF equals BE"
+    },
+    {
+     "id": "s4",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "given:E",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BE"
+      ],
+      [
+       "s:BF"
+      ]
+     ],
+     "reason": "F is on the circle with centre B through E, so BF equals BE"
+    }
+   ]
+  }
+ ]
+}
