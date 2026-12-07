@@ -25,7 +25,12 @@
       1,
       3
      ],
-     "reason": "write the first number, 31,562, in the place-value chart, one digit per place"
+     "reason": "write the first number, 31,562, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -70,7 +75,12 @@
       5,
       4
      ],
-     "reason": "write the second number, 45,903, in the place-value chart, one digit per place"
+     "reason": "write the second number, 45,903, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -110,10 +120,18 @@
       "step:s3"
      ],
      "result": 10,
-     "reason": "5,000 is 10 times 500: each place is ten times the one to its right",
+     "reason": "5,000 is 500 with its digits moved 1 place left: 10 times",
      "aux": [
       {
-       "op": "pv.place_ratio"
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
       }
      ]
     },

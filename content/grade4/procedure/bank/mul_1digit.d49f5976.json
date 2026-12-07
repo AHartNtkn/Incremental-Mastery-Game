@@ -22,7 +22,13 @@
       5,
       4
      ],
-     "reason": "write the first factor, 4,560, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 4,560, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -35,7 +41,7 @@
      "reason": "the thousands digit of the first factor times the ones digit of the second factor: 4 × 7 = 28",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -56,13 +62,7 @@
       "place:3"
      ],
      "result": 28000,
-     "reason": "4 thousands × 7 = 28 thousands, which is 28,000",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "4 thousands × 7 = 28 thousands, which is 28,000"
     },
     {
      "id": "s4",
@@ -75,7 +75,7 @@
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 5 × 7 = 35",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -96,13 +96,7 @@
       "place:2"
      ],
      "result": 3500,
-     "reason": "5 hundreds × 7 = 35 hundreds, which is 3,500",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 hundreds × 7 = 35 hundreds, which is 3,500"
     },
     {
      "id": "s6",
@@ -115,7 +109,7 @@
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 6 × 7 = 42",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -136,13 +130,7 @@
       "place:1"
      ],
      "result": 420,
-     "reason": "6 tens × 7 = 42 tens, which is 420",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "6 tens × 7 = 42 tens, which is 420"
     },
     {
      "id": "s8",
@@ -198,8 +186,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -215,7 +203,7 @@
      "reason": "2 and only 0s in the tens: bring the 2 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -231,7 +219,7 @@
      "reason": "add the hundreds digits: 5 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -249,13 +237,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s15",
@@ -271,7 +253,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -289,13 +271,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s17",
@@ -310,7 +286,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -325,7 +301,7 @@
      "reason": "the 1 ten of 11 goes to the ten-thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -341,7 +317,7 @@
      "reason": "and the 1 carried into the ten-thousands: 2 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -359,13 +335,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s21",

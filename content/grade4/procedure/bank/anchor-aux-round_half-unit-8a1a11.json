@@ -1,0 +1,54 @@
+{
+ "id": "anchor-aux-round_half-unit-8a1a11",
+ "family": "step:aux:round_half:unit",
+ "numbers": "sampled (the work of round_test.4a3f8387 before step s9)",
+ "params": {
+  "inputs": [
+   "given:unit"
+  ],
+  "rule": "pv.half_unit"
+ },
+ "givens": {
+  "n": 32974,
+  "unit": 10,
+  "target": 32970,
+  "s1": [
+   4,
+   7,
+   9,
+   2,
+   3
+  ],
+  "s2": 1,
+  "s3": 0,
+  "s4": 7,
+  "s5": 9,
+  "s6": 2,
+  "s7": 3,
+  "s8": 32970
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 5,
+     "reason": "half of 10 is 5",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_half:unit"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-pv.half_unit-ce182d",
+ "family": "step:aux:pv.half_unit",
+ "numbers": "sampled (the work of round_cards.99f4ada2 before step s1)",
+ "params": {
+  "inputs": [
+   "given:unit"
+  ],
+  "rule": "pv.half_unit"
+ },
+ "givens": {
+  "cards": [
+   9,
+   6,
+   7,
+   2
+  ],
+  "target": 9700,
+  "unit": 100,
+  "want": "any"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.half_unit"
+}

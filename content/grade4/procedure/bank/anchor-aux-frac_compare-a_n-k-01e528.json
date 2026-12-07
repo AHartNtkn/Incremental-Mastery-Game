@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-frac_compare-a_n-k-01e528",
+ "family": "step:aux:frac_compare:a_n,k",
+ "numbers": "sampled (the work of equiv_test.ab90d4f6 before step s4)",
+ "params": {
+  "inputs": [
+   "given:a_n",
+   "given:s3"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a_n": 2,
+  "a_d": 3,
+  "c_n": 6,
+  "c_d": 8,
+  "stated": "=",
+  "s1": "scale one fraction",
+  "s2": "scale the first",
+  "s3": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:s3"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 2 × 3",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:a_n,k"
+}

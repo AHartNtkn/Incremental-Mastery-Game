@@ -50,7 +50,7 @@
      "reason": "add the ones digits: 3 + 9",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -68,13 +68,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s5",
@@ -89,7 +83,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -104,7 +98,7 @@
      "reason": "the 1 ten of 12 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -120,7 +114,7 @@
      "reason": "add the tens digits: 1 + 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -136,7 +130,7 @@
      "reason": "and the 1 carried into the tens: 3 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -154,13 +148,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s10",
@@ -176,7 +164,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -194,13 +182,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s12",
@@ -215,7 +197,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -230,7 +212,7 @@
      "reason": "the 1 ten of 12 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -246,7 +228,7 @@
      "reason": "add the thousands digits: 8 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -262,7 +244,7 @@
      "reason": "and the 1 carried into the thousands: 12 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -280,13 +262,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s17",
@@ -301,7 +277,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -316,7 +292,7 @@
      "reason": "the 1 ten of 13 goes to the ten-thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -332,7 +308,7 @@
      "reason": "and the 1 carried into the ten-thousands: 6 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -350,13 +326,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s21",

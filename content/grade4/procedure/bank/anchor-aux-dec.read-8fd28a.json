@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-dec.read-8fd28a",
+ "family": "step:aux:dec.read",
+ "numbers": "sampled (the work of dec_between.21c29510 before step s2)",
+ "params": {
+  "inputs": [
+   "given:y"
+  ],
+  "rule": "dec.read"
+ },
+ "givens": {
+  "x": "0.47",
+  "y": "0.62",
+  "s1": [
+   47,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      62,
+      100
+     ],
+     "reason": "0.62: 62 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:dec.read"
+}

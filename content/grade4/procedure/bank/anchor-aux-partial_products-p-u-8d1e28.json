@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-partial_products-p-u-8d1e28",
+ "family": "step:aux:partial_products:p,u",
+ "numbers": "sampled (the work of mul_2by2.27ec21c7 before step s7)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:s6"
+  ],
+  "rule": "pv.times_pow10"
+ },
+ "givens": {
+  "a": 75,
+  "b": 19,
+  "s1": [
+   5,
+   7
+  ],
+  "s2": [
+   9,
+   1
+  ],
+  "s3": 7,
+  "s4": 70,
+  "s5": 10,
+  "s6": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:s3",
+      "given:s6"
+     ],
+     "result": 700,
+     "reason": "7 hundreds: 70 × 10 = 700",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:p,u"
+}

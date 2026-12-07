@@ -30,7 +30,12 @@
       1,
       36
      ],
-     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area"
+     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area",
+     "aux": [
+      {
+       "op": "fac.one"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -100,7 +105,13 @@
       "step:s5#2"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 13 + 4"
+     "reason": "add the next of the sides: 13 + 4",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -110,7 +121,13 @@
       "step:s5#3"
      ],
      "result": 26,
-     "reason": "add the next of the sides: 17 + 9"
+     "reason": "add the next of the sides: 17 + 9",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -189,7 +206,7 @@
      "reason": "add the ones digits: 1 + 6",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -205,7 +222,7 @@
      "reason": "and the next ones digit: 7 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -221,7 +238,7 @@
      "reason": "and the next ones digit: 8 + 6",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -239,13 +256,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s18",
@@ -260,7 +271,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -275,7 +286,7 @@
      "reason": "the 1 ten of 14 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -291,7 +302,7 @@
      "reason": "add the tens digits: 3 + 3",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -307,7 +318,7 @@
      "reason": "and the 1 carried into the tens: 6 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -325,13 +336,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s23",
@@ -411,7 +416,12 @@
       1,
       36
      ],
-     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area"
+     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area",
+     "aux": [
+      {
+       "op": "fac.one"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -560,20 +570,7 @@
       "step:s9#0"
      ],
      "result": 2,
-     "reason": "add the length and the same again: 1 + 1",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s9#0",
-         "step:s9#0"
-        ],
-        "out": "step:s10",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "add the length and the same again: 1 + 1"
     },
     {
      "id": "s11",
@@ -608,13 +605,7 @@
       "step:s11#0"
      ],
      "result": 12,
-     "reason": "add the ones digits: 6 + 6",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 6 + 6"
     },
     {
      "id": "s13",
@@ -629,13 +620,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s14",
@@ -650,7 +635,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -665,7 +650,7 @@
      "reason": "the 1 ten of 12 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -681,7 +666,7 @@
      "reason": "add the tens digits: 3 + 3",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -697,7 +682,7 @@
      "reason": "and the 1 carried into the tens: 6 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -715,13 +700,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s19",
@@ -824,7 +803,12 @@
       1,
       36
      ],
-     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area"
+     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area",
+     "aux": [
+      {
+       "op": "fac.one"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -909,20 +893,7 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s6",
-         "step:s6"
-        ],
-        "out": "step:s12",
-        "span": 6
-       }
-      }
-     ]
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -932,13 +903,7 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 3 + 3"
     },
     {
      "id": "s9",
@@ -953,13 +918,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s10",
@@ -975,7 +934,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -993,13 +952,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s12",
@@ -1048,20 +1001,7 @@
       "step:s13#0"
      ],
      "result": 37,
-     "reason": "add the width and the length: 36 + 1",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s13#0",
-         "step:s13#1"
-        ],
-        "out": "step:s14",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "add the width and the length: 36 + 1"
     },
     {
      "id": "s15",
@@ -1073,20 +1013,7 @@
       7,
       3
      ],
-     "reason": "write a length and a width, 37, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s14",
-         "step:s14"
-        ],
-        "out": "step:s23",
-        "span": 9
-       }
-      }
-     ]
+     "reason": "write a length and a width, 37, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",
@@ -1096,13 +1023,7 @@
       "step:s15#0"
      ],
      "result": 14,
-     "reason": "add the ones digits: 7 + 7",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 7 + 7"
     },
     {
      "id": "s17",
@@ -1117,13 +1038,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s18",
@@ -1138,7 +1053,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -1153,7 +1068,7 @@
      "reason": "the 1 ten of 14 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -1169,7 +1084,7 @@
      "reason": "add the tens digits: 3 + 3",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1185,7 +1100,7 @@
      "reason": "and the 1 carried into the tens: 6 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -1203,13 +1118,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s23",
@@ -1289,7 +1198,12 @@
       6,
       6
      ],
-     "reason": "6 × 6 = 36 is a times fact"
+     "reason": "6 × 6 = 36 is a times fact",
+     "aux": [
+      {
+       "op": "fac.recall_pair"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -1359,7 +1273,13 @@
       "step:s5#2"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 13 + 4"
+     "reason": "add the next of the sides: 13 + 4",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -1369,7 +1289,13 @@
       "step:s5#3"
      ],
      "result": 26,
-     "reason": "add the next of the sides: 17 + 9"
+     "reason": "add the next of the sides: 17 + 9",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -1393,12 +1319,7 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides",
-     "aux": [
-      {
-       "op": "geo.side_count"
-      }
-     ]
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s11",
@@ -1427,20 +1348,7 @@
       "step:s11#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s11#1",
-         "step:s11#2"
-        ],
-        "out": "step:s12",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the sides by the side: 4 × 6"
     },
     {
      "id": "s13",
@@ -1501,7 +1409,12 @@
       6,
       6
      ],
-     "reason": "6 × 6 = 36 is a times fact"
+     "reason": "6 × 6 = 36 is a times fact",
+     "aux": [
+      {
+       "op": "fac.recall_pair"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -1644,12 +1557,7 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides",
-     "aux": [
-      {
-       "op": "geo.side_count"
-      }
-     ]
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s11",
@@ -1678,20 +1586,7 @@
       "step:s11#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s11#1",
-         "step:s11#2"
-        ],
-        "out": "step:s12",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the sides by the side: 4 × 6"
     },
     {
      "id": "s13",
@@ -1752,7 +1647,12 @@
       6,
       6
      ],
-     "reason": "6 × 6 = 36 is a times fact"
+     "reason": "6 × 6 = 36 is a times fact",
+     "aux": [
+      {
+       "op": "fac.recall_pair"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -1837,20 +1737,7 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s6",
-         "step:s6"
-        ],
-        "out": "step:s12",
-        "span": 6
-       }
-      }
-     ]
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -1860,13 +1747,7 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 3 + 3"
     },
     {
      "id": "s9",
@@ -1881,13 +1762,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s10",
@@ -1903,7 +1778,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1921,13 +1796,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s12",
@@ -1970,12 +1839,7 @@
       "step:s13"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides",
-     "aux": [
-      {
-       "op": "geo.side_count"
-      }
-     ]
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s15",
@@ -2004,20 +1868,7 @@
       "step:s15#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s15#1",
-         "step:s15#2"
-        ],
-        "out": "step:s16",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the sides by the side: 4 × 6"
     },
     {
      "id": "s17",
@@ -2075,7 +1926,12 @@
       "given:A"
      ],
      "result": 2,
-     "reason": "try 2 as a side"
+     "reason": "try 2 as a side",
+     "aux": [
+      {
+       "op": "fac.pick_side"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -2087,7 +1943,13 @@
       6,
       3
      ],
-     "reason": "write the area, 36, in the place-value chart, one digit per place"
+     "reason": "write the area, 36, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -2106,7 +1968,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2125,7 +1987,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2141,7 +2003,7 @@
      "reason": "1 × 2 is 2 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2165,7 +2027,7 @@
      "reason": "take the tens used from the tens there are: 3 − 2",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2189,7 +2051,7 @@
      "reason": "1 ten left and 6 ones make 16 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -2211,7 +2073,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2230,7 +2092,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2246,7 +2108,7 @@
      "reason": "8 × 2 = 16 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2270,7 +2132,7 @@
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2326,12 +2188,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s16",
@@ -2404,7 +2261,13 @@
       "step:s18#2"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 13 + 4"
+     "reason": "add the next of the sides: 13 + 4",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -2414,7 +2277,13 @@
       "step:s18#3"
      ],
      "result": 26,
-     "reason": "add the next of the sides: 17 + 9"
+     "reason": "add the next of the sides: 17 + 9",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -2493,7 +2362,7 @@
      "reason": "add the ones digits: 2 + 8",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2509,7 +2378,7 @@
      "reason": "and the next ones digit: 10 + 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2525,7 +2394,7 @@
      "reason": "and the next ones digit: 12 + 8",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2543,13 +2412,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s31",
@@ -2564,7 +2427,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -2579,7 +2442,7 @@
      "reason": "the 2 tens of 20 go to the tens as 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -2595,7 +2458,7 @@
      "reason": "add the tens digits: 1 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2611,7 +2474,7 @@
      "reason": "and the 2 carried into the tens: 2 + 2",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -2629,13 +2492,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s36",
@@ -2712,7 +2569,12 @@
       "given:A"
      ],
      "result": 2,
-     "reason": "try 2 as a side"
+     "reason": "try 2 as a side",
+     "aux": [
+      {
+       "op": "fac.pick_side"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -2724,7 +2586,13 @@
       6,
       3
      ],
-     "reason": "write the area, 36, in the place-value chart, one digit per place"
+     "reason": "write the area, 36, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -2743,7 +2611,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2762,7 +2630,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2778,7 +2646,7 @@
      "reason": "1 × 2 is 2 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2802,7 +2670,7 @@
      "reason": "take the tens used from the tens there are: 3 − 2",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2826,7 +2694,7 @@
      "reason": "1 ten left and 6 ones make 16 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -2848,7 +2716,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2867,7 +2735,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2883,7 +2751,7 @@
      "reason": "8 × 2 = 16 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2907,7 +2775,7 @@
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2963,12 +2831,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s16",
@@ -3120,20 +2983,7 @@
       "step:s22#0"
      ],
      "result": 4,
-     "reason": "add the length and the same again: 2 + 2",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s22#0",
-         "step:s22#0"
-        ],
-        "out": "step:s23",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "add the length and the same again: 2 + 2"
     },
     {
      "id": "s24",
@@ -3168,13 +3018,7 @@
       "step:s24#0"
      ],
      "result": 16,
-     "reason": "add the ones digits: 8 + 8",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 8 + 8"
     },
     {
      "id": "s26",
@@ -3189,13 +3033,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s27",
@@ -3210,7 +3048,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -3225,7 +3063,7 @@
      "reason": "the 1 ten of 16 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -3241,7 +3079,7 @@
      "reason": "add the tens digits: 1 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3257,7 +3095,7 @@
      "reason": "and the 1 carried into the tens: 2 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -3275,13 +3113,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s32",
@@ -3381,7 +3213,12 @@
       "given:A"
      ],
      "result": 2,
-     "reason": "try 2 as a side"
+     "reason": "try 2 as a side",
+     "aux": [
+      {
+       "op": "fac.pick_side"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -3393,7 +3230,13 @@
       6,
       3
      ],
-     "reason": "write the area, 36, in the place-value chart, one digit per place"
+     "reason": "write the area, 36, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -3412,7 +3255,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3431,7 +3274,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3447,7 +3290,7 @@
      "reason": "1 × 2 is 2 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3471,7 +3314,7 @@
      "reason": "take the tens used from the tens there are: 3 − 2",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3495,7 +3338,7 @@
      "reason": "1 ten left and 6 ones make 16 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -3517,7 +3360,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3536,7 +3379,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3552,7 +3395,7 @@
      "reason": "8 × 2 = 16 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3576,7 +3419,7 @@
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3632,12 +3475,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s16",
@@ -3725,20 +3563,7 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s19",
-         "step:s19"
-        ],
-        "out": "step:s25",
-        "span": 6
-       }
-      }
-     ]
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -3748,13 +3573,7 @@
       "step:s20#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 3 + 3"
     },
     {
      "id": "s22",
@@ -3769,13 +3588,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s23",
@@ -3791,7 +3604,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3809,13 +3622,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s25",
@@ -3864,20 +3671,7 @@
       "step:s26#0"
      ],
      "result": 20,
-     "reason": "add the width and the length: 18 + 2",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s26#0",
-         "step:s26#1"
-        ],
-        "out": "step:s27",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "add the width and the length: 18 + 2"
     },
     {
      "id": "s28",
@@ -3889,20 +3683,7 @@
       0,
       2
      ],
-     "reason": "write a length and a width, 20, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s27",
-         "step:s27"
-        ],
-        "out": "step:s32",
-        "span": 5
-       }
-      }
-     ]
+     "reason": "write a length and a width, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s29",
@@ -3912,13 +3693,7 @@
       "step:s28#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
-      }
-     ]
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s30",
@@ -3931,7 +3706,7 @@
      "reason": "add the tens digits: 2 + 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3949,13 +3724,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s32",

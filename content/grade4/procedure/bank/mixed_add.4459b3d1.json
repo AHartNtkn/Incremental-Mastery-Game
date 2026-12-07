@@ -28,7 +28,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -41,6 +46,20 @@
      "reason": "add the first wholes and the second wholes: 3 + 2",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "mixed_add:w1,w2",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:w1",
+         "given:w2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -51,7 +70,21 @@
       "given:n2"
      ],
      "result": 7,
-     "reason": "add the first parts and the second parts: 4 + 3"
+     "reason": "add the first parts and the second parts: 4 + 3",
+     "aux": [
+      {
+       "key": "mixed_add:n1,n2",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:n1",
+         "given:n2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -70,7 +103,7 @@
      "feature": "the parts make at least one whole",
      "aux": [
       {
-       "key": "mixed_add:add.fact,p4",
+       "key": "mixed_add:d,n",
        "op": "mix.decide_keep"
       }
      ]
@@ -89,7 +122,7 @@
      ],
      "aux": [
       {
-       "key": "mixed_add:add.fact,p4",
+       "key": "mixed_add:d,n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -112,7 +145,7 @@
      "reason": "one more whole: 5 + 1",
      "aux": [
       {
-       "key": "mixed_add:add.fact",
+       "key": "mixed_add:w",
        "op": "cnt.next"
       }
      ]
@@ -177,7 +210,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -192,6 +230,12 @@
      "reason": "a whole is 6/6",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
      ]
     },
     {
@@ -205,7 +249,7 @@
      "reason": "multiply the wholes by the parts in one whole: 3 × 6",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -229,7 +273,7 @@
      "reason": "add the parts in the wholes and the extra parts: 18 + 4",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -253,7 +297,7 @@
      "reason": "multiply the wholes by the parts in one whole: 2 × 6",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -277,7 +321,7 @@
      "reason": "add the parts in the wholes and the extra parts: 12 + 3",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -338,7 +382,7 @@
      "reason": "add the ones digits: 2 + 5",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -356,13 +400,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s11",
@@ -378,7 +416,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -396,13 +434,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s13",
@@ -450,12 +482,6 @@
      "reason": "how many 6s fit in 37? 6",
      "after": [
       "step:s14"
-     ],
-     "aux": [
-      {
-       "key": "divide:p0[],p1",
-       "op": "div.qdigit"
-      }
      ]
     },
     {
@@ -469,7 +495,7 @@
      "reason": "6 groups of 6 use up 36",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -495,7 +521,7 @@
      "reason": "write what is used, 36, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:a,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -525,7 +551,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -544,7 +570,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -574,7 +600,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -593,7 +619,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

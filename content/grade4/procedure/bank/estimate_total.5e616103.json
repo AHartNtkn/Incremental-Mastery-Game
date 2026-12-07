@@ -40,7 +40,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -49,7 +55,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -67,7 +79,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -85,7 +97,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -100,7 +112,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -115,7 +127,7 @@
      "reason": "the hundreds stay 6",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -148,7 +160,13 @@
       5,
       3
      ],
-     "reason": "write the number of books, 352, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -157,7 +175,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -175,7 +199,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -193,7 +217,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[j]",
        "op": "cnt.next"
       }
      ]
@@ -208,7 +232,7 @@
      "reason": "0 in the ones",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -223,7 +247,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -256,7 +280,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -265,7 +295,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -283,7 +319,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -301,7 +337,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -316,7 +352,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -331,7 +367,7 @@
      "reason": "the hundreds stay 7",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -426,8 +462,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -443,8 +479,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -459,7 +495,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -475,7 +511,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -493,13 +529,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s31",
@@ -514,7 +544,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -529,7 +559,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -541,13 +571,7 @@
       "step:s32"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s34",
@@ -584,7 +608,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -593,7 +623,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -611,7 +647,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -629,7 +665,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -644,7 +680,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -659,7 +695,7 @@
      "reason": "the hundreds stay 6",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -692,7 +728,13 @@
       5,
       3
      ],
-     "reason": "write the number of books, 352, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -701,7 +743,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -719,7 +767,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -737,7 +785,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[j]",
        "op": "cnt.next"
       }
      ]
@@ -752,7 +800,7 @@
      "reason": "0 in the ones",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -767,7 +815,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -800,7 +848,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -809,7 +863,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -821,7 +881,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -839,7 +899,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -857,7 +917,7 @@
      "reason": "the multiple below: the hundreds stay 7",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -889,7 +949,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -902,7 +968,7 @@
      "reason": "add the multiple below and half the unit: 700 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -925,7 +991,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -935,6 +1001,10 @@
         "out": "step:s30",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -971,7 +1041,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -989,13 +1059,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s28",
@@ -1011,7 +1075,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1029,13 +1093,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s30",
@@ -1051,7 +1109,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1069,13 +1127,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s32",
@@ -1096,7 +1148,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -1177,8 +1229,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1194,8 +1246,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1210,7 +1262,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1226,7 +1278,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1244,13 +1296,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s42",
@@ -1265,7 +1311,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -1280,7 +1326,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -1292,13 +1338,7 @@
       "step:s43"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s45",
@@ -1335,7 +1375,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -1344,7 +1390,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -1362,7 +1414,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -1380,7 +1432,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -1395,7 +1447,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -1410,7 +1462,7 @@
      "reason": "the hundreds stay 6",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -1443,7 +1495,13 @@
       5,
       3
      ],
-     "reason": "write the number of books, 352, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -1452,7 +1510,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -1464,7 +1528,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -1482,7 +1546,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -1500,7 +1564,7 @@
      "reason": "the multiple below: the hundreds stay 3",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -1532,7 +1596,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -1545,7 +1615,7 @@
      "reason": "add the multiple below and half the unit: 300 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -1568,7 +1638,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -1578,6 +1648,10 @@
         "out": "step:s25",
         "span": 10
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -1614,7 +1688,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1632,13 +1706,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s21",
@@ -1654,7 +1722,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1672,13 +1740,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s23",
@@ -1694,7 +1756,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1712,13 +1774,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",
@@ -1734,7 +1790,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1752,13 +1808,7 @@
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number",
-     "aux": [
-      {
-       "key": "round_half:cmp.digits",
-       "op": "rnd.decide_down_half"
-      }
-     ]
+     "feature": "the number is at or past the halfway number"
     },
     {
      "id": "s27",
@@ -1777,7 +1827,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:p1,pv.compose",
+       "key": "round_half:low,unit",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -1801,8 +1851,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1817,8 +1867,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1833,7 +1883,7 @@
      "reason": "add the hundreds digits: 3 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1851,13 +1901,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s32",
@@ -1890,7 +1934,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -1899,7 +1949,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s35",
@@ -1917,7 +1973,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -1935,7 +1991,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -1950,7 +2006,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -1965,7 +2021,7 @@
      "reason": "the hundreds stay 7",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -2060,8 +2116,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -2077,8 +2133,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -2093,7 +2149,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2109,7 +2165,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2127,13 +2183,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s49",
@@ -2148,7 +2198,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -2163,7 +2213,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -2175,13 +2225,7 @@
       "step:s50"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s52",
@@ -2218,7 +2262,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -2227,7 +2277,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -2245,7 +2301,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -2263,7 +2319,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -2278,7 +2334,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -2293,7 +2349,7 @@
      "reason": "the hundreds stay 6",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -2326,7 +2382,13 @@
       5,
       3
      ],
-     "reason": "write the number of books, 352, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -2335,7 +2397,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -2347,7 +2415,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -2365,7 +2433,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -2383,7 +2451,7 @@
      "reason": "the multiple below: the hundreds stay 3",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -2415,7 +2483,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -2428,7 +2502,7 @@
      "reason": "add the multiple below and half the unit: 300 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -2451,7 +2525,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -2461,6 +2535,10 @@
         "out": "step:s25",
         "span": 10
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -2497,7 +2575,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2515,13 +2593,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s21",
@@ -2537,7 +2609,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2555,13 +2627,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s23",
@@ -2577,7 +2643,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2595,13 +2661,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",
@@ -2617,7 +2677,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2635,13 +2695,7 @@
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number",
-     "aux": [
-      {
-       "key": "round_half:cmp.digits",
-       "op": "rnd.decide_down_half"
-      }
-     ]
+     "feature": "the number is at or past the halfway number"
     },
     {
      "id": "s27",
@@ -2660,7 +2714,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:p1,pv.compose",
+       "key": "round_half:low,unit",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -2684,8 +2738,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -2700,8 +2754,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -2716,7 +2770,7 @@
      "reason": "add the hundreds digits: 3 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -2734,13 +2788,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s32",
@@ -2773,7 +2821,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -2782,7 +2836,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s35",
@@ -2794,7 +2854,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -2812,7 +2872,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -2830,7 +2890,7 @@
      "reason": "the multiple below: the hundreds stay 7",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -2862,7 +2922,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s40",
@@ -2875,7 +2941,7 @@
      "reason": "add the multiple below and half the unit: 700 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -2898,7 +2964,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -2908,6 +2974,10 @@
         "out": "step:s48",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -2944,7 +3014,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2962,13 +3032,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s46",
@@ -2984,7 +3048,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3002,13 +3066,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s48",
@@ -3024,7 +3082,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3042,13 +3100,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s50",
@@ -3069,7 +3121,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -3150,8 +3202,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -3167,8 +3219,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -3183,7 +3235,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3199,7 +3251,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3217,13 +3269,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s60",
@@ -3238,7 +3284,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -3253,7 +3299,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -3265,13 +3311,7 @@
       "step:s61"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s63",
@@ -3308,7 +3348,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -3317,7 +3363,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -3329,7 +3381,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -3347,7 +3399,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -3365,7 +3417,7 @@
      "reason": "the multiple below: the hundreds stay 6",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -3397,7 +3449,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -3410,7 +3468,7 @@
      "reason": "add the multiple below and half the unit: 600 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -3433,7 +3491,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -3443,6 +3501,10 @@
         "out": "step:s16",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -3479,7 +3541,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3497,13 +3559,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s14",
@@ -3519,7 +3575,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3537,13 +3593,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s16",
@@ -3559,7 +3609,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3577,13 +3627,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s18",
@@ -3604,7 +3648,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -3623,6 +3667,12 @@
      "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
      ]
     },
     {
@@ -3632,7 +3682,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -3650,7 +3706,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -3668,7 +3724,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[j]",
        "op": "cnt.next"
       }
      ]
@@ -3683,7 +3739,7 @@
      "reason": "0 in the ones",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -3698,7 +3754,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -3731,7 +3787,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -3740,7 +3802,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -3758,7 +3826,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -3776,7 +3844,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -3791,7 +3859,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -3806,7 +3874,7 @@
      "reason": "the hundreds stay 7",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -3901,8 +3969,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -3918,8 +3986,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -3934,7 +4002,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3950,7 +4018,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -3968,13 +4036,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s42",
@@ -3989,7 +4051,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -4004,7 +4066,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -4016,13 +4078,7 @@
       "step:s43"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s45",
@@ -4059,7 +4115,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -4068,7 +4130,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -4080,7 +4148,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -4098,7 +4166,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -4116,7 +4184,7 @@
      "reason": "the multiple below: the hundreds stay 6",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -4148,7 +4216,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -4161,7 +4235,7 @@
      "reason": "add the multiple below and half the unit: 600 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -4184,7 +4258,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -4194,6 +4268,10 @@
         "out": "step:s16",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -4230,7 +4308,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4248,13 +4326,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s14",
@@ -4270,7 +4342,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4288,13 +4360,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s16",
@@ -4310,7 +4376,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4328,13 +4394,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s18",
@@ -4355,7 +4415,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -4374,6 +4434,12 @@
      "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
      ]
     },
     {
@@ -4383,7 +4449,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -4401,7 +4473,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -4419,7 +4491,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[j]",
        "op": "cnt.next"
       }
      ]
@@ -4434,7 +4506,7 @@
      "reason": "0 in the ones",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -4449,7 +4521,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -4482,7 +4554,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -4491,7 +4569,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -4503,7 +4587,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -4521,7 +4605,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -4539,7 +4623,7 @@
      "reason": "the multiple below: the hundreds stay 7",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -4571,7 +4655,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s33",
@@ -4584,7 +4674,7 @@
      "reason": "add the multiple below and half the unit: 700 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -4607,7 +4697,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -4617,6 +4707,10 @@
         "out": "step:s41",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -4653,7 +4747,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4671,13 +4765,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s39",
@@ -4693,7 +4781,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4711,13 +4799,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s41",
@@ -4733,7 +4815,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4751,13 +4833,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s43",
@@ -4778,7 +4854,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -4859,8 +4935,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -4876,8 +4952,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -4892,7 +4968,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -4908,7 +4984,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -4926,13 +5002,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s53",
@@ -4947,7 +5017,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -4962,7 +5032,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -4974,13 +5044,7 @@
       "step:s54"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s56",
@@ -5017,7 +5081,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -5026,7 +5096,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -5038,7 +5114,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -5056,7 +5132,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -5074,7 +5150,7 @@
      "reason": "the multiple below: the hundreds stay 6",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -5106,7 +5182,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -5119,7 +5201,7 @@
      "reason": "add the multiple below and half the unit: 600 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -5142,7 +5224,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -5152,6 +5234,10 @@
         "out": "step:s16",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -5188,7 +5274,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5206,13 +5292,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s14",
@@ -5228,7 +5308,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5246,13 +5326,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s16",
@@ -5268,7 +5342,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5286,13 +5360,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s18",
@@ -5313,7 +5381,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -5332,6 +5400,12 @@
      "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
      ]
     },
     {
@@ -5341,7 +5415,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -5353,7 +5433,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -5371,7 +5451,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -5389,7 +5469,7 @@
      "reason": "the multiple below: the hundreds stay 3",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -5421,7 +5501,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -5434,7 +5520,7 @@
      "reason": "add the multiple below and half the unit: 300 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -5457,7 +5543,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -5467,6 +5553,10 @@
         "out": "step:s36",
         "span": 10
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -5503,7 +5593,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5521,13 +5611,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s32",
@@ -5543,7 +5627,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5561,13 +5645,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s34",
@@ -5583,7 +5661,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5601,13 +5679,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s36",
@@ -5623,7 +5695,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5641,13 +5713,7 @@
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number",
-     "aux": [
-      {
-       "key": "round_half:cmp.digits",
-       "op": "rnd.decide_down_half"
-      }
-     ]
+     "feature": "the number is at or past the halfway number"
     },
     {
      "id": "s38",
@@ -5666,7 +5732,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:p1,pv.compose",
+       "key": "round_half:low,unit",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -5690,8 +5756,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -5706,8 +5772,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -5722,7 +5788,7 @@
      "reason": "add the hundreds digits: 3 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -5740,13 +5806,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s43",
@@ -5779,7 +5839,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s45",
@@ -5788,7 +5854,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s46",
@@ -5806,7 +5878,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -5824,7 +5896,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -5839,7 +5911,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -5854,7 +5926,7 @@
      "reason": "the hundreds stay 7",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -5949,8 +6021,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -5966,8 +6038,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -5982,7 +6054,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -5998,7 +6070,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -6016,13 +6088,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s60",
@@ -6037,7 +6103,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -6052,7 +6118,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -6064,13 +6130,7 @@
       "step:s61"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s63",
@@ -6107,7 +6167,13 @@
       4,
       6
      ],
-     "reason": "write the number of books, 648, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -6116,7 +6182,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -6128,7 +6200,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -6146,7 +6218,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -6164,7 +6236,7 @@
      "reason": "the multiple below: the hundreds stay 6",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -6196,7 +6268,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -6209,7 +6287,7 @@
      "reason": "add the multiple below and half the unit: 600 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -6232,7 +6310,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -6242,6 +6320,10 @@
         "out": "step:s16",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -6278,7 +6360,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6296,13 +6378,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s14",
@@ -6318,7 +6394,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6336,13 +6412,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s16",
@@ -6358,7 +6428,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6376,13 +6446,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s18",
@@ -6403,7 +6467,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -6422,6 +6486,12 @@
      "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
      ]
     },
     {
@@ -6431,7 +6501,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -6443,7 +6519,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -6461,7 +6537,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -6479,7 +6555,7 @@
      "reason": "the multiple below: the hundreds stay 3",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -6511,7 +6587,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -6524,7 +6606,7 @@
      "reason": "add the multiple below and half the unit: 300 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -6547,7 +6629,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -6557,6 +6639,10 @@
         "out": "step:s36",
         "span": 10
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -6593,7 +6679,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6611,13 +6697,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s32",
@@ -6633,7 +6713,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6651,13 +6731,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s34",
@@ -6673,7 +6747,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6691,13 +6765,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s36",
@@ -6713,7 +6781,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6731,13 +6799,7 @@
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number",
-     "aux": [
-      {
-       "key": "round_half:cmp.digits",
-       "op": "rnd.decide_down_half"
-      }
-     ]
+     "feature": "the number is at or past the halfway number"
     },
     {
      "id": "s38",
@@ -6756,7 +6818,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:p1,pv.compose",
+       "key": "round_half:low,unit",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -6780,8 +6842,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -6796,8 +6858,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -6812,7 +6874,7 @@
      "reason": "add the hundreds digits: 3 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -6830,13 +6892,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s43",
@@ -6869,7 +6925,13 @@
       1,
       7
      ],
-     "reason": "write the number of books, 715, in the place-value chart, one digit per place"
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s45",
@@ -6878,7 +6940,13 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place"
+     "reason": "rounding to the nearest 100: the hundreds place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s46",
@@ -6890,7 +6958,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -6908,7 +6976,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -6926,7 +6994,7 @@
      "reason": "the multiple below: the hundreds stay 7",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -6958,7 +7026,13 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s51",
@@ -6971,7 +7045,7 @@
      "reason": "add the multiple below and half the unit: 700 + 50",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -6994,7 +7068,7 @@
      "reason": "count the places of the number of books: 3",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -7004,6 +7078,10 @@
         "out": "step:s59",
         "span": 9
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -7040,7 +7118,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -7058,13 +7136,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s57",
@@ -7080,7 +7152,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7098,13 +7170,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s59",
@@ -7120,7 +7186,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7138,13 +7204,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s61",
@@ -7165,7 +7225,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]
@@ -7246,8 +7306,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -7263,8 +7323,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -7279,7 +7339,7 @@
      "reason": "add the hundreds digits: 6 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -7295,7 +7355,7 @@
      "reason": "and the next hundreds digit: 10 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -7313,13 +7373,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s71",
@@ -7334,7 +7388,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -7349,7 +7403,7 @@
      "reason": "the 1 ten of 17 goes to the thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -7361,13 +7415,7 @@
       "step:s72"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the thousands",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s74",

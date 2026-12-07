@@ -1,0 +1,70 @@
+{
+ "id": "anchor-aux-columns-carry-s_-6bb93c",
+ "family": "step:aux:columns:carry,s_",
+ "numbers": "sampled (the work of add_multi.39d643bd before step s19)",
+ "params": {
+  "inputs": [
+   "given:s1#4",
+   "given:s18"
+  ],
+  "rule": "add.fact"
+ },
+ "givens": {
+  "a": 68713,
+  "b": 4529,
+  "s1": [
+   3,
+   1,
+   7,
+   8,
+   6
+  ],
+  "s2": [
+   9,
+   2,
+   5,
+   4
+  ],
+  "s3": 12,
+  "s4": "carry",
+  "s5": 2,
+  "s6": 1,
+  "s7": 3,
+  "s8": 4,
+  "s9": "no carry",
+  "s10": 12,
+  "s11": "carry",
+  "s12": 2,
+  "s13": 1,
+  "s14": 12,
+  "s15": 13,
+  "s16": "carry",
+  "s17": 3,
+  "s18": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:s1#4",
+      "given:s18"
+     ],
+     "result": 7,
+     "reason": "and the 1 carried into the ten-thousands: 6 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:columns:carry,s_"
+}

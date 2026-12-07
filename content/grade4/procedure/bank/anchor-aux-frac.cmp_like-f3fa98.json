@@ -1,47 +1,63 @@
 {
  "id": "anchor-aux-frac.cmp_like-f3fa98",
  "family": "step:aux:frac.cmp_like",
- "numbers": "sampled (the work of W-dec_compare-gate before step s16)",
+ "numbers": "sampled (the work of dec_between.37d12e80 before step s28)",
  "params": {
   "inputs": [
-   "given:s14",
-   "given:s1#1",
-   "given:s1#1"
+   "given:s26",
+   "given:s2#1",
+   "given:s2#1"
   ],
   "rule": "frac.cmp_like"
  },
  "givens": {
-  "x": "6.08",
-  "y": "6.8",
+  "x": "1.2",
+  "y": "1.35",
   "s1": [
-   608,
-   100
-  ],
-  "s2": [
-   68,
+   12,
    10
   ],
-  "s3": "scale one fraction",
-  "s4": 10,
-  "s5": 680,
-  "s6": [
-   8,
-   0,
-   6
+  "s2": [
+   135,
+   100
   ],
-  "s7": 3,
+  "s3": "scale one fraction",
+  "s4": "scale the first",
+  "s5": 10,
+  "s6": 120,
+  "s7": 127,
   "s8": [
-   0,
-   8,
-   6
+   7,
+   2,
+   1
   ],
   "s9": 3,
-  "s10": "=",
-  "s11": "line up the places",
+  "s10": [
+   0,
+   2,
+   1
+  ],
+  "s11": 3,
   "s12": "=",
-  "s13": "compare the next place",
-  "s14": "<",
-  "s15": "settled"
+  "s13": "line up the places",
+  "s14": "=",
+  "s15": "compare the next place",
+  "s16": "=",
+  "s17": "compare the next place",
+  "s18": ">",
+  "s19": ">",
+  "s20": [
+   5,
+   3,
+   1
+  ],
+  "s21": 3,
+  "s22": "=",
+  "s23": "line up the places",
+  "s24": "=",
+  "s25": "compare the next place",
+  "s26": "<",
+  "s27": "settled"
  },
  "traces": [
   {
@@ -52,12 +68,12 @@
      "id": "s1",
      "rule": "frac.cmp_like",
      "inputs": [
-      "given:s14",
-      "given:s1#1",
-      "given:s1#1"
+      "given:s26",
+      "given:s2#1",
+      "given:s2#1"
      ],
      "result": "<",
-     "reason": "same-size parts: 608 < 680, so the fractions compare the same way",
+     "reason": "same-size parts: 127 < 135, so the fractions compare the same way",
      "aux": [
       {
        "op": "frac.cmp_like"

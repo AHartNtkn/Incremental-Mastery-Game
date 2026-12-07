@@ -20,7 +20,20 @@
       "given:u1"
      ],
      "result": 4000,
-     "reason": "4 1,000s is 4,000"
+     "reason": "4 × 1,000: each digit moves 3 places up",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c1",
+         "given:u1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -30,7 +43,20 @@
       "given:u2"
      ],
      "result": 300,
-     "reason": "30 10s is 300"
+     "reason": "30 × 10: each digit moves 1 place up",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c2",
+         "given:u2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",

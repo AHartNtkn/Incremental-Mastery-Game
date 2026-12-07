@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-ang.decide_inner-a729a9",
+ "family": "step:aux:ang.decide_inner",
+ "numbers": "sampled (the work of angle_measure.1bd9adc5 before step s1)",
+ "params": {
+  "inputs": [
+   "given:base"
+  ],
+  "rule": "ang.decide_inner"
+ },
+ "givens": {
+  "base": "left",
+  "ray": [
+   117,
+   63
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.decide_inner",
+     "inputs": [
+      "given:base"
+     ],
+     "result": "outer scale",
+     "reason": "the base ray points left, where the outer scale reads 0",
+     "kind": "decision",
+     "options": [
+      "inner scale",
+      "outer scale"
+     ],
+     "feature": "which scale reads 0 where the base ray lies",
+     "aux": [
+      {
+       "op": "ang.decide_inner"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:ang.decide_inner"
+}

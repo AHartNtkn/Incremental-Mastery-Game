@@ -27,7 +27,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -40,6 +45,19 @@
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:hundredths",
+         "given:tenths"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -104,7 +122,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -116,6 +139,11 @@
      "reason": "each tenth is ten hundredths: 3 tenths = 30 hundredths",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
      ]
     },
     {

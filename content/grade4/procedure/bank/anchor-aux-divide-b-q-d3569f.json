@@ -1,0 +1,52 @@
+{
+ "id": "anchor-aux-divide-b-q-d3569f",
+ "family": "step:aux:divide:b,q",
+ "numbers": "sampled (the work of W-factor_test-test.ends_0_or_5 before step s9)",
+ "params": {
+  "inputs": [
+   "given:s8",
+   "given:k"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "n": 74,
+  "k": 5,
+  "s1": [
+   4,
+   7
+  ],
+  "s2": "divide",
+  "s3": 1,
+  "s4": 5,
+  "s5": 2,
+  "s6": 24,
+  "s7": "divide",
+  "s8": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s8",
+      "given:k"
+     ],
+     "result": 20,
+     "reason": "4 × 5 = 20 ones used",
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:b,q"
+}

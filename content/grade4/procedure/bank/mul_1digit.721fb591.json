@@ -21,7 +21,13 @@
       4,
       5
      ],
-     "reason": "write the first factor, 542, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 542, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -34,7 +40,7 @@
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 5 × 9 = 45",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -55,13 +61,7 @@
       "place:2"
      ],
      "result": 4500,
-     "reason": "5 hundreds × 9 = 45 hundreds, which is 4,500",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 hundreds × 9 = 45 hundreds, which is 4,500"
     },
     {
      "id": "s4",
@@ -74,7 +74,7 @@
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 4 × 9 = 36",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -95,13 +95,7 @@
       "place:1"
      ],
      "result": 360,
-     "reason": "4 tens × 9 = 36 tens, which is 360",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "4 tens × 9 = 36 tens, which is 360"
     },
     {
      "id": "s6",
@@ -114,7 +108,7 @@
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 2 × 9 = 18",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -178,7 +172,7 @@
      "reason": "8 and only 0s in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -194,7 +188,7 @@
      "reason": "add the tens digits: 6 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -212,13 +206,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s13",
@@ -234,7 +222,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -252,13 +240,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s15",
@@ -273,8 +255,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },

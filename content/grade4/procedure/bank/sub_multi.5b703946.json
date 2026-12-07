@@ -22,7 +22,13 @@
       1,
       5
      ],
-     "reason": "write the larger number, 5,106, in the place-value chart, one digit per place"
+     "reason": "write the larger number, 5,106, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -35,7 +41,13 @@
       8,
       4
      ],
-     "reason": "write the number taken away, 487, in the place-value chart, one digit per place"
+     "reason": "write the number taken away, 487, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -54,7 +66,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -78,7 +90,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -102,7 +114,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -120,7 +132,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -135,7 +147,7 @@
      "reason": "that one is ten tens: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
      ]
@@ -147,13 +159,7 @@
       "step:s7"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
      "id": "s9",
@@ -165,7 +171,7 @@
      "reason": "the ten you took joins the ones: 6 becomes 16",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -181,7 +187,7 @@
      "reason": "subtract the ones digits: 16 − 7",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -211,7 +217,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -230,7 +236,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -260,7 +266,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -284,7 +290,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -302,7 +308,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -317,7 +323,7 @@
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -333,7 +339,7 @@
      "reason": "subtract the hundreds digits: 10 − 4",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -356,8 +362,8 @@
      "reason": "nothing else in the thousands: bring the 4 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },

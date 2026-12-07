@@ -1,0 +1,80 @@
+{
+ "id": "anchor-aux-partial_products-da-db-30674e",
+ "family": "step:aux:partial_products:da,db",
+ "numbers": "sampled (the work of equations_mul_div.c56f8d8c before step s5)",
+ "params": {
+  "inputs": [
+   "given:s2#0",
+   "given:s1#1"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a": 4,
+  "b": 12,
+  "c": 3,
+  "letter": "c",
+  "story": [
+   {
+    "text": "Sam buys 4 packs with 12 cards in each,",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       4,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       48,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   4,
+   12
+  ],
+  "s2": [
+   2,
+   1
+  ],
+  "s3": 4,
+  "s4": 40
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s2#0",
+      "given:s1#1"
+     ],
+     "result": 8,
+     "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 4 = 8",
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:da,db"
+}

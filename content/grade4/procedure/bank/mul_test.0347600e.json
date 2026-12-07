@@ -22,7 +22,24 @@
       5,
       2
      ],
-     "reason": "write the first factor, 257, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 257, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a",
+         "given:b"
+        ],
+        "out": "step:s15",
+        "span": 15
+       }
+      },
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -35,7 +52,7 @@
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 2 × 5 = 10",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -56,13 +73,7 @@
       "place:2"
      ],
      "result": 1000,
-     "reason": "2 hundreds × 5 = 10 hundreds, which is 1,000",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "2 hundreds × 5 = 10 hundreds, which is 1,000"
     },
     {
      "id": "s4",
@@ -75,7 +86,7 @@
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 5 × 5 = 25",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -96,13 +107,7 @@
       "place:1"
      ],
      "result": 250,
-     "reason": "5 tens × 5 = 25 tens, which is 250",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 tens × 5 = 25 tens, which is 250"
     },
     {
      "id": "s6",
@@ -115,7 +120,7 @@
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 5 = 35",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -179,7 +184,7 @@
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -195,7 +200,7 @@
      "reason": "add the tens digits: 5 + 3",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -213,13 +218,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s13",
@@ -235,7 +234,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -250,8 +249,8 @@
      "reason": "nothing else in the thousands: bring the 1 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },

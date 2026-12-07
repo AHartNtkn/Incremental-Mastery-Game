@@ -1,18 +1,33 @@
 {
  "id": "anchor-aux-frac.of_parts-e0dc50",
  "family": "step:aux:frac.of_parts",
- "numbers": "sampled (the work of circle_fraction.849e001a before step s2)",
+ "numbers": "sampled (the work of fracs_from_models.af97970d before step s6)",
  "params": {
   "inputs": [
-   "given:deg",
-   "given:s1"
+   "given:s4",
+   "given:s3"
   ],
   "rule": "frac.of_parts"
  },
  "givens": {
-  "deg": 90,
-  "turn": "circle",
-  "s1": 360
+  "models": [
+   [
+    3,
+    2
+   ],
+   [
+    8,
+    7
+   ]
+  ],
+  "s1": 3,
+  "s2": 2,
+  "s3": 8,
+  "s4": 7,
+  "s5": [
+   2,
+   3
+  ]
  },
  "traces": [
   {
@@ -23,14 +38,14 @@
      "id": "s1",
      "rule": "frac.of_parts",
      "inputs": [
-      "given:deg",
-      "given:s1"
+      "given:s4",
+      "given:s3"
      ],
      "result": [
-      90,
-      360
+      7,
+      8
      ],
-     "reason": "90 of the 360 one-degree turns, each 1/360 of the turn: 90/360",
+     "reason": "7 parts of size 1/8 is 7/8",
      "aux": [
       {
        "op": "frac.of_parts"

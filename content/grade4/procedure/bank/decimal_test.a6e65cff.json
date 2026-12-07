@@ -22,7 +22,12 @@
       3,
       10
      ],
-     "reason": "0.3: 3 tenths"
+     "reason": "0.3: 3 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -39,7 +44,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -55,7 +66,7 @@
      ],
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -80,7 +91,7 @@
      "reason": "same-size parts: 3 = 3, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]

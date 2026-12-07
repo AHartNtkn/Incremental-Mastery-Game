@@ -66,20 +66,7 @@
       1,
       1
      ],
-     "reason": "write the rows, 11, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s22",
-        "span": 21
-       }
-      }
-     ]
+     "reason": "write the rows, 11, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -91,7 +78,13 @@
       2,
       1
      ],
-     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place"
+     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -104,7 +97,7 @@
      "reason": "1 × 1 is 1",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -128,7 +121,7 @@
      "reason": "1 ten is 10",
      "aux": [
       {
-       "key": "partial_products:p0[]",
+       "key": "partial_products:da",
        "op": "pv.term"
       }
      ]
@@ -144,7 +137,7 @@
      "reason": "1 ten is 10",
      "aux": [
       {
-       "key": "partial_products:p1[]",
+       "key": "partial_products:db",
        "op": "pv.term"
       }
      ]
@@ -160,7 +153,7 @@
      "reason": "tens times tens make hundreds",
      "aux": [
       {
-       "key": "partial_products:pv.term",
+       "key": "partial_products:va,vb",
        "op": "pv.unit_product"
       }
      ]
@@ -176,7 +169,7 @@
      "reason": "1 hundred: 10 × 10 = 100",
      "aux": [
       {
-       "key": "partial_products:mul.fact,pv.unit_product",
+       "key": "partial_products:p,u",
        "op": "pv.times_pow10"
       }
      ]
@@ -192,7 +185,7 @@
      "reason": "1 × 2 is 2",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -213,13 +206,7 @@
       "place:1"
      ],
      "result": 20,
-     "reason": "1 ten × 2 = 2 tens, which is 20",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 2 = 2 tens, which is 20"
     },
     {
      "id": "s11",
@@ -232,7 +219,7 @@
      "reason": "1 × 1 is 1",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -253,13 +240,7 @@
       "place:1"
      ],
      "result": 10,
-     "reason": "1 × 1 ten = 1 ten, which is 10",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 × 1 ten = 1 ten, which is 10"
     },
     {
      "id": "s13",
@@ -272,7 +253,7 @@
      "reason": "1 × 2 is 2",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -346,7 +327,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -362,7 +343,7 @@
      "reason": "add the tens digits: 2 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -380,13 +361,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s21",
@@ -401,8 +376,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },
@@ -473,7 +448,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -492,7 +467,7 @@
      ],
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -514,7 +489,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -533,7 +508,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -549,7 +524,7 @@
      "reason": "1 × 9 is 9 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -573,7 +548,7 @@
      "reason": "take the tens used from the tens there are: 13 − 9",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -597,7 +572,7 @@
      "reason": "4 tens left and 2 ones make 42 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -619,7 +594,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -638,7 +613,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -654,7 +629,7 @@
      "reason": "4 × 9 = 36 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -680,7 +655,7 @@
      "reason": "write the ones used, 36, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -710,7 +685,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -734,7 +709,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -752,7 +727,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -767,7 +742,7 @@
      "reason": "the ten you took joins the ones: 2 becomes 12",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -783,7 +758,7 @@
      "reason": "subtract the ones digits: 12 − 6",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -813,7 +788,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -832,7 +807,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

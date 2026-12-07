@@ -22,7 +22,12 @@
       5,
       10
      ],
-     "reason": "0.5: 5 tenths"
+     "reason": "0.5: 5 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -39,7 +44,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -55,7 +66,7 @@
      ],
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -80,7 +91,7 @@
      "reason": "same-size parts: 5 = 5, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -116,7 +127,12 @@
       5,
       10
      ],
-     "reason": "0.5: 5 tenths"
+     "reason": "0.5: 5 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -125,7 +141,13 @@
       "step:s1#0"
      ],
      "result": 10,
-     "reason": "the first fraction against one half: double its 5 parts, 5 × 2"
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -140,7 +162,7 @@
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -194,7 +216,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -212,13 +234,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s9",
@@ -234,7 +250,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -252,13 +268,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s11",
@@ -274,7 +284,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -286,7 +296,13 @@
       "given:n"
      ],
      "result": 10,
-     "reason": "the second fraction against one half: double its 5 parts, 5 × 2"
+     "reason": "the second fraction against one half: double its 5 parts, 5 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -301,7 +317,7 @@
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -355,7 +371,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -373,13 +389,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s19",
@@ -395,7 +405,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -413,13 +423,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s21",
@@ -435,7 +439,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -451,7 +455,7 @@
      "reason": "where each falls against one half settles it",
      "aux": [
       {
-       "key": "frac_compare:against_half",
+       "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
      ]

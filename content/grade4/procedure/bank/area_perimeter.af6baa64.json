@@ -64,20 +64,7 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the length by the width: 9 × 5"
     },
     {
      "id": "s3",
@@ -139,7 +126,13 @@
       "step:s4#3"
      ],
      "result": 23,
-     "reason": "add the next of the sides: 14 + 9"
+     "reason": "add the next of the sides: 14 + 9",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -149,7 +142,13 @@
       "step:s4#4"
      ],
      "result": 28,
-     "reason": "add the next of the sides: 23 + 5"
+     "reason": "add the next of the sides: 23 + 5",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -202,20 +201,7 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the length by the width: 9 × 5"
     },
     {
      "id": "s3",
@@ -353,7 +339,7 @@
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -369,7 +355,7 @@
      "reason": "add the tens digits: 1 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -387,13 +373,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s12",
@@ -465,20 +445,7 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the length by the width: 9 × 5"
     },
     {
      "id": "s3",
@@ -555,20 +522,7 @@
       4,
       1
      ],
-     "reason": "write a length and a width, 14, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s5",
-         "step:s5"
-        ],
-        "out": "step:s11",
-        "span": 6
-       }
-      }
-     ]
+     "reason": "write a length and a width, 14, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -578,13 +532,7 @@
       "step:s6#0"
      ],
      "result": 8,
-     "reason": "add the ones digits: 4 + 4",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 4 + 4"
     },
     {
      "id": "s8",
@@ -599,13 +547,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s9",
@@ -621,7 +563,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -639,13 +581,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s11",

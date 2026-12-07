@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-columns-top-i-9f662e",
+ "family": "step:aux:columns:top[i]",
+ "numbers": "sampled (the work of sub_multi.08c1557b before step s10)",
+ "params": {
+  "inputs": [
+   "given:s1#1"
+  ],
+  "rule": "pv.add_ten"
+ },
+ "givens": {
+  "a": 25000,
+  "b": 13476,
+  "s1": [
+   0,
+   0,
+   0,
+   5,
+   2
+  ],
+  "s2": [
+   6,
+   7,
+   4,
+   3,
+   1
+  ],
+  "s3": "regroup",
+  "s4": "look further left",
+  "s5": "look further left",
+  "s6": "take one here",
+  "s7": 4,
+  "s8": 10,
+  "s9": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "given:s1#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:columns:top[i]"
+}

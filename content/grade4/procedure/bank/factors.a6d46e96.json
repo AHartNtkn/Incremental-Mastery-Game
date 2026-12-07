@@ -28,13 +28,7 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:fac.one#0",
-       "op": "cnt.next"
-      }
-     ]
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s3",
@@ -53,7 +47,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -74,7 +68,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -109,13 +103,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s7",
@@ -130,7 +118,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -152,7 +140,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -171,7 +159,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -197,13 +185,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s11",
@@ -219,7 +201,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -242,7 +224,7 @@
      "reason": "the next number to try: 4",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -264,7 +246,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -283,7 +265,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -309,13 +291,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s16",
@@ -330,7 +306,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -352,7 +328,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -371,7 +347,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -397,13 +373,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s20",
@@ -418,7 +388,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -440,7 +410,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -459,7 +429,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -485,13 +455,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s24",
@@ -506,7 +470,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -528,7 +492,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -583,13 +547,7 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:fac.one#0",
-       "op": "cnt.next"
-      }
-     ]
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s3",
@@ -608,7 +566,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -629,7 +587,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -639,6 +597,10 @@
         "out": "step:s12",
         "span": 9
        }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -659,7 +621,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -678,7 +640,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -694,7 +656,7 @@
      "reason": "1 × 2 is 2 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -718,7 +680,7 @@
      "reason": "take the tens used from the tens there are: 2 − 2: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -742,7 +704,7 @@
      "reason": "nothing left over, so the ones are just the 1 one",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -764,7 +726,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -783,7 +745,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -810,13 +772,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s14",
@@ -831,7 +787,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -853,7 +809,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -872,7 +828,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -898,13 +854,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s18",
@@ -920,7 +870,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -943,7 +893,7 @@
      "reason": "the next number to try: 4",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -965,7 +915,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -984,7 +934,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1010,13 +960,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s23",
@@ -1031,7 +975,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1053,7 +997,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -1072,7 +1016,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1098,13 +1042,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s27",
@@ -1119,7 +1057,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1141,7 +1079,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -1160,7 +1098,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1186,13 +1124,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s31",
@@ -1207,7 +1139,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1229,7 +1161,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]

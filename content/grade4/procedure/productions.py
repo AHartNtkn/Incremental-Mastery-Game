@@ -833,7 +833,7 @@ for _k, _v in PRODUCTIONS.items():
 
 
 def _where_step(name):
-    """A where-step's single-step problem (family step:aux:<method>:<positions> or step:aux:<operation>, note 151 §5): the
+    """A where-step's single-step problem (family step:aux:<method>:<inputs> or step:aux:<operation>, note 151 §5): the
     work so far is on the page and the operation's inputs are to be chosen; a choice is accepted when the
     operation on it gives what it gives on the inputs the method chooses (the problem's params)."""
 

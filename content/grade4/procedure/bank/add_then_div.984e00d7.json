@@ -66,20 +66,7 @@
       7,
       1
      ],
-     "reason": "write the second box, 17, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s11",
-        "span": 10
-       }
-      }
-     ]
+     "reason": "write the second box, 17, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -104,7 +91,7 @@
      "reason": "add the ones digits: 7 + 6",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -122,13 +109,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s6",
@@ -143,7 +124,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -158,7 +139,7 @@
      "reason": "the 1 ten of 13 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -174,7 +155,7 @@
      "reason": "add the tens digits: 1 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -190,7 +171,7 @@
      "reason": "and the 1 carried into the tens: 2 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -208,13 +189,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s11",
@@ -263,13 +238,7 @@
       "step:s12#2"
      ],
      "result": 8,
-     "reason": "how many 4s fit in 33? 8",
-     "aux": [
-      {
-       "key": "divide:p0[],p1",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "how many 4s fit in 33? 8"
     },
     {
      "id": "s14",
@@ -282,7 +251,7 @@
      "reason": "8 groups of 4 use up 32",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -308,7 +277,7 @@
      "reason": "write what there is, 33, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:a,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -318,6 +287,10 @@
         "out": "step:s18",
         "span": 6
        }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -331,7 +304,13 @@
       2,
       3
      ],
-     "reason": "write what is used, 32, in the place-value chart, one digit per place"
+     "reason": "write what is used, 32, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -350,7 +329,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -369,7 +348,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -399,7 +378,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -418,7 +397,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

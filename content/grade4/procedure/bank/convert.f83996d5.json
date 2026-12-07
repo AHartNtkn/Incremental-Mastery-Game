@@ -19,7 +19,12 @@
       "given:to"
      ],
      "result": 1000,
-     "reason": "how many g in one kg?"
+     "reason": "how many g in one kg?",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -48,12 +53,7 @@
       "step:s2#2"
      ],
      "result": 6000,
-     "reason": "6 groups of 1,000: 6 × 1,000, each digit moves 3 places up",
-     "aux": [
-      {
-       "op": "pv.times_pow10"
-      }
-     ]
+     "reason": "6 × 1,000: each digit moves 3 places up"
     }
    ]
   }

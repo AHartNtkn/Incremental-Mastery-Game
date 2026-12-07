@@ -23,7 +23,20 @@
       "given:a_n"
      ],
      "result": 8,
-     "reason": "multiply the number of groups by the parts in each: 4 × 2"
+     "reason": "multiply the number of groups by the parts in each: 4 × 2",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:a_n"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -51,7 +64,20 @@
       "given:c_n"
      ],
      "result": 8,
-     "reason": "8 × 1 is 8"
+     "reason": "8 × 1 is 8",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:c_n"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -86,7 +112,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -102,7 +134,7 @@
      ],
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -127,7 +159,7 @@
      "reason": "same-size parts: 8 = 8, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]

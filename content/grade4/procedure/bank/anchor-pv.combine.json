@@ -1,11 +1,14 @@
 {
  "id": "anchor-pv.combine",
  "family": "step:pv.combine",
- "numbers": "written (the inputs of frac_sum_test.d5670883 step s3)",
+ "numbers": "written (the inputs of from_expanded.e58bfa29 step s1)",
  "params": {},
  "givens": {
-  "in0": 10,
-  "in1": 3
+  "in0": 700000,
+  "in1": 5000,
+  "in2": 200,
+  "in3": 10,
+  "in4": 9
  },
  "traces": [
   {
@@ -17,10 +20,13 @@
      "rule": "pv.combine",
      "inputs": [
       "given:in0",
-      "given:in1"
+      "given:in1",
+      "given:in2",
+      "given:in3",
+      "given:in4"
      ],
-     "result": 13,
-     "reason": "put the parts together: 10 + 3 = 13"
+     "result": 705219,
+     "reason": "put the parts together: 700,000 + 5,000 + 200 + 10 + 9 = 705,219"
     }
    ]
   }

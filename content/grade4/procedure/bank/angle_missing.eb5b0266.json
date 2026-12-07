@@ -49,20 +49,7 @@
       7,
       8
      ],
-     "reason": "write the whole, 87, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s8",
-        "span": 7
-       }
-      }
-     ]
+     "reason": "write the whole, 87, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -74,7 +61,13 @@
       4,
       6
      ],
-     "reason": "write the known part, 64, in the place-value chart, one digit per place"
+     "reason": "write the known part, 64, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -93,7 +86,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -112,7 +105,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -142,7 +135,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -161,7 +154,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

@@ -1,21 +1,21 @@
 {
  "id": "anchor-aux-qty.share-e207bc",
  "family": "step:aux:qty.share",
- "numbers": "sampled (the work of W-scale_read-gate before step s2)",
+ "numbers": "sampled (the work of frac_plot.10885a5e before step s2)",
  "params": {
   "inputs": [
-   "given:label",
-   "given:s1"
+   "given:s1",
+   "given:d"
   ],
   "rule": "qty.share"
  },
  "givens": {
-  "scale": {
-   "intervals": 5,
-   "level": 1
+  "n": 5,
+  "d": 3,
+  "line": {
+   "intervals": 6
   },
-  "label": 10,
-  "s1": 5
+  "s1": 6
  },
  "traces": [
   {
@@ -26,15 +26,15 @@
      "id": "s1",
      "rule": "qty.share",
      "inputs": [
-      "given:label",
-      "given:s1"
+      "given:s1",
+      "given:d"
      ],
      "result": [
       "÷",
-      10,
-      5
+      6,
+      3
      ],
-     "reason": "10 cut into 5 equal intervals: one interval times 5 makes 10",
+     "reason": "the 6 ticks of one whole shared among its 3 parts of 1/3",
      "aux": [
       {
        "op": "qty.share"

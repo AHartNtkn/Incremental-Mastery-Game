@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-frac_compare-D-n1-n2-99418e",
+ "family": "step:aux:frac_compare:D,n1,n2",
+ "numbers": "sampled (the work of whole_times_test.4898a7de before step s7)",
+ "params": {
+  "inputs": [
+   "given:s6",
+   "given:s2#1",
+   "given:s2#1"
+  ],
+  "rule": "frac.cmp_like"
+ },
+ "givens": {
+  "k": 4,
+  "a_n": 2,
+  "a_d": 3,
+  "m": 8,
+  "c_n": 1,
+  "c_d": 3,
+  "stated": "=",
+  "s1": 8,
+  "s2": [
+   8,
+   3
+  ],
+  "s3": 8,
+  "s4": [
+   8,
+   3
+  ],
+  "s5": "already the same",
+  "s6": "="
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:s6",
+      "given:s2#1",
+      "given:s2#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 8 = 8, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:D,n1,n2"
+}

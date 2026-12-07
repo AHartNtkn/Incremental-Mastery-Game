@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-frac_compare-big-small-28fa72",
+ "family": "step:aux:frac_compare:big,small",
+ "numbers": "sampled (the work of equiv_test.ab90d4f6 before step s3)",
+ "params": {
+  "inputs": [
+   "given:c_n",
+   "given:a_n"
+  ],
+  "rule": "div.fact"
+ },
+ "givens": {
+  "a_n": 2,
+  "a_d": 3,
+  "c_n": 6,
+  "c_d": 8,
+  "stated": "=",
+  "s1": "scale one fraction",
+  "s2": "scale the first"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:big,small"
+}

@@ -28,7 +28,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -41,6 +47,20 @@
      "reason": "multiply the first denominator by the second denominator: 3 × 8",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:c_d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -51,7 +71,21 @@
       "given:a_n"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8"
+     "reason": "1 × 8 is 8",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "given:c_d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -61,7 +95,21 @@
       "given:a_d"
      ],
      "result": 6,
-     "reason": "multiply the second numerator by the first denominator: 2 × 3"
+     "reason": "multiply the second numerator by the first denominator: 2 × 3",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "given:a_d"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -74,7 +122,7 @@
      "reason": "both in twenty-fourths: compare how many, 8 and 6",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -99,7 +147,7 @@
      "reason": "same-size parts: 8 > 6, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]

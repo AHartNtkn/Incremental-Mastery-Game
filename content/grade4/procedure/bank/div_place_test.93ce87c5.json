@@ -19,7 +19,20 @@
       "given:b"
      ],
      "result": 1000,
-     "reason": "60,000 is 60 with its digits moved 3 places left"
+     "reason": "60,000 is 60 with its digits moved 3 places left: 1,000 times",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:a",
+         "given:b"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",

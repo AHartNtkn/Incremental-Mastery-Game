@@ -68,7 +68,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -87,7 +87,7 @@
      ],
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -109,7 +109,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -128,7 +128,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -144,7 +144,7 @@
      "reason": "1 × 9 is 9 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -168,7 +168,7 @@
      "reason": "take the tens used from the tens there are: 11 − 9",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -192,7 +192,7 @@
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -214,7 +214,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -233,7 +233,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -249,7 +249,7 @@
      "reason": "2 × 9 = 18 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -275,7 +275,7 @@
      "reason": "write the ones used, 18, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -305,7 +305,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -329,7 +329,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -347,7 +347,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -362,7 +362,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -378,7 +378,7 @@
      "reason": "subtract the ones digits: 10 − 8",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -408,7 +408,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -427,7 +427,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

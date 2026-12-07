@@ -1,7 +1,7 @@
 {
  "id": "W-round_cards-card.decide_places_free",
  "family": "round_cards",
- "numbers": "written by hand to extend the bank: it shows card.decide_places_free",
+ "numbers": "drawn from its family to extend the bank: it shows card.decide_places_free, which no sampled problem does",
  "params": {
   "unit": 1000,
   "want": "greatest"
@@ -29,7 +29,12 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -44,7 +49,13 @@
       0,
       1
      ],
-     "reason": "write the target, 10,000, in the place-value chart, one digit per place"
+     "reason": "write the target, 10,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -57,7 +68,13 @@
       0,
       5
      ],
-     "reason": "write half the unit, 500, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 500, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -70,8 +87,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -86,8 +103,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -108,7 +125,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -132,7 +149,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -156,7 +173,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -174,7 +191,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -189,7 +206,7 @@
      "reason": "that one is ten thousands: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
      ]
@@ -201,13 +218,7 @@
       "step:s10"
      ],
      "result": 9,
-     "reason": "lend one of them on to the hundreds: 10 becomes 9",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "lend one of them on to the hundreds: 10 becomes 9"
     },
     {
      "id": "s12",
@@ -219,7 +230,7 @@
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -235,7 +246,7 @@
      "reason": "subtract the hundreds digits: 10 − 5",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -258,8 +269,8 @@
      "reason": "nothing else in the thousands: bring the 9 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },
@@ -293,12 +304,7 @@
       "step:s15"
      ],
      "result": 10499,
-     "reason": "10,500 already rounds up to the next 1,000; the largest that rounds to 10,000 is 10,499",
-     "aux": [
-      {
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "10,500 already rounds up to the next 1,000; the largest that rounds to 10,000 is 10,499"
     },
     {
      "id": "s17",
@@ -313,12 +319,7 @@
       0,
       1
      ],
-     "reason": "write the greatest number in the range, 10,499, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the greatest number in the range, 10,499, in the place-value chart, one digit per place"
     },
     {
      "id": "s18",
@@ -327,12 +328,7 @@
       "step:s17"
      ],
      "result": 5,
-     "reason": "count the places of the greatest number in the range: 5",
-     "aux": [
-      {
-       "op": "pv.count_places"
-      }
-     ]
+     "reason": "count the places of the greatest number in the range: 5"
     },
     {
      "id": "s19",
@@ -341,7 +337,12 @@
       "given:cards"
      ],
      "result": 4,
-     "reason": "count the cards: 4"
+     "reason": "count the cards: 4",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -379,12 +380,7 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the cards make fewer places than the greatest number in the range",
-     "aux": [
-      {
-       "op": "card.decide_places_free"
-      }
-     ]
+     "feature": "the cards make fewer places than the greatest number in the range"
     },
     {
      "id": "s22",
@@ -434,12 +430,7 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_low"
-      }
-     ]
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s25",
@@ -531,12 +522,7 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_low"
-      }
-     ]
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s30",

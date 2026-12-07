@@ -20,7 +20,13 @@
       7,
       4
      ],
-     "reason": "write the first factor, 47, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 47, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -33,7 +39,7 @@
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 4 × 8 = 32",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -54,13 +60,7 @@
       "place:1"
      ],
      "result": 320,
-     "reason": "4 tens × 8 = 32 tens, which is 320",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "4 tens × 8 = 32 tens, which is 320"
     },
     {
      "id": "s4",
@@ -73,7 +73,7 @@
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 8 = 56",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -122,7 +122,7 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -138,7 +138,7 @@
      "reason": "add the tens digits: 2 + 5",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -156,13 +156,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s10",
@@ -177,8 +171,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },

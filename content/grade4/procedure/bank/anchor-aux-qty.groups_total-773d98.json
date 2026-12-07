@@ -1,27 +1,51 @@
 {
  "id": "anchor-aux-qty.groups_total-773d98",
  "family": "step:aux:qty.groups_total",
- "numbers": "sampled (the work of frac_plot.10885a5e before step s4)",
+ "numbers": "sampled (the work of hours_fraction.04abe5e1 before step s18)",
  "params": {
   "inputs": [
    "given:n",
-   "given:s3"
+   "given:s17"
   ],
   "rule": "qty.groups_total"
  },
  "givens": {
-  "n": 5,
-  "d": 3,
-  "line": {
-   "intervals": 6
-  },
-  "s1": 6,
+  "w": 2,
+  "n": 3,
+  "d": 4,
+  "to": "min",
+  "from": "h",
+  "s1": 60,
   "s2": [
-   "÷",
-   6,
-   3
+   "×",
+   2,
+   60
   ],
-  "s3": 2
+  "s3": [
+   0,
+   6
+  ],
+  "s4": 12,
+  "s5": 120,
+  "s6": [
+   "÷",
+   60,
+   4
+  ],
+  "s7": [
+   0,
+   6
+  ],
+  "s8": "divide",
+  "s9": 1,
+  "s10": 4,
+  "s11": 2,
+  "s12": 20,
+  "s13": "divide",
+  "s14": 5,
+  "s15": 20,
+  "s16": 0,
+  "s17": 15
  },
  "traces": [
   {
@@ -33,14 +57,14 @@
      "rule": "qty.groups_total",
      "inputs": [
       "given:n",
-      "given:s3"
+      "given:s17"
      ],
      "result": [
       "×",
-      5,
-      2
+      3,
+      15
      ],
-     "reason": "5 parts of 1/3, each 2 ticks",
+     "reason": "3 of those parts",
      "aux": [
       {
        "op": "qty.groups_total"

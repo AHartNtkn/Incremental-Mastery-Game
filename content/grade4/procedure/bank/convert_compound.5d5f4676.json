@@ -34,7 +34,12 @@
       "given:to"
      ],
      "result": 60,
-     "reason": "how many s in one min?"
+     "reason": "how many s in one min?",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -65,20 +70,7 @@
       0,
       6
      ],
-     "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#2"
-        ],
-        "out": "step:s5",
-        "span": 3
-       }
-      }
-     ]
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -91,7 +83,7 @@
      "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 4 = 24",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -112,13 +104,7 @@
       "place:1"
      ],
      "result": 240,
-     "reason": "6 tens × 4 = 24 tens, which is 240",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "6 tens × 4 = 24 tens, which is 240"
     },
     {
      "id": "s6",
@@ -150,20 +136,7 @@
       4,
       2
      ],
-     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s6#1",
-         "step:s6#2"
-        ],
-        "out": "step:s13",
-        "span": 7
-       }
-      }
-     ]
+     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -188,7 +161,7 @@
      "reason": "9 and a 0 in the ones: bring the 9 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -204,7 +177,7 @@
      "reason": "add the tens digits: 4 + 3",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -222,13 +195,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s12",
@@ -243,8 +210,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },

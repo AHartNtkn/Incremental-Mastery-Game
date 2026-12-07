@@ -23,7 +23,20 @@
       "given:a_n"
      ],
      "result": 28,
-     "reason": "28 × 1 is 28"
+     "reason": "28 × 1 is 28",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:a_n"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -58,7 +71,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -76,7 +95,7 @@
      ],
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -130,7 +149,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -148,13 +167,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s10",
@@ -170,7 +183,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -188,13 +201,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s12",
@@ -210,7 +217,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -227,7 +234,7 @@
      "reason": "same-size parts: 28 = 28, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]

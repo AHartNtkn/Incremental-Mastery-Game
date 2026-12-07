@@ -412,17 +412,18 @@ def pick_keys(s):
 
 
 def _aux_one(s, ax):
-    # the operation as the solution's text calls it (the field's `op`, else the step's rule): a taught method has
-    # several rules for one layout (lend from the next place, add the ten here), told apart by the call; the
-    # values never pick it (note 151 §4)
-    op = ax.get("op") or s.get("rule")
-    return f"aux:{op}:{ax['key']}" if ax.get("key") else f"aux:{op}"
+    # a choice a taught method's text makes is keyed by that text alone (`aux:<method>:<inputs as written>`): the
+    # text says which inputs, whatever operation it then does with them; a choice no method makes is keyed by
+    # the operation as the solution's text calls it (the field's `op`, else the step's rule; note 151 §4)
+    if ax.get("key"):
+        return f"aux:{ax['key']}"
+    return f"aux:{ax.get('op') or s.get('rule')}"
 
 
 def aux_keys(s):
     """A step's where-to-apply units (P §7.15 item 6; note 147 §4), in order. One rule makes one binding
-    skill (note 151 §4): keyed by the taught method and the inputs' positions in its layout where a method
-    fixed the inputs (aux.key, `aux:<operation>:<method>:<positions>`), else by the operation alone (`aux:<operation>`);
+    skill (note 151 §4): keyed by the taught method's text where a method fixed the inputs (aux.key,
+    `aux:<method>:<inputs as its text writes them>`), else by the operation alone (`aux:<operation>`);
     what the step is for is not in the key. The field is one choice or a list of them: a step can make two
     (the numbers an operation is called on, and, inside the method that operation runs, the digits it takes
     first)."""

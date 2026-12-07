@@ -1,40 +1,42 @@
 {
  "id": "anchor-aux-test.relation-1dab86",
  "family": "step:aux:test.relation",
- "numbers": "sampled (the work of equiv_test.65c100b9 before step s15)",
+ "numbers": "sampled (the work of between_test.10f3e212 before step s12)",
  "params": {
   "inputs": [
-   "given:s14",
+   "given:s10",
    "given:stated"
   ],
   "rule": "test.relation"
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 10,
-  "c_n": 3,
-  "c_d": 6,
-  "stated": "=",
-  "s1": "use the product of the denominators",
-  "s2": 60,
-  "s3": 30,
-  "s4": 30,
-  "s5": [
-   0,
+  "lo": [
+   2,
+   1,
+   4
+  ],
+  "mid": [
+   2,
+   2,
    3
   ],
-  "s6": 2,
-  "s7": [
-   0,
-   3
+  "hi": [
+   3,
+   1,
+   6
   ],
-  "s8": 2,
-  "s9": "=",
-  "s10": "line up the places",
-  "s11": "=",
-  "s12": "compare the next place",
-  "s13": "=",
-  "s14": "="
+  "stated": "<",
+  "s1": "=",
+  "s2": "compare the fractions",
+  "s3": "use the product of the denominators",
+  "s4": 12,
+  "s5": 3,
+  "s6": 8,
+  "s7": "<",
+  "s8": "<",
+  "s9": true,
+  "s10": "<",
+  "s11": "the wholes settle it"
  },
  "traces": [
   {
@@ -45,11 +47,11 @@
      "id": "s1",
      "rule": "test.relation",
      "inputs": [
-      "given:s14",
+      "given:s10",
       "given:stated"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "reason": "is the middle number less than the upper one?",
      "aux": [
       {
        "op": "test.relation"

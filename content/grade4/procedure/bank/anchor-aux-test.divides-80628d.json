@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-test.divides-80628d",
+ "family": "step:aux:test.divides",
+ "numbers": "sampled (the work of multiple_factor_test.0d044295 before step s2)",
+ "params": {
+  "inputs": [
+   "given:b",
+   "given:m"
+  ],
+  "rule": "test.divides"
+ },
+ "givens": {
+  "m": 8,
+  "of": 4,
+  "b": 36,
+  "factor": false,
+  "s1": true
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:b",
+      "given:m"
+     ],
+     "result": false,
+     "reason": "is 36 in the 8s facts?",
+     "aux": [
+      {
+       "op": "test.divides"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:test.divides"
+}

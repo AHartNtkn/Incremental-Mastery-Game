@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-round_digit-digits-i-cabdba",
+ "family": "step:aux:round_digit:digits[i]",
+ "numbers": "sampled (the work of round.fd6a37fc before step s8)",
+ "params": {
+  "inputs": [
+   "given:s1#4"
+  ],
+  "rule": "copy"
+ },
+ "givens": {
+  "n": 231198,
+  "unit": 1000,
+  "s1": [
+   8,
+   9,
+   1,
+   1,
+   3,
+   2
+  ],
+  "s2": 3,
+  "s3": "round down",
+  "s4": 0,
+  "s5": 0,
+  "s6": 0,
+  "s7": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "copy",
+     "inputs": [
+      "given:s1#4"
+     ],
+     "result": 3,
+     "reason": "the ten-thousands stay 3",
+     "aux": [
+      {
+       "key": "round_digit:digits[i]",
+       "op": "copy"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_digit:digits[i]"
+}

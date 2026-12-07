@@ -24,7 +24,12 @@
       37,
       100
      ],
-     "reason": "0.37: 37 hundredths"
+     "reason": "0.37: 37 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -36,7 +41,12 @@
       30,
       100
      ],
-     "reason": "0.30: 30 hundredths"
+     "reason": "0.30: 30 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -48,7 +58,12 @@
       40,
       100
      ],
-     "reason": "0.40: 40 hundredths"
+     "reason": "0.40: 40 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -85,7 +100,13 @@
       0,
       3
      ],
-     "reason": "write the start, 30, in the place-value chart, one digit per place"
+     "reason": "write the start, 30, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -98,8 +119,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -120,7 +141,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -139,7 +160,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -175,7 +196,12 @@
       "given:line"
      ],
      "result": 10,
-     "reason": "count the equal intervals between the two labels"
+     "reason": "count the equal intervals between the two labels",
+     "aux": [
+      {
+       "op": "cnt.intervals"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -204,20 +230,7 @@
       "step:s11#2"
      ],
      "result": 1,
-     "reason": "10 ÷ 10 is 1",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s11#1",
-         "step:s11#2"
-        ],
-        "out": "step:s12",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "10 ÷ 10 is 1"
     },
     {
      "id": "s13",
@@ -241,6 +254,10 @@
         "out": "step:s14",
         "span": 4
        }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -255,7 +272,7 @@
      "reason": "7 and a 0 in the ones: bring the 7 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:[db] if db is not None else [],top[k]",
        "op": "pv.bring_down"
       }
      ]
@@ -277,7 +294,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -296,7 +313,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

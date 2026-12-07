@@ -31,7 +31,12 @@
       "given:shape"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides"
+     "reason": "a square has 4 equal sides",
+     "aux": [
+      {
+       "op": "geo.side_count"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -63,20 +68,7 @@
       2,
       1
      ],
-     "reason": "write the perimeter, 120, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#2"
-        ],
-        "out": "step:s12",
-        "span": 10
-       }
-      }
-     ]
+     "reason": "write the perimeter, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -95,7 +87,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -114,7 +106,7 @@
      ],
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -136,7 +128,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -155,7 +147,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -171,7 +163,7 @@
      "reason": "3 × 4 = 12 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -195,7 +187,7 @@
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -219,7 +211,7 @@
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -235,7 +227,7 @@
      "reason": "so 0 in the ones of the quotient",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]

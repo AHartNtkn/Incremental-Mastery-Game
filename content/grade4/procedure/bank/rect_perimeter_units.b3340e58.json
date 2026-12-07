@@ -81,7 +81,13 @@
       "step:s2#3"
      ],
      "result": 19,
-     "reason": "add the next of the sides: 12 + 7"
+     "reason": "add the next of the sides: 12 + 7",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -91,7 +97,13 @@
       "step:s2#4"
      ],
      "result": 24,
-     "reason": "add the next of the sides: 19 + 5"
+     "reason": "add the next of the sides: 19 + 5",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -255,7 +267,7 @@
      "reason": "4 and a 0 in the ones: bring the 4 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -271,7 +283,7 @@
      "reason": "add the tens digits: 1 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -289,13 +301,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s10",
@@ -417,20 +423,7 @@
       2,
       1
      ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s3",
-         "step:s3"
-        ],
-        "out": "step:s9",
-        "span": 6
-       }
-      }
-     ]
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -440,13 +433,7 @@
       "step:s4#0"
      ],
      "result": 4,
-     "reason": "add the ones digits: 2 + 2",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.fact"
-      }
-     ]
+     "reason": "add the ones digits: 2 + 2"
     },
     {
      "id": "s6",
@@ -461,13 +448,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s7",
@@ -483,7 +464,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -501,13 +482,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s9",

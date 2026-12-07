@@ -28,7 +28,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -41,6 +47,20 @@
      "reason": "multiply the first denominator by the second denominator: 5 × 2",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:c_d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -51,7 +71,21 @@
       "given:c_d"
      ],
      "result": 4,
-     "reason": "multiply the first numerator by the second denominator: 2 × 2"
+     "reason": "multiply the first numerator by the second denominator: 2 × 2",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "given:c_d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -61,7 +95,21 @@
       "given:c_n"
      ],
      "result": 5,
-     "reason": "1 × 5 is 5"
+     "reason": "1 × 5 is 5",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "given:a_d"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -74,7 +122,7 @@
      "reason": "both in tenths: compare how many, 4 and 5",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -99,7 +147,7 @@
      "reason": "same-size parts: 4 < 5, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -132,7 +180,13 @@
       "given:a_n"
      ],
      "result": 4,
-     "reason": "the first fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the first fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -145,7 +199,7 @@
      "reason": "4 against the 5 parts of the whole: the first fraction is less than one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -165,7 +219,13 @@
       "given:c_n"
      ],
      "result": 2,
-     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -178,7 +238,7 @@
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -202,7 +262,7 @@
      "reason": "where each falls against one half settles it",
      "aux": [
       {
-       "key": "frac_compare:against_half",
+       "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
      ]

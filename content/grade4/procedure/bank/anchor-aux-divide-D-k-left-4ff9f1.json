@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-divide-D-k-left-4ff9f1",
+ "family": "step:aux:divide:D[k],left",
+ "numbers": "sampled (the work of div_1digit.10b45cab before step s12)",
+ "params": {
+  "inputs": [
+   "given:s9",
+   "given:s1#1"
+  ],
+  "rule": "pv.compose"
+ },
+ "givens": {
+  "a": 2659,
+  "b": 8,
+  "s1": [
+   9,
+   5,
+   6,
+   2
+  ],
+  "s2": "zero in this place",
+  "s3": 26,
+  "s4": "divide",
+  "s5": 3,
+  "s6": 24,
+  "s7": [
+   4,
+   2
+  ],
+  "s8": "no regroup",
+  "s9": 2,
+  "s10": "no regroup",
+  "s11": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s9",
+      "given:s1#1"
+     ],
+     "result": 25,
+     "reason": "2 hundreds left and 5 tens make 25 tens",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:D[k],left"
+}

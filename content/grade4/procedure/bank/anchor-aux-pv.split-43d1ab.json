@@ -1,44 +1,26 @@
 {
  "id": "anchor-aux-pv.split-43d1ab",
  "family": "step:aux:pv.split",
- "numbers": "sampled (the work of round_cards.99f4ada2 before step s14)",
+ "numbers": "sampled (the work of digit_ratio.33414317 before step s4)",
  "params": {
   "inputs": [
-   "given:s13"
+   "given:b"
   ],
   "rule": "pv.split"
  },
  "givens": {
-  "cards": [
-   9,
+  "a": 17960,
+  "b": 72305,
+  "digit": 7,
+  "s1": [
+   0,
    6,
+   9,
    7,
-   2
+   1
   ],
-  "target": 9700,
-  "unit": 100,
-  "want": "any",
-  "s1": 50,
-  "s2": [
-   0,
-   0,
-   7,
-   9
-  ],
-  "s3": [
-   0,
-   5
-  ],
-  "s4": 0,
-  "s5": "regroup",
-  "s6": "take one here",
-  "s7": 6,
-  "s8": 10,
-  "s9": 5,
-  "s10": 6,
-  "s11": 9,
-  "s12": 9750,
-  "s13": 9749
+  "s2": 3,
+  "s3": 7000
  },
  "traces": [
   {
@@ -49,15 +31,16 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s13"
+      "given:b"
      ],
      "result": [
-      9,
-      4,
-      7,
-      9
+      5,
+      0,
+      3,
+      2,
+      7
      ],
-     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place",
+     "reason": "write the second number, 72,305, in the place-value chart, one digit per place",
      "aux": [
       {
        "op": "pv.split"

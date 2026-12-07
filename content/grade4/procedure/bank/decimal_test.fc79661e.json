@@ -22,7 +22,12 @@
       9,
       10
      ],
-     "reason": "0.9: 9 tenths"
+     "reason": "0.9: 9 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -39,7 +44,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -58,6 +69,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -71,6 +88,20 @@
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
       "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:d",
+         "step:s1#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -84,7 +115,7 @@
      "reason": "9 × 10: each digit moves 1 place up",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -110,7 +141,7 @@
      "reason": "write one number, 90, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -164,7 +195,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -182,13 +213,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s12",
@@ -204,7 +229,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -222,13 +247,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s14",
@@ -244,7 +263,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -261,7 +280,7 @@
      "reason": "same-size parts: 90 = 90, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]

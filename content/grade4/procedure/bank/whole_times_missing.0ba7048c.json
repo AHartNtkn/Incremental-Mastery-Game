@@ -27,7 +27,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -40,6 +45,19 @@
      "reason": "15 × 1 is 15",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:c_n"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -69,20 +87,7 @@
       "step:s3#2"
      ],
      "result": 5,
-     "reason": "15 ÷ 3: 3 × 5 = 15",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s3#1",
-         "step:s3#2"
-        ],
-        "out": "step:s4",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "15 ÷ 3: 3 × 5 = 15"
     }
    ]
   }

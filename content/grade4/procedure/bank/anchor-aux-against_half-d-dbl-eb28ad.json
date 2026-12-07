@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-against_half-d-dbl-eb28ad",
+ "family": "step:aux:against_half:d,dbl",
+ "numbers": "sampled (the work of between_test.10f3e212 before step s6)",
+ "params": {
+  "inputs": [
+   "given:s5",
+   "given:mid#2"
+  ],
+  "rule": "cmp.digits"
+ },
+ "givens": {
+  "lo": [
+   2,
+   1,
+   4
+  ],
+  "mid": [
+   2,
+   2,
+   3
+  ],
+  "hi": [
+   3,
+   1,
+   6
+  ],
+  "stated": "<",
+  "s1": "=",
+  "s2": "compare the fractions",
+  "s3": 2,
+  "s4": "<",
+  "s5": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s5",
+      "given:mid#2"
+     ],
+     "result": ">",
+     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half",
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:against_half:d,dbl"
+}

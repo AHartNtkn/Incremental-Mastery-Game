@@ -52,7 +52,13 @@
       0,
       9
      ],
-     "reason": "write what is left so far, 90, in the place-value chart, one digit per place"
+     "reason": "write what is left so far, 90, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -64,7 +70,13 @@
       8,
       3
      ],
-     "reason": "write the next of the known parts, 38, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 38, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -83,7 +95,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -107,7 +119,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -125,7 +137,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -140,7 +152,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -156,7 +168,7 @@
      "reason": "subtract the ones digits: 10 − 8",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -186,7 +198,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -205,7 +217,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -247,7 +259,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -268,12 +280,6 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s12"
-     ],
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "sub.decide_lend_here"
-      }
      ]
     },
     {
@@ -286,12 +292,6 @@
      "reason": "take one from the tens: 5 becomes 4",
      "after": [
       "step:s13"
-     ],
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "cnt.prev"
-      }
      ]
     },
     {
@@ -301,13 +301,7 @@
       "step:s8"
      ],
      "result": 12,
-     "reason": "the ten you took joins the ones: 2 becomes 12",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "pv.add_ten"
-      }
-     ]
+     "reason": "the ten you took joins the ones: 2 becomes 12"
     },
     {
      "id": "s16",
@@ -320,7 +314,7 @@
      "reason": "subtract the ones digits: 12 − 7",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -350,7 +344,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -369,7 +363,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -453,7 +447,7 @@
      "reason": "add the ones digits: 8 + 7",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -471,13 +465,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s6",
@@ -492,7 +480,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -507,7 +495,7 @@
      "reason": "the 1 ten of 15 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -523,7 +511,7 @@
      "reason": "add the tens digits: 3 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -539,7 +527,7 @@
      "reason": "and the 1 carried into the tens: 4 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -557,13 +545,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s11",
@@ -597,7 +579,7 @@
      "reason": "write the whole, 90, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "missing_part_of:add_many,p0",
+       "key": "missing_part_of:s,w",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -607,6 +589,10 @@
         "out": "step:s20",
         "span": 9
        }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -627,7 +613,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -651,7 +637,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -669,7 +655,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -684,7 +670,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -700,7 +686,7 @@
      "reason": "subtract the ones digits: 10 − 5",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -730,7 +716,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -749,7 +735,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

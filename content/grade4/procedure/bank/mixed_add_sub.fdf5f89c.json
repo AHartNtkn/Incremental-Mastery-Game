@@ -97,7 +97,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -110,6 +115,20 @@
      "reason": "add the second wholes and the first wholes: 4 + 3",
      "after": [
       "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "mixed_add:w1,w2",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -120,7 +139,21 @@
       "step:s1#2"
      ],
      "result": 7,
-     "reason": "add the second parts and the first parts: 5 + 2"
+     "reason": "add the second parts and the first parts: 5 + 2",
+     "aux": [
+      {
+       "key": "mixed_add:n1,n2",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "step:s1#4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -139,7 +172,7 @@
      "feature": "the parts make at least one whole",
      "aux": [
       {
-       "key": "mixed_add:add.fact,p4",
+       "key": "mixed_add:d,n",
        "op": "mix.decide_keep"
       }
      ]
@@ -161,6 +194,12 @@
      "feature": "the first fraction's parts are fewer than the second's",
      "after": [
       "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "mixed_sub:n1,n2",
+       "op": "mix.decide_no_trade"
+      }
      ]
     },
     {
@@ -174,6 +213,20 @@
      "reason": "take the wholes taken away from the wholes: 7 − 2",
      "after": [
       "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "mixed_sub:w1,w2",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s2#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -184,7 +237,21 @@
       "step:s2#2"
      ],
      "result": 3,
-     "reason": "take the parts taken away from the parts: 7 − 4"
+     "reason": "take the parts taken away from the parts: 7 − 4",
+     "aux": [
+      {
+       "key": "mixed_sub:n1,n2",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s2#2"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -285,7 +352,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -300,6 +372,12 @@
      "reason": "a whole is 8/8",
      "after": [
       "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
      ]
     },
     {
@@ -313,7 +391,7 @@
      "reason": "multiply the wholes by the parts in one whole: 3 × 8",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -337,7 +415,7 @@
      "reason": "add the parts in the wholes and the extra parts: 24 + 2",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -361,7 +439,7 @@
      "reason": "multiply the wholes by the parts in one whole: 4 × 8",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -385,7 +463,7 @@
      "reason": "add the parts in the wholes and the extra parts: 32 + 5",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -409,7 +487,7 @@
      "reason": "multiply the wholes by the parts in one whole: 2 × 8",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -433,7 +511,7 @@
      "reason": "add the parts in the wholes and the extra parts: 16 + 4",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -494,7 +572,7 @@
      "reason": "add the ones digits: 7 + 6",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -512,13 +590,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s15",
@@ -533,7 +605,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -548,7 +620,7 @@
      "reason": "the 1 ten of 13 goes to the tens as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -564,7 +636,7 @@
      "reason": "add the tens digits: 3 + 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -580,7 +652,7 @@
      "reason": "and the 1 carried into the tens: 5 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -598,13 +670,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s20",
@@ -647,6 +713,10 @@
         "out": "step:s25",
         "span": 5
        }
+      },
+      {
+       "key": "columns:b",
+       "op": "pv.split"
       }
      ]
     },
@@ -661,7 +731,7 @@
      "reason": "3 and a 0 in the ones: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:[db] if db is not None else [],top[k]",
        "op": "pv.bring_down"
       }
      ]
@@ -683,7 +753,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -702,7 +772,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -758,12 +828,6 @@
      "reason": "how many 8s fit in 43? 5",
      "after": [
       "step:s26"
-     ],
-     "aux": [
-      {
-       "key": "divide:p0[],p1",
-       "op": "div.qdigit"
-      }
      ]
     },
     {
@@ -777,7 +841,7 @@
      "reason": "5 groups of 8 use up 40",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -803,7 +867,7 @@
      "reason": "write what is used, 40, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:a,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -827,7 +891,7 @@
      "reason": "3 and a 0 in the ones: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:[db] if db is not None else [],top[k]",
        "op": "pv.bring_down"
       }
      ]
@@ -849,7 +913,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -868,7 +932,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

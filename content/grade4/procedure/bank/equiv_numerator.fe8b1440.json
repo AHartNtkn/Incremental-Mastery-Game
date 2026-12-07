@@ -19,7 +19,20 @@
       "given:a_d"
      ],
      "result": 10,
-     "reason": "100 ÷ 10: each digit moves one place down, 10"
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:D",
+         "given:a_d"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -75,7 +88,12 @@
       "given:a_n"
      ],
      "result": 30,
-     "reason": "each tenth is ten hundredths: 3 tenths = 30 hundredths"
+     "reason": "each tenth is ten hundredths: 3 tenths = 30 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
     },
     {
      "id": "s2",

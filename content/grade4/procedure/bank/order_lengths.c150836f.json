@@ -64,20 +64,7 @@
       "step:s2#2"
      ],
      "result": 9,
-     "reason": "multiply the number of big units by the small units in one: 3 × 3",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#2"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the number of big units by the small units in one: 3 × 3"
     },
     {
      "id": "s4",
@@ -87,7 +74,12 @@
       "given:small"
      ],
      "result": 12,
-     "reason": "how many inches in one foot?"
+     "reason": "how many inches in one foot?",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -118,20 +110,7 @@
       2,
       1
      ],
-     "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s5#1",
-         "step:s5#2"
-        ],
-        "out": "step:s18",
-        "span": 13
-       }
-      }
-     ]
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -144,7 +123,7 @@
      "reason": "1 × 9 is 9",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -165,13 +144,7 @@
       "place:1"
      ],
      "result": 90,
-     "reason": "1 ten × 9 = 9 tens, which is 90",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 9 = 9 tens, which is 90"
     },
     {
      "id": "s9",
@@ -184,7 +157,7 @@
      "reason": "the ones digit of the small units in one times the ones digit of the number of big units: 2 × 9 = 18",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -232,7 +205,7 @@
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -248,7 +221,7 @@
      "reason": "add the tens digits: 9 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -266,13 +239,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s15",
@@ -287,7 +254,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -302,7 +269,7 @@
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -314,13 +281,7 @@
       "step:s16"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the hundreds",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the hundreds"
     },
     {
      "id": "s18",
@@ -368,20 +329,7 @@
       2,
       1
      ],
-     "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s19#1",
-         "step:s19#2"
-        ],
-        "out": "step:s29",
-        "span": 10
-       }
-      }
-     ]
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -394,7 +342,7 @@
      "reason": "1 × 8 is 8",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -415,13 +363,7 @@
       "place:1"
      ],
      "result": 80,
-     "reason": "1 ten × 8 = 8 tens, which is 80",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 8 = 8 tens, which is 80"
     },
     {
      "id": "s23",
@@ -434,7 +376,7 @@
      "reason": "the ones digit of the small units in one times the ones digit of the number of big units: 2 × 8 = 16",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -482,7 +424,7 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -498,7 +440,7 @@
      "reason": "add the tens digits: 8 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -516,13 +458,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s29",
@@ -598,7 +534,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -616,13 +552,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s36",
@@ -638,7 +568,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -656,13 +586,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s38",
@@ -678,7 +602,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -696,13 +620,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s40",
@@ -720,6 +638,12 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s39"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
      ]
     },
     {
@@ -734,6 +658,12 @@
      "reason": "place 108 inches at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s40"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -768,7 +698,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -786,13 +716,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s46",
@@ -810,6 +734,12 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
      ]
     },
     {
@@ -826,7 +756,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -844,13 +774,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s49",
@@ -868,6 +792,12 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
      ]
     },
     {
@@ -884,6 +814,12 @@
      "reason": "place 96 inches at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s49"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -919,7 +855,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -937,13 +873,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s55",
@@ -959,7 +889,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -977,13 +907,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s57",
@@ -999,7 +923,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1017,13 +941,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s59",
@@ -1041,6 +959,12 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s58"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
      ]
     },
     {
@@ -1057,7 +981,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1075,13 +999,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s62",
@@ -1097,7 +1015,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1115,13 +1033,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s64",
@@ -1137,7 +1049,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1155,13 +1067,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s66",
@@ -1177,7 +1083,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1211,7 +1117,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1229,13 +1135,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s70",
@@ -1253,6 +1153,12 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s69"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
      ]
     },
     {
@@ -1271,6 +1177,12 @@
      "reason": "place 100 inches just after 96 inches: gap 1 of the row from its start",
      "after": [
       "step:s70"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {

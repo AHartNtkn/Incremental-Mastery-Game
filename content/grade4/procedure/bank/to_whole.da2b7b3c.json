@@ -34,7 +34,12 @@
       12,
       12
      ],
-     "reason": "1 whole is 12/12"
+     "reason": "1 whole is 12/12",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -64,20 +69,7 @@
       "step:s2#2"
      ],
      "result": 8,
-     "reason": "take the parts given from the parts in a whole: 12 − 4",
-     "aux": [
-      {
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#2"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "take the parts given from the parts in a whole: 12 − 4"
     },
     {
      "id": "s4",

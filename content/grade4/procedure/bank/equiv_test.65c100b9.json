@@ -28,7 +28,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -41,6 +47,20 @@
      "reason": "6 × 10: each digit moves 1 place up",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:c_d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -51,7 +71,21 @@
       "given:c_d"
      ],
      "result": 30,
-     "reason": "multiply the first numerator by the second denominator: 5 × 6"
+     "reason": "multiply the first numerator by the second denominator: 5 × 6",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "given:c_d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -61,7 +95,21 @@
       "given:a_d"
      ],
      "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up"
+     "reason": "3 × 10: each digit moves 1 place up",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "given:a_d"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -76,7 +124,7 @@
      "reason": "write one number, 30, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -130,7 +178,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -148,13 +196,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s11",
@@ -170,7 +212,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -188,13 +230,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s13",
@@ -210,7 +246,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -227,7 +263,7 @@
      "reason": "same-size parts: 30 = 30, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -268,7 +304,13 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -281,6 +323,20 @@
      "reason": "multiply the numerator by the other numerator: 5 × 3",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "given:c_n"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -291,7 +347,21 @@
       "given:a_d"
      ],
      "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up"
+     "reason": "3 × 10: each digit moves 1 place up",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:c_n"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -301,7 +371,21 @@
       "given:a_n"
      ],
      "result": 30,
-     "reason": "multiply the denominator by the other numerator: 6 × 5"
+     "reason": "multiply the denominator by the other numerator: 6 × 5",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_d",
+         "given:a_n"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -316,7 +400,7 @@
      "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal",
      "aux": [
       {
-       "key": "frac_compare:mul.fact",
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
      ]
@@ -349,7 +433,13 @@
       "given:a_n"
      ],
      "result": 10,
-     "reason": "the first fraction against one half: double its 5 parts, 5 × 2"
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -364,7 +454,7 @@
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -418,7 +508,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -436,13 +526,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s8",
@@ -458,7 +542,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -476,13 +560,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s10",
@@ -498,7 +576,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -510,7 +588,13 @@
       "given:c_n"
      ],
      "result": 6,
-     "reason": "the second fraction against one half: double its 3 parts, 3 × 2"
+     "reason": "the second fraction against one half: double its 3 parts, 3 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -523,7 +607,7 @@
      "reason": "6 against the 6 parts of the whole: the second fraction is exactly one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -547,7 +631,7 @@
      "reason": "where each falls against one half settles it",
      "aux": [
       {
-       "key": "frac_compare:against_half",
+       "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
      ]

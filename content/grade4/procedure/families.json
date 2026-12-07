@@ -1560,18 +1560,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:cnt.intervals",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.intervals",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.intervals",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:ang.full_turn",
   "givens": [
    "in0"
@@ -1605,19 +1593,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:geo.name_figure",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.units_in",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.units_in",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.units_in",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -1658,139 +1633,55 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:logic.and",
+  "id": "step:pv.combine",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3",
+   "in4"
+  ],
+  "requested": "the result of one step of pv.combine",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.combine",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.combine",
+  "givens": [
+   "terms"
+  ],
+  "requested": "the result of one step of aux:pv.combine",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:pv.combine",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.units_in",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of logic.and",
+  "requested": "the result of one step of pv.units_in",
   "params": {},
   "fixed": {},
-  "checker": "step:logic.and",
+  "checker": "step:pv.units_in",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:logic.and",
-  "givens": [
-   "m",
-   "of",
-   "k",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:logic.and",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:logic.and",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.of_parts",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.of_parts",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.of_parts",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.of_parts",
-  "givens": [
-   "deg",
-   "turn",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:frac.of_parts",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.of_parts",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mul.fact",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of mul.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mul.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mul.one",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of mul.one",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mul.one",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.tenths_as_hundredths",
+  "id": "step:rel.area_side",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.tenths_as_hundredths",
+  "requested": "the result of one step of rel.area_side",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.tenths_as_hundredths",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:ans.state",
-  "givens": [
-   "a_n",
-   "a_d",
-   "D",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:ans.state",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:ans.state",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_same",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_same",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_same",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:add.fact",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of add.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:add.fact",
+  "checker": "step:rel.area_side",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -1808,262 +1699,95 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:mul.fact",
+  "id": "step:aux:test.divides",
   "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
+   "m",
+   "of",
+   "b",
+   "factor",
    "s1"
   ],
-  "requested": "the result of one step of aux:mul.fact",
+  "requested": "the result of one step of aux:test.divides",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:mul.fact",
+  "checker": "step:aux:test.divides",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.div10",
+  "id": "step:logic.and",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of pv.div10",
+  "requested": "the result of one step of logic.and",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.div10",
+  "checker": "step:logic.and",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.equal_groups_total",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rel.equal_groups_total",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.equal_groups_total",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.times_pow10",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.times_pow10",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.times_pow10",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:eq.write_total",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of eq.write_total",
-  "params": {},
-  "fixed": {},
-  "checker": "step:eq.write_total",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:eq.write_total",
+  "id": "step:aux:logic.and",
   "givens": [
    "k",
-   "each",
-   "letter",
-   "story",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:eq.write_total",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:eq.write_total",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.parts",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.parts",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.parts",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:div.fact",
-  "givens": [
    "a_n",
    "a_d",
-   "model",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:div.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:div.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.shaded",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.shaded",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.shaded",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.area_side",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.area_side",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.area_side",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.decide_same",
-  "givens": [
    "shapes",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:frac.decide_same",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.decide_same",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:add.digit_on",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of add.digit_on",
-  "params": {},
-  "fixed": {},
-  "checker": "step:add.digit_on",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:dec.read_model",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of dec.read_model",
-  "params": {},
-  "fixed": {},
-  "checker": "step:dec.read_model",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.tenths_as_hundredths",
-  "givens": [
-   "models",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:pv.tenths_as_hundredths",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.tenths_as_hundredths",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.whole_as",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of frac.whole_as",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.whole_as",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:sub.fact",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of sub.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:sub.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:sub.fact",
-  "givens": [
-   "models",
    "s1",
    "s2",
    "s3",
    "s4",
-   "s5"
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19"
   ],
-  "requested": "the result of one step of aux:sub.fact",
+  "requested": "the result of one step of aux:logic.and",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:sub.fact",
+  "checker": "step:aux:logic.and",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:sub.fact:missing_part_of:add_many,p0",
-  "givens": [
-   "nums",
-   "d",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:sub.fact:missing_part_of:add_many,p0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:sub.fact:missing_part_of:add_many,p0",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mix.decide_no_trade",
+  "id": "step:logic.and_not",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of mix.decide_no_trade",
+  "requested": "the result of one step of logic.and_not",
   "params": {},
   "fixed": {},
-  "checker": "step:mix.decide_no_trade",
+  "checker": "step:logic.and_not",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:logic.and_not",
+  "givens": [
+   "m",
+   "of",
+   "b",
+   "factor",
+   "s1",
+   "s2"
+  ],
+  "requested": "the result of one step of aux:logic.and_not",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:logic.and_not",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2137,33 +1861,405 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.take_away",
+  "id": "step:aux:ang.full_turn",
   "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
+   "deg",
+   "turn"
   ],
-  "requested": "the result of one step of rel.take_away",
+  "requested": "the result of one step of aux:ang.full_turn",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.take_away",
+  "checker": "step:aux:ang.full_turn",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:rel.take_away",
+  "id": "step:frac.of_parts",
   "givens": [
-   "nums",
-   "d",
-   "story",
-   "s1",
-   "s2"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of aux:rel.take_away",
+  "requested": "the result of one step of frac.of_parts",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:rel.take_away",
+  "checker": "step:frac.of_parts",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac.of_parts",
+  "givens": [
+   "models",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:frac.of_parts",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac.of_parts",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.fact",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of mul.fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mul.fact",
+  "givens": [
+   "k",
+   "a_n",
+   "a_d"
+  ],
+  "requested": "the result of one step of aux:mul.fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mul.fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.equal_groups_total",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rel.equal_groups_total",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.equal_groups_total",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.one",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of mul.one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.one",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:ans.state",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25"
+  ],
+  "requested": "the result of one step of aux:ans.state",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:ans.state",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.write_total",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of eq.write_total",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.write_total",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:eq.write_total",
+  "givens": [
+   "k",
+   "each",
+   "letter",
+   "story",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:eq.write_total",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:eq.write_total",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.div10",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.div10",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.div10",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.times_pow10",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.times_pow10",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.times_pow10",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.tenths_as_hundredths",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.tenths_as_hundredths",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.tenths_as_hundredths",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.tenths_as_hundredths",
+  "givens": [
+   "xs",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8"
+  ],
+  "requested": "the result of one step of aux:pv.tenths_as_hundredths",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:pv.tenths_as_hundredths",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.parts",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.parts",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.parts",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:cnt.parts",
+  "givens": [
+   "a_n",
+   "a_d",
+   "model"
+  ],
+  "requested": "the result of one step of aux:cnt.parts",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:cnt.parts",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.shaded",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.shaded",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.shaded",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.area",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.area",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.area",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:unit.area",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of unit.area",
+  "params": {},
+  "fixed": {},
+  "checker": "step:unit.area",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.decide_same",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_same",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_same",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac.decide_same",
+  "givens": [
+   "shapes",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:frac.decide_same",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac.decide_same",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:add.fact",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of add.fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:add.fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dec.read_model",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of dec.read_model",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dec.read_model",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:add.digit_on",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of add.digit_on",
+  "params": {},
+  "fixed": {},
+  "checker": "step:add.digit_on",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:add_many:s_,x",
+  "givens": [
+   "wholes",
+   "nums",
+   "d",
+   "t_w",
+   "t_n",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "requested": "the result of one step of aux:add_many:s_,x",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:add_many:s_,x",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:sub.fact",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of sub.fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:sub.fact",
+  "givens": [
+   "models",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:sub.fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:sub.fact",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2183,29 +2279,20 @@
  {
   "id": "step:aux:test.equal",
   "givens": [
+   "wholes",
    "nums",
    "d",
+   "t_w",
    "t_n",
    "s1",
-   "s2"
+   "s2",
+   "s3",
+   "s4"
   ],
   "requested": "the result of one step of aux:test.equal",
   "params": {},
   "fixed": {},
   "checker": "step:aux:test.equal",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.combine",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.combine",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.combine",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2235,88 +2322,17 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:add.fact:to_improper:mul.fact,p1",
+  "id": "step:aux:cnt.items",
   "givens": [
-   "wholes",
-   "nums",
-   "d",
-   "t_w",
-   "t_n",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
+   "k",
+   "a_n",
+   "a_d",
+   "shapes"
   ],
-  "requested": "the result of one step of aux:add.fact:to_improper:mul.fact,p1",
+  "requested": "the result of one step of aux:cnt.items",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:add.fact:to_improper:mul.fact,p1",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:add.fact",
-  "givens": [
-   "l",
-   "w",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:add.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:add.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.combine",
-  "givens": [
-   "terms"
-  ],
-  "requested": "the result of one step of aux:pv.combine",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.combine",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mul.fact:to_improper:frac.whole_as#0,p0",
-  "givens": [
-   "wholes",
-   "nums",
-   "d",
-   "t_w",
-   "t_n",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7"
-  ],
-  "requested": "the result of one step of aux:mul.fact:to_improper:frac.whole_as#0,p0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.fact:to_improper:frac.whole_as#0,p0",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.bring_down",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.bring_down",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.bring_down",
+  "checker": "step:aux:cnt.items",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2330,161 +2346,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:mix.decide_keep",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mix.decide_keep:mixed_add:add.fact,p4",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:mix.decide_keep:mixed_add:add.fact,p4",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mix.decide_keep:mixed_add:add.fact,p4",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.join",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.join",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.join",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rel.join",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "w3",
-   "n3",
-   "d",
-   "story"
-  ],
-  "requested": "the result of one step of aux:rel.join",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.join",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:eq.write_frac_sum",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of eq.write_frac_sum",
-  "params": {},
-  "fixed": {},
-  "checker": "step:eq.write_frac_sum",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:eq.write_frac_sum",
-  "givens": [
-   "nums",
-   "d",
-   "story",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:eq.write_frac_sum",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:eq.write_frac_sum",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mix.decide_keep",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "story",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:mix.decide_keep",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mix.decide_keep",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.next",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.next",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.next",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:sub.fact:mixed_add:add.fact,p4",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:sub.fact:mixed_add:add.fact,p4",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:sub.fact:mixed_add:add.fact,p4",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cnt.next:mixed_add:add.fact",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5"
-  ],
-  "requested": "the result of one step of aux:cnt.next:mixed_add:add.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cnt.next:mixed_add:add.fact",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2506,95 +2367,15 @@
   "givens": [
    "shapes",
    "s1",
-   "s2"
+   "s2",
+   "s3",
+   "s4",
+   "s5"
   ],
   "requested": "the result of one step of aux:frac.as_whole",
   "params": {},
   "fixed": {},
   "checker": "step:aux:frac.as_whole",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:logic.and_not",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of logic.and_not",
-  "params": {},
-  "fixed": {},
-  "checker": "step:logic.and_not",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:logic.and_not",
-  "givens": [
-   "m",
-   "of",
-   "b",
-   "factor",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:logic.and_not",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:logic.and_not",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.area",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.area",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.area",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:unit.area",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of unit.area",
-  "params": {},
-  "fixed": {},
-  "checker": "step:unit.area",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.add_to_make",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of rel.add_to_make",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.add_to_make",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rel.add_to_make",
-  "givens": [
-   "n",
-   "d",
-   "story",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:rel.add_to_make",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.add_to_make",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2642,143 +2423,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:qty.share",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of qty.share",
-  "params": {},
-  "fixed": {},
-  "checker": "step:qty.share",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:qty.share",
-  "givens": [
-   "scale",
-   "label",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:qty.share",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:qty.share",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.level",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.level",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.level",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:qty.groups_total",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of qty.groups_total",
-  "params": {},
-  "fixed": {},
-  "checker": "step:qty.groups_total",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:qty.groups_total",
-  "givens": [
-   "n",
-   "d",
-   "line",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:qty.groups_total",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:qty.groups_total",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:unit.factor",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of unit.factor",
-  "params": {},
-  "fixed": {},
-  "checker": "step:unit.factor",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.times_pow10",
-  "givens": [
-   "q",
-   "from",
-   "to",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:pv.times_pow10",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.times_pow10",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ang.decide_inner",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of ang.decide_inner",
-  "params": {},
-  "fixed": {},
-  "checker": "step:ang.decide_inner",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ang.read",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of ang.read",
-  "params": {},
-  "fixed": {},
-  "checker": "step:ang.read",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:ang.read",
-  "givens": [
-   "base",
-   "ray",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:ang.read",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:ang.read",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:cnt.prev",
   "givens": [
    "in0"
@@ -2818,56 +2462,23 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:add.fact:mixed_sub:frac.whole_as#0,p1",
+  "id": "step:aux:divide:b,q",
   "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:add.fact:mixed_sub:frac.whole_as#0,p1",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:add.fact:mixed_sub:frac.whole_as#0,p1",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:sub.fact:mixed_sub:add.fact,p3",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
+   "n",
+   "k",
    "s1",
    "s2",
    "s3",
    "s4",
    "s5",
-   "s6"
+   "s6",
+   "s7",
+   "s8"
   ],
-  "requested": "the result of one step of aux:sub.fact:mixed_sub:add.fact,p3",
+  "requested": "the result of one step of aux:divide:b,q",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:sub.fact:mixed_sub:add.fact,p3",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.equation_addend",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.equation_addend",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.equation_addend",
+  "checker": "step:aux:divide:b,q",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2885,33 +2496,27 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:mul.fact:divide:div.qdigit,p1",
+  "id": "step:aux:divide:a,used",
   "givens": [
-   "a",
-   "b",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:mul.fact:divide:div.qdigit,p1",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.fact:divide:div.qdigit,p1",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:sub.fact:divide:mul.fact,p0[]",
-  "givens": [
-   "n",
-   "k",
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
    "s1",
    "s2",
    "s3",
-   "s4"
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8"
   ],
-  "requested": "the result of one step of aux:sub.fact:divide:mul.fact,p0[]",
+  "requested": "the result of one step of aux:divide:a,used",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:sub.fact:divide:mul.fact,p0[]",
+  "checker": "step:aux:divide:a,used",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2925,66 +2530,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:div.qdigit",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rel.equal_groups_total",
-  "givens": [
-   "nums",
-   "d",
-   "days",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:rel.equal_groups_total",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.equal_groups_total",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:dec.read",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of dec.read",
-  "params": {},
-  "fixed": {},
-  "checker": "step:dec.read",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:dec.in_units",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of dec.in_units",
-  "params": {},
-  "fixed": {},
-  "checker": "step:dec.in_units",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:dec.in_units",
-  "givens": [
-   "x",
-   "start",
-   "end",
-   "line",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:dec.in_units",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:dec.in_units",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3031,340 +2576,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.decide_num_same",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_num_same",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_num_same",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.via_numerators",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.via_numerators",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.via_numerators",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.via_numerators:frac_compare:mul.fact",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:frac.via_numerators:frac_compare:mul.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.via_numerators:frac_compare:mul.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:test.relation",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of test.relation",
-  "params": {},
-  "fixed": {},
-  "checker": "step:test.relation",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:test.relation",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "stated",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14"
-  ],
-  "requested": "the result of one step of aux:test.relation",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:test.relation",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.digits",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.digits",
-  "givens": [
-   "k",
-   "a_n",
-   "a_d",
-   "stated",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ins.decide_here",
+  "id": "step:pv.decide_no_term",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of ins.decide_here",
+  "requested": "the result of one step of pv.decide_no_term",
   "params": {},
   "fixed": {},
-  "checker": "step:ins.decide_here",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ord.place",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of ord.place",
-  "params": {},
-  "fixed": {},
-  "checker": "step:ord.place",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:unit.compare",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of unit.compare",
-  "params": {},
-  "fixed": {},
-  "checker": "step:unit.compare",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.digits:frac_compare:common_scale",
-  "givens": [
-   "x",
-   "n",
-   "d",
-   "stated",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:cmp.digits:frac_compare:common_scale",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cmp.digits:frac_compare:common_scale",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.cmp_like",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of frac.cmp_like",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.cmp_like",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
-  "givens": [
-   "x",
-   "n",
-   "d",
-   "stated",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mix.decide_wholes_differ",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of mix.decide_wholes_differ",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mix.decide_wholes_differ",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mix.decide_wholes_differ:compare_mixed:cmp.digits",
-  "givens": [
-   "lo",
-   "mid",
-   "hi",
-   "stated",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:mix.decide_wholes_differ:compare_mixed:cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mix.decide_wholes_differ:compare_mixed:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_scale_first",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_scale_first",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_scale_first",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mul.fact:common_scale:div.fact,p0",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "stated",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:mul.fact:common_scale:div.fact,p0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.fact:common_scale:div.fact,p0",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.via_numerators:frac_compare:p1,sub.fact",
-  "givens": [
-   "models",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6"
-  ],
-  "requested": "the result of one step of aux:frac.via_numerators:frac_compare:p1,sub.fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.via_numerators:frac_compare:p1,sub.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.via_gap",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of frac.via_gap",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.via_gap",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.via_gap:frac_compare:frac.via_numerators",
-  "givens": [
-   "models",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7"
-  ],
-  "requested": "the result of one step of aux:frac.via_gap:frac_compare:frac.via_numerators",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.via_gap:frac_compare:frac.via_numerators",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mul.fact:partial_products:p0[],p1[]",
-  "givens": [
-   "models",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9"
-  ],
-  "requested": "the result of one step of aux:mul.fact:partial_products:p0[],p1[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.fact:partial_products:p0[],p1[]",
+  "checker": "step:pv.decide_no_term",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3382,22 +2601,50 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.term:partial_products:mul.fact",
+  "id": "step:aux:expanded:N[k]",
   "givens": [
-   "models",
+   "n",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:expanded:N[k]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:expanded:N[k]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:partial_products:a",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "requested": "the result of one step of aux:partial_products:a",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:partial_products:a",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:partial_products:da,db",
+  "givens": [
+   "a",
+   "b",
+   "c",
+   "letter",
+   "story",
    "s1",
    "s2",
    "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8"
+   "s4"
   ],
-  "requested": "the result of one step of aux:pv.term:partial_products:mul.fact",
+  "requested": "the result of one step of aux:partial_products:da,db",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.term:partial_products:mul.fact",
+  "checker": "step:aux:partial_products:da,db",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3431,365 +2678,122 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.decide_no_term",
+  "id": "step:frac.whole_as",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.decide_no_term",
+  "requested": "the result of one step of frac.whole_as",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.decide_no_term",
+  "checker": "step:frac.whole_as",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.decide_no_term:expanded:p0[]",
+  "id": "step:aux:frac.whole_as",
   "givens": [
-   "n",
-   "s1"
+   "nums",
+   "d"
   ],
-  "requested": "the result of one step of aux:pv.decide_no_term:expanded:p0[]",
+  "requested": "the result of one step of aux:frac.whole_as",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.decide_no_term:expanded:p0[]",
+  "checker": "step:aux:frac.whole_as",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.term:expanded:p0[]",
+  "id": "step:aux:missing_part_of:s,w",
   "givens": [
-   "n",
+   "nums",
+   "d",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:missing_part_of:s,w",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:missing_part_of:s,w",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:sub_many:k,x",
+  "givens": [
+   "nums",
+   "d",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:sub_many:k,x",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:sub_many:k,x",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:to_improper:a,n",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "requested": "the result of one step of aux:to_improper:a,n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:to_improper:a,n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.take_away",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of rel.take_away",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.take_away",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:rel.take_away",
+  "givens": [
+   "nums",
+   "d",
+   "story",
    "s1",
    "s2"
   ],
-  "requested": "the result of one step of aux:pv.term:expanded:p0[]",
+  "requested": "the result of one step of aux:rel.take_away",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.term:expanded:p0[]",
+  "checker": "step:aux:rel.take_away",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:sub.decide_no_regroup",
+  "id": "step:aux:rel.equal_groups_total",
   "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of sub.decide_no_regroup",
-  "params": {},
-  "fixed": {},
-  "checker": "step:sub.decide_no_regroup",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:sub.decide_no_regroup:columns:p0[],p1[]",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9"
-  ],
-  "requested": "the result of one step of aux:sub.decide_no_regroup:columns:p0[],p1[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:sub.decide_no_regroup:columns:p0[],p1[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:sub.fact:columns:p0[],p1[]",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10"
-  ],
-  "requested": "the result of one step of aux:sub.fact:columns:p0[],p1[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:sub.fact:columns:p0[],p1[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.bring_down:columns:p0[]",
-  "givens": [
-   "w1",
-   "n1",
-   "w2",
-   "n2",
-   "d",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8"
-  ],
-  "requested": "the result of one step of aux:pv.bring_down:columns:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.bring_down:columns:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.compose",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.compose",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.compose",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.compose:any:row",
-  "givens": [
-   "whole",
-   "known",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7"
-  ],
-  "requested": "the result of one step of aux:pv.compose:any:row",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.compose:any:row",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.all_zero",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.all_zero",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.all_zero",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.hundredths_as_tenths",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.hundredths_as_tenths",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.hundredths_as_tenths",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.hundredths_as_tenths",
-  "givens": [
-   "b",
-   "t",
-   "story",
-   "tenths",
-   "hundredths",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9"
-  ],
-  "requested": "the result of one step of aux:pv.hundredths_as_tenths",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.hundredths_as_tenths",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:add.fact:columns:p0[]",
-  "givens": [
-   "q",
-   "from",
-   "to",
-   "extra",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9"
-  ],
-  "requested": "the result of one step of aux:add.fact:columns:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:add.fact:columns:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:add.decide_carry",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of add.decide_carry",
-  "params": {},
-  "fixed": {},
-  "checker": "step:add.decide_carry",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:add.decide_carry:columns:p0[]",
-  "givens": [
-   "q",
-   "from",
-   "to",
-   "extra",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10"
-  ],
-  "requested": "the result of one step of aux:add.decide_carry:columns:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:add.decide_carry:columns:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:div.decide_divide",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of div.decide_divide",
-  "params": {},
-  "fixed": {},
-  "checker": "step:div.decide_divide",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:div.decide_divide:divide:p0[],p1",
-  "givens": [
-   "a",
-   "b",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:div.decide_divide:divide:p0[],p1",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:div.decide_divide:divide:p0[],p1",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.compose:divide:left,p0[]",
-  "givens": [
-   "a",
-   "b",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:pv.compose:divide:left,p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.compose:divide:left,p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:test.zero",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of test.zero",
-  "params": {},
-  "fixed": {},
-  "checker": "step:test.zero",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.share_equally",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.share_equally",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.share_equally",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rem.decide_drop",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rem.decide_drop",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rem.decide_drop",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rem.decide_drop",
-  "givens": [
-   "a",
-   "b",
+   "n",
+   "p1",
+   "p2",
    "story",
    "s1",
    "s2",
@@ -3804,52 +2808,277 @@
    "s11",
    "s12",
    "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20",
-   "s21",
-   "s22"
+   "s14"
   ],
-  "requested": "the result of one step of aux:rem.decide_drop",
+  "requested": "the result of one step of aux:rel.equal_groups_total",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:rem.decide_drop",
+  "checker": "step:aux:rel.equal_groups_total",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.join",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.join",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.join",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:to_improper:d",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
+   "s1",
+   "s2"
+  ],
+  "requested": "the result of one step of aux:to_improper:d",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:to_improper:d",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:to_improper:one,w",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:to_improper:one,w",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:to_improper:one,w",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.bring_down",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.bring_down",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.bring_down",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.add_to_make",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of rel.add_to_make",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.add_to_make",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:rel.add_to_make",
+  "givens": [
+   "n",
+   "d",
+   "story",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:rel.add_to_make",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.add_to_make",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:rel.join",
+  "givens": [
+   "nums",
+   "d",
+   "story",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:rel.join",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.join",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.write_frac_sum",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of eq.write_frac_sum",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.write_frac_sum",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:eq.write_frac_sum",
+  "givens": [
+   "nums",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:eq.write_frac_sum",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:eq.write_frac_sum",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_add:w1,w2",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:mixed_add:w1,w2",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_add:w1,w2",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_add:n1,n2",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2"
+  ],
+  "requested": "the result of one step of aux:mixed_add:n1,n2",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_add:n1,n2",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_add:d,n",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:mixed_add:d,n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_add:d,n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.next",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.next",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.next",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_add:w",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:mixed_add:w",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_add:w",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mix.decide_keep",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:mix.decide_keep",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mix.decide_keep",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:aux:cnt.next",
   "givens": [
-   "a",
-   "b",
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
    "story",
    "s1",
    "s2",
    "s3",
    "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20",
-   "s21",
-   "s22",
-   "s23"
+   "s5"
   ],
   "requested": "the result of one step of aux:cnt.next",
   "params": {},
@@ -3859,48 +3088,333 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.times_as_many",
+  "id": "step:mix.decide_no_trade",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of rel.times_as_many",
+  "requested": "the result of one step of mix.decide_no_trade",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.times_as_many",
+  "checker": "step:mix.decide_no_trade",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:rel.times_as_many",
+  "id": "step:aux:mixed_sub:n1,n2",
   "givens": [
-   "a",
-   "k",
-   "size",
-   "story"
-  ],
-  "requested": "the result of one step of aux:rel.times_as_many",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.times_as_many",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rel.how_many_groups",
-  "givens": [
-   "a",
-   "k",
-   "size",
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "w3",
+   "n3",
+   "d",
    "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8"
+  ],
+  "requested": "the result of one step of aux:mixed_sub:n1,n2",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_sub:n1,n2",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_sub:w1,w2",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "w3",
+   "n3",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7"
+  ],
+  "requested": "the result of one step of aux:mixed_sub:w1,w2",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_sub:w1,w2",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_sub:w1",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2"
+  ],
+  "requested": "the result of one step of aux:mixed_sub:w1",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_sub:w1",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_sub:d",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:mixed_sub:d",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:mixed_sub:d",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:mixed_sub:n1,one",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
    "s1",
    "s2",
    "s3",
    "s4"
   ],
-  "requested": "the result of one step of aux:rel.how_many_groups",
+  "requested": "the result of one step of aux:mixed_sub:n1,one",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:rel.how_many_groups",
+  "checker": "step:aux:mixed_sub:n1,one",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.equation_addend",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.equation_addend",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.equation_addend",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ang.decide_inner",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ang.decide_inner",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ang.decide_inner",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:ang.decide_inner",
+  "givens": [
+   "base",
+   "ray"
+  ],
+  "requested": "the result of one step of aux:ang.decide_inner",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:ang.decide_inner",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ang.read",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of ang.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ang.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:ang.read",
+  "givens": [
+   "base",
+   "ray",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:ang.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:ang.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:unit.factor",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of unit.factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:unit.factor",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:unit.factor",
+  "givens": [
+   "qs",
+   "units",
+   "small",
+   "mid",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:unit.factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:unit.factor",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:qty.groups_total",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of qty.groups_total",
+  "params": {},
+  "fixed": {},
+  "checker": "step:qty.groups_total",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:qty.groups_total",
+  "givens": [
+   "w",
+   "n",
+   "d",
+   "to",
+   "from",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17"
+  ],
+  "requested": "the result of one step of aux:qty.groups_total",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:qty.groups_total",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.split",
+  "givens": [
+   "a",
+   "b",
+   "digit",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:pv.split",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:pv.split",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.place_of",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.place_of",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.place_of",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.place_of",
+  "givens": [
+   "a",
+   "b",
+   "digit",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:pv.place_of",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:pv.place_of",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.term",
+  "givens": [
+   "a",
+   "b",
+   "digit",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:pv.term",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:pv.term",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3941,6 +3455,20 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:rel.share_equally",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of rel.share_equally",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.share_equally",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:aux:rel.share_equally",
   "givens": [
    "a",
@@ -3964,64 +3492,41 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:geo.side_count",
+  "id": "step:aux:frac_compare:a_d,a_n",
   "givens": [
-   "in0"
+   "models",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
   ],
-  "requested": "the result of one step of geo.side_count",
+  "requested": "the result of one step of aux:frac_compare:a_d,a_n",
   "params": {},
   "fixed": {},
-  "checker": "step:geo.side_count",
+  "checker": "step:aux:frac_compare:a_d,a_n",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.square_side",
+  "id": "step:frac.via_numerators",
   "givens": [
    "in0",
-   "in1"
+   "in1",
+   "in2",
+   "in3"
   ],
-  "requested": "the result of one step of rel.square_side",
+  "requested": "the result of one step of frac.via_numerators",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.square_side",
+  "checker": "step:frac.via_numerators",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:rel.square_side",
+  "id": "step:aux:frac_compare:a_d,c_d,g1,g2",
   "givens": [
-   "P",
-   "story",
-   "shape",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:rel.square_side",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.square_side",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mul.double",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of mul.double",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mul.double",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.digits:against_half:mul.double,p1",
-  "givens": [
-   "lo",
-   "mid",
-   "hi",
-   "stated",
+   "models",
    "s1",
    "s2",
    "s3",
@@ -4029,28 +3534,40 @@
    "s5",
    "s6"
   ],
-  "requested": "the result of one step of aux:cmp.digits:against_half:mul.double,p1",
+  "requested": "the result of one step of aux:frac_compare:a_d,c_d,g1,g2",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:cmp.digits:against_half:mul.double,p1",
+  "checker": "step:aux:frac_compare:a_d,c_d,g1,g2",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.via_benchmark",
+  "id": "step:frac.via_gap",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of frac.via_gap",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.via_gap",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.relation",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of frac.via_benchmark",
+  "requested": "the result of one step of test.relation",
   "params": {},
   "fixed": {},
-  "checker": "step:frac.via_benchmark",
+  "checker": "step:test.relation",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:frac.via_benchmark:frac_compare:against_half",
+  "id": "step:aux:test.relation",
   "givens": [
    "lo",
    "mid",
@@ -4064,229 +3581,37 @@
    "s6",
    "s7",
    "s8",
-   "s9"
+   "s9",
+   "s10",
+   "s11"
   ],
-  "requested": "the result of one step of aux:frac.via_benchmark:frac_compare:against_half",
+  "requested": "the result of one step of aux:test.relation",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:frac.via_benchmark:frac_compare:against_half",
+  "checker": "step:aux:test.relation",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.decide_num_scale_first",
+  "id": "step:cmp.digits",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of frac.decide_num_scale_first",
+  "requested": "the result of one step of cmp.digits",
   "params": {},
   "fixed": {},
-  "checker": "step:frac.decide_num_scale_first",
+  "checker": "step:cmp.digits",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:mul.fact:frac_compare:div.fact,p0",
+  "id": "step:aux:cmp.digits",
   "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "stated",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:mul.fact:frac_compare:div.fact,p0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.fact:frac_compare:div.fact,p0",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mul.fact:frac_compare:div.fact,p1",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "stated",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:mul.fact:frac_compare:div.fact,p1",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.fact:frac_compare:div.fact,p1",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:frac.via_numerators:frac_compare:mul.fact,p0,p1",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "stated",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5"
-  ],
-  "requested": "the result of one step of aux:frac.via_numerators:frac_compare:mul.fact,p0,p1",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:frac.via_numerators:frac_compare:mul.fact,p0,p1",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.place_of",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.place_of",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.place_of",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.place_of",
-  "givens": [
-   "a",
-   "b",
-   "digit",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:pv.place_of",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.place_of",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.term",
-  "givens": [
-   "a",
-   "b",
-   "digit",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:pv.term",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.term",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.place_ratio",
-  "givens": [
-   "a",
-   "b",
-   "digit",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6"
-  ],
-  "requested": "the result of one step of aux:pv.place_ratio",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.place_ratio",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.count_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.count_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.digits:compare_big:pv.count_places",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7"
-  ],
-  "requested": "the result of one step of aux:cmp.digits:compare_big:pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cmp.digits:compare_big:pv.count_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.decide_more_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cmp.decide_more_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.decide_more_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.decide_more_places:compare_big:cmp.digits",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8"
-  ],
-  "requested": "the result of one step of aux:cmp.decide_more_places:compare_big:cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cmp.decide_more_places:compare_big:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.digits:compare_big:p0[]",
-  "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d",
-   "stated",
+   "cards",
+   "target",
+   "unit",
+   "want",
    "s1",
    "s2",
    "s3",
@@ -4305,35 +3630,168 @@
    "s16",
    "s17",
    "s18",
-   "s19"
+   "s19",
+   "s20",
+   "s21",
+   "s22"
   ],
-  "requested": "the result of one step of aux:cmp.digits:compare_big:p0[]",
+  "requested": "the result of one step of aux:cmp.digits",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:cmp.digits:compare_big:p0[]",
+  "checker": "step:aux:cmp.digits",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:cmp.decide_next_place",
+  "id": "step:frac.decide_num_same",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of cmp.decide_next_place",
+  "requested": "the result of one step of frac.decide_num_same",
   "params": {},
   "fixed": {},
-  "checker": "step:cmp.decide_next_place",
+  "checker": "step:frac.decide_num_same",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:cmp.decide_next_place:compare_big:cmp.digits",
+  "id": "step:aux:frac_compare:a_n,c_n",
   "givens": [
    "a_n",
    "a_d",
    "c_n",
    "c_d",
    "stated",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:frac_compare:a_n,c_n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:a_n,c_n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:a_d,c_n",
+  "givens": [
+   "f1",
+   "f2",
+   "f3",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9"
+  ],
+  "requested": "the result of one step of aux:frac_compare:a_d,c_n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:a_d,c_n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:a_d,a_n0",
+  "givens": [
+   "f1",
+   "f2",
+   "f3",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10"
+  ],
+  "requested": "the result of one step of aux:frac_compare:a_d,a_n0",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:a_d,a_n0",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:a_d,a_n,c_d,c_n",
+  "givens": [
+   "f1",
+   "f2",
+   "f3",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
+  ],
+  "requested": "the result of one step of aux:frac_compare:a_d,a_n,c_d,c_n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:a_d,a_n,c_d,c_n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:cnt.shaded",
+  "givens": [
+   "a_n",
+   "a_d",
+   "model",
+   "stated",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:cnt.shaded",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:cnt.shaded",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ins.decide_here",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ins.decide_here",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ins.decide_here",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ord.place",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of ord.place",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ord.place",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:insert_all:*placed,*seen,x",
+  "givens": [
+   "f1",
+   "f2",
+   "f3",
    "s1",
    "s2",
    "s3",
@@ -4355,10 +3813,343 @@
    "s19",
    "s20"
   ],
-  "requested": "the result of one step of aux:cmp.decide_next_place:compare_big:cmp.digits",
+  "requested": "the result of one step of aux:insert_all:*placed,*seen,x",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:cmp.decide_next_place:compare_big:cmp.digits",
+  "checker": "step:aux:insert_all:*placed,*seen,x",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:unit.compare",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of unit.compare",
+  "params": {},
+  "fixed": {},
+  "checker": "step:unit.compare",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:common_scale:a_d,c_d",
+  "givens": [
+   "lo",
+   "mid",
+   "hi",
+   "stated",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:common_scale:a_d,c_d",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:common_scale:a_d,c_d",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.cmp_like",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of frac.cmp_like",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.cmp_like",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:D,n1,n2",
+  "givens": [
+   "k",
+   "a_n",
+   "a_d",
+   "m",
+   "c_n",
+   "c_d",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "requested": "the result of one step of aux:frac_compare:D,n1,n2",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:D,n1,n2",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:common_scale:a_d,c_n",
+  "givens": [
+   "lo",
+   "mid",
+   "hi",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:common_scale:a_d,c_n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:common_scale:a_d,c_n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:compare_mixed:x[0],y[0]",
+  "givens": [
+   "lo",
+   "mid",
+   "hi",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9"
+  ],
+  "requested": "the result of one step of aux:compare_mixed:x[0],y[0]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:compare_mixed:x[0],y[0]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mix.decide_wholes_differ",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mix.decide_wholes_differ",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mix.decide_wholes_differ",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dec.read",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of dec.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dec.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:dec.read",
+  "givens": [
+   "x",
+   "y",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:dec.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:dec.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.decide_scale_first",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_scale_first",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_scale_first",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:common_scale:big,small",
+  "givens": [
+   "a_n",
+   "a_d",
+   "model",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:common_scale:big,small",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:common_scale:big,small",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:common_scale:a_n,k",
+  "givens": [
+   "a_n",
+   "a_d",
+   "c_n",
+   "c_d",
+   "stated",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:common_scale:a_n,k",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:common_scale:a_n,k",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.count_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.count_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.count_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:compare_big:na,nb",
+  "givens": [
+   "q",
+   "low",
+   "from",
+   "to",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18"
+  ],
+  "requested": "the result of one step of aux:compare_big:na,nb",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:compare_big:na,nb",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_more_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_more_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_more_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:compare_big:A[k],B[k]",
+  "givens": [
+   "goal",
+   "done1",
+   "done2",
+   "cands",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29",
+   "s30",
+   "s31",
+   "s32",
+   "s33",
+   "s34",
+   "s35",
+   "s36",
+   "s37",
+   "s38",
+   "s39",
+   "s40",
+   "s41",
+   "s42",
+   "s43",
+   "s44",
+   "s45",
+   "s46"
+  ],
+  "requested": "the result of one step of aux:compare_big:A[k],B[k]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:compare_big:A[k],B[k]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_next_place",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_next_place",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_next_place",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4381,7 +4172,19 @@
    "s12",
    "s13",
    "s14",
-   "s15"
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27"
   ],
   "requested": "the result of one step of aux:frac.cmp_like",
   "params": {},
@@ -4391,7 +4194,7 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1",
+  "id": "step:aux:insert_all:placed[i - 1],x",
   "givens": [
    "xs",
    "s1",
@@ -4410,25 +4213,62 @@
    "s14",
    "s15",
    "s16",
-   "s17"
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29"
   ],
-  "requested": "the result of one step of aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1",
+  "requested": "the result of one step of aux:insert_all:placed[i - 1],x",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1",
+  "checker": "step:aux:insert_all:placed[i - 1],x",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:frac.via_benchmark:frac_compare:against_one",
+  "id": "step:aux:compare_big:a",
   "givens": [
-   "k",
-   "a_n",
-   "a_d",
-   "m",
-   "c_n",
-   "c_d",
-   "stated",
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15"
+  ],
+  "requested": "the result of one step of aux:compare_big:a",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:compare_big:a",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:insert_all:rel",
+  "givens": [
+   "a",
+   "b",
+   "c",
+   "d",
    "s1",
    "s2",
    "s3",
@@ -4444,20 +4284,115 @@
    "s13",
    "s14",
    "s15",
-   "s16"
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20"
   ],
-  "requested": "the result of one step of aux:frac.via_benchmark:frac_compare:against_one",
+  "requested": "the result of one step of aux:insert_all:rel",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:frac.via_benchmark:frac_compare:against_one",
+  "checker": "step:aux:insert_all:rel",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.via_benchmark",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.via_benchmark",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.via_benchmark",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:r1,r2",
+  "givens": [
+   "f1",
+   "f2",
+   "f3",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14"
+  ],
+  "requested": "the result of one step of aux:frac_compare:r1,r2",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:r1,r2",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.double",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mul.double",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.double",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:against_half:n",
+  "givens": [
+   "lo",
+   "mid",
+   "hi",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:against_half:n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:against_half:n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:against_half:d,dbl",
+  "givens": [
+   "lo",
+   "mid",
+   "hi",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:against_half:d,dbl",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:against_half:d,dbl",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:cnt.choose",
   "givens": [
-   "in0",
-   "in1"
+   "in0"
   ],
   "requested": "the result of one step of cnt.choose",
   "params": {},
@@ -4469,13 +4404,8 @@
  {
   "id": "step:aux:cnt.choose",
   "givens": [
-   "q",
-   "low",
-   "from",
-   "to",
-   "s1",
-   "s2",
-   "s3"
+   "model",
+   "s1"
   ],
   "requested": "the result of one step of aux:cnt.choose",
   "params": {},
@@ -4487,8 +4417,7 @@
  {
   "id": "step:cnt.decide_keep",
   "givens": [
-   "in0",
-   "in1"
+   "in0"
   ],
   "requested": "the result of one step of cnt.decide_keep",
   "params": {},
@@ -4535,85 +4464,416 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:geo.rect_sides",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of geo.rect_sides",
-  "params": {},
-  "fixed": {},
-  "checker": "step:geo.rect_sides",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.perimeter",
+  "id": "step:frac.decide_num_scale_first",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of rel.perimeter",
+  "requested": "the result of one step of frac.decide_num_scale_first",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.perimeter",
+  "checker": "step:frac.decide_num_scale_first",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:rel.perimeter",
+  "id": "step:aux:frac_compare:big,small",
   "givens": [
-   "l",
-   "w",
-   "unit",
-   "story",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:rel.perimeter",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.perimeter",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:unit.perimeter",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of unit.perimeter",
-  "params": {},
-  "fixed": {},
-  "checker": "step:unit.perimeter",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rel.area",
-  "givens": [
-   "l",
-   "w",
-   "story"
-  ],
-  "requested": "the result of one step of aux:rel.area",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rel.area",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:geo.rect_sides",
-  "givens": [
-   "l",
-   "w",
-   "story",
+   "a_n",
+   "a_d",
+   "c_n",
+   "c_d",
+   "stated",
    "s1",
    "s2"
   ],
-  "requested": "the result of one step of aux:geo.rect_sides",
+  "requested": "the result of one step of aux:frac_compare:big,small",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:geo.rect_sides",
+  "checker": "step:aux:frac_compare:big,small",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:a_n,k",
+  "givens": [
+   "a_n",
+   "a_d",
+   "c_n",
+   "c_d",
+   "stated",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:frac_compare:a_n,k",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:a_n,k",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:frac_compare:a_d,k",
+  "givens": [
+   "a_n",
+   "a_d",
+   "c_n",
+   "c_d",
+   "stated",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:frac_compare:a_d,k",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:frac_compare:a_d,k",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.intervals",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.intervals",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.intervals",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:cnt.intervals",
+  "givens": [
+   "n",
+   "d",
+   "line"
+  ],
+  "requested": "the result of one step of aux:cnt.intervals",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:cnt.intervals",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:qty.share",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of qty.share",
+  "params": {},
+  "fixed": {},
+  "checker": "step:qty.share",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:qty.share",
+  "givens": [
+   "n",
+   "d",
+   "line",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:qty.share",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:qty.share",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dec.in_units",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of dec.in_units",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dec.in_units",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:dec.in_units",
+  "givens": [
+   "x",
+   "start",
+   "end",
+   "line",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:dec.in_units",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:dec.in_units",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:name.periods",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of name.periods",
+  "params": {},
+  "fixed": {},
+  "checker": "step:name.periods",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:name.read",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of name.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:name.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:name.thousand",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of name.thousand",
+  "params": {},
+  "fixed": {},
+  "checker": "step:name.thousand",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:name.read",
+  "givens": [
+   "words",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:name.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:name.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:name.periods",
+  "givens": [
+   "coefs",
+   "units",
+   "words",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:name.periods",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:name.periods",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:a",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7"
+  ],
+  "requested": "the result of one step of aux:columns:a",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:a",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:b",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8"
+  ],
+  "requested": "the result of one step of aux:columns:b",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:b",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:sub.decide_no_regroup",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of sub.decide_no_regroup",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.decide_no_regroup",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:db,top[k]",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10"
+  ],
+  "requested": "the result of one step of aux:columns:db,top[k]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:db,top[k]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.compose",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.compose",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.compose",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:any:row",
+  "givens": [
+   "n",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29",
+   "s30",
+   "s31",
+   "s32",
+   "s33",
+   "s34",
+   "s35",
+   "s36",
+   "s37",
+   "s38",
+   "s39",
+   "s40",
+   "s41",
+   "s42",
+   "s43",
+   "s44",
+   "s45",
+   "s46",
+   "s47",
+   "s48",
+   "s49",
+   "s50",
+   "s51",
+   "s52",
+   "s53",
+   "s54",
+   "s55",
+   "s56",
+   "s57",
+   "s58",
+   "s59",
+   "s60",
+   "s61",
+   "s62",
+   "s63"
+  ],
+  "requested": "the result of one step of aux:any:row",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:any:row",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.all_zero",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.all_zero",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.all_zero",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4630,43 +4890,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:sub.decide_lend_here:columns:p0[]",
-  "givens": [
-   "a",
-   "s",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:sub.decide_lend_here:columns:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:sub.decide_lend_here:columns:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cnt.prev:columns:p0[]",
-  "givens": [
-   "a",
-   "s",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5"
-  ],
-  "requested": "the result of one step of aux:cnt.prev:columns:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cnt.prev:columns:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:pv.add_ten",
   "givens": [
    "in0"
@@ -4679,7 +4902,7 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.add_ten:columns:p0[]",
+  "id": "step:aux:columns:top[k]",
   "givens": [
    "a",
    "s",
@@ -4689,24 +4912,105 @@
    "s3",
    "s4",
    "s5",
-   "s6"
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
   ],
-  "requested": "the result of one step of aux:pv.add_ten:columns:p0[]",
+  "requested": "the result of one step of aux:columns:top[k]",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.add_ten:columns:p0[]",
+  "checker": "step:aux:columns:top[k]",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.tens_count",
+  "id": "step:aux:columns:top[j]",
+  "givens": [
+   "a",
+   "s",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:columns:top[j]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:top[j]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:top[i]",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9"
+  ],
+  "requested": "the result of one step of aux:columns:top[i]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:top[i]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:d,s_",
+  "givens": [
+   "whole",
+   "known",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:columns:d,s_",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:d,s_",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:add.decide_carry",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.tens_count",
+  "requested": "the result of one step of add.decide_carry",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.tens_count",
+  "checker": "step:add.decide_carry",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:cell,ds[:i] + ds[i + 1:]",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:columns:cell,ds[:i] + ds[i + 1:]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:cell,ds[:i] + ds[i + 1:]",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4719,6 +5023,18 @@
   "params": {},
   "fixed": {},
   "checker": "step:dist.decide_from_candidate",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_keep",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_keep",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_keep",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4766,24 +5082,25 @@
    "s34",
    "s35",
    "s36",
-   "s37"
+   "s37",
+   "s38",
+   "s39",
+   "s40",
+   "s41",
+   "s42",
+   "s43",
+   "s44",
+   "s45",
+   "s46",
+   "s47",
+   "s48",
+   "s49",
+   "s50"
   ],
   "requested": "the result of one step of aux:dist.decide_from_candidate",
   "params": {},
   "fixed": {},
   "checker": "step:aux:dist.decide_from_candidate",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.decide_keep",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cmp.decide_keep",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.decide_keep",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4866,12 +5183,72 @@
    "s69",
    "s70",
    "s71",
-   "s72"
+   "s72",
+   "s73",
+   "s74",
+   "s75",
+   "s76",
+   "s77",
+   "s78",
+   "s79",
+   "s80",
+   "s81",
+   "s82",
+   "s83",
+   "s84",
+   "s85",
+   "s86",
+   "s87"
   ],
   "requested": "the result of one step of aux:cmp.decide_keep",
   "params": {},
   "fixed": {},
   "checker": "step:aux:cmp.decide_keep",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.tens_count",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.tens_count",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.tens_count",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:divide:a",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17"
+  ],
+  "requested": "the result of one step of aux:divide:a",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:divide:a",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4888,36 +5265,11 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.ones:columns:p0[]",
+  "id": "step:aux:columns:s_",
   "givens": [
-   "goal",
-   "done1",
-   "done2",
-   "cands",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7"
-  ],
-  "requested": "the result of one step of aux:pv.ones:columns:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.ones:columns:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.tens_count:columns:p0[]",
-  "givens": [
-   "goal",
-   "done1",
-   "done2",
-   "cands",
-   "story",
+   "a",
+   "b",
+   "c",
    "s1",
    "s2",
    "s3",
@@ -4925,23 +5277,73 @@
    "s5",
    "s6",
    "s7",
-   "s8"
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15"
   ],
-  "requested": "the result of one step of aux:pv.tens_count:columns:p0[]",
+  "requested": "the result of one step of aux:columns:s_",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.tens_count:columns:p0[]",
+  "checker": "step:aux:columns:s_",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:copy:columns:pv.tens_count",
+  "id": "step:aux:columns:carry,s_",
   "givens": [
-   "goal",
-   "done1",
-   "done2",
-   "cands",
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18"
+  ],
+  "requested": "the result of one step of aux:columns:carry,s_",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:columns:carry,s_",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.hundredths_as_tenths",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.hundredths_as_tenths",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.hundredths_as_tenths",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.hundredths_as_tenths",
+  "givens": [
+   "b",
+   "t",
    "story",
+   "tenths",
+   "hundredths",
    "s1",
    "s2",
    "s3",
@@ -4952,15 +5354,145 @@
    "s8",
    "s9"
   ],
-  "requested": "the result of one step of aux:copy:columns:pv.tens_count",
+  "requested": "the result of one step of aux:pv.hundredths_as_tenths",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:copy:columns:pv.tens_count",
+  "checker": "step:aux:pv.hundredths_as_tenths",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:add.fact:columns:p0[],pv.tens_count",
+  "id": "step:aux:rel.how_many_groups",
+  "givens": [
+   "a",
+   "b",
+   "size",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
+  ],
+  "requested": "the result of one step of aux:rel.how_many_groups",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.how_many_groups",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rem.decide_drop",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rem.decide_drop",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rem.decide_drop",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:rem.decide_drop",
+  "givens": [
+   "a",
+   "b",
+   "size",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20"
+  ],
+  "requested": "the result of one step of aux:rem.decide_drop",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rem.decide_drop",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.times_as_many",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.times_as_many",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.times_as_many",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:rel.times_as_many",
+  "givens": [
+   "a",
+   "k",
+   "size",
+   "story"
+  ],
+  "requested": "the result of one step of aux:rel.times_as_many",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.times_as_many",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:div.decide_divide",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of div.decide_divide",
+  "params": {},
+  "fixed": {},
+  "checker": "step:div.decide_divide",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:divide:b,part",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:divide:b,part",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:divide:b,part",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:divide:D[k],left",
   "givens": [
    "a",
    "b",
@@ -4970,27 +5502,105 @@
    "s4",
    "s5",
    "s6",
-   "s7"
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
   ],
-  "requested": "the result of one step of aux:add.fact:columns:p0[],pv.tens_count",
+  "requested": "the result of one step of aux:divide:D[k],left",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:add.fact:columns:p0[],pv.tens_count",
+  "checker": "step:aux:divide:D[k],left",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:unit.factor",
+  "id": "step:aux:divide:part,used",
   "givens": [
-   "qs",
-   "units",
-   "small",
-   "mid"
+   "n",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28"
   ],
-  "requested": "the result of one step of aux:unit.factor",
+  "requested": "the result of one step of aux:divide:part,used",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:unit.factor",
+  "checker": "step:aux:divide:part,used",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.zero",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of test.zero",
+  "params": {},
+  "fixed": {},
+  "checker": "step:test.zero",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.level",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.level",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.level",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:cnt.level",
+  "givens": [
+   "scale",
+   "label",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12"
+  ],
+  "requested": "the result of one step of aux:cnt.level",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:cnt.level",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5003,6 +5613,20 @@
   "params": {},
   "fixed": {},
   "checker": "step:fac.one",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:fac.one",
+  "givens": [
+   "A",
+   "l",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:fac.one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:fac.one",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5027,80 +5651,16 @@
    "s1",
    "s2",
    "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:geo.rect_sides_from",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:geo.rect_sides_from",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:fac.recall_pair",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of fac.recall_pair",
-  "params": {},
-  "fixed": {},
-  "checker": "step:fac.recall_pair",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:geo.is_square",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of geo.is_square",
-  "params": {},
-  "fixed": {},
-  "checker": "step:geo.is_square",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:geo.is_square",
-  "givens": [
-   "A",
-   "l",
-   "s1",
-   "s2",
-   "s3",
    "s4",
    "s5",
    "s6",
    "s7",
    "s8"
   ],
-  "requested": "the result of one step of aux:geo.is_square",
+  "requested": "the result of one step of aux:geo.rect_sides_from",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:geo.is_square",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:geo.side_count",
-  "givens": [
-   "A",
-   "l",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9"
-  ],
-  "requested": "the result of one step of aux:geo.side_count",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:geo.side_count",
+  "checker": "step:aux:geo.rect_sides_from",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5113,6 +5673,20 @@
   "params": {},
   "fixed": {},
   "checker": "step:fac.pick_side",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:fac.pick_side",
+  "givens": [
+   "A",
+   "l",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:fac.pick_side",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:fac.pick_side",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5155,209 +5729,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:fac.decide_go_on",
-  "givens": [
-   "A",
-   "l",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14"
-  ],
-  "requested": "the result of one step of aux:fac.decide_go_on",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:fac.decide_go_on",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:name.periods",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of name.periods",
-  "params": {},
-  "fixed": {},
-  "checker": "step:name.periods",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:name.read",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of name.read",
-  "params": {},
-  "fixed": {},
-  "checker": "step:name.read",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:name.read",
-  "givens": [
-   "words",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:name.read",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:name.read",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:name.thousand",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of name.thousand",
-  "params": {},
-  "fixed": {},
-  "checker": "step:name.thousand",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:name.thousand",
-  "givens": [
-   "words",
-   "s1",
-   "s2"
-  ],
-  "requested": "the result of one step of aux:name.thousand",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:name.thousand",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:mul.one",
-  "givens": [
-   "coefs",
-   "units",
-   "words",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:mul.one",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.one",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.term:partial_products:p0[]",
-  "givens": [
-   "a",
-   "b",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:pv.term:partial_products:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.term:partial_products:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.term:partial_products:p1[]",
-  "givens": [
-   "a",
-   "b",
-   "s1",
-   "s2",
-   "s3",
-   "s4"
-  ],
-  "requested": "the result of one step of aux:pv.term:partial_products:p1[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.term:partial_products:p1[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.unit_product",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.unit_product",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.unit_product",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.unit_product:partial_products:pv.term",
-  "givens": [
-   "a",
-   "b",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5"
-  ],
-  "requested": "the result of one step of aux:pv.unit_product:partial_products:pv.term",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.unit_product:partial_products:pv.term",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product",
-  "givens": [
-   "a",
-   "b",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6"
-  ],
-  "requested": "the result of one step of aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cnt.next:factor_pairs:fac.one#0",
-  "givens": [
-   "n",
-   "s1"
-  ],
-  "requested": "the result of one step of aux:cnt.next:factor_pairs:fac.one#0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cnt.next:factor_pairs:fac.one#0",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:fac.decide_stop",
   "givens": [
    "in0",
@@ -5371,21 +5742,39 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1",
+  "id": "step:aux:factor_pairs:K,mate",
   "givens": [
    "n",
    "s1",
-   "s2"
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20"
   ],
-  "requested": "the result of one step of aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1",
+  "requested": "the result of one step of aux:factor_pairs:K,mate",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1",
+  "checker": "step:aux:factor_pairs:K,mate",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:test.divides:factor_pairs:fac.one#0,p0",
+  "id": "step:aux:factor_pairs:K,n",
   "givens": [
    "n",
    "s1",
@@ -5490,15 +5879,15 @@
    "s100",
    "s101"
   ],
-  "requested": "the result of one step of aux:test.divides:factor_pairs:fac.one#0,p0",
+  "requested": "the result of one step of aux:factor_pairs:K,n",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:test.divides:factor_pairs:fac.one#0,p0",
+  "checker": "step:aux:factor_pairs:K,n",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:fac.decide_go_on:factor_pairs:test.divides",
+  "id": "step:aux:factor_pairs:K",
   "givens": [
    "n",
    "s1",
@@ -5518,34 +5907,17 @@
    "s15",
    "s16",
    "s17",
-   "s18"
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23"
   ],
-  "requested": "the result of one step of aux:fac.decide_go_on:factor_pairs:test.divides",
+  "requested": "the result of one step of aux:factor_pairs:K",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:fac.decide_go_on:factor_pairs:test.divides",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:div.fact:factor_pairs:fac.one#0,p0",
-  "givens": [
-   "n",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10"
-  ],
-  "requested": "the result of one step of aux:div.fact:factor_pairs:fac.one#0,p0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:div.fact:factor_pairs:fac.one#0,p0",
+  "checker": "step:aux:factor_pairs:K",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5694,188 +6066,186 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.place_of_unit",
+  "id": "step:geo.rect_sides",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.place_of_unit",
+  "requested": "the result of one step of geo.rect_sides",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.place_of_unit",
+  "checker": "step:geo.rect_sides",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rnd.decide_down",
+  "id": "step:rel.perimeter",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of rnd.decide_down",
+  "requested": "the result of one step of rel.perimeter",
   "params": {},
   "fixed": {},
-  "checker": "step:rnd.decide_down",
+  "checker": "step:rel.perimeter",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:rnd.decide_down:round_digit:p0[]",
+  "id": "step:aux:rel.perimeter",
   "givens": [
-   "n",
+   "l",
+   "w",
    "unit",
+   "story",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:rel.perimeter",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.perimeter",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:unit.perimeter",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of unit.perimeter",
+  "params": {},
+  "fixed": {},
+  "checker": "step:unit.perimeter",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:rel.area",
+  "givens": [
+   "l",
+   "w",
+   "story"
+  ],
+  "requested": "the result of one step of aux:rel.area",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.area",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:geo.rect_sides",
+  "givens": [
+   "l",
+   "w",
+   "story",
    "s1",
    "s2"
   ],
-  "requested": "the result of one step of aux:rnd.decide_down:round_digit:p0[]",
+  "requested": "the result of one step of aux:geo.rect_sides",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:rnd.decide_down:round_digit:p0[]",
+  "checker": "step:aux:geo.rect_sides",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.zero_out",
+  "id": "step:geo.side_count",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.zero_out",
+  "requested": "the result of one step of geo.side_count",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.zero_out",
+  "checker": "step:geo.side_count",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.zero_out:round_digit:p0[]",
+  "id": "step:aux:geo.side_count",
   "givens": [
-   "n",
-   "unit",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:pv.zero_out:round_digit:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.zero_out:round_digit:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:copy:round_digit:p0[]",
-  "givens": [
-   "n",
-   "unit",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6"
-  ],
-  "requested": "the result of one step of aux:copy:round_digit:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:copy:round_digit:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cnt.next:round_digit:p0[]",
-  "givens": [
-   "n",
-   "unit",
-   "target",
-   "s1",
-   "s2",
-   "s3"
-  ],
-  "requested": "the result of one step of aux:cnt.next:round_digit:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cnt.next:round_digit:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.zero_out:round_half:p0[]",
-  "givens": [
-   "nums",
-   "unit",
+   "P",
    "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16"
+   "shape"
   ],
-  "requested": "the result of one step of aux:pv.zero_out:round_half:p0[]",
+  "requested": "the result of one step of aux:geo.side_count",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.zero_out:round_half:p0[]",
+  "checker": "step:aux:geo.side_count",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:copy:round_half:p0[]",
+  "id": "step:rel.square_side",
   "givens": [
-   "nums",
-   "unit",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of aux:copy:round_half:p0[]",
+  "requested": "the result of one step of rel.square_side",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:copy:round_half:p0[]",
+  "checker": "step:rel.square_side",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.half_unit",
+  "id": "step:aux:rel.square_side",
+  "givens": [
+   "P",
+   "story",
+   "shape",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:rel.square_side",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:rel.square_side",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:fac.recall_pair",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.half_unit",
+  "requested": "the result of one step of fac.recall_pair",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.half_unit",
+  "checker": "step:fac.recall_pair",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:add.fact:round_half:pv.compose,pv.half_unit",
+  "id": "step:aux:fac.recall_pair",
   "givens": [
-   "nums",
-   "unit",
-   "story",
+   "A",
+   "l",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:fac.recall_pair",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:fac.recall_pair",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:geo.is_square",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of geo.is_square",
+  "params": {},
+  "fixed": {},
+  "checker": "step:geo.is_square",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:geo.is_square",
+  "givens": [
+   "A",
+   "l",
    "s1",
    "s2",
    "s3",
@@ -5883,158 +6253,12 @@
    "s5",
    "s6",
    "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20",
-   "s21"
+   "s8"
   ],
-  "requested": "the result of one step of aux:add.fact:round_half:pv.compose,pv.half_unit",
+  "requested": "the result of one step of aux:geo.is_square",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:add.fact:round_half:pv.compose,pv.half_unit",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:cmp.digits:round_half:add.fact,p0",
-  "givens": [
-   "nums",
-   "unit",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20",
-   "s21",
-   "s22"
-  ],
-  "requested": "the result of one step of aux:cmp.digits:round_half:add.fact,p0",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:cmp.digits:round_half:add.fact,p0",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.decide_down_half",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rnd.decide_down_half",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.decide_down_half",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:rnd.decide_down_half:round_half:cmp.digits",
-  "givens": [
-   "nums",
-   "unit",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20",
-   "s21",
-   "s22",
-   "s23",
-   "s24",
-   "s25",
-   "s26",
-   "s27",
-   "s28",
-   "s29",
-   "s30",
-   "s31"
-  ],
-  "requested": "the result of one step of aux:rnd.decide_down_half:round_half:cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:rnd.decide_down_half:round_half:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:add.fact:round_half:p1,pv.compose",
-  "givens": [
-   "nums",
-   "unit",
-   "story",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20",
-   "s21",
-   "s22",
-   "s23",
-   "s24",
-   "s25",
-   "s26"
-  ],
-  "requested": "the result of one step of aux:add.fact:round_half:p1,pv.compose",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:add.fact:round_half:p1,pv.compose",
+  "checker": "step:aux:geo.is_square",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6101,29 +6325,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:mul.square_fact",
-  "givens": [
-   "A1",
-   "s1",
-   "A2",
-   "story",
-   "shape",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8"
-  ],
-  "requested": "the result of one step of aux:mul.square_fact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:mul.square_fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:rel.square_perimeter",
   "givens": [
    "in0",
@@ -6164,6 +6365,123 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:aux:partial_products:b",
+  "givens": [
+   "a",
+   "b",
+   "s1"
+  ],
+  "requested": "the result of one step of aux:partial_products:b",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:partial_products:b",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:partial_products:da",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:partial_products:da",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:partial_products:da",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:partial_products:db",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:partial_products:db",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:partial_products:db",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.unit_product",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.unit_product",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.unit_product",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:partial_products:va,vb",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:partial_products:va,vb",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:partial_products:va,vb",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:partial_products:p,u",
+  "givens": [
+   "a",
+   "b",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "requested": "the result of one step of aux:partial_products:p,u",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:partial_products:p,u",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:line_up:x",
+  "givens": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:line_up:x",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:line_up:x",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:ord.by_places",
   "givens": [
    "in0",
@@ -6179,7 +6497,7 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:ord.by_places:line_up:pv.count_places",
+  "id": "step:aux:line_up:cnt",
   "givens": [
    "a",
    "b",
@@ -6194,10 +6512,10 @@
    "s7",
    "s8"
   ],
-  "requested": "the result of one step of aux:ord.by_places:line_up:pv.count_places",
+  "requested": "the result of one step of aux:line_up:cnt",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:ord.by_places:line_up:pv.count_places",
+  "checker": "step:aux:line_up:cnt",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6210,30 +6528,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:ord.decide_next_place",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:ord.decide_next_place:line_up:ord.by_places",
-  "givens": [
-   "a",
-   "b",
-   "c",
-   "d",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9"
-  ],
-  "requested": "the result of one step of aux:ord.decide_next_place:line_up:ord.by_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:ord.decide_next_place:line_up:ord.by_places",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6253,32 +6547,7 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:ord.by_digit:line_up:p0[]",
-  "givens": [
-   "a",
-   "b",
-   "c",
-   "d",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10"
-  ],
-  "requested": "the result of one step of aux:ord.by_digit:line_up:p0[]",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:ord.by_digit:line_up:p0[]",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:ord.decide_next_place:line_up:ord.by_digit",
+  "id": "step:aux:line_up:groups[key]",
   "givens": [
    "a",
    "b",
@@ -6294,12 +6563,13 @@
    "s8",
    "s9",
    "s10",
-   "s11"
+   "s11",
+   "s12"
   ],
-  "requested": "the result of one step of aux:ord.decide_next_place:line_up:ord.by_digit",
+  "requested": "the result of one step of aux:line_up:groups[key]",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:ord.decide_next_place:line_up:ord.by_digit",
+  "checker": "step:aux:line_up:groups[key]",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6324,7 +6594,7 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:ord.next:line_up:ord.by_digit,ord.by_places,p0",
+  "id": "step:aux:line_up:*out[i + 1:],*why[x.ref],x",
   "givens": [
    "a",
    "b",
@@ -6349,22 +6619,89 @@
    "s17",
    "s18",
    "s19",
-   "s20"
+   "s20",
+   "s21"
   ],
-  "requested": "the result of one step of aux:ord.next:line_up:ord.by_digit,ord.by_places,p0",
+  "requested": "the result of one step of aux:line_up:*out[i + 1:],*why[x.ref],x",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:ord.next:line_up:ord.by_digit,ord.by_places,p0",
+  "checker": "step:aux:line_up:*out[i + 1:],*why[x.ref],x",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:pv.split",
+  "id": "step:aux:round_digit:n",
   "givens": [
-   "cards",
-   "target",
+   "nums",
    "unit",
-   "want",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7"
+  ],
+  "requested": "the result of one step of aux:round_digit:n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_digit:n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.place_of_unit",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.place_of_unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.place_of_unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_digit:unit",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8"
+  ],
+  "requested": "the result of one step of aux:round_digit:unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_digit:unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rnd.decide_down",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rnd.decide_down",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.decide_down",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_digit:d",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
    "s1",
    "s2",
    "s3",
@@ -6373,38 +6710,87 @@
    "s6",
    "s7",
    "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13"
+   "s9"
   ],
-  "requested": "the result of one step of aux:pv.split",
+  "requested": "the result of one step of aux:round_digit:d",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:pv.split",
+  "checker": "step:aux:round_digit:d",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:card.decide_fits_low",
+  "id": "step:pv.zero_out",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of card.decide_fits_low",
+  "requested": "the result of one step of pv.zero_out",
   "params": {},
   "fixed": {},
-  "checker": "step:card.decide_fits_low",
+  "checker": "step:pv.zero_out",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:card.decide_fits_low",
+  "id": "step:aux:round_digit:N[i]",
   "givens": [
-   "cards",
-   "target",
+   "n",
    "unit",
-   "want",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:round_digit:N[i]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_digit:N[i]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_digit:digits[i]",
+  "givens": [
+   "n",
+   "unit",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7"
+  ],
+  "requested": "the result of one step of aux:round_digit:digits[i]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_digit:digits[i]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_digit:digits[j]",
+  "givens": [
+   "n",
+   "unit",
+   "target",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "requested": "the result of one step of aux:round_digit:digits[j]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_digit:digits[j]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:n",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
    "s1",
    "s2",
    "s3",
@@ -6419,34 +6805,38 @@
    "s12",
    "s13",
    "s14",
-   "s15"
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29",
+   "s30",
+   "s31",
+   "s32"
   ],
-  "requested": "the result of one step of aux:card.decide_fits_low",
+  "requested": "the result of one step of aux:round_half:n",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:card.decide_fits_low",
+  "checker": "step:aux:round_half:n",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:card.decide_fits_high",
+  "id": "step:aux:round_half:N[i]",
   "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of card.decide_fits_high",
-  "params": {},
-  "fixed": {},
-  "checker": "step:card.decide_fits_high",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:card.decide_fits_high",
-  "givens": [
-   "cards",
-   "target",
+   "nums",
    "unit",
-   "want",
+   "story",
    "s1",
    "s2",
    "s3",
@@ -6465,10 +6855,305 @@
    "s16",
    "s17"
   ],
-  "requested": "the result of one step of aux:card.decide_fits_high",
+  "requested": "the result of one step of aux:round_half:N[i]",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:card.decide_fits_high",
+  "checker": "step:aux:round_half:N[i]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:digits[i]",
+  "givens": [
+   "n",
+   "unit",
+   "target",
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "requested": "the result of one step of aux:round_half:digits[i]",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_half:digits[i]",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.half_unit",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.half_unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.half_unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:unit",
+  "givens": [
+   "n",
+   "unit",
+   "target",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8"
+  ],
+  "requested": "the result of one step of aux:round_half:unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_half:unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:half,low",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29",
+   "s30",
+   "s31",
+   "s32",
+   "s33",
+   "s34",
+   "s35",
+   "s36",
+   "s37",
+   "s38",
+   "s39"
+  ],
+  "requested": "the result of one step of aux:round_half:half,low",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_half:half,low",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:mid,n",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29",
+   "s30",
+   "s31",
+   "s32",
+   "s33",
+   "s34",
+   "s35",
+   "s36",
+   "s37",
+   "s38",
+   "s39",
+   "s40"
+  ],
+  "requested": "the result of one step of aux:round_half:mid,n",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_half:mid,n",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rnd.decide_down_half",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rnd.decide_down_half",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.decide_down_half",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:rel",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26",
+   "s27",
+   "s28",
+   "s29",
+   "s30",
+   "s31"
+  ],
+  "requested": "the result of one step of aux:round_half:rel",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_half:rel",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:round_half:low,unit",
+  "givens": [
+   "nums",
+   "unit",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25",
+   "s26"
+  ],
+  "requested": "the result of one step of aux:round_half:low,unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:round_half:low,unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:pv.half_unit",
+  "givens": [
+   "cards",
+   "target",
+   "unit",
+   "want"
+  ],
+  "requested": "the result of one step of aux:pv.half_unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:pv.half_unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:card.decide_fits_low",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_fits_low",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_fits_low",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:card.decide_fits_high",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_fits_high",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_fits_high",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6514,7 +7199,14 @@
    "s15",
    "s16",
    "s17",
-   "s18"
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23",
+   "s24",
+   "s25"
   ],
   "requested": "the result of one step of aux:card.put",
   "params": {},
@@ -6560,7 +7252,8 @@
    "s16",
    "s17",
    "s18",
-   "s19"
+   "s19",
+   "s20"
   ],
   "requested": "the result of one step of aux:card.decide_binds",
   "params": {},
@@ -6651,7 +7344,15 @@
    "s11",
    "s12",
    "s13",
-   "s14"
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22"
   ],
   "requested": "the result of one step of aux:card.smallest_left",
   "params": {},
@@ -6695,44 +7396,17 @@
    "s11",
    "s12",
    "s13",
-   "s14"
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19"
   ],
   "requested": "the result of one step of aux:card.largest_left",
   "params": {},
   "fixed": {},
   "checker": "step:aux:card.largest_left",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:aux:pv.count_places",
-  "givens": [
-   "cards",
-   "target",
-   "unit",
-   "want",
-   "s1",
-   "s2",
-   "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17"
-  ],
-  "requested": "the result of one step of aux:pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:aux:pv.count_places",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6749,7 +7423,26 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:card.decide_places_free",
+  "id": "step:aux:add.fact",
+  "givens": [
+   "l",
+   "w",
+   "story",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "requested": "the result of one step of aux:add.fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:aux:add.fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:aux:columns:[db] if db is not None else [],top[k]",
   "givens": [
    "cards",
    "target",
@@ -6758,43 +7451,29 @@
    "s1",
    "s2",
    "s3",
-   "s4",
-   "s5",
-   "s6",
-   "s7",
-   "s8",
-   "s9",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16",
-   "s17",
-   "s18",
-   "s19",
-   "s20"
+   "s4"
   ],
-  "requested": "the result of one step of aux:card.decide_places_free",
+  "requested": "the result of one step of aux:columns:[db] if db is not None else [],top[k]",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:card.decide_places_free",
+  "checker": "step:aux:columns:[db] if db is not None else [],top[k]",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:aux:div.qdigit:divide:p0[],p1",
+  "id": "step:aux:div.fact",
   "givens": [
-   "n",
-   "k",
+   "total",
+   "each",
+   "letter",
+   "story",
    "s1",
    "s2"
   ],
-  "requested": "the result of one step of aux:div.qdigit:divide:p0[],p1",
+  "requested": "the result of one step of aux:div.fact",
   "params": {},
   "fixed": {},
-  "checker": "step:aux:div.qdigit:divide:p0[],p1",
+  "checker": "step:aux:div.fact",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  }

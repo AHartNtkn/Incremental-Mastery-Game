@@ -28,7 +28,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -47,6 +53,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -60,6 +72,20 @@
      "reason": "8 ÷ 4: 4 × 2 = 8",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:c_d",
+         "given:a_d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -73,7 +99,7 @@
      "reason": "multiply the numerator by the scale: 3 × 2",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -97,7 +123,7 @@
      "reason": "both in eighths: compare how many, 6 and 5",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -122,7 +148,7 @@
      "reason": "same-size parts: 6 > 5, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -163,7 +189,13 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -176,6 +208,20 @@
      "reason": "multiply the numerator by the other numerator: 3 × 5",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "given:c_n"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -186,7 +232,21 @@
       "given:c_n"
      ],
      "result": 20,
-     "reason": "multiply the denominator by the other numerator: 4 × 5"
+     "reason": "multiply the denominator by the other numerator: 4 × 5",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:c_n"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -196,7 +256,21 @@
       "given:a_n"
      ],
      "result": 24,
-     "reason": "multiply the denominator by the other numerator: 8 × 3"
+     "reason": "multiply the denominator by the other numerator: 8 × 3",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_d",
+         "given:a_n"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -211,7 +285,7 @@
      "reason": "the same number of parts: twentieths are larger than twenty-fourths, so 15/20 is greater than 15/24",
      "aux": [
       {
-       "key": "frac_compare:mul.fact",
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
      ]

@@ -1,0 +1,88 @@
+{
+ "id": "anchor-aux-insert_all-rel-12bc4b",
+ "family": "step:aux:insert_all:rel",
+ "numbers": "sampled (the work of order_whole.407ead79 before step s21)",
+ "params": {
+  "inputs": [
+   "given:s19"
+  ],
+  "rule": "ins.decide_here"
+ },
+ "givens": {
+  "a": 508412,
+  "b": 580142,
+  "c": 508142,
+  "d": 581024,
+  "s1": [
+   2,
+   4,
+   1,
+   0,
+   8,
+   5
+  ],
+  "s2": 6,
+  "s3": [
+   2,
+   1,
+   4,
+   8,
+   0,
+   5
+  ],
+  "s4": 6,
+  "s5": "=",
+  "s6": "line up the places",
+  "s7": "=",
+  "s8": "compare the next place",
+  "s9": ">",
+  "s10": "settled",
+  "s11": "place it here",
+  "s12": 1,
+  "s13": [
+   2,
+   4,
+   1,
+   8,
+   0,
+   5
+  ],
+  "s14": 6,
+  "s15": "=",
+  "s16": "line up the places",
+  "s17": "=",
+  "s18": "compare the next place",
+  "s19": "<",
+  "s20": "settled"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "given:s19"
+     ],
+     "result": "go lower",
+     "reason": "508,142 is less than 580,142: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:insert_all:rel"
+}

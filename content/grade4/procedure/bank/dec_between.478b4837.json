@@ -20,7 +20,12 @@
       3,
       10
      ],
-     "reason": "0.3: 3 tenths"
+     "reason": "0.3: 3 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -32,7 +37,12 @@
       45,
       100
      ],
-     "reason": "0.45: 45 hundredths"
+     "reason": "0.45: 45 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -49,7 +59,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -68,6 +84,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -81,6 +103,20 @@
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
       "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -94,7 +130,7 @@
      "reason": "3 × 10: each digit moves 1 place up",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -187,7 +223,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -205,13 +241,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s14",
@@ -227,7 +257,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -245,13 +275,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s16",
@@ -303,7 +327,12 @@
       3,
       10
      ],
-     "reason": "0.3: 3 tenths"
+     "reason": "0.3: 3 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -315,7 +344,12 @@
       45,
       100
      ],
-     "reason": "0.45: 45 hundredths"
+     "reason": "0.45: 45 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -332,7 +366,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -351,6 +391,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -364,6 +410,20 @@
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
       "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -377,7 +437,7 @@
      "reason": "3 × 10: each digit moves 1 place up",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -471,7 +531,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -489,13 +549,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s14",
@@ -511,7 +565,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -529,13 +583,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s16",
@@ -551,7 +599,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -617,7 +665,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -635,13 +683,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s22",
@@ -657,7 +699,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -675,13 +717,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s24",

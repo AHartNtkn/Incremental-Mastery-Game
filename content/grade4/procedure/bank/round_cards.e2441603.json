@@ -24,7 +24,12 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -38,7 +43,13 @@
       0,
       4
      ],
-     "reason": "write the target, 4,000, in the place-value chart, one digit per place"
+     "reason": "write the target, 4,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -51,7 +62,13 @@
       0,
       5
      ],
-     "reason": "write half the unit, 500, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 500, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -64,8 +81,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -80,8 +97,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -102,7 +119,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -126,7 +143,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -144,7 +161,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -159,7 +176,7 @@
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -175,7 +192,7 @@
      "reason": "subtract the hundreds digits: 10 − 5",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -198,8 +215,8 @@
      "reason": "nothing else in the thousands: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },
@@ -233,12 +250,7 @@
       "step:s12"
      ],
      "result": 4499,
-     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499",
-     "aux": [
-      {
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499"
     },
     {
      "id": "s14",
@@ -252,12 +264,7 @@
       4,
       4
      ],
-     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -287,12 +294,7 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_low"
-      }
-     ]
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s17",
@@ -325,12 +327,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s19",
@@ -429,12 +426,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s24",
@@ -529,7 +521,12 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -543,7 +540,13 @@
       0,
       4
      ],
-     "reason": "write the target, 4,000, in the place-value chart, one digit per place"
+     "reason": "write the target, 4,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -556,7 +559,13 @@
       0,
       5
      ],
-     "reason": "write half the unit, 500, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 500, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -569,8 +578,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -585,8 +594,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -607,7 +616,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -631,7 +640,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -649,7 +658,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -664,7 +673,7 @@
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -680,7 +689,7 @@
      "reason": "subtract the hundreds digits: 10 − 5",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -703,8 +712,8 @@
      "reason": "nothing else in the thousands: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },
@@ -738,12 +747,7 @@
       "step:s12"
      ],
      "result": 4499,
-     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499",
-     "aux": [
-      {
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499"
     },
     {
      "id": "s14",
@@ -757,12 +761,7 @@
       4,
       4
      ],
-     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -792,12 +791,7 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_low"
-      }
-     ]
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s17",
@@ -830,12 +824,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s19",
@@ -934,12 +923,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s24",
@@ -1034,7 +1018,12 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -1048,7 +1037,13 @@
       0,
       4
      ],
-     "reason": "write the target, 4,000, in the place-value chart, one digit per place"
+     "reason": "write the target, 4,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -1061,7 +1056,13 @@
       0,
       5
      ],
-     "reason": "write half the unit, 500, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 500, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -1074,8 +1075,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1090,8 +1091,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1112,7 +1113,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -1136,7 +1137,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -1154,7 +1155,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -1169,7 +1170,7 @@
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -1185,7 +1186,7 @@
      "reason": "subtract the hundreds digits: 10 − 5",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1208,8 +1209,8 @@
      "reason": "nothing else in the thousands: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },
@@ -1243,12 +1244,7 @@
       "step:s12"
      ],
      "result": 4499,
-     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499",
-     "aux": [
-      {
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499"
     },
     {
      "id": "s14",
@@ -1262,12 +1258,7 @@
       4,
       4
      ],
-     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -1297,12 +1288,7 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_low"
-      }
-     ]
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s17",
@@ -1335,12 +1321,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s19",
@@ -1439,12 +1420,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s24",
@@ -1539,7 +1515,12 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -1553,7 +1534,13 @@
       0,
       4
      ],
-     "reason": "write the target, 4,000, in the place-value chart, one digit per place"
+     "reason": "write the target, 4,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -1566,7 +1553,13 @@
       0,
       5
      ],
-     "reason": "write half the unit, 500, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 500, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -1579,8 +1572,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1595,8 +1588,8 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -1617,7 +1610,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -1641,7 +1634,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -1659,7 +1652,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -1674,7 +1667,7 @@
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -1690,7 +1683,7 @@
      "reason": "subtract the hundreds digits: 10 − 5",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1713,8 +1706,8 @@
      "reason": "nothing else in the thousands: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },
@@ -1748,12 +1741,7 @@
       "step:s12"
      ],
      "result": 4499,
-     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499",
-     "aux": [
-      {
-       "op": "cnt.prev"
-      }
-     ]
+     "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499"
     },
     {
      "id": "s14",
@@ -1767,12 +1755,7 @@
       4,
       4
      ],
-     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -1802,12 +1785,7 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_low"
-      }
-     ]
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s17",
@@ -1840,12 +1818,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s19",
@@ -1944,12 +1917,7 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": [
-      {
-       "op": "card.decide_fits_high"
-      }
-     ]
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s24",

@@ -22,7 +22,13 @@
       8,
       3
      ],
-     "reason": "write the first factor, 3,807, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 3,807, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -35,7 +41,7 @@
      "reason": "the thousands digit of the first factor times the ones digit of the second factor: 3 × 6 = 18",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -56,13 +62,7 @@
       "place:3"
      ],
      "result": 18000,
-     "reason": "3 thousands × 6 = 18 thousands, which is 18,000",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "3 thousands × 6 = 18 thousands, which is 18,000"
     },
     {
      "id": "s4",
@@ -75,7 +75,7 @@
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 8 × 6 = 48",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -96,13 +96,7 @@
       "place:2"
      ],
      "result": 4800,
-     "reason": "8 hundreds × 6 = 48 hundreds, which is 4,800",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "8 hundreds × 6 = 48 hundreds, which is 4,800"
     },
     {
      "id": "s6",
@@ -115,7 +109,7 @@
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 6 = 42",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -181,7 +175,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -198,7 +192,7 @@
      "reason": "4 and only 0s in the tens: bring the 4 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -214,7 +208,7 @@
      "reason": "8 and a 0 in the hundreds: bring the 8 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -230,7 +224,7 @@
      "reason": "add the thousands digits: 8 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -248,13 +242,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s15",
@@ -269,7 +257,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -284,7 +272,7 @@
      "reason": "the 1 ten of 12 goes to the ten-thousands as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -300,7 +288,7 @@
      "reason": "and the 1 carried into the ten-thousands: 1 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -318,13 +306,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s19",

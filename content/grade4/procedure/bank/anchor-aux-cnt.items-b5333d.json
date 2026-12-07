@@ -1,0 +1,57 @@
+{
+ "id": "anchor-aux-cnt.items-b5333d",
+ "family": "step:aux:cnt.items",
+ "numbers": "sampled (the work of model_product_test.2a1445c5 before step s1)",
+ "params": {
+  "inputs": [
+   "given:shapes"
+  ],
+  "rule": "cnt.items"
+ },
+ "givens": {
+  "k": 4,
+  "a_n": 1,
+  "a_d": 5,
+  "shapes": [
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:shapes"
+     ],
+     "result": 4,
+     "reason": "count the shapes",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cnt.items"
+}

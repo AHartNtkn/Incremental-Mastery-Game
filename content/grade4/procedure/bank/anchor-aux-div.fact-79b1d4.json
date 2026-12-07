@@ -1,22 +1,38 @@
 {
  "id": "anchor-aux-div.fact-79b1d4",
  "family": "step:aux:div.fact",
- "numbers": "sampled (the work of equiv_numerator_model.a057173e before step s2)",
+ "numbers": "sampled (the work of equation_div.737cf918 before step s3)",
  "params": {
   "inputs": [
-   "given:s1",
-   "given:a_d"
+   "given:s1#1",
+   "given:s1#2"
   ],
   "rule": "div.fact"
  },
  "givens": {
-  "a_n": 3,
-  "a_d": 4,
-  "model": [
-   12,
-   0
+  "total": 36,
+  "each": 4,
+  "letter": "b",
+  "story": [
+   {
+    "text": "Pens cost $4 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       36,
+       4
+      ]
+     }
+    ]
+   }
   ],
-  "s1": 12
+  "s1": [
+   "÷",
+   36,
+   4
+  ],
+  "s2": "36 ÷ 4 = b"
  },
  "traces": [
   {
@@ -27,11 +43,11 @@
      "id": "s1",
      "rule": "div.fact",
      "inputs": [
-      "given:s1",
-      "given:a_d"
+      "given:s1#1",
+      "given:s1#2"
      ],
-     "result": 3,
-     "reason": "12 ÷ 4: 4 × 3 = 12",
+     "result": 9,
+     "reason": "36 ÷ 4: 4 × 9 = 36",
      "aux": [
       {
        "op": "div.fact"

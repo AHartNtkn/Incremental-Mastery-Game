@@ -21,7 +21,13 @@
       0,
       7
      ],
-     "reason": "write the first factor, 700, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 700, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -34,7 +40,7 @@
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 7 × 4 = 28",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -55,13 +61,7 @@
       "place:2"
      ],
      "result": 2800,
-     "reason": "7 hundreds × 4 = 28 hundreds, which is 2,800",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "7 hundreds × 4 = 28 hundreds, which is 2,800"
     }
    ]
   }

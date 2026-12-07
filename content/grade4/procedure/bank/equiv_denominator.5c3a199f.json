@@ -19,7 +19,20 @@
       "given:a_n"
      ],
      "result": 3,
-     "reason": "9 ÷ 3: 3 × 3 = 9"
+     "reason": "9 ÷ 3: 3 × 3 = 9",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "given:a_n"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",

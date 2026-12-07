@@ -1,0 +1,55 @@
+{
+ "id": "anchor-aux-divide-b-part-928d85",
+ "family": "step:aux:divide:b,part",
+ "numbers": "sampled (the work of div_1digit.10b45cab before step s4)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:b"
+  ],
+  "rule": "div.decide_divide"
+ },
+ "givens": {
+  "a": 2659,
+  "b": 8,
+  "s1": [
+   9,
+   5,
+   6,
+   2
+  ],
+  "s2": "zero in this place",
+  "s3": 26
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "given:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "26 hundreds is at least 8: make groups of 8",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:b,part"
+}

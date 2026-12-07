@@ -1,0 +1,42 @@
+{
+ "id": "anchor-aux-fac.recall_pair-e2e946",
+ "family": "step:aux:fac.recall_pair",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s2)",
+ "params": {
+  "inputs": [
+   "given:A"
+  ],
+  "rule": "fac.recall_pair"
+ },
+ "givens": {
+  "A": 36,
+  "l": 4,
+  "s1": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "6 × 6 = 36 is a times fact",
+     "aux": [
+      {
+       "op": "fac.recall_pair"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:fac.recall_pair"
+}

@@ -28,7 +28,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -47,6 +53,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -60,6 +72,20 @@
      "reason": "8 ÷ 4: 4 × 2 = 8",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:c_d",
+         "given:a_d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -73,7 +99,7 @@
      "reason": "multiply the numerator by the scale: 5 × 2",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -99,7 +125,7 @@
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -153,7 +179,7 @@
      "reason": "2 places and 2 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -171,13 +197,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s11",
@@ -193,7 +213,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -211,13 +231,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s13",
@@ -233,7 +247,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -250,7 +264,7 @@
      "reason": "same-size parts: 10 = 10, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -291,7 +305,13 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -310,6 +330,12 @@
      "feature": "the first fraction has fewer parts",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_scale_first"
+      }
      ]
     },
     {
@@ -323,6 +349,20 @@
      "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "given:a_n"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -336,7 +376,7 @@
      "reason": "multiply the numerator by the scale: 5 × 2",
      "aux": [
       {
-       "key": "frac_compare:div.fact,p0",
+       "key": "frac_compare:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -360,7 +400,7 @@
      "reason": "multiply the denominator by the scale: 4 × 2",
      "aux": [
       {
-       "key": "frac_compare:div.fact,p1",
+       "key": "frac_compare:a_d,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -386,7 +426,7 @@
      "reason": "the same number of parts, and both in eighths: the parts are the same size, so the fractions are equal",
      "aux": [
       {
-       "key": "frac_compare:mul.fact,p0,p1",
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
      ]

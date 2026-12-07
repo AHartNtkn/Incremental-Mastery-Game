@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-common_scale-a_d-c_n-9f8b55",
+ "family": "step:aux:common_scale:a_d,c_n",
+ "numbers": "sampled (the work of between_test.10f3e212 before step s6)",
+ "params": {
+  "inputs": [
+   "given:mid#1",
+   "given:lo#2"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "lo": [
+   2,
+   1,
+   4
+  ],
+  "mid": [
+   2,
+   2,
+   3
+  ],
+  "hi": [
+   3,
+   1,
+   6
+  ],
+  "stated": "<",
+  "s1": "=",
+  "s2": "compare the fractions",
+  "s3": "use the product of the denominators",
+  "s4": 12,
+  "s5": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:mid#1",
+      "given:lo#2"
+     ],
+     "result": 8,
+     "reason": "multiply the second numerator by the first denominator: 2 × 4",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:common_scale:a_d,c_n"
+}

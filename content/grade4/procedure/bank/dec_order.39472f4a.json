@@ -267,7 +267,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -285,13 +285,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s18",
@@ -308,7 +302,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -340,6 +334,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -375,7 +375,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -393,13 +393,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s25",
@@ -415,7 +409,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -433,13 +427,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s27",
@@ -455,7 +443,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -473,13 +461,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s29",
@@ -495,7 +477,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -512,7 +494,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -545,6 +527,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s31"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -579,7 +567,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -597,13 +585,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s37",
@@ -620,7 +602,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -654,7 +636,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -672,13 +654,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s41",
@@ -695,7 +671,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -729,7 +705,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -747,13 +723,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s45",
@@ -769,7 +739,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -787,13 +757,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s47",
@@ -810,7 +774,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -846,6 +810,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -881,7 +851,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -899,13 +869,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s54",
@@ -921,7 +885,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -939,13 +903,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s56",
@@ -961,7 +919,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -979,13 +937,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s58",
@@ -1002,7 +954,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1036,7 +988,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1054,13 +1006,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s62",
@@ -1076,7 +1022,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1094,13 +1040,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s64",
@@ -1116,7 +1056,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1134,13 +1074,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s66",
@@ -1157,7 +1091,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1191,7 +1125,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1209,13 +1143,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s70",
@@ -1232,7 +1160,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1269,6 +1197,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s71"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -1527,7 +1461,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1545,13 +1479,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s17",
@@ -1568,7 +1496,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1600,6 +1528,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -1635,7 +1569,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1653,13 +1587,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s24",
@@ -1675,7 +1603,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1693,13 +1621,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s26",
@@ -1715,7 +1637,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1733,13 +1655,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s28",
@@ -1755,7 +1671,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -1772,7 +1688,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1805,6 +1721,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -1839,7 +1761,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1857,13 +1779,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s36",
@@ -1880,7 +1796,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1914,7 +1830,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -1932,13 +1848,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s40",
@@ -1955,7 +1865,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -1989,7 +1899,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2007,13 +1917,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s44",
@@ -2029,7 +1933,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2047,13 +1951,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s46",
@@ -2070,7 +1968,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -2106,6 +2004,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -2141,7 +2045,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2159,13 +2063,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s53",
@@ -2181,7 +2079,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2199,13 +2097,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s55",
@@ -2221,7 +2113,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2239,13 +2131,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s57",
@@ -2262,7 +2148,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -2296,7 +2182,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2314,13 +2200,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s61",
@@ -2336,7 +2216,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2354,13 +2234,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s63",
@@ -2376,7 +2250,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2394,13 +2268,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s65",
@@ -2417,7 +2285,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -2451,7 +2319,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2469,13 +2337,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s69",
@@ -2492,7 +2354,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -2529,6 +2391,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s70"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -2787,7 +2655,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2805,13 +2673,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s17",
@@ -2828,7 +2690,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -2860,6 +2722,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -2895,7 +2763,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -2913,13 +2781,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s24",
@@ -2935,7 +2797,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2953,13 +2815,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s26",
@@ -2975,7 +2831,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -2993,13 +2849,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s28",
@@ -3015,7 +2865,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3032,7 +2882,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3065,6 +2915,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -3099,7 +2955,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3117,13 +2973,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s36",
@@ -3140,7 +2990,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3174,7 +3024,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3192,13 +3042,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s40",
@@ -3215,7 +3059,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3249,7 +3093,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3267,13 +3111,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s44",
@@ -3289,7 +3127,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3307,13 +3145,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s46",
@@ -3330,7 +3162,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3366,6 +3198,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -3401,7 +3239,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3419,13 +3257,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s53",
@@ -3441,7 +3273,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3459,13 +3291,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s55",
@@ -3481,7 +3307,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3499,13 +3325,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s57",
@@ -3522,7 +3342,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3556,7 +3376,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3574,13 +3394,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s61",
@@ -3596,7 +3410,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3614,13 +3428,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s63",
@@ -3636,7 +3444,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -3654,13 +3462,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s65",
@@ -3677,7 +3479,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3711,7 +3513,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -3729,13 +3531,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s69",
@@ -3752,7 +3548,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -3789,6 +3585,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s70"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -4015,7 +3817,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4033,13 +3835,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s16",
@@ -4056,7 +3852,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4088,6 +3884,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -4123,7 +3925,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4141,13 +3943,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s23",
@@ -4163,7 +3959,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4181,13 +3977,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",
@@ -4203,7 +3993,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4221,13 +4011,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s27",
@@ -4243,7 +4027,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4260,7 +4044,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4293,6 +4077,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -4327,7 +4117,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4345,13 +4135,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s35",
@@ -4368,7 +4152,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4402,7 +4186,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4420,13 +4204,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s39",
@@ -4443,7 +4221,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4477,7 +4255,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4495,13 +4273,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s43",
@@ -4517,7 +4289,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4535,13 +4307,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s45",
@@ -4558,7 +4324,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4594,6 +4360,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -4629,7 +4401,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4647,13 +4419,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s52",
@@ -4669,7 +4435,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4687,13 +4453,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s54",
@@ -4709,7 +4469,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4727,13 +4487,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s56",
@@ -4750,7 +4504,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4784,7 +4538,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4802,13 +4556,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s60",
@@ -4824,7 +4572,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4842,13 +4590,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s62",
@@ -4864,7 +4606,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -4882,13 +4624,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s64",
@@ -4905,7 +4641,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -4939,7 +4675,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -4957,13 +4693,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s68",
@@ -4980,7 +4710,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -5017,6 +4747,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s69"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -5275,7 +5011,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5293,13 +5029,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s17",
@@ -5316,7 +5046,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -5348,6 +5078,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -5383,7 +5119,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5401,13 +5137,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s24",
@@ -5423,7 +5153,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5441,13 +5171,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s26",
@@ -5463,7 +5187,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5481,13 +5205,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s28",
@@ -5503,7 +5221,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5520,7 +5238,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -5553,6 +5271,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -5587,7 +5311,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5605,13 +5329,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s36",
@@ -5628,7 +5346,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -5662,7 +5380,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5680,13 +5398,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s40",
@@ -5703,7 +5415,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -5737,7 +5449,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5755,13 +5467,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s44",
@@ -5777,7 +5483,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5795,13 +5501,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s46",
@@ -5818,7 +5518,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -5854,6 +5554,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -5889,7 +5595,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -5907,13 +5613,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s53",
@@ -5929,7 +5629,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5947,13 +5647,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s55",
@@ -5969,7 +5663,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -5987,13 +5681,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s57",
@@ -6010,7 +5698,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6044,7 +5732,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6062,13 +5750,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s61",
@@ -6084,7 +5766,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6102,13 +5784,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s63",
@@ -6124,7 +5800,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6142,13 +5818,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s65",
@@ -6165,7 +5835,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6199,7 +5869,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6217,13 +5887,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s69",
@@ -6240,7 +5904,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6277,6 +5941,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s70"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -6503,7 +6173,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6521,13 +6191,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s16",
@@ -6544,7 +6208,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6576,6 +6240,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -6611,7 +6281,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6629,13 +6299,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s23",
@@ -6651,7 +6315,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6669,13 +6333,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",
@@ -6691,7 +6349,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6709,13 +6367,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s27",
@@ -6731,7 +6383,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -6748,7 +6400,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6781,6 +6433,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -6815,7 +6473,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6833,13 +6491,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s35",
@@ -6856,7 +6508,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6890,7 +6542,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6908,13 +6560,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s39",
@@ -6931,7 +6577,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -6965,7 +6611,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -6983,13 +6629,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s43",
@@ -7005,7 +6645,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7023,13 +6663,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s45",
@@ -7046,7 +6680,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -7082,6 +6716,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -7117,7 +6757,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -7135,13 +6775,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s52",
@@ -7157,7 +6791,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7175,13 +6809,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s54",
@@ -7197,7 +6825,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7215,13 +6843,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s56",
@@ -7238,7 +6860,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -7272,7 +6894,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -7290,13 +6912,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s60",
@@ -7312,7 +6928,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7330,13 +6946,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s62",
@@ -7352,7 +6962,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7370,13 +6980,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s64",
@@ -7393,7 +6997,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -7427,7 +7031,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -7445,13 +7049,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s68",
@@ -7468,7 +7066,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -7505,6 +7103,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s69"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -7731,7 +7335,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -7749,13 +7353,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s16",
@@ -7772,7 +7370,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -7804,6 +7402,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -7839,7 +7443,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -7857,13 +7461,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s23",
@@ -7879,7 +7477,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7897,13 +7495,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",
@@ -7919,7 +7511,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7937,13 +7529,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s27",
@@ -7959,7 +7545,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -7976,7 +7562,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8009,6 +7595,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -8043,7 +7635,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8061,13 +7653,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s35",
@@ -8084,7 +7670,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8118,7 +7704,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8136,13 +7722,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s39",
@@ -8159,7 +7739,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8193,7 +7773,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8211,13 +7791,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s43",
@@ -8233,7 +7807,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -8251,13 +7825,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s45",
@@ -8274,7 +7842,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8310,6 +7878,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -8345,7 +7919,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8363,13 +7937,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s52",
@@ -8385,7 +7953,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -8403,13 +7971,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s54",
@@ -8425,7 +7987,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -8443,13 +8005,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s56",
@@ -8466,7 +8022,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8500,7 +8056,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8518,13 +8074,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s60",
@@ -8540,7 +8090,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -8558,13 +8108,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s62",
@@ -8580,7 +8124,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -8598,13 +8142,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s64",
@@ -8621,7 +8159,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8655,7 +8193,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8673,13 +8211,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s68",
@@ -8696,7 +8228,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -8733,6 +8265,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s69"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -8927,7 +8465,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -8945,13 +8483,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s15",
@@ -8968,7 +8500,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9000,6 +8532,12 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -9035,7 +8573,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9053,13 +8591,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s22",
@@ -9075,7 +8607,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9093,13 +8625,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s24",
@@ -9115,7 +8641,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9133,13 +8659,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s26",
@@ -9155,7 +8675,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9172,7 +8692,7 @@
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9205,6 +8725,12 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -9239,7 +8765,7 @@
      "reason": "2 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9257,13 +8783,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s34",
@@ -9280,7 +8800,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9314,7 +8834,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9332,13 +8852,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s38",
@@ -9355,7 +8869,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9389,7 +8903,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9407,13 +8921,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s42",
@@ -9429,7 +8937,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9447,13 +8955,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s44",
@@ -9470,7 +8972,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9506,6 +9008,12 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {
@@ -9541,7 +9049,7 @@
      "reason": "3 places and 3 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9559,13 +9067,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s51",
@@ -9581,7 +9083,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9599,13 +9101,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s53",
@@ -9621,7 +9117,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9639,13 +9135,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s55",
@@ -9662,7 +9152,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9696,7 +9186,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9714,13 +9204,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s59",
@@ -9736,7 +9220,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9754,13 +9238,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s61",
@@ -9776,7 +9254,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -9794,13 +9272,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s63",
@@ -9817,7 +9289,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9851,7 +9323,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -9869,13 +9341,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s67",
@@ -9892,7 +9358,7 @@
      ],
      "aux": [
       {
-       "key": "insert_all:cmp.digits,dec.read#1",
+       "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
      ]
@@ -9929,6 +9395,12 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s68"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
      ]
     },
     {

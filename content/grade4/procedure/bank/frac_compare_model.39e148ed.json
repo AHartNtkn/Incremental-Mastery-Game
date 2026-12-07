@@ -69,7 +69,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -82,6 +88,20 @@
      "reason": "multiply the first denominator by the second denominator: 4 × 6",
      "after": [
       "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s3"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -92,7 +112,21 @@
       "step:s3"
      ],
      "result": 18,
-     "reason": "multiply the first numerator by the second denominator: 3 × 6"
+     "reason": "multiply the first numerator by the second denominator: 3 × 6",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -102,7 +136,21 @@
       "step:s1"
      ],
      "result": 8,
-     "reason": "multiply the second numerator by the first denominator: 2 × 4"
+     "reason": "multiply the second numerator by the first denominator: 2 × 4",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -117,7 +165,7 @@
      "reason": "write one number, 18, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -170,7 +218,7 @@
      "reason": "2 places and 1 place",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -188,13 +236,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s15",
@@ -211,7 +253,7 @@
      ],
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -273,7 +315,13 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -286,6 +334,20 @@
      "reason": "multiply the numerator by the other numerator: 3 × 2",
      "after": [
       "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s4"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -296,7 +358,21 @@
       "step:s4"
      ],
      "result": 8,
-     "reason": "multiply the denominator by the other numerator: 4 × 2"
+     "reason": "multiply the denominator by the other numerator: 4 × 2",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s4"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -306,7 +382,21 @@
       "step:s2"
      ],
      "result": 18,
-     "reason": "multiply the denominator by the other numerator: 6 × 3"
+     "reason": "multiply the denominator by the other numerator: 6 × 3",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -321,7 +411,7 @@
      "reason": "the same number of parts: eighths are larger than eighteenths, so 6/8 is greater than 6/18",
      "aux": [
       {
-       "key": "frac_compare:mul.fact",
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
      ]
@@ -375,7 +465,13 @@
       "step:s2"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -388,7 +484,7 @@
      "reason": "6 against the 4 parts of the whole: the first fraction is more than one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -408,7 +504,13 @@
       "step:s4"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -421,7 +523,7 @@
      "reason": "4 against the 6 parts of the whole: the second fraction is less than one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -445,7 +547,7 @@
      "reason": "where each falls against one half settles it",
      "aux": [
       {
-       "key": "frac_compare:against_half",
+       "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
      ]

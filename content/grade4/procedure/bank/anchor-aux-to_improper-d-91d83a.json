@@ -1,0 +1,77 @@
+{
+ "id": "anchor-aux-to_improper-d-91d83a",
+ "family": "step:aux:to_improper:d",
+ "numbers": "sampled (the work of mixed_add_story.f547245e before step s3)",
+ "params": {
+  "inputs": [
+   "given:d"
+  ],
+  "rule": "frac.whole_as"
+ },
+ "givens": {
+  "w1": 1,
+  "n1": 3,
+  "w2": 0,
+  "n2": 3,
+  "d": 4,
+  "story": [
+   {
+    "text": "Rosa mixes 1 3/4 gallons of one juice with 3/4 gallon of another. How many gallons of juice does she make?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "+",
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "s2": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:to_improper:d"
+}

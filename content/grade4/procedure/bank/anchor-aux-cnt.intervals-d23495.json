@@ -1,0 +1,41 @@
+{
+ "id": "anchor-aux-cnt.intervals-d23495",
+ "family": "step:aux:cnt.intervals",
+ "numbers": "sampled (the work of frac_plot.10885a5e before step s1)",
+ "params": {
+  "inputs": [
+   "given:line"
+  ],
+  "rule": "cnt.intervals"
+ },
+ "givens": {
+  "n": 5,
+  "d": 3,
+  "line": {
+   "intervals": 6
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:line"
+     ],
+     "result": 6,
+     "reason": "count the equal intervals from 0 to 1",
+     "aux": [
+      {
+       "op": "cnt.intervals"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cnt.intervals"
+}

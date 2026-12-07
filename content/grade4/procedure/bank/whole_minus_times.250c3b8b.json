@@ -65,20 +65,7 @@
       "step:s1#2"
      ],
      "result": 9,
-     "reason": "9 × 1 is 9",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "9 × 1 is 9"
     },
     {
      "id": "s3",
@@ -90,7 +77,12 @@
       4,
       4
      ],
-     "reason": "a whole is 4/4"
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -144,20 +136,7 @@
       "step:s5#2"
      ],
      "result": 7,
-     "reason": "take the parts used from the parts the cook had: 16 − 9",
-     "aux": [
-      {
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s5#1",
-         "step:s5#2"
-        ],
-        "out": "step:s6",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "take the parts used from the parts the cook had: 16 − 9"
     },
     {
      "id": "s7",
@@ -186,12 +165,6 @@
      "reason": "how many 4s fit in 7? 1",
      "after": [
       "step:s7"
-     ],
-     "aux": [
-      {
-       "key": "divide:p0[],p1",
-       "op": "div.qdigit"
-      }
      ]
     },
     {
@@ -205,7 +178,7 @@
      "reason": "1 × 4 is 4: that is what is used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -229,7 +202,7 @@
      "reason": "take what is used from what there is: 7 − 4",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:a,used",
        "op": "sub.fact",
        "call": {
         "inputs": [

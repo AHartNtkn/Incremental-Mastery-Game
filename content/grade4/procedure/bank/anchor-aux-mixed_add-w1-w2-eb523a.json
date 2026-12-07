@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-mixed_add-w1-w2-eb523a",
+ "family": "step:aux:mixed_add:w1,w2",
+ "numbers": "sampled (the work of mixed_add.9d048ab4 before step s2)",
+ "params": {
+  "inputs": [
+   "given:w2",
+   "given:w1"
+  ],
+  "rule": "add.fact"
+ },
+ "givens": {
+  "w1": 4,
+  "n1": 1,
+  "w2": 5,
+  "n2": 2,
+  "d": 8,
+  "s1": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:w2",
+      "given:w1"
+     ],
+     "result": 9,
+     "reason": "add the second wholes and the first wholes: 5 + 4",
+     "aux": [
+      {
+       "key": "mixed_add:w1,w2",
+       "op": "add.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mixed_add:w1,w2"
+}

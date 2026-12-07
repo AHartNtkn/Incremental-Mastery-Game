@@ -1316,42 +1316,48 @@ failed the translation on one high finding and three medium ones.
     - *`test.is_*` beside `test.relation`.* One step: item 92.
     - *No edges, all nodes provisional.* The where-steps are note 151's.
 
-92. **The fourth to eighth independent reviews of the bag** (2026-12-07).
+92. **The fourth to ninth independent reviews of the bag** (2026-12-07).
     What was done with each finding:
-    - *Where-steps split by the values, or merged across rules.* A
-      where-step a taught method fixes is keyed
-      `aux:<operation>:<method>:<positions>`, the operation as the text's
-      call names it (note 151 §4). Dropping the operation (tried for the
-      fifth review) joined lending and adding the ten, and the rounding
-      rules that act on its digits, so the call stays; the operation the
-      values re-type it into does not (`teacher.step`'s `site`: an exact
-      quotient, a fact or × 1, a place's term). A relation read from
-      quantities keeps its own name (item 89). Parameters a method treats
-      alike are one position class (`compare_big`, `common_scale`,
-      `frac_compare`), and a one-digit factor or a dividend with one place
-      is a one-cell row. An operation whose form the values pick (compare,
-      add, subtract, multiply, an exact quotient, whether one number
-      divides another; `@helper`) is one choice per call, keyed by the
-      operation and recorded whatever form the values give it, and what
-      it hands back stands by the operation (eighth review: the choice
-      was recorded only when the values made the operation one step, and
-      a partner found three ways was three keys). A position is named
-      only by what the method's text names, never by the solution
-      writer's functions (eighth review: closure and helper names were in
-      keys). Column adding and subtracting are one layout, and a row of
-      digits read whole as a number is one rule in any method (`any:row`),
-      so one rule is not split by which method used it. A step that writes
-      into the method's own layout is keyed by that layout cell (`pos`).
-      A choice with nothing else to choose (the one sentence of a story),
-      a method's own parameters taken whole as its caller hands them, or
-      a step done on every part of a given in turn (each candidate read:
-      every order passes, note 140), is no where-step. A where-step's anchor
-      does the operation its key names where the bank has it. A family's
-      solve that calls an operation directly keys it `aux:<operation>`:
-      a family's solve is no taught method, so it has no method or
-      positions to key by. A where-step's definition is the operation's
-      own (the selection is the where-step, the operation the operation's
-      skill).
+    - *Where-steps split by the values, by the code, or by the
+      operation.* A choice a taught method makes is keyed by the method
+      and its inputs as the method's text writes them,
+      `aux:<method>:<inputs>` (note 151 §4 (a), replacing the layout
+      positions of the fourth to eighth reviews: a set of positions could
+      not say "this column" against "the next to the left", the operation
+      added to the key for that split one choice wherever two steps take
+      the same inputs, and positions named by the solver's functions
+      split one rule by how the code was divided). A loop that goes round
+      again makes the same call, the values never enter, and two steps
+      the text sends the same inputs are one choice (the regroup decision
+      and the subtraction; the carry decision, the ones kept and the tens
+      carried). An operation whose form the values pick (compare, add,
+      subtract, multiply, an exact quotient, a divisibility test;
+      `@helper`) is one choice per call, whatever form the values give
+      it; a family's text calls it so too (a count times its unit is a
+      multiplication whether the unit is 1 or a thousand; a unit in a
+      larger one, or a digit's value in two places, is an exact
+      quotient). Names a method treats alike are declared as an exchange
+      (`swap`), column adding and subtracting are one layout, and a row of
+      digits read as one number is one rule in any method (`any:row`), in
+      or out of a method. A choice no method makes is keyed by its
+      operation (note 151 §4 (b)): a family is no taught method, and its
+      inputs are the quantities the relation read from the story names,
+      by one rule for every family. No choice is recorded where nothing
+      can be chosen wrong: inputs that are all the givens (or, in a
+      method, all its parameters), each whole; some of a method's
+      parameters where every other way to take that many is the mirror;
+      members of one list it is given; the result of the step just
+      written; a step done on every part of a given in turn (every order
+      passes, note 140). Inputs that are some of the givens, each whole
+      (the cross product of two fractions' terms), are a choice (note 151
+      §1; ninth review). A where-step's anchor is an occurrence that does
+      the operation the choice is for in its own form, and one the method
+      reached after making the same choice before (a later column), so
+      wrong inputs are on the page; `skills.json` defines it by its key and
+      the operation its anchor does (ninth review: the definitions had
+      dropped it). Each choice has words in `names.json`, and its title is
+      made from them (ninth review: titles called a column's sum "a
+      digit").
     - *One move under two names.* `card.decide_low_binds` and
       `card.decide_high_binds` are one decision, `card.decide_binds`.
       `test.is_equal`, `test.is_less` and `test.is_greater` checked a
@@ -1371,11 +1377,11 @@ failed the translation on one high finding and three medium ones.
       scale to a common numerator is `frac.decide_num_scale_first`. The
       three-way choices of `frac.decide_same` and `frac.decide_num_same`
       have a feature that settles all three options.
-    - *A where-step's definition carries no rule* (eighth review). Kept:
-      the key names the taught method and the positions in its layout,
-      and the method's text, which says which cells it takes, crosses as
-      code (procedure/tasks.md §3); the anchor poses the choice and its
-      checker holds the rule on its instance.
+    - *A where-step's definition carries no rule* (eighth review). The key
+      names the taught method and its inputs as its text writes them, and
+      the method's text crosses as code (procedure/tasks.md §3); the
+      anchor poses the choice and its checker holds the rule on its
+      instance.
     - *Every where-step has only its operation as a prerequisite* (eighth
       review). Kept: edges are containment in execution (P §7.13); a
       one-step skill contains no other step, and a where-step's anchor
@@ -1391,12 +1397,23 @@ failed the translation on one high finding and three medium ones.
       methods moved to `tools/teacher.py`), both excluded from the
       problem side (procedure/tasks.md §4); `names.json` holds no family,
       and `dag.json`'s notes count families without naming them. The
-      digests in `skills.json` can be enumerated for small givens; any
-      refusal test can, so the brief forbids it (tasks.md §4).
+      digests in `skills.json` can be enumerated for small givens. Kept:
+      any test that refuses a sampled problem answers whether a candidate
+      is one, so enumerating candidates against it recovers small givens
+      whatever form it takes (a digest, a yes-or-no tool); the digest is
+      the least the problem side needs, and the brief forbids the
+      enumeration (tasks.md §4).
+    - *Problems added to the bank by hand* (ninth review). The gate
+      realizations are gone: they were written for families as nodes,
+      and no family is a node (ruling 10). Two problems drawn to show a
+      step type that sampled problems now show are gone. Six stay, each
+      drawn from its family's generator to show a step type the family's
+      support uses and no sampled problem shows (item 87: the bank is D
+      extended by a generator, §7.3 step 1); `tools/build.py` now says so
+      on each.
     - *Reasons and titles.* Every one-step anchor's reason is in the
-      learner's terms; a where-step's title names its operation, its
-      method and where its inputs stand, from `names.json`'s `methods`
-      and `helpers`.
+      learner's terms; a where-step's title names its method and the
+      choice, from `names.json`'s `methods`.
     - *Steps passable by copying an input* (× 1, + 0, the same-size
       comparison, a number by itself). Kept: each holds only on a law's
       special premise (P §7.16 rule 9; item 91). That a problem of such a
@@ -1406,9 +1423,10 @@ failed the translation on one high finding and three medium ones.
       the domain, and a combination is a skill only for the step it
       needs beyond its parts (ruling 10); in a taught method that is the
       choice of inputs, which the where-steps are.
-    The bag: 232 skills (119 one-step, 113 where-steps, 67 of them
-    `aux:<operation>`) and 110 edges, each where-step after the operation
-    its anchor does. One unit set is least (232 units, 5,821 steps over
-    the bank; note 144 §4). Titles say what a skill covers (`sub.fact`
-    is subtracting within the facts, not two digits; a call's operation
-    is named generally, "multiply", from `names.json` `ops`).
+    The bag, on 364 problems: 243 skills (119 one-step, 124 where-steps,
+    72 of them `aux:<operation>`) and 122 edges, each where-step after
+    the operation its anchor does. Two unit sets of 243 tie on units;
+    steps pick one (5,561 steps over the bank against 5,570; note 144
+    §4). Titles say what a skill covers (`sub.fact` is subtracting
+    within the facts, not two digits; an operation called in any form is
+    named generally, "multiply", from `names.json` `ops`).

@@ -37,13 +37,7 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0",
-     "aux": [
-      {
-       "key": "expanded:p0[]",
-       "op": "pv.decide_no_term"
-      }
-     ]
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s3",
@@ -59,7 +53,7 @@
      ],
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.term"
       }
      ]
@@ -80,7 +74,7 @@
      "feature": "the digit in this place is not 0",
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
      ]
@@ -99,7 +93,7 @@
      ],
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.term"
       }
      ]
@@ -120,7 +114,7 @@
      "feature": "the digit in this place is not 0",
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
      ]
@@ -139,7 +133,7 @@
      ],
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.term"
       }
      ]
@@ -160,7 +154,7 @@
      "feature": "the digit in this place is not 0",
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
      ]
@@ -195,13 +189,7 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0",
-     "aux": [
-      {
-       "key": "expanded:p0[]",
-       "op": "pv.decide_no_term"
-      }
-     ]
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s11",
@@ -217,7 +205,7 @@
      ],
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.term"
       }
      ]
@@ -238,7 +226,7 @@
      "feature": "the digit in this place is not 0",
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
      ]
@@ -257,7 +245,7 @@
      ],
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.term"
       }
      ]
@@ -278,7 +266,7 @@
      "feature": "the digit in this place is not 0",
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
      ]
@@ -297,7 +285,7 @@
      ],
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.term"
       }
      ]
@@ -318,7 +306,7 @@
      "feature": "the digit in this place is not 0",
      "aux": [
       {
-       "key": "expanded:p0[]",
+       "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
      ]
@@ -333,6 +321,12 @@
      "reason": "count the places of the first number: 4",
      "after": [
       "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
+      }
      ]
     },
     {
@@ -342,7 +336,13 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "count the places of the second number: 4"
+     "reason": "count the places of the second number: 4",
+     "aux": [
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -355,7 +355,7 @@
      "reason": "4 places and 4 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -373,13 +373,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s21",
@@ -395,7 +389,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -413,13 +407,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s23",
@@ -435,7 +423,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -453,13 +441,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",

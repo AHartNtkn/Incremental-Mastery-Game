@@ -24,7 +24,12 @@
       4,
       10
      ],
-     "reason": "0.4: 4 tenths"
+     "reason": "0.4: 4 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -48,7 +53,12 @@
       "given:line"
      ],
      "result": 5,
-     "reason": "count the equal intervals between the two labels"
+     "reason": "count the equal intervals between the two labels",
+     "aux": [
+      {
+       "op": "cnt.intervals"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -77,20 +87,7 @@
       "step:s4#2"
      ],
      "result": 2,
-     "reason": "10 ÷ 5: 5 × 2 = 10",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s4#2"
-        ],
-        "out": "step:s5",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "10 ÷ 5: 5 × 2 = 10"
     },
     {
      "id": "s6",
@@ -119,20 +116,7 @@
       "step:s6#2"
      ],
      "result": 2,
-     "reason": "4 ÷ 2: 2 × 2 = 4",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s6#1",
-         "step:s6#2"
-        ],
-        "out": "step:s7",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "4 ÷ 2: 2 × 2 = 4"
     }
    ]
   }

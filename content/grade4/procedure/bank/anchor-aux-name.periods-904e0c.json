@@ -1,0 +1,57 @@
+{
+ "id": "anchor-aux-name.periods-904e0c",
+ "family": "step:aux:name.periods",
+ "numbers": "sampled (the work of expanded_words_test.64737db5 before step s6)",
+ "params": {
+  "inputs": [
+   "given:words"
+  ],
+  "rule": "name.periods"
+ },
+ "givens": {
+  "coefs": [
+   4,
+   2,
+   9,
+   3
+  ],
+  "units": [
+   1000,
+   100,
+   10,
+   1
+  ],
+  "words": "four thousand, two hundred ninety-three",
+  "s1": 4000,
+  "s2": 200,
+  "s3": 90,
+  "s4": 3,
+  "s5": 4293
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      "four",
+      "two hundred ninety-three"
+     ],
+     "reason": "split the name at the word “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:name.periods"
+}

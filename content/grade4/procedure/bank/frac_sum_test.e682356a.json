@@ -30,7 +30,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -53,7 +58,13 @@
       "given:nums#2"
      ],
      "result": 6,
-     "reason": "add the next of the parts: 4 + 2"
+     "reason": "add the next of the parts: 4 + 2",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s4",

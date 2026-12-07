@@ -1,10 +1,10 @@
 {
  "id": "anchor-aux-name.read-133bae",
  "family": "step:aux:name.read",
- "numbers": "sampled (the work of from_words.0bb9c523 before step s2)",
+ "numbers": "sampled (the work of from_words.0bb9c523 before step s4)",
  "params": {
   "inputs": [
-   "given:s1#0"
+   "given:s1#1"
   ],
   "rule": "name.read"
  },
@@ -13,7 +13,9 @@
   "s1": [
    "forty-one",
    "two hundred seventy"
-  ]
+  ],
+  "s2": 41,
+  "s3": 41000
  },
  "traces": [
   {
@@ -24,10 +26,10 @@
      "id": "s1",
      "rule": "name.read",
      "inputs": [
-      "given:s1#0"
+      "given:s1#1"
      ],
-     "result": 41,
-     "reason": "read the thousands: “forty-one”",
+     "result": 270,
+     "reason": "read the rest: “two hundred seventy”",
      "aux": [
       {
        "op": "name.read"

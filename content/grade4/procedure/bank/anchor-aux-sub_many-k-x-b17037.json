@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-sub_many-k-x-b17037",
+ "family": "step:aux:sub_many:k,x",
+ "numbers": "sampled (the work of frac_from_whole.17e9c416 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:nums#1"
+  ],
+  "rule": "sub.fact"
+ },
+ "givens": {
+  "nums": [
+   5,
+   1
+  ],
+  "d": 8,
+  "s1": [
+   8,
+   8
+  ],
+  "s2": "already the same",
+  "s3": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s3",
+      "given:nums#1"
+     ],
+     "result": 2,
+     "reason": "take the next of the parts taken away from what is left: 3 − 1",
+     "aux": [
+      {
+       "key": "sub_many:k,x",
+       "op": "sub.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:sub_many:k,x"
+}

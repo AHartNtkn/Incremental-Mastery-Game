@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-partial_products-da-2a862f",
+ "family": "step:aux:partial_products:da",
+ "numbers": "sampled (the work of mul_2by2.27ec21c7 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "place:1"
+  ],
+  "rule": "pv.term"
+ },
+ "givens": {
+  "a": 75,
+  "b": 19,
+  "s1": [
+   5,
+   7
+  ],
+  "s2": [
+   9,
+   1
+  ],
+  "s3": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term",
+     "inputs": [
+      "given:s1#1",
+      "place:1"
+     ],
+     "result": 70,
+     "reason": "7 tens is 70",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:da"
+}

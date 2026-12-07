@@ -20,7 +20,12 @@
       "given:to"
      ],
      "result": 1000,
-     "reason": "how many grams in one kilogram?"
+     "reason": "how many grams in one kilogram?",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -49,12 +54,7 @@
       "step:s2#2"
      ],
      "result": 8000,
-     "reason": "8 groups of 1,000: 8 × 1,000, each digit moves 3 places up",
-     "aux": [
-      {
-       "op": "pv.times_pow10"
-      }
-     ]
+     "reason": "8 × 1,000: each digit moves 3 places up"
     },
     {
      "id": "s4",
@@ -63,7 +63,12 @@
       "given:low"
      ],
      "result": 7901,
-     "reason": "one gram more than 7,900"
+     "reason": "one gram more than 7,900",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -122,7 +127,7 @@
      "reason": "4 places and 4 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -140,13 +145,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s11",
@@ -162,7 +161,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -180,13 +179,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s13",
@@ -219,7 +212,12 @@
       "given:to"
      ],
      "result": 1000,
-     "reason": "how many grams in one kilogram?"
+     "reason": "how many grams in one kilogram?",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -248,12 +246,7 @@
       "step:s2#2"
      ],
      "result": 8000,
-     "reason": "8 groups of 1,000: 8 × 1,000, each digit moves 3 places up",
-     "aux": [
-      {
-       "op": "pv.times_pow10"
-      }
-     ]
+     "reason": "8 × 1,000: each digit moves 3 places up"
     },
     {
      "id": "s4",
@@ -327,7 +320,7 @@
      "reason": "4 places and 4 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -345,13 +338,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s11",
@@ -367,7 +354,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -385,13 +372,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s13",
@@ -407,7 +388,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -425,13 +406,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s15",
@@ -447,7 +422,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -465,13 +440,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s17",
@@ -510,7 +479,7 @@
      "reason": "4 places and 4 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -528,13 +497,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s21",
@@ -550,7 +513,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -568,13 +531,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s23",

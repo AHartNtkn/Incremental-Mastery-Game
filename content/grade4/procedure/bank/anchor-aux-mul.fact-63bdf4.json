@@ -1,19 +1,18 @@
 {
  "id": "anchor-aux-mul.fact-63bdf4",
  "family": "step:aux:mul.fact",
- "numbers": "sampled (the work of W-equiv_denominator-gate before step s2)",
+ "numbers": "sampled (the work of whole_times.1fcc9649 before step s1)",
  "params": {
   "inputs": [
-   "given:a_d",
-   "given:s1"
+   "given:k",
+   "given:a_n"
   ],
   "rule": "mul.fact"
  },
  "givens": {
+  "k": 3,
   "a_n": 2,
-  "a_d": 5,
-  "c_n": 6,
-  "s1": 3
+  "a_d": 5
  },
  "traces": [
   {
@@ -24,11 +23,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_d",
-      "given:s1"
+      "given:k",
+      "given:a_n"
      ],
-     "result": 15,
-     "reason": "multiply the denominator by the scale: 5 × 3",
+     "result": 6,
+     "reason": "multiply the number of groups by the parts in each: 3 × 2",
      "aux": [
       {
        "op": "mul.fact"

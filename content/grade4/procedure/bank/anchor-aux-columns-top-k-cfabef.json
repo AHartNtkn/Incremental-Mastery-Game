@@ -1,0 +1,77 @@
+{
+ "id": "anchor-aux-columns-top-k-cfabef",
+ "family": "step:aux:columns:top[k]",
+ "numbers": "sampled (the work of add_missing.4dc1d9a5 before step s12)",
+ "params": {
+  "inputs": [
+   "given:s6"
+  ],
+  "rule": "pv.add_ten"
+ },
+ "givens": {
+  "a": 476,
+  "s": 3215,
+  "story": [
+   {
+    "text": "476 + □ = 3,215. What number goes in the box?",
+    "asks": [
+     {
+      "situation": "equation_addend",
+      "q": [
+       3215,
+       476
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   3215,
+   476
+  ],
+  "s2": [
+   5,
+   1,
+   2,
+   3
+  ],
+  "s3": [
+   6,
+   7,
+   4
+  ],
+  "s4": "regroup",
+  "s5": "take one here",
+  "s6": 0,
+  "s7": 15,
+  "s8": 9,
+  "s9": "regroup",
+  "s10": "take one here",
+  "s11": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "given:s6"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:columns:top[k]"
+}

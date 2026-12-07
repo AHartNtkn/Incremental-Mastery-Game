@@ -76,20 +76,7 @@
       "step:s1#2"
      ],
      "result": 24,
-     "reason": "multiply the times as many by Ana's pretzels: 3 × 8",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "multiply the times as many by Ana's pretzels: 3 × 8"
     },
     {
      "id": "s3",
@@ -120,20 +107,7 @@
       "step:s3#1"
      ],
      "result": 32,
-     "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s3#1",
-         "step:s3#2"
-        ],
-        "out": "step:s4",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8"
     },
     {
      "id": "s5",
@@ -164,13 +138,7 @@
       "step:s5#2"
      ],
      "result": 6,
-     "reason": "how many 5s fit in 32? 6",
-     "aux": [
-      {
-       "key": "divide:p0[],p1",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "how many 5s fit in 32? 6"
     },
     {
      "id": "s7",
@@ -183,7 +151,7 @@
      "reason": "6 groups of 5 use up 30",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -209,7 +177,7 @@
      "reason": "write what there is, 32, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:a,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -219,6 +187,10 @@
         "out": "step:s10",
         "span": 5
        }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -232,7 +204,13 @@
       0,
       3
      ],
-     "reason": "write what is used, 30, in the place-value chart, one digit per place"
+     "reason": "write what is used, 30, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -245,7 +223,7 @@
      "reason": "2 and a 0 in the ones: bring the 2 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:[db] if db is not None else [],top[k]",
        "op": "pv.bring_down"
       }
      ]
@@ -267,7 +245,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -286,7 +264,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

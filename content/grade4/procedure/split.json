@@ -40,44 +40,34 @@
     "ang.straight"
    ]
   },
-  "aux:add.decide_carry:columns:p0[]": {
-   "steps": [
-    "aux:add.decide_carry:columns:p0[]"
-   ]
-  },
   "aux:add.fact": {
    "steps": [
     "aux:add.fact"
    ]
   },
-  "aux:add.fact:columns:p0[]": {
+  "aux:add_many:s_,x": {
    "steps": [
-    "aux:add.fact:columns:p0[]"
+    "aux:add_many:s_,x"
    ]
   },
-  "aux:add.fact:columns:p0[],pv.tens_count": {
+  "aux:against_half:d,dbl": {
    "steps": [
-    "aux:add.fact:columns:p0[],pv.tens_count"
+    "aux:against_half:d,dbl"
    ]
   },
-  "aux:add.fact:mixed_sub:frac.whole_as#0,p1": {
+  "aux:against_half:n": {
    "steps": [
-    "aux:add.fact:mixed_sub:frac.whole_as#0,p1"
+    "aux:against_half:n"
    ]
   },
-  "aux:add.fact:round_half:p1,pv.compose": {
+  "aux:ang.decide_inner": {
    "steps": [
-    "aux:add.fact:round_half:p1,pv.compose"
+    "aux:ang.decide_inner"
    ]
   },
-  "aux:add.fact:round_half:pv.compose,pv.half_unit": {
+  "aux:ang.full_turn": {
    "steps": [
-    "aux:add.fact:round_half:pv.compose,pv.half_unit"
-   ]
-  },
-  "aux:add.fact:to_improper:mul.fact,p1": {
-   "steps": [
-    "aux:add.fact:to_improper:mul.fact,p1"
+    "aux:ang.full_turn"
    ]
   },
   "aux:ang.read": {
@@ -90,24 +80,14 @@
     "aux:ans.state"
    ]
   },
+  "aux:any:row": {
+   "steps": [
+    "aux:any:row"
+   ]
+  },
   "aux:card.decide_binds": {
    "steps": [
     "aux:card.decide_binds"
-   ]
-  },
-  "aux:card.decide_fits_high": {
-   "steps": [
-    "aux:card.decide_fits_high"
-   ]
-  },
-  "aux:card.decide_fits_low": {
-   "steps": [
-    "aux:card.decide_fits_low"
-   ]
-  },
-  "aux:card.decide_places_free": {
-   "steps": [
-    "aux:card.decide_places_free"
    ]
   },
   "aux:card.largest_left": {
@@ -130,44 +110,9 @@
     "aux:cmp.decide_keep"
    ]
   },
-  "aux:cmp.decide_more_places:compare_big:cmp.digits": {
-   "steps": [
-    "aux:cmp.decide_more_places:compare_big:cmp.digits"
-   ]
-  },
-  "aux:cmp.decide_next_place:compare_big:cmp.digits": {
-   "steps": [
-    "aux:cmp.decide_next_place:compare_big:cmp.digits"
-   ]
-  },
   "aux:cmp.digits": {
    "steps": [
     "aux:cmp.digits"
-   ]
-  },
-  "aux:cmp.digits:against_half:mul.double,p1": {
-   "steps": [
-    "aux:cmp.digits:against_half:mul.double,p1"
-   ]
-  },
-  "aux:cmp.digits:compare_big:p0[]": {
-   "steps": [
-    "aux:cmp.digits:compare_big:p0[]"
-   ]
-  },
-  "aux:cmp.digits:compare_big:pv.count_places": {
-   "steps": [
-    "aux:cmp.digits:compare_big:pv.count_places"
-   ]
-  },
-  "aux:cmp.digits:frac_compare:common_scale": {
-   "steps": [
-    "aux:cmp.digits:frac_compare:common_scale"
-   ]
-  },
-  "aux:cmp.digits:round_half:add.fact,p0": {
-   "steps": [
-    "aux:cmp.digits:round_half:add.fact,p0"
    ]
   },
   "aux:cnt.choose": {
@@ -180,24 +125,29 @@
     "aux:cnt.decide_keep"
    ]
   },
+  "aux:cnt.intervals": {
+   "steps": [
+    "aux:cnt.intervals"
+   ]
+  },
+  "aux:cnt.items": {
+   "steps": [
+    "aux:cnt.items"
+   ]
+  },
+  "aux:cnt.level": {
+   "steps": [
+    "aux:cnt.level"
+   ]
+  },
   "aux:cnt.next": {
    "steps": [
     "aux:cnt.next"
    ]
   },
-  "aux:cnt.next:factor_pairs:fac.one#0": {
+  "aux:cnt.parts": {
    "steps": [
-    "aux:cnt.next:factor_pairs:fac.one#0"
-   ]
-  },
-  "aux:cnt.next:mixed_add:add.fact": {
-   "steps": [
-    "aux:cnt.next:mixed_add:add.fact"
-   ]
-  },
-  "aux:cnt.next:round_digit:p0[]": {
-   "steps": [
-    "aux:cnt.next:round_digit:p0[]"
+    "aux:cnt.parts"
    ]
   },
   "aux:cnt.prev": {
@@ -205,29 +155,114 @@
     "aux:cnt.prev"
    ]
   },
-  "aux:cnt.prev:columns:p0[]": {
+  "aux:cnt.shaded": {
    "steps": [
-    "aux:cnt.prev:columns:p0[]"
+    "aux:cnt.shaded"
    ]
   },
-  "aux:copy:columns:pv.tens_count": {
+  "aux:columns:[db] if db is not None else [],top[k]": {
    "steps": [
-    "aux:copy:columns:pv.tens_count"
+    "aux:columns:[db] if db is not None else [],top[k]"
    ]
   },
-  "aux:copy:round_digit:p0[]": {
+  "aux:columns:a": {
    "steps": [
-    "aux:copy:round_digit:p0[]"
+    "aux:columns:a"
    ]
   },
-  "aux:copy:round_half:p0[]": {
+  "aux:columns:b": {
    "steps": [
-    "aux:copy:round_half:p0[]"
+    "aux:columns:b"
+   ]
+  },
+  "aux:columns:carry,s_": {
+   "steps": [
+    "aux:columns:carry,s_"
+   ]
+  },
+  "aux:columns:cell,ds[:i] + ds[i + 1:]": {
+   "steps": [
+    "aux:columns:cell,ds[:i] + ds[i + 1:]"
+   ]
+  },
+  "aux:columns:d,s_": {
+   "steps": [
+    "aux:columns:d,s_"
+   ]
+  },
+  "aux:columns:db,top[k]": {
+   "steps": [
+    "aux:columns:db,top[k]"
+   ]
+  },
+  "aux:columns:s_": {
+   "steps": [
+    "aux:columns:s_"
+   ]
+  },
+  "aux:columns:top[i]": {
+   "steps": [
+    "aux:columns:top[i]"
+   ]
+  },
+  "aux:columns:top[j]": {
+   "steps": [
+    "aux:columns:top[j]"
+   ]
+  },
+  "aux:columns:top[k]": {
+   "steps": [
+    "aux:columns:top[k]"
+   ]
+  },
+  "aux:common_scale:a_d,c_d": {
+   "steps": [
+    "aux:common_scale:a_d,c_d"
+   ]
+  },
+  "aux:common_scale:a_d,c_n": {
+   "steps": [
+    "aux:common_scale:a_d,c_n"
+   ]
+  },
+  "aux:common_scale:a_n,k": {
+   "steps": [
+    "aux:common_scale:a_n,k"
+   ]
+  },
+  "aux:common_scale:big,small": {
+   "steps": [
+    "aux:common_scale:big,small"
+   ]
+  },
+  "aux:compare_big:A[k],B[k]": {
+   "steps": [
+    "aux:compare_big:A[k],B[k]"
+   ]
+  },
+  "aux:compare_big:a": {
+   "steps": [
+    "aux:compare_big:a"
+   ]
+  },
+  "aux:compare_big:na,nb": {
+   "steps": [
+    "aux:compare_big:na,nb"
+   ]
+  },
+  "aux:compare_mixed:x[0],y[0]": {
+   "steps": [
+    "aux:compare_mixed:x[0],y[0]"
    ]
   },
   "aux:dec.in_units": {
    "steps": [
     "aux:dec.in_units"
+   ]
+  },
+  "aux:dec.read": {
+   "steps": [
+    "aux:dec.read"
    ]
   },
   "aux:dec.write": {
@@ -240,24 +275,39 @@
     "aux:dist.decide_from_candidate"
    ]
   },
-  "aux:div.decide_divide:divide:p0[],p1": {
-   "steps": [
-    "aux:div.decide_divide:divide:p0[],p1"
-   ]
-  },
   "aux:div.fact": {
    "steps": [
     "aux:div.fact"
    ]
   },
-  "aux:div.fact:factor_pairs:fac.one#0,p0": {
+  "aux:divide:D[k],left": {
    "steps": [
-    "aux:div.fact:factor_pairs:fac.one#0,p0"
+    "aux:divide:D[k],left"
    ]
   },
-  "aux:div.qdigit:divide:p0[],p1": {
+  "aux:divide:a": {
    "steps": [
-    "aux:div.qdigit:divide:p0[],p1"
+    "aux:divide:a"
+   ]
+  },
+  "aux:divide:a,used": {
+   "steps": [
+    "aux:divide:a,used"
+   ]
+  },
+  "aux:divide:b,part": {
+   "steps": [
+    "aux:divide:b,part"
+   ]
+  },
+  "aux:divide:b,q": {
+   "steps": [
+    "aux:divide:b,q"
+   ]
+  },
+  "aux:divide:part,used": {
+   "steps": [
+    "aux:divide:part,used"
    ]
   },
   "aux:eq.write_difference": {
@@ -285,24 +335,44 @@
     "aux:eq.write_total"
    ]
   },
-  "aux:fac.decide_go_on": {
+  "aux:expanded:N[k]": {
    "steps": [
-    "aux:fac.decide_go_on"
-   ]
-  },
-  "aux:fac.decide_go_on:factor_pairs:test.divides": {
-   "steps": [
-    "aux:fac.decide_go_on:factor_pairs:test.divides"
-   ]
-  },
-  "aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1": {
-   "steps": [
-    "aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1"
+    "aux:expanded:N[k]"
    ]
   },
   "aux:fac.is_prime": {
    "steps": [
     "aux:fac.is_prime"
+   ]
+  },
+  "aux:fac.one": {
+   "steps": [
+    "aux:fac.one"
+   ]
+  },
+  "aux:fac.pick_side": {
+   "steps": [
+    "aux:fac.pick_side"
+   ]
+  },
+  "aux:fac.recall_pair": {
+   "steps": [
+    "aux:fac.recall_pair"
+   ]
+  },
+  "aux:factor_pairs:K": {
+   "steps": [
+    "aux:factor_pairs:K"
+   ]
+  },
+  "aux:factor_pairs:K,mate": {
+   "steps": [
+    "aux:factor_pairs:K,mate"
+   ]
+  },
+  "aux:factor_pairs:K,n": {
+   "steps": [
+    "aux:factor_pairs:K,n"
    ]
   },
   "aux:frac.as_whole": {
@@ -315,16 +385,6 @@
     "aux:frac.cmp_like"
    ]
   },
-  "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale": {
-   "steps": [
-    "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale"
-   ]
-  },
-  "aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1": {
-   "steps": [
-    "aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1"
-   ]
-  },
   "aux:frac.decide_same": {
    "steps": [
     "aux:frac.decide_same"
@@ -335,34 +395,64 @@
     "aux:frac.of_parts"
    ]
   },
-  "aux:frac.via_benchmark:frac_compare:against_half": {
+  "aux:frac.whole_as": {
    "steps": [
-    "aux:frac.via_benchmark:frac_compare:against_half"
+    "aux:frac.whole_as"
    ]
   },
-  "aux:frac.via_benchmark:frac_compare:against_one": {
+  "aux:frac_compare:D,n1,n2": {
    "steps": [
-    "aux:frac.via_benchmark:frac_compare:against_one"
+    "aux:frac_compare:D,n1,n2"
    ]
   },
-  "aux:frac.via_gap:frac_compare:frac.via_numerators": {
+  "aux:frac_compare:a_d,a_n": {
    "steps": [
-    "aux:frac.via_gap:frac_compare:frac.via_numerators"
+    "aux:frac_compare:a_d,a_n"
    ]
   },
-  "aux:frac.via_numerators:frac_compare:mul.fact": {
+  "aux:frac_compare:a_d,a_n,c_d,c_n": {
    "steps": [
-    "aux:frac.via_numerators:frac_compare:mul.fact"
+    "aux:frac_compare:a_d,a_n,c_d,c_n"
    ]
   },
-  "aux:frac.via_numerators:frac_compare:mul.fact,p0,p1": {
+  "aux:frac_compare:a_d,a_n0": {
    "steps": [
-    "aux:frac.via_numerators:frac_compare:mul.fact,p0,p1"
+    "aux:frac_compare:a_d,a_n0"
    ]
   },
-  "aux:frac.via_numerators:frac_compare:p1,sub.fact": {
+  "aux:frac_compare:a_d,c_d,g1,g2": {
    "steps": [
-    "aux:frac.via_numerators:frac_compare:p1,sub.fact"
+    "aux:frac_compare:a_d,c_d,g1,g2"
+   ]
+  },
+  "aux:frac_compare:a_d,c_n": {
+   "steps": [
+    "aux:frac_compare:a_d,c_n"
+   ]
+  },
+  "aux:frac_compare:a_d,k": {
+   "steps": [
+    "aux:frac_compare:a_d,k"
+   ]
+  },
+  "aux:frac_compare:a_n,c_n": {
+   "steps": [
+    "aux:frac_compare:a_n,c_n"
+   ]
+  },
+  "aux:frac_compare:a_n,k": {
+   "steps": [
+    "aux:frac_compare:a_n,k"
+   ]
+  },
+  "aux:frac_compare:big,small": {
+   "steps": [
+    "aux:frac_compare:big,small"
+   ]
+  },
+  "aux:frac_compare:r1,r2": {
+   "steps": [
+    "aux:frac_compare:r1,r2"
    ]
   },
   "aux:geo.is_square": {
@@ -385,6 +475,41 @@
     "aux:geo.side_count"
    ]
   },
+  "aux:insert_all:*placed,*seen,x": {
+   "steps": [
+    "aux:insert_all:*placed,*seen,x"
+   ]
+  },
+  "aux:insert_all:placed[i - 1],x": {
+   "steps": [
+    "aux:insert_all:placed[i - 1],x"
+   ]
+  },
+  "aux:insert_all:rel": {
+   "steps": [
+    "aux:insert_all:rel"
+   ]
+  },
+  "aux:line_up:*out[i + 1:],*why[x.ref],x": {
+   "steps": [
+    "aux:line_up:*out[i + 1:],*why[x.ref],x"
+   ]
+  },
+  "aux:line_up:cnt": {
+   "steps": [
+    "aux:line_up:cnt"
+   ]
+  },
+  "aux:line_up:groups[key]": {
+   "steps": [
+    "aux:line_up:groups[key]"
+   ]
+  },
+  "aux:line_up:x": {
+   "steps": [
+    "aux:line_up:x"
+   ]
+  },
   "aux:logic.and": {
    "steps": [
     "aux:logic.and"
@@ -395,19 +520,59 @@
     "aux:logic.and_not"
    ]
   },
+  "aux:missing_part_of:s,w": {
+   "steps": [
+    "aux:missing_part_of:s,w"
+   ]
+  },
   "aux:mix.decide_keep": {
    "steps": [
     "aux:mix.decide_keep"
    ]
   },
-  "aux:mix.decide_keep:mixed_add:add.fact,p4": {
+  "aux:mixed_add:d,n": {
    "steps": [
-    "aux:mix.decide_keep:mixed_add:add.fact,p4"
+    "aux:mixed_add:d,n"
    ]
   },
-  "aux:mix.decide_wholes_differ:compare_mixed:cmp.digits": {
+  "aux:mixed_add:n1,n2": {
    "steps": [
-    "aux:mix.decide_wholes_differ:compare_mixed:cmp.digits"
+    "aux:mixed_add:n1,n2"
+   ]
+  },
+  "aux:mixed_add:w": {
+   "steps": [
+    "aux:mixed_add:w"
+   ]
+  },
+  "aux:mixed_add:w1,w2": {
+   "steps": [
+    "aux:mixed_add:w1,w2"
+   ]
+  },
+  "aux:mixed_sub:d": {
+   "steps": [
+    "aux:mixed_sub:d"
+   ]
+  },
+  "aux:mixed_sub:n1,n2": {
+   "steps": [
+    "aux:mixed_sub:n1,n2"
+   ]
+  },
+  "aux:mixed_sub:n1,one": {
+   "steps": [
+    "aux:mixed_sub:n1,one"
+   ]
+  },
+  "aux:mixed_sub:w1": {
+   "steps": [
+    "aux:mixed_sub:w1"
+   ]
+  },
+  "aux:mixed_sub:w1,w2": {
+   "steps": [
+    "aux:mixed_sub:w1,w2"
    ]
   },
   "aux:mul.fact": {
@@ -415,44 +580,9 @@
     "aux:mul.fact"
    ]
   },
-  "aux:mul.fact:common_scale:div.fact,p0": {
+  "aux:name.periods": {
    "steps": [
-    "aux:mul.fact:common_scale:div.fact,p0"
-   ]
-  },
-  "aux:mul.fact:divide:div.qdigit,p1": {
-   "steps": [
-    "aux:mul.fact:divide:div.qdigit,p1"
-   ]
-  },
-  "aux:mul.fact:frac_compare:div.fact,p0": {
-   "steps": [
-    "aux:mul.fact:frac_compare:div.fact,p0"
-   ]
-  },
-  "aux:mul.fact:frac_compare:div.fact,p1": {
-   "steps": [
-    "aux:mul.fact:frac_compare:div.fact,p1"
-   ]
-  },
-  "aux:mul.fact:partial_products:p0[],p1[]": {
-   "steps": [
-    "aux:mul.fact:partial_products:p0[],p1[]"
-   ]
-  },
-  "aux:mul.fact:to_improper:frac.whole_as#0,p0": {
-   "steps": [
-    "aux:mul.fact:to_improper:frac.whole_as#0,p0"
-   ]
-  },
-  "aux:mul.one": {
-   "steps": [
-    "aux:mul.one"
-   ]
-  },
-  "aux:mul.square_fact": {
-   "steps": [
-    "aux:mul.square_fact"
+    "aux:name.periods"
    ]
   },
   "aux:name.read": {
@@ -460,44 +590,39 @@
     "aux:name.read"
    ]
   },
-  "aux:name.thousand": {
+  "aux:partial_products:a": {
    "steps": [
-    "aux:name.thousand"
+    "aux:partial_products:a"
    ]
   },
-  "aux:ord.by_digit:line_up:p0[]": {
+  "aux:partial_products:b": {
    "steps": [
-    "aux:ord.by_digit:line_up:p0[]"
+    "aux:partial_products:b"
    ]
   },
-  "aux:ord.by_places:line_up:pv.count_places": {
+  "aux:partial_products:da": {
    "steps": [
-    "aux:ord.by_places:line_up:pv.count_places"
+    "aux:partial_products:da"
    ]
   },
-  "aux:ord.decide_next_place:line_up:ord.by_digit": {
+  "aux:partial_products:da,db": {
    "steps": [
-    "aux:ord.decide_next_place:line_up:ord.by_digit"
+    "aux:partial_products:da,db"
    ]
   },
-  "aux:ord.decide_next_place:line_up:ord.by_places": {
+  "aux:partial_products:db": {
    "steps": [
-    "aux:ord.decide_next_place:line_up:ord.by_places"
+    "aux:partial_products:db"
    ]
   },
-  "aux:ord.next:line_up:ord.by_digit,ord.by_places,p0": {
+  "aux:partial_products:p,u": {
    "steps": [
-    "aux:ord.next:line_up:ord.by_digit,ord.by_places,p0"
+    "aux:partial_products:p,u"
    ]
   },
-  "aux:pv.add_ten:columns:p0[]": {
+  "aux:partial_products:va,vb": {
    "steps": [
-    "aux:pv.add_ten:columns:p0[]"
-   ]
-  },
-  "aux:pv.bring_down:columns:p0[]": {
-   "steps": [
-    "aux:pv.bring_down:columns:p0[]"
+    "aux:partial_products:va,vb"
    ]
   },
   "aux:pv.combine": {
@@ -510,24 +635,9 @@
     "aux:pv.compose"
    ]
   },
-  "aux:pv.compose:any:row": {
+  "aux:pv.half_unit": {
    "steps": [
-    "aux:pv.compose:any:row"
-   ]
-  },
-  "aux:pv.compose:divide:left,p0[]": {
-   "steps": [
-    "aux:pv.compose:divide:left,p0[]"
-   ]
-  },
-  "aux:pv.count_places": {
-   "steps": [
-    "aux:pv.count_places"
-   ]
-  },
-  "aux:pv.decide_no_term:expanded:p0[]": {
-   "steps": [
-    "aux:pv.decide_no_term:expanded:p0[]"
+    "aux:pv.half_unit"
    ]
   },
   "aux:pv.hundredths_as_tenths": {
@@ -535,29 +645,14 @@
     "aux:pv.hundredths_as_tenths"
    ]
   },
-  "aux:pv.ones:columns:p0[]": {
-   "steps": [
-    "aux:pv.ones:columns:p0[]"
-   ]
-  },
   "aux:pv.place_of": {
    "steps": [
     "aux:pv.place_of"
    ]
   },
-  "aux:pv.place_ratio": {
-   "steps": [
-    "aux:pv.place_ratio"
-   ]
-  },
   "aux:pv.split": {
    "steps": [
     "aux:pv.split"
-   ]
-  },
-  "aux:pv.tens_count:columns:p0[]": {
-   "steps": [
-    "aux:pv.tens_count:columns:p0[]"
    ]
   },
   "aux:pv.tenths_as_hundredths": {
@@ -568,51 +663,6 @@
   "aux:pv.term": {
    "steps": [
     "aux:pv.term"
-   ]
-  },
-  "aux:pv.term:expanded:p0[]": {
-   "steps": [
-    "aux:pv.term:expanded:p0[]"
-   ]
-  },
-  "aux:pv.term:partial_products:mul.fact": {
-   "steps": [
-    "aux:pv.term:partial_products:mul.fact"
-   ]
-  },
-  "aux:pv.term:partial_products:p0[]": {
-   "steps": [
-    "aux:pv.term:partial_products:p0[]"
-   ]
-  },
-  "aux:pv.term:partial_products:p1[]": {
-   "steps": [
-    "aux:pv.term:partial_products:p1[]"
-   ]
-  },
-  "aux:pv.times_pow10": {
-   "steps": [
-    "aux:pv.times_pow10"
-   ]
-  },
-  "aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product": {
-   "steps": [
-    "aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product"
-   ]
-  },
-  "aux:pv.unit_product:partial_products:pv.term": {
-   "steps": [
-    "aux:pv.unit_product:partial_products:pv.term"
-   ]
-  },
-  "aux:pv.zero_out:round_digit:p0[]": {
-   "steps": [
-    "aux:pv.zero_out:round_digit:p0[]"
-   ]
-  },
-  "aux:pv.zero_out:round_half:p0[]": {
-   "steps": [
-    "aux:pv.zero_out:round_half:p0[]"
    ]
   },
   "aux:qty.groups_total": {
@@ -710,24 +760,74 @@
     "aux:rem.decide_drop"
    ]
   },
-  "aux:rnd.decide_down:round_digit:p0[]": {
+  "aux:round_digit:N[i]": {
    "steps": [
-    "aux:rnd.decide_down:round_digit:p0[]"
+    "aux:round_digit:N[i]"
    ]
   },
-  "aux:rnd.decide_down_half:round_half:cmp.digits": {
+  "aux:round_digit:d": {
    "steps": [
-    "aux:rnd.decide_down_half:round_half:cmp.digits"
+    "aux:round_digit:d"
    ]
   },
-  "aux:sub.decide_lend_here:columns:p0[]": {
+  "aux:round_digit:digits[i]": {
    "steps": [
-    "aux:sub.decide_lend_here:columns:p0[]"
+    "aux:round_digit:digits[i]"
    ]
   },
-  "aux:sub.decide_no_regroup:columns:p0[],p1[]": {
+  "aux:round_digit:digits[j]": {
    "steps": [
-    "aux:sub.decide_no_regroup:columns:p0[],p1[]"
+    "aux:round_digit:digits[j]"
+   ]
+  },
+  "aux:round_digit:n": {
+   "steps": [
+    "aux:round_digit:n"
+   ]
+  },
+  "aux:round_digit:unit": {
+   "steps": [
+    "aux:round_digit:unit"
+   ]
+  },
+  "aux:round_half:N[i]": {
+   "steps": [
+    "aux:round_half:N[i]"
+   ]
+  },
+  "aux:round_half:digits[i]": {
+   "steps": [
+    "aux:round_half:digits[i]"
+   ]
+  },
+  "aux:round_half:half,low": {
+   "steps": [
+    "aux:round_half:half,low"
+   ]
+  },
+  "aux:round_half:low,unit": {
+   "steps": [
+    "aux:round_half:low,unit"
+   ]
+  },
+  "aux:round_half:mid,n": {
+   "steps": [
+    "aux:round_half:mid,n"
+   ]
+  },
+  "aux:round_half:n": {
+   "steps": [
+    "aux:round_half:n"
+   ]
+  },
+  "aux:round_half:rel": {
+   "steps": [
+    "aux:round_half:rel"
+   ]
+  },
+  "aux:round_half:unit": {
+   "steps": [
+    "aux:round_half:unit"
    ]
   },
   "aux:sub.fact": {
@@ -735,34 +835,14 @@
     "aux:sub.fact"
    ]
   },
-  "aux:sub.fact:columns:p0[],p1[]": {
+  "aux:sub_many:k,x": {
    "steps": [
-    "aux:sub.fact:columns:p0[],p1[]"
+    "aux:sub_many:k,x"
    ]
   },
-  "aux:sub.fact:divide:mul.fact,p0[]": {
+  "aux:test.divides": {
    "steps": [
-    "aux:sub.fact:divide:mul.fact,p0[]"
-   ]
-  },
-  "aux:sub.fact:missing_part_of:add_many,p0": {
-   "steps": [
-    "aux:sub.fact:missing_part_of:add_many,p0"
-   ]
-  },
-  "aux:sub.fact:mixed_add:add.fact,p4": {
-   "steps": [
-    "aux:sub.fact:mixed_add:add.fact,p4"
-   ]
-  },
-  "aux:sub.fact:mixed_sub:add.fact,p3": {
-   "steps": [
-    "aux:sub.fact:mixed_sub:add.fact,p3"
-   ]
-  },
-  "aux:test.divides:factor_pairs:fac.one#0,p0": {
-   "steps": [
-    "aux:test.divides:factor_pairs:fac.one#0,p0"
+    "aux:test.divides"
    ]
   },
   "aux:test.equal": {
@@ -778,6 +858,21 @@
   "aux:test.zero": {
    "steps": [
     "aux:test.zero"
+   ]
+  },
+  "aux:to_improper:a,n": {
+   "steps": [
+    "aux:to_improper:a,n"
+   ]
+  },
+  "aux:to_improper:d": {
+   "steps": [
+    "aux:to_improper:d"
+   ]
+  },
+  "aux:to_improper:one,w": {
+   "steps": [
+    "aux:to_improper:one,w"
    ]
   },
   "aux:unit.factor": {

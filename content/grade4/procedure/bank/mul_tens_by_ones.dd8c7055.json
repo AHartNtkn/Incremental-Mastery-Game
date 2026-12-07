@@ -20,7 +20,13 @@
       0,
       5
      ],
-     "reason": "write the first factor, 50, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 50, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -33,7 +39,7 @@
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 5 × 8 = 40",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -54,13 +60,7 @@
       "place:1"
      ],
      "result": 400,
-     "reason": "5 tens × 8 = 40 tens, which is 400",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 tens × 8 = 40 tens, which is 400"
     }
    ]
   }

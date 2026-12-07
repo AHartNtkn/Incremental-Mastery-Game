@@ -1,0 +1,51 @@
+{
+ "id": "anchor-aux-mixed_sub-n1-one-e2f0c9",
+ "family": "step:aux:mixed_sub:n1,one",
+ "numbers": "sampled (the work of mixed_sub.5e40d310 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s4#0",
+   "given:n1"
+  ],
+  "rule": "add.fact"
+ },
+ "givens": {
+  "w1": 5,
+  "n1": 1,
+  "w2": 2,
+  "n2": 3,
+  "d": 5,
+  "s1": "already the same",
+  "s2": "trade a whole",
+  "s3": 4,
+  "s4": [
+   5,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:s4#0",
+      "given:n1"
+     ],
+     "result": 6,
+     "reason": "add one whole's parts and the parts: 5 + 1",
+     "aux": [
+      {
+       "key": "mixed_sub:n1,one",
+       "op": "add.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mixed_sub:n1,one"
+}

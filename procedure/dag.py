@@ -327,40 +327,22 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
-_ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
 
 
-def _where_title(v, types, methods=None, helpers=None, ops=None):
-    """A where-step's title in words: the method and where in its layout the inputs stand, or, where no method
-    fixes them, the operation they are chosen for (note 151 §4 (a): a parameter of the run, a digit of one, what a helper
-    or an inner method handed back, or what an earlier step of the method wrote)."""
-    _, op, *where = v.split(":", 3)
-    # an operation a method calls in whatever form the values give it (names.json `ops`), else the step's own name
-    said_op = (ops or {}).get(op) or types.get(op, op)
-    if not where:
-        return f"{said_op}: choosing the inputs"
-    method, pos = where[0], where[1] if len(where) > 1 else ""
-    methods, helpers = methods or {}, helpers or {}
-    named = methods.get(method) or {}
-
-    def say(p):
-        m = re.fullmatch(r"p(\d+)(\[\])?", p)
-        if m:
-            k = int(m.group(1))
-            params = named.get("params") or []
-            what = params[k] if k < len(params) else f"the {_ORD[k] if k < len(_ORD) else str(k + 1) + 'th'} number given to it"
-            return f"a digit of {what}" if m.group(2) else what
-        if p == "row":
-            return "the row it wrote"
-        if p.replace("[]", "") in helpers:
-            return helpers[p.replace("[]", "")] + (", a digit of it" if p.endswith("[]") else "")
-        base, _, comp = p.partition("#")
-        base = base.replace("[]", "")
-        said = helpers.get(base) or (f"the result of “{types.get(base, base)}”" if "." in base else f"what {base.replace('_', ' ')} gave")
-        if base == "given":
-            said = "a number the problem gives"
-        return said + (f" (part {int(comp) + 1})" if comp else "") + (", a digit of it" if p.endswith("[]") and base != p else "")
-    return f"{said_op}: which inputs, in {named.get('title') or method.replace('_', ' ')} ({'; '.join(say(x) for x in pos.split(',') if x)})"
+def _where_title(v, names):
+    """A where-step's title in words (note 151 §4). A choice a taught method's text makes (`aux:<method>:<inputs
+    as written>`) is named by the method and, in names.json `methods`, the words for that choice, which the
+    subject writes for every choice in its bag; a choice no method makes (`aux:<operation>`) by the operation
+    (names.json `ops`, an operation called in whatever form the values give it, else the step's own name)."""
+    rest = v.split(":", 1)[1]
+    head, sep, said = rest.partition(":")
+    methods = names.get("methods") or {}
+    if sep and head in methods:
+        phrase = (methods[head].get("choices") or {}).get(said)
+        if phrase is None:
+            raise DagError([f"names.json: methods.{head}.choices has no words for the choice {said!r} ({v})"])
+        return f"{methods[head]['title']}: {phrase}"
+    return f"{(names.get('ops') or {}).get(rest) or names.get('types', {}).get(rest, rest)}: choosing the inputs"
 
 
 def choose_methods(items, aof, base):
@@ -740,7 +722,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         step_name = names.get("types", {}).get(v)
         if v.startswith("aux:") and step_name is None:
             # a where-step is named by the step it chooses the inputs of, and the method whose layout they are in
-            step_name = _where_title(v, names.get("types", {}), names.get("methods"), names.get("helpers"), names.get("ops"))
+            step_name = _where_title(v, names)
         node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
@@ -751,7 +733,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         out_nodes.append(node)
     used = set().union(*K.values()) if K else set()
     # a where-step's unit is a choice of inputs (note 151): titled as its node, with role "where"
-    unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names.get("types", {}), names.get("methods"), names.get("helpers"), names.get("ops"))
+    unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names)
                                                                 if a.startswith("aux:") else a),
                      "role": "where" if a.startswith("aux:") else P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")}
                  for a in sorted(used)}

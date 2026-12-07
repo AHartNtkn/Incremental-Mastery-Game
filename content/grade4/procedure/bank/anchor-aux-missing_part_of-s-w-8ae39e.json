@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-missing_part_of-s-w-8ae39e",
+ "family": "step:aux:missing_part_of:s,w",
+ "numbers": "sampled (the work of frac_from_whole.17e9c416 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s1#0",
+   "given:s3"
+  ],
+  "rule": "sub.fact"
+ },
+ "givens": {
+  "nums": [
+   5,
+   1
+  ],
+  "d": 8,
+  "s1": [
+   8,
+   8
+  ],
+  "s2": "already the same",
+  "s3": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s1#0",
+      "given:s3"
+     ],
+     "result": 2,
+     "reason": "take the known parts together from the whole: 8 − 6",
+     "aux": [
+      {
+       "key": "missing_part_of:s,w",
+       "op": "sub.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:missing_part_of:s,w"
+}

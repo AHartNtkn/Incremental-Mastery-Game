@@ -1,7 +1,7 @@
 {
  "id": "anchor-aux-test.equal-f3fbab",
  "family": "step:aux:test.equal",
- "numbers": "sampled (the work of frac_sum_test.4323582c before step s3)",
+ "numbers": "sampled (the work of mixed_sum_test.7a41b80b before step s5)",
  "params": {
   "inputs": [
    "given:s2",
@@ -10,14 +10,18 @@
   "rule": "test.equal"
  },
  "givens": {
+  "wholes": 1,
   "nums": [
-   2,
-   4
+   4,
+   3
   ],
-  "d": 5,
-  "t_n": 6,
+  "d": 8,
+  "t_w": 1,
+  "t_n": 7,
   "s1": "already the same",
-  "s2": 6
+  "s2": 7,
+  "s3": "keep the fraction",
+  "s4": true
  },
  "traces": [
   {
@@ -32,7 +36,7 @@
       "given:t_n"
      ],
      "result": true,
-     "reason": "6 parts and 6 parts",
+     "reason": "7 parts over and 7 parts over",
      "aux": [
       {
        "op": "test.equal"

@@ -19,55 +19,122 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.times_pow10",
+     "rule": "pv.split",
      "inputs": [
-      "given:coefs#0",
       "given:units#0"
      ],
-     "result": 60000,
-     "reason": "6 of the 10,000s: 6 × 10,000 = 60,000, each digit moved 4 places up",
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write its unit, 10,000, in the place-value chart, one digit per place",
      "aux": [
       {
-       "op": "pv.times_pow10"
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:coefs#0",
+         "given:units#0"
+        ],
+        "out": "step:s3",
+        "span": 3
+       }
+      },
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
       }
      ]
     },
     {
      "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "given:coefs#0",
+      "step:s1#4"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6",
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#4",
+         "given:coefs#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:4"
+     ],
+     "result": 60000,
+     "reason": "1 ten-thousand × 6 = 6 ten-thousands, which is 60,000"
+    },
+    {
+     "id": "s4",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:coefs#1",
       "given:units#1"
      ],
      "result": 300,
-     "reason": "3 of the 100s: 3 × 100 = 300, each digit moved 2 places up",
+     "reason": "3 × 100: each digit moves 2 places up",
      "aux": [
       {
-       "op": "pv.times_pow10"
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:coefs#1",
+         "given:units#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
       }
      ]
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:coefs#2",
       "given:units#2"
      ],
      "result": 80,
-     "reason": "8 of the 10s: 8 × 10 = 80, each digit moved 1 place up",
+     "reason": "8 × 10: each digit moves 1 place up",
      "aux": [
       {
-       "op": "pv.times_pow10"
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:coefs#2",
+         "given:units#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
       }
      ]
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "mul.one",
      "inputs": [
       "given:units#3",
@@ -77,24 +144,32 @@
      "reason": "1 × 1 is 1",
      "aux": [
       {
-       "op": "mul.one"
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:coefs#3",
+         "given:units#3"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
       }
      ]
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "pv.combine",
      "inputs": [
-      "step:s1",
-      "step:s2",
       "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s5",
+      "step:s6"
      ],
      "result": 60381,
      "reason": "no two of them share a place: write each digit in its place, 60,381"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "name.periods",
      "inputs": [
       "given:words"
@@ -103,33 +178,10 @@
       "sixty",
       "three hundred eighty-one"
      ],
-     "reason": "split the name at the word “thousand”"
-    },
-    {
-     "id": "s7",
-     "rule": "name.read",
-     "inputs": [
-      "step:s6#0"
-     ],
-     "result": 60,
-     "reason": "read the thousands: “sixty”",
+     "reason": "split the name at the word “thousand”",
      "aux": [
       {
-       "op": "name.read"
-      }
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "name.thousand",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 60000,
-     "reason": "60 thousand is 60,000",
-     "aux": [
-      {
-       "op": "name.thousand"
+       "op": "name.periods"
       }
      ]
     },
@@ -137,7 +189,25 @@
      "id": "s9",
      "rule": "name.read",
      "inputs": [
-      "step:s6#1"
+      "step:s8#0"
+     ],
+     "result": 60,
+     "reason": "read the thousands: “sixty”"
+    },
+    {
+     "id": "s10",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 60000,
+     "reason": "60 thousand is 60,000"
+    },
+    {
+     "id": "s11",
+     "rule": "name.read",
+     "inputs": [
+      "step:s8#1"
      ],
      "result": 381,
      "reason": "read the rest: “three hundred eighty-one”",
@@ -148,11 +218,11 @@
      ]
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "pv.combine",
      "inputs": [
-      "step:s8",
-      "step:s9"
+      "step:s10",
+      "step:s11"
      ],
      "result": 60381,
      "reason": "add the thousands and the rest: 60000 + 381",
@@ -161,21 +231,21 @@
        "op": "add.fact",
        "call": {
         "inputs": [
-         "step:s8",
-         "step:s9"
+         "step:s10",
+         "step:s11"
         ],
-        "out": "step:s10",
+        "out": "step:s12",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "test.equal",
      "inputs": [
-      "step:s5",
-      "step:s10"
+      "step:s7",
+      "step:s12"
      ],
      "result": true,
      "reason": "60,381 and 60,381",

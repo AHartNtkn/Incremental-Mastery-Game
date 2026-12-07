@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-frac_compare-a_n-c_n-00f8e5",
+ "family": "step:aux:frac_compare:a_n,c_n",
+ "numbers": "sampled (the work of equiv_test.65c100b9 before step s2)",
+ "params": {
+  "inputs": [
+   "given:a_n",
+   "given:c_n"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a_n": 5,
+  "a_d": 10,
+  "c_n": 3,
+  "c_d": 6,
+  "stated": "=",
+  "s1": "use the product of the numerators"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 15,
+     "reason": "multiply the numerator by the other numerator: 5 × 3",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:a_n,c_n"
+}

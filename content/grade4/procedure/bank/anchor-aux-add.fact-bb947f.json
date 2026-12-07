@@ -1,20 +1,20 @@
 {
  "id": "anchor-aux-add.fact-bb947f",
  "family": "step:aux:add.fact",
- "numbers": "sampled (the work of W-area_perimeter-gate before step s5)",
+ "numbers": "sampled (the work of area_perimeter.af6baa64 before step s6)",
  "params": {
   "inputs": [
-   "given:s4#1",
-   "given:s4#1"
+   "given:s4#2",
+   "given:s4#2"
   ],
   "rule": "add.fact"
  },
  "givens": {
-  "l": 7,
-  "w": 3,
+  "l": 9,
+  "w": 5,
   "story": [
    {
-    "text": "A rectangle is 7 units long and 3 units wide.",
+    "text": "A rectangle is 9 units long and 5 units wide.",
     "asks": []
    },
    {
@@ -23,17 +23,17 @@
      {
       "situation": "area",
       "q": [
-       7,
-       3
+       9,
+       5
       ]
      },
      {
       "situation": "perimeter",
       "q": [
-       7,
-       3,
-       7,
-       3
+       9,
+       5,
+       9,
+       5
       ]
      }
     ]
@@ -41,23 +41,24 @@
   ],
   "s1": [
    "×",
-   7,
-   3
+   9,
+   5
   ],
-  "s2": 21,
+  "s2": 45,
   "s3": [
-   7,
-   3,
-   7,
-   3
+   9,
+   5,
+   9,
+   5
   ],
   "s4": [
    "+",
-   7,
-   3,
-   7,
-   3
-  ]
+   9,
+   5,
+   9,
+   5
+  ],
+  "s5": 18
  },
  "traces": [
   {
@@ -68,11 +69,11 @@
      "id": "s1",
      "rule": "add.fact",
      "inputs": [
-      "given:s4#1",
-      "given:s4#1"
+      "given:s4#2",
+      "given:s4#2"
      ],
-     "result": 14,
-     "reason": "add the length and the same again: 7 + 7",
+     "result": 10,
+     "reason": "add the width and the same again: 5 + 5",
      "aux": [
       {
        "op": "add.fact"

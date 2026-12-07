@@ -66,20 +66,7 @@
       2,
       1
      ],
-     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s11",
-        "span": 10
-       }
-      }
-     ]
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -92,7 +79,7 @@
      "reason": "1 × 6 is 6",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -113,13 +100,7 @@
       "place:1"
      ],
      "result": 60,
-     "reason": "1 ten × 6 = 6 tens, which is 60",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 6 = 6 tens, which is 60"
     },
     {
      "id": "s5",
@@ -132,7 +113,7 @@
      "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 6 = 12",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -180,7 +161,7 @@
      "reason": "2 and a 0 in the ones: bring the 2 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -196,7 +177,7 @@
      "reason": "add the tens digits: 6 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -214,13 +195,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s11",

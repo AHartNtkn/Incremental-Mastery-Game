@@ -1,33 +1,44 @@
 {
  "id": "anchor-aux-pv.tenths_as_hundredths-cafbe7",
  "family": "step:aux:pv.tenths_as_hundredths",
- "numbers": "sampled (the work of th_expr_model.47a4af3e before step s4)",
+ "numbers": "sampled (the work of dec_order.39472f4a before step s9)",
  "params": {
   "inputs": [
-   "given:s1#0"
+   "given:s4#0"
   ],
   "rule": "pv.tenths_as_hundredths"
  },
  "givens": {
-  "models": [
-   [
-    10,
-    9
-   ],
-   [
-    100,
-    6
-   ]
+  "xs": [
+   "1.6",
+   "0.6",
+   "1.65",
+   "0.8",
+   "1.58"
   ],
   "s1": [
-   9,
+   16,
    10
   ],
   "s2": [
    6,
+   10
+  ],
+  "s3": [
+   165,
    100
   ],
-  "s3": "scale one fraction"
+  "s4": [
+   8,
+   10
+  ],
+  "s5": [
+   158,
+   100
+  ],
+  "s6": 10,
+  "s7": 160,
+  "s8": 60
  },
  "traces": [
   {
@@ -38,10 +49,10 @@
      "id": "s1",
      "rule": "pv.tenths_as_hundredths",
      "inputs": [
-      "given:s1#0"
+      "given:s4#0"
      ],
-     "result": 90,
-     "reason": "each tenth is ten hundredths: 9 tenths = 90 hundredths",
+     "result": 80,
+     "reason": "each tenth is ten hundredths: 8 tenths = 80 hundredths",
      "aux": [
       {
        "op": "pv.tenths_as_hundredths"

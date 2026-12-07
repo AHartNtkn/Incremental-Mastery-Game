@@ -1,19 +1,23 @@
 {
  "id": "anchor-rel.join",
  "family": "step:rel.join",
- "numbers": "written (the inputs of mixed_add_sub.fdf5f89c step s1)",
+ "numbers": "written (the inputs of mixed_add_story.f547245e step s1)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
+   "text": "Rosa mixes 1 3/4 gallons of one juice with 3/4 gallon of another. How many gallons of juice does she make?",
    "asks": [
     {
      "situation": "join",
      "q": [
-      3,
-      2,
-      4,
-      5
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       3
+      ]
      ]
     }
    ]
@@ -32,12 +36,16 @@
      ],
      "result": [
       "+",
-      3,
-      2,
-      4,
-      5
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       3
+      ]
      ],
-     "reason": "the clause reads: 3 and 2 and 4 and 5 are put together: the total is their sum"
+     "reason": "the clause reads: [1, 3] and [0, 3] are put together: the total is their sum"
     }
    ]
   }

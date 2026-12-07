@@ -144,109 +144,133 @@
   "frac.decide_num_scale_first": "which fraction to scale"
  },
  "methods": {
-  "expanded": {
-   "title": "writing a number in expanded form",
-   "params": [
-    "the number"
-   ]
+  "columns": {
+   "title": "adding or subtracting in columns",
+   "choices": {
+    "[db] if db is not None else [],top[k]": "the top digit of this column, with nothing taken from it",
+    "cell,ds[:i] + ds[i + 1:]": "the one digit in this column that is not 0",
+    "carry,s_": "this column's sum and the number carried into it",
+    "d,s_": "this column's sum so far and its next digit",
+    "top[j]": "the nearest place to the left that is not 0, to take one from",
+    "top[i]": "a 0 passed on the way, which becomes ten",
+    "top[k]": "this column's top digit, which the ten joins",
+    "a": "the number written on top",
+    "b": "the number taken away, written below",
+    "db,top[k]": "this column's top and bottom digits",
+    "s_": "this column's sum, to keep its ones and carry its tens"
+   }
   },
-  "partial_products": {
-   "title": "partial products",
-   "params": [
-    "the top factor",
-    "the bottom factor"
-   ]
+  "any": {
+   "title": "any method that writes a row of digits",
+   "choices": {
+    "row": "the row it wrote, read as one number"
+   }
   },
-  "divide": {
-   "title": "dividing place by place",
-   "params": [
-    "the number divided",
-    "the divisor"
-   ]
-  },
-  "factor_pairs": {
-   "title": "finding factor pairs",
-   "params": [
-    "the number"
-   ]
-  },
-  "compare_big": {
-   "title": "comparing by places",
-   "params": [
-    "a number compared"
-   ]
-  },
-  "round_digit": {
-   "title": "rounding by the next digit",
-   "params": [
-    "the number",
-    "the unit rounded to"
-   ]
-  },
-  "common_scale": {
-   "title": "making the denominators the same",
-   "params": [
-    "the first numerator",
-    "the first denominator",
-    "the second numerator",
-    "the second denominator"
-   ]
-  },
-  "frac_compare": {
-   "title": "comparing fractions",
-   "params": [
-    "the first numerator",
-    "the first denominator",
-    "the second numerator",
-    "the second denominator"
-   ]
+  "add_many": {
+   "title": "adding several numbers in turn",
+   "choices": {
+    "s_,x": "the sum so far and the next number"
+   }
   },
   "to_improper": {
    "title": "writing a mixed number as a fraction",
-   "params": [
-    "the wholes",
-    "the numerator",
-    "the denominator"
-   ]
+   "choices": {
+    "a,n": "the parts in the wholes and the extra parts",
+    "one,w": "the wholes and one whole's parts",
+    "d": "the size of the parts, for one whole"
+   }
+  },
+  "divide": {
+   "title": "dividing place by place",
+   "choices": {
+    "D[k],left": "what was left from the place above and this place's digit",
+    "a": "the number divided, by ten",
+    "a,used": "the number divided and what the groups use up",
+    "part,used": "this place's units and what the groups use up",
+    "b,q": "this place's digit of the quotient and the divisor",
+    "b,part": "this place's units and the divisor"
+   }
+  },
+  "partial_products": {
+   "title": "multiplying by partial products",
+   "choices": {
+    "a": "the factor written on top",
+    "b": "the other factor",
+    "da,db": "a digit of each factor",
+    "da": "a digit of the factor on top, for its value",
+    "db": "a digit of the other factor, for its value",
+    "p,u": "the product of the two digits and the place it lands in",
+    "va,vb": "the values of the two digits"
+   }
+  },
+  "round_digit": {
+   "title": "rounding by the next digit",
+   "choices": {
+    "n": "the number to round",
+    "unit": "the place to round to",
+    "d": "the digit just after the rounding place",
+    "N[i]": "a digit after the rounding place",
+    "digits[j]": "the rounding digit, which goes up one",
+    "digits[i]": "a digit at or before the rounding place, which stays"
+   }
+  },
+  "missing_part_of": {
+   "title": "finding a missing part",
+   "choices": {
+    "s,w": "the whole and the known parts together"
+   }
+  },
+  "common_scale": {
+   "title": "putting two fractions over one denominator",
+   "choices": {
+    "a_d,c_d": "the two denominators",
+    "a_d,c_n": "a numerator and the other fraction's denominator",
+    "a_n,k": "the numerator to scale and the scale",
+    "big,small": "the larger denominator and the smaller one"
+   }
+  },
+  "compare_big": {
+   "title": "comparing two numbers by their places",
+   "choices": {
+    "A[k],B[k]": "the two digits in the place being compared",
+    "na,nb": "the two counts of places",
+    "a": "a number, to count its places"
+   }
   },
   "compare_mixed": {
    "title": "comparing mixed numbers",
-   "params": [
-    "the first mixed number",
-    "the second mixed number"
-   ]
+   "choices": {
+    "x[0],y[0]": "the two wholes"
+   }
+  },
+  "factor_pairs": {
+   "title": "finding factor pairs",
+   "choices": {
+    "K": "the last number tried",
+    "K,mate": "the next number to try and the last partner found",
+    "K,n": "the number and the number tried"
+   }
+  },
+  "expanded": {
+   "title": "writing a number in expanded form",
+   "choices": {
+    "N[k]": "this place's digit"
+   }
+  },
+  "frac_compare": {
+   "title": "comparing fractions",
+   "choices": {
+    "D,n1,n2": "the two numerators over the common denominator"
+   }
   },
   "insert_all": {
    "title": "ordering by inserting",
-   "params": [
-    "the numbers ordered",
-    "the comparison"
-   ]
-  },
-  "columns": {
-   "title": "adding or subtracting in columns",
-   "params": [
-    "the numbers stacked (the top one, when subtracting)",
-    "the number taken away"
-   ]
-  },
-  "any": {
-   "title": "any written method"
+   "choices": {
+    "placed[i - 1],x": "the new number and the one just below its spot",
+    "*placed,*seen,x": "the new number, the row so far and the comparisons that place it",
+    "rel": "the last comparison"
+   }
   }
- },
- "helpers": {
-  "common_scale": "the scaled fractions",
-  "left": "what is left over",
-  "fac.one#0": "the number tried",
-  "fac.one#1": "its partner",
-  "dec.read#1": "the decimal's parts",
-  "pv.tens_count": "the carry",
-  "cmp.digits": "the comparison",
-  "div.qdigit": "the quotient's digits",
-  "pv.unit_product": "the place of the product",
-  "mul.fact": "the product",
-  "div.fact": "the quotient",
-  "test.divides": "whether it divides"
  },
  "ops": {
   "add.fact": "add",

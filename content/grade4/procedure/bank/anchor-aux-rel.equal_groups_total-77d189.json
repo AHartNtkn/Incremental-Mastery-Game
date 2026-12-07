@@ -1,80 +1,83 @@
 {
  "id": "anchor-aux-rel.equal_groups_total-77d189",
  "family": "step:aux:rel.equal_groups_total",
- "numbers": "sampled (the work of W-sum_times-gate before step s5)",
+ "numbers": "sampled (the work of mul_then_add.aff34963 before step s15)",
  "params": {
   "inputs": [
    "given:story#1",
-   "given:story#0",
-   "given:s4"
+   "given:story#0"
   ],
   "rule": "rel.equal_groups_total"
  },
  "givens": {
-  "nums": [
-   1,
-   2,
-   2
-  ],
-  "d": 5,
-  "days": 4,
+  "n": 15,
+  "p1": 9,
+  "p2": 4,
   "story": [
    {
-    "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 2/5 mile.",
+    "text": "A club buys 15 pens at $9 each",
     "asks": [
      {
-      "situation": "join",
+      "situation": "equal_groups_total",
       "q": [
-       1,
-       2,
-       2
+       15,
+       9
       ]
      }
     ]
    },
    {
-    "text": "How many miles does the runner run in 4 days?",
+    "text": "and 15 notebooks at $4 each.",
     "asks": [
      {
       "situation": "equal_groups_total",
       "q": [
-       4,
-       5
+       15,
+       4
       ]
-     },
+     }
+    ]
+   },
+   {
+    "text": "How many dollars does it spend in all?",
+    "asks": [
      {
-      "situation": "equal_groups_total",
+      "situation": "join",
       "q": [
-       4,
-       1
-      ]
-     },
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       4,
-       2
-      ]
-     },
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       4,
-       2
+       135,
+       60
       ]
      }
     ]
    }
   ],
-  "s1": "already the same",
-  "s2": [
-   "+",
-   1,
-   2,
-   2
+  "s1": [
+   "×",
+   15,
+   9
   ],
-  "s3": 3,
-  "s4": 5
+  "s2": [
+   5,
+   1
+  ],
+  "s3": 9,
+  "s4": 90,
+  "s5": 45,
+  "s6": [
+   0,
+   9
+  ],
+  "s7": [
+   5,
+   4
+  ],
+  "s8": 5,
+  "s9": 13,
+  "s10": "carry",
+  "s11": 3,
+  "s12": 1,
+  "s13": 1,
+  "s14": 135
  },
  "traces": [
   {
@@ -86,15 +89,14 @@
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#1",
-      "given:story#0",
-      "given:s4"
+      "given:story#0"
      ],
      "result": [
       "×",
-      4,
-      5
+      15,
+      4
      ],
-     "reason": "equal groups, 4 and 5, and the total is wanted: it is the product of the two (4 × 5/5)",
+     "reason": "equal groups, 15 and 4, and the total is wanted: it is the product of the two",
      "aux": [
       {
        "op": "rel.equal_groups_total"

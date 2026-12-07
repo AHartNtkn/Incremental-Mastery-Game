@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-round_digit-N-i-af93a7",
+ "family": "step:aux:round_digit:N[i]",
+ "numbers": "sampled (the work of round.fd6a37fc before step s5)",
+ "params": {
+  "inputs": [
+   "given:s1#1"
+  ],
+  "rule": "pv.zero_out"
+ },
+ "givens": {
+  "n": 231198,
+  "unit": 1000,
+  "s1": [
+   8,
+   9,
+   1,
+   1,
+   3,
+   2
+  ],
+  "s2": 3,
+  "s3": "round down",
+  "s4": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "given:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "aux": [
+      {
+       "key": "round_digit:N[i]",
+       "op": "pv.zero_out"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_digit:N[i]"
+}

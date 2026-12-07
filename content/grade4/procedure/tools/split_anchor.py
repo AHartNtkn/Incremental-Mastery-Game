@@ -50,14 +50,22 @@ def main():
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
         if rule.startswith("aux:"):
-            # the step the key names, where the bank has it (the key names the operation as the text calls it,
-            # which the values may re-type: an anchor that does the named operation is defined by it)
-            op = rule.split(":")[1]
-            occ = [(b, t["method"], s) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
+            # the occurrence that poses the choice best: one that does the operation the choice is for in its own
+            # form (`op`: a fact, where the values gave the call one), and one the method's text reached after
+            # making the same choice before (a later column, the next number tried), so the work on the page holds
+            # wrong inputs to take; the first such in the bank's order
+            occ = [(b, t["method"], s, k) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
-                   for s in t["steps"] if rule in construct.aux_keys(s)]
+                   for k, s in enumerate(t["steps"]) if rule in construct.aux_keys(s)]
             assert occ, (atom, row, rule)
-            q_, m_, st = next((o for o in occ if o[2]["rule"] == op), occ[0])
+
+            def score(o):
+                b, m, s, k = o
+                ax = next(a for a in s["aux"] if construct.aux_keys({"rule": s["rule"], "aux": a}) == [rule])
+                steps = next(t for t in b["traces"] if t["method"] == m)["steps"]
+                again = any(rule in construct.aux_keys(x) for x in steps[:k])
+                return (s["rule"] != (ax.get("op") or s["rule"]), not again)
+            q_, m_, st, _ = min(occ, key=score)
             a = where_step(q_, m_, st, rule)
         else:
             st = next((s for s in steps if s["rule"] == rule), None)
@@ -138,8 +146,7 @@ def where_step(q, method, st, atom):
         if aft:
             x["after"] = aft
         # the anchor makes the choice it is for; the choices inside the operation it does stay theirs
-        own = [ax] if s is st else []
-        own += [a for a in s.get("aux") or [] if a is not ax]
+        own = [ax] if s is st else list(s.get("aux") or [])
         if own:
             x["aux"] = [{k: v for k, v in a.items() if k != "call"} for a in own]
         out.append(x)

@@ -19,7 +19,20 @@
       "given:to_unit"
      ],
      "result": 10,
-     "reason": "how many 100s in one 1,000? 10"
+     "reason": "how many 100s in one 1,000? 10",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:from_unit",
+         "given:to_unit"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

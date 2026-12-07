@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-common_scale-big-small-93790c",
+ "family": "step:aux:common_scale:big,small",
+ "numbers": "sampled (the work of equiv_test_model.1632b366 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s1",
+   "given:a_d"
+  ],
+  "rule": "div.fact"
+ },
+ "givens": {
+  "a_n": 1,
+  "a_d": 2,
+  "model": [
+   4,
+   2
+  ],
+  "stated": "=",
+  "s1": 4,
+  "s2": 2,
+  "s3": "scale one fraction",
+  "s4": "scale the first"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:s1",
+      "given:a_d"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:common_scale:big,small"
+}

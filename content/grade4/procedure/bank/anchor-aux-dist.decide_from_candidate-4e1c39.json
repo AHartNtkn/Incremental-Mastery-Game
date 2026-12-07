@@ -1,33 +1,33 @@
 {
  "id": "anchor-aux-dist.decide_from_candidate-4e1c39",
  "family": "step:aux:dist.decide_from_candidate",
- "numbers": "sampled (the work of W-closest_left-cmp.decide_more_places before step s38)",
+ "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s51)",
  "params": {
   "inputs": [
-   "given:s36"
+   "given:s49"
   ],
   "rule": "dist.decide_from_candidate"
  },
  "givens": {
-  "goal": 1004,
-  "done1": 66,
-  "done2": 52,
+  "goal": 750,
+  "done1": 252,
+  "done2": 155,
   "cands": [
-   850,
-   900,
-   1000,
-   1100
+   250,
+   300,
+   350,
+   400
   ],
   "story": [
    {
-    "text": "A puzzle has 1004 pieces. 66 pieces are put in on the first day and 52 on the second. Which is closest to the number of pieces still to put in: 850, 900, 1000 or 1100?",
+    "text": "A puzzle has 750 pieces. 252 pieces are put in on the first day and 155 on the second. Which is closest to the number of pieces still to put in: 250, 300, 350 or 400?",
     "asks": [
      {
       "situation": "missing_part",
       "q": [
-       1004,
-       66,
-       52
+       750,
+       252,
+       155
       ]
      }
     ]
@@ -35,65 +35,87 @@
   ],
   "s1": [
    "−",
-   1004,
-   66,
-   52
+   750,
+   252,
+   155
   ],
   "s2": [
-   4,
-   0,
-   0,
-   1
-  ],
-  "s3": [
-   6,
-   6
-  ],
-  "s4": "regroup",
-  "s5": "look further left",
-  "s6": "look further left",
-  "s7": "take one here",
-  "s8": 0,
-  "s9": 10,
-  "s10": 9,
-  "s11": 10,
-  "s12": 9,
-  "s13": 14,
-  "s14": 8,
-  "s15": "no regroup",
-  "s16": 3,
-  "s17": 9,
-  "s18": [
-   2,
-   5
-  ],
-  "s19": "no regroup",
-  "s20": 6,
-  "s21": "regroup",
-  "s22": "take one here",
-  "s23": 8,
-  "s24": 13,
-  "s25": 8,
-  "s26": 8,
-  "s27": 886,
-  "s28": [
    0,
    5,
-   8
+   7
   ],
-  "s29": 3,
-  "s30": [
-   6,
-   8,
-   8
+  "s3": [
+   2,
+   5,
+   2
   ],
-  "s31": 3,
-  "s32": "=",
-  "s33": "line up the places",
-  "s34": "=",
-  "s35": "compare the next place",
-  "s36": "<",
-  "s37": "settled"
+  "s4": "regroup",
+  "s5": "take one here",
+  "s6": 4,
+  "s7": 10,
+  "s8": 8,
+  "s9": "regroup",
+  "s10": "take one here",
+  "s11": 6,
+  "s12": 14,
+  "s13": 9,
+  "s14": "no regroup",
+  "s15": 4,
+  "s16": [
+   5,
+   5,
+   1
+  ],
+  "s17": "no regroup",
+  "s18": 3,
+  "s19": "no regroup",
+  "s20": 4,
+  "s21": "no regroup",
+  "s22": 3,
+  "s23": 343,
+  "s24": [
+   0,
+   5,
+   2
+  ],
+  "s25": 3,
+  "s26": [
+   3,
+   4,
+   3
+  ],
+  "s27": 3,
+  "s28": "=",
+  "s29": "line up the places",
+  "s30": "<",
+  "s31": "settled",
+  "s32": "take it from the number",
+  "s33": 3,
+  "s34": "regroup",
+  "s35": "take one here",
+  "s36": 2,
+  "s37": 14,
+  "s38": 9,
+  "s39": "no regroup",
+  "s40": 0,
+  "s41": 93,
+  "s42": [
+   0,
+   0,
+   3
+  ],
+  "s43": 3,
+  "s44": [
+   3,
+   4,
+   3
+  ],
+  "s45": "=",
+  "s46": "line up the places",
+  "s47": "=",
+  "s48": "compare the next place",
+  "s49": "<",
+  "s50": "settled"
  },
  "traces": [
   {
@@ -104,10 +126,10 @@
      "id": "s1",
      "rule": "dist.decide_from_candidate",
      "inputs": [
-      "given:s36"
+      "given:s49"
      ],
      "result": "take it from the number",
-     "reason": "850 is below 886: the distance is 886 − 850",
+     "reason": "300 is below 343: the distance is 343 − 300",
      "kind": "decision",
      "options": [
       "take the number from it",

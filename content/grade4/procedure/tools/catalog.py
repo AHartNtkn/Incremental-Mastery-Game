@@ -23,7 +23,7 @@ step of the trace. Revised after the first trace review
 """
 import json
 import itertools
-from teacher import (Ref, cmp_like, insert_all, line_up, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Ref, cmp_like, insert_all, line_up, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, compare, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, missing_part_fact, whole_as, combine)
@@ -350,7 +350,7 @@ def digit_value(t, n, digit, what):
 def digit_ratio(t):
     va = digit_value(t, t.g("a"), t.g("digit"), "the first number")
     vb = digit_value(t, t.g("b"), t.g("digit"), "the second number")
-    return t.step("pv.place_ratio", [vb, va], f"{vb.value:,} is {vb.value // va.value} times {va.value:,}: each place is ten times the one to its right")
+    return quotient(t, vb, va, "the larger value")
 
 
 @family("digit_ratio", ["a", "b", "digit"], "how many times the value of digit in b is the value of digit in a", "digit_ratio")
@@ -371,11 +371,11 @@ class RegroupUnits:
     def solve(t):
         c, f, to = t.g("count"), t.g("from_unit"), t.g("to_unit")
         if f.value > to.value:
-            k = t.step("pv.units_in", [f, to], f"how many {to.value:,}s in one {f.value:,}? {f.value // to.value}")
+            k = quotient(t, f, to, "the larger unit")
             res = k if c.value == 1 else rel_mul(t, c, k, f"{c.value} {f.value:,}s, each {k.value} {to.value:,}s", "the count", "the units in one")
         else:
             # the place-value fact alone, then how many groups of it the count makes (review 13 L-4, S-2)
-            k = t.step("pv.units_in", [to, f], f"how many {f.value:,}s make one {to.value:,}? {to.value // f.value}")
+            k = quotient(t, to, f, "the larger unit")
             res = rel_div(t, "how_many_groups", c, k, f"{c.value} {f.value:,}s in groups of {k.value}: each group makes one {to.value:,}", "the count")
         return ans(t, [res])
 
@@ -384,8 +384,8 @@ class RegroupUnits:
 class FromUnits:
     def solve(t):
         # a count of a unit shown as a number (1,000s): the count times the unit (LOG item 70; review 14 M-3)
-        a = t.step("pv.times_pow10", [t.g("c1"), t.g("u1")], f"{t.givens['c1']} {t.givens['u1']:,}s is {t.givens['c1'] * t.givens['u1']:,}")
-        b = t.step("pv.times_pow10", [t.g("c2"), t.g("u2")], f"{t.givens['c2']} {t.givens['u2']}s is {t.givens['c2'] * t.givens['u2']:,}")
+        a = multiply(t, t.g("c1"), t.g("u1"), "the first count", "its unit")
+        b = multiply(t, t.g("c2"), t.g("u2"), "the second count", "its unit")
         return ans(t, [add_any(t, a, b, "the thousands", "the tens")])
 
 
@@ -1132,8 +1132,6 @@ FACTORS = {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"):
 def unit_times(t, q, k):
     """q of the large unit is q groups of the factor (review 13 S-2)."""
     _, xs = read_rel(t, "equal_groups_total", [q, k], f"{q.value} of the large unit is {q.value} groups of {k.value:,} of the small unit")
-    if k.value in (10, 100, 1000):
-        return t.step("pv.times_pow10", xs, f"{q.value} groups of {k.value:,}: {q.value} × {k.value:,}, each digit moves {len(str(k.value)) - 1} place{'s' if k.value > 10 else ''} up")
     return multiply(t, xs[0], xs[1], "the number of big units", "the small units in one")
 
 
@@ -1779,8 +1777,8 @@ class WordsCompareTest:
 @family("expanded_words_test", ["coefs", "units", "words"], "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`", "expanded_words_test")
 class ExpandedWordsTest:
     def solve(t):
-        vals = [times_one(t, c, u) if u.value == 1 else t.step("pv.times_pow10", [c, u], f"{c.value} of the {u.value:,}s: {c.value} × {u.value:,} = {c.value * u.value:,}, each digit moved {len(str(u.value)) - 1} place{'s' if u.value > 10 else ''} up")
-                for c, u in zip(items(t, "coefs"), items(t, "units"))]
+        # each term is its count times its unit, one multiplication whatever the unit (1 or a power of ten)
+        vals = [multiply(t, c, u, "the count", "its unit") for c, u in zip(items(t, "coefs"), items(t, "units"))]
         a = add_many(t, vals, "the terms")
         b = from_words(t, t.g("words"))
         return ans(t, [t.step("test.equal", [a, b], f"{a.value:,} and {b.value:,}")])
@@ -1914,7 +1912,7 @@ class RoundCards:
 @family("div_place_test", ["a", "b", "c"], "whether a ÷ b = c, where a and b have the same digits and a has more zeros", "place_quotient_test")
 class DivPlaceTest:
     def solve(t):
-        k = t.step("pv.place_ratio", [t.g("a"), t.g("b")], f"{t.givens['a']:,} is {t.givens['b']:,} with its digits moved {len(str(t.givens['a'])) - len(str(t.givens['b']))} places left")
+        k = quotient(t, t.g("a"), t.g("b"))
         return ans(t, [t.step("test.equal", [k, t.g("c")], f"the quotient is {k.value:,}; the equation says {t.givens['c']:,}")])
 
 
@@ -2008,7 +2006,7 @@ def _mixed_add_solve(t, xs, d):
             if n.value >= d.value:
                 t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
                 n = sub_any(t, n, d, "the parts", "one whole's parts")
-                w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1", inplace=True)
+                w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1")
             else:
                 t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
         else:

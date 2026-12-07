@@ -20,7 +20,20 @@
       "given:of"
      ],
      "result": true,
-     "reason": "is 8 in the 4s facts?"
+     "reason": "is 8 in the 4s facts?",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:of"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -30,7 +43,20 @@
       "given:m"
      ],
      "result": false,
-     "reason": "is 36 in the 8s facts?"
+     "reason": "is 36 in the 8s facts?",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:b",
+         "given:m"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",

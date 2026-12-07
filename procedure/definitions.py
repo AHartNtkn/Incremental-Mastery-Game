@@ -17,7 +17,8 @@ dag.json, the step library (productions.py) and the taught methods. It carries n
              problem, so it stays on the skill side, and each of the step's problems states its own.
   steps      for each unit posed alone (a written anchor of the bank, keyed by its unit): the step as its
              definition states it, never its inputs, result or reason: its rule (and, for a where-step,
-             its `aux` key: the method and the positions it chooses the inputs from, note 151 §4), and its kind, options
+             the choice it makes, `aux`: the method and its inputs as the method's text writes them, or the
+             operation alone where no method makes it, and `op`, the operation its anchor does, note 151 §4), and its kind, options
              and deciding feature where the rule occurs at least twice in the stored worked solutions
              and every occurrence has the same one (one that differs between occurrences, or that only
              one occurrence shows, belongs to a figure, a sampled one included, and each problem of the
@@ -34,6 +35,9 @@ import importlib.util
 import json
 import pathlib
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import construct  # noqa: E402
 
 # what a step posed alone keeps of its anchor: the step's definition, never the anchor's own values
 STEP_FIELDS = ("rule", "kind", "options", "feature")
@@ -139,9 +143,13 @@ def build(subject):
                                                    if k in st and (k == "rule" or (count[st["rule"]] >= 2
                                                                    and len(seen[(st["rule"], k)]) == 1))},
                                           **(h.step_extra(q, proc) if h else {})}
-            if isinstance(st.get("aux"), dict) and q["written_anchor"].startswith("aux:"):
-                # a where-step is defined by the choice it makes (note 151 §4): its key, never its inputs
-                steps[q["written_anchor"]]["step"]["aux"] = dict(st["aux"])
+            if q["written_anchor"].startswith("aux:"):
+                # a where-step is defined by the choice it makes (note 151 §4): its key, never its inputs. The
+                # field is one choice or a list of them (construct.aux_keys); the anchor's is the one it is for
+                axs = st.get("aux")
+                axs = [axs] if isinstance(axs, dict) else axs or []
+                ax = next(a for a in axs if construct.aux_keys({"rule": st["rule"], "aux": a}) == [q["written_anchor"]])
+                steps[q["written_anchor"]]["step"]["aux"] = {k: v for k, v in ax.items() if k in ("key", "op")}
         else:
             sampled.setdefault(opaque(q.get("family")), set()).add(digest(q.get("givens") or {}))
     return {"schema": "skill-definitions/1", "subject": subject.resolve().name,

@@ -1,7 +1,7 @@
 {
  "id": "W-factors_story-test.ends_0_or_5",
  "family": "factors_story",
- "numbers": "written by hand to extend the bank: it shows test.ends_0_or_5",
+ "numbers": "drawn from its family to extend the bank: it shows test.ends_0_or_5, which no sampled problem does",
  "params": {},
  "givens": {
   "n": 70,
@@ -52,13 +52,7 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:fac.one#0",
-       "op": "cnt.next"
-      }
-     ]
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s4",
@@ -77,7 +71,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -98,7 +92,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -133,13 +127,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s8",
@@ -161,7 +149,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -173,7 +161,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -192,7 +180,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -208,7 +196,7 @@
      "reason": "3 × 2 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -232,7 +220,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -256,7 +244,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -278,7 +266,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -297,7 +285,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -313,7 +301,7 @@
      "reason": "5 × 2 = 10 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -337,7 +325,7 @@
      "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -376,7 +364,7 @@
      "reason": "the next number to try: 3",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -398,7 +386,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -423,7 +411,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -435,7 +423,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -454,7 +442,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -470,7 +458,7 @@
      "reason": "2 × 3 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -494,7 +482,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -518,7 +506,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -540,7 +528,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -559,7 +547,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -575,7 +563,7 @@
      "reason": "3 × 3 = 9 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -599,7 +587,7 @@
      "reason": "take the ones used from the ones there are: 10 − 9",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -634,13 +622,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s31",
@@ -655,7 +637,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -677,7 +659,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -702,7 +684,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -714,7 +696,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -733,7 +715,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -749,7 +731,7 @@
      "reason": "1 × 4 is 4 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -773,7 +755,7 @@
      "reason": "take the tens used from the tens there are: 7 − 4",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -797,7 +779,7 @@
      "reason": "3 tens left and 0 ones make 30 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -819,7 +801,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -838,7 +820,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -854,7 +836,7 @@
      "reason": "7 × 4 = 28 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -880,7 +862,7 @@
      "reason": "write the ones used, 28, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -910,7 +892,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -934,7 +916,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -952,7 +934,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -967,7 +949,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -983,7 +965,7 @@
      "reason": "subtract the ones digits: 10 − 8",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1013,7 +995,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -1032,7 +1014,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1067,13 +1049,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s51",
@@ -1088,7 +1064,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1110,7 +1086,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -1128,7 +1104,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1154,13 +1130,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s55",
@@ -1182,7 +1152,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -1194,7 +1164,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -1213,7 +1183,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -1229,7 +1199,7 @@
      "reason": "1 × 5 is 5 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -1253,7 +1223,7 @@
      "reason": "take the tens used from the tens there are: 7 − 5",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1277,7 +1247,7 @@
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -1299,7 +1269,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -1318,7 +1288,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -1334,7 +1304,7 @@
      "reason": "4 × 5 = 20 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -1358,7 +1328,7 @@
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1397,7 +1367,7 @@
      "reason": "the next number to try: 6",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1419,7 +1389,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -1444,7 +1414,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1456,7 +1426,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -1475,7 +1445,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -1491,7 +1461,7 @@
      "reason": "1 × 6 is 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -1515,7 +1485,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1539,7 +1509,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -1561,7 +1531,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -1580,7 +1550,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -1596,7 +1566,7 @@
      "reason": "1 × 6 is 6 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -1620,7 +1590,7 @@
      "reason": "take the ones used from the ones there are: 10 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1655,13 +1625,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s78",
@@ -1676,7 +1640,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1698,7 +1662,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -1723,7 +1687,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1735,7 +1699,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -1754,7 +1718,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -1770,7 +1734,7 @@
      "reason": "1 × 7 is 7 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -1794,7 +1758,7 @@
      "reason": "take the tens used from the tens there are: 7 − 7: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -1818,7 +1782,7 @@
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -1834,7 +1798,7 @@
      "reason": "so 0 in the ones of the quotient",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -1861,13 +1825,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s88",
@@ -1883,7 +1841,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -1906,7 +1864,7 @@
      "reason": "the next number to try: 8",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -1928,7 +1886,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -1947,7 +1905,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -1973,13 +1931,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s93",
@@ -1994,7 +1946,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -2016,7 +1968,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -2035,7 +1987,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -2061,13 +2013,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s97",
@@ -2082,7 +2028,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -2104,7 +2050,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -2176,13 +2122,7 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:fac.one#0",
-       "op": "cnt.next"
-      }
-     ]
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s4",
@@ -2201,7 +2141,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -2222,7 +2162,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -2257,13 +2197,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s8",
@@ -2285,7 +2219,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -2297,7 +2231,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2316,7 +2250,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2332,7 +2266,7 @@
      "reason": "3 × 2 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2356,7 +2290,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2380,7 +2314,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -2402,7 +2336,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2421,7 +2355,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2437,7 +2371,7 @@
      "reason": "5 × 2 = 10 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2461,7 +2395,7 @@
      "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2500,7 +2434,7 @@
      "reason": "the next number to try: 3",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -2522,7 +2456,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -2547,7 +2481,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -2559,7 +2493,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2578,7 +2512,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2594,7 +2528,7 @@
      "reason": "2 × 3 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2618,7 +2552,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2642,7 +2576,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -2664,7 +2598,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2683,7 +2617,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2699,7 +2633,7 @@
      "reason": "3 × 3 = 9 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2723,7 +2657,7 @@
      "reason": "take the ones used from the ones there are: 10 − 9",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2758,13 +2692,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s31",
@@ -2779,7 +2707,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -2801,7 +2729,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -2826,7 +2754,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -2838,7 +2766,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2857,7 +2785,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2873,7 +2801,7 @@
      "reason": "1 × 4 is 4 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -2897,7 +2825,7 @@
      "reason": "take the tens used from the tens there are: 7 − 4",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -2921,7 +2849,7 @@
      "reason": "3 tens left and 0 ones make 30 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -2943,7 +2871,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -2962,7 +2890,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -2978,7 +2906,7 @@
      "reason": "7 × 4 = 28 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3004,7 +2932,7 @@
      "reason": "write the ones used, 28, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3034,7 +2962,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -3058,7 +2986,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -3076,7 +3004,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -3091,7 +3019,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -3107,7 +3035,7 @@
      "reason": "subtract the ones digits: 10 − 8",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3137,7 +3065,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -3156,7 +3084,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3191,13 +3119,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s51",
@@ -3212,7 +3134,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -3234,7 +3156,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -3259,7 +3181,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -3271,7 +3193,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3290,7 +3212,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3306,7 +3228,7 @@
      "reason": "1 × 5 is 5 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3330,7 +3252,7 @@
      "reason": "take the tens used from the tens there are: 7 − 5",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3354,7 +3276,7 @@
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -3376,7 +3298,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3395,7 +3317,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3411,7 +3333,7 @@
      "reason": "4 × 5 = 20 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3435,7 +3357,7 @@
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3470,13 +3392,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s64",
@@ -3492,7 +3408,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -3515,7 +3431,7 @@
      "reason": "the next number to try: 6",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -3537,7 +3453,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -3562,7 +3478,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -3574,7 +3490,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3593,7 +3509,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3609,7 +3525,7 @@
      "reason": "1 × 6 is 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3633,7 +3549,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3657,7 +3573,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -3679,7 +3595,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3698,7 +3614,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3714,7 +3630,7 @@
      "reason": "1 × 6 is 6 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3738,7 +3654,7 @@
      "reason": "take the ones used from the ones there are: 10 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3773,13 +3689,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s78",
@@ -3794,7 +3704,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -3816,7 +3726,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -3841,7 +3751,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -3853,7 +3763,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -3872,7 +3782,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3888,7 +3798,7 @@
      "reason": "1 × 7 is 7 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -3912,7 +3822,7 @@
      "reason": "take the tens used from the tens there are: 7 − 7: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -3936,7 +3846,7 @@
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -3952,7 +3862,7 @@
      "reason": "so 0 in the ones of the quotient",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -3979,13 +3889,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s88",
@@ -4001,7 +3905,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -4024,7 +3928,7 @@
      "reason": "the next number to try: 8",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -4046,7 +3950,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -4065,7 +3969,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -4091,13 +3995,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s93",
@@ -4112,7 +4010,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -4134,7 +4032,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -4153,7 +4051,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -4179,13 +4077,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s97",
@@ -4200,7 +4092,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -4222,7 +4114,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -4294,13 +4186,7 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:fac.one#0",
-       "op": "cnt.next"
-      }
-     ]
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s4",
@@ -4319,7 +4205,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -4340,7 +4226,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -4350,6 +4236,10 @@
         "out": "step:s15",
         "span": 11
        }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -4370,7 +4260,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -4389,7 +4279,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -4405,7 +4295,7 @@
      "reason": "3 × 2 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -4429,7 +4319,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -4453,7 +4343,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -4475,7 +4365,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -4494,7 +4384,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -4510,7 +4400,7 @@
      "reason": "5 × 2 = 10 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -4534,7 +4424,7 @@
      "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -4569,13 +4459,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s17",
@@ -4591,7 +4475,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -4614,7 +4498,7 @@
      "reason": "the next number to try: 3",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -4636,7 +4520,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -4661,7 +4545,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -4673,7 +4557,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -4692,7 +4576,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -4708,7 +4592,7 @@
      "reason": "2 × 3 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -4732,7 +4616,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -4756,7 +4640,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -4778,7 +4662,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -4797,7 +4681,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -4813,7 +4697,7 @@
      "reason": "3 × 3 = 9 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -4837,7 +4721,7 @@
      "reason": "take the ones used from the ones there are: 10 − 9",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -4872,13 +4756,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s31",
@@ -4893,7 +4771,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -4915,7 +4793,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -4940,7 +4818,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -4952,7 +4830,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -4971,7 +4849,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -4987,7 +4865,7 @@
      "reason": "1 × 4 is 4 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -5011,7 +4889,7 @@
      "reason": "take the tens used from the tens there are: 7 − 4",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5035,7 +4913,7 @@
      "reason": "3 tens left and 0 ones make 30 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -5057,7 +4935,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -5076,7 +4954,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -5092,7 +4970,7 @@
      "reason": "7 × 4 = 28 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -5118,7 +4996,7 @@
      "reason": "write the ones used, 28, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5148,7 +5026,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -5172,7 +5050,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -5190,7 +5068,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -5205,7 +5083,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -5221,7 +5099,7 @@
      "reason": "subtract the ones digits: 10 − 8",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5251,7 +5129,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -5270,7 +5148,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5305,13 +5183,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s51",
@@ -5326,7 +5198,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -5348,7 +5220,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -5366,7 +5238,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -5392,13 +5264,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s55",
@@ -5420,7 +5286,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -5432,7 +5298,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -5451,7 +5317,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -5467,7 +5333,7 @@
      "reason": "1 × 5 is 5 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -5491,7 +5357,7 @@
      "reason": "take the tens used from the tens there are: 7 − 5",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5515,7 +5381,7 @@
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -5537,7 +5403,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -5556,7 +5422,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -5572,7 +5438,7 @@
      "reason": "4 × 5 = 20 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -5596,7 +5462,7 @@
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5635,7 +5501,7 @@
      "reason": "the next number to try: 6",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -5657,7 +5523,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -5682,7 +5548,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -5694,7 +5560,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -5713,7 +5579,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -5729,7 +5595,7 @@
      "reason": "1 × 6 is 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -5753,7 +5619,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5777,7 +5643,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -5799,7 +5665,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -5818,7 +5684,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -5834,7 +5700,7 @@
      "reason": "1 × 6 is 6 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -5858,7 +5724,7 @@
      "reason": "take the ones used from the ones there are: 10 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -5893,13 +5759,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s78",
@@ -5914,7 +5774,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -5936,7 +5796,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -5961,7 +5821,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -5973,7 +5833,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -5992,7 +5852,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -6008,7 +5868,7 @@
      "reason": "1 × 7 is 7 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -6032,7 +5892,7 @@
      "reason": "take the tens used from the tens there are: 7 − 7: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -6056,7 +5916,7 @@
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -6072,7 +5932,7 @@
      "reason": "so 0 in the ones of the quotient",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -6099,13 +5959,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s88",
@@ -6121,7 +5975,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -6144,7 +5998,7 @@
      "reason": "the next number to try: 8",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -6166,7 +6020,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -6185,7 +6039,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -6211,13 +6065,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s93",
@@ -6232,7 +6080,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -6254,7 +6102,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -6273,7 +6121,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -6299,13 +6147,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s97",
@@ -6320,7 +6162,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -6342,7 +6184,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -6414,13 +6256,7 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:fac.one#0",
-       "op": "cnt.next"
-      }
-     ]
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s4",
@@ -6439,7 +6275,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -6460,7 +6296,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -6470,6 +6306,10 @@
         "out": "step:s15",
         "span": 11
        }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -6490,7 +6330,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -6509,7 +6349,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -6525,7 +6365,7 @@
      "reason": "3 × 2 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -6549,7 +6389,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -6573,7 +6413,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -6595,7 +6435,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -6614,7 +6454,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -6630,7 +6470,7 @@
      "reason": "5 × 2 = 10 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -6654,7 +6494,7 @@
      "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -6689,13 +6529,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s17",
@@ -6711,7 +6545,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -6734,7 +6568,7 @@
      "reason": "the next number to try: 3",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -6756,7 +6590,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -6781,7 +6615,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -6793,7 +6627,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -6812,7 +6646,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -6828,7 +6662,7 @@
      "reason": "2 × 3 = 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -6852,7 +6686,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -6876,7 +6710,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -6898,7 +6732,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -6917,7 +6751,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -6933,7 +6767,7 @@
      "reason": "3 × 3 = 9 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -6957,7 +6791,7 @@
      "reason": "take the ones used from the ones there are: 10 − 9",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -6992,13 +6826,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s31",
@@ -7013,7 +6841,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -7035,7 +6863,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -7060,7 +6888,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -7072,7 +6900,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -7091,7 +6919,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -7107,7 +6935,7 @@
      "reason": "1 × 4 is 4 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -7131,7 +6959,7 @@
      "reason": "take the tens used from the tens there are: 7 − 4",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7155,7 +6983,7 @@
      "reason": "3 tens left and 0 ones make 30 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -7177,7 +7005,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -7196,7 +7024,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -7212,7 +7040,7 @@
      "reason": "7 × 4 = 28 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -7238,7 +7066,7 @@
      "reason": "write the ones used, 28, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7268,7 +7096,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -7292,7 +7120,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -7310,7 +7138,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -7325,7 +7153,7 @@
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -7341,7 +7169,7 @@
      "reason": "subtract the ones digits: 10 − 8",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7371,7 +7199,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -7390,7 +7218,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7425,13 +7253,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s51",
@@ -7446,7 +7268,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -7468,7 +7290,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -7493,7 +7315,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -7505,7 +7327,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -7524,7 +7346,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -7540,7 +7362,7 @@
      "reason": "1 × 5 is 5 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -7564,7 +7386,7 @@
      "reason": "take the tens used from the tens there are: 7 − 5",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7588,7 +7410,7 @@
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -7610,7 +7432,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -7629,7 +7451,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -7645,7 +7467,7 @@
      "reason": "4 × 5 = 20 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -7669,7 +7491,7 @@
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7704,13 +7526,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s64",
@@ -7726,7 +7542,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -7749,7 +7565,7 @@
      "reason": "the next number to try: 6",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -7771,7 +7587,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -7796,7 +7612,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -7808,7 +7624,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -7827,7 +7643,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -7843,7 +7659,7 @@
      "reason": "1 × 6 is 6 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -7867,7 +7683,7 @@
      "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -7891,7 +7707,7 @@
      "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -7913,7 +7729,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -7932,7 +7748,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -7948,7 +7764,7 @@
      "reason": "1 × 6 is 6 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -7972,7 +7788,7 @@
      "reason": "take the ones used from the ones there are: 10 − 6",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -8007,13 +7823,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s78",
@@ -8028,7 +7838,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -8050,7 +7860,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -8075,7 +7885,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -8087,7 +7897,7 @@
        }
       },
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -8106,7 +7916,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -8122,7 +7932,7 @@
      "reason": "1 × 7 is 7 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -8146,7 +7956,7 @@
      "reason": "take the tens used from the tens there are: 7 − 7: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -8170,7 +7980,7 @@
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -8186,7 +7996,7 @@
      "reason": "so 0 in the ones of the quotient",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -8213,13 +8023,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s88",
@@ -8235,7 +8039,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -8258,7 +8062,7 @@
      "reason": "the next number to try: 8",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -8280,7 +8084,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -8299,7 +8103,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -8325,13 +8129,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s93",
@@ -8346,7 +8144,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -8368,7 +8166,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]
@@ -8387,7 +8185,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,p0",
+       "key": "factor_pairs:K,n",
        "op": "test.divides",
        "call": {
         "inputs": [
@@ -8413,13 +8211,7 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left",
-     "aux": [
-      {
-       "key": "factor_pairs:test.divides",
-       "op": "fac.decide_go_on"
-      }
-     ]
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s97",
@@ -8434,7 +8226,7 @@
      ],
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0",
+       "key": "factor_pairs:K",
        "op": "cnt.next"
       }
      ]
@@ -8456,7 +8248,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:fac.one#0,fac.one#1",
+       "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
      ]

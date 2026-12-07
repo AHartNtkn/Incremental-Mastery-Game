@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-partial_products-b-783363",
+ "family": "step:aux:partial_products:b",
+ "numbers": "sampled (the work of mul_2by2.27ec21c7 before step s2)",
+ "params": {
+  "inputs": [
+   "given:b"
+  ],
+  "rule": "pv.split"
+ },
+ "givens": {
+  "a": 75,
+  "b": 19,
+  "s1": [
+   5,
+   7
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write the second factor, 19, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:b",
+       "op": "pv.split"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:b"
+}

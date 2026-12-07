@@ -1,0 +1,102 @@
+{
+ "id": "anchor-aux-line_up-groups-key-19d799",
+ "family": "step:aux:line_up:groups[key]",
+ "numbers": "sampled (the work of order_whole.407ead79 before step s13)",
+ "params": {
+  "inputs": [
+   "given:s1#4",
+   "given:s2#4",
+   "given:s3#4",
+   "given:s4#4"
+  ],
+  "rule": "ord.by_digit"
+ },
+ "givens": {
+  "a": 508412,
+  "b": 580142,
+  "c": 508142,
+  "d": 581024,
+  "s1": [
+   2,
+   1,
+   4,
+   8,
+   0,
+   5
+  ],
+  "s2": [
+   2,
+   4,
+   1,
+   0,
+   8,
+   5
+  ],
+  "s3": [
+   2,
+   4,
+   1,
+   8,
+   0,
+   5
+  ],
+  "s4": [
+   4,
+   2,
+   0,
+   1,
+   8,
+   5
+  ],
+  "s5": 6,
+  "s6": 6,
+  "s7": 6,
+  "s8": 6,
+  "s9": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "s10": "compare the next place",
+  "s11": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "s12": "compare the next place"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ord.by_digit",
+     "inputs": [
+      "given:s1#4",
+      "given:s2#4",
+      "given:s3#4",
+      "given:s4#4"
+     ],
+     "result": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "reason": "order these by their ten-thousands digits: 0, 8, 0, 8",
+     "aux": [
+      {
+       "key": "line_up:groups[key]",
+       "op": "ord.by_digit"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:line_up:groups[key]"
+}

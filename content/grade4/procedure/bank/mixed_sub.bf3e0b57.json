@@ -28,7 +28,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -47,6 +52,12 @@
      "feature": "the first fraction's parts are fewer than the second's",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "mixed_sub:n1,n2",
+       "op": "mix.decide_no_trade"
+      }
      ]
     },
     {
@@ -59,6 +70,12 @@
      "reason": "one whole fewer: 8 − 1",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "mixed_sub:w1",
+       "op": "cnt.prev"
+      }
      ]
     },
     {
@@ -71,7 +88,13 @@
       10,
       10
      ],
-     "reason": "the whole traded is 10/10"
+     "reason": "the whole traded is 10/10",
+     "aux": [
+      {
+       "key": "mixed_sub:d",
+       "op": "frac.whole_as"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -84,7 +107,7 @@
      "reason": "add one whole's parts and the parts: 10 + 3",
      "aux": [
       {
-       "key": "mixed_sub:frac.whole_as#0,p1",
+       "key": "mixed_sub:n1,one",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -105,7 +128,21 @@
       "given:w2"
      ],
      "result": 4,
-     "reason": "take the wholes taken away from the wholes: 7 − 3"
+     "reason": "take the wholes taken away from the wholes: 7 − 3",
+     "aux": [
+      {
+       "key": "mixed_sub:w1,w2",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:w2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -118,7 +155,7 @@
      "reason": "take the parts taken away from the parts: 13 − 7",
      "aux": [
       {
-       "key": "mixed_sub:add.fact,p3",
+       "key": "mixed_sub:n1,n2",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -191,7 +228,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -206,6 +248,12 @@
      "reason": "a whole is 10/10",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
      ]
     },
     {
@@ -219,7 +267,7 @@
      "reason": "8 × 10: each digit moves 1 place up",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -243,7 +291,7 @@
      "reason": "add the parts in the wholes and the extra parts: 80 + 3",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -267,7 +315,7 @@
      "reason": "3 × 10: each digit moves 1 place up",
      "aux": [
       {
-       "key": "to_improper:frac.whole_as#0,p0",
+       "key": "to_improper:one,w",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -291,7 +339,7 @@
      "reason": "add the parts in the wholes and the extra parts: 30 + 7",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -326,6 +374,10 @@
         "out": "step:s16",
         "span": 10
        }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -339,7 +391,13 @@
       7,
       3
      ],
-     "reason": "write the parts taken away, 37, in the place-value chart, one digit per place"
+     "reason": "write the parts taken away, 37, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -358,7 +416,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -382,7 +440,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
      ]
@@ -400,7 +458,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[j]",
        "op": "cnt.prev"
       }
      ]
@@ -415,7 +473,7 @@
      "reason": "the ten you took joins the ones: 3 becomes 13",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
      ]
@@ -431,7 +489,7 @@
      "reason": "subtract the ones digits: 13 − 7",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -461,7 +519,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -480,7 +538,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -535,6 +593,12 @@
      "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left",
      "after": [
       "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.tens_count"
+      }
      ]
     },
     {

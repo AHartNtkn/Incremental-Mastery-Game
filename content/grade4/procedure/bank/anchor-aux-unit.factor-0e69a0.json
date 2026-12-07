@@ -1,11 +1,11 @@
 {
  "id": "anchor-aux-unit.factor-0e69a0",
  "family": "step:aux:unit.factor",
- "numbers": "sampled (the work of order_lengths.c150836f before step s1)",
+ "numbers": "sampled (the work of order_lengths.c150836f before step s4)",
  "params": {
   "inputs": [
-   "given:units#1",
-   "given:mid"
+   "given:mid",
+   "given:small"
   ],
   "rule": "unit.factor"
  },
@@ -23,7 +23,14 @@
    "in"
   ],
   "small": "in",
-  "mid": "ft"
+  "mid": "ft",
+  "s1": 3,
+  "s2": [
+   "×",
+   3,
+   3
+  ],
+  "s3": 9
  },
  "traces": [
   {
@@ -34,11 +41,11 @@
      "id": "s1",
      "rule": "unit.factor",
      "inputs": [
-      "given:units#1",
-      "given:mid"
+      "given:mid",
+      "given:small"
      ],
-     "result": 3,
-     "reason": "how many feet in one yard?",
+     "result": 12,
+     "reason": "how many inches in one foot?",
      "aux": [
       {
        "op": "unit.factor"

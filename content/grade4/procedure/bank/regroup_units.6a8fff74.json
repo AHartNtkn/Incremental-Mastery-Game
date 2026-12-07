@@ -13,13 +13,26 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.units_in",
+     "rule": "pv.div10",
      "inputs": [
       "given:to_unit",
       "given:from_unit"
      ],
      "result": 10,
-     "reason": "how many 10s make one 100? 10"
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:to_unit",
+         "given:from_unit"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -48,20 +61,7 @@
       "step:s2#2"
      ],
      "result": 1,
-     "reason": "10 ÷ 10 is 1",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#2"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "10 ÷ 10 is 1"
     }
    ]
   }

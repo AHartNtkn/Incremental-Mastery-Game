@@ -77,20 +77,7 @@
       5,
       1
      ],
-     "reason": "write the number bought, 15, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s14",
-        "span": 13
-       }
-      }
-     ]
+     "reason": "write the number bought, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -103,7 +90,7 @@
      "reason": "1 × 9 is 9",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -124,13 +111,7 @@
       "place:1"
      ],
      "result": 90,
-     "reason": "1 ten × 9 = 9 tens, which is 90",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 9 = 9 tens, which is 90"
     },
     {
      "id": "s5",
@@ -143,7 +124,7 @@
      "reason": "the ones digit of the number bought times the ones digit of the price of a pen: 5 × 9 = 45",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -191,7 +172,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -207,7 +188,7 @@
      "reason": "add the tens digits: 9 + 4",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -225,13 +206,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s11",
@@ -246,7 +221,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -261,7 +236,7 @@
      "reason": "the 1 ten of 13 goes to the hundreds as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -273,13 +248,7 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the hundreds",
-     "aux": [
-      {
-       "key": "columns:pv.tens_count",
-       "op": "copy"
-      }
-     ]
+     "reason": "write the carried 1 in the hundreds"
     },
     {
      "id": "s14",
@@ -327,20 +296,7 @@
       5,
       1
      ],
-     "reason": "write the number bought, 15, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s15#1",
-         "step:s15#2"
-        ],
-        "out": "step:s25",
-        "span": 10
-       }
-      }
-     ]
+     "reason": "write the number bought, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -353,7 +309,7 @@
      "reason": "1 × 4 is 4",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -374,13 +330,7 @@
       "place:1"
      ],
      "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 4 = 4 tens, which is 40"
     },
     {
      "id": "s19",
@@ -393,7 +343,7 @@
      "reason": "the ones digit of the number bought times the ones digit of the price of a notebook: 5 × 4 = 20",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -441,8 +391,8 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "pv.all_zero"
       }
      ]
     },
@@ -457,7 +407,7 @@
      "reason": "add the tens digits: 4 + 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -475,13 +425,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s25",
@@ -535,20 +479,7 @@
       3,
       1
      ],
-     "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s26#1",
-         "step:s26#2"
-        ],
-        "out": "step:s33",
-        "span": 7
-       }
-      }
-     ]
+     "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place"
     },
     {
      "id": "s28",
@@ -573,7 +504,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -589,7 +520,7 @@
      "reason": "add the tens digits: 3 + 6",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -607,13 +538,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s32",
@@ -628,8 +553,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },
@@ -684,20 +609,7 @@
       "step:s1#2"
      ],
      "result": 13,
-     "reason": "add the price of a pen and the price of a notebook: 9 + 4",
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s1#1",
-         "step:s1#2"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
+     "reason": "add the price of a pen and the price of a notebook: 9 + 4"
     },
     {
      "id": "s3",
@@ -721,6 +633,10 @@
         "out": "step:s24",
         "span": 22
        }
+      },
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -734,7 +650,13 @@
       3,
       1
      ],
-     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place"
+     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -747,7 +669,7 @@
      "reason": "1 × 1 is 1",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -771,7 +693,7 @@
      "reason": "1 ten is 10",
      "aux": [
       {
-       "key": "partial_products:p0[]",
+       "key": "partial_products:da",
        "op": "pv.term"
       }
      ]
@@ -787,7 +709,7 @@
      "reason": "1 ten is 10",
      "aux": [
       {
-       "key": "partial_products:p1[]",
+       "key": "partial_products:db",
        "op": "pv.term"
       }
      ]
@@ -803,7 +725,7 @@
      "reason": "tens times tens make hundreds",
      "aux": [
       {
-       "key": "partial_products:pv.term",
+       "key": "partial_products:va,vb",
        "op": "pv.unit_product"
       }
      ]
@@ -819,7 +741,7 @@
      "reason": "1 hundred: 10 × 10 = 100",
      "aux": [
       {
-       "key": "partial_products:mul.fact,pv.unit_product",
+       "key": "partial_products:p,u",
        "op": "pv.times_pow10"
       }
      ]
@@ -835,7 +757,7 @@
      "reason": "1 × 3 is 3",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -856,13 +778,7 @@
       "place:1"
      ],
      "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 3 = 3 tens, which is 30"
     },
     {
      "id": "s12",
@@ -875,7 +791,7 @@
      "reason": "5 × 1 is 5",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -896,13 +812,7 @@
       "place:1"
      ],
      "result": 50,
-     "reason": "5 × 1 ten = 5 tens, which is 50",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 × 1 ten = 5 tens, which is 50"
     },
     {
      "id": "s14",
@@ -915,7 +825,7 @@
      "reason": "the ones digit of the number of pairs times the ones digit of the price of a pair: 5 × 3 = 15",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -990,7 +900,7 @@
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -1006,7 +916,7 @@
      "reason": "add the tens digits: 3 + 5",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1022,7 +932,7 @@
      "reason": "and the next tens digit: 8 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -1040,13 +950,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s23",
@@ -1061,8 +965,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },

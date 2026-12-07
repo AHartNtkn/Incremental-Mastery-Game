@@ -1,0 +1,77 @@
+{
+ "id": "anchor-aux-divide-part-used-89397e",
+ "family": "step:aux:divide:part,used",
+ "numbers": "sampled (the work of W-factors-test.ends_0_or_5 before step s29)",
+ "params": {
+  "inputs": [
+   "given:s4#1",
+   "given:s28"
+  ],
+  "rule": "sub.fact"
+ },
+ "givens": {
+  "n": 77,
+  "s1": [
+   1,
+   77
+  ],
+  "s2": 2,
+  "s3": "try it",
+  "s4": [
+   7,
+   7
+  ],
+  "s5": false,
+  "s6": "go on",
+  "s7": 3,
+  "s8": "try it",
+  "s9": "divide",
+  "s10": 2,
+  "s11": 6,
+  "s12": 1,
+  "s13": 17,
+  "s14": "divide",
+  "s15": 5,
+  "s16": 15,
+  "s17": [
+   5,
+   1
+  ],
+  "s18": "no regroup",
+  "s19": 2,
+  "s20": "no regroup",
+  "s21": 0,
+  "s22": false,
+  "s23": "go on",
+  "s24": 4,
+  "s25": "try it",
+  "s26": "divide",
+  "s27": 1,
+  "s28": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s4#1",
+      "given:s28"
+     ],
+     "result": 3,
+     "reason": "take the tens used from the tens there are: 7 − 4",
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:part,used"
+}

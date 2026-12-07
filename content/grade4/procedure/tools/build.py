@@ -93,7 +93,7 @@ def free_order(written):
                 axs = st.get("aux") or []
                 if not any("key" not in a for a in axs):
                     continue
-                parts = [(j, r) for j, r in enumerate(st["inputs"]) if not t._handed(r)]
+                parts = [(j, r) for j, r in enumerate(st["inputs"]) if not (r.startswith("place:") or t._given_whole(r))]
                 def every(j, r):
                     name, _, comp = r[6:].partition("#") if r.startswith("given:") else (None, "", "")
                     if not comp or not isinstance(t.givens.get(name), (list, tuple)):
@@ -185,14 +185,14 @@ def main():
             if t.givens != g:
                 sys.exit(f"{key}: the solver changed the givens")
         written.append(({"id": key, "family": fid, "givens": g}, ts))
-    # the bank extended by problems written by hand (§7.3 step 3, note 39 S6): a problem whose worked
-    # solution shows a step type no item's problem shows, or a gate realization (extend.json)
+    # the bank extended (§7.3 step 1, "D extended by a generator"; LOG item 87): a problem of a sampled family,
+    # drawn from its own generator, whose worked solution shows a step type its family's support uses and no
+    # sampled problem shows (extend.json)
     ext = PROC / "extend.json"
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
         ts = list(catalog.FAMILIES[fid].solve_all(g))
-        written.append(({"id": e["id"], "family": fid, "numbers": (f"written by hand to extend the bank: it shows {e['type']}" if e["type"] != "@gate" else
-                         "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones"),
+        written.append(({"id": e["id"], "family": fid, "numbers": f"drawn from its family to extend the bank: it shows {e['type']}, which no sampled problem does",
                          "params": e.get("params", {}), "givens": g, "_type": e["type"]}, ts))
     dropped = free_choices(written)
     print(f"where-steps whose every order passes, not written (note 140): {free_order(written)}")
@@ -208,9 +208,7 @@ def main():
             if any(tr["method"] == method for tr in traces):
                 method = f"{method} ({sum(tr['method'].startswith(method) for tr in traces) + 1})"
             traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
-        # a gate realization (@gate) is chosen on the units of the split, which this stage writes after the
-        # bank; whether its lesson adds one unit is decided again by procedure/dag.py (C7, C8)
-        if typ not in (None, "@gate") and not any(s["rule"] == typ for tr in traces for s in tr["steps"]):
+        if typ is not None and not any(s["rule"] == typ for tr in traces for s in tr["steps"]):
             sys.exit(f"{q['id']}: its worked solution no longer shows {typ}; rewrite it in extend.json")
         q["traces"] = traces
         (bank / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")

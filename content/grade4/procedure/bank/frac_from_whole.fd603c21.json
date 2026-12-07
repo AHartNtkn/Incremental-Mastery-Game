@@ -23,7 +23,12 @@
       12,
       12
      ],
-     "reason": "one whole is 12/12"
+     "reason": "one whole is 12/12",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -40,7 +45,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -55,6 +65,12 @@
      "reason": "write what is left so far, 12, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
      ]
     },
     {
@@ -66,7 +82,13 @@
      "result": [
       2
      ],
-     "reason": "write the next of the parts taken away, 2, in the place-value chart, one digit per place"
+     "reason": "write the next of the parts taken away, 2, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -85,7 +107,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -104,7 +126,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -127,8 +149,8 @@
      "reason": "nothing else in the tens: bring the 1 down",
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:[db] if db is not None else [],top[k]",
+       "op": "copy"
       }
      ]
     },
@@ -160,7 +182,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -181,12 +203,6 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s9"
-     ],
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "sub.decide_lend_here"
-      }
      ]
     },
     {
@@ -199,12 +215,6 @@
      "reason": "take one from the tens: 1 becomes 0",
      "after": [
       "step:s10"
-     ],
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "cnt.prev"
-      }
      ]
     },
     {
@@ -214,13 +224,7 @@
       "step:s6"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "pv.add_ten"
-      }
-     ]
+     "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
      "id": "s13",
@@ -233,7 +237,7 @@
      "reason": "subtract the ones digits: 10 − 7",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -280,7 +284,12 @@
       12,
       12
      ],
-     "reason": "one whole is 12/12"
+     "reason": "one whole is 12/12",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -297,7 +306,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -323,7 +337,7 @@
      "reason": "take the known parts together from the whole: 12 − 9",
      "aux": [
       {
-       "key": "missing_part_of:add_many,p0",
+       "key": "missing_part_of:s,w",
        "op": "sub.fact",
        "call": {
         "inputs": [

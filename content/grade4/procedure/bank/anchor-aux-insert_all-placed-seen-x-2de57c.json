@@ -1,0 +1,80 @@
+{
+ "id": "anchor-aux-insert_all-placed-seen-x-2de57c",
+ "family": "step:aux:insert_all:*placed,*seen,x",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s21)",
+ "params": {
+  "inputs": [
+   "given:f3",
+   "given:f2",
+   "given:f1",
+   "given:s19"
+  ],
+  "rule": "ord.place"
+ },
+ "givens": {
+  "f1": [
+   2,
+   3
+  ],
+  "f2": [
+   3,
+   8
+  ],
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the denominators",
+  "s2": 24,
+  "s3": 9,
+  "s4": 16,
+  "s5": [
+   9
+  ],
+  "s6": 1,
+  "s7": [
+   6,
+   1
+  ],
+  "s8": 2,
+  "s9": "<",
+  "s10": "more places wins",
+  "s11": "<",
+  "s12": "go lower",
+  "s13": 0,
+  "s14": "scale one fraction",
+  "s15": "scale the second",
+  "s16": 2,
+  "s17": 4,
+  "s18": ">",
+  "s19": ">",
+  "s20": "place it here"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ord.place",
+     "inputs": [
+      "given:f3",
+      "given:f2",
+      "given:f1",
+      "given:s19"
+     ],
+     "result": 2,
+     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:insert_all:*placed,*seen,x"
+}

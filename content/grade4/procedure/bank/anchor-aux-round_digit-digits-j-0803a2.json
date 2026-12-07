@@ -1,0 +1,49 @@
+{
+ "id": "anchor-aux-round_digit-digits-j-0803a2",
+ "family": "step:aux:round_digit:digits[j]",
+ "numbers": "sampled (the work of round_test.6988141d before step s4)",
+ "params": {
+  "inputs": [
+   "given:s1#4"
+  ],
+  "rule": "cnt.next"
+ },
+ "givens": {
+  "n": 46205,
+  "unit": 10000,
+  "target": 50000,
+  "s1": [
+   5,
+   0,
+   2,
+   6,
+   4
+  ],
+  "s2": 4,
+  "s3": "round up"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:s1#4"
+     ],
+     "result": 5,
+     "reason": "one more in the ten-thousands: 4 becomes 5",
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_digit:digits[j]"
+}

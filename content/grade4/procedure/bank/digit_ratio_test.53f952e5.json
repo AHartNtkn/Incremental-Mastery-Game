@@ -24,7 +24,12 @@
       1,
       9
      ],
-     "reason": "write the first number, 9,176, in the place-value chart, one digit per place"
+     "reason": "write the first number, 9,176, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -68,7 +73,12 @@
       7,
       3
      ],
-     "reason": "write the second number, 3,724, in the place-value chart, one digit per place"
+     "reason": "write the second number, 3,724, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -108,10 +118,18 @@
       "step:s3"
      ],
      "result": 10,
-     "reason": "700 is 10 times 70: each place is ten times the one to its right",
+     "reason": "700 is 70 with its digits moved 1 place left: 10 times",
      "aux": [
       {
-       "op": "pv.place_ratio"
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
       }
      ]
     },

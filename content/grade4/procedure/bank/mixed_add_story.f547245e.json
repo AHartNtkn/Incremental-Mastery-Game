@@ -67,7 +67,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -80,6 +85,19 @@
      "reason": "add the first parts and the second parts: 3 + 3",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:n1",
+         "given:n2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -136,7 +154,12 @@
       "given:w1"
      ],
      "result": 2,
-     "reason": "one more whole: 1 + 1"
+     "reason": "one more whole: 1 + 1",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -217,7 +240,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -232,6 +260,12 @@
      "reason": "a whole is 4/4",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
      ]
     },
     {
@@ -245,7 +279,7 @@
      "reason": "add the parts in the wholes and the extra parts: 4 + 3",
      "aux": [
       {
-       "key": "to_improper:mul.fact,p1",
+       "key": "to_improper:a,n",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -308,12 +342,6 @@
      "reason": "how many 4s fit in 10? 2",
      "after": [
       "step:s6"
-     ],
-     "aux": [
-      {
-       "key": "divide:p0[],p1",
-       "op": "div.qdigit"
-      }
      ]
     },
     {
@@ -327,7 +355,7 @@
      "reason": "2 groups of 4 use up 8",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -351,7 +379,7 @@
      "reason": "take what is used from what there is: 10 − 8",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:a,used",
        "op": "sub.fact",
        "call": {
         "inputs": [

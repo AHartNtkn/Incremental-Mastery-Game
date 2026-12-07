@@ -24,7 +24,13 @@
       3,
       2
      ],
-     "reason": "write the number, 231,198, in the place-value chart, one digit per place"
+     "reason": "write the number, 231,198, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -33,7 +39,13 @@
       "given:unit"
      ],
      "result": 3,
-     "reason": "rounding to the nearest 1,000: the thousands place"
+     "reason": "rounding to the nearest 1,000: the thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -51,7 +63,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
      ]
@@ -69,7 +81,7 @@
      ],
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -84,7 +96,7 @@
      "reason": "0 in the tens",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -99,7 +111,7 @@
      "reason": "0 in the hundreds",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:N[i]",
        "op": "pv.zero_out"
       }
      ]
@@ -114,7 +126,7 @@
      "reason": "the thousands stay 1",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -129,7 +141,7 @@
      "reason": "the ten-thousands stay 3",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -144,7 +156,7 @@
      "reason": "the hundred-thousands stay 2",
      "aux": [
       {
-       "key": "round_digit:p0[]",
+       "key": "round_digit:digits[i]",
        "op": "copy"
       }
      ]
@@ -189,7 +201,13 @@
       3,
       2
      ],
-     "reason": "write the number, 231,198, in the place-value chart, one digit per place"
+     "reason": "write the number, 231,198, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -198,7 +216,13 @@
       "given:unit"
      ],
      "result": 3,
-     "reason": "rounding to the nearest 1,000: the thousands place"
+     "reason": "rounding to the nearest 1,000: the thousands place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -210,7 +234,7 @@
      "reason": "the multiple below: 0 in the ones",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -228,7 +252,7 @@
      "reason": "the multiple below: 0 in the tens",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -246,7 +270,7 @@
      "reason": "the multiple below: 0 in the hundreds",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:N[i]",
        "op": "pv.zero_out"
       }
      ],
@@ -264,7 +288,7 @@
      "reason": "the multiple below: the thousands stay 1",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -282,7 +306,7 @@
      "reason": "the multiple below: the ten-thousands stay 3",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -300,7 +324,7 @@
      "reason": "the multiple below: the hundred-thousands stay 2",
      "aux": [
       {
-       "key": "round_half:p0[]",
+       "key": "round_half:digits[i]",
        "op": "copy"
       }
      ],
@@ -335,7 +359,13 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -348,7 +378,7 @@
      "reason": "add the multiple below and half the unit: 231000 + 500",
      "aux": [
       {
-       "key": "round_half:pv.compose,pv.half_unit",
+       "key": "round_half:half,low",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -371,7 +401,7 @@
      "reason": "count the places of the number: 6",
      "aux": [
       {
-       "key": "round_half:add.fact,p0",
+       "key": "round_half:mid,n",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -381,6 +411,10 @@
         "out": "step:s23",
         "span": 13
        }
+      },
+      {
+       "key": "compare_big:a",
+       "op": "pv.count_places"
       }
      ]
     },
@@ -420,7 +454,7 @@
      "reason": "6 places and 6 places",
      "aux": [
       {
-       "key": "compare_big:pv.count_places",
+       "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
      ]
@@ -438,13 +472,7 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_more_places"
-      }
-     ]
+     "feature": "one number has more places"
     },
     {
      "id": "s17",
@@ -460,7 +488,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -478,13 +506,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s19",
@@ -500,7 +522,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -518,13 +540,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s21",
@@ -540,7 +556,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -558,13 +574,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s23",
@@ -580,7 +590,7 @@
      ],
      "aux": [
       {
-       "key": "compare_big:p0[]",
+       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]
@@ -598,13 +608,7 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal",
-     "aux": [
-      {
-       "key": "compare_big:cmp.digits",
-       "op": "cmp.decide_next_place"
-      }
-     ]
+     "feature": "the digits compared so far are equal"
     },
     {
      "id": "s25",
@@ -625,7 +629,7 @@
      ],
      "aux": [
       {
-       "key": "round_half:cmp.digits",
+       "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
      ]

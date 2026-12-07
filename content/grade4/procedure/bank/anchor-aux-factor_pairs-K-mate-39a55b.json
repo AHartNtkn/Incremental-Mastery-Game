@@ -1,0 +1,75 @@
+{
+ "id": "anchor-aux-factor_pairs-K-mate-39a55b",
+ "family": "step:aux:factor_pairs:K,mate",
+ "numbers": "sampled (the work of W-factors-test.ends_0_or_5 before step s21)",
+ "params": {
+  "inputs": [
+   "given:s20",
+   "given:s1#1"
+  ],
+  "rule": "fac.decide_stop"
+ },
+ "givens": {
+  "n": 77,
+  "s1": [
+   1,
+   77
+  ],
+  "s2": 2,
+  "s3": "try it",
+  "s4": [
+   7,
+   7
+  ],
+  "s5": "divide",
+  "s6": 3,
+  "s7": 6,
+  "s8": 1,
+  "s9": 17,
+  "s10": "divide",
+  "s11": 8,
+  "s12": 16,
+  "s13": [
+   6,
+   1
+  ],
+  "s14": "no regroup",
+  "s15": 1,
+  "s16": "no regroup",
+  "s17": 0,
+  "s18": false,
+  "s19": "go on",
+  "s20": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "given:s20",
+      "given:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 77 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:factor_pairs:K,mate"
+}

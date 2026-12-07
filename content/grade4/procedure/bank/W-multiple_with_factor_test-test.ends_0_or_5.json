@@ -1,7 +1,7 @@
 {
  "id": "W-multiple_with_factor_test-test.ends_0_or_5",
  "family": "multiple_with_factor_test",
- "numbers": "written by hand to extend the bank: it shows test.ends_0_or_5",
+ "numbers": "drawn from its family to extend the bank: it shows test.ends_0_or_5, which no sampled problem does",
  "params": {},
  "givens": {
   "m": 63,
@@ -21,7 +21,20 @@
       "given:of"
      ],
      "result": true,
-     "reason": "is 63 in the 7s facts?"
+     "reason": "is 63 in the 7s facts?",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:of"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -33,7 +46,20 @@
       3,
       6
      ],
-     "reason": "write the number, 63, in the place-value chart, one digit per place"
+     "reason": "write the number, 63, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:k"
+        ],
+        "out": "step:s3",
+        "span": 2
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -73,7 +99,20 @@
       "given:of"
      ],
      "result": true,
-     "reason": "is 63 in the 7s facts?"
+     "reason": "is 63 in the 7s facts?",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:of"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -85,7 +124,24 @@
       3,
       6
      ],
-     "reason": "write the number, 63, in the place-value chart, one digit per place"
+     "reason": "write the number, 63, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:m",
+         "given:k"
+        ],
+        "out": "step:s15",
+        "span": 14
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -104,7 +160,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -123,7 +179,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -139,7 +195,7 @@
      "reason": "1 × 5 is 5 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -163,7 +219,7 @@
      "reason": "take the tens used from the tens there are: 6 − 5",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -187,7 +243,7 @@
      "reason": "1 ten left and 3 ones make 13 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -209,7 +265,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -228,7 +284,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -244,7 +300,7 @@
      "reason": "2 × 5 = 10 ones used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -270,7 +326,7 @@
      "reason": "write the ones used, 10, in the place-value chart, one digit per place",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -294,7 +350,7 @@
      "reason": "3 and a 0 in the ones: bring the 3 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:[db] if db is not None else [],top[k]",
        "op": "pv.bring_down"
       }
      ]
@@ -316,7 +372,7 @@
      "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
      ]
@@ -335,7 +391,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[],p1[]",
+       "key": "columns:db,top[k]",
        "op": "sub.fact",
        "call": {
         "inputs": [

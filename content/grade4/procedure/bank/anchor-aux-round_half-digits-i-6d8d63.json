@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-round_half-digits-i-6d8d63",
+ "family": "step:aux:round_half:digits[i]",
+ "numbers": "sampled (the work of round_test.4a3f8387 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s1#2"
+  ],
+  "rule": "copy"
+ },
+ "givens": {
+  "n": 32974,
+  "unit": 10,
+  "target": 32970,
+  "s1": [
+   4,
+   7,
+   9,
+   2,
+   3
+  ],
+  "s2": 1,
+  "s3": 0,
+  "s4": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "copy",
+     "inputs": [
+      "given:s1#2"
+     ],
+     "result": 9,
+     "reason": "the multiple below: the hundreds stay 9",
+     "aux": [
+      {
+       "key": "round_half:digits[i]",
+       "op": "copy"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_half:digits[i]"
+}

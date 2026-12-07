@@ -1,0 +1,81 @@
+{
+ "id": "anchor-aux-round_digit-d-92c604",
+ "family": "step:aux:round_digit:d",
+ "numbers": "sampled (the work of estimate_total.5e616103 before step s10)",
+ "params": {
+  "inputs": [
+   "given:s8#1"
+  ],
+  "rule": "rnd.decide_down"
+ },
+ "givens": {
+  "nums": [
+   648,
+   352,
+   715
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       600,
+       400,
+       700
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   8,
+   4,
+   6
+  ],
+  "s2": 2,
+  "s3": "round down",
+  "s4": 0,
+  "s5": 0,
+  "s6": 6,
+  "s7": 600,
+  "s8": [
+   2,
+   5,
+   3
+  ],
+  "s9": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "given:s8#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 5, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_digit:d"
+}

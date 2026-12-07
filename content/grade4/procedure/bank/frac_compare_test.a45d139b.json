@@ -28,7 +28,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -47,6 +53,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -60,6 +72,20 @@
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:c_d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -73,7 +99,7 @@
      "reason": "1 × 2 is 2",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -97,7 +123,7 @@
      "reason": "both in sixths: compare how many, 4 and 2",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -122,7 +148,7 @@
      "reason": "same-size parts: 4 > 2, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -156,7 +182,21 @@
       "given:a_n"
      ],
      "result": 2,
-     "reason": "take the first fraction's parts from the parts in a whole: 6 − 4"
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 4",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "given:a_n"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s2",
@@ -166,7 +206,21 @@
       "given:c_n"
      ],
      "result": 2,
-     "reason": "take the second fraction's parts from the parts in a whole: 3 − 1"
+     "reason": "take the second fraction's parts from the parts in a whole: 3 − 1",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:c_d",
+         "given:c_n"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -181,7 +235,7 @@
      "reason": "each is 2 parts short of a whole: sixths are smaller than thirds, so the first piece missing is smaller",
      "aux": [
       {
-       "key": "frac_compare:p1,sub.fact",
+       "key": "frac_compare:a_d,c_d,g1,g2",
        "op": "frac.via_numerators"
       }
      ]
@@ -193,13 +247,7 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction",
-     "aux": [
-      {
-       "key": "frac_compare:frac.via_numerators",
-       "op": "frac.via_gap"
-      }
-     ]
+     "reason": "the larger the piece missing from the whole, the smaller the fraction"
     },
     {
      "id": "s5",
@@ -229,7 +277,13 @@
       "given:a_n"
      ],
      "result": 8,
-     "reason": "the first fraction against one half: double its 4 parts, 4 × 2"
+     "reason": "the first fraction against one half: double its 4 parts, 4 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -242,7 +296,7 @@
      "reason": "8 against the 6 parts of the whole: the first fraction is more than one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -262,7 +316,13 @@
       "given:c_n"
      ],
      "result": 2,
-     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -275,7 +335,7 @@
      "reason": "2 against the 3 parts of the whole: the second fraction is less than one half",
      "aux": [
       {
-       "key": "against_half:mul.double,p1",
+       "key": "against_half:d,dbl",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -299,7 +359,7 @@
      "reason": "where each falls against one half settles it",
      "aux": [
       {
-       "key": "frac_compare:against_half",
+       "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
      ]

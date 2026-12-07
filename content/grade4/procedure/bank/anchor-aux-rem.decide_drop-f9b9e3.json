@@ -1,68 +1,85 @@
 {
  "id": "anchor-aux-rem.decide_drop-f9b9e3",
  "family": "step:aux:rem.decide_drop",
- "numbers": "sampled (the work of div_in_context.1ced61f5 before step s23)",
+ "numbers": "sampled (the work of add_then_div.984e00d7 before step s21)",
  "params": {
   "inputs": [
-   "given:story#0",
-   "given:s19"
+   "given:story#1",
+   "given:s18"
   ],
   "rule": "rem.decide_drop"
  },
  "givens": {
-  "a": 254,
-  "b": 6,
+  "a": 16,
+  "b": 17,
+  "size": 4,
   "story": [
    {
-    "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?",
+    "text": "One box has 16 pins and another has 17 pins.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       16,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       254,
-       6
+       33,
+       4
       ],
-      "leftover": "must_fit"
+      "leftover": "drop"
      }
     ]
    }
   ],
   "s1": [
-   "÷",
-   254,
-   6
+   "+",
+   16,
+   17
   ],
   "s2": [
-   4,
-   5,
-   2
-  ],
-  "s3": "zero in this place",
-  "s4": 25,
-  "s5": "divide",
-  "s6": 4,
-  "s7": 24,
-  "s8": [
-   4,
-   2
-  ],
-  "s9": "no regroup",
-  "s10": 1,
-  "s11": "no regroup",
-  "s12": 0,
-  "s13": 14,
-  "s14": "divide",
-  "s15": 2,
-  "s16": 12,
-  "s17": [
-   2,
+   7,
    1
   ],
-  "s18": "no regroup",
-  "s19": 2,
-  "s20": "no regroup",
-  "s21": 0,
-  "s22": 42
+  "s3": [
+   6,
+   1
+  ],
+  "s4": 13,
+  "s5": "carry",
+  "s6": 3,
+  "s7": 1,
+  "s8": 2,
+  "s9": 3,
+  "s10": "no carry",
+  "s11": 33,
+  "s12": [
+   "÷",
+   33,
+   4
+  ],
+  "s13": 8,
+  "s14": 32,
+  "s15": [
+   3,
+   3
+  ],
+  "s16": [
+   2,
+   3
+  ],
+  "s17": "no regroup",
+  "s18": 1,
+  "s19": "no regroup",
+  "s20": 0
  },
  "traces": [
   {
@@ -73,11 +90,11 @@
      "id": "s1",
      "rule": "rem.decide_drop",
      "inputs": [
-      "given:story#0",
-      "given:s19"
+      "given:story#1",
+      "given:s18"
      ],
-     "result": "one more for what is left",
-     "reason": "2 are left over and every one must go somewhere: one more",
+     "result": "drop what is left",
+     "reason": "the 1 left over cannot fill another, and only full ones count",
      "kind": "decision",
      "options": [
       "one more for what is left",

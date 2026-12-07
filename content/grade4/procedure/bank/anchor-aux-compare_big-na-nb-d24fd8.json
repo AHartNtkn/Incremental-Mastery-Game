@@ -1,0 +1,80 @@
+{
+ "id": "anchor-aux-compare_big-na-nb-d24fd8",
+ "family": "step:aux:compare_big:na,nb",
+ "numbers": "sampled (the work of between_units.cc504a6a before step s19)",
+ "params": {
+  "inputs": [
+   "given:s6",
+   "given:s18"
+  ],
+  "rule": "cmp.digits"
+ },
+ "givens": {
+  "q": 8,
+  "low": 7900,
+  "from": "kg",
+  "to": "g",
+  "s1": 1000,
+  "s2": [
+   "×",
+   8,
+   1000
+  ],
+  "s3": 8000,
+  "s4": 7950,
+  "s5": [
+   0,
+   5,
+   9,
+   7
+  ],
+  "s6": 4,
+  "s7": [
+   0,
+   0,
+   9,
+   7
+  ],
+  "s8": 4,
+  "s9": "=",
+  "s10": "line up the places",
+  "s11": "=",
+  "s12": "compare the next place",
+  "s13": "=",
+  "s14": "compare the next place",
+  "s15": ">",
+  "s16": "settled",
+  "s17": [
+   0,
+   0,
+   0,
+   8
+  ],
+  "s18": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s6",
+      "given:s18"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:compare_big:na,nb"
+}

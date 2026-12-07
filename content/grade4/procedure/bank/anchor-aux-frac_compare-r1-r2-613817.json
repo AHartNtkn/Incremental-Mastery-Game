@@ -1,0 +1,70 @@
+{
+ "id": "anchor-aux-frac_compare-r1-r2-613817",
+ "family": "step:aux:frac_compare:r1,r2",
+ "numbers": "sampled (the work of order_fractions.eb80f902 before step s15)",
+ "params": {
+  "inputs": [
+   "given:s14",
+   "given:s9"
+  ],
+  "rule": "frac.via_benchmark"
+ },
+ "givens": {
+  "f1": [
+   1,
+   2
+  ],
+  "f2": [
+   4,
+   10
+  ],
+  "f3": [
+   3,
+   5
+  ],
+  "s1": 8,
+  "s2": [
+   8
+  ],
+  "s3": 1,
+  "s4": [
+   0,
+   1
+  ],
+  "s5": 2,
+  "s6": "<",
+  "s7": "more places wins",
+  "s8": 2,
+  "s9": "=",
+  "s10": "<",
+  "s11": "go lower",
+  "s12": 0,
+  "s13": 6,
+  "s14": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "given:s14",
+      "given:s9"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:r1,r2"
+}

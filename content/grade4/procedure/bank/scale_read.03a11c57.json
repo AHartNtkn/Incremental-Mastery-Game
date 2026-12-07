@@ -20,7 +20,12 @@
       "given:scale"
      ],
      "result": 4,
-     "reason": "count the equal intervals up to the labelled mark"
+     "reason": "count the equal intervals up to the labelled mark",
+     "aux": [
+      {
+       "op": "cnt.intervals"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -52,20 +57,7 @@
       0,
       2
      ],
-     "reason": "write the label, 200, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "div.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#2"
-        ],
-        "out": "step:s12",
-        "span": 10
-       }
-      }
-     ]
+     "reason": "write the label, 200, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -84,7 +76,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -103,7 +95,7 @@
      ],
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -125,7 +117,7 @@
      "feature": "the number of these units is less than the divisor",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.decide_divide"
       }
      ]
@@ -144,7 +136,7 @@
      ],
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -160,7 +152,7 @@
      "reason": "5 × 4 = 20 tens used",
      "aux": [
       {
-       "key": "divide:div.qdigit,p1",
+       "key": "divide:b,q",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -184,7 +176,7 @@
      "reason": "take the tens used from the tens there are: 20 − 20: nothing is left",
      "aux": [
       {
-       "key": "divide:mul.fact,p0[]",
+       "key": "divide:part,used",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -208,7 +200,7 @@
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": [
       {
-       "key": "divide:left,p0[]",
+       "key": "divide:D[k],left",
        "op": "pv.compose"
       }
      ]
@@ -224,7 +216,7 @@
      "reason": "so 0 in the ones of the quotient",
      "aux": [
       {
-       "key": "divide:p0[],p1",
+       "key": "divide:b,part",
        "op": "div.qdigit"
       }
      ]
@@ -252,7 +244,12 @@
       "given:scale"
      ],
      "result": 3,
-     "reason": "count the intervals up to the level"
+     "reason": "count the intervals up to the level",
+     "aux": [
+      {
+       "op": "cnt.level"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -283,20 +280,7 @@
       0,
       5
      ],
-     "reason": "write the amount in each, 50, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s14#1",
-         "step:s14#2"
-        ],
-        "out": "step:s17",
-        "span": 3
-       }
-      }
-     ]
+     "reason": "write the amount in each, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",
@@ -309,7 +293,7 @@
      "reason": "the tens digit of the amount in each times the ones digit of the intervals: 5 × 3 = 15",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -330,13 +314,7 @@
       "place:1"
      ],
      "result": 150,
-     "reason": "5 tens × 3 = 15 tens, which is 150",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 tens × 3 = 15 tens, which is 150"
     }
    ]
   }

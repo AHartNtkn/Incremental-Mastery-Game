@@ -69,7 +69,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -88,6 +94,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -101,6 +113,20 @@
      "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
       "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -114,7 +140,7 @@
      "reason": "multiply the numerator by the scale: 2 × 2",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -138,7 +164,7 @@
      "reason": "both in tenths: compare how many, 4 and 4",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -163,7 +189,7 @@
      "reason": "same-size parts: 4 = 4, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -225,7 +251,13 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -244,6 +276,12 @@
      "feature": "the first fraction has fewer parts",
      "after": [
       "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_scale_first"
+      }
      ]
     },
     {
@@ -257,6 +295,20 @@
      "reason": "4 ÷ 2: 2 × 2 = 4",
      "after": [
       "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -270,7 +322,7 @@
      "reason": "multiply the numerator by the scale: 2 × 2",
      "aux": [
       {
-       "key": "frac_compare:div.fact,p0",
+       "key": "frac_compare:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -294,7 +346,7 @@
      "reason": "multiply the denominator by the scale: 5 × 2",
      "aux": [
       {
-       "key": "frac_compare:div.fact,p1",
+       "key": "frac_compare:a_d,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -320,7 +372,7 @@
      "reason": "the same number of parts, and both in tenths: the parts are the same size, so the fractions are equal",
      "aux": [
       {
-       "key": "frac_compare:mul.fact,p0,p1",
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
      ]

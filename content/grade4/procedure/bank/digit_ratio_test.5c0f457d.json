@@ -25,7 +25,12 @@
       0,
       6
      ],
-     "reason": "write the first number, 60,284, in the place-value chart, one digit per place"
+     "reason": "write the first number, 60,284, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -70,7 +75,12 @@
       6,
       2
      ],
-     "reason": "write the second number, 26,917, in the place-value chart, one digit per place"
+     "reason": "write the second number, 26,917, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -110,10 +120,18 @@
       "step:s3"
      ],
      "result": 100,
-     "reason": "20,000 is 100 times 200: each place is ten times the one to its right",
+     "reason": "20,000 is 200 with its digits moved 2 places left: 100 times",
      "aux": [
       {
-       "op": "pv.place_ratio"
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
       }
      ]
     },

@@ -69,7 +69,13 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -88,6 +94,12 @@
      "feature": "the first fraction is in the larger parts",
      "after": [
       "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
      ]
     },
     {
@@ -101,6 +113,20 @@
      "reason": "12 ÷ 4: 4 × 3 = 12",
      "after": [
       "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -114,7 +140,7 @@
      "reason": "multiply the numerator by the scale: 3 × 3",
      "aux": [
       {
-       "key": "common_scale:div.fact,p0",
+       "key": "common_scale:a_n,k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -138,7 +164,7 @@
      "reason": "both in twelfths: compare how many, 7 and 9",
      "aux": [
       {
-       "key": "frac_compare:common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -163,7 +189,7 @@
      "reason": "same-size parts: 7 < 9, so the fractions compare the same way",
      "aux": [
       {
-       "key": "frac_compare:cmp.digits,common_scale",
+       "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
      ]
@@ -225,7 +251,13 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -238,6 +270,20 @@
      "reason": "multiply the numerator by the other numerator: 7 × 3",
      "after": [
       "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s4"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
      ]
     },
     {
@@ -250,7 +296,25 @@
       2,
       1
      ],
-     "reason": "write the denominator, 12, in the place-value chart, one digit per place"
+     "reason": "write the denominator, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s4"
+        ],
+        "out": "step:s11",
+        "span": 5
+       }
+      },
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -263,7 +327,7 @@
      "reason": "1 × 3 is 3",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -284,13 +348,7 @@
       "place:1"
      ],
      "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "1 ten × 3 = 3 tens, which is 30"
     },
     {
      "id": "s10",
@@ -303,7 +361,7 @@
      "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 3 = 6",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -334,7 +392,21 @@
       "step:s2"
      ],
      "result": 28,
-     "reason": "multiply the denominator by the other numerator: 4 × 7"
+     "reason": "multiply the denominator by the other numerator: 4 × 7",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -349,7 +421,7 @@
      "reason": "the same number of parts: thirty-sixths are smaller than twenty-eighths, so 21/36 is less than 21/28",
      "aux": [
       {
-       "key": "frac_compare:mul.fact",
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
      ]

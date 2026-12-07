@@ -20,7 +20,13 @@
       5,
       3
      ],
-     "reason": "write the first factor, 35, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 35, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -32,7 +38,13 @@
       3,
       4
      ],
-     "reason": "write the second factor, 43, in the place-value chart, one digit per place"
+     "reason": "write the second factor, 43, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "partial_products:b",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -45,7 +57,7 @@
      "reason": "the tens digit of the first factor times the tens digit of the second factor: 3 × 4 = 12",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -69,7 +81,7 @@
      "reason": "3 tens is 30",
      "aux": [
       {
-       "key": "partial_products:p0[]",
+       "key": "partial_products:da",
        "op": "pv.term"
       }
      ]
@@ -85,7 +97,7 @@
      "reason": "4 tens is 40",
      "aux": [
       {
-       "key": "partial_products:p1[]",
+       "key": "partial_products:db",
        "op": "pv.term"
       }
      ]
@@ -101,7 +113,7 @@
      "reason": "tens times tens make hundreds",
      "aux": [
       {
-       "key": "partial_products:pv.term",
+       "key": "partial_products:va,vb",
        "op": "pv.unit_product"
       }
      ]
@@ -117,7 +129,7 @@
      "reason": "12 hundreds: 30 × 40 = 1,200",
      "aux": [
       {
-       "key": "partial_products:mul.fact,pv.unit_product",
+       "key": "partial_products:p,u",
        "op": "pv.times_pow10"
       }
      ]
@@ -133,7 +145,7 @@
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 3 × 3 = 9",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -154,13 +166,7 @@
       "place:1"
      ],
      "result": 90,
-     "reason": "3 tens × 3 = 9 tens, which is 90",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "3 tens × 3 = 9 tens, which is 90"
     },
     {
      "id": "s10",
@@ -173,7 +179,7 @@
      "reason": "the ones digit of the first factor times the tens digit of the second factor: 5 × 4 = 20",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -194,13 +200,7 @@
       "place:1"
      ],
      "result": 200,
-     "reason": "5 × 4 tens = 20 tens, which is 200",
-     "aux": [
-      {
-       "key": "partial_products:mul.fact",
-       "op": "pv.term"
-      }
-     ]
+     "reason": "5 × 4 tens = 20 tens, which is 200"
     },
     {
      "id": "s12",
@@ -213,7 +213,7 @@
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 5 × 3 = 15",
      "aux": [
       {
-       "key": "partial_products:p0[],p1[]",
+       "key": "partial_products:da,db",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -290,7 +290,7 @@
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
        "op": "pv.bring_down"
       }
      ]
@@ -306,7 +306,7 @@
      "reason": "add the tens digits: 9 + 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -324,13 +324,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s20",
@@ -345,7 +339,7 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.ones"
       }
      ]
@@ -360,7 +354,7 @@
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:s_",
        "op": "pv.tens_count"
       }
      ]
@@ -376,7 +370,7 @@
      "reason": "add the hundreds digits: 2 + 2",
      "aux": [
       {
-       "key": "columns:p0[]",
+       "key": "columns:d,s_",
        "op": "add.fact"
       }
      ]
@@ -392,7 +386,7 @@
      "reason": "and the 1 carried into the hundreds: 4 + 1",
      "aux": [
       {
-       "key": "columns:p0[],pv.tens_count",
+       "key": "columns:carry,s_",
        "op": "add.fact"
       }
      ]
@@ -410,13 +404,7 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": [
-      {
-       "key": "columns:p0[]",
-       "op": "add.decide_carry"
-      }
-     ]
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s25",
@@ -431,8 +419,8 @@
      ],
      "aux": [
       {
-       "key": "columns:p0[]",
-       "op": "pv.bring_down"
+       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "op": "copy"
       }
      ]
     },
