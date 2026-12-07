@@ -89,9 +89,11 @@ outside Book I is decided by the model test of
 Book-I-only solution exists exactly when the statement holds in every
 Cartesian plane over a Euclidean field, which a universal statement true
 in the real plane does (M1), and a construction does when its points are
-got by lines and circles (M2). Such an item is in D with no sketch: every
-Book-I-only solution applies Book I's productions, all of them units
-already.
+got by lines and circles (M2). Such an item needs no production sketch:
+every Book-I-only solution applies Book I's productions, whose keys are
+units already. Which construction each of its steps is for, and which
+rival results it picks between, that argument does not fix, so it is
+sketched at the grain of its choices like every other item (note 134 §4).
 
 ## Readings
 

@@ -20,9 +20,21 @@ forms that document prints, with these tab-separated columns:
              (build.py refuses one that has; it is all the skill side reads of the row)
     remark   the screener's notes: references, readings, the state of the text, routes
 
+choices.tsv holds the D rows sketched at the grain of their choices (note 134 §4): one row
+per part, keyed by doc, form, item and part, with
+
+    choices  every choosing step of the sketch with the step it is for, `<rule>><rule it is for>`,
+             comma-separated, by note 147 §4: a base gesture, or a proposition, taught construction
+             or lemma whose result a later one of those reaches; a proposition-level step no later
+             proposition-level step reaches has none
+    remark   the route and anything the sketch leaves unsure
+
 With an OCR folder, the item text is read from the lines given and printed
-with any row whose span is empty. Without one, the script counts verdicts
-and lists every key the D sketches use that is not a unit of the current split (../../split.json).
+with any row whose span is empty. Without one, the script counts verdicts,
+lists every production key the D sketches use that is not a unit of the current split
+(../../split.json), and for the where-to-apply keys reports how many D rows are sketched at
+the grain of their choices, every key those sketches add, and how many unsketched rows the
+bound of note 134 C6 clears.
 """
 import csv
 import glob
@@ -39,7 +51,7 @@ COLS = ["form", "item", "part", "lines", "verdict", "result", "remark"]
 def rows():
     out = []
     for f in sorted(glob.glob(str(HERE / "*.tsv"))):
-        if f.endswith("forms.tsv"):
+        if f.endswith(("forms.tsv", "choices.tsv")):
             continue
         with open(f, newline="") as fh:
             rd = csv.DictReader(fh, delimiter="\t")
@@ -47,6 +59,50 @@ def rows():
             for r in rd:
                 r["doc"] = Path(f).stem
                 out.append(r)
+    return out
+
+
+def productions():
+    sys.path.insert(0, str(HERE.parent.parent))
+    import productions as P  # noqa: E402
+    return P
+
+
+# the steps that choose where they apply (note 147 §4; tools/purposes.py CONSTRUCTIONS)
+GESTURES = ("g.join", "g.produce", "g.circle", "g.point", "g.mark",
+            "rec.between", "rec.side", "rec.inside", "rec.ray")
+
+
+def sketch_keys(r):
+    return [k.strip() for k in r["verdict"][2:].split(",") if k.strip()]
+
+
+def covered(k, have, P):
+    """A production key of a sketch is covered when it is base (no unit), traced, or names a
+    production whose every reading (I.26: I.26.asa, I.26.aas) is traced."""
+    if k in P.BASE or k in have:
+        return True
+    readings = [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
+    return bool(readings) and all(r in have for r in readings)
+
+
+def bound(keys, P):
+    """note 134 C6: every where-to-apply key a solution applying these productions could have."""
+    choosers = list(GESTURES) + [k for k in keys if P.PURPOSEFUL(k)]
+    fors = [k for k in keys if k not in P.BASE and k != "suppose"]
+    return {f"aux:{c}:{f}" for c in choosers for f in fors
+            if c in GESTURES or P.PURPOSEFUL(f)}
+
+
+def choices():
+    out = {}
+    path = HERE / "choices.tsv"
+    if path.exists():
+        with open(path, newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                ks = {f"aux:{c.split('>')[0].strip()}:{c.split('>')[1].strip()}"
+                      for c in r["choices"].split(",") if ">" in c}
+                out[(r["doc"], r["form"], r["item"], r["part"])] = ks
     return out
 
 
@@ -68,18 +124,39 @@ def main():
     print(f"{len({r['form'] for r in rs})} forms screened of {len(forms)} listed; {len(rs)} parts: "
           f"{c['R']} reproducing, {c['O']} out, {c['U']} undecided, {c['D']} in D")
     have = traced_keys()
+    P = productions()
     used = Counter()
     for r in rs:
         if r["verdict"].startswith("D:"):
-            for k in r["verdict"][2:].split(","):
-                if k.strip():
-                    used[k.strip()] += 1
-    new = {k: n for k, n in used.items() if k not in have}
-    print(f"{len(used)} keys in D sketches; {len(new)} not in any full trace:")
+            for k in sketch_keys(r):
+                used[k] += 1
+    new = {k: n for k, n in used.items() if not covered(k, have, P)}
+    print(f"{len(used)} production keys in D sketches; {len(new)} not covered by a full trace:")
     for k, n in sorted(new.items()):
         wit = [f"{r['form']}/{r['item']}{r['part']}" for r in rs if r["verdict"].startswith("D:") and k in r["verdict"]]
         print(f"  {k}: {n} ({', '.join(wit[:4])})")
-    return 1 if bad else 0
+    # where-to-apply keys (note 134 §4)
+    ch = choices()
+    d = [r for r in rs if r["verdict"].startswith("D:")]
+    unknown = [k for k in ch if k not in {(r["doc"], r["form"], r["item"], r["part"]) for r in d}]
+    for k in unknown:
+        print("CHOICES ROW NOT A D ROW", k)
+    aux_new = {}
+    cleared = pending = 0
+    for r in d:
+        key = (r["doc"], r["form"], r["item"], r["part"])
+        if key in ch:
+            for k in ch[key] - have:
+                aux_new.setdefault(k, []).append(f"{r['form']}/{r['item']}{r['part']}")
+        elif sketch_keys(r) and not (bound(sketch_keys(r), P) - have):
+            cleared += 1
+        else:
+            pending += 1
+    print(f"where-to-apply keys: {len(d)} D rows; {len(ch)} sketched at the grain of their choices, "
+          f"{cleared} cleared by the bound, {pending} still to sketch; the sketches add {len(aux_new)} keys:")
+    for k, w in sorted(aux_new.items()):
+        print(f"  {k}: {len(w)} ({', '.join(w[:4])})")
+    return 1 if bad or unknown else 0
 
 
 if __name__ == "__main__":

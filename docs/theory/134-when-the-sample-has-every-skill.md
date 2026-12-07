@@ -1,6 +1,6 @@
 # 134. When the sample has found every skill
 
-**Status:** research (Claude, 2026-12-02); in progress. Governs: How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-02); in progress. Governs: How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution; pick and where-to-apply keys are screened by a sketch at the grain of its choices, since no list of productions bounds them usefully (§4). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Procedure P makes a skill of every unit that a traced
 problem of the domain D executes (§7.3, §7.13). When D's support is a
@@ -48,8 +48,9 @@ no item of I uses k, which is shown only by screening all of I.
 **C3. Screen by sketch, trace the witnesses.** Deciding which keys an item
 uses needs its method, not its stored trace at the grain of every
 recognition: a worked solution sketched as the sequence of productions it
-applies, each with the kind of statement it concludes, gives its
-production and pick keys. So every item of I is screened by a sketch, and
+applies gives its production keys. Its pick and where-to-apply keys depend
+on where each step stands in the solution, and §4 says how they are
+screened. So every item of I is screened by a sketch, and
 an item gets its full trace (P step 2) when its sketch uses a key no full
 trace yet uses. The full trace then confirms the key (or shows the sketch
 wrong, and the item is screened again). Items that add no key still enter
@@ -100,3 +101,78 @@ key only when it is the first item to use that production.
 4. Trace in full every item whose sketch has a key not yet traced.
 5. Stop when every part is screened, or earlier when V(Π) is covered
    (C2). Report the keys of V(Π) no item uses: they are not skills.
+6. Screen the pick and where-to-apply keys by §4: an item whose bound
+   B(S) holds no untraced key is done; every other in-D part, the model
+   test's included, gets a sketch at the grain of its choices, and every
+   witness of a new key is traced.
+
+## 4. Keys fixed by where a step stands (2026-12-07)
+
+Two kinds of key are fixed by a step's place in the worked solution, not by
+the production it applies: a pick key `pick:<goal>:<card>` by the goal the
+card is cited for where rival cards apply (note 54, note 149), and a
+where-to-apply key `aux:<rule>:<rule it is for>` by the first later step its
+objects reach (note 147 §4). A sketch that lists the productions names
+neither, so C3 as first applied screened production keys only. On Book I
+(2026-12-07) every production key of the 6,441 sketches is traced, while
+the traces' 595 units include 180 pick and 300 where-to-apply keys that no
+screen has read.
+
+**C5. The vocabulary is not covered.** Where-to-apply keys pair a choosing
+step with what it is for. On Book I the choosing steps are 9 gestures and
+readings and 60 propositions, taught constructions and lemmas; a gesture
+can be for any of 117 non-base steps and a proposition-level step for any
+of the 60 (note 147 §4), so |V_aux| = 9·117 + 60·60 = 4,653. The traces use
+300. C2 cannot stop the screen.
+
+**C6. How an untraced item's keys are found, and the bound.** A sketch S
+that lists productions bounds the item's where-to-apply keys by
+
+  B(S) = { aux:c:f : c a gesture, f ∈ S non-base } ∪ { aux:c:f : c, f ∈ S proposition-level },
+
+since every choosing step is a gesture or a production of S and what it is
+for is a later step of S. An item whose B(S) holds no untraced key adds no
+where-to-apply key and needs nothing more. Otherwise its keys are found by
+a sketch at the grain of its choices: the production sketch plus every
+choosing step with the step it is for, found by note 147 §4's reach rule on
+the sketch's own steps, and every inference cited where a rival card
+applies, with its goal. The full trace of a witness confirms it, as in C3.
+An item put in D by the model test (C4, note 141) has no production sketch,
+and the argument that admits it without one covers production keys only:
+it is sketched at the grain of its choices like any other.
+
+On Book I the bound clears no item: for each of the 6,441 sketched parts
+B(S) holds between 4 and 865 untraced keys (median 85). So every
+in-D part is sketched at the grain of its choices
+(`content/euclid-book1/procedure/domain/screen/choices.tsv`, read by
+`screen.py`), and every witness of a new key is traced.
+
+**C7. What the screen will find.** Seven parts drawn at random from the
+5,027 distinct sketched results (seed 20261207) were sketched at the grain
+of their choices: four use a where-to-apply key no trace uses, five keys in
+all. On the 100 traced problems, 119 of the 225 where-to-apply keys that
+follow note 147 §4 (below) occur in one problem only, so Good–Turing
+expects about 1.2 new keys from the next problem traced and Chao2 puts the
+total at least 368; those 100 were chosen as witnesses of production keys,
+so both figures are indications, not bounds. Picks: 64 of 180 keys occur
+once, about 0.6 new per problem. The screen is therefore expected to add
+hundreds of where-to-apply keys, each a skill with a witness to trace.
+
+**C8. What decides its size.** The size follows from the key's grain. With
+one key per (rule, rule it is for), a move gets a key for each different
+step it serves, which is the splitting [note 151](151-binding-skills.md)
+found on grade 4's column methods; whether it is the right grain for Book I
+is the same open question. For comparison only: if the key were the
+choosing rule alone, 60 of the 69 choosing rules are traced (the 9 not are
+four propositions, one taught construction and the four readings made base
+on 2026-12-07), and the bound would clear 6,060 of the 6,508 in-D parts,
+leaving 448 to sketch. Under the current grain all 6,508 are sketched.
+Note 151's answer decides which screen is run; the screen at the current
+grain proceeds meanwhile, since its sketches record each choosing step and
+the step it is for, from which the keys at any coarser grain are read.
+
+*Where the tool and the rule differ.* `tools/purposes.py` gives a
+proposition-level step that reaches no later proposition-level step the
+first non-base step it reaches, and 75 of the 300 traced where-to-apply
+keys are such pairs; note 147 §4 says such a step has none, since its
+instance is the goal's and its pick tests it. The screen follows the rule.

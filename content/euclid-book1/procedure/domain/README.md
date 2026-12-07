@@ -217,14 +217,17 @@ forms, 13,550 item parts. 1,260 are reproducing (weight 0), 5,593 are out
 sketch of a Book-I-only solution, 67 by the model test), and 189 cannot be
 read (a figure given only as a diagram the OCR does not hold, text lost or
 garbled, or a statement that does not fix its figure). The D sketches use
-110 production keys, every one used by a full trace.
+110 production keys, every one covered by a full trace (`I.26` in a sketch
+names either of its two readings, both traced).
 
-64 sampled problems are traced in full, one per family, as the witnesses
-of every key (note 134 C3). Split gives 246 units; every unit but the
-supposition has a written single-step problem (245), including the 70 a
-sampled problem anchors, since each is its own node of the DAG. The DAG
-has 308 nodes (307 with items of their own, plus the supposition, whose
-gate is generated). The 309 items pose 7,325 stored problems with worked
-solutions (each family's sampled problem and the pool problems then stored,
-each anchor's own and the same step taken from the other stored
-solutions).
+The pick and where-to-apply keys are screened by note 134 §4: the bound
+B(S) of a production sketch clears none of the 6,441 sketched parts, so
+every in-D part, the 67 of the model test included, gets a sketch at the
+grain of its choices in `screen/choices.tsv`. `screen.py` reports how many
+are done and every key they add that no full trace uses; each such key's
+witness goes to the skill side to be traced (`procedure/tasks.md` §4: by
+its id in `statements.json`, nothing else).
+
+100 sampled problems are traced in full, one per family. Split gives 595
+units, each a node of the DAG; no skill has posed problems yet
+(`procedure/tasks.md` §5).
