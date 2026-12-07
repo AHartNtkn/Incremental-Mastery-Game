@@ -124,26 +124,23 @@ def _takes(rule, kind, P):
 
 def bound(keys, P):
     """note 134 C6: every where-to-apply key a solution applying these productions could have. A key is
-    the choosing rule alone (note 151 §4); a proposition-level step chooses only when a later
-    proposition-level step reaches it (note 147 §4), so only when the sketch has another one that can
-    take what it concludes (`_takes`, from productions.DECL). A taught construction also makes points,
-    which any later step can take. The gestures are always possible."""
+    the choosing rule alone (note 151 §4). A proposition-level step chooses unless the goal of its scope
+    is its result or restates that result alone (note 147 §4, tools/purposes.py): one whose result a
+    later proposition-level step reaches, is combined with other results, or refutes a supposition
+    chooses. So it chooses whenever the sketch has some other step that does more than restate: another
+    proposition-level step, a common notion (ax.*) or a supposition. The gestures are always possible."""
     # a sketch's key names its production and every reading of it (I.26: I.26.asa, I.26.aas; c.I3: c.I3,
-    # c.I3.on), since a sketch does not say which reading its trace will use
+    # c.I3.on; I.5: I.5, I.5.under), since a sketch does not say which reading its trace will use
     keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
             or [k]]
     # c.I45 takes four or more corners; a sketch does not say whether its figure has three, where c.I42 is
     # the card, so a sketch's c.I45 also stands for c.I42
     keys += ["c.I42"] if "c.I45" in keys else []
     pl = {k for k in keys if P.PURPOSEFUL(k)}
+    more = pl | {k for k in keys if k.startswith("ax.") or k == "suppose"}
     out = {f"aux:{g}" for g in GESTURES}
     for c in pl - NEVER_REACHED:
-        d = P.DECL.get(c)
-        kinds = d[1] if d else None
-        if c.startswith("c.") or not kinds:
-            if pl - {c}:
-                out.add(f"aux:{c}")
-        elif any(_takes(t, k, P) for t in pl for k in kinds):
+        if more - {c}:
             out.add(f"aux:{c}")
     return out
 
