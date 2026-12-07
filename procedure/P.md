@@ -73,65 +73,9 @@
 3. Anything the player must work out, such as which piece goes where, starts out not worked out.
 4. If several designs follow these rules, use the one that guessing beats least often.
 
+**No circular solutions.** A problem's solution may not use a fact that can only be shown by first showing what the problem asks for, since that would assume the answer. A fact the problem itself gives is allowed. This holds for every way of solving the problem that the game accepts, not only the stored solution.
+
 ## 7. Identifying the skills, and their grain
-
-### 7.9 Rules from the first trial run
-
-A trial of P on a real subject ([note 21](../docs/theory/archive/21-trial-run-euclid-book-one-ask.md),
-answered in [note 22](../docs/theory/archive/22-euclid-book-one-answer.md)) found choices P left
-open. The answers turn each into a rule that needs no researcher. Only the
-general rules are recorded here.
-
-### 7.10 Rules for the inputs the procedure takes on trust
-
-[Note 24](../docs/theory/archive/24-procedure-inputs-ask.md) asked how to set the inputs
-§7.9 assumes; [note 26](../docs/theory/archive/26-procedure-inputs-answer.md) answers. The
-rules, each applied by the builder alone:
-
-5. **New problems come from a typed constructor grammar.** One nonterminal
-   per admitted (configuration, goal) pair; each constructor builds an
-   instance and composes child solutions, emitting a fixed finite list of
-   keyed local events (values enter keys only through declared finite
-   classes). The productive, reachable constructors give the exact decision
-   vocabulary, at most the total length of the local event lists. Give it a
-   law (root weights; height slack L with probability 2^{−L−1}; uniform
-   among completable productions). Certify coverage with
-   N = ⌈log(J/δ)/(−log(1−ε))⌉ draws, or replay one witness per decision
-   type for certainty.
-
-### 7.11 Rules for gates, generators and ties
-
-[Note 27](../docs/theory/archive/27-gates-generators-ties-ask.md) asked what §7.10 left
-open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answers. The rules:
-
-6. **Derive the generator from the registry.** One nonterminal per type;
-   for each production p with inputs s₁…s_k and output s, a constructor
-   D_s → p(D_{s₁}, …, D_{s_k}); hypothesis leaves for givens; emit each
-   production's events and its children's traces in port order. Its
-   vocabulary is exactly the union of the registered emissions; compare a
-   hand grammar by the two set differences of keys.
-7. **Legality is a grammar filter.** Orient the justification graph from a
-   result to what its justification needs. Proving r forbids citing any u
-   with u ⇝* r. Specialize each sort by r, drop constructors citing a
-   forbidden result, trim; cost O(R + J + g). A subproof with its own
-   obligation adds its own forbidden set.
-
-### 7.12 Rules for pricing the DAG, decisions, forcing with coupled givens, and readings
-
-[Note 29](../docs/theory/archive/29-scale-delays-decisions-ask.md) and
-[note 30](../docs/theory/archive/30-rigid-realization-ask.md) asked what §7.11 left open;
-[note 31](../docs/theory/archive/31-scale-delays-decisions-answer.md) and
-[note 32](../docs/theory/archive/32-rigid-realization-answer.md) answer. The rules:
-
-4. **A generated item's obligations come from matching its statement.**
-   Register each result's premise patterns, conclusion pattern and side
-   condition; r is an obligation iff some substitution maps its conclusion
-   to the item's goal and its premises into the item's givens (premise
-   weakening, guards hold). Then forbid every citation that reaches an
-   obligation in the justification graph, on every route the checker
-   accepts. A result the statement grants by name is a premise, not an
-   obligation ([note 55](../docs/theory/55-granted-results-and-obligations.md)). For a family, check per realization, or prove no realization
-   both matches r and cites some u ⇝* r.
 
 ### 7.13 Edges are containment in execution
 
