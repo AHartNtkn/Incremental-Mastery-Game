@@ -13,16 +13,19 @@
 // member's recall and g1 one problem's random-play rate. A member whose problem is already in the group, or
 // that no class can supply, adds nothing (factor 1).
 //
-// A step with a declared finite domain is posed whole (theory/137): every stored problem, which is the whole
-// domain, together. Holding those answers is holding the step, so recall is not skill-free there; the best a
-// player without it does is to know how many problems have each answer and guess which: 1 over the number of
-// ways, |V|! / Π_c n_c!.
+// A step with a declared finite domain is posed whole (theory/145 §3): one problem asks every input of the
+// domain, each `repeat` times, in a random order, and is answered right only when every answer is right.
+// Holding the right answer for every input is holding the step (theory/135 §2), and any other rule a player
+// follows is wrong on some input the problem asks, so it fails. What remains is guessing answer by answer:
+// at worst a player who has every input but one guesses that input's `repeat` answers, g1^repeat.
 
 /** The draw law of an item's stored problems: per seed its answer class (its first stored solution's
  *  results on steps that are not constant), per class the answers (any stored solution's) some problem of
  *  the class accepts, one problem's random-play rate, and whether an answer sheet is a skill-free strategy
  *  at all (not where every step is constant, theory/135, or a construction is copied, G4). */
 export type Draw = { classes: number[]; accepts: number[][]; g1: number; sheet: boolean; whole?: boolean;
+  /** For a whole posing: how many times each input is asked (theory/145 §3). */
+  repeat?: number;
   /** Per seed whose problem has prerequisites of its own (P, locked, "Made for this skill"): the skills beyond
    *  the item's skill and its prerequisites that the problem needs (content/<subject>/procedure/solved,
    *  procedure/prereqs.py). It is posed only once the player has learned all of them; a seed not listed
@@ -64,18 +67,16 @@ export function least(sets: string[][]): string[][] | undefined {
 /** The draw restricted to the seeds `open` accepts, for the counts over its problems (freshWorst, freshSize,
  *  wholeRate): its seeds are renumbered, so it never names a problem. */
 export function within(d: Draw, open: (seed: number) => boolean): Draw {
-  return { classes: d.classes.filter((_, s) => open(s)), accepts: d.accepts, g1: d.g1, sheet: d.sheet, ...(d.whole ? { whole: true } : {}) };
+  return { classes: d.classes.filter((_, s) => open(s)), accepts: d.accepts, g1: d.g1, sheet: d.sheet, ...(d.whole ? { whole: true, repeat: d.repeat } : {}) };
 }
 
-/** A whole posing's skill-free rate (theory/137): the most of 1 over the ways to give its classes their
- *  counts, and random play on every member. */
+/** A whole posing's skill-free rate (theory/145 §3): guessing the answers to one input, asked `repeat` times. */
 export function wholeRate(d: Draw): number {
-  const count = new Map<number, number>();
-  for (const c of d.classes) count.set(c, (count.get(c) ?? 0) + 1);
-  let ways = 1, k = 0;
-  for (const m of count.values()) for (let i = 1; i <= m; i++) { k++; ways = (ways * k) / i; }
-  return Math.min(1, Math.max(d.sheet ? 1 / ways : 0, d.g1 ** d.classes.length));
+  return Math.min(1, d.g1 ** (d.repeat ?? 1));
 }
+
+/** How many times a whole posing asks each input so that guessing one input's answers passes at most `bound`. */
+export const wholeRepeat = (g1: number, bound: number): number => (g1 >= 1 ? Infinity : Math.max(1, Math.ceil(Math.log(bound) / Math.log(g1) - 1e-9)));
 
 /** The most a skill-free answer on one member passes, the member's class drawn uniformly from `avail`. */
 export function memberRate(d: Draw, avail: readonly number[]): number {
@@ -91,7 +92,7 @@ export function memberRate(d: Draw, avail: readonly number[]): number {
  *  drawn from fewer. Exact (the worst sequence of classes) where the sequences are few; otherwise the
  *  product over members j of the worst rate after any j problems are used, which is never below it. */
 export function freshWorst(d: Draw, n: number): number {
-  if (d.whole) return n >= d.classes.length ? wholeRate(d) : 1;
+  if (d.whole) return n >= d.classes.length * (d.repeat ?? 1) ? wholeRate(d) : 1;
   const count = new Map<number, number>();
   for (const c of d.classes) count.set(c, (count.get(c) ?? 0) + 1);
   const ids = [...count.keys()].sort((a, b) => a - b);

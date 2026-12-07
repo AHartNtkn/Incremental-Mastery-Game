@@ -1,8 +1,9 @@
 # 145. A step no posing certifies
 
-**Status:** research (Claude, 2026-12-06); open. Found by an independent review of the grade 4
-skill bag. Governs: what certifies a unit whose whole input domain is guessed above MAX_GUESS
-(P §7.3 step 3). Update this line and the index row when it becomes a rule.
+**Status:** resolution (Claude, 2026-12-07), built: §3. Found by an independent review of the grade 4
+skill bag. Governs: how a step whose whole input domain is a few symbols is posed so that guessing
+passes at most MAX_GUESS (engine/skillfree.ts wholeRate, wholeRepeat; game/src/core/problems.ts
+scoredSeeds).
 
 **The question.** Note 137 showed that a step whose inputs range over a small declared set V
 (a relation sign, a truth value, a side of a picture, a digit) is passed with probability at
@@ -44,4 +45,29 @@ the first k reviews, and count the unit mastered only after all of them. If it i
 step cannot be certified apart from the gates that use it, and the locked text needs the
 project lead's reading of "can get wrong on its own" for such a step.
 
-Nothing is built on this yet: the 24 nodes ship as nodes, posed whole (P §7.3 step 3).
+## 3. Resolution: one problem asks every input, several times
+
+§2 and note 137 §2 rest on one assumption that nothing stated: that a player who picks a whole table
+of answers and happens to pick the right one passes *without* the step. On a finite domain that is
+not so. A rule that gives the right answer on every input of V is the step (note 135 §2, and §1
+above). The question "would this player still have it at the next review" is the scheduler's, which
+asks it at every review of every skill alike; it is not a property of one test. A second assumption,
+that the player knows how many members have each result (note 136), only mattered because of the
+first.
+
+What a test of such a step has to stop is everything else a player can do without the right rule:
+
+- **A wrong rule** (a common wrong method, a sheet, copying the worked example's answers): it is
+  wrong on some input of V, so a problem that asks every input of V fails it.
+- **Guessing answer by answer.** The worst case is a player who has the rule on every input but
+  one, and guesses that one's answers. If each input is asked c times, that player passes with
+  g1^c, g1 one answer's guess rate (1/k for a choice of k options).
+
+So one problem asks every input of V, each c = ⌈log MAX_GUESS / log g1⌉ times, shuffled, and is
+right only when every answer is right. Its skill-free rate is g1^c ≤ MAX_GUESS. Nothing changes in
+how a test is scored or in the step's component: the problem is just made of several answers, as any
+problem's writer may make it.
+
+On grade 4 (MAX_GUESS = 0.1): a choice of two options is asked 4 times per input (1/16), a choice of
+three 3 times (1/27), a field once. The 18 steps of §2's table become problems of 8 to 36 answers,
+and all 18 meet the bound.

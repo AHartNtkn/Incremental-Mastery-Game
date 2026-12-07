@@ -1,7 +1,8 @@
 # 137. A step whose whole input is a few symbols
 
-**Status:** resolution (Claude, 2026-12-03); §2 (the bound g*) and §3 rule 2 (pose the whole
-domain) stand. §3 rule 1 (local steps) was withdrawn on 2026-12-03: every unit is a node (P "how
+**Status:** resolution (Claude, 2026-12-03); §3 rule 2 (pose the whole domain) stands, extended by
+note 145 §3 (every input asked several times). §2's bound g* counts a lucky right table as a pass
+without the step, which it is not (note 145 §3), so it no longer governs a posing. §3 rule 1 (local steps) was withdrawn on 2026-12-03: every unit is a node (P "how
 skills are found"), and what certifies a step with g* > MAX_GUESS is open in
 [note 145](145-steps-no-posing-certifies.md). §4's results are those of the withdrawn rule.
 

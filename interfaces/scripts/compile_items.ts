@@ -29,7 +29,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { MAX_GUESS } from "../../game/src/core/constants.generated";
-import { atLesson, freshSize, freshWorst, within, wholeRate, type Draw } from "../src/engine/skillfree";
+import { atLesson, freshSize, freshWorst, within, wholeRate, wholeRepeat, type Draw } from "../src/engine/skillfree";
 import type { Component, SkillProblem, SkillRecord } from "../src/engine/skill";
 import type { TraceStep } from "../src/engine/types";
 import { indexSource } from "./index_source";
@@ -127,22 +127,26 @@ for (const f of solved) {
     return want.reduce((p, w) => p * page.filter((v) => v === w).length / page.length, 1);
   }));
   const needs = Object.fromEntries(problems.flatMap((q, k) => (q.needs?.length ? [[k, q.needs]] : [])));
-  // a step with a declared finite domain is posed whole (theory/137); a choice of what to use is not: its
-  // skill is the pick, whatever the operation's domain
+  // a step with a declared finite domain is posed whole: one problem asks every input, each as many times as
+  // keeps guessing one input's answers at or below the bound (theory/145 §3); a choice of what to use is not:
+  // its skill is the pick, whatever the operation's domain
   const whole = !where && asked.every((st) => FINITE.has(st.rule));
+  const repeat = whole ? wholeRepeat(g1, MAX_GUESS) : undefined;
   // where the asked step gives one answer on every problem of the skill and no case of the skill is left
   // unshown, holding that answer is holding the skill, so an answer sheet is no skill-free strategy (theory/135)
   const sheet = keys.length > 1 || !!f.uncovered?.length;
-  const draw: Draw = { classes, accepts: keys.map((_, c) => [c]), g1, sheet, ...(whole ? { whole: true } : {}), ...(Object.keys(needs).length ? { needs } : {}) };
+  const draw: Draw = { classes, accepts: keys.map((_, c) => [c]), g1, sheet, ...(whole ? { whole: true, repeat } : {}), ...(Object.keys(needs).length ? { needs } : {}) };
   // the worked example's group, from the problems the lesson can open on
   const open = atLesson(draw);
   const posable = problems.map((_, k) => k).filter(open);
   let n = whole ? posable.length : freshSize(within(draw, open), MAX_GUESS);
-  const met = n !== undefined && (!whole || wholeRate(within(draw, open)) <= MAX_GUESS);
+  const met = n !== undefined && (!whole || (Number.isFinite(repeat) && wholeRate(within(draw, open)) <= MAX_GUESS));
   n ??= posable.length;
   const members: number[] = [0];
   const ks = [...new Set(posable.map((k) => classes[k]))];
-  for (let i = 1; members.length < Math.min(n, posable.length) && i < 10 * posable.length; i++) {
+  // a whole posing: every posable problem, each `repeat` times, the worked example first, then round after round
+  if (whole && Number.isFinite(repeat)) for (let r = 0; r < repeat!; r++) members.push(...posable.filter((k) => r > 0 || k !== 0));
+  else for (let i = 1; members.length < Math.min(n, posable.length) && i < 10 * posable.length; i++) {
     const c = ks[(ks.indexOf(classes[0]) + i) % ks.length];
     const k = posable.find((x) => classes[x] === c && !members.includes(x)) ?? posable.find((x) => !members.includes(x));
     if (k !== undefined) members.push(k);
@@ -150,7 +154,7 @@ for (const f of solved) {
   const prompt = f.seeds[0].posed?.requested ?? dag.nodes.find((x) => x.id === f.node)?.title ?? f.node;
   const palette = [...new Set(problems.flatMap((q) => q.steps.map((s) => s.rule)).filter((r) => components[r]))].sort();
   items[f.node] = { node: f.node, prompt, problems, palette, draw, members };
-  const guess = whole ? wholeRate(within(draw, open)) : guessOf(draw, open, members.length);
+  const guess = whole ? (Number.isFinite(repeat) ? wholeRate(within(draw, open)) : 1) : guessOf(draw, open, members.length);
   report[f.node] = { problems: problems.length, group: members.length, guess, met };
   if (!met) findings.push(`${f.node}: no group of its ${posable.length} problems posable at the lesson keeps guessing at or below ${MAX_GUESS} (it stays at ${guess.toPrecision(3)})`);
 }
