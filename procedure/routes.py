@@ -1,11 +1,11 @@
-"""The bounded route search over the step library (P §7.3; §7.15 items 10-12; §7.16 rule 11; note 158).
+"""The bounded route search over the step library (P, "It must take the skill to pass"; note 158).
 
 A route of a problem is a sequence of steps, each applying one registered production of the subject's step
 library (`productions.py`) to carriers already on the page (the givens, the cells of a structured value, and
 the products of earlier steps), the production's ports, bounds and run (or check) judging it as the step check
 judges a stored step (`construct.judge`). A route passes when its last result passes the problem's end state.
 Nothing here reads a name or a sampled problem's family, and every skill is searched the same way, whatever
-its structure (CLAUDE.md ruling 7).
+its structure (P, "Methods don't assume what a skill looks like").
 
 The search is forward chaining over carriers. A step never removes a carrier and a production's results are a
 function of its inputs, so the carriers any route reaches are the closure of the givens under the allowed
@@ -45,6 +45,16 @@ Without them the search refuses to certify (`separation`):
 a closure that cannot apply every production it allows, or an end state judged by the steps, is not a
 search over every valid derivation (decision 2026-12-01 "Items are playgrounds": an attempt is judged by
 its end state).
+
+Why this check exists ("Adding a step to the work", CLAUDE.md):
+  1. Failure: problems a player could pass without the skill were posed, for example where copying the
+     worked example's moves passed other problems (note 131).
+  2. Why it isn't prevented instead: a skill's problems are written by threads, and whether some route
+     passes without the skill is a property of the whole step library on that problem, which only a
+     search shows.
+  3. Cost: a bounded search per skill, stopped at a fixed limit (LIMIT), so a run stays short; a search
+     that stops early certifies nothing and is not a failure.
+  4. Removal test: removed if its next 20 reported shortcuts include no real one.
 """
 import importlib.util
 import inspect
