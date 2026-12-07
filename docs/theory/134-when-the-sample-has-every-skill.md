@@ -275,11 +275,25 @@ name, and no fact names a gnomon before def.II.2 reads it; every sketch
 holding the card has one gnomon, read once. So pick:any:def.II.2 never
 has a rival (`screen.py` ABSENT).
 
+A sketch names its suppositions but not what they suppose, and a reductio
+whose supposition is a denial ends through a denied denial, so the screen
+reads every supposition as also standing for ax.not_not; at that step the
+cards of the kind it concludes are its rivals (round-7 review F3).
+
+One choice key is shown absent by argument. `plan`, the choice of method
+(note 54 C4), takes no input and concludes only a method's name, which no
+production reads. A solution with its plan step removed is still a
+solution and one step shorter, so the shortest solution a part stores
+(C4) never has one; the method shows in the first step where the methods
+differ, which is that step's own key (note 140, note 147 §4). screen.json
+records it under "absent" as "choice".
+
 On Book I the bound clears 4,782 of the 6,441 sketched parts. The other
-1,659 hold one or more of 6 keys no trace in the split has:
+1,659 hold one or more of 7 keys no trace in the split has:
 
 | key | parts | rival | state |
 |---|---|---|---|
+| pick:any:ax.not_not | 1,392 | the cards of the kinds a reductio can prove | open |
 | pick:any:ax.absurd | 1,383 | I.7 | open |
 | pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it), for the kind not:in | open |
 | pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes | open |

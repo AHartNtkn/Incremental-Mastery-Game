@@ -133,14 +133,16 @@ def expand(keys, P):
     """The productions a sketch's keys may stand for: every reading of a production (I.26: I.26.asa,
     I.26.aas; c.I3: c.I3, c.I3.on; I.5: I.5, I.5.under), since a sketch does not say which reading its
     trace will use; c.I42 for c.I45 (c.I45 takes four or more corners, and a sketch does not say whether its
-    figure has three); and note 157's Postulate 5 route for rec.meets."""
+    figure has three); note 157's Postulate 5 route for rec.meets; and ax.not_not for a supposition, since a
+    reductio whose supposition is a denial concludes through a denied denial, and a sketch does not say what
+    its suppositions are (round-7 review F3)."""
     out = []
     for k in keys:
         for x in (([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")] or [k]):
             if x not in out:
                 out.append(x)
     out += [x for x in (["c.I42"] if "c.I45" in out else []) + (MEETS_BY_POST5 if "rec.meets" in out else [])
-            if x not in out]
+            + (["ax.not_not"] if "suppose" in out else []) if x not in out]
     return out
 
 
@@ -221,6 +223,12 @@ def pick_bound(keys, P, several):
 # facts already name, and no fact names a gnomon before def.II.2 reads it, so at a solution's one reading of
 # its one gnomon (every sketch holding the card has one gnomon) nothing else can conclude that kind.
 ABSENT = {"pick:any:def.II.2"}
+# Choice keys shown absent by argument. plan, the choice of method (note 54 C4), takes no input and
+# concludes only a method's name (productions.py _plan), which no production reads: its ports take facts and
+# points. So a solution without its plan step is still a solution, one step shorter, and the shortest
+# solution a part stores (note 134 C4) never has one. The method a player takes shows instead in its first
+# step that differs from the other methods, which is that step's own key (note 140; note 147 §4).
+ABSENT_CHOICE = {"plan"}
 
 
 def _proved_by_reductio(kind, P):
@@ -381,7 +389,8 @@ def record():
     out.sort(key=lambda e: (e["id"], json.dumps(e, sort_keys=True)))
     doc = {"about": " ".join(record.__doc__.split()),
            "signature": sorted(P.PRODUCTIONS),
-           "absent": {"pick": sorted(ABSENT), "aux": sorted(f"aux:{k}" for k in NEVER_REACHED | no_choice(P))},
+           "absent": {"pick": sorted(ABSENT), "aux": sorted(f"aux:{k}" for k in NEVER_REACHED | no_choice(P)),
+                      "choice": sorted(ABSENT_CHOICE)},
            "parts": out}
     (HERE.parent / "screen.json").write_text(json.dumps(doc, indent=0) + "\n")
     print(f"wrote domain/screen.json: {len(out)} in-scope parts")
