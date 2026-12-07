@@ -110,17 +110,10 @@ def _takes(rule, kind, P):
     """Whether a step of `rule` can take, through restatements, what a step concluding `kind` concludes.
     The common notions combine only like magnitudes, so a restatement keeps a statement's magnitude; an
     inequality stays an inequality outside a reductio (and nothing inside a reductio reaches past it),
-    while an equality can feed either. A declared bare `fact` input takes an equality or a relation of any
-    kind but no inequality: the productions that take an inequality declare it (I.18, I.19, I.24, I.25,
-    c.I22, c.I3.on), and those left bare (I.5, I.6, I.13, I.28.int, I.47 and the lemmas) take equal lines,
-    equal angles, angles making two right angles or a right angle."""
+    while an equality can feed either."""
     d = P.DECL.get(rule)
     for sig in (d[0] if d else []):
         for t in sig:
-            if t == "fact":
-                if not kind.startswith(">:"):
-                    return True
-                continue
             if not t.startswith("fact:"):
                 continue
             for k in t[5:].split("|"):

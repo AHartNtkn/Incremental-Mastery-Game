@@ -150,12 +150,12 @@ any other.
 screened for where-to-apply keys. The bound clears 6,392 of them, and the
 other 49 are sketched at the grain of their choices in `choices.tsv`.
 
-- **Keys found.** The witnesses find 11 keys that no trace had: aux:I.19,
-  I.20, I.21, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and c.I45.
-  Full traces have confirmed six of them (aux:I.19, I.24, I.32.cor1, I.39,
-  I.41 and c.I22). The aux:I.20 and aux:I.21 witnesses are the least sure.
-- **Choosing rules shown not to be keys.** I.7, I.14, I.25 and I.35 are
-  none. Every part whose bound held one of them is sketched, and in each
+- **Keys found.** The witnesses find 10 keys that no trace had: aux:I.19,
+  I.20, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and c.I45. Full
+  traces have confirmed seven of them (all but aux:I.37, c.I42 and
+  c.I45).
+- **Choosing rules shown not to be keys.** I.7, I.14, I.21, I.25 and I.35
+  are none. Every part whose bound held one of them is sketched, and in each
   the step concludes, sits inside a reductio, or is not on the shortest
   route. I.14 is never a key, since its inputs are two drawn straight lines
   through a point: the line it proves is a reading of the figure, posed
@@ -163,10 +163,11 @@ other 49 are sketched at the grain of their choices in `choices.tsv`.
   to prove.
 - **Readings choose nothing**, since a production reads the positions it
   needs off the figure.
-- **First reads corrected by traces.** Three first reads were wrong and
-  are corrected. A part read as I.25 feeding I.19 has a shorter route
-  without I.25. In a part read as I.20 feeding I.3, I.3 there takes only
-  points. In the part read as I.14 feeding I.41, no step cites I.14's line.
+- **First reads corrected.** Seven first reads were wrong, and each is
+  corrected in `choices.tsv` with its reason. In four of them, the
+  proposition's conclusion was not an input of the step it was read as
+  feeding, or it sat inside a reductio. In two, a full trace found a shorter
+  route without the step. In one, no step cites the line I.14 proves.
 
 The bound reads a sketch's key as every reading of its production (`c.I3`
 for I.3 on a ray or on a line, which takes the greater line as an input).
@@ -176,7 +177,7 @@ notions combine only like magnitudes, so a restatement keeps a statement's
 magnitude, and an inequality stays an inequality outside a reductio.
 
 Left for where-to-apply keys: the 67 parts of C9, and the traces of the
-five unconfirmed witnesses.
+three unconfirmed witnesses.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
