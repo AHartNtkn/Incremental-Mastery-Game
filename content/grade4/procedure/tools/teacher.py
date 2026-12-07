@@ -6,12 +6,11 @@ registered production it applies, its result (computed by running the
 production, so a step can never state a result its rule does not give)
 and its reason in the learner's terms. The methods below are the ones this
 solver writes for each kind of problem; a family's solution composes them.
-Where several apply, each is written (`Trace.pick`, `solve_all`) and the
-skill bag keeps the ones the problems need (procedure/dag.py
-`choose_methods`, note 144); no source's grade level or wording selects a
-method. Multiplication is by partial products, division place by place,
-addition and subtraction by columns. A method this solver does not write
-cannot be chosen, so the set written bounds the bag (note 144 §4). A
+Where several apply, each is written (`Trace.pick`, `solve_all`) and every
+one is a skill (P "Which skills are included"); no source's grade level or
+wording selects a method. Multiplication is by partial products, division place by place,
+addition and subtraction by columns. A method the material teaches must be
+written here: one this solver does not write is in no trace, so no skill. A
 choice between options that the values settle is a decision step with its
 options and the feature that settles it (§7.16 rule 10). Which values a
 step takes, where the learner could take others, is recorded on the step
@@ -855,8 +854,7 @@ def by_ones_digit(t, n, k, what):
 @helper("test.divides")
 def divides(t, n, k, what="the number"):
     """Whether k divides n: a fact when n is in k's facts; otherwise divide and look at what is left, or,
-    for 2, 5 and 10, read the ones digit. Both are written; the skill bag keeps the one the problems need
-    (procedure/dag.py choose_methods, note 144; LOG item 30)."""
+    for 2, 5 and 10, read the ones digit. Both are written and both are skills (P "Which skills are included"; LOG item 30)."""
     if P.PRODUCTIONS["test.divides"]["in_bounds"]([n.value, k.value]):
         return t.step("test.divides", [n, k], f"is {n.value} in the {k.value}s facts?")
     if k.value in (2, 5, 10) and t.pick(f"divides/{n.ref}", ["the ones digit", "divide"], f"whether {k.value} divides {n.value:,}") == "the ones digit":

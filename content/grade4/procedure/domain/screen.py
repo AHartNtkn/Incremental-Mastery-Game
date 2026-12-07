@@ -11,10 +11,10 @@ sampled problem in statements.json, and every sampled problem has a stored, step
 in bank/ (refused below if one is missing). So the screen reads the full traces, and the uses it
 intersects are all the uses in D's support, not a sample of them.
 
-Inv(q, s) is computed as procedure/dag.py computes it: the units of the steps whose products s reads,
-followed back to the givens, and, for a choice, the step it is made on. Only the methods dag.py keeps
-(choose_methods) are read; written anchors and the problems written to extend the bank (extend.json) are
-not problems of the admitted items and are left out.
+Inv(q, s) is procedure/dag.py's own (`uses`): the units of the steps s reads or waits on, followed back to
+the givens, with the choices recorded on them, and, for a choice, the step it is made on. Every stored method
+of every problem is read; written anchors and the problems written to extend the bank (extend.json) are not
+problems of the admitted items and are left out.
 
 Where the release did not show an item's numbers, its numbers were transcribed from its description
 (transcribed.json, LOG item 4). A number can only change which branch of a method runs, not where a
@@ -58,40 +58,11 @@ def uses():
     if missing:
         sys.exit(f"in-scope problems with no stored worked solution: {missing}")
     P = construct.signature(PROC)
-    base = set(P.BASE)
     aof = construct.atom_of(json.loads((PROC / "split.json").read_text()))
-    items, _, _ = dag.choose_methods(rec["items"], aof, base)
     out = {}
-    for i in sorted(sampled):
-        for m in items[i].get("methods") or []:
-            rt = dag.route_of(m)
-            by = {}
-            for sig, r, kind, ins, deps in rt:
-                by.setdefault(sig, (r, deps))
-            cone = {}
-
-            def back(sig):
-                if sig not in cone:
-                    cone[sig] = set()
-                    acc = set()
-                    for d in by.get(sig, (None, []))[1]:
-                        rd = by.get(d, (None,))[0]
-                        if rd is not None and rd not in base:
-                            acc.add(aof[rd])
-                        acc |= back(d)
-                    cone[sig] = acc
-                return cone[sig]
-            for sig, r, kind, ins, deps in rt:
-                if r in base:
-                    continue
-                own = sig.split("#")[0]
-                acc = set(back(own))
-                if own != sig and by.get(own, (None,))[0] not in (None, *base):
-                    acc.add(aof[by[own][0]])
-                a = aof[r]
-                acc.discard(a)
-                prod = {aof[by[d][0]] for d in deps if d in by and by[d][0] not in base}
-                out.setdefault(a, []).append((i, items[i]["family"], frozenset(acc), frozenset(prod), kind == "decision"))
+    for i, fam, a, inv, read, kind in dag.uses(rec["items"], aof, set(P.BASE)):
+        if i in sampled:
+            out.setdefault(a, []).append((i, fam, inv, read, kind == "decision"))
     return out
 
 

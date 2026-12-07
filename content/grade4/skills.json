@@ -2740,6 +2740,24 @@
     "rule": "add.digit_on"
    }
   },
+  "aux:against_half:d,dbl": {
+   "step": {
+    "aux": {
+     "key": "against_half:d,dbl",
+     "op": "cmp.digits"
+    },
+    "rule": "cmp.digits"
+   }
+  },
+  "aux:against_half:n": {
+   "step": {
+    "aux": {
+     "key": "against_half:n",
+     "op": "mul.double"
+    },
+    "rule": "mul.double"
+   }
+  },
   "aux:ans.state": {
    "step": {
     "aux": {
@@ -2755,6 +2773,24 @@
      "op": "pv.compose"
     },
     "rule": "pv.compose"
+   }
+  },
+  "aux:by_ones_digit:n": {
+   "step": {
+    "aux": {
+     "key": "by_ones_digit:n",
+     "op": "pv.split"
+    },
+    "rule": "pv.split"
+   }
+  },
+  "aux:by_ones_digit:ones": {
+   "step": {
+    "aux": {
+     "key": "by_ones_digit:ones",
+     "op": "test.ends_0_or_5"
+    },
+    "rule": "test.ends_0_or_5"
    }
   },
   "aux:card.decide_binds": {
@@ -2815,6 +2851,20 @@
      "op": "cmp.digits"
     },
     "rule": "cmp.digits"
+   }
+  },
+  "aux:cnt.decide_keep": {
+   "step": {
+    "aux": {
+     "op": "cnt.decide_keep"
+    },
+    "feature": "the number is above the lower bound and below the upper one",
+    "kind": "decision",
+    "options": [
+     "keep it",
+     "try another"
+    ],
+    "rule": "cnt.decide_keep"
    }
   },
   "aux:cnt.items": {
@@ -3159,6 +3209,14 @@
     "rule": "fac.one"
    }
   },
+  "aux:fac.recall_pair": {
+   "step": {
+    "aux": {
+     "op": "fac.recall_pair"
+    },
+    "rule": "fac.recall_pair"
+   }
+  },
   "aux:factor_pairs:K": {
    "step": {
     "aux": {
@@ -3246,6 +3304,96 @@
     "rule": "cmp.digits"
    }
   },
+  "aux:frac_compare:a_d,a_n": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_d,a_n",
+     "op": "sub.fact"
+    },
+    "rule": "sub.fact"
+   }
+  },
+  "aux:frac_compare:a_d,a_n,c_d,c_n": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_d,a_n,c_d,c_n",
+     "op": "frac.via_numerators"
+    },
+    "rule": "frac.via_numerators"
+   }
+  },
+  "aux:frac_compare:a_d,a_n0": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_d,a_n0",
+     "op": "mul.fact"
+    },
+    "rule": "mul.fact"
+   }
+  },
+  "aux:frac_compare:a_d,c_d,g1,g2": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_d,c_d,g1,g2",
+     "op": "frac.via_numerators"
+    },
+    "rule": "frac.via_numerators"
+   }
+  },
+  "aux:frac_compare:a_d,c_n": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_d,c_n",
+     "op": "mul.fact"
+    },
+    "rule": "mul.fact"
+   }
+  },
+  "aux:frac_compare:a_d,k": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_d,k",
+     "op": "mul.fact"
+    },
+    "rule": "mul.fact"
+   }
+  },
+  "aux:frac_compare:a_n,c_n": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_n,c_n",
+     "op": "mul.fact"
+    },
+    "rule": "mul.fact"
+   }
+  },
+  "aux:frac_compare:a_n,k": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:a_n,k",
+     "op": "mul.fact"
+    },
+    "rule": "mul.fact"
+   }
+  },
+  "aux:frac_compare:big,small": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:big,small",
+     "op": "div.fact"
+    },
+    "rule": "div.fact"
+   }
+  },
+  "aux:frac_compare:r1,r2": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:r1,r2",
+     "op": "frac.via_benchmark"
+    },
+    "rule": "frac.via_benchmark"
+   }
+  },
   "aux:geo.rect_sides": {
    "step": {
     "aux": {
@@ -3295,6 +3443,33 @@
     "rule": "ins.decide_here"
    }
   },
+  "aux:line_up:*out[i + 1:],*why[x.ref],x": {
+   "step": {
+    "aux": {
+     "key": "line_up:*out[i + 1:],*why[x.ref],x",
+     "op": "ord.next"
+    },
+    "rule": "ord.next"
+   }
+  },
+  "aux:line_up:cnt": {
+   "step": {
+    "aux": {
+     "key": "line_up:cnt",
+     "op": "ord.by_places"
+    },
+    "rule": "ord.by_places"
+   }
+  },
+  "aux:line_up:groups[key]": {
+   "step": {
+    "aux": {
+     "key": "line_up:groups[key]",
+     "op": "ord.by_digit"
+    },
+    "rule": "ord.by_digit"
+   }
+  },
   "aux:logic.and": {
    "step": {
     "aux": {
@@ -3318,6 +3493,101 @@
      "op": "sub.fact"
     },
     "rule": "pv.split"
+   }
+  },
+  "aux:mix.decide_keep": {
+   "step": {
+    "aux": {
+     "op": "mix.decide_keep"
+    },
+    "feature": "the parts make at least one whole",
+    "kind": "decision",
+    "options": [
+     "make a whole",
+     "keep the fraction"
+    ],
+    "rule": "mix.decide_keep"
+   }
+  },
+  "aux:mixed_add:d,n": {
+   "step": {
+    "aux": {
+     "key": "mixed_add:d,n",
+     "op": "sub.fact"
+    },
+    "rule": "sub.fact"
+   }
+  },
+  "aux:mixed_add:n1,n2": {
+   "step": {
+    "aux": {
+     "key": "mixed_add:n1,n2",
+     "op": "add.fact"
+    },
+    "rule": "add.fact"
+   }
+  },
+  "aux:mixed_add:w": {
+   "step": {
+    "aux": {
+     "key": "mixed_add:w",
+     "op": "cnt.next"
+    },
+    "rule": "cnt.next"
+   }
+  },
+  "aux:mixed_add:w1,w2": {
+   "step": {
+    "aux": {
+     "key": "mixed_add:w1,w2",
+     "op": "add.fact"
+    },
+    "rule": "add.fact"
+   }
+  },
+  "aux:mixed_sub:d": {
+   "step": {
+    "aux": {
+     "key": "mixed_sub:d",
+     "op": "frac.whole_as"
+    },
+    "rule": "frac.whole_as"
+   }
+  },
+  "aux:mixed_sub:n1,n2": {
+   "step": {
+    "aux": {
+     "key": "mixed_sub:n1,n2",
+     "op": "sub.fact"
+    },
+    "rule": "sub.fact"
+   }
+  },
+  "aux:mixed_sub:n1,one": {
+   "step": {
+    "aux": {
+     "key": "mixed_sub:n1,one",
+     "op": "add.fact"
+    },
+    "rule": "pv.combine"
+   }
+  },
+  "aux:mixed_sub:w1": {
+   "step": {
+    "aux": {
+     "key": "mixed_sub:w1",
+     "op": "cnt.prev"
+    },
+    "rule": "cnt.prev"
+   }
+  },
+  "aux:mixed_sub:w1,w2": {
+   "step": {
+    "aux": {
+     "key": "mixed_sub:w1,w2",
+     "op": "sub.fact"
+    },
+    "rule": "sub.fact"
    }
   },
   "aux:mul.fact": {
@@ -3387,6 +3657,14 @@
     "rule": "pv.half_unit"
    }
   },
+  "aux:pv.hundredths_as_tenths": {
+   "step": {
+    "aux": {
+     "op": "pv.hundredths_as_tenths"
+    },
+    "rule": "pv.hundredths_as_tenths"
+   }
+  },
   "aux:pv.place_of": {
    "step": {
     "aux": {
@@ -3401,6 +3679,14 @@
      "op": "pv.split"
     },
     "rule": "pv.split"
+   }
+  },
+  "aux:pv.tenths_as_hundredths": {
+   "step": {
+    "aux": {
+     "op": "pv.tenths_as_hundredths"
+    },
+    "rule": "pv.tenths_as_hundredths"
    }
   },
   "aux:pv.term": {
@@ -3481,6 +3767,14 @@
      "op": "rel.perimeter"
     },
     "rule": "rel.perimeter"
+   }
+  },
+  "aux:rel.same_count": {
+   "step": {
+    "aux": {
+     "op": "rel.same_count"
+    },
+    "rule": "rel.same_count"
    }
   },
   "aux:rel.share_equally": {
@@ -3579,6 +3873,66 @@
     "rule": "pv.split"
    }
   },
+  "aux:round_half:digits[i]": {
+   "step": {
+    "aux": {
+     "key": "round_half:digits[i]",
+     "op": "copy"
+    },
+    "rule": "copy"
+   }
+  },
+  "aux:round_half:half,low": {
+   "step": {
+    "aux": {
+     "key": "round_half:half,low",
+     "op": "add.fact"
+    },
+    "rule": "pv.combine"
+   }
+  },
+  "aux:round_half:low,unit": {
+   "step": {
+    "aux": {
+     "key": "round_half:low,unit",
+     "op": "add.fact"
+    },
+    "rule": "pv.split"
+   }
+  },
+  "aux:round_half:mid,n": {
+   "step": {
+    "aux": {
+     "key": "round_half:mid,n",
+     "op": "cmp.digits"
+    },
+    "rule": "pv.count_places"
+   }
+  },
+  "aux:round_half:n": {
+   "step": {
+    "aux": {
+     "key": "round_half:n",
+     "op": "pv.split"
+    },
+    "rule": "pv.split"
+   }
+  },
+  "aux:round_half:rel": {
+   "step": {
+    "aux": {
+     "key": "round_half:rel",
+     "op": "rnd.decide_down_half"
+    },
+    "feature": "the number is at or past the halfway number",
+    "kind": "decision",
+    "options": [
+     "round up",
+     "round down"
+    ],
+    "rule": "rnd.decide_down_half"
+   }
+  },
   "aux:sub.fact": {
    "step": {
     "aux": {
@@ -3591,6 +3945,15 @@
      "no regroup"
     ],
     "rule": "sub.decide_no_regroup"
+   }
+  },
+  "aux:sub_many:k,x": {
+   "step": {
+    "aux": {
+     "key": "sub_many:k,x",
+     "op": "sub.fact"
+    },
+    "rule": "sub.fact"
    }
   },
   "aux:test.divides": {
@@ -3615,6 +3978,14 @@
      "op": "test.relation"
     },
     "rule": "test.relation"
+   }
+  },
+  "aux:test.zero": {
+   "step": {
+    "aux": {
+     "op": "test.zero"
+    },
+    "rule": "test.zero"
    }
   },
   "aux:to_improper:a,n": {
@@ -3747,6 +4118,22 @@
   "cmp.digits": {
    "step": {
     "rule": "cmp.digits"
+   }
+  },
+  "cnt.choose": {
+   "step": {
+    "rule": "cnt.choose"
+   }
+  },
+  "cnt.decide_keep": {
+   "step": {
+    "feature": "the number is above the lower bound and below the upper one",
+    "kind": "decision",
+    "options": [
+     "keep it",
+     "try another"
+    ],
+    "rule": "cnt.decide_keep"
    }
   },
   "cnt.intervals": {
@@ -3903,6 +4290,16 @@
     "rule": "fac.one"
    }
   },
+  "fac.pick_side": {
+   "step": {
+    "rule": "fac.pick_side"
+   }
+  },
+  "fac.recall_pair": {
+   "step": {
+    "rule": "fac.recall_pair"
+   }
+  },
   "frac.as_whole": {
    "step": {
     "rule": "frac.as_whole"
@@ -3911,6 +4308,29 @@
   "frac.cmp_like": {
    "step": {
     "rule": "frac.cmp_like"
+   }
+  },
+  "frac.decide_num_same": {
+   "step": {
+    "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+    "kind": "decision",
+    "options": [
+     "already the same",
+     "scale one fraction",
+     "use the product of the numerators"
+    ],
+    "rule": "frac.decide_num_same"
+   }
+  },
+  "frac.decide_num_scale_first": {
+   "step": {
+    "feature": "the first fraction has fewer parts",
+    "kind": "decision",
+    "options": [
+     "scale the first",
+     "scale the second"
+    ],
+    "rule": "frac.decide_num_scale_first"
    }
   },
   "frac.decide_same": {
@@ -3941,9 +4361,29 @@
     "rule": "frac.of_parts"
    }
   },
+  "frac.via_benchmark": {
+   "step": {
+    "rule": "frac.via_benchmark"
+   }
+  },
+  "frac.via_gap": {
+   "step": {
+    "rule": "frac.via_gap"
+   }
+  },
+  "frac.via_numerators": {
+   "step": {
+    "rule": "frac.via_numerators"
+   }
+  },
   "frac.whole_as": {
    "step": {
     "rule": "frac.whole_as"
+   }
+  },
+  "geo.is_square": {
+   "step": {
+    "rule": "geo.is_square"
    }
   },
   "geo.name_figure": {
@@ -3998,9 +4438,25 @@
     "rule": "mix.decide_keep"
    }
   },
+  "mix.decide_no_trade": {
+   "step": {
+    "feature": "the first fraction's parts are fewer than the second's",
+    "kind": "decision",
+    "options": [
+     "trade a whole",
+     "subtract as is"
+    ],
+    "rule": "mix.decide_no_trade"
+   }
+  },
   "mix.decide_wholes_differ": {
    "step": {
     "rule": "mix.decide_wholes_differ"
+   }
+  },
+  "mul.double": {
+   "step": {
+    "rule": "mul.double"
    }
   },
   "mul.fact": {
@@ -4031,6 +4487,32 @@
   "name.thousand": {
    "step": {
     "rule": "name.thousand"
+   }
+  },
+  "ord.by_digit": {
+   "step": {
+    "rule": "ord.by_digit"
+   }
+  },
+  "ord.by_places": {
+   "step": {
+    "rule": "ord.by_places"
+   }
+  },
+  "ord.decide_next_place": {
+   "step": {
+    "feature": "some numbers are still tied",
+    "kind": "decision",
+    "options": [
+     "settled",
+     "compare the next place"
+    ],
+    "rule": "ord.decide_next_place"
+   }
+  },
+  "ord.next": {
+   "step": {
+    "rule": "ord.next"
    }
   },
   "ord.place": {
@@ -4089,6 +4571,11 @@
     "rule": "pv.half_unit"
    }
   },
+  "pv.hundredths_as_tenths": {
+   "step": {
+    "rule": "pv.hundredths_as_tenths"
+   }
+  },
   "pv.ones": {
    "step": {
     "rule": "pv.ones"
@@ -4117,6 +4604,11 @@
   "pv.tens_count": {
    "step": {
     "rule": "pv.tens_count"
+   }
+  },
+  "pv.tenths_as_hundredths": {
+   "step": {
+    "rule": "pv.tenths_as_hundredths"
    }
   },
   "pv.term": {
@@ -4209,6 +4701,11 @@
     "rule": "rel.perimeter"
    }
   },
+  "rel.same_count": {
+   "step": {
+    "rule": "rel.same_count"
+   }
+  },
   "rel.share_equally": {
    "step": {
     "rule": "rel.share_equally"
@@ -4261,6 +4758,17 @@
     "rule": "rnd.decide_down"
    }
   },
+  "rnd.decide_down_half": {
+   "step": {
+    "feature": "the number is at or past the halfway number",
+    "kind": "decision",
+    "options": [
+     "round up",
+     "round down"
+    ],
+    "rule": "rnd.decide_down_half"
+   }
+  },
   "sub.decide_lend_here": {
    "step": {
     "feature": "the next place holds 0",
@@ -4298,9 +4806,19 @@
     "rule": "test.divides"
    }
   },
+  "test.ends_0_or_5": {
+   "step": {
+    "rule": "test.ends_0_or_5"
+   }
+  },
   "test.equal": {
    "step": {
     "rule": "test.equal"
+   }
+  },
+  "test.even": {
+   "step": {
+    "rule": "test.even"
    }
   },
   "test.relation": {

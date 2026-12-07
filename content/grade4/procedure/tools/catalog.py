@@ -549,8 +549,8 @@ class FracCompareTest:
 
 
 # the relation between two fractions. A source asking for a method ("by comparing each with 1/2") decides
-# nothing (P, "Sources are evidence"): the item judges the end state, so every method is written and the skill
-# bag keeps the one the problems need (procedure/dag.py choose_methods, note 144)
+# nothing (P, "Sources are evidence"): the item judges the end state, so every method is written, and each is a
+# skill (P "Which skills are included")
 @family("frac_compare_half", ["a_n", "a_d", "c_n", "c_d"], "the relation between two fractions", "frac_relation")
 class FracCompareHalf:
     def solve(t):

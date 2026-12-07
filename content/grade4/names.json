@@ -143,7 +143,9 @@
   "ans.state": "write the answer",
   "frac.decide_num_scale_first": "which fraction to scale",
   "mul.zero": "times 0",
-  "div.zero": "0 shared out"
+  "div.zero": "0 shared out",
+  "pv.hundredths_as_tenths": "hundredths as tenths",
+  "pv.tenths_as_hundredths": "tenths as hundredths"
  },
  "methods": {
   "columns": {
@@ -254,7 +256,17 @@
   "frac_compare": {
    "title": "comparing fractions",
    "choices": {
-    "D,n1,n2": "the two numerators over the common denominator"
+    "D,n1,n2": "the two numerators over the common denominator",
+    "a_d,a_n": "the parts in a whole and a fraction's parts, for what it is short of a whole",
+    "a_d,a_n,c_d,c_n": "the two fractions, to compare by the sizes of their parts",
+    "a_d,a_n0": "the second fraction's denominator and the first fraction's numerator",
+    "a_d,c_d,g1,g2": "what each fraction is short of a whole and the sizes of their parts",
+    "a_d,c_n": "the first fraction's denominator and the second fraction's numerator",
+    "a_d,k": "a denominator and the scale",
+    "a_n,c_n": "the two numerators",
+    "a_n,k": "a numerator and the scale",
+    "big,small": "the larger numerator and the smaller one",
+    "r1,r2": "where each fraction falls against one half or one whole"
    }
   },
   "insert_all": {
@@ -263,6 +275,64 @@
     "placed[i - 1],x": "the new number and the one just below its spot",
     "*placed,*seen,x": "the new number, the row so far and the comparisons that place it",
     "rel": "the last comparison"
+   }
+  },
+  "against_half": {
+   "title": "placing a fraction against one half",
+   "choices": {
+    "n": "the fraction's parts, to double",
+    "d,dbl": "the doubled parts and the parts in a whole"
+   }
+  },
+  "by_ones_digit": {
+   "title": "testing divisibility by the ones digit",
+   "choices": {
+    "n": "the number, written in the chart",
+    "ones": "the ones digit"
+   }
+  },
+  "line_up": {
+   "title": "ordering numbers by lining them up",
+   "choices": {
+    "cnt": "how many places each number has",
+    "groups[key]": "one place's digits of the numbers still tied",
+    "*out[i + 1:],*why[x.ref],x": "the number, those still left, and the orderings that place it"
+   }
+  },
+  "mixed_add": {
+   "title": "adding mixed numbers",
+   "choices": {
+    "w1,w2": "the two wholes",
+    "n1,n2": "the two fractions' parts",
+    "d,n": "the parts added and the parts in a whole",
+    "w": "the wholes, which get one more"
+   }
+  },
+  "mixed_sub": {
+   "title": "subtracting mixed numbers",
+   "choices": {
+    "n1,n2": "the two fractions' parts",
+    "w1": "the first number's wholes, to trade one",
+    "d": "the size of the parts, for the whole traded",
+    "n1,one": "the first number's parts and the traded whole's parts",
+    "w1,w2": "the two wholes"
+   }
+  },
+  "round_half": {
+   "title": "rounding by the halfway number",
+   "choices": {
+    "n": "the number to round",
+    "digits[i]": "a digit at or left of the rounding place, which stays",
+    "half,low": "the multiple below and half the unit",
+    "low,unit": "the multiple below and one more unit",
+    "mid,n": "the number and the halfway number",
+    "rel": "how the number stands against the halfway number"
+   }
+  },
+  "sub_many": {
+   "title": "subtracting several numbers in turn",
+   "choices": {
+    "k,x": "what is left so far and the next number"
    }
   }
  },

@@ -1,6 +1,6 @@
 # 144. A problem with several methods
 
-**Status:** replaced (2026-12-07). Its answer, keeping only the methods that solve every sampled problem with the fewest units, is replaced by P "Which skills are included": every method the subject's material teaches is a skill. `procedure/dag.py` (`choose_methods`) still implements the old answer and is to be changed.
+**Status:** replaced (2026-12-07). Its answer, keeping only the methods that solve every sampled problem with the fewest units, is replaced by P "Which skills are included": every method the subject's material teaches is a skill. `procedure/dag.py` no longer implements it (`choose_methods` removed 2026-12-07).
 
 **The question.** Some sampled problems can be solved by more than one method: two fractions
 compared over a common denominator, over a common numerator, or against one half; whole numbers
