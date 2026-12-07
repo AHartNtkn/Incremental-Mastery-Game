@@ -1,30 +1,10 @@
 # Theory notes: index
 
-Every note in this folder, what it governs, and where it stands. Keep this
-current: a new note gets a row in the commit that adds it, and a row's
-status changes in the commit that changes it.
+**What this index is.** This file lists every research note in docs/theory: what it's about, what it governs, and where it stands. A note's row is added or changed in the same commit as the note.
 
-**Status**
+**Where a note stands.** A note is open (a question not yet answered), answered (worked out, but not yet in accepted text or the code), applied (built into the code), or reference (background for other notes). An answer becomes binding only through a paragraph the project lead has accepted.
 
-- **Open:** a question with no answer yet. Do not settle it by invention
-  (see [`CLAUDE.md`](../../CLAUDE.md), "How to settle an open question").
-- **Answered:** a resolution exists. Rules taken from it are binding only
-  where they were carried into note 15 §7, `procedure/` or
-  [`decisions.md`](../decisions.md); the "Carried into" column says where.
-- **Applied:** answered and built into the code or the checks.
-- **Reference:** a formulation or summary. Read it for context.
-
-Every note here is kept current: a note found wrong is rewritten, and one
-whose question is withdrawn is deleted (git keeps the history). The open
-problems we sent to outside researchers and their responses are in
-[`archive/`](archive/), indexed at the end: references the notes and
-procedure cite, never documentation themselves. [`../design.md`](../design.md)
-governs every note; where a note contradicts its Part A, the note is wrong.
-
-The rulebook for building skill DAGs, once note 15 §7, is now
-[**procedure P**](../../procedure/P.md) (same numbering, §7.1 to §7.18;
-decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
-resolves conflicts between its earlier and later sections.
+**Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
 Next free number: **160**.
 
