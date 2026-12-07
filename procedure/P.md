@@ -57,6 +57,13 @@
 
 **Step 4: connect the skills.** Skill A comes before skill B when every use of B in the solutions involves A. That means following a use of B back through the steps it builds on, as far as what the problem gives, always passes through A. Only then is an edge drawn from A to B, and only once every collected problem has been solved, since an unsolved one could show B used without A. Nothing else adds an edge. If a use of B can't actually be carried out without A, but its solution shows no A step, that solution is missing a step, and the fix is to add that step, not the edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
 
+**Step 5: build each skill's component.** Each skill gets a component in the shared library: the piece on the screen that the player drags to carry out the skill. The component follows these rules:
+
+1. A move does exactly what the skill's rule does to whatever it's given. A wrong move isn't blocked; it shows its own wrong result.
+2. Nothing gives the answer away before the player moves. There are no drop targets that only accept the right piece, no colouring by correctness, no previews of results, and no layout or order chosen by the answer.
+3. Anything the player must work out, such as which piece goes where, starts out not worked out.
+4. If several designs follow these rules, use the one that guessing beats least often.
+
 ## 7. Identifying the skills, and their grain
 
 ### 7.9 Rules from the first trial run
@@ -670,62 +677,6 @@ This is P's *Translate* step: it runs after *Anchor* and before gates are
 selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 (§1–§7 of the resolution) hold the proofs and the exact tests.
 
-6. **Instrument conventions are published before candidates.** Declare the
-   carriers, base readers, one-drag templates (pick, drops, snap and
-   rounding, displayed effects), field templates (language, editor, parse),
-   canvas bounds, option vocabulary, error model, the able and blind
-   response laws, and any bounds ε, N, d. These contain no list of types to
-   be typed. The default laws: the able responder always gives a legal
-   correct response; the blind responder is uniform on distinct semantic
-   responses, one physical target per response (§3).
-7. **A candidate commit for a step passes four checks** (§3 tests 1–4):
-   (a) the picked and dropped carriers (or the field's bound objects) decode
-   to the step's input occurrences, and every free reader is sound:
-   O(z) = O(z′) implies v(z) = v(z′) on all legal configurations; (b) the
-   table of the player's alternatives implements exactly the registered
-   production at its key, both directions, and wrong acts set the product
-   they express; (c) everything the interface shows at initialization, on
-   hover, while snapping, on commit and on return has a declared origin in
-   public givens, literal readers, certified transports or floor effects:
-   no guard leaving only the correct target, no colouring by correctness,
-   no preview of a unit's product before commit; (d) one parametrized
-   template per step type, used in every occurrence (practice, gates,
-   holes), never switched by family.
-10. **Initial layout.** Place the public givens and the goal on available
-    sites, reserve empty places for products, carry the same object
-    forward (or through an audited transport). Every initially filled role
-    has a source-given origin; given relations survive where a method uses
-    them; a relation the player must establish (a role assignment, an
-    order, a configuration) starts unestablished. Check every reachable
-    display, preview and menu against the cues permitted at that stage,
-    including how the generator chooses layout, option order and geometry
-    across parameters (a layout chosen by the hidden answer leaks it). Keep
-    only layouts with an unsupplied replay of every promised method and
-    two-sided route matching. Arrangement is competence iff the registered
-    act requires establishing the relation; otherwise it is a declared
-    transport. "Some wrong arrangement is rejected" is not a valid test
-    (§4).
-    *Applied by [note 79](../docs/theory/79-column-digits-and-slips.md)
-    (adopted 2026-11-26): where a trace writes numbers into a chart
-    (`pv.split`) and reads the answer off it (`pv.compose`), each
-    product with a computed place goes in a chart cell whose row and
-    count per column are maxima over the certified Θ, drawn from the
-    start; types whose every occurrence has a cell take one shared tray
-    (tile-to-cell, decoded by the cell); an answer cell waiting on a
-    carry decision takes the gesture of the committed outcome. In a
-    test, acts after any wrong commit stay available, unscored when
-    their inputs are out of bounds and graded on their actual inputs
-    otherwise (resolution of problem 38 §3).*
-11. **One template per step type, chosen once** (amended 2026-12-01,
-    decision 2026-12-01 "Process has to earn its place"). Families sharing a step type share its template (rule 7d).
-    Choose a drag template (rule 8) that passes rules 1–7, 9 and 10 and the
-    containment rules; if two pass, take the one a guess beats least often
-    (the largest least 1 − a/m over its commits), then the build with the
-    fewest distinct carriers. No joint lexicographic
-    selection, evidence ranking or canonical tie-break is required; those
-    (and the note 86 restriction on changing a template that looks wrong)
-    are withdrawn. A template that looks wrong when rendered is changed:
-    "would you be proud of this?" (the project lead, 2026-11-26) is the test.
 **Enforced in code.** `procedure/check.py --stage translate` checks the
 record of rule 14 (published conventions, declared media, one mode and
 template per step type). In `interfaces/src/engine/`: G14 guess rate
