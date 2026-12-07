@@ -43,18 +43,13 @@ way to model the concept of skill overlap" (11-23 21:19); "The
 mathematical research has settled the design. I don't believe what math
 academy does is actually the correct thing" (11-24 19:44).
 
-**K3. The scheduler maximises how many skills the player can recall in
-the long run, every skill counting the same; among plans equal there, the
-one that holds the most knowledge along the way.** *Agreed* (note 46).
-"Yes, I think that's right" (12-06 23:21). **Reopened 12-07, pending his
-answer.** It was put to him while the plan had a daily study budget, and
-we did not show what it does without one: with the player's time costing
-nothing, the most recall in the long run comes from reviewing every skill
-every day (one skill, computed: daily review is optimal at every
-stability; note 152 §2), and the budget is gone since 12-07 02:26 (I12).
-The alternative not shown either: a review comes due when the skill's
-recall would fall to a target such as FSRS's 90%, which prices the
-player's time instead of maximising recall.
+**K3. A skill's review comes due when its recall would fall to 90%, and
+the player decides how many due reviews to do.** *Agreed* (12-07 02:30,
+on a card: "When recall would drop to 90%", FSRS's published default
+desired retention; with the budget gone since 02:26 the earlier goal,
+maximise long-run recall, made every skill due every day). Lessons are
+ordered by what they add to that; a player who does fewer reviews than are
+due bears the cost (I12).
 
 **K4. Nothing a deeper principle determines gets a decision of its own.**
 How sure a lesson must be before it passes, and how often a player without

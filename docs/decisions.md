@@ -2379,3 +2379,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: what the schedule asks for does not depend on the player's daily minutes. A player who does less than it asks bears the cost; nothing in the scheduler compensates. The budget-dependent machinery (the day budget from recent study minutes, the hold/rotation/outside regimes, the basket rule's relative value of note 75 and the rotation gain certificate) goes once the replacement below is in. Ask 152 is held: its Q3–Q4 are moot.
 - Open: with no budget, the current objective (long-run recall, time free) makes every skill due every day (note 152 §2: daily review is optimal for one skill). The rule for when a review is due needs a price on the player's time; put to the project lead as a goal (FSRS's desired retention), since it is a published number (constraint K5).
 - Supersedes: the daily budget as an input to the plan (`TUNING.standardDayMin`, the mean of recent study minutes).
+
+## 2026-12-07: A review comes due when recall would fall to 90%
+
+- Who: the project lead, 12-07 02:30 UTC, on a card ("When recall would drop to 90%").
+- What: constraint K3 is replaced. A unit is due on a day when its recall at that day's end would be below 0.9 (FSRS-6's published default desired retention, so a unit's interval is about its stability); the day's reviews cover every due unit, every ready lesson is offered, and nothing depends on the player's minutes. The budget, the hold/rotation/outside regimes, the rollout planner and its candidates scored against a budget, note 75's relative value and the rotation certificate go.
+- Why: with no budget (decision "The schedule does not plan around how long a player studies"), maximising long-run recall made every skill due every day; he chose the retention target instead. K3 had been agreed without that consequence shown, so constraints now go to him with their consequences and alternatives (constraints.md).
+- Supersedes: K3 as agreed 12-06 23:21 (note 46's objective as the scheduler's goal); decision 2026-12-07 "The schedule does not plan around..." "Open" line.

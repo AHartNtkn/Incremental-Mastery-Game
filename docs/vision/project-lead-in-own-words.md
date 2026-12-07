@@ -134,6 +134,14 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 02:30 UTC**, this thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVDde4G4KYerVsJrkREUJYCT`). *Answering (ours):* our decision card "With minutes out of the plan, what makes a skill's review come due?", whose recommended option restated his 12-06 23:21 agreement to maximise long-run recall.
+
+> That's retarded. You wrote that goal and asked me if it sounded right. What did I say?
+
+**2026-12-07 02:30 UTC**, the same card, option chosen: "When recall would drop to 90%" ("Use FSRS's published default target: each skill's review bar fills after about its stability in days, and the player does as many due reviews as they want.").
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**
