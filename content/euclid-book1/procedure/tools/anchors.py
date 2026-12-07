@@ -518,7 +518,7 @@ def main():
         # fewest other skills: what lies between the choice and what it is for differs from one occurrence to
         # the next, and the skill comes after only what doing it always involves (P, locked: "A comes before
         # B when doing B always involves doing A").
-        built, first, best, always = None, None, None, None
+        built, first, best, always = None, None, None, None  # always: a choice posed from several uses
         for k, o in cands:
             try:
                 built = build(bank, atom, t, o, k)
@@ -529,7 +529,7 @@ def main():
                 if not (t.startswith("aux:") or t == "suppose"):
                     break
                 types = set(construct.step_types(built[0]["traces"][0]["steps"], P))
-                always = types if always is None else always & types
+                always = True
                 if best is None or len(types) < best[0]:
                     best = (len(types), built)
         else:
@@ -537,11 +537,15 @@ def main():
         if built is None:
             return None
         if always is not None and built is (best and best[1]):
-            # The skill comes after only what every use of it involves (P, locked). The slice posed carries the
-            # skills of its own purpose; those no other use shares are this problem's own prerequisites beyond
-            # the skill's (design A5: a problem may need more than its skill, posed once the player has them),
-            # never edges.
-            beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - always)
+            # The skill comes after only what every use of it involves (P, locked). Its rule's argument is the
+            # step it serves (note 151 §4 (b)), which ranges over the subject, not over the bank: what one use
+            # involves beyond the operation itself varies with that step, and an intersection over the bank's
+            # few uses would be co-occurrence (§7.15 item 9). So every use involves the operation (where it is
+            # not base) and nothing else; the rest of the posed slice is this problem's own prerequisites
+            # beyond the skill's (design A5: posed once the player has them), never edges. A supposition is
+            # closed by whatever contradiction its argument reaches, so it fixes nothing beyond itself.
+            own = {t} | ({t[4:]} if t.startswith("aux:") else set())
+            beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - own)
             if beyond:
                 built[0]["beyond"] = beyond
         fams.append(built[1])
@@ -563,6 +567,9 @@ def main():
             written.append(q)
     for q in written:
         (PROC / "bank" / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
+    # write() runs each time the order tries an atom; the family of each written anchor is kept once
+    kept = {q["family"] for q in written}
+    fams = list({f["id"]: f for f in fams if f["id"] in kept}.values())
     (PROC / "anchor_families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")

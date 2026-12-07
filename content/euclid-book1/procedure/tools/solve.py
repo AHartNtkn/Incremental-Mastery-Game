@@ -24,13 +24,15 @@ of four kinds, and each is on the trace:
   candidates: a recognition, stored as a `decision` step with its options
   and the deciding feature (`rec.*` productions), and the trace's `case`.
 - Which method. Where an item admits several methods, each has its own
-  trace, and every one begins (or, where they part later, parts) with the
-  same `plan` decision whose options are the methods (note 54 C4).
+  trace. A `plan` decision whose options are the methods is written and
+  then dropped where every option is a method stored here, since no option
+  is wrong there (note 140); a plan with an option outside them stays.
 - Where to construct, and what for. Every join, production, circle and
   point taken is made for a later step; tools/purposes.py (run as each
   problem is written) finds the first proposition, taught construction or
   lemma its objects reach, stores it as the step's `aux` and says it in the
-  step's reason: the unit aux:<construction>:<rule> (note 147 §4).
+  step's reason; the unit is aux:<operation> (note 151 §4), what it is for
+  going into the reason and the anchor, not the key.
 - Which of equivalent witnesses (which letter to give a point, which of two
   marked meetings to name first): a free pick, with no decision.
 """

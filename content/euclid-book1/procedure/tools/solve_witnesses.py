@@ -760,6 +760,9 @@ def parallels_cut_equal_segments(params):
     R = dict(zip("ABCDEFGH", refs))
     s1 = t.step("I.37", [t.g("h1"), A, B, C, D], "the triangles ABC and ABD are on the same base AB and between the same parallels AB and CD: they are equal")
     s2 = t.step("I.37", [t.g("h2"), A, B, E, G, H], "the triangles ABE and ABG are on the same base AB and between the same parallels AB and EH: they are equal")
+    for x_, y_ in (("B", "E"), ("E", "F"), ("B", "G"), ("G", "H")):
+        if not t.drawn(x_, y_):
+            t.step("g.join", [R[x_], R[y_]], f"join {x_}{y_}")
     a = t.step("fig.area_split_tri", [B, A, C, E], "E is on AC: the triangle BAC is made up of BAE and BEC")
     b = t.step("fig.area_split_tri", [E, B, C, F], "F is on BC: the triangle EBC is made up of EBF and EFC")
     a = t.step("ax.subst", [a, b], "put EBF and EFC for EBC", out=tri("B", "E", "C"))
@@ -791,6 +794,9 @@ def parallels_cut_equal_segments(params):
             K = sub.tool("c.I3.on", [Rs[b1], Rs[b0], Rs[s0], Rs[s1_], sup], "K",
                          f"{b0}{b1} is the greater: from {b0}{b1} cut off {b0}K equal to {s0}{s1_}")
             eK = pick(K, eq([seg(b0, "K")], [seg(s0, s1_)]))
+            for x_ in ("B", apex_big, apex_small):
+                if not sub.drawn(x_, "K") and x_ != apex_small:
+                    sub.step("g.join", [Rs[x_], K], f"join {x_}K")
             e1 = sub.step("I.38", [eK, parL, Rs[b0], K, Rs[s0], Rs[s1_], Rs[apex_big], Rs[apex_small]],
                           f"{b0}K equals {s0}{s1_}, on one straight line, and {apex_big}, {apex_small} are on the parallel to it: "
                           f"the triangles {b0}K{apex_big} and {s0}{s1_}{apex_small} are equal")

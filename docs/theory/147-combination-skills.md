@@ -148,14 +148,17 @@ ones, so `construct.anchor_order` places it once they are placed. `dag.py` takes
 the gate of its atom (P §7.3 step 4): the item its edges are read from, never a problem posed to a
 player (design A5).
 
-**Edges.** Since the key no longer names what the choice is for (note 151 §4), one skill's uses serve
-different steps, and it comes after only what every use involves (P, locked): the skills common to the
-slices of all its clean occurrences, its own rule among them where that is not base. What the posed
-slice holds beyond them (the step it is for, readings only that use makes) is that problem's own
-prerequisite set, posed once the player has it (design A5), never an edge: `tools/anchors.py` records it
-on the written anchor as `beyond`, and `dag.py` leaves it out of the node's edges and counts it as held
-when it checks the gate is doable. Choosing where to join two points thus has no prerequisite, and its
-lesson opens once the player holds a step one of its problems serves.
+**Edges.** Since the key no longer names what the choice is for (note 151 §4), the rule's argument
+is the step it serves, which ranges over the subject, not over the bank. So every use involves the
+operation itself (an edge where it is not base) and nothing else is fixed: what one use holds beyond
+it varies with the step it serves, and reading an intersection off the bank's few uses would be
+co-occurrence in a finite bank (§7.15 item 9; C3). What the posed slice holds beyond the operation
+(the step it is for, readings only that use makes) is that problem's own prerequisite set, posed once
+the player has it (design A5), never an edge: `tools/anchors.py` records it on the written anchor as
+`beyond`, and `dag.py` leaves it out of the node's edges and counts it as held when it checks the gate
+is doable. A supposition is closed by whatever contradiction its argument reaches, so it fixes nothing
+beyond itself. Choosing where to join two points thus has no prerequisite, and its lesson opens once
+the player holds a step one of its problems serves.
 
 **Guessing.** Any pair of points can be joined, and any line produced, so the options are far more than
 twenty. Random play is held well within 0.05 (note 136), and the problem side measures this on each

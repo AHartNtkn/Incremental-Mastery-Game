@@ -19,11 +19,11 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    keyed `aux:<step>`: one rule, whose argument is the step it is for, makes every such choice (note 151
    §4), so what it is for goes into the reason, the anchor and the definition's list of targets, not the
    key. A join that only draws a taught construction's own line is not a choice. Each such skill is
-   posed by the occurrence whose slice holds the fewest other skills, and comes after only what every
-   use of it involves; the rest of that slice is the anchor's own prerequisites (`beyond`), not edges
-   (note 147 §4, Edges).
+   posed by the occurrence whose slice holds the fewest other skills, and comes after only its own
+   operation where that is not base; the rest of that slice is the anchor's own prerequisites
+   (`beyond`), not edges (note 147 §4, Edges).
 5. **Supposing the contrary is posed with its argument** (checker `suppose`), by the supposition
-   holding the fewest other skills; its edges are what every supposition involves, as in item 4.
+   holding the fewest other skills; it has no edges, as in item 4.
 
 6. **A step Euclid takes without proof is a production; a step he neither states nor takes is proved
    on the trace that needs it.** That rectangles contained by equal lines are equal is taken tacitly
@@ -34,5 +34,5 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    so every trace that needs them carries the proof (`tools/solve.py` `greater_square`, and
    `greater_line` by supposing the contrary).
 
-Open: completeness of the sample under note 134 is not established for the where-to-apply keys,
-which no screen yet reads.
+Open: picks the sample is known to hold that no trace has yet (note 134 C10, seven keys at the last
+count), and solvers that fail near their boxes' edges (`tools/sweep.py` over every family).
