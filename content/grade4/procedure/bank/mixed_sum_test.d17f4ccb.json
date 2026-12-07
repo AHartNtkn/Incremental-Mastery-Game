@@ -48,7 +48,8 @@
      "reason": "6/6 is 1 whole",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s3",
@@ -58,7 +59,8 @@
       "given:d"
      ],
      "result": 1,
-     "reason": "6/6 is 1 whole"
+     "reason": "6/6 is 1 whole",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -68,7 +70,10 @@
       "step:s3"
      ],
      "result": 2,
-     "reason": "add the first of the wholes and the second of the wholes: 1 + 1"
+     "reason": "add the first of the wholes and the second of the wholes: 1 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -78,7 +83,10 @@
       "given:nums#3"
      ],
      "result": 2,
-     "reason": "add the next of the parts: 1 + 1"
+     "reason": "add the next of the parts: 1 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -88,7 +96,10 @@
       "given:nums#4"
      ],
      "result": 3,
-     "reason": "add the next of the parts: 2 + 1"
+     "reason": "add the next of the parts: 2 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -98,7 +109,10 @@
       "given:nums#5"
      ],
      "result": 4,
-     "reason": "add the next of the parts: 3 + 1"
+     "reason": "add the next of the parts: 3 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -114,7 +128,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s9",
@@ -127,7 +144,8 @@
      "reason": "2 wholes and 2 wholes",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s10",
@@ -137,7 +155,8 @@
       "given:t_n"
      ],
      "result": true,
-     "reason": "4 parts over and 4 parts over"
+     "reason": "4 parts over and 4 parts over",
+     "aux": {}
     },
     {
      "id": "s11",
@@ -147,7 +166,8 @@
       "step:s10"
      ],
      "result": true,
-     "reason": "equal when both the wholes and the parts over match"
+     "reason": "equal when both the wholes and the parts over match",
+     "aux": {}
     }
    ]
   },
@@ -183,7 +203,10 @@
      "reason": "add the next of the parts: 6 + 6",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -193,7 +216,10 @@
       "given:nums#2"
      ],
      "result": 13,
-     "reason": "add the next of the parts: 12 + 1"
+     "reason": "add the next of the parts: 12 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -203,7 +229,10 @@
       "given:nums#3"
      ],
      "result": 14,
-     "reason": "add the next of the parts: 13 + 1"
+     "reason": "add the next of the parts: 13 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -213,7 +242,10 @@
       "given:nums#4"
      ],
      "result": 15,
-     "reason": "add the next of the parts: 14 + 1"
+     "reason": "add the next of the parts: 14 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -223,7 +255,10 @@
       "given:nums#5"
      ],
      "result": 16,
-     "reason": "add the next of the parts: 15 + 1"
+     "reason": "add the next of the parts: 15 + 1",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -245,7 +280,10 @@
       "step:s7#0"
      ],
      "result": 12,
-     "reason": "multiply the wholes by the parts in one whole: 2 × 6"
+     "reason": "multiply the wholes by the parts in one whole: 2 × 6",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s9",
@@ -255,7 +293,10 @@
       "given:t_n"
      ],
      "result": 16,
-     "reason": "add the parts in the wholes and the extra parts: 12 + 4"
+     "reason": "add the parts in the wholes and the extra parts: 12 + 4",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s10",
@@ -265,7 +306,8 @@
       "step:s9"
      ],
      "result": true,
-     "reason": "16 parts and 16 parts"
+     "reason": "16 parts and 16 parts",
+     "aux": {}
     }
    ]
   }

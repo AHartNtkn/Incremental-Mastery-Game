@@ -1,11 +1,11 @@
 {
  "id": "anchor-frac.decide_num_same",
  "family": "step:frac.decide_num_same",
- "numbers": "written (the inputs of W-equiv_test-gate step s1)",
+ "numbers": "written (the inputs of equiv_test.65c100b9 step s1)",
  "params": {},
  "givens": {
-  "in0": 7,
-  "in1": 14
+  "in0": 5,
+  "in1": 3
  },
  "traces": [
   {
@@ -19,8 +19,8 @@
       "given:in0",
       "given:in1"
      ],
-     "result": "scale one fraction",
-     "reason": "14 is a multiple of 7: scale the fraction with fewer parts",
+     "result": "use the product of the numerators",
+     "reason": "neither 5 nor 3 is a multiple of the other: use 5 × 3",
      "kind": "decision",
      "options": [
       "already the same",

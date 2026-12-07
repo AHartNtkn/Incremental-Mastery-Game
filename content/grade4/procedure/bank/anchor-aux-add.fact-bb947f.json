@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-add.fact-bb947f",
+ "family": "step:aux:add.fact",
+ "numbers": "written (the work of mixed_sum_test.7bdfda94 before step s7)",
+ "params": {
+  "inputs": [
+   "given:wholes",
+   "given:s4"
+  ]
+ },
+ "givens": {
+  "wholes": 1,
+  "nums": [
+   2,
+   3
+  ],
+  "d": 5,
+  "t_w": 2,
+  "t_n": 0,
+  "s1": "already the same",
+  "s2": 5,
+  "s3": "make a whole",
+  "s4": 1,
+  "s5": 5,
+  "s6": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:wholes",
+      "given:s4"
+     ],
+     "result": 2,
+     "reason": "add the whole given and the wholes the parts make: 1 + 1",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:add.fact"
+}

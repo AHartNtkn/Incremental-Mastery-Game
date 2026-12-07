@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-pv.compose-divide-p0-feaec1",
+ "family": "step:aux:pv.compose:divide:p0[]",
+ "numbers": "written (the work of div_1digit.aeb4182d before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#3",
+   "given:s1#2"
+  ]
+ },
+ "givens": {
+  "a": 5372,
+  "b": 6,
+  "s1": [
+   2,
+   7,
+   3,
+   5
+  ],
+  "s2": "zero in this place"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s1#3",
+      "given:s1#2"
+     ],
+     "result": 53,
+     "reason": "5 thousands left and 3 hundreds make 53 hundreds",
+     "aux": {
+      "key": "divide:p0[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:divide:p0[]"
+}

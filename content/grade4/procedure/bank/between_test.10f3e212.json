@@ -31,7 +31,10 @@
       "given:mid#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2"
+     "reason": "compare the wholes: 2 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s2",
@@ -46,7 +49,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s3",
@@ -66,7 +72,10 @@
      "feature": "the denominators are equal, or one is a multiple of the other",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s4",
@@ -79,7 +88,10 @@
      "reason": "multiply the first denominator by the second denominator: 4 × 3",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s5",
@@ -89,7 +101,10 @@
       "given:lo#1"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3"
+     "reason": "1 × 3 is 3",
+     "aux": {
+      "key": "common_scale:p0,p3"
+     }
     },
     {
      "id": "s6",
@@ -99,7 +114,10 @@
       "given:lo#2"
      ],
      "result": 8,
-     "reason": "multiply the second numerator by the first denominator: 2 × 4"
+     "reason": "multiply the second numerator by the first denominator: 2 × 4",
+     "aux": {
+      "key": "common_scale:p1,p2"
+     }
     },
     {
      "id": "s7",
@@ -111,7 +129,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "both in twelfths: compare how many, 3 and 8"
+     "reason": "both in twelfths: compare how many, 3 and 8",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s8",
@@ -120,7 +141,8 @@
       "step:s7"
      ],
      "result": true,
-     "reason": "is the lower number less than the middle one?"
+     "reason": "is the lower number less than the middle one?",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -130,7 +152,10 @@
       "given:hi#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 2 and 3"
+     "reason": "compare the wholes: 2 and 3",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s10",
@@ -145,7 +170,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s11",
@@ -157,7 +185,8 @@
      "reason": "is the middle number less than the upper one?",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s12",
@@ -167,7 +196,8 @@
       "step:s11"
      ],
      "result": true,
-     "reason": "between means both"
+     "reason": "between means both",
+     "aux": {}
     }
    ]
   },
@@ -183,7 +213,10 @@
       "given:mid#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2"
+     "reason": "compare the wholes: 2 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s2",
@@ -198,7 +231,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s3",
@@ -210,7 +246,10 @@
      "reason": "the first fraction against one half: double its 1 part, 1 × 2",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s4",
@@ -220,7 +259,10 @@
       "given:lo#2"
      ],
      "result": "<",
-     "reason": "2 against the 4 parts of the whole: the first fraction is less than one half"
+     "reason": "2 against the 4 parts of the whole: the first fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s5",
@@ -229,7 +271,10 @@
       "given:mid#1"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s6",
@@ -239,7 +284,10 @@
       "given:mid#2"
      ],
      "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
+     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s7",
@@ -249,7 +297,10 @@
       "step:s6"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s8",
@@ -258,7 +309,8 @@
       "step:s7"
      ],
      "result": true,
-     "reason": "is the lower number less than the middle one?"
+     "reason": "is the lower number less than the middle one?",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -268,7 +320,10 @@
       "given:hi#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 2 and 3"
+     "reason": "compare the wholes: 2 and 3",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s10",
@@ -283,7 +338,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s11",
@@ -295,7 +353,8 @@
      "reason": "is the middle number less than the upper one?",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s12",
@@ -305,7 +364,8 @@
       "step:s11"
      ],
      "result": true,
-     "reason": "between means both"
+     "reason": "between means both",
+     "aux": {}
     }
    ]
   }

@@ -1,35 +1,21 @@
 {
  "id": "anchor-rel.how_many_groups",
  "family": "step:rel.how_many_groups",
- "numbers": "written (the inputs of add_then_div.984e00d7 step s12)",
+ "numbers": "written (the inputs of equation_div.737cf918 step s1)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
+   "text": "Pens cost $4 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
    "asks": [
     {
      "situation": "how_many_groups",
      "q": [
-      33,
+      36,
       4
-     ],
-     "leftover": "drop"
-    }
-   ]
-  },
-  "in1": {
-   "text": "One box has 16 pins and another has 17 pins.",
-   "asks": [
-    {
-     "situation": "join",
-     "q": [
-      16,
-      17
      ]
     }
    ]
-  },
-  "in2": 33
+  }
  },
  "traces": [
   {
@@ -40,16 +26,14 @@
      "id": "s1",
      "rule": "rel.how_many_groups",
      "inputs": [
-      "given:in0",
-      "given:in1",
-      "given:in2"
+      "given:in0"
      ],
      "result": [
       "÷",
-      33,
+      36,
       4
      ],
-     "reason": "the clause reads: ÷ in groups of 33: 33 times the number of groups makes ÷, so that number is the missing factor"
+     "reason": "the clause reads: ÷ in groups of 36: 36 times the number of groups makes ÷, so that number is the missing factor"
     }
    ]
   }

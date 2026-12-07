@@ -32,7 +32,8 @@
       360,
       3
      ],
-     "reason": "1/3 of a full turn: the 360 degrees cut into 3 equal parts, so one part times 3 makes 360"
+     "reason": "1/3 of a full turn: the 360 degrees cut into 3 equal parts, so one part times 3 makes 360",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -45,7 +46,10 @@
       6,
       3
      ],
-     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s4",
@@ -61,7 +65,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -74,7 +81,10 @@
      "reason": "how many 3s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -84,7 +94,10 @@
       "step:s5"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3 hundreds used"
+     "reason": "1 × 3 is 3 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -94,7 +107,10 @@
       "step:s6"
      ],
      "result": 0,
-     "reason": "take the hundreds used from the hundreds there are: 3 − 3: nothing is left"
+     "reason": "take the hundreds used from the hundreds there are: 3 − 3: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -104,7 +120,10 @@
       "step:s3#1"
      ],
      "result": 6,
-     "reason": "nothing left over, so the tens are just the 6 tens"
+     "reason": "nothing left over, so the tens are just the 6 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -120,7 +139,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -133,7 +155,10 @@
      "reason": "how many 3s fit in 6 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -143,7 +168,10 @@
       "step:s2#2"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 tens used"
+     "reason": "2 × 3 = 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -153,7 +181,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left"
+     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -163,7 +194,10 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "nothing left over, so the ones are just the 0 ones"
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -173,7 +207,10 @@
       "step:s2#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient"
+     "reason": "so 0 in the ones of the quotient",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -184,7 +221,10 @@
       "step:s14"
      ],
      "result": 120,
-     "reason": "read the quotient: the groups from each place off the chart: 120"
+     "reason": "read the quotient: the groups from each place off the chart: 120",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s16",
@@ -198,7 +238,8 @@
       2,
       120
      ],
-     "reason": "2/3 of a turn is 2 of those parts of 120 degrees"
+     "reason": "2/3 of a turn is 2 of those parts of 120 degrees",
+     "aux": {}
     },
     {
      "id": "s17",
@@ -211,7 +252,10 @@
       2,
       1
      ],
-     "reason": "write the degrees in each, 120, in the place-value chart, one digit per place"
+     "reason": "write the degrees in each, 120, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p0"
+     }
     },
     {
      "id": "s18",
@@ -221,7 +265,10 @@
       "step:s17#2"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2"
+     "reason": "1 × 2 is 2",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s19",
@@ -230,7 +277,10 @@
       "step:s18"
      ],
      "result": 200,
-     "reason": "1 hundred × 2 = 2 hundreds, which is 200"
+     "reason": "1 hundred × 2 = 2 hundreds, which is 200",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s20",
@@ -240,7 +290,10 @@
       "step:s16#1"
      ],
      "result": 4,
-     "reason": "the tens digit of the degrees in each times the ones digit of the parts of the turn: 2 × 2 = 4"
+     "reason": "the tens digit of the degrees in each times the ones digit of the parts of the turn: 2 × 2 = 4",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s21",
@@ -249,7 +302,10 @@
       "step:s20"
      ],
      "result": 40,
-     "reason": "2 tens × 2 = 4 tens, which is 40"
+     "reason": "2 tens × 2 = 4 tens, which is 40",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s22",
@@ -259,7 +315,10 @@
       "step:s21"
      ],
      "result": 240,
-     "reason": "no two of them share a place: write each digit in its place, 240"
+     "reason": "no two of them share a place: write each digit in its place, 240",
+     "aux": {
+      "key": "add_many:p0"
+     }
     }
    ]
   }

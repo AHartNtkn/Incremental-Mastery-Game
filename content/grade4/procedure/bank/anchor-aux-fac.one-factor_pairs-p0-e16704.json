@@ -1,0 +1,51 @@
+{
+ "id": "anchor-aux-fac.one-factor_pairs-p0-e16704",
+ "family": "step:aux:fac.one:factor_pairs:p0",
+ "numbers": "written (the work of factors_story.8df482e0 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1"
+  ]
+ },
+ "givens": {
+  "n": 24,
+  "story": [
+   {
+    "text": "24 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+    "asks": [
+     {
+      "situation": "arrays",
+      "q": [
+       24
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": 24
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:s1"
+     ],
+     "result": [
+      1,
+      24
+     ],
+     "reason": "1 is a factor of every number: 1 × 24 = 24",
+     "aux": {
+      "key": "factor_pairs:p0"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:fac.one:factor_pairs:p0"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-frac.decide_same-95ead2",
+ "family": "step:aux:frac.decide_same",
+ "numbers": "written (the work of dec_compare.62c0e418 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:s2#1"
+  ]
+ },
+ "givens": {
+  "x": "2.09",
+  "y": "1.95",
+  "s1": [
+   209,
+   100
+  ],
+  "s2": [
+   195,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:s1#1",
+      "given:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are counted in hundredths: compare the counts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.decide_same"
+}

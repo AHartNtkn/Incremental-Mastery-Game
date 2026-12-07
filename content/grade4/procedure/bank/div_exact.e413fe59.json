@@ -38,7 +38,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s3",
@@ -51,7 +54,10 @@
      "reason": "3 thousands left and 0 hundreds make 30 hundreds",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -67,7 +73,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -80,7 +89,10 @@
      "reason": "how many 8s fit in 30 hundreds? 3, so 3 in the hundreds of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +102,10 @@
       "given:b"
      ],
      "result": 24,
-     "reason": "3 × 8 = 24 hundreds used"
+     "reason": "3 × 8 = 24 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -102,7 +117,10 @@
       4,
       2
      ],
-     "reason": "write the hundreds used, 24, in the place-value chart, one digit per place"
+     "reason": "write the hundreds used, 24, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s8",
@@ -118,7 +136,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -136,7 +157,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -148,7 +172,10 @@
      "reason": "take one from the thousands: 3 becomes 2",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -157,7 +184,10 @@
       "step:s1#2"
      ],
      "result": 10,
-     "reason": "the ten you took joins the hundreds: 0 becomes 10"
+     "reason": "the ten you took joins the hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -167,7 +197,10 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "subtract the hundreds digits: 10 − 4"
+     "reason": "subtract the hundreds digits: 10 − 4",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -183,7 +216,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -196,7 +232,10 @@
      "reason": "subtract the thousands digits: 2 − 2: nothing is left",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -206,7 +245,10 @@
       "step:s1#1"
      ],
      "result": 63,
-     "reason": "6 hundreds left and 3 tens make 63 tens"
+     "reason": "6 hundreds left and 3 tens make 63 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s16",
@@ -222,7 +264,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s17",
@@ -235,7 +280,10 @@
      "reason": "how many 8s fit in 63 tens? 7, so 7 in the tens of the quotient",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s18",
@@ -245,7 +293,10 @@
       "given:b"
      ],
      "result": 56,
-     "reason": "7 × 8 = 56 tens used"
+     "reason": "7 × 8 = 56 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s19",
@@ -257,7 +308,10 @@
       6,
       5
      ],
-     "reason": "write the tens used, 56, in the place-value chart, one digit per place"
+     "reason": "write the tens used, 56, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s20",
@@ -273,7 +327,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -291,7 +348,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -303,7 +363,10 @@
      "reason": "take one from the hundreds: 6 becomes 5",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -312,7 +375,10 @@
       "step:s1#1"
      ],
      "result": 13,
-     "reason": "the ten you took joins the tens: 3 becomes 13"
+     "reason": "the ten you took joins the tens: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -322,7 +388,10 @@
       "step:s19#0"
      ],
      "result": 7,
-     "reason": "subtract the tens digits: 13 − 6"
+     "reason": "subtract the tens digits: 13 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s25",
@@ -338,7 +407,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s26",
@@ -351,7 +423,10 @@
      "reason": "subtract the hundreds digits: 5 − 5: nothing is left",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s27",
@@ -361,7 +436,10 @@
       "step:s1#0"
      ],
      "result": 72,
-     "reason": "7 tens left and 2 ones make 72 ones"
+     "reason": "7 tens left and 2 ones make 72 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s28",
@@ -377,7 +455,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s29",
@@ -390,7 +471,10 @@
      "reason": "how many 8s fit in 72 ones? 9, so 9 in the ones of the quotient",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s30",
@@ -400,7 +484,10 @@
       "given:b"
      ],
      "result": 72,
-     "reason": "9 × 8 = 72 ones used"
+     "reason": "9 × 8 = 72 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s31",
@@ -410,7 +497,10 @@
       "step:s30"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 72 − 72: nothing is left"
+     "reason": "take the ones used from the ones there are: 72 − 72: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s32",
@@ -421,7 +511,10 @@
       "step:s29"
      ],
      "result": 379,
-     "reason": "read the quotient: the groups from each place off the chart: 379"
+     "reason": "read the quotient: the groups from each place off the chart: 379",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     }
    ]
   }

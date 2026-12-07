@@ -1,0 +1,113 @@
+{
+ "id": "anchor-aux-rel.square_perimeter-f32bba",
+ "family": "step:aux:rel.square_perimeter",
+ "numbers": "written (the work of larger_perimeter.43f0e847 before step s11)",
+ "params": {
+  "inputs": [
+   "given:story#1",
+   "given:story#0",
+   "given:s10",
+   "given:s9"
+  ]
+ },
+ "givens": {
+  "A1": 32,
+  "s1": [
+   "÷",
+   32,
+   4
+  ],
+  "A2": 25,
+  "story": [
+   {
+    "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 25 square units.",
+    "asks": [
+     {
+      "situation": "area_side",
+      "q": [
+       32,
+       4
+      ]
+     },
+     {
+      "situation": "square_area",
+      "q": [
+       25
+      ]
+     }
+    ]
+   },
+   {
+    "text": "What is the perimeter of each shape, and which perimeter is greater?",
+    "asks": [
+     {
+      "situation": "perimeter",
+      "q": [
+       4,
+       8,
+       4,
+       8
+      ]
+     },
+     {
+      "situation": "square_perimeter",
+      "q": [
+       4,
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "shape": "square",
+  "s2": 8,
+  "s3": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "s4": [
+   "+",
+   4,
+   8,
+   4,
+   8
+  ],
+  "s5": 12,
+  "s6": 16,
+  "s7": 24,
+  "s8": [
+   "√",
+   25
+  ],
+  "s9": 5,
+  "s10": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.square_perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "given:s10",
+      "given:s9"
+     ],
+     "result": [
+      "×",
+      4,
+      5
+     ],
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.square_perimeter"
+}

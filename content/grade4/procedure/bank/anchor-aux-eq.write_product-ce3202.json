@@ -1,0 +1,78 @@
+{
+ "id": "anchor-aux-eq.write_product-ce3202",
+ "family": "step:aux:eq.write_product",
+ "numbers": "written (the work of equations_mul_div.c56f8d8c before step s7)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:s1#2",
+   "given:s6"
+  ]
+ },
+ "givens": {
+  "a": 4,
+  "b": 12,
+  "c": 3,
+  "letter": "c",
+  "story": [
+   {
+    "text": "Sam buys 4 packs with 12 cards in each,",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       4,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       48,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   4,
+   12
+  ],
+  "s2": [
+   2,
+   1
+  ],
+  "s3": 4,
+  "s4": 40,
+  "s5": 8,
+  "s6": 48
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_product",
+     "inputs": [
+      "given:s1#1",
+      "given:s1#2",
+      "given:s6"
+     ],
+     "result": "4 × 12 = 48",
+     "reason": "write the first equation, with the number of cards found",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:eq.write_product"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-pv.compose-add_many-column_add_many-aa2884",
+ "family": "step:aux:pv.compose:add_many:column_add_many",
+ "numbers": "written (the work of W-equiv_test-gate before step s13)",
+ "params": {
+  "inputs": [
+   "given:s11",
+   "given:s10"
+  ]
+ },
+ "givens": {
+  "a_n": 7,
+  "a_d": 4,
+  "c_n": 14,
+  "c_d": 10,
+  "s1": "use the product of the denominators",
+  "s2": 40,
+  "s3": 70,
+  "s4": [
+   4,
+   1
+  ],
+  "s5": 4,
+  "s6": 40,
+  "s7": 16,
+  "s8": [
+   0,
+   4
+  ],
+  "s9": [
+   6,
+   1
+  ],
+  "s10": 6,
+  "s11": 5,
+  "s12": "no carry"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s11",
+      "given:s10"
+     ],
+     "result": 56,
+     "reason": "read the sum off the chart: 56",
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:add_many:column_add_many"
+}

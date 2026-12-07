@@ -40,7 +40,8 @@
       49,
       28
      ],
-     "reason": "65 and 49 and 28 are put together: the total is their sum"
+     "reason": "65 and 49 and 28 are put together: the total is their sum",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -52,7 +53,10 @@
       5,
       6
      ],
-     "reason": "write one of the parts, 65, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 65, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -64,7 +68,10 @@
       9,
       4
      ],
-     "reason": "write one of the parts, 49, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 49, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -76,7 +83,10 @@
       8,
       2
      ],
-     "reason": "write one of the parts, 28, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 28, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -86,7 +96,10 @@
       "step:s3#0"
      ],
      "result": 14,
-     "reason": "add the ones digits: 5 + 9"
+     "reason": "add the ones digits: 5 + 9",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -96,7 +109,10 @@
       "step:s4#0"
      ],
      "result": 22,
-     "reason": "and the next ones digit: 14 + 8"
+     "reason": "and the next ones digit: 14 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -111,7 +127,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -123,7 +142,10 @@
      "reason": "keep the 2 in the ones",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -132,7 +154,10 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "the 2 tens of 22 go to the tens as 2"
+     "reason": "the 2 tens of 22 go to the tens as 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -142,7 +167,10 @@
       "step:s3#1"
      ],
      "result": 10,
-     "reason": "add the tens digits: 6 + 4"
+     "reason": "add the tens digits: 6 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -152,7 +180,10 @@
       "step:s4#1"
      ],
      "result": 12,
-     "reason": "and the next tens digit: 10 + 2"
+     "reason": "and the next tens digit: 10 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -162,7 +193,10 @@
       "step:s9"
      ],
      "result": 14,
-     "reason": "and the 2 carried into the tens: 12 + 2"
+     "reason": "and the 2 carried into the tens: 12 + 2",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s13",
@@ -177,7 +211,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -189,7 +226,10 @@
      "reason": "keep the 4 in the tens",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -198,7 +238,10 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "the 1 ten of 14 goes to the hundreds as 1"
+     "reason": "the 1 ten of 14 goes to the hundreds as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -207,7 +250,10 @@
       "step:s15"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the hundreds"
+     "reason": "write the carried 1 in the hundreds",
+     "aux": {
+      "key": "column_add_many:pv.tens"
+     }
     },
     {
      "id": "s17",
@@ -218,7 +264,10 @@
       "step:s8"
      ],
      "result": 142,
-     "reason": "read the sum off the chart: 142"
+     "reason": "read the sum off the chart: 142",
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     }
    ]
   }

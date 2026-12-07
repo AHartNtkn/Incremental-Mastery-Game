@@ -1,0 +1,70 @@
+{
+ "id": "anchor-aux-mix.decide_no_trade-mixed_sub-p1-p3-7c6e0b",
+ "family": "step:aux:mix.decide_no_trade:mixed_sub:p1,p3",
+ "numbers": "written (the work of mixed_missing_eq.50f7a3bb before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#2",
+   "given:s1#4"
+  ]
+ },
+ "givens": {
+  "w1": 3,
+  "n1": 2,
+  "w2": 4,
+  "n2": 1,
+  "d": 4,
+  "story": [
+   {
+    "text": "3 2/4 + □ = 4 1/4. What goes in the box?",
+    "asks": [
+     {
+      "situation": "equation_addend",
+      "q": [
+       4,
+       1,
+       3,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   4,
+   1,
+   3,
+   2
+  ],
+  "s2": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:s1#2",
+      "given:s1#4"
+     ],
+     "result": "trade a whole",
+     "reason": "1 part is fewer than 2: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's",
+     "aux": {
+      "key": "mixed_sub:p1,p3"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mix.decide_no_trade:mixed_sub:p1,p3"
+}

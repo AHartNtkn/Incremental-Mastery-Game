@@ -89,9 +89,11 @@ class Build(unittest.TestCase):
         self.assertEqual(dropped, {"d", "e"})
         self.assertEqual(len(items["q"]["methods"]), 1)
 
-    def test_tie_is_refused(self):
-        with self.assertRaises(dag.DagError):
-            dag.choose_methods({"q": item("F", *TWO)}, {k: k for k in "abcde"}, P.BASE)
+    def test_tie_takes_the_first_by_name(self):
+        # equal units and steps cost the same until durations are measured: the first set by name is taught
+        items, kept, dropped = dag.choose_methods({"q": item("F", *TWO)}, {k: k for k in "abcde"}, P.BASE)
+        self.assertEqual(len(dag.choose_methods.ties), 2)
+        self.assertEqual(kept, set(dag.choose_methods.ties[0]))
 
     def test_step_node_provides_every_form(self):
         # a step node is called wherever its step runs, in any arity (pv.compose takes one input per digit)

@@ -108,11 +108,27 @@ def embeds(small, big):
     (binding identity, §7.18 rule 3; note 35 L1 "wiring"; note 67 C4)."""
     if not small:
         return False
-    if len(small) > len(big):
+    # a step's pick or where-step rides on the step itself (route_of writes it as a row on the same inputs):
+    # matched with the step, a step of small that carries one maps only to a step of big that carries the same,
+    # which also keeps the search from trying each such row apart
+    def fold(route):
+        extra = {}
+        for sig, rule, kind, *_ in route:
+            if kind in ("aux", "pick"):
+                extra.setdefault(sig.rsplit("#", 1)[0], set()).add(rule)
+        return [r for r in route if r[2] not in ("aux", "pick")], extra
+    alone = [r for sig, r, kind, *_ in small if kind in ("aux", "pick")]
+    small, s_extra = fold(small)
+    big, b_extra = fold(big)
+    if not small and alone:     # a generated gate of a pick or where-step: big makes that choice somewhere
+        return all(any(r in e for e in b_extra.values()) for r in alone)
+    if not small or len(small) > len(big):
         return False
     cand = []
     for sig, rule, kind, ins, deps in small:
-        c = [j for j, b in enumerate(big) if b[1] == rule and b[2] == kind and len(b[3]) == len(ins)]
+        need = s_extra.get(sig, set())
+        c = [j for j, b in enumerate(big) if b[1] == rule and b[2] == kind and len(b[3]) == len(ins)
+             and need <= b_extra.get(b[0], set())]
         if not c:
             return False
         cand.append(c)
@@ -310,28 +326,46 @@ def choose_methods(items, aof, base):
     (family `step:<rule>`) is kept only for a unit in it. Returns (items, units kept, units dropped); raises
     DagError if two sets tie on both counts, which no rule here settles."""
     import itertools
-    units = lambda m: frozenset(aof[s["rule"]] for s in m["steps"] if s["rule"] not in base)
+    # a method's units are its step types (construct.step_types: a pick or a where-step is one of its own)
+    units = lambda m: frozenset(aof[t] for s in m["steps"] for t in [s["rule"], s.get("pick"), s.get("aux")]
+                                if t and t not in base)
     dom = {i: it for i, it in items.items() if it.get("methods") and not it["family"].startswith("step:")}
     U = {i: [(units(m), len(m["steps"])) for m in it["methods"]] for i, it in dom.items()}
     forced = set().union(*[frozenset.intersection(*[u for u, _ in rs]) for rs in U.values()]) if U else set()
     every = set().union(*[u for rs in U.values() for u, _ in rs]) if U else set()
-    optional = sorted(every - forced)
-    open_ = {i: rs for i, rs in U.items() if not any(u <= forced for u, _ in rs)}
+    # every least unit set: each is the union of one method per problem, so a search that takes, problem by
+    # problem, a method whose units are not yet all held (none, where one already is) reaches every least set:
+    # following a least set S*, every set it holds lies within S* and covers what it has passed, so it ends at S*
+    groups = sorted({frozenset(u for u, _ in rs) for rs in U.values() if not any(u <= forced for u, _ in rs)},
+                    key=lambda g: (len(g), sorted(map(sorted, g))))
+    least, found = [None], set()
+
+    def search(k, S):
+        if least[0] is not None and len(S) > least[0]:
+            return
+        while k < len(groups) and any(u <= S for u in groups[k]):
+            k += 1
+        if k == len(groups):
+            if least[0] is None or len(S) < least[0]:
+                least[0] = len(S)
+                found.clear()
+            found.add(frozenset(S))
+            return
+        for u in sorted(groups[k], key=lambda u: (len(u - S), sorted(u))):
+            search(k + 1, S | u)
+    search(0, frozenset(forced))
     best = None
-    for k in range(len(optional) + 1):
-        for T in itertools.combinations(optional, k):
-            S = forced | set(T)
-            if all(any(u <= S for u, _ in rs) for rs in open_.values()):
-                steps = sum(min(n for u, n in rs if u <= S) for rs in U.values())
-                if best is None or steps < best[0]:
-                    best = (steps, [S])
-                elif steps == best[0]:
-                    best[1].append(S)
-        if best:
-            break
-    if best and len(best[1]) > 1:
-        raise DagError([f"method choice: unit sets {[sorted(S - forced) for S in best[1]]} tie on units and steps; "
-                        f"no rule settles which methods the bag teaches (note 144)"])
+    for S in sorted(found, key=sorted):
+        steps = sum(min(n for u, n in rs if u <= S) for rs in U.values())
+        if best is None or steps < best[0]:
+            best = (steps, [set(S)])
+        elif steps == best[0]:
+            best[1].append(set(S))
+    # sets that tie on units and steps cost the learner the same by every measure the objective has until unit
+    # durations are measured (note 144 §4), so each is a least bag: the first by its units' names is taught,
+    # and the DAG's notes say which were tied
+    common = set.intersection(*best[1]) if best else set()
+    ties = [sorted(T - common) for T in best[1]] if best and len(best[1]) > 1 else []
     S = best[1][0] if best else set()
     out = {}
     for i, it in items.items():
@@ -343,6 +377,7 @@ def choose_methods(items, aof, base):
             out[i] = dict(it, methods=[ms[k]])
         elif all(units(m) <= S for m in ms):
             out[i] = it
+    choose_methods.ties = ties
     return out, S, every - S
 
 
@@ -485,6 +520,15 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                        for k in range(len(routes[i]))]
                 ps |= set.intersection(*per)
             pred[v] = ps
+        # A sampled family whose gate and a step node's written anchor each execute the other's whole contract
+        # is that step done on a problem of the domain: the step node is the skill, and the family is not a
+        # node (note 147 C5: a node is defined by the problem written for its step; ruling 10)
+        same = {v for v, n in nodes.items() if n["kind"] == "composition" and not any(items[i].get("anchor") for i in n["items"])
+                and any(v in pred.get(u, ()) and nodes[u]["kind"] == "step" for u in pred[v])}
+        for v in same:
+            del nodes[v], pred[v]
+        for v in pred:
+            pred[v] -= same
         # Any cycle of distinct nodes is a construction error (§7.13 item 2; note 35 L2). Two families that
         # are one task are a registry equivalence the subject declares; the tool never infers it (L1).
         cycles = [sorted(c) for c in _sccs(pred) if len(c) > 1]
@@ -592,6 +636,10 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     if readings:
         notes.append(f"{len(readings)} families are readings only, with no step to teach: problems of the domain, "
                      f"not skills ({', '.join(readings)})")
+    if choose_methods.ties:
+        T = choose_methods.ties
+        notes.append(f"methods tied on units and steps (note 144 §2): of the unit sets {T}, the first is taught; "
+                     f"the objective tells them apart only once unit durations are measured")
     if dropped:
         notes.append(f"methods not taught (another method of every problem that uses them needs fewer units; note 144): "
                      f"{', '.join(sorted(dropped))}")
@@ -633,6 +681,10 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         # own (a sampled family's title describes problems, not the skill; note 147 C5)
         fam_title = next((names["families"][F]["title"] for F in n["families"] if F in names.get("families", {})), None)
         step_name = names.get("types", {}).get(v)
+        if v.startswith("aux:") and step_name is None:
+            # a where-step is named by the step it chooses the inputs of, and the method whose layout they are in
+            _, op, *where = v.split(":")
+            step_name = f"{names.get('types', {}).get(op, op)}: which inputs" + (f", in {where[0].replace('_', ' ')} ({where[1]})" if where else "")
         node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}

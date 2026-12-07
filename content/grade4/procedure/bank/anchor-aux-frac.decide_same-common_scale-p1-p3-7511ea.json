@@ -1,0 +1,49 @@
+{
+ "id": "anchor-aux-frac.decide_same-common_scale-p1-p3-7511ea",
+ "family": "step:aux:frac.decide_same:common_scale:p1,p3",
+ "numbers": "written (the work of decimal_test.072bda5f before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:d"
+  ]
+ },
+ "givens": {
+  "x": "0.07",
+  "n": 7,
+  "d": 100,
+  "s1": [
+   7,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:s1#1",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.decide_same:common_scale:p1,p3"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "anchor-aux-pv.split-round_digit-p0-041711",
+ "family": "step:aux:pv.split:round_digit:p0",
+ "numbers": "written (the work of estimate_total.5e616103 before step s1)",
+ "params": {
+  "inputs": [
+   "given:nums#0"
+  ]
+ },
+ "givens": {
+  "nums": [
+   648,
+   352,
+   715
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       600,
+       400,
+       700
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "round_digit:p0"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.split:round_digit:p0"
+}

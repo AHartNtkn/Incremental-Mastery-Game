@@ -1,0 +1,48 @@
+{
+ "id": "anchor-aux-test.relation-1dab86",
+ "family": "step:aux:test.relation",
+ "numbers": "written (the work of dec_compare_test.1f0fbcb0 before step s7)",
+ "params": {
+  "inputs": [
+   "given:s6",
+   "given:op"
+  ]
+ },
+ "givens": {
+  "x": "4.3",
+  "y": "4.28",
+  "op": "<",
+  "s1": [
+   43,
+   10
+  ],
+  "s2": [
+   428,
+   100
+  ],
+  "s3": "scale one fraction",
+  "s4": 10,
+  "s5": 430,
+  "s6": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.relation",
+     "inputs": [
+      "given:s6",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says <; the decimals say >",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:test.relation"
+}

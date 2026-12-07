@@ -30,7 +30,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -46,7 +49,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -70,7 +76,10 @@
       "step:s4#0"
      ],
      "result": false,
-     "reason": "the ones digit is 3: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 3: a number is a multiple of 2 when its ones digit is even",
+     "aux": {
+      "key": "factor_pairs:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -85,7 +94,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s7",
@@ -97,7 +109,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s8",
@@ -113,7 +128,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s9",
@@ -132,7 +150,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -145,7 +166,10 @@
      "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -155,7 +179,10 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 tens used"
+     "reason": "2 × 3 = 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -165,7 +192,10 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -175,7 +205,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -191,7 +224,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -204,7 +240,10 @@
      "reason": "how many 3s fit in 23 ones? 7, so 7 in the ones of the quotient",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -214,7 +253,10 @@
       "step:s7"
      ],
      "result": 21,
-     "reason": "7 × 3 = 21 ones used"
+     "reason": "7 × 3 = 21 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s17",
@@ -226,7 +268,10 @@
       1,
       2
      ],
-     "reason": "write the ones used, 21, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 21, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s18",
@@ -242,7 +287,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -255,7 +303,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -271,7 +322,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -284,7 +338,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -293,7 +350,10 @@
       "step:s19"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s23",
@@ -308,7 +368,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s24",
@@ -320,7 +383,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s25",
@@ -336,7 +402,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s26",
@@ -355,7 +424,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s27",
@@ -368,7 +440,10 @@
      "reason": "how many 4s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s28",
@@ -378,7 +453,10 @@
       "step:s24"
      ],
      "result": 8,
-     "reason": "2 × 4 = 8 tens used"
+     "reason": "2 × 4 = 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s29",
@@ -388,7 +466,10 @@
       "step:s28"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s30",
@@ -398,7 +479,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s31",
@@ -414,7 +498,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s32",
@@ -427,7 +514,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s31"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s33",
@@ -436,7 +526,10 @@
       "step:s30"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s34",
@@ -451,7 +544,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s35",
@@ -463,7 +559,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s36",
@@ -479,7 +578,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s37",
@@ -491,7 +593,10 @@
      "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:p0[]"
+     }
     },
     {
      "id": "s38",
@@ -506,7 +611,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s39",
@@ -518,7 +626,10 @@
      "reason": "the next number to try: 6",
      "after": [
       "step:s38"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s40",
@@ -534,7 +645,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s41",
@@ -553,7 +667,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s40"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s42",
@@ -566,7 +683,10 @@
      "reason": "how many 6s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s41"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s43",
@@ -576,7 +696,10 @@
       "step:s42"
      ],
      "result": 6,
-     "reason": "1 × 6 is 6 tens used"
+     "reason": "1 × 6 is 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s44",
@@ -586,7 +709,10 @@
       "step:s43"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s45",
@@ -596,7 +722,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s46",
@@ -612,7 +741,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s47",
@@ -625,7 +757,10 @@
      "reason": "how many 6s fit in 23 ones? 3, so 3 in the ones of the quotient",
      "after": [
       "step:s46"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s48",
@@ -635,7 +770,10 @@
       "step:s39"
      ],
      "result": 18,
-     "reason": "3 × 6 = 18 ones used"
+     "reason": "3 × 6 = 18 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s49",
@@ -647,7 +785,10 @@
       8,
       1
      ],
-     "reason": "write the ones used, 18, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s50",
@@ -663,7 +804,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s51",
@@ -681,7 +825,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s50"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s52",
@@ -693,7 +840,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s51"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s53",
@@ -702,7 +852,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "the ten you took joins the ones: 3 becomes 13"
+     "reason": "the ten you took joins the ones: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s54",
@@ -712,7 +865,10 @@
       "step:s49#0"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 13 − 8"
+     "reason": "subtract the ones digits: 13 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s55",
@@ -728,7 +884,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s56",
@@ -741,7 +900,10 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s55"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s57",
@@ -750,7 +912,10 @@
       "step:s54"
      ],
      "result": false,
-     "reason": "5 left over: it does not divide"
+     "reason": "5 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s58",
@@ -765,7 +930,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s59",
@@ -777,7 +945,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s58"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s60",
@@ -793,7 +964,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s61",
@@ -812,7 +986,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s60"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s62",
@@ -825,7 +1002,10 @@
      "reason": "how many 7s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s61"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s63",
@@ -835,7 +1015,10 @@
       "step:s62"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 tens used"
+     "reason": "1 × 7 is 7 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s64",
@@ -845,7 +1028,10 @@
       "step:s63"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s65",
@@ -855,7 +1041,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "1 ten left and 3 ones make 13 ones"
+     "reason": "1 ten left and 3 ones make 13 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s66",
@@ -871,7 +1060,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s67",
@@ -884,7 +1076,10 @@
      "reason": "how many 7s fit in 13 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s66"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s68",
@@ -894,7 +1089,10 @@
       "step:s67"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 ones used"
+     "reason": "1 × 7 is 7 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s69",
@@ -904,7 +1102,10 @@
       "step:s68"
      ],
      "result": 6,
-     "reason": "take the ones used from the ones there are: 13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s70",
@@ -913,7 +1114,10 @@
       "step:s69"
      ],
      "result": false,
-     "reason": "6 left over: it does not divide"
+     "reason": "6 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s71",
@@ -928,7 +1132,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s72",
@@ -940,7 +1147,10 @@
      "reason": "the next number to try: 8",
      "after": [
       "step:s71"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s73",
@@ -956,7 +1166,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s74",
@@ -975,7 +1188,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s73"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s75",
@@ -988,7 +1204,10 @@
      "reason": "how many 8s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s74"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s76",
@@ -998,7 +1217,10 @@
       "step:s75"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8 tens used"
+     "reason": "1 × 8 is 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s77",
@@ -1008,7 +1230,10 @@
       "step:s76"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s78",
@@ -1018,7 +1243,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s79",
@@ -1034,7 +1262,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s80",
@@ -1047,7 +1278,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s79"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s81",
@@ -1056,7 +1290,10 @@
       "step:s78"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s82",
@@ -1071,7 +1308,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s83",
@@ -1083,7 +1323,10 @@
      "reason": "the next number to try: 9",
      "after": [
       "step:s82"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s84",
@@ -1099,7 +1342,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s85",
@@ -1112,7 +1358,10 @@
      "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s84"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s86",
@@ -1122,7 +1371,10 @@
       "step:s83"
      ],
      "result": 81,
-     "reason": "9 groups of 9 use up 81"
+     "reason": "9 groups of 9 use up 81",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s87",
@@ -1134,7 +1386,10 @@
       1,
       8
      ],
-     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+     "reason": "write what is used, 81, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s88",
@@ -1150,7 +1405,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s89",
@@ -1163,7 +1421,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s88"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s90",
@@ -1179,7 +1440,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s91",
@@ -1192,7 +1456,10 @@
      "reason": "subtract the tens digits: 8 − 8: nothing is left",
      "after": [
       "step:s90"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s92",
@@ -1201,7 +1468,10 @@
       "step:s89"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s93",
@@ -1216,7 +1486,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s94",
@@ -1228,7 +1501,10 @@
      "reason": "the next number to try: 10",
      "after": [
       "step:s93"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s95",
@@ -1244,7 +1520,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s96",
@@ -1257,7 +1536,8 @@
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
       "step:s95"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -1284,7 +1564,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -1300,7 +1583,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -1324,7 +1610,10 @@
       "step:s4#0"
      ],
      "result": false,
-     "reason": "the ones digit is 3: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 3: a number is a multiple of 2 when its ones digit is even",
+     "aux": {
+      "key": "factor_pairs:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -1339,7 +1628,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s7",
@@ -1351,7 +1643,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s8",
@@ -1367,7 +1662,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s9",
@@ -1386,7 +1684,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -1399,7 +1700,10 @@
      "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -1409,7 +1713,10 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 tens used"
+     "reason": "2 × 3 = 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -1419,7 +1726,10 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -1429,7 +1739,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -1445,7 +1758,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -1458,7 +1774,10 @@
      "reason": "how many 3s fit in 23 ones? 7, so 7 in the ones of the quotient",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -1468,7 +1787,10 @@
       "step:s7"
      ],
      "result": 21,
-     "reason": "7 × 3 = 21 ones used"
+     "reason": "7 × 3 = 21 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s17",
@@ -1480,7 +1802,10 @@
       1,
       2
      ],
-     "reason": "write the ones used, 21, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 21, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s18",
@@ -1496,7 +1821,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -1509,7 +1837,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -1525,7 +1856,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -1538,7 +1872,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -1547,7 +1884,10 @@
       "step:s19"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s23",
@@ -1562,7 +1902,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s24",
@@ -1574,7 +1917,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s25",
@@ -1590,7 +1936,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s26",
@@ -1609,7 +1958,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s27",
@@ -1622,7 +1974,10 @@
      "reason": "how many 4s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s28",
@@ -1632,7 +1987,10 @@
       "step:s24"
      ],
      "result": 8,
-     "reason": "2 × 4 = 8 tens used"
+     "reason": "2 × 4 = 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s29",
@@ -1642,7 +2000,10 @@
       "step:s28"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s30",
@@ -1652,7 +2013,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s31",
@@ -1668,7 +2032,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s32",
@@ -1681,7 +2048,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s31"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s33",
@@ -1690,7 +2060,10 @@
       "step:s30"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s34",
@@ -1705,7 +2078,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s35",
@@ -1717,7 +2093,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s36",
@@ -1733,7 +2112,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s37",
@@ -1752,7 +2134,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s38",
@@ -1765,7 +2150,10 @@
      "reason": "how many 5s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s37"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s39",
@@ -1775,7 +2163,10 @@
       "step:s38"
      ],
      "result": 5,
-     "reason": "1 × 5 is 5 tens used"
+     "reason": "1 × 5 is 5 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s40",
@@ -1785,7 +2176,10 @@
       "step:s39"
      ],
      "result": 3,
-     "reason": "take the tens used from the tens there are: 8 − 5"
+     "reason": "take the tens used from the tens there are: 8 − 5",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s41",
@@ -1795,7 +2189,10 @@
       "step:s4#0"
      ],
      "result": 33,
-     "reason": "3 tens left and 3 ones make 33 ones"
+     "reason": "3 tens left and 3 ones make 33 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s42",
@@ -1811,7 +2208,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s43",
@@ -1824,7 +2224,10 @@
      "reason": "how many 5s fit in 33 ones? 6, so 6 in the ones of the quotient",
      "after": [
       "step:s42"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s44",
@@ -1834,7 +2237,10 @@
       "step:s35"
      ],
      "result": 30,
-     "reason": "6 × 5 = 30 ones used"
+     "reason": "6 × 5 = 30 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s45",
@@ -1846,7 +2252,10 @@
       0,
       3
      ],
-     "reason": "write the ones used, 30, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 30, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s46",
@@ -1856,7 +2265,10 @@
       "step:s45#0"
      ],
      "result": 3,
-     "reason": "3 and a 0 in the ones: bring the 3 down"
+     "reason": "3 and a 0 in the ones: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s47",
@@ -1872,7 +2284,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s48",
@@ -1885,7 +2300,10 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s47"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s49",
@@ -1894,7 +2312,10 @@
       "step:s46"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s50",
@@ -1909,7 +2330,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s51",
@@ -1921,7 +2345,10 @@
      "reason": "the next number to try: 6",
      "after": [
       "step:s50"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s52",
@@ -1937,7 +2364,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s53",
@@ -1956,7 +2386,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s52"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s54",
@@ -1969,7 +2402,10 @@
      "reason": "how many 6s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s53"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s55",
@@ -1979,7 +2415,10 @@
       "step:s54"
      ],
      "result": 6,
-     "reason": "1 × 6 is 6 tens used"
+     "reason": "1 × 6 is 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s56",
@@ -1989,7 +2428,10 @@
       "step:s55"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s57",
@@ -1999,7 +2441,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s58",
@@ -2015,7 +2460,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s59",
@@ -2028,7 +2476,10 @@
      "reason": "how many 6s fit in 23 ones? 3, so 3 in the ones of the quotient",
      "after": [
       "step:s58"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s60",
@@ -2038,7 +2489,10 @@
       "step:s51"
      ],
      "result": 18,
-     "reason": "3 × 6 = 18 ones used"
+     "reason": "3 × 6 = 18 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s61",
@@ -2050,7 +2504,10 @@
       8,
       1
      ],
-     "reason": "write the ones used, 18, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s62",
@@ -2066,7 +2523,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s63",
@@ -2084,7 +2544,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s62"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s64",
@@ -2096,7 +2559,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s63"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s65",
@@ -2105,7 +2571,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "the ten you took joins the ones: 3 becomes 13"
+     "reason": "the ten you took joins the ones: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s66",
@@ -2115,7 +2584,10 @@
       "step:s61#0"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 13 − 8"
+     "reason": "subtract the ones digits: 13 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s67",
@@ -2131,7 +2603,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s68",
@@ -2144,7 +2619,10 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s67"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s69",
@@ -2153,7 +2631,10 @@
       "step:s66"
      ],
      "result": false,
-     "reason": "5 left over: it does not divide"
+     "reason": "5 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s70",
@@ -2168,7 +2649,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s71",
@@ -2180,7 +2664,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s70"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s72",
@@ -2196,7 +2683,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s73",
@@ -2215,7 +2705,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s72"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s74",
@@ -2228,7 +2721,10 @@
      "reason": "how many 7s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s73"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s75",
@@ -2238,7 +2734,10 @@
       "step:s74"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 tens used"
+     "reason": "1 × 7 is 7 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s76",
@@ -2248,7 +2747,10 @@
       "step:s75"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s77",
@@ -2258,7 +2760,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "1 ten left and 3 ones make 13 ones"
+     "reason": "1 ten left and 3 ones make 13 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s78",
@@ -2274,7 +2779,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s79",
@@ -2287,7 +2795,10 @@
      "reason": "how many 7s fit in 13 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s78"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s80",
@@ -2297,7 +2808,10 @@
       "step:s79"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 ones used"
+     "reason": "1 × 7 is 7 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s81",
@@ -2307,7 +2821,10 @@
       "step:s80"
      ],
      "result": 6,
-     "reason": "take the ones used from the ones there are: 13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s82",
@@ -2316,7 +2833,10 @@
       "step:s81"
      ],
      "result": false,
-     "reason": "6 left over: it does not divide"
+     "reason": "6 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s83",
@@ -2331,7 +2851,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s84",
@@ -2343,7 +2866,10 @@
      "reason": "the next number to try: 8",
      "after": [
       "step:s83"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s85",
@@ -2359,7 +2885,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s86",
@@ -2378,7 +2907,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s85"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s87",
@@ -2391,7 +2923,10 @@
      "reason": "how many 8s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s86"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s88",
@@ -2401,7 +2936,10 @@
       "step:s87"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8 tens used"
+     "reason": "1 × 8 is 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s89",
@@ -2411,7 +2949,10 @@
       "step:s88"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s90",
@@ -2421,7 +2962,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s91",
@@ -2437,7 +2981,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s92",
@@ -2450,7 +2997,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s91"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s93",
@@ -2459,7 +3009,10 @@
       "step:s90"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s94",
@@ -2474,7 +3027,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s95",
@@ -2486,7 +3042,10 @@
      "reason": "the next number to try: 9",
      "after": [
       "step:s94"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s96",
@@ -2502,7 +3061,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s97",
@@ -2515,7 +3077,10 @@
      "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s96"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s98",
@@ -2525,7 +3090,10 @@
       "step:s95"
      ],
      "result": 81,
-     "reason": "9 groups of 9 use up 81"
+     "reason": "9 groups of 9 use up 81",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s99",
@@ -2537,7 +3105,10 @@
       1,
       8
      ],
-     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+     "reason": "write what is used, 81, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s100",
@@ -2553,7 +3124,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s101",
@@ -2566,7 +3140,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s100"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s102",
@@ -2582,7 +3159,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s103",
@@ -2595,7 +3175,10 @@
      "reason": "subtract the tens digits: 8 − 8: nothing is left",
      "after": [
       "step:s102"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s104",
@@ -2604,7 +3187,10 @@
       "step:s101"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s105",
@@ -2619,7 +3205,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s106",
@@ -2631,7 +3220,10 @@
      "reason": "the next number to try: 10",
      "after": [
       "step:s105"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s107",
@@ -2647,7 +3239,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s108",
@@ -2660,7 +3255,8 @@
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
       "step:s107"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -2687,7 +3283,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -2703,7 +3302,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -2734,7 +3336,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -2747,7 +3352,10 @@
      "reason": "how many 2s fit in 8 tens? 4, so 4 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -2757,7 +3365,10 @@
       "step:s2"
      ],
      "result": 8,
-     "reason": "4 × 2 = 8 tens used"
+     "reason": "4 × 2 = 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -2767,7 +3378,10 @@
       "step:s7"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s9",
@@ -2777,7 +3391,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s10",
@@ -2793,7 +3410,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -2806,7 +3426,10 @@
      "reason": "how many 2s fit in 3 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -2816,7 +3439,10 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 ones used"
+     "reason": "1 × 2 is 2 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s13",
@@ -2826,7 +3452,10 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "take the ones used from the ones there are: 3 − 2"
+     "reason": "take the ones used from the ones there are: 3 − 2",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s14",
@@ -2835,7 +3464,10 @@
       "step:s13"
      ],
      "result": false,
-     "reason": "1 left over: it does not divide"
+     "reason": "1 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s15",
@@ -2850,7 +3482,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s16",
@@ -2862,7 +3497,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s17",
@@ -2878,7 +3516,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s18",
@@ -2897,7 +3538,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s19",
@@ -2910,7 +3554,10 @@
      "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s20",
@@ -2920,7 +3567,10 @@
       "step:s16"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 tens used"
+     "reason": "2 × 3 = 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s21",
@@ -2930,7 +3580,10 @@
       "step:s20"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s22",
@@ -2940,7 +3593,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s23",
@@ -2956,7 +3612,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s24",
@@ -2969,7 +3628,10 @@
      "reason": "how many 3s fit in 23 ones? 7, so 7 in the ones of the quotient",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s25",
@@ -2979,7 +3641,10 @@
       "step:s16"
      ],
      "result": 21,
-     "reason": "7 × 3 = 21 ones used"
+     "reason": "7 × 3 = 21 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s26",
@@ -2991,7 +3656,10 @@
       1,
       2
      ],
-     "reason": "write the ones used, 21, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 21, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s27",
@@ -3007,7 +3675,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s28",
@@ -3020,7 +3691,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s29",
@@ -3036,7 +3710,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s30",
@@ -3049,7 +3726,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s29"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s31",
@@ -3058,7 +3738,10 @@
       "step:s28"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s32",
@@ -3073,7 +3756,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s33",
@@ -3085,7 +3771,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s34",
@@ -3101,7 +3790,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s35",
@@ -3120,7 +3812,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s36",
@@ -3133,7 +3828,10 @@
      "reason": "how many 4s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s35"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s37",
@@ -3143,7 +3841,10 @@
       "step:s33"
      ],
      "result": 8,
-     "reason": "2 × 4 = 8 tens used"
+     "reason": "2 × 4 = 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s38",
@@ -3153,7 +3854,10 @@
       "step:s37"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s39",
@@ -3163,7 +3867,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s40",
@@ -3179,7 +3886,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s41",
@@ -3192,7 +3902,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s40"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s42",
@@ -3201,7 +3914,10 @@
       "step:s39"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s43",
@@ -3216,7 +3932,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s44",
@@ -3228,7 +3947,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s43"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s45",
@@ -3244,7 +3966,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s46",
@@ -3256,7 +3981,10 @@
      "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5",
      "after": [
       "step:s45"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:p0[]"
+     }
     },
     {
      "id": "s47",
@@ -3271,7 +3999,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s48",
@@ -3283,7 +4014,10 @@
      "reason": "the next number to try: 6",
      "after": [
       "step:s47"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s49",
@@ -3299,7 +4033,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s50",
@@ -3318,7 +4055,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s49"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s51",
@@ -3331,7 +4071,10 @@
      "reason": "how many 6s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s50"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s52",
@@ -3341,7 +4084,10 @@
       "step:s51"
      ],
      "result": 6,
-     "reason": "1 × 6 is 6 tens used"
+     "reason": "1 × 6 is 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s53",
@@ -3351,7 +4097,10 @@
       "step:s52"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s54",
@@ -3361,7 +4110,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s55",
@@ -3377,7 +4129,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s56",
@@ -3390,7 +4145,10 @@
      "reason": "how many 6s fit in 23 ones? 3, so 3 in the ones of the quotient",
      "after": [
       "step:s55"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s57",
@@ -3400,7 +4158,10 @@
       "step:s48"
      ],
      "result": 18,
-     "reason": "3 × 6 = 18 ones used"
+     "reason": "3 × 6 = 18 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s58",
@@ -3412,7 +4173,10 @@
       8,
       1
      ],
-     "reason": "write the ones used, 18, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s59",
@@ -3428,7 +4192,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s60",
@@ -3446,7 +4213,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s59"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s61",
@@ -3458,7 +4228,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s60"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s62",
@@ -3467,7 +4240,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "the ten you took joins the ones: 3 becomes 13"
+     "reason": "the ten you took joins the ones: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s63",
@@ -3477,7 +4253,10 @@
       "step:s58#0"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 13 − 8"
+     "reason": "subtract the ones digits: 13 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s64",
@@ -3493,7 +4272,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s65",
@@ -3506,7 +4288,10 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s64"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s66",
@@ -3515,7 +4300,10 @@
       "step:s63"
      ],
      "result": false,
-     "reason": "5 left over: it does not divide"
+     "reason": "5 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s67",
@@ -3530,7 +4318,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s68",
@@ -3542,7 +4333,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s67"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s69",
@@ -3558,7 +4352,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s70",
@@ -3577,7 +4374,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s69"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s71",
@@ -3590,7 +4390,10 @@
      "reason": "how many 7s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s70"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s72",
@@ -3600,7 +4403,10 @@
       "step:s71"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 tens used"
+     "reason": "1 × 7 is 7 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s73",
@@ -3610,7 +4416,10 @@
       "step:s72"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s74",
@@ -3620,7 +4429,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "1 ten left and 3 ones make 13 ones"
+     "reason": "1 ten left and 3 ones make 13 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s75",
@@ -3636,7 +4448,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s76",
@@ -3649,7 +4464,10 @@
      "reason": "how many 7s fit in 13 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s75"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s77",
@@ -3659,7 +4477,10 @@
       "step:s76"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 ones used"
+     "reason": "1 × 7 is 7 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s78",
@@ -3669,7 +4490,10 @@
       "step:s77"
      ],
      "result": 6,
-     "reason": "take the ones used from the ones there are: 13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s79",
@@ -3678,7 +4502,10 @@
       "step:s78"
      ],
      "result": false,
-     "reason": "6 left over: it does not divide"
+     "reason": "6 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s80",
@@ -3693,7 +4520,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s81",
@@ -3705,7 +4535,10 @@
      "reason": "the next number to try: 8",
      "after": [
       "step:s80"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s82",
@@ -3721,7 +4554,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s83",
@@ -3740,7 +4576,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s82"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s84",
@@ -3753,7 +4592,10 @@
      "reason": "how many 8s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s83"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s85",
@@ -3763,7 +4605,10 @@
       "step:s84"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8 tens used"
+     "reason": "1 × 8 is 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s86",
@@ -3773,7 +4618,10 @@
       "step:s85"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s87",
@@ -3783,7 +4631,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s88",
@@ -3799,7 +4650,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s89",
@@ -3812,7 +4666,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s88"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s90",
@@ -3821,7 +4678,10 @@
       "step:s87"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s91",
@@ -3836,7 +4696,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s92",
@@ -3848,7 +4711,10 @@
      "reason": "the next number to try: 9",
      "after": [
       "step:s91"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s93",
@@ -3864,7 +4730,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s94",
@@ -3877,7 +4746,10 @@
      "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s93"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s95",
@@ -3887,7 +4759,10 @@
       "step:s92"
      ],
      "result": 81,
-     "reason": "9 groups of 9 use up 81"
+     "reason": "9 groups of 9 use up 81",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s96",
@@ -3899,7 +4774,10 @@
       1,
       8
      ],
-     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+     "reason": "write what is used, 81, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s97",
@@ -3915,7 +4793,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s98",
@@ -3928,7 +4809,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s97"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s99",
@@ -3944,7 +4828,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s100",
@@ -3957,7 +4844,10 @@
      "reason": "subtract the tens digits: 8 − 8: nothing is left",
      "after": [
       "step:s99"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s101",
@@ -3966,7 +4856,10 @@
       "step:s98"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s102",
@@ -3981,7 +4874,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s103",
@@ -3993,7 +4889,10 @@
      "reason": "the next number to try: 10",
      "after": [
       "step:s102"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s104",
@@ -4009,7 +4908,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s105",
@@ -4022,7 +4924,8 @@
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
       "step:s104"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -4049,7 +4952,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -4065,7 +4971,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -4096,7 +5005,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -4109,7 +5021,10 @@
      "reason": "how many 2s fit in 8 tens? 4, so 4 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -4119,7 +5034,10 @@
       "step:s2"
      ],
      "result": 8,
-     "reason": "4 × 2 = 8 tens used"
+     "reason": "4 × 2 = 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -4129,7 +5047,10 @@
       "step:s7"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s9",
@@ -4139,7 +5060,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s10",
@@ -4155,7 +5079,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -4168,7 +5095,10 @@
      "reason": "how many 2s fit in 3 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -4178,7 +5108,10 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 ones used"
+     "reason": "1 × 2 is 2 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s13",
@@ -4188,7 +5121,10 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "take the ones used from the ones there are: 3 − 2"
+     "reason": "take the ones used from the ones there are: 3 − 2",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s14",
@@ -4197,7 +5133,10 @@
       "step:s13"
      ],
      "result": false,
-     "reason": "1 left over: it does not divide"
+     "reason": "1 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s15",
@@ -4212,7 +5151,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s16",
@@ -4224,7 +5166,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s17",
@@ -4240,7 +5185,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s18",
@@ -4259,7 +5207,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s19",
@@ -4272,7 +5223,10 @@
      "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s20",
@@ -4282,7 +5236,10 @@
       "step:s16"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 tens used"
+     "reason": "2 × 3 = 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s21",
@@ -4292,7 +5249,10 @@
       "step:s20"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s22",
@@ -4302,7 +5262,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s23",
@@ -4318,7 +5281,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s24",
@@ -4331,7 +5297,10 @@
      "reason": "how many 3s fit in 23 ones? 7, so 7 in the ones of the quotient",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s25",
@@ -4341,7 +5310,10 @@
       "step:s16"
      ],
      "result": 21,
-     "reason": "7 × 3 = 21 ones used"
+     "reason": "7 × 3 = 21 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s26",
@@ -4353,7 +5325,10 @@
       1,
       2
      ],
-     "reason": "write the ones used, 21, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 21, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s27",
@@ -4369,7 +5344,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s28",
@@ -4382,7 +5360,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s29",
@@ -4398,7 +5379,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s30",
@@ -4411,7 +5395,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s29"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s31",
@@ -4420,7 +5407,10 @@
       "step:s28"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s32",
@@ -4435,7 +5425,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s33",
@@ -4447,7 +5440,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s34",
@@ -4463,7 +5459,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s35",
@@ -4482,7 +5481,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s36",
@@ -4495,7 +5497,10 @@
      "reason": "how many 4s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s35"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s37",
@@ -4505,7 +5510,10 @@
       "step:s33"
      ],
      "result": 8,
-     "reason": "2 × 4 = 8 tens used"
+     "reason": "2 × 4 = 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s38",
@@ -4515,7 +5523,10 @@
       "step:s37"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s39",
@@ -4525,7 +5536,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s40",
@@ -4541,7 +5555,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s41",
@@ -4554,7 +5571,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s40"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s42",
@@ -4563,7 +5583,10 @@
       "step:s39"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s43",
@@ -4578,7 +5601,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s44",
@@ -4590,7 +5616,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s43"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s45",
@@ -4606,7 +5635,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s46",
@@ -4625,7 +5657,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s45"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s47",
@@ -4638,7 +5673,10 @@
      "reason": "how many 5s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s46"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s48",
@@ -4648,7 +5686,10 @@
       "step:s47"
      ],
      "result": 5,
-     "reason": "1 × 5 is 5 tens used"
+     "reason": "1 × 5 is 5 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s49",
@@ -4658,7 +5699,10 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "take the tens used from the tens there are: 8 − 5"
+     "reason": "take the tens used from the tens there are: 8 − 5",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s50",
@@ -4668,7 +5712,10 @@
       "step:s4#0"
      ],
      "result": 33,
-     "reason": "3 tens left and 3 ones make 33 ones"
+     "reason": "3 tens left and 3 ones make 33 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s51",
@@ -4684,7 +5731,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s52",
@@ -4697,7 +5747,10 @@
      "reason": "how many 5s fit in 33 ones? 6, so 6 in the ones of the quotient",
      "after": [
       "step:s51"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s53",
@@ -4707,7 +5760,10 @@
       "step:s44"
      ],
      "result": 30,
-     "reason": "6 × 5 = 30 ones used"
+     "reason": "6 × 5 = 30 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s54",
@@ -4719,7 +5775,10 @@
       0,
       3
      ],
-     "reason": "write the ones used, 30, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 30, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s55",
@@ -4729,7 +5788,10 @@
       "step:s54#0"
      ],
      "result": 3,
-     "reason": "3 and a 0 in the ones: bring the 3 down"
+     "reason": "3 and a 0 in the ones: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s56",
@@ -4745,7 +5807,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s57",
@@ -4758,7 +5823,10 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s56"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s58",
@@ -4767,7 +5835,10 @@
       "step:s55"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s59",
@@ -4782,7 +5853,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s60",
@@ -4794,7 +5868,10 @@
      "reason": "the next number to try: 6",
      "after": [
       "step:s59"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s61",
@@ -4810,7 +5887,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s62",
@@ -4829,7 +5909,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s61"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s63",
@@ -4842,7 +5925,10 @@
      "reason": "how many 6s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s62"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s64",
@@ -4852,7 +5938,10 @@
       "step:s63"
      ],
      "result": 6,
-     "reason": "1 × 6 is 6 tens used"
+     "reason": "1 × 6 is 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s65",
@@ -4862,7 +5951,10 @@
       "step:s64"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s66",
@@ -4872,7 +5964,10 @@
       "step:s4#0"
      ],
      "result": 23,
-     "reason": "2 tens left and 3 ones make 23 ones"
+     "reason": "2 tens left and 3 ones make 23 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s67",
@@ -4888,7 +5983,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s68",
@@ -4901,7 +5999,10 @@
      "reason": "how many 6s fit in 23 ones? 3, so 3 in the ones of the quotient",
      "after": [
       "step:s67"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s69",
@@ -4911,7 +6012,10 @@
       "step:s60"
      ],
      "result": 18,
-     "reason": "3 × 6 = 18 ones used"
+     "reason": "3 × 6 = 18 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s70",
@@ -4923,7 +6027,10 @@
       8,
       1
      ],
-     "reason": "write the ones used, 18, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s71",
@@ -4939,7 +6046,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s72",
@@ -4957,7 +6067,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s71"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s73",
@@ -4969,7 +6082,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s72"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s74",
@@ -4978,7 +6094,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "the ten you took joins the ones: 3 becomes 13"
+     "reason": "the ten you took joins the ones: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s75",
@@ -4988,7 +6107,10 @@
       "step:s70#0"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 13 − 8"
+     "reason": "subtract the ones digits: 13 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s76",
@@ -5004,7 +6126,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s77",
@@ -5017,7 +6142,10 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s76"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s78",
@@ -5026,7 +6154,10 @@
       "step:s75"
      ],
      "result": false,
-     "reason": "5 left over: it does not divide"
+     "reason": "5 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s79",
@@ -5041,7 +6172,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s80",
@@ -5053,7 +6187,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s79"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s81",
@@ -5069,7 +6206,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s82",
@@ -5088,7 +6228,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s81"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s83",
@@ -5101,7 +6244,10 @@
      "reason": "how many 7s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s82"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s84",
@@ -5111,7 +6257,10 @@
       "step:s83"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 tens used"
+     "reason": "1 × 7 is 7 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s85",
@@ -5121,7 +6270,10 @@
       "step:s84"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s86",
@@ -5131,7 +6283,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "1 ten left and 3 ones make 13 ones"
+     "reason": "1 ten left and 3 ones make 13 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s87",
@@ -5147,7 +6302,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s88",
@@ -5160,7 +6318,10 @@
      "reason": "how many 7s fit in 13 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s87"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s89",
@@ -5170,7 +6331,10 @@
       "step:s88"
      ],
      "result": 7,
-     "reason": "1 × 7 is 7 ones used"
+     "reason": "1 × 7 is 7 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s90",
@@ -5180,7 +6344,10 @@
       "step:s89"
      ],
      "result": 6,
-     "reason": "take the ones used from the ones there are: 13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s91",
@@ -5189,7 +6356,10 @@
       "step:s90"
      ],
      "result": false,
-     "reason": "6 left over: it does not divide"
+     "reason": "6 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s92",
@@ -5204,7 +6374,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s93",
@@ -5216,7 +6389,10 @@
      "reason": "the next number to try: 8",
      "after": [
       "step:s92"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s94",
@@ -5232,7 +6408,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s95",
@@ -5251,7 +6430,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s94"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s96",
@@ -5264,7 +6446,10 @@
      "reason": "how many 8s fit in 8 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s95"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s97",
@@ -5274,7 +6459,10 @@
       "step:s96"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8 tens used"
+     "reason": "1 × 8 is 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s98",
@@ -5284,7 +6472,10 @@
       "step:s97"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s99",
@@ -5294,7 +6485,10 @@
       "step:s4#0"
      ],
      "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "reason": "nothing left over, so the ones are just the 3 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s100",
@@ -5310,7 +6504,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s101",
@@ -5323,7 +6520,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s100"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s102",
@@ -5332,7 +6532,10 @@
       "step:s99"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s103",
@@ -5347,7 +6550,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s104",
@@ -5359,7 +6565,10 @@
      "reason": "the next number to try: 9",
      "after": [
       "step:s103"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s105",
@@ -5375,7 +6584,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s106",
@@ -5388,7 +6600,10 @@
      "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s105"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s107",
@@ -5398,7 +6613,10 @@
       "step:s104"
      ],
      "result": 81,
-     "reason": "9 groups of 9 use up 81"
+     "reason": "9 groups of 9 use up 81",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s108",
@@ -5410,7 +6628,10 @@
       1,
       8
      ],
-     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+     "reason": "write what is used, 81, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s109",
@@ -5426,7 +6647,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s110",
@@ -5439,7 +6663,10 @@
      "reason": "subtract the ones digits: 3 − 1",
      "after": [
       "step:s109"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s111",
@@ -5455,7 +6682,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s112",
@@ -5468,7 +6698,10 @@
      "reason": "subtract the tens digits: 8 − 8: nothing is left",
      "after": [
       "step:s111"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s113",
@@ -5477,7 +6710,10 @@
       "step:s110"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s114",
@@ -5492,7 +6728,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s115",
@@ -5504,7 +6743,10 @@
      "reason": "the next number to try: 10",
      "after": [
       "step:s114"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s116",
@@ -5520,7 +6762,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s117",
@@ -5533,7 +6778,8 @@
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
       "step:s116"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

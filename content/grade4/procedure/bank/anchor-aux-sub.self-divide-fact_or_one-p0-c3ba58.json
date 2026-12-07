@@ -1,0 +1,39 @@
+{
+ "id": "anchor-aux-sub.self-divide-fact_or_one-p0-c3ba58",
+ "family": "step:aux:sub.self:divide:fact_or_one,p0",
+ "numbers": "written (the work of div_exact.89d1ed80 before step s3)",
+ "params": {
+  "inputs": [
+   "given:a",
+   "given:s2"
+  ]
+ },
+ "givens": {
+  "a": 36,
+  "b": 4,
+  "s1": 9,
+  "s2": 36
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.self",
+     "inputs": [
+      "given:a",
+      "given:s2"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 36 − 36: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:sub.self:divide:fact_or_one,p0"
+}

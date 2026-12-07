@@ -1,0 +1,88 @@
+{
+ "id": "anchor-aux-pv.all_zero-column_add_many-p0-80de27",
+ "family": "step:aux:pv.all_zero:column_add_many:p0[]",
+ "numbers": "written (the work of W-area_perimeter-gate before step s7)",
+ "params": {
+  "inputs": [
+   "given:s6#0",
+   "given:s6#0"
+  ]
+ },
+ "givens": {
+  "l": 7,
+  "w": 3,
+  "story": [
+   {
+    "text": "A rectangle is 7 units long and 3 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       7,
+       3
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       7,
+       3,
+       7,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   7,
+   3
+  ],
+  "s2": 21,
+  "s3": [
+   7,
+   3,
+   7,
+   3
+  ],
+  "s4": [
+   "+",
+   7,
+   3,
+   7,
+   3
+  ],
+  "s5": 10,
+  "s6": [
+   0,
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "given:s6#0",
+      "given:s6#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.all_zero:column_add_many:p0[]"
+}

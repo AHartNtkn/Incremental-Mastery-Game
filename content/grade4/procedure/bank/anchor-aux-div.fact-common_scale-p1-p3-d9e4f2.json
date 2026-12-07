@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-div.fact-common_scale-p1-p3-d9e4f2",
+ "family": "step:aux:div.fact:common_scale:p1,p3",
+ "numbers": "written (the work of equiv_test_model.2eb79767 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s1",
+   "given:a_d"
+  ]
+ },
+ "givens": {
+  "a_n": 5,
+  "a_d": 6,
+  "model": [
+   12,
+   10
+  ],
+  "s1": 12,
+  "s2": 10,
+  "s3": "scale one fraction"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:s1",
+      "given:a_d"
+     ],
+     "result": 2,
+     "reason": "12 ÷ 6: 6 × 2 = 12",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:div.fact:common_scale:p1,p3"
+}

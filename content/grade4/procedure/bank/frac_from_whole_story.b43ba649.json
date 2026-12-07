@@ -75,7 +75,8 @@
      "reason": "1 and 4 taken from 10: what is left is the other part of 10 (1 = 10/10)",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s4",
@@ -85,7 +86,10 @@
       "step:s3#2"
      ],
      "result": 9,
-     "reason": "take the next of the parts used from what is left: 10 − 1"
+     "reason": "take the next of the parts used from what is left: 10 − 1",
+     "aux": {
+      "key": "sub_many:p0,p1"
+     }
     },
     {
      "id": "s5",
@@ -95,7 +99,10 @@
       "step:s3#3"
      ],
      "result": 5,
-     "reason": "take the next of the parts used from what is left: 9 − 4"
+     "reason": "take the next of the parts used from what is left: 9 − 4",
+     "aux": {
+      "key": "sub_many:p0,p1"
+     }
     },
     {
      "id": "s6",
@@ -108,7 +115,8 @@
       5,
       10
      ],
-     "reason": "5 parts of size 1/10 are left: 5/10"
+     "reason": "5 parts of size 1/10 are left: 5/10",
+     "aux": {}
     }
    ]
   },
@@ -163,7 +171,8 @@
      "reason": "1 and 4 taken from 10: what is left is the other part of 10 (1 = 10/10)",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s4",
@@ -173,7 +182,10 @@
       "step:s3#3"
      ],
      "result": 5,
-     "reason": "add the first of the parts used and the second of the parts used: 1 + 4"
+     "reason": "add the first of the parts used and the second of the parts used: 1 + 4",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -183,7 +195,10 @@
       "step:s4"
      ],
      "result": 5,
-     "reason": "take the known parts together from the whole: 10 − 5"
+     "reason": "take the known parts together from the whole: 10 − 5",
+     "aux": {
+      "key": "missing_part_of:add_many,p0"
+     }
     },
     {
      "id": "s6",
@@ -196,7 +211,8 @@
       5,
       10
      ],
-     "reason": "5 parts of size 1/10 are left: 5/10"
+     "reason": "5 parts of size 1/10 are left: 5/10",
+     "aux": {}
     }
    ]
   }

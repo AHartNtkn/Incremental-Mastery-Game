@@ -34,7 +34,8 @@
       200,
       4
      ],
-     "reason": "200 cut into 4 equal intervals: one interval times 4 makes 200"
+     "reason": "200 cut into 4 equal intervals: one interval times 4 makes 200",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -47,7 +48,10 @@
       0,
       2
      ],
-     "reason": "write the label, 200, in the place-value chart, one digit per place"
+     "reason": "write the label, 200, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s4",
@@ -63,7 +67,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -76,7 +83,10 @@
      "reason": "2 hundreds left and 0 tens make 20 tens",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -92,7 +102,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -105,7 +118,10 @@
      "reason": "how many 4s fit in 20 tens? 5, so 5 in the tens of the quotient",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s8",
@@ -115,7 +131,10 @@
       "step:s2#2"
      ],
      "result": 20,
-     "reason": "5 × 4 = 20 tens used"
+     "reason": "5 × 4 = 20 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s9",
@@ -125,7 +144,10 @@
       "step:s8"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 20 − 20: nothing is left"
+     "reason": "take the tens used from the tens there are: 20 − 20: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s10",
@@ -135,7 +157,10 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "nothing left over, so the ones are just the 0 ones"
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s11",
@@ -145,7 +170,10 @@
       "step:s2#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient"
+     "reason": "so 0 in the ones of the quotient",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -155,7 +183,10 @@
       "step:s11"
      ],
      "result": 50,
-     "reason": "read the quotient: the groups from each place off the chart: 50"
+     "reason": "read the quotient: the groups from each place off the chart: 50",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s13",
@@ -178,7 +209,8 @@
       3,
       50
      ],
-     "reason": "3 intervals of 50 each"
+     "reason": "3 intervals of 50 each",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -190,7 +222,10 @@
       0,
       5
      ],
-     "reason": "write the amount in each, 50, in the place-value chart, one digit per place"
+     "reason": "write the amount in each, 50, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p0"
+     }
     },
     {
      "id": "s16",
@@ -200,7 +235,10 @@
       "step:s14#1"
      ],
      "result": 15,
-     "reason": "the tens digit of the amount in each times the ones digit of the intervals: 5 × 3 = 15"
+     "reason": "the tens digit of the amount in each times the ones digit of the intervals: 5 × 3 = 15",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s17",
@@ -209,7 +247,10 @@
       "step:s16"
      ],
      "result": 150,
-     "reason": "5 tens × 3 = 15 tens, which is 150"
+     "reason": "5 tens × 3 = 15 tens, which is 150",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     }
    ]
   }

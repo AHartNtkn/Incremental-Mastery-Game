@@ -1,0 +1,48 @@
+{
+ "id": "anchor-aux-frac.cmp_like-frac_compare-common_scale-3a2f13",
+ "family": "step:aux:frac.cmp_like:frac_compare:common_scale",
+ "numbers": "written (the work of frac_compare_test.0867a477 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:s2",
+   "given:s4",
+   "given:s2"
+  ]
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 4,
+  "op": "<",
+  "c_n": 4,
+  "c_d": 5,
+  "s1": "use the product of the denominators",
+  "s2": 20,
+  "s3": 15,
+  "s4": 16
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:s3",
+      "given:s2",
+      "given:s4",
+      "given:s2"
+     ],
+     "result": "<",
+     "reason": "both in twentieths: compare how many, 15 and 16",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.cmp_like:frac_compare:common_scale"
+}

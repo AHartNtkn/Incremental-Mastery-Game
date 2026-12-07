@@ -1,0 +1,77 @@
+{
+ "id": "anchor-aux-mix.decide_keep-04a326",
+ "family": "step:aux:mix.decide_keep",
+ "numbers": "written (the work of mixed_add_story.f547245e before step s4)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:d"
+  ]
+ },
+ "givens": {
+  "w1": 1,
+  "n1": 3,
+  "w2": 0,
+  "n2": 3,
+  "d": 4,
+  "story": [
+   {
+    "text": "Rosa mixes 1 3/4 gallons of one juice with 3/4 gallon of another. How many gallons of juice does she make?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "+",
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "s2": "already the same",
+  "s3": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:s3",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "6 parts are at least 4: they make another whole",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mix.decide_keep"
+}

@@ -40,7 +40,8 @@
       38,
       17
      ],
-     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part"
+     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -52,7 +53,10 @@
       0,
       9
      ],
-     "reason": "write what is left so far, 90, in the place-value chart, one digit per place"
+     "reason": "write what is left so far, 90, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s3",
@@ -64,7 +68,10 @@
       8,
       3
      ],
-     "reason": "write the next of the known parts, 38, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 38, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -80,7 +87,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -98,7 +108,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -110,7 +123,10 @@
      "reason": "take one from the tens: 9 becomes 8",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -119,7 +135,10 @@
       "step:s2#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -129,7 +148,10 @@
       "step:s3#0"
      ],
      "result": 2,
-     "reason": "subtract the ones digits: 10 − 8"
+     "reason": "subtract the ones digits: 10 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -145,7 +167,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -158,7 +183,10 @@
      "reason": "subtract the tens digits: 8 − 3",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -170,7 +198,10 @@
       7,
       1
      ],
-     "reason": "write the next of the known parts, 17, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 17, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s12",
@@ -186,7 +217,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -204,7 +238,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -216,7 +253,10 @@
      "reason": "take one from the tens: 5 becomes 4",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -225,7 +265,10 @@
       "step:s8"
      ],
      "result": 12,
-     "reason": "the ten you took joins the ones: 2 becomes 12"
+     "reason": "the ten you took joins the ones: 2 becomes 12",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -235,7 +278,10 @@
       "step:s11#0"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 12 − 7"
+     "reason": "subtract the ones digits: 12 − 7",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s17",
@@ -251,7 +297,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s18",
@@ -264,7 +313,10 @@
      "reason": "subtract the tens digits: 4 − 1",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -274,7 +326,10 @@
       "step:s16"
      ],
      "result": 35,
-     "reason": "read what is left off the chart: 35"
+     "reason": "read what is left off the chart: 35",
+     "aux": {
+      "key": "sub_many:column_sub"
+     }
     }
    ]
   },
@@ -294,7 +349,8 @@
       38,
       17
      ],
-     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part"
+     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -306,7 +362,10 @@
       8,
       3
      ],
-     "reason": "write the first of the known parts, 38, in the place-value chart, one digit per place"
+     "reason": "write the first of the known parts, 38, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -318,7 +377,10 @@
       7,
       1
      ],
-     "reason": "write the second of the known parts, 17, in the place-value chart, one digit per place"
+     "reason": "write the second of the known parts, 17, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -328,7 +390,10 @@
       "step:s3#0"
      ],
      "result": 15,
-     "reason": "add the ones digits: 8 + 7"
+     "reason": "add the ones digits: 8 + 7",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -343,7 +408,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -355,7 +423,10 @@
      "reason": "keep the 5 in the ones",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -364,7 +435,10 @@
       "step:s4"
      ],
      "result": 1,
-     "reason": "the 1 ten of 15 goes to the tens as 1"
+     "reason": "the 1 ten of 15 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -374,7 +448,10 @@
       "step:s3#1"
      ],
      "result": 4,
-     "reason": "add the tens digits: 3 + 1"
+     "reason": "add the tens digits: 3 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -384,7 +461,10 @@
       "step:s7"
      ],
      "result": 5,
-     "reason": "and the 1 carried into the tens: 4 + 1"
+     "reason": "and the 1 carried into the tens: 4 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s10",
@@ -399,7 +479,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -412,7 +495,10 @@
      "reason": "read the sum off the chart: 55",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s12",
@@ -424,7 +510,10 @@
       0,
       9
      ],
-     "reason": "write the whole, 90, in the place-value chart, one digit per place"
+     "reason": "write the whole, 90, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s13",
@@ -440,7 +529,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -458,7 +550,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -470,7 +565,10 @@
      "reason": "take one from the tens: 9 becomes 8",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -479,7 +577,10 @@
       "step:s12#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -489,7 +590,10 @@
       "step:s6"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 10 − 5"
+     "reason": "subtract the ones digits: 10 − 5",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s18",
@@ -505,7 +609,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -518,7 +625,10 @@
      "reason": "subtract the tens digits: 8 − 5",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -528,7 +638,10 @@
       "step:s17"
      ],
      "result": 35,
-     "reason": "read the difference off the chart: 35"
+     "reason": "read the difference off the chart: 35",
+     "aux": {
+      "key": "missing_part_of:column_sub"
+     }
     }
    ]
   }

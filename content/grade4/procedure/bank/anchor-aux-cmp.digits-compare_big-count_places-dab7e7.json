@@ -1,0 +1,51 @@
+{
+ "id": "anchor-aux-cmp.digits-compare_big-count_places-dab7e7",
+ "family": "step:aux:cmp.digits:compare_big:count_places",
+ "numbers": "written (the work of frac_compare_half.6568f063 before step s8)",
+ "params": {
+  "inputs": [
+   "given:s5",
+   "given:s7"
+  ]
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 5,
+  "c_n": 4,
+  "c_d": 10,
+  "s1": 6,
+  "s2": ">",
+  "s3": 8,
+  "s4": [
+   8
+  ],
+  "s5": 1,
+  "s6": [
+   0,
+   1
+  ],
+  "s7": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s5",
+      "given:s7"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cmp.digits:compare_big:count_places"
+}

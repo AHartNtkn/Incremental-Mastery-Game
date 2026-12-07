@@ -1,0 +1,67 @@
+{
+ "id": "anchor-aux-sub.fact-column_sub-p0-p1-ad9e3c",
+ "family": "step:aux:sub.fact:column_sub:p0[],p1[]",
+ "numbers": "written (the work of angle_missing.eb5b0266 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s2#0",
+   "given:s3#0"
+  ]
+ },
+ "givens": {
+  "whole": 87,
+  "known": [
+   64
+  ],
+  "story": [
+   {
+    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       87,
+       64
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   87,
+   64
+  ],
+  "s2": [
+   7,
+   8
+  ],
+  "s3": [
+   4,
+   6
+  ],
+  "s4": "no regroup"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s2#0",
+      "given:s3#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 7 − 4",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:sub.fact:column_sub:p0[],p1[]"
+}

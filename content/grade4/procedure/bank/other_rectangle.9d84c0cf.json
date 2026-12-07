@@ -40,7 +40,8 @@
       "given:l"
      ],
      "result": false,
-     "reason": "1 is not 4"
+     "reason": "1 is not 4",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -50,7 +51,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "1 is not 9, so the 1 by 36 rectangle is a different one"
+     "reason": "1 is not 9, so the 1 by 36 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -65,7 +67,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -75,7 +78,10 @@
       "step:s5#1"
      ],
      "result": 13,
-     "reason": "add the next of the sides: 4 + 9"
+     "reason": "add the next of the sides: 4 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -85,7 +91,10 @@
       "step:s5#2"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 13 + 4"
+     "reason": "add the next of the sides: 13 + 4",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -95,7 +104,10 @@
       "step:s5#3"
      ],
      "result": 26,
-     "reason": "add the next of the sides: 17 + 9"
+     "reason": "add the next of the sides: 17 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -110,7 +122,8 @@
       1,
       36
      ],
-     "reason": "the new rectangle has two sides of 1 and two of 36"
+     "reason": "the new rectangle has two sides of 1 and two of 36",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -121,7 +134,10 @@
      "result": [
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s11",
@@ -133,7 +149,10 @@
       6,
       3
      ],
-     "reason": "write one of the sides, 36, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s12",
@@ -144,7 +163,10 @@
      "result": [
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s13",
@@ -156,7 +178,10 @@
       6,
       3
      ],
-     "reason": "write one of the sides, 36, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s14",
@@ -166,7 +191,10 @@
       "step:s11#0"
      ],
      "result": 7,
-     "reason": "add the ones digits: 1 + 6"
+     "reason": "add the ones digits: 1 + 6",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -176,7 +204,10 @@
       "step:s12#0"
      ],
      "result": 8,
-     "reason": "and the next ones digit: 7 + 1"
+     "reason": "and the next ones digit: 7 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -186,7 +217,10 @@
       "step:s13#0"
      ],
      "result": 14,
-     "reason": "and the next ones digit: 8 + 6"
+     "reason": "and the next ones digit: 8 + 6",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -201,7 +235,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -213,7 +250,10 @@
      "reason": "keep the 4 in the ones",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -222,7 +262,10 @@
       "step:s16"
      ],
      "result": 1,
-     "reason": "the 1 ten of 14 goes to the tens as 1"
+     "reason": "the 1 ten of 14 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -232,7 +275,10 @@
       "step:s13#1"
      ],
      "result": 6,
-     "reason": "add the tens digits: 3 + 3"
+     "reason": "add the tens digits: 3 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -242,7 +288,10 @@
       "step:s19"
      ],
      "result": 7,
-     "reason": "and the 1 carried into the tens: 6 + 1"
+     "reason": "and the 1 carried into the tens: 6 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s22",
@@ -257,7 +306,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -270,7 +322,10 @@
      "reason": "read the sum off the chart: 74",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s24",
@@ -280,7 +335,8 @@
       "step:s8"
      ],
      "result": false,
-     "reason": "74 around against 26 around: the perimeter is different"
+     "reason": "74 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s25",
@@ -293,7 +349,8 @@
       1,
       36
      ],
-     "reason": "1 by 36"
+     "reason": "1 by 36",
+     "aux": {}
     }
    ]
   },
@@ -331,7 +388,8 @@
       "given:l"
      ],
      "result": false,
-     "reason": "1 is not 4"
+     "reason": "1 is not 4",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -341,7 +399,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "1 is not 9, so the 1 by 36 rectangle is a different one"
+     "reason": "1 is not 9, so the 1 by 36 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -356,7 +415,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -366,7 +426,8 @@
       "step:s5#0"
      ],
      "result": 8,
-     "reason": "add the length and the same again: 4 + 4"
+     "reason": "add the length and the same again: 4 + 4",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -376,7 +437,8 @@
       "step:s5#1"
      ],
      "result": 18,
-     "reason": "add the width and the same again: 9 + 9"
+     "reason": "add the width and the same again: 9 + 9",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -387,7 +449,10 @@
      "result": [
       8
      ],
-     "reason": "write two lengths, 8, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 8, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -399,7 +464,10 @@
       8,
       1
      ],
-     "reason": "write two widths, 18, in the place-value chart, one digit per place"
+     "reason": "write two widths, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s10",
@@ -409,7 +477,10 @@
       "step:s9#0"
      ],
      "result": 16,
-     "reason": "add the ones digits: 8 + 8"
+     "reason": "add the ones digits: 8 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -424,7 +495,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -436,7 +510,10 @@
      "reason": "keep the 6 in the ones",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -445,7 +522,10 @@
       "step:s10"
      ],
      "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1"
+     "reason": "the 1 ten of 16 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -455,7 +535,10 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1"
+     "reason": "and the 1 carried into the tens: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s15",
@@ -470,7 +553,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -483,7 +569,8 @@
      "reason": "read the sum off the chart: 26",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s17",
@@ -498,7 +585,8 @@
       1,
       36
      ],
-     "reason": "the new rectangle has two sides of 1 and two of 36"
+     "reason": "the new rectangle has two sides of 1 and two of 36",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -508,7 +596,8 @@
       "step:s17#0"
      ],
      "result": 2,
-     "reason": "add the length and the same again: 1 + 1"
+     "reason": "add the length and the same again: 1 + 1",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -520,7 +609,10 @@
       6,
       3
      ],
-     "reason": "write the width, 36, in the place-value chart, one digit per place"
+     "reason": "write the width, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s20",
@@ -530,7 +622,10 @@
       "step:s19#0"
      ],
      "result": 12,
-     "reason": "add the ones digits: 6 + 6"
+     "reason": "add the ones digits: 6 + 6",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -545,7 +640,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -557,7 +655,10 @@
      "reason": "keep the 2 in the ones",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -566,7 +667,10 @@
       "step:s20"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the tens as 1"
+     "reason": "the 1 ten of 12 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -576,7 +680,10 @@
       "step:s19#1"
      ],
      "result": 6,
-     "reason": "add the tens digits: 3 + 3"
+     "reason": "add the tens digits: 3 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -586,7 +693,10 @@
       "step:s23"
      ],
      "result": 7,
-     "reason": "and the 1 carried into the tens: 6 + 1"
+     "reason": "and the 1 carried into the tens: 6 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s26",
@@ -601,7 +711,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -614,7 +727,8 @@
      "reason": "read the sum off the chart: 72",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s28",
@@ -625,7 +739,10 @@
      "result": [
       2
      ],
-     "reason": "write two lengths, 2, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 2, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s29",
@@ -635,7 +752,10 @@
       "step:s22"
      ],
      "result": 4,
-     "reason": "add the ones digits: 2 + 2"
+     "reason": "add the ones digits: 2 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s30",
@@ -650,7 +770,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s31",
@@ -662,7 +785,10 @@
      "reason": "nothing else in the tens: bring the 7 down",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s32",
@@ -672,7 +798,8 @@
       "step:s29"
      ],
      "result": 74,
-     "reason": "read the sum off the chart: 74"
+     "reason": "read the sum off the chart: 74",
+     "aux": {}
     },
     {
      "id": "s33",
@@ -682,7 +809,8 @@
       "step:s16"
      ],
      "result": false,
-     "reason": "74 around against 26 around: the perimeter is different"
+     "reason": "74 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s34",
@@ -695,7 +823,8 @@
       1,
       36
      ],
-     "reason": "1 by 36"
+     "reason": "1 by 36",
+     "aux": {}
     }
    ]
   },
@@ -733,7 +862,8 @@
       "given:l"
      ],
      "result": false,
-     "reason": "1 is not 4"
+     "reason": "1 is not 4",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -743,7 +873,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "1 is not 9, so the 1 by 36 rectangle is a different one"
+     "reason": "1 is not 9, so the 1 by 36 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -758,7 +889,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -768,7 +900,8 @@
       "step:s5#1"
      ],
      "result": 13,
-     "reason": "add the length and the width: 4 + 9"
+     "reason": "add the length and the width: 4 + 9",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -780,7 +913,10 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -790,7 +926,10 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3"
+     "reason": "add the ones digits: 3 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -805,7 +944,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -818,7 +960,10 @@
      "reason": "add the tens digits: 1 + 1",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -833,7 +978,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -846,7 +994,8 @@
      "reason": "read the sum off the chart: 26",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s13",
@@ -861,7 +1010,8 @@
       1,
       36
      ],
-     "reason": "the new rectangle has two sides of 1 and two of 36"
+     "reason": "the new rectangle has two sides of 1 and two of 36",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -872,7 +1022,10 @@
      "result": [
       1
      ],
-     "reason": "write the length, 1, in the place-value chart, one digit per place"
+     "reason": "write the length, 1, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s15",
@@ -884,7 +1037,10 @@
       6,
       3
      ],
-     "reason": "write the width, 36, in the place-value chart, one digit per place"
+     "reason": "write the width, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s16",
@@ -894,7 +1050,10 @@
       "step:s15#0"
      ],
      "result": 7,
-     "reason": "add the ones digits: 1 + 6"
+     "reason": "add the ones digits: 1 + 6",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -909,7 +1068,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -921,7 +1083,10 @@
      "reason": "nothing else in the tens: bring the 3 down",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -931,7 +1096,8 @@
       "step:s16"
      ],
      "result": 37,
-     "reason": "read the sum off the chart: 37"
+     "reason": "read the sum off the chart: 37",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -941,7 +1107,10 @@
       "step:s16"
      ],
      "result": 14,
-     "reason": "add the ones digits: 7 + 7"
+     "reason": "add the ones digits: 7 + 7",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -956,7 +1125,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -968,7 +1140,10 @@
      "reason": "keep the 4 in the ones",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -977,7 +1152,10 @@
       "step:s20"
      ],
      "result": 1,
-     "reason": "the 1 ten of 14 goes to the tens as 1"
+     "reason": "the 1 ten of 14 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -987,7 +1165,10 @@
       "step:s18"
      ],
      "result": 6,
-     "reason": "add the tens digits: 3 + 3"
+     "reason": "add the tens digits: 3 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -997,7 +1178,10 @@
       "step:s23"
      ],
      "result": 7,
-     "reason": "and the 1 carried into the tens: 6 + 1"
+     "reason": "and the 1 carried into the tens: 6 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s26",
@@ -1012,7 +1196,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -1025,7 +1212,8 @@
      "reason": "read the sum off the chart: 74",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s28",
@@ -1035,7 +1223,8 @@
       "step:s12"
      ],
      "result": false,
-     "reason": "74 around against 26 around: the perimeter is different"
+     "reason": "74 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s29",
@@ -1048,7 +1237,8 @@
       1,
       36
      ],
-     "reason": "1 by 36"
+     "reason": "1 by 36",
+     "aux": {}
     }
    ]
   },
@@ -1086,7 +1276,8 @@
       "given:l"
      ],
      "result": false,
-     "reason": "6 is not 4"
+     "reason": "6 is not 4",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -1096,7 +1287,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "6 is not 9, so the 6 by 6 rectangle is a different one"
+     "reason": "6 is not 9, so the 6 by 6 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -1111,7 +1303,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -1121,7 +1314,10 @@
       "step:s5#1"
      ],
      "result": 13,
-     "reason": "add the next of the sides: 4 + 9"
+     "reason": "add the next of the sides: 4 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -1131,7 +1327,10 @@
       "step:s5#2"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 13 + 4"
+     "reason": "add the next of the sides: 13 + 4",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -1141,7 +1340,10 @@
       "step:s5#3"
      ],
      "result": 26,
-     "reason": "add the next of the sides: 17 + 9"
+     "reason": "add the next of the sides: 17 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -1151,7 +1353,8 @@
       "step:s2#1"
      ],
      "result": "square",
-     "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square"
+     "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -1160,7 +1363,8 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides"
+     "reason": "a square has 4 equal sides",
+     "aux": {}
     },
     {
      "id": "s11",
@@ -1174,7 +1378,8 @@
       4,
       6
      ],
-     "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side"
+     "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side",
+     "aux": {}
     },
     {
      "id": "s12",
@@ -1184,7 +1389,8 @@
       "step:s11#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6"
+     "reason": "multiply the sides by the side: 4 × 6",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -1194,7 +1400,8 @@
       "step:s8"
      ],
      "result": false,
-     "reason": "24 around against 26 around: the perimeter is different"
+     "reason": "24 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -1207,7 +1414,8 @@
       6,
       6
      ],
-     "reason": "6 by 6"
+     "reason": "6 by 6",
+     "aux": {}
     }
    ]
   },
@@ -1245,7 +1453,8 @@
       "given:l"
      ],
      "result": false,
-     "reason": "6 is not 4"
+     "reason": "6 is not 4",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -1255,7 +1464,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "6 is not 9, so the 6 by 6 rectangle is a different one"
+     "reason": "6 is not 9, so the 6 by 6 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -1270,7 +1480,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -1280,7 +1491,8 @@
       "step:s5#0"
      ],
      "result": 8,
-     "reason": "add the length and the same again: 4 + 4"
+     "reason": "add the length and the same again: 4 + 4",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -1290,7 +1502,8 @@
       "step:s5#1"
      ],
      "result": 18,
-     "reason": "add the width and the same again: 9 + 9"
+     "reason": "add the width and the same again: 9 + 9",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -1301,7 +1514,10 @@
      "result": [
       8
      ],
-     "reason": "write two lengths, 8, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 8, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -1313,7 +1529,10 @@
       8,
       1
      ],
-     "reason": "write two widths, 18, in the place-value chart, one digit per place"
+     "reason": "write two widths, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s10",
@@ -1323,7 +1542,10 @@
       "step:s9#0"
      ],
      "result": 16,
-     "reason": "add the ones digits: 8 + 8"
+     "reason": "add the ones digits: 8 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -1338,7 +1560,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -1350,7 +1575,10 @@
      "reason": "keep the 6 in the ones",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -1359,7 +1587,10 @@
       "step:s10"
      ],
      "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1"
+     "reason": "the 1 ten of 16 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -1369,7 +1600,10 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1"
+     "reason": "and the 1 carried into the tens: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s15",
@@ -1384,7 +1618,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -1397,7 +1634,8 @@
      "reason": "read the sum off the chart: 26",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s17",
@@ -1407,7 +1645,8 @@
       "step:s2#1"
      ],
      "result": "square",
-     "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square"
+     "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -1416,7 +1655,8 @@
       "step:s17"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides"
+     "reason": "a square has 4 equal sides",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -1430,7 +1670,8 @@
       4,
       6
      ],
-     "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side"
+     "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -1440,7 +1681,8 @@
       "step:s19#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6"
+     "reason": "multiply the sides by the side: 4 × 6",
+     "aux": {}
     },
     {
      "id": "s21",
@@ -1450,7 +1692,8 @@
       "step:s16"
      ],
      "result": false,
-     "reason": "24 around against 26 around: the perimeter is different"
+     "reason": "24 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s22",
@@ -1463,7 +1706,8 @@
       6,
       6
      ],
-     "reason": "6 by 6"
+     "reason": "6 by 6",
+     "aux": {}
     }
    ]
   },
@@ -1501,7 +1745,8 @@
       "given:l"
      ],
      "result": false,
-     "reason": "6 is not 4"
+     "reason": "6 is not 4",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -1511,7 +1756,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "6 is not 9, so the 6 by 6 rectangle is a different one"
+     "reason": "6 is not 9, so the 6 by 6 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -1526,7 +1772,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -1536,7 +1783,8 @@
       "step:s5#1"
      ],
      "result": 13,
-     "reason": "add the length and the width: 4 + 9"
+     "reason": "add the length and the width: 4 + 9",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -1548,7 +1796,10 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -1558,7 +1809,10 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3"
+     "reason": "add the ones digits: 3 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -1573,7 +1827,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -1586,7 +1843,10 @@
      "reason": "add the tens digits: 1 + 1",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -1601,7 +1861,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -1614,7 +1877,8 @@
      "reason": "read the sum off the chart: 26",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s13",
@@ -1624,7 +1888,8 @@
       "step:s2#1"
      ],
      "result": "square",
-     "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square"
+     "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -1633,7 +1898,8 @@
       "step:s13"
      ],
      "result": 4,
-     "reason": "a square has 4 equal sides"
+     "reason": "a square has 4 equal sides",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -1647,7 +1913,8 @@
       4,
       6
      ],
-     "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side"
+     "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side",
+     "aux": {}
     },
     {
      "id": "s16",
@@ -1657,7 +1924,8 @@
       "step:s15#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6"
+     "reason": "multiply the sides by the side: 4 × 6",
+     "aux": {}
     },
     {
      "id": "s17",
@@ -1667,7 +1935,8 @@
       "step:s12"
      ],
      "result": false,
-     "reason": "24 around against 26 around: the perimeter is different"
+     "reason": "24 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -1680,7 +1949,8 @@
       6,
       6
      ],
-     "reason": "6 by 6"
+     "reason": "6 by 6",
+     "aux": {}
     }
    ]
   },
@@ -1733,7 +2003,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -1746,7 +2019,10 @@
      "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -1756,7 +2032,10 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 tens used"
+     "reason": "1 × 2 is 2 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -1766,7 +2045,10 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 3 − 2"
+     "reason": "take the tens used from the tens there are: 3 − 2",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -1776,7 +2058,10 @@
       "step:s3#0"
      ],
      "result": 16,
-     "reason": "1 ten left and 6 ones make 16 ones"
+     "reason": "1 ten left and 6 ones make 16 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -1792,7 +2077,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -1805,7 +2093,10 @@
      "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -1815,7 +2106,10 @@
       "step:s2"
      ],
      "result": 16,
-     "reason": "8 × 2 = 16 ones used"
+     "reason": "8 × 2 = 16 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -1825,7 +2119,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left"
+     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -1835,7 +2132,10 @@
       "step:s10"
      ],
      "result": 18,
-     "reason": "read the quotient: the groups from each place off the chart: 18"
+     "reason": "read the quotient: the groups from each place off the chart: 18",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s14",
@@ -1844,7 +2144,8 @@
       "step:s12"
      ],
      "result": true,
-     "reason": "0 left over"
+     "reason": "0 left over",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -1859,7 +2160,8 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {}
     },
     {
      "id": "s16",
@@ -1872,7 +2174,8 @@
      "reason": "2 is not 4",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s17",
@@ -1882,7 +2185,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "2 is not 9, so the 2 by 18 rectangle is a different one"
+     "reason": "2 is not 9, so the 2 by 18 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -1897,7 +2201,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -1907,7 +2212,10 @@
       "step:s18#1"
      ],
      "result": 13,
-     "reason": "add the next of the sides: 4 + 9"
+     "reason": "add the next of the sides: 4 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s20",
@@ -1917,7 +2225,10 @@
       "step:s18#2"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 13 + 4"
+     "reason": "add the next of the sides: 13 + 4",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s21",
@@ -1927,7 +2238,10 @@
       "step:s18#3"
      ],
      "result": 26,
-     "reason": "add the next of the sides: 17 + 9"
+     "reason": "add the next of the sides: 17 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s22",
@@ -1942,7 +2256,8 @@
       2,
       18
      ],
-     "reason": "the new rectangle has two sides of 2 and two of 18"
+     "reason": "the new rectangle has two sides of 2 and two of 18",
+     "aux": {}
     },
     {
      "id": "s23",
@@ -1953,7 +2268,10 @@
      "result": [
       2
      ],
-     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s24",
@@ -1965,7 +2283,10 @@
       8,
       1
      ],
-     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s25",
@@ -1976,7 +2297,10 @@
      "result": [
       2
      ],
-     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s26",
@@ -1988,7 +2312,10 @@
       8,
       1
      ],
-     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s27",
@@ -1998,7 +2325,10 @@
       "step:s24#0"
      ],
      "result": 10,
-     "reason": "add the ones digits: 2 + 8"
+     "reason": "add the ones digits: 2 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s28",
@@ -2008,7 +2338,10 @@
       "step:s25#0"
      ],
      "result": 12,
-     "reason": "and the next ones digit: 10 + 2"
+     "reason": "and the next ones digit: 10 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s29",
@@ -2018,7 +2351,10 @@
       "step:s26#0"
      ],
      "result": 20,
-     "reason": "and the next ones digit: 12 + 8"
+     "reason": "and the next ones digit: 12 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s30",
@@ -2033,7 +2369,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s31",
@@ -2045,7 +2384,10 @@
      "reason": "keep the 0 in the ones",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s32",
@@ -2054,7 +2396,10 @@
       "step:s29"
      ],
      "result": 2,
-     "reason": "the 2 tens of 20 go to the tens as 2"
+     "reason": "the 2 tens of 20 go to the tens as 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s33",
@@ -2064,7 +2409,10 @@
       "step:s26#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1"
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s34",
@@ -2074,7 +2422,10 @@
       "step:s32"
      ],
      "result": 4,
-     "reason": "and the 2 carried into the tens: 2 + 2"
+     "reason": "and the 2 carried into the tens: 2 + 2",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s35",
@@ -2089,7 +2440,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s36",
@@ -2102,7 +2456,10 @@
      "reason": "read the sum off the chart: 40",
      "after": [
       "step:s35"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s37",
@@ -2112,7 +2469,8 @@
       "step:s21"
      ],
      "result": false,
-     "reason": "40 around against 26 around: the perimeter is different"
+     "reason": "40 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s38",
@@ -2125,7 +2483,8 @@
       2,
       18
      ],
-     "reason": "2 by 18"
+     "reason": "2 by 18",
+     "aux": {}
     }
    ]
   },
@@ -2178,7 +2537,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -2191,7 +2553,10 @@
      "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -2201,7 +2566,10 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 tens used"
+     "reason": "1 × 2 is 2 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -2211,7 +2579,10 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 3 − 2"
+     "reason": "take the tens used from the tens there are: 3 − 2",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -2221,7 +2592,10 @@
       "step:s3#0"
      ],
      "result": 16,
-     "reason": "1 ten left and 6 ones make 16 ones"
+     "reason": "1 ten left and 6 ones make 16 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -2237,7 +2611,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -2250,7 +2627,10 @@
      "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -2260,7 +2640,10 @@
       "step:s2"
      ],
      "result": 16,
-     "reason": "8 × 2 = 16 ones used"
+     "reason": "8 × 2 = 16 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -2270,7 +2653,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left"
+     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -2280,7 +2666,10 @@
       "step:s10"
      ],
      "result": 18,
-     "reason": "read the quotient: the groups from each place off the chart: 18"
+     "reason": "read the quotient: the groups from each place off the chart: 18",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s14",
@@ -2289,7 +2678,8 @@
       "step:s12"
      ],
      "result": true,
-     "reason": "0 left over"
+     "reason": "0 left over",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -2304,7 +2694,8 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {}
     },
     {
      "id": "s16",
@@ -2317,7 +2708,8 @@
      "reason": "2 is not 4",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s17",
@@ -2327,7 +2719,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "2 is not 9, so the 2 by 18 rectangle is a different one"
+     "reason": "2 is not 9, so the 2 by 18 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -2342,7 +2735,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -2352,7 +2746,8 @@
       "step:s18#0"
      ],
      "result": 8,
-     "reason": "add the length and the same again: 4 + 4"
+     "reason": "add the length and the same again: 4 + 4",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -2362,7 +2757,8 @@
       "step:s18#1"
      ],
      "result": 18,
-     "reason": "add the width and the same again: 9 + 9"
+     "reason": "add the width and the same again: 9 + 9",
+     "aux": {}
     },
     {
      "id": "s21",
@@ -2373,7 +2769,10 @@
      "result": [
       8
      ],
-     "reason": "write two lengths, 8, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 8, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s22",
@@ -2385,7 +2784,10 @@
       8,
       1
      ],
-     "reason": "write two widths, 18, in the place-value chart, one digit per place"
+     "reason": "write two widths, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s23",
@@ -2395,7 +2797,10 @@
       "step:s22#0"
      ],
      "result": 16,
-     "reason": "add the ones digits: 8 + 8"
+     "reason": "add the ones digits: 8 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -2410,7 +2815,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -2422,7 +2830,10 @@
      "reason": "keep the 6 in the ones",
      "after": [
       "step:s24"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s26",
@@ -2431,7 +2842,10 @@
       "step:s23"
      ],
      "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1"
+     "reason": "the 1 ten of 16 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -2441,7 +2855,10 @@
       "step:s26"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1"
+     "reason": "and the 1 carried into the tens: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s28",
@@ -2456,7 +2873,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s29",
@@ -2469,7 +2889,8 @@
      "reason": "read the sum off the chart: 26",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s30",
@@ -2484,7 +2905,8 @@
       2,
       18
      ],
-     "reason": "the new rectangle has two sides of 2 and two of 18"
+     "reason": "the new rectangle has two sides of 2 and two of 18",
+     "aux": {}
     },
     {
      "id": "s31",
@@ -2494,7 +2916,8 @@
       "step:s30#0"
      ],
      "result": 4,
-     "reason": "add the length and the same again: 2 + 2"
+     "reason": "add the length and the same again: 2 + 2",
+     "aux": {}
     },
     {
      "id": "s32",
@@ -2506,7 +2929,10 @@
       8,
       1
      ],
-     "reason": "write the width, 18, in the place-value chart, one digit per place"
+     "reason": "write the width, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s33",
@@ -2516,7 +2942,10 @@
       "step:s32#0"
      ],
      "result": 16,
-     "reason": "add the ones digits: 8 + 8"
+     "reason": "add the ones digits: 8 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s34",
@@ -2531,7 +2960,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s35",
@@ -2543,7 +2975,10 @@
      "reason": "keep the 6 in the ones",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s36",
@@ -2552,7 +2987,10 @@
       "step:s33"
      ],
      "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1"
+     "reason": "the 1 ten of 16 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s37",
@@ -2562,7 +3000,10 @@
       "step:s32#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1"
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s38",
@@ -2572,7 +3013,10 @@
       "step:s36"
      ],
      "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1"
+     "reason": "and the 1 carried into the tens: 2 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s39",
@@ -2587,7 +3031,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s40",
@@ -2600,7 +3047,8 @@
      "reason": "read the sum off the chart: 36",
      "after": [
       "step:s39"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s41",
@@ -2611,7 +3059,10 @@
      "result": [
       4
      ],
-     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s42",
@@ -2621,7 +3072,10 @@
       "step:s35"
      ],
      "result": 10,
-     "reason": "add the ones digits: 4 + 6"
+     "reason": "add the ones digits: 4 + 6",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s43",
@@ -2636,7 +3090,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s44",
@@ -2648,7 +3105,10 @@
      "reason": "keep the 0 in the ones",
      "after": [
       "step:s43"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s45",
@@ -2657,7 +3117,10 @@
       "step:s42"
      ],
      "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1"
+     "reason": "the 1 ten of 10 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s46",
@@ -2667,7 +3130,10 @@
       "step:s45"
      ],
      "result": 4,
-     "reason": "and the 1 carried into the tens: 3 + 1"
+     "reason": "and the 1 carried into the tens: 3 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s47",
@@ -2682,7 +3148,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s48",
@@ -2695,7 +3164,8 @@
      "reason": "read the sum off the chart: 40",
      "after": [
       "step:s47"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s49",
@@ -2705,7 +3175,8 @@
       "step:s29"
      ],
      "result": false,
-     "reason": "40 around against 26 around: the perimeter is different"
+     "reason": "40 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s50",
@@ -2718,7 +3189,8 @@
       2,
       18
      ],
-     "reason": "2 by 18"
+     "reason": "2 by 18",
+     "aux": {}
     }
    ]
   },
@@ -2771,7 +3243,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -2784,7 +3259,10 @@
      "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -2794,7 +3272,10 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 tens used"
+     "reason": "1 × 2 is 2 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -2804,7 +3285,10 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 3 − 2"
+     "reason": "take the tens used from the tens there are: 3 − 2",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -2814,7 +3298,10 @@
       "step:s3#0"
      ],
      "result": 16,
-     "reason": "1 ten left and 6 ones make 16 ones"
+     "reason": "1 ten left and 6 ones make 16 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -2830,7 +3317,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -2843,7 +3333,10 @@
      "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -2853,7 +3346,10 @@
       "step:s2"
      ],
      "result": 16,
-     "reason": "8 × 2 = 16 ones used"
+     "reason": "8 × 2 = 16 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -2863,7 +3359,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left"
+     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -2873,7 +3372,10 @@
       "step:s10"
      ],
      "result": 18,
-     "reason": "read the quotient: the groups from each place off the chart: 18"
+     "reason": "read the quotient: the groups from each place off the chart: 18",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s14",
@@ -2882,7 +3384,8 @@
       "step:s12"
      ],
      "result": true,
-     "reason": "0 left over"
+     "reason": "0 left over",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -2897,7 +3400,8 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {}
     },
     {
      "id": "s16",
@@ -2910,7 +3414,8 @@
      "reason": "2 is not 4",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s17",
@@ -2920,7 +3425,8 @@
       "step:s1"
      ],
      "result": false,
-     "reason": "2 is not 9, so the 2 by 18 rectangle is a different one"
+     "reason": "2 is not 9, so the 2 by 18 rectangle is a different one",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -2935,7 +3441,8 @@
       4,
       9
      ],
-     "reason": "the first rectangle has two sides of 4 and two of 9"
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -2945,7 +3452,8 @@
       "step:s18#1"
      ],
      "result": 13,
-     "reason": "add the length and the width: 4 + 9"
+     "reason": "add the length and the width: 4 + 9",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -2957,7 +3465,10 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s21",
@@ -2967,7 +3478,10 @@
       "step:s20#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3"
+     "reason": "add the ones digits: 3 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -2982,7 +3496,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -2995,7 +3512,10 @@
      "reason": "add the tens digits: 1 + 1",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -3010,7 +3530,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -3023,7 +3546,8 @@
      "reason": "read the sum off the chart: 26",
      "after": [
       "step:s24"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s26",
@@ -3038,7 +3562,8 @@
       2,
       18
      ],
-     "reason": "the new rectangle has two sides of 2 and two of 18"
+     "reason": "the new rectangle has two sides of 2 and two of 18",
+     "aux": {}
     },
     {
      "id": "s27",
@@ -3049,7 +3574,10 @@
      "result": [
       2
      ],
-     "reason": "write the length, 2, in the place-value chart, one digit per place"
+     "reason": "write the length, 2, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s28",
@@ -3061,7 +3589,10 @@
       8,
       1
      ],
-     "reason": "write the width, 18, in the place-value chart, one digit per place"
+     "reason": "write the width, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s29",
@@ -3071,7 +3602,10 @@
       "step:s28#0"
      ],
      "result": 10,
-     "reason": "add the ones digits: 2 + 8"
+     "reason": "add the ones digits: 2 + 8",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s30",
@@ -3086,7 +3620,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s31",
@@ -3098,7 +3635,10 @@
      "reason": "keep the 0 in the ones",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s32",
@@ -3107,7 +3647,10 @@
       "step:s29"
      ],
      "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1"
+     "reason": "the 1 ten of 10 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s33",
@@ -3117,7 +3660,10 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1"
+     "reason": "and the 1 carried into the tens: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s34",
@@ -3132,7 +3678,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s35",
@@ -3145,7 +3694,8 @@
      "reason": "read the sum off the chart: 20",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s36",
@@ -3155,7 +3705,10 @@
       "step:s31"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s37",
@@ -3165,7 +3718,10 @@
       "step:s33"
      ],
      "result": 4,
-     "reason": "add the tens digits: 2 + 2"
+     "reason": "add the tens digits: 2 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s38",
@@ -3180,7 +3736,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s39",
@@ -3193,7 +3752,8 @@
      "reason": "read the sum off the chart: 40",
      "after": [
       "step:s38"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s40",
@@ -3203,7 +3763,8 @@
       "step:s25"
      ],
      "result": false,
-     "reason": "40 around against 26 around: the perimeter is different"
+     "reason": "40 around against 26 around: the perimeter is different",
+     "aux": {}
     },
     {
      "id": "s41",
@@ -3216,7 +3777,8 @@
       2,
       18
      ],
-     "reason": "2 by 18"
+     "reason": "2 by 18",
+     "aux": {}
     }
    ]
   }

@@ -1,21 +1,34 @@
 {
  "id": "anchor-rel.share_equally",
  "family": "step:rel.share_equally",
- "numbers": "written (the inputs of div_word.af59e728 step s1)",
+ "numbers": "written (the inputs of equations_mul_div.c56f8d8c step s8)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "5,172 stickers are shared equally among 4 friends. How many stickers does each friend get?",
+   "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
    "asks": [
     {
      "situation": "share_equally",
      "q": [
-      5172,
-      4
+      48,
+      3
      ]
     }
    ]
-  }
+  },
+  "in1": {
+   "text": "Sam buys 4 packs with 12 cards in each,",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      4,
+      12
+     ]
+    }
+   ]
+  },
+  "in2": 48
  },
  "traces": [
   {
@@ -26,14 +39,16 @@
      "id": "s1",
      "rule": "rel.share_equally",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1",
+      "given:in2"
      ],
      "result": [
       "÷",
-      5172,
-      4
+      48,
+      3
      ],
-     "reason": "the clause reads: ÷ shared equally among 5,172: one share times 5,172 makes ÷, so the share is the missing factor"
+     "reason": "the clause reads: ÷ shared equally among 48: one share times 48 makes ÷, so the share is the missing factor"
     }
    ]
   }

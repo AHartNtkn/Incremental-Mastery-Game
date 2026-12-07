@@ -38,7 +38,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s3",
@@ -51,7 +54,10 @@
      "reason": "3 thousands left and 6 hundreds make 36 hundreds",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -67,7 +73,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -80,7 +89,10 @@
      "reason": "how many 4s fit in 36 hundreds? 9, so 9 in the hundreds of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +102,10 @@
       "given:b"
      ],
      "result": 36,
-     "reason": "9 × 4 = 36 hundreds used"
+     "reason": "9 × 4 = 36 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -100,7 +115,10 @@
       "step:s6"
      ],
      "result": 0,
-     "reason": "take the hundreds used from the hundreds there are: 36 − 36: nothing is left"
+     "reason": "take the hundreds used from the hundreds there are: 36 − 36: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -110,7 +128,10 @@
       "step:s1#1"
      ],
      "result": 4,
-     "reason": "nothing left over, so the tens are just the 4 tens"
+     "reason": "nothing left over, so the tens are just the 4 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -126,7 +147,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -139,7 +163,10 @@
      "reason": "how many 4s fit in 4 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -149,7 +176,10 @@
       "step:s10"
      ],
      "result": 4,
-     "reason": "1 × 4 is 4 tens used"
+     "reason": "1 × 4 is 4 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -159,7 +189,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 4 − 4: nothing is left"
+     "reason": "take the tens used from the tens there are: 4 − 4: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -169,7 +202,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "nothing left over, so the ones are just the 2 ones"
+     "reason": "nothing left over, so the ones are just the 2 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -185,7 +221,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -198,7 +237,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -209,7 +251,10 @@
       "step:s15"
      ],
      "result": 910,
-     "reason": "read the quotient: the groups from each place off the chart: 910"
+     "reason": "read the quotient: the groups from each place off the chart: 910",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s17",
@@ -222,7 +267,8 @@
       910,
       2
      ],
-     "reason": "3,642 ÷ 4 is 910 with 2 left over"
+     "reason": "3,642 ÷ 4 is 910 with 2 left over",
+     "aux": {}
     }
    ]
   }

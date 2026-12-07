@@ -35,7 +35,8 @@
       18,
       10
      ],
-     "reason": "18 parts of size 1/10 is 18/10"
+     "reason": "18 parts of size 1/10 is 18/10",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -52,7 +53,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s4",
@@ -67,7 +71,10 @@
      "reason": "both in tenths: compare how many, 18 and 18",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s5",
@@ -76,7 +83,8 @@
       "step:s4"
      ],
      "result": true,
-     "reason": "the two sides are equal only if the fractions are"
+     "reason": "the two sides are equal only if the fractions are",
+     "aux": {}
     }
    ]
   }

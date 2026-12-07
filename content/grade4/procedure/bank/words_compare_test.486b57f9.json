@@ -30,7 +30,8 @@
       "step:s1#0"
      ],
      "result": 13,
-     "reason": "read the thousands: “thirteen”"
+     "reason": "read the thousands: “thirteen”",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -39,7 +40,8 @@
       "step:s2"
      ],
      "result": 13000,
-     "reason": "13 thousand is 13,000"
+     "reason": "13 thousand is 13,000",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -48,7 +50,8 @@
       "step:s1#1"
      ],
      "result": 831,
-     "reason": "read the rest: “eight hundred thirty-one”"
+     "reason": "read the rest: “eight hundred thirty-one”",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -58,7 +61,8 @@
       "step:s4"
      ],
      "result": 13831,
-     "reason": "no two of them share a place: write each digit in its place, 13,831"
+     "reason": "no two of them share a place: write each digit in its place, 13,831",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -73,7 +77,10 @@
       3,
       1
      ],
-     "reason": "write the number named, 13,831, in the place-value chart, one digit per place"
+     "reason": "write the number named, 13,831, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s7",
@@ -82,7 +89,10 @@
       "step:s6"
      ],
      "result": 5,
-     "reason": "count the places of the number named: 5"
+     "reason": "count the places of the number named: 5",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s8",
@@ -106,7 +116,10 @@
       "step:s8"
      ],
      "result": 5,
-     "reason": "count the places of the other number: 5"
+     "reason": "count the places of the other number: 5",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s10",
@@ -116,7 +129,10 @@
       "step:s9"
      ],
      "result": "=",
-     "reason": "5 places and 5 places"
+     "reason": "5 places and 5 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s11",
@@ -131,7 +147,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s12",
@@ -144,7 +163,10 @@
      "reason": "compare the ten-thousands: 1 and 1",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -159,7 +181,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s14",
@@ -172,7 +197,10 @@
      "reason": "compare the thousands: 3 and 3",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -187,7 +215,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s16",
@@ -200,7 +231,10 @@
      "reason": "compare the hundreds: 8 and 0",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s17",
@@ -215,7 +249,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s18",
@@ -228,7 +265,8 @@
      "reason": "the statement says >; the numbers say >",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

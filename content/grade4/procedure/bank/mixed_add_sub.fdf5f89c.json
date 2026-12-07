@@ -56,7 +56,8 @@
       4,
       5
      ],
-     "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum"
+     "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -70,7 +71,8 @@
       2,
       4
      ],
-     "reason": "2 4/8 cups used are taken away from the flour the baker has: what is left is the rest"
+     "reason": "2 4/8 cups used are taken away from the flour the baker has: what is left is the rest",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -100,7 +102,10 @@
      "reason": "add the first wholes and the second wholes: 3 + 4",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_add:p0,p2"
+     }
     },
     {
      "id": "s5",
@@ -110,7 +115,10 @@
       "step:s1#4"
      ],
      "result": 7,
-     "reason": "add the first parts and the second parts: 2 + 5"
+     "reason": "add the first parts and the second parts: 2 + 5",
+     "aux": {
+      "key": "mixed_add:p1,p3"
+     }
     },
     {
      "id": "s6",
@@ -126,7 +134,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "mixed_add:add_any,p4"
+     }
     },
     {
      "id": "s7",
@@ -145,7 +156,10 @@
      "feature": "the first fraction's parts are fewer than the second's",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_sub:p1,p3"
+     }
     },
     {
      "id": "s8",
@@ -158,7 +172,10 @@
      "reason": "take the wholes taken away from the wholes: 7 − 2",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_sub:p0,p2"
+     }
     },
     {
      "id": "s9",
@@ -168,7 +185,10 @@
       "step:s2#2"
      ],
      "result": 3,
-     "reason": "take the parts taken away from the parts: 7 − 4"
+     "reason": "take the parts taken away from the parts: 7 − 4",
+     "aux": {
+      "key": "mixed_sub:p1,p3"
+     }
     },
     {
      "id": "s10",
@@ -181,7 +201,8 @@
       3,
       8
      ],
-     "reason": "the 3 parts over, of size 1/8, are 3/8"
+     "reason": "the 3 parts over, of size 1/8, are 3/8",
+     "aux": {}
     },
     {
      "id": "s11",
@@ -197,7 +218,8 @@
        8
       ]
      ],
-     "reason": "5 3/8"
+     "reason": "5 3/8",
+     "aux": {}
     }
    ]
   },
@@ -218,7 +240,8 @@
       4,
       5
      ],
-     "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum"
+     "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -232,7 +255,8 @@
       2,
       4
      ],
-     "reason": "2 4/8 cups used are taken away from the flour the baker has: what is left is the rest"
+     "reason": "2 4/8 cups used are taken away from the flour the baker has: what is left is the rest",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -274,7 +298,10 @@
       "step:s4#0"
      ],
      "result": 24,
-     "reason": "multiply the wholes by the parts in one whole: 3 × 8"
+     "reason": "multiply the wholes by the parts in one whole: 3 × 8",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s6",
@@ -286,7 +313,10 @@
       4,
       2
      ],
-     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place"
+     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -297,7 +327,10 @@
      "result": [
       2
      ],
-     "reason": "write the extra parts, 2, in the place-value chart, one digit per place"
+     "reason": "write the extra parts, 2, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -307,7 +340,10 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 4 + 2"
+     "reason": "add the ones digits: 4 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -322,7 +358,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -334,7 +373,10 @@
      "reason": "nothing else in the tens: bring the 2 down",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -344,7 +386,10 @@
       "step:s8"
      ],
      "result": 26,
-     "reason": "read the sum off the chart: 26"
+     "reason": "read the sum off the chart: 26",
+     "aux": {
+      "key": "to_improper:column_add_many"
+     }
     },
     {
      "id": "s12",
@@ -354,7 +399,10 @@
       "step:s4#0"
      ],
      "result": 32,
-     "reason": "multiply the wholes by the parts in one whole: 4 × 8"
+     "reason": "multiply the wholes by the parts in one whole: 4 × 8",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s13",
@@ -366,7 +414,10 @@
       2,
       3
      ],
-     "reason": "write the parts in the wholes, 32, in the place-value chart, one digit per place"
+     "reason": "write the parts in the wholes, 32, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s14",
@@ -377,7 +428,10 @@
      "result": [
       5
      ],
-     "reason": "write the extra parts, 5, in the place-value chart, one digit per place"
+     "reason": "write the extra parts, 5, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s15",
@@ -387,7 +441,10 @@
       "step:s14#0"
      ],
      "result": 7,
-     "reason": "add the ones digits: 2 + 5"
+     "reason": "add the ones digits: 2 + 5",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -402,7 +459,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -414,7 +474,10 @@
      "reason": "nothing else in the tens: bring the 3 down",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -424,7 +487,10 @@
       "step:s15"
      ],
      "result": 37,
-     "reason": "read the sum off the chart: 37"
+     "reason": "read the sum off the chart: 37",
+     "aux": {
+      "key": "to_improper:column_add_many"
+     }
     },
     {
      "id": "s19",
@@ -434,7 +500,10 @@
       "step:s4#0"
      ],
      "result": 16,
-     "reason": "multiply the wholes by the parts in one whole: 2 × 8"
+     "reason": "multiply the wholes by the parts in one whole: 2 × 8",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s20",
@@ -446,7 +515,10 @@
       6,
       1
      ],
-     "reason": "write the parts in the wholes, 16, in the place-value chart, one digit per place"
+     "reason": "write the parts in the wholes, 16, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s21",
@@ -457,7 +529,10 @@
      "result": [
       4
      ],
-     "reason": "write the extra parts, 4, in the place-value chart, one digit per place"
+     "reason": "write the extra parts, 4, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s22",
@@ -467,7 +542,10 @@
       "step:s21#0"
      ],
      "result": 10,
-     "reason": "add the ones digits: 6 + 4"
+     "reason": "add the ones digits: 6 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -482,7 +560,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -494,7 +575,10 @@
      "reason": "keep the 0 in the ones",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -503,7 +587,10 @@
       "step:s22"
      ],
      "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1"
+     "reason": "the 1 ten of 10 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s26",
@@ -513,7 +600,10 @@
       "step:s25"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1"
+     "reason": "and the 1 carried into the tens: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s27",
@@ -528,7 +618,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s28",
@@ -541,7 +634,10 @@
      "reason": "read the sum off the chart: 20",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "to_improper:column_add_many"
+     }
     },
     {
      "id": "s29",
@@ -551,7 +647,10 @@
       "step:s15"
      ],
      "result": 13,
-     "reason": "add the ones digits: 6 + 7"
+     "reason": "add the ones digits: 6 + 7",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s30",
@@ -566,7 +665,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s31",
@@ -578,7 +680,10 @@
      "reason": "keep the 3 in the ones",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s32",
@@ -587,7 +692,10 @@
       "step:s29"
      ],
      "result": 1,
-     "reason": "the 1 ten of 13 goes to the tens as 1"
+     "reason": "the 1 ten of 13 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s33",
@@ -597,7 +705,10 @@
       "step:s17"
      ],
      "result": 5,
-     "reason": "add the tens digits: 2 + 3"
+     "reason": "add the tens digits: 2 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s34",
@@ -607,7 +718,10 @@
       "step:s32"
      ],
      "result": 6,
-     "reason": "and the 1 carried into the tens: 5 + 1"
+     "reason": "and the 1 carried into the tens: 5 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s35",
@@ -622,7 +736,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s36",
@@ -635,7 +752,8 @@
      "reason": "read the sum off the chart: 63",
      "after": [
       "step:s35"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s37",
@@ -645,7 +763,10 @@
       "step:s24"
      ],
      "result": 3,
-     "reason": "3 and a 0 in the ones: bring the 3 down"
+     "reason": "3 and a 0 in the ones: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s38",
@@ -661,7 +782,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s39",
@@ -674,7 +798,10 @@
      "reason": "subtract the tens digits: 6 − 2",
      "after": [
       "step:s38"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s40",
@@ -684,7 +811,8 @@
       "step:s37"
      ],
      "result": 43,
-     "reason": "read the difference off the chart: 43"
+     "reason": "read the difference off the chart: 43",
+     "aux": {}
     },
     {
      "id": "s41",
@@ -700,7 +828,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s42",
@@ -713,7 +844,10 @@
      "reason": "how many 8s fit in 43? 5",
      "after": [
       "step:s41"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s43",
@@ -723,7 +857,10 @@
       "given:d"
      ],
      "result": 40,
-     "reason": "5 groups of 8 use up 40"
+     "reason": "5 groups of 8 use up 40",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s44",
@@ -735,7 +872,10 @@
       0,
       4
      ],
-     "reason": "write what is used, 40, in the place-value chart, one digit per place"
+     "reason": "write what is used, 40, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s45",
@@ -745,7 +885,10 @@
       "step:s44#0"
      ],
      "result": 3,
-     "reason": "3 and a 0 in the ones: bring the 3 down"
+     "reason": "3 and a 0 in the ones: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s46",
@@ -761,7 +904,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s47",
@@ -774,7 +920,10 @@
      "reason": "subtract the tens digits: 4 − 4: nothing is left",
      "after": [
       "step:s46"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s48",
@@ -787,7 +936,8 @@
       3,
       8
      ],
-     "reason": "the 3 parts over, of size 1/8, are 3/8"
+     "reason": "the 3 parts over, of size 1/8, are 3/8",
+     "aux": {}
     },
     {
      "id": "s49",
@@ -803,7 +953,8 @@
        8
       ]
      ],
-     "reason": "5 3/8"
+     "reason": "5 3/8",
+     "aux": {}
     }
    ]
   }

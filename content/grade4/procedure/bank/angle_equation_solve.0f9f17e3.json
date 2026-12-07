@@ -38,7 +38,8 @@
       135,
       90
      ],
-     "reason": "135 in all, and 90 of it known: the rest is the missing part"
+     "reason": "135 in all, and 90 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -49,7 +50,8 @@
       "given:letter"
      ],
      "result": "135 − 90 = x",
-     "reason": "write the equation, with the letter x for the unknown angle"
+     "reason": "write the equation, with the letter x for the unknown angle",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -62,7 +64,10 @@
       3,
       1
      ],
-     "reason": "write the whole, 135, in the place-value chart, one digit per place"
+     "reason": "write the whole, 135, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s4",
@@ -74,7 +79,10 @@
       0,
       9
      ],
-     "reason": "write the known part, 90, in the place-value chart, one digit per place"
+     "reason": "write the known part, 90, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s5",
@@ -84,7 +92,10 @@
       "step:s4#0"
      ],
      "result": 5,
-     "reason": "5 and a 0 in the ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s6",
@@ -100,7 +111,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s7",
@@ -118,7 +132,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -130,7 +147,10 @@
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -139,7 +159,10 @@
       "step:s3#1"
      ],
      "result": 13,
-     "reason": "the ten you took joins the tens: 3 becomes 13"
+     "reason": "the ten you took joins the tens: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -149,7 +172,10 @@
       "step:s4#1"
      ],
      "result": 4,
-     "reason": "subtract the tens digits: 13 − 9"
+     "reason": "subtract the tens digits: 13 − 9",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -159,7 +185,8 @@
       "step:s5"
      ],
      "result": 45,
-     "reason": "read the difference off the chart: 45"
+     "reason": "read the difference off the chart: 45",
+     "aux": {}
     },
     {
      "id": "s12",
@@ -172,7 +199,8 @@
       "135 − 90 = x",
       45
      ],
-     "reason": "the equation and the measure"
+     "reason": "the equation and the measure",
+     "aux": {}
     }
    ]
   }

@@ -1,0 +1,54 @@
+{
+ "id": "anchor-aux-rel.equal_groups_total-77d189",
+ "family": "step:aux:rel.equal_groups_total",
+ "numbers": "written (the work of whole_times_story.1414675c before step s1)",
+ "params": {
+  "inputs": [
+   "given:story#0",
+   "given:a_n"
+  ]
+ },
+ "givens": {
+  "k": 7,
+  "a_n": 8,
+  "a_d": 10,
+  "story": [
+   {
+    "text": "A runner runs 8/10 mile each day for 7 days. How many miles does the runner run, as a fraction?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       7,
+       8
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0",
+      "given:a_n"
+     ],
+     "result": [
+      "×",
+      7,
+      8
+     ],
+     "reason": "equal groups, 7 and 8, and the total is wanted: it is the product of the two (7 × 8/10)",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.equal_groups_total"
+}

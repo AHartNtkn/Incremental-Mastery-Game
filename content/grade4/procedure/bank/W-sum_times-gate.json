@@ -100,7 +100,8 @@
      "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s3",
@@ -110,7 +111,10 @@
       "step:s2#2"
      ],
      "result": 3,
-     "reason": "add the next of the parts: 1 + 2"
+     "reason": "add the next of the parts: 1 + 2",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -120,7 +124,10 @@
       "step:s2#3"
      ],
      "result": 5,
-     "reason": "add the next of the parts: 3 + 2"
+     "reason": "add the next of the parts: 3 + 2",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -135,7 +142,8 @@
       4,
       5
      ],
-     "reason": "equal groups, 4 and 5, and the total is wanted: it is the product of the two (4 × 5/5)"
+     "reason": "equal groups, 4 and 5, and the total is wanted: it is the product of the two (4 × 5/5)",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -145,7 +153,8 @@
       "step:s5#2"
      ],
      "result": 20,
-     "reason": "multiply the days by the parts in one day: 4 × 5"
+     "reason": "multiply the days by the parts in one day: 4 × 5",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -161,7 +170,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -174,7 +186,10 @@
      "reason": "how many 5s fit in 20? 4",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s9",
@@ -184,7 +199,10 @@
       "given:d"
      ],
      "result": 20,
-     "reason": "4 groups of 5 use up 20"
+     "reason": "4 groups of 5 use up 20",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s10",
@@ -194,7 +212,10 @@
       "step:s9"
      ],
      "result": 0,
-     "reason": "take what is used from what there is: 20 − 20: nothing is left"
+     "reason": "take what is used from what there is: 20 − 20: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0"
+     }
     },
     {
      "id": "s11",
@@ -203,7 +224,8 @@
       "step:s8"
      ],
      "result": 4,
-     "reason": "4 wholes and no parts over: 4"
+     "reason": "4 wholes and no parts over: 4",
+     "aux": {}
     }
    ]
   },
@@ -246,7 +268,8 @@
      "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s3",
@@ -261,7 +284,8 @@
       4,
       1
      ],
-     "reason": "equal groups, 4 and 1, and the total is wanted: it is the product of the two (4 × 1/5)"
+     "reason": "equal groups, 4 and 1, and the total is wanted: it is the product of the two (4 × 1/5)",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -271,7 +295,8 @@
       "step:s3#2"
      ],
      "result": 4,
-     "reason": "4 × 1 is 4"
+     "reason": "4 × 1 is 4",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -286,7 +311,8 @@
       4,
       2
      ],
-     "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)"
+     "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -296,7 +322,8 @@
       "step:s5#2"
      ],
      "result": 8,
-     "reason": "multiply the days by the parts in one run: 4 × 2"
+     "reason": "multiply the days by the parts in one run: 4 × 2",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -311,7 +338,8 @@
       4,
       2
      ],
-     "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)"
+     "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -321,7 +349,8 @@
       "step:s7#2"
      ],
      "result": 8,
-     "reason": "multiply the days by the parts in one run: 4 × 2"
+     "reason": "multiply the days by the parts in one run: 4 × 2",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -331,7 +360,10 @@
       "step:s6"
      ],
      "result": 12,
-     "reason": "add the next of the parts: 4 + 8"
+     "reason": "add the next of the parts: 4 + 8",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s10",
@@ -341,7 +373,10 @@
       "step:s8"
      ],
      "result": 20,
-     "reason": "add the next of the parts: 12 + 8"
+     "reason": "add the next of the parts: 12 + 8",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s11",
@@ -357,7 +392,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s12",
@@ -370,7 +408,10 @@
      "reason": "how many 5s fit in 20? 4",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s13",
@@ -380,7 +421,10 @@
       "given:d"
      ],
      "result": 20,
-     "reason": "4 groups of 5 use up 20"
+     "reason": "4 groups of 5 use up 20",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s14",
@@ -390,7 +434,10 @@
       "step:s13"
      ],
      "result": 0,
-     "reason": "take what is used from what there is: 20 − 20: nothing is left"
+     "reason": "take what is used from what there is: 20 − 20: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0"
+     }
     },
     {
      "id": "s15",
@@ -399,7 +446,8 @@
       "step:s12"
      ],
      "result": 4,
-     "reason": "4 wholes and no parts over: 4"
+     "reason": "4 wholes and no parts over: 4",
+     "aux": {}
     }
    ]
   }

@@ -35,7 +35,8 @@
       18,
       5
      ],
-     "reason": "18 parts of size 1/5 is 18/5"
+     "reason": "18 parts of size 1/5 is 18/5",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -58,7 +59,8 @@
       18,
       5
      ],
-     "reason": "18 parts of size 1/5 is 18/5"
+     "reason": "18 parts of size 1/5 is 18/5",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -75,7 +77,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +95,10 @@
      "reason": "both in fifths: compare how many, 18 and 18",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s7",
@@ -99,7 +107,8 @@
       "step:s6"
      ],
      "result": true,
-     "reason": "the two sides are equal only if the fractions are"
+     "reason": "the two sides are equal only if the fractions are",
+     "aux": {}
     }
    ]
   }

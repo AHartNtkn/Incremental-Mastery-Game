@@ -98,7 +98,8 @@
      "reason": "7 and 5 and 3 are put together: the total is their sum (7/8 + 5/8 + 3/8)",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s3",
@@ -108,7 +109,10 @@
       "step:s2#2"
      ],
      "result": 12,
-     "reason": "add the next of the parts: 7 + 5"
+     "reason": "add the next of the parts: 7 + 5",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -118,7 +122,10 @@
       "step:s2#3"
      ],
      "result": 15,
-     "reason": "add the next of the parts: 12 + 3"
+     "reason": "add the next of the parts: 12 + 3",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -133,7 +140,8 @@
       5,
       15
      ],
-     "reason": "equal groups, 5 and 15, and the total is wanted: it is the product of the two (5 × 15/8)"
+     "reason": "equal groups, 5 and 15, and the total is wanted: it is the product of the two (5 × 15/8)",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -145,7 +153,10 @@
       5,
       1
      ],
-     "reason": "write the parts in one day, 15, in the place-value chart, one digit per place"
+     "reason": "write the parts in one day, 15, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p0"
+     }
     },
     {
      "id": "s7",
@@ -155,7 +166,10 @@
       "step:s6#1"
      ],
      "result": 5,
-     "reason": "1 × 5 is 5"
+     "reason": "1 × 5 is 5",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s8",
@@ -164,7 +178,10 @@
       "step:s7"
      ],
      "result": 50,
-     "reason": "1 ten × 5 = 5 tens, which is 50"
+     "reason": "1 ten × 5 = 5 tens, which is 50",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s9",
@@ -174,7 +191,10 @@
       "step:s5#1"
      ],
      "result": 25,
-     "reason": "the ones digit of the parts in one day times the ones digit of the days: 5 × 5 = 25"
+     "reason": "the ones digit of the parts in one day times the ones digit of the days: 5 × 5 = 25",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -186,7 +206,10 @@
       0,
       5
      ],
-     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s11",
@@ -198,7 +221,10 @@
       5,
       2
      ],
-     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s12",
@@ -208,7 +234,10 @@
       "step:s10#0"
      ],
      "result": 5,
-     "reason": "5 and a 0 in the ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -218,7 +247,10 @@
       "step:s11#1"
      ],
      "result": 7,
-     "reason": "add the tens digits: 5 + 2"
+     "reason": "add the tens digits: 5 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -233,7 +265,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -246,7 +281,10 @@
      "reason": "read the sum off the chart: 75",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s16",
@@ -262,7 +300,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s17",
@@ -275,7 +316,10 @@
      "reason": "how many 8s fit in 75? 9",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s18",
@@ -285,7 +329,10 @@
       "given:d"
      ],
      "result": 72,
-     "reason": "9 groups of 8 use up 72"
+     "reason": "9 groups of 8 use up 72",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s19",
@@ -297,7 +344,10 @@
       2,
       7
      ],
-     "reason": "write what is used, 72, in the place-value chart, one digit per place"
+     "reason": "write what is used, 72, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s20",
@@ -313,7 +363,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -326,7 +379,10 @@
      "reason": "subtract the ones digits: 5 − 2",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -342,7 +398,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s23",
@@ -355,7 +414,10 @@
      "reason": "subtract the tens digits: 7 − 7: nothing is left",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s24",
@@ -368,7 +430,8 @@
       3,
       8
      ],
-     "reason": "the 3 parts over, of size 1/8, are 3/8"
+     "reason": "the 3 parts over, of size 1/8, are 3/8",
+     "aux": {}
     },
     {
      "id": "s25",
@@ -384,7 +447,8 @@
        8
       ]
      ],
-     "reason": "9 3/8"
+     "reason": "9 3/8",
+     "aux": {}
     }
    ]
   },
@@ -427,7 +491,8 @@
      "reason": "7 and 5 and 3 are put together: the total is their sum (7/8 + 5/8 + 3/8)",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s3",
@@ -442,7 +507,8 @@
       5,
       7
      ],
-     "reason": "equal groups, 5 and 7, and the total is wanted: it is the product of the two (5 × 7/8)"
+     "reason": "equal groups, 5 and 7, and the total is wanted: it is the product of the two (5 × 7/8)",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -452,7 +518,8 @@
       "step:s3#2"
      ],
      "result": 35,
-     "reason": "multiply the days by the parts in one run: 5 × 7"
+     "reason": "multiply the days by the parts in one run: 5 × 7",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -467,7 +534,8 @@
       5,
       5
      ],
-     "reason": "equal groups, 5 and 5, and the total is wanted: it is the product of the two (5 × 5/8)"
+     "reason": "equal groups, 5 and 5, and the total is wanted: it is the product of the two (5 × 5/8)",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -477,7 +545,8 @@
       "step:s5#2"
      ],
      "result": 25,
-     "reason": "multiply the days by the parts in one run: 5 × 5"
+     "reason": "multiply the days by the parts in one run: 5 × 5",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -492,7 +561,8 @@
       5,
       3
      ],
-     "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/8)"
+     "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/8)",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -502,7 +572,8 @@
       "step:s7#2"
      ],
      "result": 15,
-     "reason": "multiply the days by the parts in one run: 5 × 3"
+     "reason": "multiply the days by the parts in one run: 5 × 3",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -514,7 +585,10 @@
       5,
       3
      ],
-     "reason": "write one of the parts, 35, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 35, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s10",
@@ -526,7 +600,10 @@
       5,
       2
      ],
-     "reason": "write one of the parts, 25, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 25, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s11",
@@ -538,7 +615,10 @@
       5,
       1
      ],
-     "reason": "write one of the parts, 15, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 15, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s12",
@@ -548,7 +628,10 @@
       "step:s10#0"
      ],
      "result": 10,
-     "reason": "add the ones digits: 5 + 5"
+     "reason": "add the ones digits: 5 + 5",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -558,7 +641,10 @@
       "step:s11#0"
      ],
      "result": 15,
-     "reason": "and the next ones digit: 10 + 5"
+     "reason": "and the next ones digit: 10 + 5",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -573,7 +659,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -585,7 +674,10 @@
      "reason": "keep the 5 in the ones",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -594,7 +686,10 @@
       "step:s13"
      ],
      "result": 1,
-     "reason": "the 1 ten of 15 goes to the tens as 1"
+     "reason": "the 1 ten of 15 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -604,7 +699,10 @@
       "step:s10#1"
      ],
      "result": 5,
-     "reason": "add the tens digits: 3 + 2"
+     "reason": "add the tens digits: 3 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -614,7 +712,10 @@
       "step:s11#1"
      ],
      "result": 6,
-     "reason": "and the next tens digit: 5 + 1"
+     "reason": "and the next tens digit: 5 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -624,7 +725,10 @@
       "step:s16"
      ],
      "result": 7,
-     "reason": "and the 1 carried into the tens: 6 + 1"
+     "reason": "and the 1 carried into the tens: 6 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s20",
@@ -639,7 +743,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -652,7 +759,10 @@
      "reason": "read the sum off the chart: 75",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s22",
@@ -668,7 +778,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s23",
@@ -681,7 +794,10 @@
      "reason": "how many 8s fit in 75? 9",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s24",
@@ -691,7 +807,10 @@
       "given:d"
      ],
      "result": 72,
-     "reason": "9 groups of 8 use up 72"
+     "reason": "9 groups of 8 use up 72",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s25",
@@ -703,7 +822,10 @@
       2,
       7
      ],
-     "reason": "write what is used, 72, in the place-value chart, one digit per place"
+     "reason": "write what is used, 72, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s26",
@@ -719,7 +841,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s27",
@@ -732,7 +857,10 @@
      "reason": "subtract the ones digits: 5 − 2",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s28",
@@ -748,7 +876,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s29",
@@ -761,7 +892,10 @@
      "reason": "subtract the tens digits: 7 − 7: nothing is left",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s30",
@@ -774,7 +908,8 @@
       3,
       8
      ],
-     "reason": "the 3 parts over, of size 1/8, are 3/8"
+     "reason": "the 3 parts over, of size 1/8, are 3/8",
+     "aux": {}
     },
     {
      "id": "s31",
@@ -790,7 +925,8 @@
        8
       ]
      ],
-     "reason": "9 3/8"
+     "reason": "9 3/8",
+     "aux": {}
     }
    ]
   }

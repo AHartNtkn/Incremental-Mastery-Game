@@ -46,7 +46,8 @@
       66,
       52
      ],
-     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part"
+     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -60,7 +61,10 @@
       0,
       1
      ],
-     "reason": "write what is left so far, 1,004, in the place-value chart, one digit per place"
+     "reason": "write what is left so far, 1,004, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s3",
@@ -72,7 +76,10 @@
       6,
       6
      ],
-     "reason": "write the next of the pieces put in, 66, in the place-value chart, one digit per place"
+     "reason": "write the next of the pieces put in, 66, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -88,7 +95,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -106,7 +116,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -124,7 +137,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -142,7 +158,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -154,7 +173,10 @@
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -163,7 +185,10 @@
       "step:s2#2"
      ],
      "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
+     "reason": "that one is ten hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -172,7 +197,10 @@
       "step:s9"
      ],
      "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -181,7 +209,10 @@
       "step:s2#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -190,7 +221,10 @@
       "step:s11"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -199,7 +233,10 @@
       "step:s2#0"
      ],
      "result": 14,
-     "reason": "the ten you took joins the ones: 4 becomes 14"
+     "reason": "the ten you took joins the ones: 4 becomes 14",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -209,7 +246,10 @@
       "step:s3#0"
      ],
      "result": 8,
-     "reason": "subtract the ones digits: 14 − 6"
+     "reason": "subtract the ones digits: 14 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -225,7 +265,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -238,7 +281,10 @@
      "reason": "subtract the tens digits: 9 − 6",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s17",
@@ -247,7 +293,10 @@
       "step:s10"
      ],
      "result": 9,
-     "reason": "nothing else in the hundreds: bring the 9 down"
+     "reason": "nothing else in the hundreds: bring the 9 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -259,7 +308,10 @@
       2,
       5
      ],
-     "reason": "write the next of the pieces put in, 52, in the place-value chart, one digit per place"
+     "reason": "write the next of the pieces put in, 52, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s19",
@@ -275,7 +327,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -288,7 +343,10 @@
      "reason": "subtract the ones digits: 8 − 2",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -304,7 +362,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -322,7 +383,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -334,7 +398,10 @@
      "reason": "take one from the hundreds: 9 becomes 8",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -343,7 +410,10 @@
       "step:s16"
      ],
      "result": 13,
-     "reason": "the ten you took joins the tens: 3 becomes 13"
+     "reason": "the ten you took joins the tens: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -353,7 +423,10 @@
       "step:s18#1"
      ],
      "result": 8,
-     "reason": "subtract the tens digits: 13 − 5"
+     "reason": "subtract the tens digits: 13 − 5",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s26",
@@ -362,7 +435,10 @@
       "step:s23"
      ],
      "result": 8,
-     "reason": "nothing else in the hundreds: bring the 8 down"
+     "reason": "nothing else in the hundreds: bring the 8 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -373,7 +449,10 @@
       "step:s20"
      ],
      "result": 886,
-     "reason": "read what is left off the chart: 886"
+     "reason": "read what is left off the chart: 886",
+     "aux": {
+      "key": "sub_many:column_sub"
+     }
     },
     {
      "id": "s28",
@@ -386,7 +465,10 @@
       5,
       8
      ],
-     "reason": "write one number, 850, in the place-value chart, one digit per place"
+     "reason": "write one number, 850, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s29",
@@ -395,7 +477,10 @@
       "step:s28"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s30",
@@ -408,7 +493,10 @@
       8,
       8
      ],
-     "reason": "write the other number, 886, in the place-value chart, one digit per place"
+     "reason": "write the other number, 886, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s31",
@@ -417,7 +505,10 @@
       "step:s30"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s32",
@@ -427,7 +518,10 @@
       "step:s31"
      ],
      "result": "=",
-     "reason": "3 places and 3 places"
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s33",
@@ -442,7 +536,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s34",
@@ -455,7 +552,10 @@
      "reason": "compare the hundreds: 8 and 8",
      "after": [
       "step:s33"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s35",
@@ -470,7 +570,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s36",
@@ -483,7 +586,10 @@
      "reason": "compare the tens: 5 and 8",
      "after": [
       "step:s35"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s37",
@@ -498,7 +604,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s38",
@@ -516,7 +625,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s37"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s39",
@@ -529,7 +639,10 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "after": [
       "step:s38"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s40",
@@ -545,7 +658,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s41",
@@ -558,7 +674,10 @@
      "reason": "subtract the tens digits: 8 − 5",
      "after": [
       "step:s40"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s42",
@@ -574,7 +693,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s43",
@@ -587,7 +709,10 @@
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
       "step:s42"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s44",
@@ -597,7 +722,8 @@
       "step:s39"
      ],
      "result": 36,
-     "reason": "read the difference off the chart: 36"
+     "reason": "read the difference off the chart: 36",
+     "aux": {}
     },
     {
      "id": "s45",
@@ -610,7 +736,10 @@
       0,
       9
      ],
-     "reason": "write one number, 900, in the place-value chart, one digit per place"
+     "reason": "write one number, 900, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s46",
@@ -619,7 +748,10 @@
       "step:s45"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s47",
@@ -629,7 +761,10 @@
       "step:s31"
      ],
      "result": "=",
-     "reason": "3 places and 3 places"
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s48",
@@ -644,7 +779,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s49",
@@ -657,7 +795,10 @@
      "reason": "compare the hundreds: 9 and 8",
      "after": [
       "step:s48"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s50",
@@ -672,7 +813,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s51",
@@ -690,7 +834,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s50"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s52",
@@ -709,7 +854,10 @@
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
       "step:s51"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s53",
@@ -727,7 +875,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s52"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s54",
@@ -745,7 +896,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s53"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s55",
@@ -757,7 +911,10 @@
      "reason": "take one from the hundreds: 9 becomes 8",
      "after": [
       "step:s54"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s56",
@@ -766,7 +923,10 @@
       "step:s45#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s57",
@@ -775,7 +935,10 @@
       "step:s56"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s58",
@@ -784,7 +947,10 @@
       "step:s45#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s59",
@@ -794,7 +960,10 @@
       "step:s30#0"
      ],
      "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
+     "reason": "subtract the ones digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s60",
@@ -810,7 +979,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s61",
@@ -823,7 +995,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s60"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s62",
@@ -839,7 +1014,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s63",
@@ -852,7 +1030,10 @@
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
       "step:s62"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s64",
@@ -862,7 +1043,8 @@
       "step:s59"
      ],
      "result": 14,
-     "reason": "read the difference off the chart: 14"
+     "reason": "read the difference off the chart: 14",
+     "aux": {}
     },
     {
      "id": "s65",
@@ -874,7 +1056,10 @@
       4,
       1
      ],
-     "reason": "write one number, 14, in the place-value chart, one digit per place"
+     "reason": "write one number, 14, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s66",
@@ -883,7 +1068,10 @@
       "step:s65"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s67",
@@ -895,7 +1083,10 @@
       6,
       3
      ],
-     "reason": "write the other number, 36, in the place-value chart, one digit per place"
+     "reason": "write the other number, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s68",
@@ -904,7 +1095,10 @@
       "step:s67"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s69",
@@ -914,7 +1108,10 @@
       "step:s68"
      ],
      "result": "=",
-     "reason": "2 places and 2 places"
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s70",
@@ -929,7 +1126,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s71",
@@ -942,7 +1142,10 @@
      "reason": "compare the tens: 1 and 3",
      "after": [
       "step:s70"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s72",
@@ -957,7 +1160,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s73",
@@ -975,7 +1181,8 @@
      "feature": "the new candidate is closer than the best so far",
      "after": [
       "step:s72"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s74",
@@ -992,7 +1199,10 @@
      "reason": "write one number, 1,000, in the place-value chart, one digit per place",
      "after": [
       "step:s73"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s75",
@@ -1001,7 +1211,10 @@
       "step:s74"
      ],
      "result": 4,
-     "reason": "count the places of one number: 4"
+     "reason": "count the places of one number: 4",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s76",
@@ -1011,7 +1224,10 @@
       "step:s31"
      ],
      "result": ">",
-     "reason": "4 places and 3 places"
+     "reason": "4 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s77",
@@ -1026,7 +1242,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s78",
@@ -1044,7 +1263,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s77"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s79",
@@ -1063,7 +1283,10 @@
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
       "step:s78"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s80",
@@ -1081,7 +1304,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s79"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s81",
@@ -1099,7 +1325,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s80"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s82",
@@ -1117,7 +1346,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s81"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s83",
@@ -1129,7 +1361,10 @@
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s82"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s84",
@@ -1138,7 +1373,10 @@
       "step:s74#2"
      ],
      "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
+     "reason": "that one is ten hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s85",
@@ -1147,7 +1385,10 @@
       "step:s84"
      ],
      "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s86",
@@ -1156,7 +1397,10 @@
       "step:s74#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s87",
@@ -1165,7 +1409,10 @@
       "step:s86"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s88",
@@ -1174,7 +1421,10 @@
       "step:s74#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s89",
@@ -1184,7 +1434,10 @@
       "step:s30#0"
      ],
      "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
+     "reason": "subtract the ones digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s90",
@@ -1200,7 +1453,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s91",
@@ -1213,7 +1469,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s90"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s92",
@@ -1229,7 +1488,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s93",
@@ -1242,7 +1504,10 @@
      "reason": "subtract the hundreds digits: 9 − 8",
      "after": [
       "step:s92"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s94",
@@ -1253,7 +1518,8 @@
       "step:s89"
      ],
      "result": 114,
-     "reason": "read the difference off the chart: 114"
+     "reason": "read the difference off the chart: 114",
+     "aux": {}
     },
     {
      "id": "s95",
@@ -1266,7 +1532,10 @@
       1,
       1
      ],
-     "reason": "write one number, 114, in the place-value chart, one digit per place"
+     "reason": "write one number, 114, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s96",
@@ -1275,7 +1544,10 @@
       "step:s95"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s97",
@@ -1285,7 +1557,10 @@
       "step:s66"
      ],
      "result": ">",
-     "reason": "3 places and 2 places"
+     "reason": "3 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s98",
@@ -1300,7 +1575,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s99",
@@ -1318,7 +1596,8 @@
      "feature": "the new candidate is closer than the best so far",
      "after": [
       "step:s98"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s100",
@@ -1335,7 +1614,10 @@
      "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
      "after": [
       "step:s99"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s101",
@@ -1344,7 +1626,10 @@
       "step:s100"
      ],
      "result": 4,
-     "reason": "count the places of the candidate: 4"
+     "reason": "count the places of the candidate: 4",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s102",
@@ -1354,7 +1639,10 @@
       "step:s31"
      ],
      "result": ">",
-     "reason": "4 places and 3 places"
+     "reason": "4 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s103",
@@ -1369,7 +1657,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s104",
@@ -1387,7 +1678,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s103"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s105",
@@ -1406,7 +1698,10 @@
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
       "step:s104"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s106",
@@ -1424,7 +1719,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s105"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s107",
@@ -1442,7 +1740,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s106"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s108",
@@ -1454,7 +1755,10 @@
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
       "step:s107"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s109",
@@ -1463,7 +1767,10 @@
       "step:s100#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s110",
@@ -1472,7 +1779,10 @@
       "step:s109"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s111",
@@ -1481,7 +1791,10 @@
       "step:s100#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s112",
@@ -1491,7 +1804,10 @@
       "step:s30#0"
      ],
      "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
+     "reason": "subtract the ones digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s113",
@@ -1507,7 +1823,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s114",
@@ -1520,7 +1839,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s113"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s115",
@@ -1536,7 +1858,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s116",
@@ -1554,7 +1879,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s115"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s117",
@@ -1566,7 +1894,10 @@
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s116"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s118",
@@ -1575,7 +1906,10 @@
       "step:s108"
      ],
      "result": 10,
-     "reason": "the ten you took joins the hundreds: 0 becomes 10"
+     "reason": "the ten you took joins the hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s119",
@@ -1585,7 +1919,10 @@
       "step:s30#2"
      ],
      "result": 2,
-     "reason": "subtract the hundreds digits: 10 − 8"
+     "reason": "subtract the hundreds digits: 10 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s120",
@@ -1596,7 +1933,8 @@
       "step:s112"
      ],
      "result": 214,
-     "reason": "read the difference off the chart: 214"
+     "reason": "read the difference off the chart: 214",
+     "aux": {}
     },
     {
      "id": "s121",
@@ -1609,7 +1947,10 @@
       1,
       2
      ],
-     "reason": "write one number, 214, in the place-value chart, one digit per place"
+     "reason": "write one number, 214, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s122",
@@ -1618,7 +1959,10 @@
       "step:s121"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s123",
@@ -1628,7 +1972,10 @@
       "step:s66"
      ],
      "result": ">",
-     "reason": "3 places and 2 places"
+     "reason": "3 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s124",
@@ -1643,7 +1990,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s125",
@@ -1661,7 +2011,8 @@
      "feature": "the new candidate is closer than the best so far",
      "after": [
       "step:s124"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s126",
@@ -1673,7 +2024,8 @@
      "reason": "write the answer",
      "after": [
       "step:s125"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -1693,7 +2045,8 @@
       66,
       52
      ],
-     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part"
+     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -1705,7 +2058,10 @@
       6,
       6
      ],
-     "reason": "write the first of the pieces put in, 66, in the place-value chart, one digit per place"
+     "reason": "write the first of the pieces put in, 66, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -1717,7 +2073,10 @@
       2,
       5
      ],
-     "reason": "write the second of the pieces put in, 52, in the place-value chart, one digit per place"
+     "reason": "write the second of the pieces put in, 52, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -1727,7 +2086,10 @@
       "step:s3#0"
      ],
      "result": 8,
-     "reason": "add the ones digits: 6 + 2"
+     "reason": "add the ones digits: 6 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -1742,7 +2104,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -1755,7 +2120,10 @@
      "reason": "add the tens digits: 6 + 5",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -1770,7 +2138,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -1782,7 +2153,10 @@
      "reason": "keep the 1 in the tens",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -1791,7 +2165,10 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "the 1 ten of 11 goes to the hundreds as 1"
+     "reason": "the 1 ten of 11 goes to the hundreds as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -1800,7 +2177,10 @@
       "step:s9"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the hundreds"
+     "reason": "write the carried 1 in the hundreds",
+     "aux": {
+      "key": "column_add_many:pv.tens"
+     }
     },
     {
      "id": "s11",
@@ -1811,7 +2191,10 @@
       "step:s4"
      ],
      "result": 118,
-     "reason": "read the sum off the chart: 118"
+     "reason": "read the sum off the chart: 118",
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s12",
@@ -1825,7 +2208,10 @@
       0,
       1
      ],
-     "reason": "write the whole, 1,004, in the place-value chart, one digit per place"
+     "reason": "write the whole, 1,004, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s13",
@@ -1841,7 +2227,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -1859,7 +2248,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -1877,7 +2269,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -1895,7 +2290,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -1907,7 +2305,10 @@
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -1916,7 +2317,10 @@
       "step:s12#2"
      ],
      "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
+     "reason": "that one is ten hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -1925,7 +2329,10 @@
       "step:s18"
      ],
      "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -1934,7 +2341,10 @@
       "step:s12#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -1943,7 +2353,10 @@
       "step:s20"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -1952,7 +2365,10 @@
       "step:s12#0"
      ],
      "result": 14,
-     "reason": "the ten you took joins the ones: 4 becomes 14"
+     "reason": "the ten you took joins the ones: 4 becomes 14",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -1962,7 +2378,10 @@
       "step:s4"
      ],
      "result": 6,
-     "reason": "subtract the ones digits: 14 − 8"
+     "reason": "subtract the ones digits: 14 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s24",
@@ -1978,7 +2397,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s25",
@@ -1991,7 +2413,10 @@
      "reason": "subtract the tens digits: 9 − 1",
      "after": [
       "step:s24"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s26",
@@ -2007,7 +2432,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s27",
@@ -2020,7 +2448,10 @@
      "reason": "subtract the hundreds digits: 9 − 1",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s28",
@@ -2031,7 +2462,10 @@
       "step:s23"
      ],
      "result": 886,
-     "reason": "read the difference off the chart: 886"
+     "reason": "read the difference off the chart: 886",
+     "aux": {
+      "key": "missing_part_of:column_sub"
+     }
     },
     {
      "id": "s29",
@@ -2044,7 +2478,10 @@
       5,
       8
      ],
-     "reason": "write one number, 850, in the place-value chart, one digit per place"
+     "reason": "write one number, 850, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s30",
@@ -2053,7 +2490,10 @@
       "step:s29"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s31",
@@ -2066,7 +2506,10 @@
       8,
       8
      ],
-     "reason": "write the other number, 886, in the place-value chart, one digit per place"
+     "reason": "write the other number, 886, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s32",
@@ -2075,7 +2518,10 @@
       "step:s31"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s33",
@@ -2085,7 +2531,10 @@
       "step:s32"
      ],
      "result": "=",
-     "reason": "3 places and 3 places"
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s34",
@@ -2100,7 +2549,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s35",
@@ -2113,7 +2565,10 @@
      "reason": "compare the hundreds: 8 and 8",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s36",
@@ -2128,7 +2583,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s37",
@@ -2141,7 +2599,10 @@
      "reason": "compare the tens: 5 and 8",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s38",
@@ -2156,7 +2617,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s39",
@@ -2174,7 +2638,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s38"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s40",
@@ -2187,7 +2652,10 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "after": [
       "step:s39"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s41",
@@ -2203,7 +2671,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s42",
@@ -2216,7 +2687,10 @@
      "reason": "subtract the tens digits: 8 − 5",
      "after": [
       "step:s41"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s43",
@@ -2232,7 +2706,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s44",
@@ -2245,7 +2722,10 @@
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
       "step:s43"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s45",
@@ -2255,7 +2735,8 @@
       "step:s40"
      ],
      "result": 36,
-     "reason": "read the difference off the chart: 36"
+     "reason": "read the difference off the chart: 36",
+     "aux": {}
     },
     {
      "id": "s46",
@@ -2268,7 +2749,10 @@
       0,
       9
      ],
-     "reason": "write one number, 900, in the place-value chart, one digit per place"
+     "reason": "write one number, 900, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s47",
@@ -2277,7 +2761,10 @@
       "step:s46"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s48",
@@ -2287,7 +2774,10 @@
       "step:s32"
      ],
      "result": "=",
-     "reason": "3 places and 3 places"
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s49",
@@ -2302,7 +2792,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s50",
@@ -2315,7 +2808,10 @@
      "reason": "compare the hundreds: 9 and 8",
      "after": [
       "step:s49"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s51",
@@ -2330,7 +2826,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s52",
@@ -2348,7 +2847,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s51"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s53",
@@ -2367,7 +2867,10 @@
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
       "step:s52"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s54",
@@ -2385,7 +2888,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s53"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s55",
@@ -2403,7 +2909,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s54"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s56",
@@ -2415,7 +2924,10 @@
      "reason": "take one from the hundreds: 9 becomes 8",
      "after": [
       "step:s55"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s57",
@@ -2424,7 +2936,10 @@
       "step:s46#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s58",
@@ -2433,7 +2948,10 @@
       "step:s57"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s59",
@@ -2442,7 +2960,10 @@
       "step:s46#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s60",
@@ -2452,7 +2973,10 @@
       "step:s31#0"
      ],
      "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
+     "reason": "subtract the ones digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s61",
@@ -2468,7 +2992,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s62",
@@ -2481,7 +3008,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s61"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s63",
@@ -2497,7 +3027,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s64",
@@ -2510,7 +3043,10 @@
      "reason": "subtract the hundreds digits: 8 − 8: nothing is left",
      "after": [
       "step:s63"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s65",
@@ -2520,7 +3056,8 @@
       "step:s60"
      ],
      "result": 14,
-     "reason": "read the difference off the chart: 14"
+     "reason": "read the difference off the chart: 14",
+     "aux": {}
     },
     {
      "id": "s66",
@@ -2532,7 +3069,10 @@
       4,
       1
      ],
-     "reason": "write one number, 14, in the place-value chart, one digit per place"
+     "reason": "write one number, 14, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s67",
@@ -2541,7 +3081,10 @@
       "step:s66"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s68",
@@ -2553,7 +3096,10 @@
       6,
       3
      ],
-     "reason": "write the other number, 36, in the place-value chart, one digit per place"
+     "reason": "write the other number, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s69",
@@ -2562,7 +3108,10 @@
       "step:s68"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s70",
@@ -2572,7 +3121,10 @@
       "step:s69"
      ],
      "result": "=",
-     "reason": "2 places and 2 places"
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s71",
@@ -2587,7 +3139,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s72",
@@ -2600,7 +3155,10 @@
      "reason": "compare the tens: 1 and 3",
      "after": [
       "step:s71"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s73",
@@ -2615,7 +3173,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s74",
@@ -2633,7 +3194,8 @@
      "feature": "the new candidate is closer than the best so far",
      "after": [
       "step:s73"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s75",
@@ -2650,7 +3212,10 @@
      "reason": "write one number, 1,000, in the place-value chart, one digit per place",
      "after": [
       "step:s74"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s76",
@@ -2659,7 +3224,10 @@
       "step:s75"
      ],
      "result": 4,
-     "reason": "count the places of one number: 4"
+     "reason": "count the places of one number: 4",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s77",
@@ -2669,7 +3237,10 @@
       "step:s32"
      ],
      "result": ">",
-     "reason": "4 places and 3 places"
+     "reason": "4 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s78",
@@ -2684,7 +3255,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s79",
@@ -2702,7 +3276,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s78"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s80",
@@ -2721,7 +3296,10 @@
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
       "step:s79"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s81",
@@ -2739,7 +3317,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s80"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s82",
@@ -2757,7 +3338,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s81"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s83",
@@ -2775,7 +3359,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s82"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s84",
@@ -2787,7 +3374,10 @@
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s83"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s85",
@@ -2796,7 +3386,10 @@
       "step:s75#2"
      ],
      "result": 10,
-     "reason": "that one is ten hundreds: 0 becomes 10"
+     "reason": "that one is ten hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s86",
@@ -2805,7 +3398,10 @@
       "step:s85"
      ],
      "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s87",
@@ -2814,7 +3410,10 @@
       "step:s75#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s88",
@@ -2823,7 +3422,10 @@
       "step:s87"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s89",
@@ -2832,7 +3434,10 @@
       "step:s75#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s90",
@@ -2842,7 +3447,10 @@
       "step:s31#0"
      ],
      "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
+     "reason": "subtract the ones digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s91",
@@ -2858,7 +3466,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s92",
@@ -2871,7 +3482,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s91"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s93",
@@ -2887,7 +3501,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s94",
@@ -2900,7 +3517,10 @@
      "reason": "subtract the hundreds digits: 9 − 8",
      "after": [
       "step:s93"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s95",
@@ -2911,7 +3531,8 @@
       "step:s90"
      ],
      "result": 114,
-     "reason": "read the difference off the chart: 114"
+     "reason": "read the difference off the chart: 114",
+     "aux": {}
     },
     {
      "id": "s96",
@@ -2924,7 +3545,10 @@
       1,
       1
      ],
-     "reason": "write one number, 114, in the place-value chart, one digit per place"
+     "reason": "write one number, 114, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s97",
@@ -2933,7 +3557,10 @@
       "step:s96"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s98",
@@ -2943,7 +3570,10 @@
       "step:s67"
      ],
      "result": ">",
-     "reason": "3 places and 2 places"
+     "reason": "3 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s99",
@@ -2958,7 +3588,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s100",
@@ -2976,7 +3609,8 @@
      "feature": "the new candidate is closer than the best so far",
      "after": [
       "step:s99"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s101",
@@ -2993,7 +3627,10 @@
      "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
      "after": [
       "step:s100"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s102",
@@ -3002,7 +3639,10 @@
       "step:s101"
      ],
      "result": 4,
-     "reason": "count the places of the candidate: 4"
+     "reason": "count the places of the candidate: 4",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s103",
@@ -3012,7 +3652,10 @@
       "step:s32"
      ],
      "result": ">",
-     "reason": "4 places and 3 places"
+     "reason": "4 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s104",
@@ -3027,7 +3670,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s105",
@@ -3045,7 +3691,8 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s104"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s106",
@@ -3064,7 +3711,10 @@
      "feature": "the top digit is smaller than the digit taken away",
      "after": [
       "step:s105"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s107",
@@ -3082,7 +3732,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s106"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s108",
@@ -3100,7 +3753,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s107"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s109",
@@ -3112,7 +3768,10 @@
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
       "step:s108"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s110",
@@ -3121,7 +3780,10 @@
       "step:s101#1"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10"
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s111",
@@ -3130,7 +3792,10 @@
       "step:s110"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s112",
@@ -3139,7 +3804,10 @@
       "step:s101#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s113",
@@ -3149,7 +3817,10 @@
       "step:s31#0"
      ],
      "result": 4,
-     "reason": "subtract the ones digits: 10 − 6"
+     "reason": "subtract the ones digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s114",
@@ -3165,7 +3836,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s115",
@@ -3178,7 +3852,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s114"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s116",
@@ -3194,7 +3871,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s117",
@@ -3212,7 +3892,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s116"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s118",
@@ -3224,7 +3907,10 @@
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s117"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s119",
@@ -3233,7 +3919,10 @@
       "step:s109"
      ],
      "result": 10,
-     "reason": "the ten you took joins the hundreds: 0 becomes 10"
+     "reason": "the ten you took joins the hundreds: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s120",
@@ -3243,7 +3932,10 @@
       "step:s31#2"
      ],
      "result": 2,
-     "reason": "subtract the hundreds digits: 10 − 8"
+     "reason": "subtract the hundreds digits: 10 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s121",
@@ -3254,7 +3946,8 @@
       "step:s113"
      ],
      "result": 214,
-     "reason": "read the difference off the chart: 214"
+     "reason": "read the difference off the chart: 214",
+     "aux": {}
     },
     {
      "id": "s122",
@@ -3267,7 +3960,10 @@
       1,
       2
      ],
-     "reason": "write one number, 214, in the place-value chart, one digit per place"
+     "reason": "write one number, 214, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s123",
@@ -3276,7 +3972,10 @@
       "step:s122"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s124",
@@ -3286,7 +3985,10 @@
       "step:s67"
      ],
      "result": ">",
-     "reason": "3 places and 2 places"
+     "reason": "3 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s125",
@@ -3301,7 +4003,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s126",
@@ -3319,7 +4024,8 @@
      "feature": "the new candidate is closer than the best so far",
      "after": [
       "step:s125"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s127",
@@ -3331,7 +4037,8 @@
      "reason": "write the answer",
      "after": [
       "step:s126"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

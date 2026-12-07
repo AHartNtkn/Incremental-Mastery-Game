@@ -1,0 +1,79 @@
+{
+ "id": "anchor-aux-pv.combine-column_add_many-p0-37e75f",
+ "family": "step:aux:pv.combine:column_add_many:p0[]",
+ "numbers": "written (the work of angle_sum.010fa211 before step s11)",
+ "params": {
+  "inputs": [
+   "given:s10",
+   "given:s4#1"
+  ]
+ },
+ "givens": {
+  "parts": [
+   65,
+   49,
+   28
+  ],
+  "story": [
+   {
+    "text": "An angle is made of parts that measure 65°, 49° and 28°. How many degrees is the whole angle?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       65,
+       49,
+       28
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "+",
+   65,
+   49,
+   28
+  ],
+  "s2": [
+   5,
+   6
+  ],
+  "s3": [
+   9,
+   4
+  ],
+  "s4": [
+   8,
+   2
+  ],
+  "s5": 14,
+  "s6": 22,
+  "s7": "carry",
+  "s8": 2,
+  "s9": 2,
+  "s10": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:s10",
+      "given:s4#1"
+     ],
+     "result": 12,
+     "reason": "and the next tens digit: 10 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.combine:column_add_many:p0[]"
+}

@@ -541,8 +541,10 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
                 got = write(a, k, next(t for t in rws[k] if aof.get(t) == a))
                 if got is not None and a in dec:
                     got["theta"] = dec[a]["theta"]
-                if got is not None and {aof.get(x) for tr in got.get("traces") or [] for x in
-                                        step_types(tr.get("steps") or [], P)} - {None} == {a}:
+                # an anchor's atoms are its atom plus earlier ones (§7.3 step 4): a where-step's written problem
+                # also does the step its choice is for, placed before it (note 151 §5)
+                has = {aof.get(x) for tr in (got or {}).get("traces") or [] for x in step_types(tr.get("steps") or [], P)} - {None}
+                if got is not None and a in has and has <= placed:
                     anchors[a] = got["id"]
                     problems.append(got)
                     written.append(a)

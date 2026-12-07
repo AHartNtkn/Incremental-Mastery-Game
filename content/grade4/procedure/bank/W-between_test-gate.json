@@ -33,7 +33,10 @@
       "given:mid#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 1 and 2"
+     "reason": "compare the wholes: 1 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s2",
@@ -48,7 +51,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s3",
@@ -60,7 +66,8 @@
      "reason": "is the lower number less than the middle one?",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s4",
@@ -70,7 +77,10 @@
       "given:hi#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2"
+     "reason": "compare the wholes: 2 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s5",
@@ -85,7 +95,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s6",
@@ -105,7 +118,10 @@
      "feature": "the denominators are equal, or one is a multiple of the other",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s7",
@@ -118,7 +134,10 @@
      "reason": "8 ÷ 2: 2 × 4 = 8",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s8",
@@ -128,7 +147,10 @@
       "given:hi#1"
      ],
      "result": 4,
-     "reason": "1 × 4 is 4"
+     "reason": "1 × 4 is 4",
+     "aux": {
+      "key": "common_scale:p2,quotient"
+     }
     },
     {
      "id": "s9",
@@ -140,7 +162,10 @@
       "given:mid#2"
      ],
      "result": "<",
-     "reason": "both in eighths: compare how many, 3 and 4"
+     "reason": "both in eighths: compare how many, 3 and 4",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s10",
@@ -149,7 +174,8 @@
       "step:s9"
      ],
      "result": true,
-     "reason": "is the middle number less than the upper one?"
+     "reason": "is the middle number less than the upper one?",
+     "aux": {}
     },
     {
      "id": "s11",
@@ -159,7 +185,8 @@
       "step:s10"
      ],
      "result": true,
-     "reason": "between means both"
+     "reason": "between means both",
+     "aux": {}
     }
    ]
   },
@@ -175,7 +202,10 @@
       "given:mid#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 1 and 2"
+     "reason": "compare the wholes: 1 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s2",
@@ -190,7 +220,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s3",
@@ -202,7 +235,8 @@
      "reason": "is the lower number less than the middle one?",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s4",
@@ -212,7 +246,10 @@
       "given:hi#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2"
+     "reason": "compare the wholes: 2 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
     },
     {
      "id": "s5",
@@ -227,7 +264,10 @@
       "the wholes settle it",
       "compare the fractions"
      ],
-     "feature": "the wholes are equal"
+     "feature": "the wholes are equal",
+     "aux": {
+      "key": "compare_mixed:compare"
+     }
     },
     {
      "id": "s6",
@@ -239,7 +279,10 @@
      "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s7",
@@ -249,7 +292,10 @@
       "given:mid#2"
      ],
      "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
+     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s8",
@@ -258,7 +304,10 @@
       "given:hi#1"
      ],
      "result": 2,
-     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s9",
@@ -268,7 +317,10 @@
       "given:hi#2"
      ],
      "result": "=",
-     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s10",
@@ -278,7 +330,10 @@
       "step:s9"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s11",
@@ -287,7 +342,8 @@
       "step:s10"
      ],
      "result": true,
-     "reason": "is the middle number less than the upper one?"
+     "reason": "is the middle number less than the upper one?",
+     "aux": {}
     },
     {
      "id": "s12",
@@ -297,7 +353,8 @@
       "step:s11"
      ],
      "result": true,
-     "reason": "between means both"
+     "reason": "between means both",
+     "aux": {}
     }
    ]
   }

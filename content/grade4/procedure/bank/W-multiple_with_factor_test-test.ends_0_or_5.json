@@ -42,7 +42,8 @@
       "step:s2#0"
      ],
      "result": false,
-     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5"
+     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -52,7 +53,8 @@
       "step:s3"
      ],
      "result": false,
-     "reason": "both must hold"
+     "reason": "both must hold",
+     "aux": {}
     }
    ]
   },
@@ -96,7 +98,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s4",
@@ -109,7 +114,10 @@
      "reason": "how many 5s fit in 6 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -119,7 +127,10 @@
       "step:s4"
      ],
      "result": 5,
-     "reason": "1 × 5 is 5 tens used"
+     "reason": "1 × 5 is 5 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s6",
@@ -129,7 +140,10 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 6 − 5"
+     "reason": "take the tens used from the tens there are: 6 − 5",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s7",
@@ -139,7 +153,10 @@
       "step:s2#0"
      ],
      "result": 13,
-     "reason": "1 ten left and 3 ones make 13 ones"
+     "reason": "1 ten left and 3 ones make 13 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s8",
@@ -155,7 +172,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s9",
@@ -168,7 +188,10 @@
      "reason": "how many 5s fit in 13 ones? 2, so 2 in the ones of the quotient",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -178,7 +201,10 @@
       "given:k"
      ],
      "result": 10,
-     "reason": "2 × 5 = 10 ones used"
+     "reason": "2 × 5 = 10 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s11",
@@ -188,7 +214,10 @@
       "step:s10"
      ],
      "result": 3,
-     "reason": "take the ones used from the ones there are: 13 − 10"
+     "reason": "take the ones used from the ones there are: 13 − 10",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s12",
@@ -197,7 +226,8 @@
       "step:s11"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -207,7 +237,8 @@
       "step:s12"
      ],
      "result": false,
-     "reason": "both must hold"
+     "reason": "both must hold",
+     "aux": {}
     }
    ]
   }

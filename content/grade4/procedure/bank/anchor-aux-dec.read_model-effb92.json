@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-dec.read_model-effb92",
+ "family": "step:aux:dec.read_model",
+ "numbers": "written (the work of th_expr_model.47a4af3e before step s1)",
+ "params": {
+  "inputs": [
+   "given:models#0"
+  ]
+ },
+ "givens": {
+  "models": [
+   [
+    10,
+    9
+   ],
+   [
+    100,
+    6
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": [
+      9,
+      10
+     ],
+     "reason": "the first model is cut into 10 equal parts: count the shaded ones",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:dec.read_model"
+}

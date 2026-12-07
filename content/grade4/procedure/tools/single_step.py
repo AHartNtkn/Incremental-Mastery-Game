@@ -142,7 +142,8 @@ def single_step(key, st, bank):
         givens[f"in{i}"] = v
     # the anchor poses the step alone: the decision its source trace wrote before it is not in it, so the
     # source's order (`after`) does not carry over
-    step = {k: v for k, v in st.items() if k != "after"}
+    # and its inputs are handed over (givens taken whole), so there is no choosing them (note 151 §1): no `aux`
+    step = {k: v for k, v in st.items() if k not in ("after", "aux")}
     step["id"] = "s1"
     # the reason in the anchor's own terms: the original reason names things from its problem (review 2, D23)
     shown = ", ".join(json.dumps(givens[f"in{i}"], ensure_ascii=False) if not isinstance(givens[f"in{i}"], dict)

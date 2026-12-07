@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-frac.via_benchmark-frac_compare-against_half-1350eb",
+ "family": "step:aux:frac.via_benchmark:frac_compare:against_half",
+ "numbers": "written (the work of frac_compare_test.9682dfd9 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s2",
+   "given:s4"
+  ]
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 6,
+  "c_n": 2,
+  "c_d": 5,
+  "op": "=",
+  "s1": 6,
+  "s2": "=",
+  "s3": 4,
+  "s4": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "given:s2",
+      "given:s4"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.via_benchmark:frac_compare:against_half"
+}

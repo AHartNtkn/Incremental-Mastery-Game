@@ -1,0 +1,85 @@
+{
+ "id": "anchor-aux-pv.split-column_add_many-p0-d02d8d",
+ "family": "step:aux:pv.split:column_add_many:p0",
+ "numbers": "written (the work of area_perimeter.af6baa64 before step s6)",
+ "params": {
+  "inputs": [
+   "given:s5"
+  ]
+ },
+ "givens": {
+  "l": 9,
+  "w": 5,
+  "story": [
+   {
+    "text": "A rectangle is 9 units long and 5 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       9,
+       5
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       9,
+       5,
+       9,
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   9,
+   5
+  ],
+  "s2": 45,
+  "s3": [
+   9,
+   5,
+   9,
+   5
+  ],
+  "s4": [
+   "+",
+   9,
+   5,
+   9,
+   5
+  ],
+  "s5": 14
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s5"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write a length and a width, 14, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.split:column_add_many:p0"
+}

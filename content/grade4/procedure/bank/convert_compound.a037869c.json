@@ -48,7 +48,8 @@
       3,
       60
      ],
-     "reason": "3 of the large unit is 3 groups of 60 of the small unit"
+     "reason": "3 of the large unit is 3 groups of 60 of the small unit",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -60,7 +61,10 @@
       0,
       6
      ],
-     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p0"
+     }
     },
     {
      "id": "s4",
@@ -70,7 +74,10 @@
       "step:s2#1"
      ],
      "result": 18,
-     "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 3 = 18"
+     "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 3 = 18",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -79,7 +86,10 @@
       "step:s4"
      ],
      "result": 180,
-     "reason": "6 tens × 3 = 18 tens, which is 180"
+     "reason": "6 tens × 3 = 18 tens, which is 180",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s6",
@@ -93,7 +103,8 @@
       180,
       45
      ],
-     "reason": "180 and 45 are put together: the total is their sum"
+     "reason": "180 and 45 are put together: the total is their sum",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -106,7 +117,10 @@
       8,
       1
      ],
-     "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place"
+     "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -118,7 +132,10 @@
       5,
       4
      ],
-     "reason": "write the extra minutes, 45, in the place-value chart, one digit per place"
+     "reason": "write the extra minutes, 45, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -128,7 +145,10 @@
       "step:s7#0"
      ],
      "result": 5,
-     "reason": "5 and a 0 in the ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -138,7 +158,10 @@
       "step:s8#1"
      ],
      "result": 12,
-     "reason": "add the tens digits: 8 + 4"
+     "reason": "add the tens digits: 8 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -153,7 +176,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -165,7 +191,10 @@
      "reason": "keep the 2 in the tens",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -174,7 +203,10 @@
       "step:s10"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the hundreds as 1"
+     "reason": "the 1 ten of 12 goes to the hundreds as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -184,7 +216,10 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the hundreds: 1 + 1"
+     "reason": "and the 1 carried into the hundreds: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s15",
@@ -199,7 +234,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -213,7 +251,8 @@
      "reason": "read the sum off the chart: 225",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

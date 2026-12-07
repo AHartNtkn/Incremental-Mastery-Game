@@ -23,7 +23,7 @@ step of the trace. Revised after the first trace review
 """
 import json
 import itertools
-from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Ref, taught, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, compare, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as, combine)
@@ -308,6 +308,7 @@ class CompareWholeTest:
 INSERT = (["go lower", "place it here"], "the new one is less than the one compared")
 
 
+@taught
 def insert_all(t, xs, compare, say):
     """Insertion: put the first in the row, then each next one in turn, compared with those already
     placed from the greatest down, and put where it belongs (every placing is a step, LOG item 34)."""
@@ -335,6 +336,7 @@ def insert_all(t, xs, compare, say):
     return placed
 
 
+@taught
 def line_up(t, xs):
     """Lining up: write the numbers in one place-value chart, order them by how many places
     they have, then, among those still tied, by the digits of each place from the highest. Returns the
@@ -2085,7 +2087,7 @@ def _mixed_add_solve(t, xs, d):
             if n.value >= d.value:
                 t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
                 n = sub_any(t, n, d, "the parts", "one whole's parts")
-                w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1")
+                w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1", inplace=True)
             else:
                 t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
         else:

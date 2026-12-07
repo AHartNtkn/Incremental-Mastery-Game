@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-name.read-133bae",
+ "family": "step:aux:name.read",
+ "numbers": "written (the work of expanded_words_test.64737db5 before step s7)",
+ "params": {
+  "inputs": [
+   "given:s6#0"
+  ]
+ },
+ "givens": {
+  "coefs": [
+   4,
+   2,
+   9,
+   3
+  ],
+  "units": [
+   1000,
+   100,
+   10,
+   1
+  ],
+  "words": "four thousand, two hundred ninety-three",
+  "s1": 4000,
+  "s2": 200,
+  "s3": 90,
+  "s4": 3,
+  "s5": 4293,
+  "s6": [
+   "four",
+   "two hundred ninety-three"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.read",
+     "inputs": [
+      "given:s6#0"
+     ],
+     "result": 4,
+     "reason": "read the thousands: “four”",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:name.read"
+}

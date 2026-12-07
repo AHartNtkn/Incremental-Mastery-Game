@@ -1,0 +1,59 @@
+{
+ "id": "anchor-aux-rel.add_to_make-6a1c04",
+ "family": "step:aux:rel.add_to_make",
+ "numbers": "written (the work of to_whole.da2b7b3c before step s2)",
+ "params": {
+  "inputs": [
+   "given:story#0",
+   "given:s1#0",
+   "given:n"
+  ]
+ },
+ "givens": {
+  "n": 4,
+  "d": 12,
+  "story": [
+   {
+    "text": "Which fraction can be added to 4/12 to make 1 whole?",
+    "asks": [
+     {
+      "situation": "add_to_make",
+      "q": [
+       12,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   12,
+   12
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.add_to_make",
+     "inputs": [
+      "given:story#0",
+      "given:s1#0",
+      "given:n"
+     ],
+     "result": [
+      "−",
+      12,
+      4
+     ],
+     "reason": "what is added to 4 to make 12 is the missing part (1 = 12/12)",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.add_to_make"
+}

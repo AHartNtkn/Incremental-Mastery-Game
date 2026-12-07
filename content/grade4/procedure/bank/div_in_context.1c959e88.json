@@ -36,7 +36,8 @@
       110,
       9
      ],
-     "reason": "110 in groups of 9: 9 times the number of groups makes 110, so that number is the missing factor"
+     "reason": "110 in groups of 9: 9 times the number of groups makes 110, so that number is the missing factor",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -49,7 +50,10 @@
       1,
       1
      ],
-     "reason": "write the number being divided, 110, in the place-value chart, one digit per place"
+     "reason": "write the number being divided, 110, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s3",
@@ -65,7 +69,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s4",
@@ -78,7 +85,10 @@
      "reason": "1 hundred left and 1 ten make 11 tens",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -94,7 +104,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -107,7 +120,10 @@
      "reason": "how many 9s fit in 11 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -117,7 +133,10 @@
       "step:s6"
      ],
      "result": 9,
-     "reason": "1 × 9 is 9 tens used"
+     "reason": "1 × 9 is 9 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -127,7 +146,10 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 11 − 9"
+     "reason": "take the tens used from the tens there are: 11 − 9",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s9",
@@ -137,7 +159,10 @@
       "step:s2#0"
      ],
      "result": 20,
-     "reason": "2 tens left and 0 ones make 20 ones"
+     "reason": "2 tens left and 0 ones make 20 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s10",
@@ -153,7 +178,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -166,7 +194,10 @@
      "reason": "how many 9s fit in 20 ones? 2, so 2 in the ones of the quotient",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -176,7 +207,10 @@
       "step:s1#2"
      ],
      "result": 18,
-     "reason": "2 × 9 = 18 ones used"
+     "reason": "2 × 9 = 18 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s13",
@@ -188,7 +222,10 @@
       8,
       1
      ],
-     "reason": "write the ones used, 18, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s14",
@@ -204,7 +241,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -222,7 +262,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -234,7 +277,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -243,7 +289,10 @@
       "step:s2#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -253,7 +302,10 @@
       "step:s13#0"
      ],
      "result": 2,
-     "reason": "subtract the ones digits: 10 − 8"
+     "reason": "subtract the ones digits: 10 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -269,7 +321,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -282,7 +337,10 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -292,7 +350,10 @@
       "step:s11"
      ],
      "result": 12,
-     "reason": "read the quotient: the groups from each place off the chart: 12"
+     "reason": "read the quotient: the groups from each place off the chart: 12",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s22",
@@ -308,7 +369,8 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "what the question says about every item",
+     "aux": {}
     },
     {
      "id": "s23",
@@ -320,7 +382,8 @@
      "reason": "write the answer",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

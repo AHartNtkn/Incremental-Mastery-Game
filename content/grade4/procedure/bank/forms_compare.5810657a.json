@@ -37,7 +37,10 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0"
+     "feature": "the digit in this place is not 0",
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s3",
@@ -49,7 +52,10 @@
      "reason": "6 thousands is 6,000",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -64,7 +70,10 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0"
+     "feature": "the digit in this place is not 0",
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -82,7 +91,10 @@
      "feature": "the digit in this place is not 0",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -94,7 +106,10 @@
      "reason": "4 tens is 40",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -109,7 +124,10 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0"
+     "feature": "the digit in this place is not 0",
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -141,7 +159,10 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0"
+     "feature": "the digit in this place is not 0",
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -153,7 +174,10 @@
      "reason": "6 thousands is 6,000",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -168,7 +192,10 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0"
+     "feature": "the digit in this place is not 0",
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -186,7 +213,10 @@
      "feature": "the digit in this place is not 0",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -198,7 +228,10 @@
      "reason": "7 tens is 70",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -213,7 +246,10 @@
       "write a term",
       "no term"
      ],
-     "feature": "the digit in this place is not 0"
+     "feature": "the digit in this place is not 0",
+     "aux": {
+      "key": "expanded:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -225,7 +261,10 @@
      "reason": "count the places of the first number: 4",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s16",
@@ -234,7 +273,10 @@
       "step:s8"
      ],
      "result": 4,
-     "reason": "count the places of the second number: 4"
+     "reason": "count the places of the second number: 4",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s17",
@@ -244,7 +286,10 @@
       "step:s16"
      ],
      "result": "=",
-     "reason": "4 places and 4 places"
+     "reason": "4 places and 4 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s18",
@@ -259,7 +304,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s19",
@@ -272,7 +320,10 @@
      "reason": "compare the thousands: 6 and 6",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -287,7 +338,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s21",
@@ -300,7 +354,10 @@
      "reason": "compare the hundreds: 0 and 0",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -315,7 +372,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s23",
@@ -328,7 +388,10 @@
      "reason": "compare the tens: 4 and 7",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s24",
@@ -343,7 +406,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s25",
@@ -361,7 +427,8 @@
      "reason": "the first number in expanded form, in its answer box",
      "after": [
       "step:s24"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s26",
@@ -376,7 +443,8 @@
       70,
       4
      ],
-     "reason": "the second number in expanded form, in its answer box"
+     "reason": "the second number in expanded form, in its answer box",
+     "aux": {}
     },
     {
      "id": "s27",
@@ -399,7 +467,8 @@
       ],
       "<"
      ],
-     "reason": "both forms and the comparison"
+     "reason": "both forms and the comparison",
+     "aux": {}
     }
    ]
   }

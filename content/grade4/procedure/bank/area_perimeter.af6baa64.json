@@ -49,7 +49,8 @@
       9,
       5
      ],
-     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width"
+     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -59,7 +60,8 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5"
+     "reason": "multiply the length by the width: 9 × 5",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -74,7 +76,8 @@
       9,
       5
      ],
-     "reason": "a rectangle has two sides of 9 and two of 5"
+     "reason": "a rectangle has two sides of 9 and two of 5",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -91,7 +94,8 @@
       9,
       5
      ],
-     "reason": "the distance around is the sum of the 4 sides"
+     "reason": "the distance around is the sum of the 4 sides",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -101,7 +105,10 @@
       "step:s4#2"
      ],
      "result": 14,
-     "reason": "add the next of the sides: 9 + 5"
+     "reason": "add the next of the sides: 9 + 5",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -111,7 +118,10 @@
       "step:s4#3"
      ],
      "result": 23,
-     "reason": "add the next of the sides: 14 + 9"
+     "reason": "add the next of the sides: 14 + 9",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -121,7 +131,10 @@
       "step:s4#4"
      ],
      "result": 28,
-     "reason": "add the next of the sides: 23 + 5"
+     "reason": "add the next of the sides: 23 + 5",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -134,7 +147,8 @@
       45,
       28
      ],
-     "reason": "the area and the perimeter"
+     "reason": "the area and the perimeter",
+     "aux": {}
     }
    ]
   },
@@ -154,7 +168,8 @@
       9,
       5
      ],
-     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width"
+     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -164,7 +179,8 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5"
+     "reason": "multiply the length by the width: 9 × 5",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -179,7 +195,8 @@
       9,
       5
      ],
-     "reason": "a rectangle has two sides of 9 and two of 5"
+     "reason": "a rectangle has two sides of 9 and two of 5",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -196,7 +213,8 @@
       9,
       5
      ],
-     "reason": "the distance around is the sum of the 4 sides"
+     "reason": "the distance around is the sum of the 4 sides",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -206,7 +224,8 @@
       "step:s4#1"
      ],
      "result": 18,
-     "reason": "add the length and the same again: 9 + 9"
+     "reason": "add the length and the same again: 9 + 9",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -216,7 +235,8 @@
       "step:s4#2"
      ],
      "result": 10,
-     "reason": "add the width and the same again: 5 + 5"
+     "reason": "add the width and the same again: 5 + 5",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -228,7 +248,10 @@
       8,
       1
      ],
-     "reason": "write two lengths, 18, in the place-value chart, one digit per place"
+     "reason": "write two lengths, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -240,7 +263,10 @@
       0,
       1
      ],
-     "reason": "write two widths, 10, in the place-value chart, one digit per place"
+     "reason": "write two widths, 10, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -250,7 +276,10 @@
       "step:s8#0"
      ],
      "result": 8,
-     "reason": "8 and a 0 in the ones: bring the 8 down"
+     "reason": "8 and a 0 in the ones: bring the 8 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -260,7 +289,10 @@
       "step:s8#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1"
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -275,7 +307,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -288,7 +323,8 @@
      "reason": "read the sum off the chart: 28",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s13",
@@ -301,7 +337,8 @@
       45,
       28
      ],
-     "reason": "the area and the perimeter"
+     "reason": "the area and the perimeter",
+     "aux": {}
     }
    ]
   },
@@ -321,7 +358,8 @@
       9,
       5
      ],
-     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width"
+     "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -331,7 +369,8 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5"
+     "reason": "multiply the length by the width: 9 × 5",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -346,7 +385,8 @@
       9,
       5
      ],
-     "reason": "a rectangle has two sides of 9 and two of 5"
+     "reason": "a rectangle has two sides of 9 and two of 5",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -363,7 +403,8 @@
       9,
       5
      ],
-     "reason": "the distance around is the sum of the 4 sides"
+     "reason": "the distance around is the sum of the 4 sides",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -373,7 +414,8 @@
       "step:s4#2"
      ],
      "result": 14,
-     "reason": "add the length and the width: 9 + 5"
+     "reason": "add the length and the width: 9 + 5",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -385,7 +427,10 @@
       4,
       1
      ],
-     "reason": "write a length and a width, 14, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 14, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -395,7 +440,10 @@
       "step:s6#0"
      ],
      "result": 8,
-     "reason": "add the ones digits: 4 + 4"
+     "reason": "add the ones digits: 4 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -410,7 +458,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -423,7 +474,10 @@
      "reason": "add the tens digits: 1 + 1",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -438,7 +492,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -451,7 +508,8 @@
      "reason": "read the sum off the chart: 28",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s12",
@@ -464,7 +522,8 @@
       45,
       28
      ],
-     "reason": "the area and the perimeter"
+     "reason": "the area and the perimeter",
+     "aux": {}
     }
    ]
   }

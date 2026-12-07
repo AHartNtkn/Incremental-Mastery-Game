@@ -1,0 +1,56 @@
+{
+ "id": "anchor-aux-fac.decide_go_on-15d936",
+ "family": "step:aux:fac.decide_go_on",
+ "numbers": "written (the work of other_rectangle.9d84c0cf before step s15)",
+ "params": {
+  "inputs": [
+   "given:s14"
+  ]
+ },
+ "givens": {
+  "A": 36,
+  "l": 4,
+  "s1": 9,
+  "s2": 2,
+  "s3": [
+   6,
+   3
+  ],
+  "s4": "divide",
+  "s5": 1,
+  "s6": 2,
+  "s7": 1,
+  "s8": 16,
+  "s9": "divide",
+  "s10": 8,
+  "s11": 16,
+  "s12": 0,
+  "s13": 18,
+  "s14": true
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "given:s14"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:fac.decide_go_on"
+}

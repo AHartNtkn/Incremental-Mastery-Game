@@ -42,7 +42,10 @@
       "step:s2#1"
      ],
      "result": 2,
-     "reason": "2 × 1 is 2"
+     "reason": "2 × 1 is 2",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s4",
@@ -51,7 +54,10 @@
       "step:s1#1"
      ],
      "result": 20,
-     "reason": "2 tens is 20"
+     "reason": "2 tens is 20",
+     "aux": {
+      "key": "partial_products:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -60,7 +66,10 @@
       "step:s2#1"
      ],
      "result": 10,
-     "reason": "1 ten is 10"
+     "reason": "1 ten is 10",
+     "aux": {
+      "key": "partial_products:p1[]"
+     }
     },
     {
      "id": "s6",
@@ -70,7 +79,10 @@
       "step:s5"
      ],
      "result": 100,
-     "reason": "tens times tens make hundreds"
+     "reason": "tens times tens make hundreds",
+     "aux": {
+      "key": "partial_products:value"
+     }
     },
     {
      "id": "s7",
@@ -80,7 +92,10 @@
       "step:s6"
      ],
      "result": 200,
-     "reason": "2 hundreds: 20 × 10 = 200"
+     "reason": "2 hundreds: 20 × 10 = 200",
+     "aux": {
+      "key": "partial_products:fact_or_one,pv.unit_product"
+     }
     },
     {
      "id": "s8",
@@ -90,7 +105,10 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "2 × 1 is 2"
+     "reason": "2 × 1 is 2",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -99,7 +117,10 @@
       "step:s8"
      ],
      "result": 20,
-     "reason": "2 tens × 1 = 2 tens, which is 20"
+     "reason": "2 tens × 1 = 2 tens, which is 20",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s10",
@@ -109,7 +130,10 @@
       "step:s2#1"
      ],
      "result": 4,
-     "reason": "4 × 1 is 4"
+     "reason": "4 × 1 is 4",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -118,7 +142,10 @@
       "step:s10"
      ],
      "result": 40,
-     "reason": "4 × 1 ten = 4 tens, which is 40"
+     "reason": "4 × 1 ten = 4 tens, which is 40",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s12",
@@ -128,7 +155,10 @@
       "step:s2#0"
      ],
      "result": 4,
-     "reason": "4 × 1 is 4"
+     "reason": "4 × 1 is 4",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -141,7 +171,10 @@
       0,
       2
      ],
-     "reason": "write one of the partial products, 200, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 200, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s14",
@@ -153,7 +186,10 @@
       0,
       2
      ],
-     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s15",
@@ -165,7 +201,10 @@
       0,
       4
      ],
-     "reason": "write one of the partial products, 40, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 40, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s16",
@@ -176,7 +215,10 @@
      "result": [
       4
      ],
-     "reason": "write one of the partial products, 4, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 4, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s17",
@@ -188,7 +230,10 @@
       "step:s15#0"
      ],
      "result": 4,
-     "reason": "4 and only 0s in the ones: bring the 4 down"
+     "reason": "4 and only 0s in the ones: bring the 4 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -198,7 +243,10 @@
       "step:s15#1"
      ],
      "result": 6,
-     "reason": "add the tens digits: 2 + 4"
+     "reason": "add the tens digits: 2 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -213,7 +261,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -225,7 +276,10 @@
      "reason": "nothing else in the hundreds: bring the 2 down",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -236,7 +290,10 @@
       "step:s17"
      ],
      "result": 264,
-     "reason": "read the sum off the chart: 264"
+     "reason": "read the sum off the chart: 264",
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     }
    ]
   }

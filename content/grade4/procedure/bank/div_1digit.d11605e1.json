@@ -38,7 +38,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s3",
@@ -51,7 +54,10 @@
      "reason": "4 thousands left and 2 hundreds make 42 hundreds",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -67,7 +73,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -80,7 +89,10 @@
      "reason": "how many 7s fit in 42 hundreds? 6, so 6 in the hundreds of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +102,10 @@
       "given:b"
      ],
      "result": 42,
-     "reason": "6 × 7 = 42 hundreds used"
+     "reason": "6 × 7 = 42 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -100,7 +115,10 @@
       "step:s6"
      ],
      "result": 0,
-     "reason": "take the hundreds used from the hundreds there are: 42 − 42: nothing is left"
+     "reason": "take the hundreds used from the hundreds there are: 42 − 42: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -110,7 +128,10 @@
       "step:s1#1"
      ],
      "result": 3,
-     "reason": "nothing left over, so the tens are just the 3 tens"
+     "reason": "nothing left over, so the tens are just the 3 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -126,7 +147,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -139,7 +163,10 @@
      "reason": "so 0 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -149,7 +176,10 @@
       "step:s1#0"
      ],
      "result": 31,
-     "reason": "3 tens left and 1 one make 31 ones"
+     "reason": "3 tens left and 1 one make 31 ones",
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -165,7 +195,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s13",
@@ -178,7 +211,10 @@
      "reason": "how many 7s fit in 31 ones? 4, so 4 in the ones of the quotient",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s14",
@@ -188,7 +224,10 @@
       "given:b"
      ],
      "result": 28,
-     "reason": "4 × 7 = 28 ones used"
+     "reason": "4 × 7 = 28 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s15",
@@ -200,7 +239,10 @@
       8,
       2
      ],
-     "reason": "write the ones used, 28, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 28, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s16",
@@ -216,7 +258,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s17",
@@ -234,7 +279,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -246,7 +294,10 @@
      "reason": "take one from the tens: 3 becomes 2",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -255,7 +306,10 @@
       "step:s1#0"
      ],
      "result": 11,
-     "reason": "the ten you took joins the ones: 1 becomes 11"
+     "reason": "the ten you took joins the ones: 1 becomes 11",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -265,7 +319,10 @@
       "step:s15#0"
      ],
      "result": 3,
-     "reason": "subtract the ones digits: 11 − 8"
+     "reason": "subtract the ones digits: 11 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -281,7 +338,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -294,7 +354,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s23",
@@ -305,7 +368,10 @@
       "step:s13"
      ],
      "result": 604,
-     "reason": "read the quotient: the groups from each place off the chart: 604"
+     "reason": "read the quotient: the groups from each place off the chart: 604",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s24",
@@ -318,7 +384,8 @@
       604,
       3
      ],
-     "reason": "4,231 ÷ 7 is 604 with 3 left over"
+     "reason": "4,231 ÷ 7 is 604 with 3 left over",
+     "aux": {}
     }
    ]
   }

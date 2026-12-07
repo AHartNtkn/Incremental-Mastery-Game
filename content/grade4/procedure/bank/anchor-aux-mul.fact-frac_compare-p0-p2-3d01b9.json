@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-mul.fact-frac_compare-p0-p2-3d01b9",
+ "family": "step:aux:mul.fact:frac_compare:p0,p2",
+ "numbers": "written (the work of frac_compare_model.b5ccfcc2 before step s6)",
+ "params": {
+  "inputs": [
+   "given:s2",
+   "given:s4"
+  ]
+ },
+ "givens": {
+  "models": [
+   [
+    12,
+    7
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  "s1": 12,
+  "s2": 7,
+  "s3": 4,
+  "s4": 3,
+  "s5": "use the product of the numerators"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s2",
+      "given:s4"
+     ],
+     "result": 21,
+     "reason": "multiply the numerator by the other numerator: 7 × 3",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:frac_compare:p0,p2"
+}

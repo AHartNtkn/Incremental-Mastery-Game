@@ -1,0 +1,109 @@
+{
+ "id": "anchor-aux-rem.decide_drop-f9b9e3",
+ "family": "step:aux:rem.decide_drop",
+ "numbers": "written (the work of add_then_div.984e00d7 before step s21)",
+ "params": {
+  "inputs": [
+   "given:story#1",
+   "given:s18"
+  ]
+ },
+ "givens": {
+  "a": 16,
+  "b": 17,
+  "size": 4,
+  "story": [
+   {
+    "text": "One box has 16 pins and another has 17 pins.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       16,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       33,
+       4
+      ],
+      "leftover": "drop"
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "+",
+   16,
+   17
+  ],
+  "s2": [
+   6,
+   1
+  ],
+  "s3": [
+   7,
+   1
+  ],
+  "s4": 13,
+  "s5": "carry",
+  "s6": 3,
+  "s7": 1,
+  "s8": 2,
+  "s9": 3,
+  "s10": "no carry",
+  "s11": 33,
+  "s12": [
+   "÷",
+   33,
+   4
+  ],
+  "s13": 8,
+  "s14": 32,
+  "s15": [
+   3,
+   3
+  ],
+  "s16": [
+   2,
+   3
+  ],
+  "s17": "no regroup",
+  "s18": 1,
+  "s19": "no regroup",
+  "s20": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rem.decide_drop",
+     "inputs": [
+      "given:story#1",
+      "given:s18"
+     ],
+     "result": "drop what is left",
+     "reason": "the 1 left over cannot fill another, and only full ones count",
+     "kind": "decision",
+     "options": [
+      "one more for what is left",
+      "drop what is left"
+     ],
+     "feature": "what the question says about every item",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rem.decide_drop"
+}

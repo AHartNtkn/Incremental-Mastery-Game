@@ -42,7 +42,8 @@
       2,
       1
      ],
-     "reason": "6 3/4 miles in all, and 2 1/4 of it walked: what is left is the missing part"
+     "reason": "6 3/4 miles in all, and 2 1/4 of it walked: what is left is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -78,7 +79,10 @@
      "feature": "the first fraction's parts are fewer than the second's",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_sub:p1,p3"
+     }
     },
     {
      "id": "s4",
@@ -91,7 +95,10 @@
      "reason": "take the wholes known from the wholes: 6 − 2",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_sub:p0,p2"
+     }
     },
     {
      "id": "s5",
@@ -101,7 +108,10 @@
       "step:s1#4"
      ],
      "result": 2,
-     "reason": "take the parts known from the parts: 3 − 1"
+     "reason": "take the parts known from the parts: 3 − 1",
+     "aux": {
+      "key": "mixed_sub:p1,p3"
+     }
     },
     {
      "id": "s6",
@@ -114,7 +124,8 @@
       2,
       4
      ],
-     "reason": "the 2 parts over, of size 1/4, are 2/4"
+     "reason": "the 2 parts over, of size 1/4, are 2/4",
+     "aux": {}
     },
     {
      "id": "s7",
@@ -130,7 +141,8 @@
        4
       ]
      ],
-     "reason": "4 2/4"
+     "reason": "4 2/4",
+     "aux": {}
     }
    ]
   },
@@ -151,7 +163,8 @@
       2,
       1
      ],
-     "reason": "6 3/4 miles in all, and 2 1/4 of it walked: what is left is the missing part"
+     "reason": "6 3/4 miles in all, and 2 1/4 of it walked: what is left is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -193,7 +206,10 @@
       "step:s3#0"
      ],
      "result": 24,
-     "reason": "multiply the wholes by the parts in one whole: 6 × 4"
+     "reason": "multiply the wholes by the parts in one whole: 6 × 4",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s5",
@@ -205,7 +221,10 @@
       4,
       2
      ],
-     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place"
+     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -216,7 +235,10 @@
      "result": [
       3
      ],
-     "reason": "write the extra parts, 3, in the place-value chart, one digit per place"
+     "reason": "write the extra parts, 3, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -226,7 +248,10 @@
       "step:s6#0"
      ],
      "result": 7,
-     "reason": "add the ones digits: 4 + 3"
+     "reason": "add the ones digits: 4 + 3",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -241,7 +266,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -253,7 +281,10 @@
      "reason": "nothing else in the tens: bring the 2 down",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -263,7 +294,10 @@
       "step:s7"
      ],
      "result": 27,
-     "reason": "read the sum off the chart: 27"
+     "reason": "read the sum off the chart: 27",
+     "aux": {
+      "key": "to_improper:column_add_many"
+     }
     },
     {
      "id": "s11",
@@ -273,7 +307,10 @@
       "step:s3#0"
      ],
      "result": 8,
-     "reason": "multiply the wholes by the parts in one whole: 2 × 4"
+     "reason": "multiply the wholes by the parts in one whole: 2 × 4",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s12",
@@ -283,7 +320,10 @@
       "step:s1#4"
      ],
      "result": 9,
-     "reason": "add the parts in the wholes and the extra parts: 8 + 1"
+     "reason": "add the parts in the wholes and the extra parts: 8 + 1",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s13",
@@ -294,7 +334,10 @@
      "result": [
       9
      ],
-     "reason": "write the parts known, 9, in the place-value chart, one digit per place"
+     "reason": "write the parts known, 9, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s14",
@@ -310,7 +353,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -328,7 +374,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -340,7 +389,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -349,7 +401,10 @@
       "step:s7"
      ],
      "result": 17,
-     "reason": "the ten you took joins the ones: 7 becomes 17"
+     "reason": "the ten you took joins the ones: 7 becomes 17",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -359,7 +414,10 @@
       "step:s13#0"
      ],
      "result": 8,
-     "reason": "subtract the ones digits: 17 − 9"
+     "reason": "subtract the ones digits: 17 − 9",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -368,7 +426,10 @@
       "step:s16"
      ],
      "result": 1,
-     "reason": "nothing else in the tens: bring the 1 down"
+     "reason": "nothing else in the tens: bring the 1 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -378,7 +439,8 @@
       "step:s18"
      ],
      "result": 18,
-     "reason": "read the difference off the chart: 18"
+     "reason": "read the difference off the chart: 18",
+     "aux": {}
     },
     {
      "id": "s21",
@@ -394,7 +456,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s22",
@@ -407,7 +472,10 @@
      "reason": "how many 4s fit in 18? 4",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s23",
@@ -417,7 +485,10 @@
       "given:d"
      ],
      "result": 16,
-     "reason": "4 groups of 4 use up 16"
+     "reason": "4 groups of 4 use up 16",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s24",
@@ -427,7 +498,10 @@
       "step:s23"
      ],
      "result": 2,
-     "reason": "take what is used from what there is: 18 − 16"
+     "reason": "take what is used from what there is: 18 − 16",
+     "aux": {
+      "key": "divide:fact_or_one,p0"
+     }
     },
     {
      "id": "s25",
@@ -440,7 +514,8 @@
       2,
       4
      ],
-     "reason": "the 2 parts over, of size 1/4, are 2/4"
+     "reason": "the 2 parts over, of size 1/4, are 2/4",
+     "aux": {}
     },
     {
      "id": "s26",
@@ -456,7 +531,8 @@
        4
       ]
      ],
-     "reason": "4 2/4"
+     "reason": "4 2/4",
+     "aux": {}
     }
    ]
   }

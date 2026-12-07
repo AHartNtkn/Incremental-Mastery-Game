@@ -81,7 +81,10 @@
       "step:s4#0"
      ],
      "result": 13,
-     "reason": "add the parts and one whole's parts: 3 + 10"
+     "reason": "add the parts and one whole's parts: 3 + 10",
+     "aux": {
+      "key": "mixed_sub:frac.whole_as#0,p1"
+     }
     },
     {
      "id": "s6",
@@ -91,7 +94,10 @@
       "given:w2"
      ],
      "result": 4,
-     "reason": "take the wholes taken away from the wholes: 7 − 3"
+     "reason": "take the wholes taken away from the wholes: 7 − 3",
+     "aux": {
+      "key": "mixed_sub:p0,p2"
+     }
     },
     {
      "id": "s7",
@@ -101,7 +107,10 @@
       "given:n2"
      ],
      "result": 6,
-     "reason": "take the parts taken away from the parts: 13 − 7"
+     "reason": "take the parts taken away from the parts: 13 − 7",
+     "aux": {
+      "key": "mixed_sub:add_any,p3"
+     }
     },
     {
      "id": "s8",
@@ -114,7 +123,8 @@
       6,
       10
      ],
-     "reason": "the 6 parts over, of size 1/10, are 6/10"
+     "reason": "the 6 parts over, of size 1/10, are 6/10",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -130,7 +140,8 @@
        10
       ]
      ],
-     "reason": "4 6/10"
+     "reason": "4 6/10",
+     "aux": {}
     }
    ]
   },
@@ -178,7 +189,10 @@
       "step:s2#0"
      ],
      "result": 80,
-     "reason": "8 × 10: each digit moves 1 place up"
+     "reason": "8 × 10: each digit moves 1 place up",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s4",
@@ -188,7 +202,10 @@
       "given:n1"
      ],
      "result": 83,
-     "reason": "no two of them share a place: write each digit in its place, 83"
+     "reason": "no two of them share a place: write each digit in its place, 83",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s5",
@@ -198,7 +215,10 @@
       "step:s2#0"
      ],
      "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up"
+     "reason": "3 × 10: each digit moves 1 place up",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s6",
@@ -208,7 +228,10 @@
       "given:n2"
      ],
      "result": 37,
-     "reason": "no two of them share a place: write each digit in its place, 37"
+     "reason": "no two of them share a place: write each digit in its place, 37",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s7",
@@ -220,7 +243,10 @@
       3,
       8
      ],
-     "reason": "write the first number's parts, 83, in the place-value chart, one digit per place"
+     "reason": "write the first number's parts, 83, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s8",
@@ -232,7 +258,10 @@
       7,
       3
      ],
-     "reason": "write the parts taken away, 37, in the place-value chart, one digit per place"
+     "reason": "write the parts taken away, 37, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s9",
@@ -248,7 +277,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -266,7 +298,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -278,7 +313,10 @@
      "reason": "take one from the tens: 8 becomes 7",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -287,7 +325,10 @@
       "step:s7#0"
      ],
      "result": 13,
-     "reason": "the ten you took joins the ones: 3 becomes 13"
+     "reason": "the ten you took joins the ones: 3 becomes 13",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -297,7 +338,10 @@
       "step:s8#0"
      ],
      "result": 6,
-     "reason": "subtract the ones digits: 13 − 7"
+     "reason": "subtract the ones digits: 13 − 7",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -313,7 +357,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -326,7 +373,10 @@
      "reason": "subtract the tens digits: 7 − 3",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -336,7 +386,8 @@
       "step:s13"
      ],
      "result": 46,
-     "reason": "read the difference off the chart: 46"
+     "reason": "read the difference off the chart: 46",
+     "aux": {}
     },
     {
      "id": "s17",
@@ -352,7 +403,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s18",
@@ -364,7 +418,10 @@
      "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s19",
@@ -377,7 +434,8 @@
       6,
       10
      ],
-     "reason": "the 6 parts over, of size 1/10, are 6/10"
+     "reason": "the 6 parts over, of size 1/10, are 6/10",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -393,7 +451,8 @@
        10
       ]
      ],
-     "reason": "4 6/10"
+     "reason": "4 6/10",
+     "aux": {}
     }
    ]
   }

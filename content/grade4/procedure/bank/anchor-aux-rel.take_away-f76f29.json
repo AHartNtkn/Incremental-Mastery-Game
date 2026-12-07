@@ -1,0 +1,67 @@
+{
+ "id": "anchor-aux-rel.take_away-f76f29",
+ "family": "step:aux:rel.take_away",
+ "numbers": "written (the work of frac_from_whole_story.155b7c57 before step s3)",
+ "params": {
+  "inputs": [
+   "given:story#0",
+   "given:s1#0",
+   "given:nums#0",
+   "given:nums#1"
+  ]
+ },
+ "givens": {
+  "nums": [
+   3,
+   4
+  ],
+  "d": 8,
+  "story": [
+   {
+    "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 4/8 pound. How much flour is left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       8,
+       3,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   8,
+   8
+  ],
+  "s2": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.take_away",
+     "inputs": [
+      "given:story#0",
+      "given:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": [
+      "−",
+      8,
+      3,
+      4
+     ],
+     "reason": "3 and 4 taken from 8: what is left is the other part of 8 (1 = 8/8)",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.take_away"
+}

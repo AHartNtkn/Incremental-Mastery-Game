@@ -49,7 +49,8 @@
       8,
       10
      ],
-     "reason": "equal groups, 8 and 10, and the total is wanted: it is the product of the two"
+     "reason": "equal groups, 8 and 10, and the total is wanted: it is the product of the two",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -59,7 +60,8 @@
       "step:s1#2"
      ],
      "result": 80,
-     "reason": "8 × 10: each digit moves 1 place up"
+     "reason": "8 × 10: each digit moves 1 place up",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -74,7 +76,8 @@
       80,
       3
      ],
-     "reason": "80 in groups of 3: 3 times the number of groups makes 80, so that number is the missing factor"
+     "reason": "80 in groups of 3: 3 times the number of groups makes 80, so that number is the missing factor",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -86,7 +89,10 @@
       0,
       8
      ],
-     "reason": "write the plants, 80, in the place-value chart, one digit per place"
+     "reason": "write the plants, 80, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s5",
@@ -102,7 +108,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -115,7 +124,10 @@
      "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -125,7 +137,10 @@
       "step:s3#2"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 tens used"
+     "reason": "2 × 3 = 6 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -135,7 +150,10 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "take the tens used from the tens there are: 8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s9",
@@ -145,7 +163,10 @@
       "step:s4#0"
      ],
      "result": 20,
-     "reason": "2 tens left and 0 ones make 20 ones"
+     "reason": "2 tens left and 0 ones make 20 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s10",
@@ -161,7 +182,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -174,7 +198,10 @@
      "reason": "how many 3s fit in 20 ones? 6, so 6 in the ones of the quotient",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -184,7 +211,10 @@
       "step:s3#2"
      ],
      "result": 18,
-     "reason": "6 × 3 = 18 ones used"
+     "reason": "6 × 3 = 18 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s13",
@@ -196,7 +226,10 @@
       8,
       1
      ],
-     "reason": "write the ones used, 18, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s14",
@@ -212,7 +245,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -230,7 +266,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -242,7 +281,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -251,7 +293,10 @@
       "step:s4#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -261,7 +306,10 @@
       "step:s13#0"
      ],
      "result": 2,
-     "reason": "subtract the ones digits: 10 − 8"
+     "reason": "subtract the ones digits: 10 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -277,7 +325,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -290,7 +341,10 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -300,7 +354,10 @@
       "step:s11"
      ],
      "result": 26,
-     "reason": "read the quotient: the groups from each place off the chart: 26"
+     "reason": "read the quotient: the groups from each place off the chart: 26",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s22",
@@ -316,7 +373,8 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "what the question says about every item",
+     "aux": {}
     },
     {
      "id": "s23",
@@ -328,7 +386,8 @@
      "reason": "write the answer",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

@@ -1,0 +1,49 @@
+{
+ "id": "anchor-aux-div.decide_divide-divide-p0-p1-fb5178",
+ "family": "step:aux:div.decide_divide:divide:p0[],p1",
+ "numbers": "written (the work of div_1digit.aeb4182d before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#3",
+   "given:b"
+  ]
+ },
+ "givens": {
+  "a": 5372,
+  "b": 6,
+  "s1": [
+   2,
+   7,
+   3,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "given:s1#3",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "5 thousands is less than 6: no group of 6 thousands",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:div.decide_divide:divide:p0[],p1"
+}

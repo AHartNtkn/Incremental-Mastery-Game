@@ -32,7 +32,10 @@
       "given:b"
      ],
      "result": 18,
-     "reason": "the thousands digit of the first factor times the ones digit of the second factor: 3 × 6 = 18"
+     "reason": "the thousands digit of the first factor times the ones digit of the second factor: 3 × 6 = 18",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s3",
@@ -41,7 +44,10 @@
       "step:s2"
      ],
      "result": 18000,
-     "reason": "3 thousands × 6 = 18 thousands, which is 18,000"
+     "reason": "3 thousands × 6 = 18 thousands, which is 18,000",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s4",
@@ -51,7 +57,10 @@
       "given:b"
      ],
      "result": 48,
-     "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 8 × 6 = 48"
+     "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 8 × 6 = 48",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -60,7 +69,10 @@
       "step:s4"
      ],
      "result": 4800,
-     "reason": "8 hundreds × 6 = 48 hundreds, which is 4,800"
+     "reason": "8 hundreds × 6 = 48 hundreds, which is 4,800",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s6",
@@ -70,7 +82,10 @@
       "given:b"
      ],
      "result": 42,
-     "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 6 = 42"
+     "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 6 = 42",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -85,7 +100,10 @@
       8,
       1
      ],
-     "reason": "write one of the partial products, 18,000, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 18,000, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s8",
@@ -99,7 +117,10 @@
       8,
       4
      ],
-     "reason": "write one of the partial products, 4,800, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 4,800, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -111,7 +132,10 @@
       2,
       4
      ],
-     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s10",
@@ -122,7 +146,10 @@
       "step:s8#0"
      ],
      "result": 2,
-     "reason": "2 and only 0s in the ones: bring the 2 down"
+     "reason": "2 and only 0s in the ones: bring the 2 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -133,7 +160,10 @@
       "step:s8#1"
      ],
      "result": 4,
-     "reason": "4 and only 0s in the tens: bring the 4 down"
+     "reason": "4 and only 0s in the tens: bring the 4 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -143,7 +173,10 @@
       "step:s7#2"
      ],
      "result": 8,
-     "reason": "8 and a 0 in the hundreds: bring the 8 down"
+     "reason": "8 and a 0 in the hundreds: bring the 8 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -153,7 +186,10 @@
       "step:s8#3"
      ],
      "result": 12,
-     "reason": "add the thousands digits: 8 + 4"
+     "reason": "add the thousands digits: 8 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -168,7 +204,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -180,7 +219,10 @@
      "reason": "keep the 2 in the thousands",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -189,7 +231,10 @@
       "step:s13"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the ten-thousands as 1"
+     "reason": "the 1 ten of 12 goes to the ten-thousands as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -199,7 +244,10 @@
       "step:s16"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the ten-thousands: 1 + 1"
+     "reason": "and the 1 carried into the ten-thousands: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s18",
@@ -214,7 +262,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -230,7 +281,10 @@
      "reason": "read the sum off the chart: 22842",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     }
    ]
   }

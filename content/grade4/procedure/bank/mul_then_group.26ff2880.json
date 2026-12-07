@@ -49,7 +49,8 @@
       11,
       12
      ],
-     "reason": "equal groups, 11 and 12, and the total is wanted: it is the product of the two"
+     "reason": "equal groups, 11 and 12, and the total is wanted: it is the product of the two",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -61,7 +62,10 @@
       1,
       1
      ],
-     "reason": "write the rows, 11, in the place-value chart, one digit per place"
+     "reason": "write the rows, 11, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p0"
+     }
     },
     {
      "id": "s3",
@@ -73,7 +77,10 @@
       2,
       1
      ],
-     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place"
+     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p1"
+     }
     },
     {
      "id": "s4",
@@ -83,7 +90,10 @@
       "step:s2#1"
      ],
      "result": 1,
-     "reason": "1 × 1 is 1"
+     "reason": "1 × 1 is 1",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -92,7 +102,10 @@
       "step:s2#1"
      ],
      "result": 10,
-     "reason": "1 ten is 10"
+     "reason": "1 ten is 10",
+     "aux": {
+      "key": "partial_products:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -101,7 +114,10 @@
       "step:s3#1"
      ],
      "result": 10,
-     "reason": "1 ten is 10"
+     "reason": "1 ten is 10",
+     "aux": {
+      "key": "partial_products:p1[]"
+     }
     },
     {
      "id": "s7",
@@ -111,7 +127,10 @@
       "step:s6"
      ],
      "result": 100,
-     "reason": "tens times tens make hundreds"
+     "reason": "tens times tens make hundreds",
+     "aux": {
+      "key": "partial_products:value"
+     }
     },
     {
      "id": "s8",
@@ -121,7 +140,10 @@
       "step:s7"
      ],
      "result": 100,
-     "reason": "1 hundred: 10 × 10 = 100"
+     "reason": "1 hundred: 10 × 10 = 100",
+     "aux": {
+      "key": "partial_products:fact_or_one,pv.unit_product"
+     }
     },
     {
      "id": "s9",
@@ -131,7 +153,10 @@
       "step:s2#1"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2"
+     "reason": "1 × 2 is 2",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -140,7 +165,10 @@
       "step:s9"
      ],
      "result": 20,
-     "reason": "1 ten × 2 = 2 tens, which is 20"
+     "reason": "1 ten × 2 = 2 tens, which is 20",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s11",
@@ -150,7 +178,10 @@
       "step:s2#0"
      ],
      "result": 1,
-     "reason": "1 × 1 is 1"
+     "reason": "1 × 1 is 1",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s12",
@@ -159,7 +190,10 @@
       "step:s11"
      ],
      "result": 10,
-     "reason": "1 × 1 ten = 1 ten, which is 10"
+     "reason": "1 × 1 ten = 1 ten, which is 10",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s13",
@@ -169,7 +203,10 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2"
+     "reason": "1 × 2 is 2",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -182,7 +219,10 @@
       0,
       1
      ],
-     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s15",
@@ -194,7 +234,10 @@
       0,
       2
      ],
-     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s16",
@@ -206,7 +249,10 @@
       0,
       1
      ],
-     "reason": "write one of the partial products, 10, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 10, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s17",
@@ -217,7 +263,10 @@
      "result": [
       2
      ],
-     "reason": "write one of the partial products, 2, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 2, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s18",
@@ -229,7 +278,10 @@
       "step:s16#0"
      ],
      "result": 2,
-     "reason": "2 and only 0s in the ones: bring the 2 down"
+     "reason": "2 and only 0s in the ones: bring the 2 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -239,7 +291,10 @@
       "step:s16#1"
      ],
      "result": 3,
-     "reason": "add the tens digits: 2 + 1"
+     "reason": "add the tens digits: 2 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -254,7 +309,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -266,7 +324,10 @@
      "reason": "nothing else in the hundreds: bring the 1 down",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -277,7 +338,10 @@
       "step:s18"
      ],
      "result": 132,
-     "reason": "read the sum off the chart: 132"
+     "reason": "read the sum off the chart: 132",
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s23",
@@ -292,7 +356,8 @@
       132,
       9
      ],
-     "reason": "132 in groups of 9: 9 times the number of groups makes 132, so that number is the missing factor"
+     "reason": "132 in groups of 9: 9 times the number of groups makes 132, so that number is the missing factor",
+     "aux": {}
     },
     {
      "id": "s24",
@@ -305,7 +370,10 @@
       3,
       1
      ],
-     "reason": "write the plants, 132, in the place-value chart, one digit per place"
+     "reason": "write the plants, 132, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s25",
@@ -321,7 +389,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s26",
@@ -334,7 +405,10 @@
      "reason": "1 hundred left and 3 tens make 13 tens",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -350,7 +424,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s28",
@@ -363,7 +440,10 @@
      "reason": "how many 9s fit in 13 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s29",
@@ -373,7 +453,10 @@
       "step:s28"
      ],
      "result": 9,
-     "reason": "1 × 9 is 9 tens used"
+     "reason": "1 × 9 is 9 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s30",
@@ -383,7 +466,10 @@
       "step:s29"
      ],
      "result": 4,
-     "reason": "take the tens used from the tens there are: 13 − 9"
+     "reason": "take the tens used from the tens there are: 13 − 9",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s31",
@@ -393,7 +479,10 @@
       "step:s24#0"
      ],
      "result": 42,
-     "reason": "4 tens left and 2 ones make 42 ones"
+     "reason": "4 tens left and 2 ones make 42 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s32",
@@ -409,7 +498,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s33",
@@ -422,7 +514,10 @@
      "reason": "how many 9s fit in 42 ones? 4, so 4 in the ones of the quotient",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s34",
@@ -432,7 +527,10 @@
       "step:s23#2"
      ],
      "result": 36,
-     "reason": "4 × 9 = 36 ones used"
+     "reason": "4 × 9 = 36 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s35",
@@ -444,7 +542,10 @@
       6,
       3
      ],
-     "reason": "write the ones used, 36, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s36",
@@ -460,7 +561,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s37",
@@ -478,7 +582,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s38",
@@ -490,7 +597,10 @@
      "reason": "take one from the tens: 4 becomes 3",
      "after": [
       "step:s37"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s39",
@@ -499,7 +609,10 @@
       "step:s24#0"
      ],
      "result": 12,
-     "reason": "the ten you took joins the ones: 2 becomes 12"
+     "reason": "the ten you took joins the ones: 2 becomes 12",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s40",
@@ -509,7 +622,10 @@
       "step:s35#0"
      ],
      "result": 6,
-     "reason": "subtract the ones digits: 12 − 6"
+     "reason": "subtract the ones digits: 12 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s41",
@@ -525,7 +641,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s42",
@@ -538,7 +657,10 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s41"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s43",
@@ -548,7 +670,10 @@
       "step:s33"
      ],
      "result": 14,
-     "reason": "read the quotient: the groups from each place off the chart: 14"
+     "reason": "read the quotient: the groups from each place off the chart: 14",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s44",
@@ -564,7 +689,8 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "what the question says about every item",
+     "aux": {}
     },
     {
      "id": "s45",
@@ -576,7 +702,8 @@
      "reason": "14 + 1",
      "after": [
       "step:s44"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

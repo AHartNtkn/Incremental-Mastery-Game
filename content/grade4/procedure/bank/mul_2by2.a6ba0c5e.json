@@ -42,7 +42,10 @@
       "step:s2#1"
      ],
      "result": 24,
-     "reason": "the tens digit of the first factor times the tens digit of the second factor: 8 × 3 = 24"
+     "reason": "the tens digit of the first factor times the tens digit of the second factor: 8 × 3 = 24",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s4",
@@ -51,7 +54,10 @@
       "step:s1#1"
      ],
      "result": 80,
-     "reason": "8 tens is 80"
+     "reason": "8 tens is 80",
+     "aux": {
+      "key": "partial_products:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -60,7 +66,10 @@
       "step:s2#1"
      ],
      "result": 30,
-     "reason": "3 tens is 30"
+     "reason": "3 tens is 30",
+     "aux": {
+      "key": "partial_products:p1[]"
+     }
     },
     {
      "id": "s6",
@@ -70,7 +79,10 @@
       "step:s5"
      ],
      "result": 100,
-     "reason": "tens times tens make hundreds"
+     "reason": "tens times tens make hundreds",
+     "aux": {
+      "key": "partial_products:value"
+     }
     },
     {
      "id": "s7",
@@ -80,7 +92,10 @@
       "step:s6"
      ],
      "result": 2400,
-     "reason": "24 hundreds: 80 × 30 = 2,400"
+     "reason": "24 hundreds: 80 × 30 = 2,400",
+     "aux": {
+      "key": "partial_products:fact_or_one,pv.unit_product"
+     }
     },
     {
      "id": "s8",
@@ -90,7 +105,10 @@
       "step:s2#0"
      ],
      "result": 48,
-     "reason": "the tens digit of the first factor times the ones digit of the second factor: 8 × 6 = 48"
+     "reason": "the tens digit of the first factor times the ones digit of the second factor: 8 × 6 = 48",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -99,7 +117,10 @@
       "step:s8"
      ],
      "result": 480,
-     "reason": "8 tens × 6 = 48 tens, which is 480"
+     "reason": "8 tens × 6 = 48 tens, which is 480",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s10",
@@ -109,7 +130,10 @@
       "step:s2#1"
      ],
      "result": 21,
-     "reason": "the ones digit of the first factor times the tens digit of the second factor: 7 × 3 = 21"
+     "reason": "the ones digit of the first factor times the tens digit of the second factor: 7 × 3 = 21",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -118,7 +142,10 @@
       "step:s10"
      ],
      "result": 210,
-     "reason": "7 × 3 tens = 21 tens, which is 210"
+     "reason": "7 × 3 tens = 21 tens, which is 210",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s12",
@@ -128,7 +155,10 @@
       "step:s2#0"
      ],
      "result": 42,
-     "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 6 = 42"
+     "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 6 = 42",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -142,7 +172,10 @@
       4,
       2
      ],
-     "reason": "write one of the partial products, 2,400, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 2,400, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s14",
@@ -155,7 +188,10 @@
       8,
       4
      ],
-     "reason": "write one of the partial products, 480, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 480, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s15",
@@ -168,7 +204,10 @@
       1,
       2
      ],
-     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s16",
@@ -180,7 +219,10 @@
       2,
       4
      ],
-     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s17",
@@ -192,7 +234,10 @@
       "step:s15#0"
      ],
      "result": 2,
-     "reason": "2 and only 0s in the ones: bring the 2 down"
+     "reason": "2 and only 0s in the ones: bring the 2 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -202,7 +247,10 @@
       "step:s15#1"
      ],
      "result": 9,
-     "reason": "add the tens digits: 8 + 1"
+     "reason": "add the tens digits: 8 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -212,7 +260,10 @@
       "step:s16#1"
      ],
      "result": 13,
-     "reason": "and the next tens digit: 9 + 4"
+     "reason": "and the next tens digit: 9 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -227,7 +278,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -239,7 +293,10 @@
      "reason": "keep the 3 in the tens",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s22",
@@ -248,7 +305,10 @@
       "step:s19"
      ],
      "result": 1,
-     "reason": "the 1 ten of 13 goes to the hundreds as 1"
+     "reason": "the 1 ten of 13 goes to the hundreds as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s23",
@@ -258,7 +318,10 @@
       "step:s14#2"
      ],
      "result": 8,
-     "reason": "add the hundreds digits: 4 + 4"
+     "reason": "add the hundreds digits: 4 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s24",
@@ -268,7 +331,10 @@
       "step:s15#2"
      ],
      "result": 10,
-     "reason": "and the next hundreds digit: 8 + 2"
+     "reason": "and the next hundreds digit: 8 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -278,7 +344,10 @@
       "step:s22"
      ],
      "result": 11,
-     "reason": "and the 1 carried into the hundreds: 10 + 1"
+     "reason": "and the 1 carried into the hundreds: 10 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s26",
@@ -293,7 +362,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -305,7 +377,10 @@
      "reason": "keep the 1 in the hundreds",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s28",
@@ -314,7 +389,10 @@
       "step:s25"
      ],
      "result": 1,
-     "reason": "the 1 ten of 11 goes to the thousands as 1"
+     "reason": "the 1 ten of 11 goes to the thousands as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s29",
@@ -324,7 +402,10 @@
       "step:s28"
      ],
      "result": 3,
-     "reason": "and the 1 carried into the thousands: 2 + 1"
+     "reason": "and the 1 carried into the thousands: 2 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s30",
@@ -339,7 +420,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s31",
@@ -354,7 +438,10 @@
      "reason": "read the sum off the chart: 3132",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     }
    ]
   }

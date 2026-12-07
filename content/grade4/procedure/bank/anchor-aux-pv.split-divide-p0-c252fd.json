@@ -1,0 +1,59 @@
+{
+ "id": "anchor-aux-pv.split-divide-p0-c252fd",
+ "family": "step:aux:pv.split:divide:p0",
+ "numbers": "written (the work of div_in_context.1c959e88 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#1"
+  ]
+ },
+ "givens": {
+  "a": 110,
+  "b": 9,
+  "story": [
+   {
+    "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       110,
+       9
+      ],
+      "leftover": "drop"
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "÷",
+   110,
+   9
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s1#1"
+     ],
+     "result": [
+      0,
+      1,
+      1
+     ],
+     "reason": "write the number being divided, 110, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.split:divide:p0"
+}

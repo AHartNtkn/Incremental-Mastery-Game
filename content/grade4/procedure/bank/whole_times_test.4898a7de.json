@@ -35,7 +35,8 @@
       8,
       3
      ],
-     "reason": "8 parts of size 1/3 is 8/3"
+     "reason": "8 parts of size 1/3 is 8/3",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -58,7 +59,8 @@
       8,
       3
      ],
-     "reason": "8 parts of size 1/3 is 8/3"
+     "reason": "8 parts of size 1/3 is 8/3",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -75,7 +77,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +95,10 @@
      "reason": "both in thirds: compare how many, 8 and 8",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s7",
@@ -99,7 +107,8 @@
       "step:s6"
      ],
      "result": true,
-     "reason": "the two sides are equal only if the fractions are"
+     "reason": "the two sides are equal only if the fractions are",
+     "aux": {}
     }
    ]
   }

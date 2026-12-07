@@ -25,7 +25,8 @@
       "given:models#0"
      ],
      "result": 4,
-     "reason": "count the equal parts of the first model"
+     "reason": "count the equal parts of the first model",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -34,7 +35,8 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the shaded parts of the first model"
+     "reason": "count the shaded parts of the first model",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -43,7 +45,8 @@
       "given:models#1"
      ],
      "result": 6,
-     "reason": "count the equal parts of the second model"
+     "reason": "count the equal parts of the second model",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -52,7 +55,8 @@
       "given:models#1"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the second model"
+     "reason": "count the shaded parts of the second model",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -69,7 +73,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s6",
@@ -82,7 +89,10 @@
      "reason": "multiply the first denominator by the second denominator: 4 × 6",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s7",
@@ -92,7 +102,10 @@
       "step:s3"
      ],
      "result": 18,
-     "reason": "multiply the first numerator by the second denominator: 3 × 6"
+     "reason": "multiply the first numerator by the second denominator: 3 × 6",
+     "aux": {
+      "key": "common_scale:p0,p3"
+     }
     },
     {
      "id": "s8",
@@ -102,7 +115,10 @@
       "step:s1"
      ],
      "result": 8,
-     "reason": "multiply the second numerator by the first denominator: 2 × 4"
+     "reason": "multiply the second numerator by the first denominator: 2 × 4",
+     "aux": {
+      "key": "common_scale:p1,p2"
+     }
     },
     {
      "id": "s9",
@@ -114,7 +130,10 @@
       "step:s6"
      ],
      "result": ">",
-     "reason": "both in twenty-fourths: compare how many, 18 and 8"
+     "reason": "both in twenty-fourths: compare how many, 18 and 8",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     }
    ]
   },
@@ -129,7 +148,8 @@
       "given:models#0"
      ],
      "result": 4,
-     "reason": "count the equal parts of the first model"
+     "reason": "count the equal parts of the first model",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -138,7 +158,8 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the shaded parts of the first model"
+     "reason": "count the shaded parts of the first model",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -147,7 +168,8 @@
       "given:models#1"
      ],
      "result": 6,
-     "reason": "count the equal parts of the second model"
+     "reason": "count the equal parts of the second model",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -156,7 +178,8 @@
       "given:models#1"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the second model"
+     "reason": "count the shaded parts of the second model",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -173,7 +196,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s6",
@@ -186,7 +212,10 @@
      "reason": "multiply the numerator by the other numerator: 3 × 2",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s7",
@@ -196,7 +225,10 @@
       "step:s4"
      ],
      "result": 8,
-     "reason": "multiply the denominator by the other numerator: 4 × 2"
+     "reason": "multiply the denominator by the other numerator: 4 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s8",
@@ -206,7 +238,10 @@
       "step:s2"
      ],
      "result": 18,
-     "reason": "multiply the denominator by the other numerator: 6 × 3"
+     "reason": "multiply the denominator by the other numerator: 6 × 3",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s9",
@@ -218,7 +253,10 @@
       "step:s8"
      ],
      "result": ">",
-     "reason": "the same number of parts: eighths are larger than eighteenths, so 6/8 is greater than 6/18"
+     "reason": "the same number of parts: eighths are larger than eighteenths, so 6/8 is greater than 6/18",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     }
    ]
   },
@@ -233,7 +271,8 @@
       "given:models#0"
      ],
      "result": 4,
-     "reason": "count the equal parts of the first model"
+     "reason": "count the equal parts of the first model",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -242,7 +281,8 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the shaded parts of the first model"
+     "reason": "count the shaded parts of the first model",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -251,7 +291,8 @@
       "given:models#1"
      ],
      "result": 6,
-     "reason": "count the equal parts of the second model"
+     "reason": "count the equal parts of the second model",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -260,7 +301,8 @@
       "given:models#1"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the second model"
+     "reason": "count the shaded parts of the second model",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -269,7 +311,10 @@
       "step:s2"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s6",
@@ -279,7 +324,10 @@
       "step:s1"
      ],
      "result": ">",
-     "reason": "6 against the 4 parts of the whole: the first fraction is more than one half"
+     "reason": "6 against the 4 parts of the whole: the first fraction is more than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s7",
@@ -288,7 +336,10 @@
       "step:s4"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s8",
@@ -298,7 +349,10 @@
       "step:s3"
      ],
      "result": "<",
-     "reason": "4 against the 6 parts of the whole: the second fraction is less than one half"
+     "reason": "4 against the 6 parts of the whole: the second fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s9",
@@ -308,7 +362,10 @@
       "step:s8"
      ],
      "result": ">",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     }
    ]
   }

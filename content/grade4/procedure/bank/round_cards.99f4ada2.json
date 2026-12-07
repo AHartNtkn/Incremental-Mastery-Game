@@ -50,7 +50,10 @@
       0,
       5
      ],
-     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -60,7 +63,10 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -76,7 +82,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s6",
@@ -94,7 +103,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -106,7 +118,10 @@
      "reason": "take one from the hundreds: 7 becomes 6",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -115,7 +130,10 @@
       "step:s2#1"
      ],
      "result": 10,
-     "reason": "the ten you took joins the tens: 0 becomes 10"
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -125,7 +143,10 @@
       "step:s3#1"
      ],
      "result": 5,
-     "reason": "subtract the tens digits: 10 − 5"
+     "reason": "subtract the tens digits: 10 − 5",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -134,7 +155,10 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "nothing else in the hundreds: bring the 6 down"
+     "reason": "nothing else in the hundreds: bring the 6 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -143,7 +167,10 @@
       "step:s2#3"
      ],
      "result": 9,
-     "reason": "nothing else in the thousands: bring the 9 down"
+     "reason": "nothing else in the thousands: bring the 9 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -153,7 +180,8 @@
       "step:s1"
      ],
      "result": 9750,
-     "reason": "no two of them share a place: write each digit in its place, 9,750"
+     "reason": "no two of them share a place: write each digit in its place, 9,750",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -162,7 +190,8 @@
       "step:s12"
      ],
      "result": 9749,
-     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
+     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -176,7 +205,8 @@
       7,
       9
      ],
-     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
+     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -186,7 +216,8 @@
       "step:s11"
      ],
      "result": "=",
-     "reason": "9 against 9, the thousands of 9,650"
+     "reason": "9 against 9, the thousands of 9,650",
+     "aux": {}
     },
     {
      "id": "s16",
@@ -201,7 +232,8 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place"
+     "feature": "the card is at least the digit of the least number in this place",
+     "aux": {}
     },
     {
      "id": "s17",
@@ -214,7 +246,8 @@
      "reason": "9 against 9, the thousands of 9,749",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s18",
@@ -229,7 +262,8 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place"
+     "feature": "the card is at most the digit of the greatest number in this place",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -247,7 +281,8 @@
       9,
       0
      ],
-     "reason": "put the 9 in the thousands"
+     "reason": "put the 9 in the thousands",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -262,7 +297,8 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": {}
     },
     {
      "id": "s21",
@@ -280,7 +316,8 @@
      "feature": "the card equals the bound's digit in this place",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s22",
@@ -293,7 +330,8 @@
      "reason": "6 against 6, the hundreds of 9,650",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s23",
@@ -308,7 +346,8 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place"
+     "feature": "the card is at least the digit of the least number in this place",
+     "aux": {}
     },
     {
      "id": "s24",
@@ -321,7 +360,8 @@
      "reason": "6 against 7, the hundreds of 9,749",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s25",
@@ -336,7 +376,8 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place"
+     "feature": "the card is at most the digit of the greatest number in this place",
+     "aux": {}
     },
     {
      "id": "s26",
@@ -353,7 +394,8 @@
       6,
       1
      ],
-     "reason": "put the 6 in the hundreds"
+     "reason": "put the 6 in the hundreds",
+     "aux": {}
     },
     {
      "id": "s27",
@@ -368,7 +410,8 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": {}
     },
     {
      "id": "s28",
@@ -386,7 +429,8 @@
      "feature": "the card equals the bound's digit in this place",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s29",
@@ -399,7 +443,8 @@
      "reason": "7 against 5, the tens of 9,650",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s30",
@@ -414,7 +459,8 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place"
+     "feature": "the card is at least the digit of the least number in this place",
+     "aux": {}
     },
     {
      "id": "s31",
@@ -430,7 +476,8 @@
       7,
       2
      ],
-     "reason": "put the 7 in the tens"
+     "reason": "put the 7 in the tens",
+     "aux": {}
     },
     {
      "id": "s32",
@@ -445,7 +492,8 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": {}
     },
     {
      "id": "s33",
@@ -460,7 +508,8 @@
      "reason": "read the number off the chart: 9672",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -501,7 +550,10 @@
       0,
       5
      ],
-     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -511,7 +563,10 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -527,7 +582,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s6",
@@ -545,7 +603,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -557,7 +618,10 @@
      "reason": "take one from the hundreds: 7 becomes 6",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -566,7 +630,10 @@
       "step:s2#1"
      ],
      "result": 10,
-     "reason": "the ten you took joins the tens: 0 becomes 10"
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -576,7 +643,10 @@
       "step:s3#1"
      ],
      "result": 5,
-     "reason": "subtract the tens digits: 10 − 5"
+     "reason": "subtract the tens digits: 10 − 5",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -585,7 +655,10 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "nothing else in the hundreds: bring the 6 down"
+     "reason": "nothing else in the hundreds: bring the 6 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -594,7 +667,10 @@
       "step:s2#3"
      ],
      "result": 9,
-     "reason": "nothing else in the thousands: bring the 9 down"
+     "reason": "nothing else in the thousands: bring the 9 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -604,7 +680,8 @@
       "step:s1"
      ],
      "result": 9750,
-     "reason": "no two of them share a place: write each digit in its place, 9,750"
+     "reason": "no two of them share a place: write each digit in its place, 9,750",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -613,7 +690,8 @@
       "step:s12"
      ],
      "result": 9749,
-     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
+     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -627,7 +705,8 @@
       7,
       9
      ],
-     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
+     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place",
+     "aux": {}
     },
     {
      "id": "s15",
@@ -637,7 +716,8 @@
       "step:s11"
      ],
      "result": "=",
-     "reason": "9 against 9, the thousands of 9,650"
+     "reason": "9 against 9, the thousands of 9,650",
+     "aux": {}
     },
     {
      "id": "s16",
@@ -652,7 +732,8 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place"
+     "feature": "the card is at least the digit of the least number in this place",
+     "aux": {}
     },
     {
      "id": "s17",
@@ -665,7 +746,8 @@
      "reason": "9 against 9, the thousands of 9,749",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s18",
@@ -680,7 +762,8 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place"
+     "feature": "the card is at most the digit of the greatest number in this place",
+     "aux": {}
     },
     {
      "id": "s19",
@@ -698,7 +781,8 @@
       9,
       0
      ],
-     "reason": "put the 9 in the thousands"
+     "reason": "put the 9 in the thousands",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -713,7 +797,8 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": {}
     },
     {
      "id": "s21",
@@ -731,7 +816,8 @@
      "feature": "the card equals the bound's digit in this place",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s22",
@@ -744,7 +830,8 @@
      "reason": "7 against 6, the hundreds of 9,650",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s23",
@@ -759,7 +846,8 @@
       "it fits",
       "too small"
      ],
-     "feature": "the card is at least the digit of the least number in this place"
+     "feature": "the card is at least the digit of the least number in this place",
+     "aux": {}
     },
     {
      "id": "s24",
@@ -772,7 +860,8 @@
      "reason": "7 against 7, the hundreds of 9,749",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s25",
@@ -787,7 +876,8 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place"
+     "feature": "the card is at most the digit of the greatest number in this place",
+     "aux": {}
     },
     {
      "id": "s26",
@@ -804,7 +894,8 @@
       7,
       1
      ],
-     "reason": "put the 7 in the hundreds"
+     "reason": "put the 7 in the hundreds",
+     "aux": {}
     },
     {
      "id": "s27",
@@ -819,7 +910,8 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": {}
     },
     {
      "id": "s28",
@@ -837,7 +929,8 @@
      "feature": "the card equals the bound's digit in this place",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s29",
@@ -850,7 +943,8 @@
      "reason": "2 against 4, the tens of 9,749",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s30",
@@ -865,7 +959,8 @@
       "it fits",
       "too big"
      ],
-     "feature": "the card is at most the digit of the greatest number in this place"
+     "feature": "the card is at most the digit of the greatest number in this place",
+     "aux": {}
     },
     {
      "id": "s31",
@@ -881,7 +976,8 @@
       2,
       2
      ],
-     "reason": "put the 2 in the tens"
+     "reason": "put the 2 in the tens",
+     "aux": {}
     },
     {
      "id": "s32",
@@ -896,7 +992,8 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": {}
     },
     {
      "id": "s33",
@@ -911,7 +1008,8 @@
      "reason": "read the number off the chart: 9726",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

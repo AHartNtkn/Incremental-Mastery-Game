@@ -1,0 +1,84 @@
+{
+ "id": "anchor-aux-pv.compose-sub_many-column_sub-dbb59e",
+ "family": "step:aux:pv.compose:sub_many:column_sub",
+ "numbers": "written (the work of angle_missing.3ee0d4ad before step s15)",
+ "params": {
+  "inputs": [
+   "given:s14",
+   "given:s12"
+  ]
+ },
+ "givens": {
+  "whole": 125,
+  "known": [
+   45,
+   30
+  ],
+  "story": [
+   {
+    "text": "A 125° angle is split into parts, and the known parts measure 45° and 30°. How many degrees is the part that is left?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       125,
+       45,
+       30
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   125,
+   45,
+   30
+  ],
+  "s2": [
+   5,
+   2,
+   1
+  ],
+  "s3": [
+   5,
+   4
+  ],
+  "s4": "no regroup",
+  "s5": 0,
+  "s6": "regroup",
+  "s7": "take one here",
+  "s8": 0,
+  "s9": 12,
+  "s10": 8,
+  "s11": [
+   0,
+   3
+  ],
+  "s12": 0,
+  "s13": "no regroup",
+  "s14": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s14",
+      "given:s12"
+     ],
+     "result": 50,
+     "reason": "read what is left off the chart: 50",
+     "aux": {
+      "key": "sub_many:column_sub"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:sub_many:column_sub"
+}

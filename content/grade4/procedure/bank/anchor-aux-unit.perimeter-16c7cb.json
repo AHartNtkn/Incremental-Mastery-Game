@@ -1,0 +1,67 @@
+{
+ "id": "anchor-aux-unit.perimeter-16c7cb",
+ "family": "step:aux:unit.perimeter",
+ "numbers": "written (the work of rect_perimeter_units.740790e5 before step s6)",
+ "params": {
+  "inputs": [
+   "given:story#0"
+  ]
+ },
+ "givens": {
+  "l": 5,
+  "w": 4,
+  "unit": "inches",
+  "story": [
+   {
+    "text": "A rectangle is 5 inches long and 4 inches wide. What is its perimeter, and in what unit?",
+    "asks": [
+     {
+      "situation": "perimeter",
+      "q": [
+       5,
+       4,
+       5,
+       4
+      ]
+     }
+    ],
+    "unit": "inches"
+   }
+  ],
+  "s1": [
+   5,
+   4,
+   5,
+   4
+  ],
+  "s2": [
+   "+",
+   5,
+   4,
+   5,
+   4
+  ],
+  "s3": 9,
+  "s4": 14,
+  "s5": 18
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "inches",
+     "reason": "the sides are in inches, so the distance around is in inches",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:unit.perimeter"
+}

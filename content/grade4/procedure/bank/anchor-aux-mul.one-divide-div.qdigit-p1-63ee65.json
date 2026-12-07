@@ -1,0 +1,84 @@
+{
+ "id": "anchor-aux-mul.one-divide-div.qdigit-p1-63ee65",
+ "family": "step:aux:mul.one:divide:div.qdigit,p1",
+ "numbers": "written (the work of whole_minus_times.250c3b8b before step s9)",
+ "params": {
+  "inputs": [
+   "given:a_d",
+   "given:s8"
+  ]
+ },
+ "givens": {
+  "whole": 4,
+  "a_n": 1,
+  "a_d": 4,
+  "k": 9,
+  "story": [
+   {
+    "text": "A cook uses 1/4 pound of meat for each burger and makes 9 burgers.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       9,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The cook had 4 pounds of meat. How many pounds are left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       16,
+       9
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   9,
+   1
+  ],
+  "s2": 9,
+  "s3": [
+   4,
+   4
+  ],
+  "s4": 16,
+  "s5": [
+   "−",
+   16,
+   9
+  ],
+  "s6": 7,
+  "s7": "make a whole",
+  "s8": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:a_d",
+      "given:s8"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.one:divide:div.qdigit,p1"
+}

@@ -49,7 +49,8 @@
       4,
       12
      ],
-     "reason": "equal groups, 4 and 12, and the total is wanted: it is the product of the two"
+     "reason": "equal groups, 4 and 12, and the total is wanted: it is the product of the two",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -61,7 +62,10 @@
       2,
       1
      ],
-     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p0"
+     }
     },
     {
      "id": "s3",
@@ -71,7 +75,10 @@
       "step:s2#1"
      ],
      "result": 4,
-     "reason": "1 × 4 is 4"
+     "reason": "1 × 4 is 4",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s4",
@@ -80,7 +87,10 @@
       "step:s3"
      ],
      "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s5",
@@ -90,7 +100,10 @@
       "step:s1#1"
      ],
      "result": 8,
-     "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 4 = 8"
+     "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 4 = 8",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -100,7 +113,10 @@
       "step:s5"
      ],
      "result": 48,
-     "reason": "no two of them share a place: write each digit in its place, 48"
+     "reason": "no two of them share a place: write each digit in its place, 48",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -111,7 +127,8 @@
       "step:s6"
      ],
      "result": "4 × 12 = 48",
-     "reason": "write the first equation, with the number of cards found"
+     "reason": "write the first equation, with the number of cards found",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -126,7 +143,8 @@
       48,
       3
      ],
-     "reason": "48 shared equally among 3: one share times 3 makes 48, so the share is the missing factor"
+     "reason": "48 shared equally among 3: one share times 3 makes 48, so the share is the missing factor",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -137,7 +155,8 @@
       "given:letter"
      ],
      "result": "48 ÷ 3 = c",
-     "reason": "write the equation, with the letter c for each friend's cards"
+     "reason": "write the equation, with the letter c for each friend's cards",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -150,7 +169,8 @@
       "4 × 12 = 48",
       "48 ÷ 3 = c"
      ],
-     "reason": "the two equations"
+     "reason": "the two equations",
+     "aux": {}
     }
    ]
   }

@@ -1,0 +1,63 @@
+{
+ "id": "anchor-aux-eq.write_frac_sum-f50b69",
+ "family": "step:aux:eq.write_frac_sum",
+ "numbers": "written (the work of frac_add_equation.62c383ea before step s4)",
+ "params": {
+  "inputs": [
+   "given:s2#1",
+   "given:s2#2",
+   "given:s3",
+   "given:d"
+  ]
+ },
+ "givens": {
+  "nums": [
+   3,
+   2
+  ],
+  "d": 7,
+  "story": [
+   {
+    "text": "A recipe uses 3/7 cup of milk and 2/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       3,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": "already the same",
+  "s2": [
+   "+",
+   3,
+   2
+  ],
+  "s3": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_frac_sum",
+     "inputs": [
+      "given:s2#1",
+      "given:s2#2",
+      "given:s3",
+      "given:d"
+     ],
+     "result": "3/7 + 2/7 = 5/7",
+     "reason": "same-size parts: 3/7 + 2/7 = 5/7",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:eq.write_frac_sum"
+}

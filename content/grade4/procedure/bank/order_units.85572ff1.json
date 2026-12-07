@@ -22,7 +22,10 @@
       "given:units#0"
      ],
      "result": ">",
-     "reason": "is a km shorter or longer than a m?"
+     "reason": "is a km shorter or longer than a m?",
+     "aux": {
+      "key": "insert_all:p0"
+     }
     },
     {
      "id": "s2",
@@ -37,7 +40,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s3",
@@ -51,7 +57,10 @@
      "reason": "place a km just after a m: gap 1 of the row from its start",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s4",
@@ -61,7 +70,10 @@
       "given:units#1"
      ],
      "result": "<",
-     "reason": "is a mm shorter or longer than a km?"
+     "reason": "is a mm shorter or longer than a km?",
+     "aux": {
+      "key": "insert_all:p0"
+     }
     },
     {
      "id": "s5",
@@ -76,7 +88,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s6",
@@ -89,7 +104,10 @@
      "reason": "is a mm shorter or longer than a m?",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0"
+     }
     },
     {
      "id": "s7",
@@ -104,7 +122,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s8",
@@ -120,7 +141,10 @@
      "reason": "place a mm at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s9",
@@ -130,7 +154,10 @@
       "given:units#1"
      ],
      "result": "<",
-     "reason": "is a cm shorter or longer than a km?"
+     "reason": "is a cm shorter or longer than a km?",
+     "aux": {
+      "key": "insert_all:p0"
+     }
     },
     {
      "id": "s10",
@@ -145,7 +172,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s11",
@@ -158,7 +188,10 @@
      "reason": "is a cm shorter or longer than a m?",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0"
+     }
     },
     {
      "id": "s12",
@@ -173,7 +206,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -186,7 +222,10 @@
      "reason": "is a cm shorter or longer than a mm?",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0"
+     }
     },
     {
      "id": "s14",
@@ -201,7 +240,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s15",
@@ -219,7 +261,10 @@
      "reason": "place a cm just after a mm: gap 1 of the row from its start",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s16",
@@ -237,6 +282,7 @@
       "km"
      ],
      "reason": "smallest to largest",
+     "aux": {},
      "after": [
       "step:s3",
       "step:s8",

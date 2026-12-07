@@ -37,8 +37,10 @@ a learner who holds one never needs the other on it. So the bag takes the method
 sampled problem be solved by one of them with the fewest units, then the fewest steps over the
 bank. Every unit is a lesson and a lifetime of reviews; a longer method costs only the execution of
 skills already held, so units come first. A method that some problem can only be solved by is
-always kept, because every choice must cover that problem. A tie on both counts is refused, since
-no rule here settles it. Each problem keeps its shortest method within the chosen set, and a unit
+always kept, because every choice must cover that problem. Sets that tie on both counts cost the learner the same by
+every measure the objective has until unit durations are measured (§4), so each is a least bag:
+the first by its units' names is taught, and the DAG's notes name the tied sets. (Refusing the tie,
+this note's first rule, stopped the build on a choice the objective does not make.) Each problem keeps its shortest method within the chosen set, and a unit
 no kept method uses is not a skill: neither its node, its step definition nor its single-step
 anchor is published.
 

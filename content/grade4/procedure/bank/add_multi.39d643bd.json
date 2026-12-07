@@ -47,7 +47,10 @@
       "step:s2#0"
      ],
      "result": 12,
-     "reason": "add the ones digits: 3 + 9"
+     "reason": "add the ones digits: 3 + 9",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -62,7 +65,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -74,7 +80,10 @@
      "reason": "keep the 2 in the ones",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +92,10 @@
       "step:s3"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the tens as 1"
+     "reason": "the 1 ten of 12 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -93,7 +105,10 @@
       "step:s2#1"
      ],
      "result": 3,
-     "reason": "add the tens digits: 1 + 2"
+     "reason": "add the tens digits: 1 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -103,7 +118,10 @@
       "step:s6"
      ],
      "result": 4,
-     "reason": "and the 1 carried into the tens: 3 + 1"
+     "reason": "and the 1 carried into the tens: 3 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s9",
@@ -118,7 +136,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -131,7 +152,10 @@
      "reason": "add the hundreds digits: 7 + 5",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -146,7 +170,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -158,7 +185,10 @@
      "reason": "keep the 2 in the hundreds",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -167,7 +197,10 @@
       "step:s10"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the thousands as 1"
+     "reason": "the 1 ten of 12 goes to the thousands as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -177,7 +210,10 @@
       "step:s2#3"
      ],
      "result": 12,
-     "reason": "add the thousands digits: 8 + 4"
+     "reason": "add the thousands digits: 8 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -187,7 +223,10 @@
       "step:s13"
      ],
      "result": 13,
-     "reason": "and the 1 carried into the thousands: 12 + 1"
+     "reason": "and the 1 carried into the thousands: 12 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s16",
@@ -202,7 +241,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -214,7 +256,10 @@
      "reason": "keep the 3 in the thousands",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -223,7 +268,10 @@
       "step:s15"
      ],
      "result": 1,
-     "reason": "the 1 ten of 13 goes to the ten-thousands as 1"
+     "reason": "the 1 ten of 13 goes to the ten-thousands as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -233,7 +281,10 @@
       "step:s18"
      ],
      "result": 7,
-     "reason": "and the 1 carried into the ten-thousands: 6 + 1"
+     "reason": "and the 1 carried into the ten-thousands: 6 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s20",
@@ -248,7 +299,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s21",
@@ -264,7 +318,8 @@
      "reason": "read the sum off the chart: 73242",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

@@ -1,0 +1,94 @@
+{
+ "id": "anchor-aux-pv.compose-904042",
+ "family": "step:aux:pv.compose",
+ "numbers": "written (the work of area_perimeter.af6baa64 before step s12)",
+ "params": {
+  "inputs": [
+   "given:s10",
+   "given:s9"
+  ]
+ },
+ "givens": {
+  "l": 9,
+  "w": 5,
+  "story": [
+   {
+    "text": "A rectangle is 9 units long and 5 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       9,
+       5
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       9,
+       5,
+       9,
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   9,
+   5
+  ],
+  "s2": 45,
+  "s3": [
+   9,
+   5,
+   9,
+   5
+  ],
+  "s4": [
+   "+",
+   9,
+   5,
+   9,
+   5
+  ],
+  "s5": 18,
+  "s6": 10,
+  "s7": [
+   8,
+   1
+  ],
+  "s8": [
+   0,
+   1
+  ],
+  "s9": 8,
+  "s10": 2,
+  "s11": "no carry"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s10",
+      "given:s9"
+     ],
+     "result": 28,
+     "reason": "read the sum off the chart: 28",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose"
+}

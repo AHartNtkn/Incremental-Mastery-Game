@@ -36,7 +36,8 @@
       254,
       6
      ],
-     "reason": "254 in groups of 6: 6 times the number of groups makes 254, so that number is the missing factor"
+     "reason": "254 in groups of 6: 6 times the number of groups makes 254, so that number is the missing factor",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -49,7 +50,10 @@
       5,
       2
      ],
-     "reason": "write the number being divided, 254, in the place-value chart, one digit per place"
+     "reason": "write the number being divided, 254, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s3",
@@ -65,7 +69,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s4",
@@ -78,7 +85,10 @@
      "reason": "2 hundreds left and 5 tens make 25 tens",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -94,7 +104,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -107,7 +120,10 @@
      "reason": "how many 6s fit in 25 tens? 4, so 4 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -117,7 +133,10 @@
       "step:s1#2"
      ],
      "result": 24,
-     "reason": "4 × 6 = 24 tens used"
+     "reason": "4 × 6 = 24 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -129,7 +148,10 @@
       4,
       2
      ],
-     "reason": "write the tens used, 24, in the place-value chart, one digit per place"
+     "reason": "write the tens used, 24, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s9",
@@ -145,7 +167,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -158,7 +183,10 @@
      "reason": "subtract the tens digits: 5 − 4",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -174,7 +202,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s12",
@@ -187,7 +218,10 @@
      "reason": "subtract the hundreds digits: 2 − 2: nothing is left",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -197,7 +231,10 @@
       "step:s2#0"
      ],
      "result": 14,
-     "reason": "1 ten left and 4 ones make 14 ones"
+     "reason": "1 ten left and 4 ones make 14 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -213,7 +250,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -226,7 +266,10 @@
      "reason": "how many 6s fit in 14 ones? 2, so 2 in the ones of the quotient",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -236,7 +279,10 @@
       "step:s1#2"
      ],
      "result": 12,
-     "reason": "2 × 6 = 12 ones used"
+     "reason": "2 × 6 = 12 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s17",
@@ -246,7 +292,10 @@
       "step:s16"
      ],
      "result": 2,
-     "reason": "take the ones used from the ones there are: 14 − 12"
+     "reason": "take the ones used from the ones there are: 14 − 12",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s18",
@@ -256,7 +305,10 @@
       "step:s15"
      ],
      "result": 42,
-     "reason": "read the quotient: the groups from each place off the chart: 42"
+     "reason": "read the quotient: the groups from each place off the chart: 42",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s19",
@@ -272,7 +324,8 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "what the question says about every item",
+     "aux": {}
     },
     {
      "id": "s20",
@@ -284,7 +337,8 @@
      "reason": "42 + 1",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

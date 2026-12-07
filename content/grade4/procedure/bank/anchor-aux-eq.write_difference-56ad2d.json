@@ -1,0 +1,59 @@
+{
+ "id": "anchor-aux-eq.write_difference-56ad2d",
+ "family": "step:aux:eq.write_difference",
+ "numbers": "written (the work of angle_equation.b64b7c04 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:s1#2",
+   "given:letter"
+  ]
+ },
+ "givens": {
+  "whole": 135,
+  "known": [
+   48
+  ],
+  "letter": "x",
+  "story": [
+   {
+    "text": "An angle of 135° is made of two angles, and one of them measures 48°. Write an equation with the letter x for the measure of the other angle.",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       135,
+       48
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   135,
+   48
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_difference",
+     "inputs": [
+      "given:s1#1",
+      "given:s1#2",
+      "given:letter"
+     ],
+     "result": "135 − 48 = x",
+     "reason": "write the equation, with the letter x for the unknown angle",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:eq.write_difference"
+}

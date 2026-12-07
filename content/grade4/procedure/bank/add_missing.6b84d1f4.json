@@ -35,7 +35,8 @@
       325,
       147
      ],
-     "reason": "the equation: 147 and the unknown make 325, so the unknown is the missing part"
+     "reason": "the equation: 147 and the unknown make 325, so the unknown is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -48,7 +49,10 @@
       2,
       3
      ],
-     "reason": "write the sum, 325, in the place-value chart, one digit per place"
+     "reason": "write the sum, 325, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s3",
@@ -61,7 +65,10 @@
       4,
       1
      ],
-     "reason": "write the addend given, 147, in the place-value chart, one digit per place"
+     "reason": "write the addend given, 147, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -77,7 +84,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -95,7 +105,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -107,7 +120,10 @@
      "reason": "take one from the tens: 2 becomes 1",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -116,7 +132,10 @@
       "step:s2#0"
      ],
      "result": 15,
-     "reason": "the ten you took joins the ones: 5 becomes 15"
+     "reason": "the ten you took joins the ones: 5 becomes 15",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -126,7 +145,10 @@
       "step:s3#0"
      ],
      "result": 8,
-     "reason": "subtract the ones digits: 15 − 7"
+     "reason": "subtract the ones digits: 15 − 7",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -142,7 +164,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -160,7 +185,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -172,7 +200,10 @@
      "reason": "take one from the hundreds: 3 becomes 2",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -181,7 +212,10 @@
       "step:s6"
      ],
      "result": 11,
-     "reason": "the ten you took joins the tens: 1 becomes 11"
+     "reason": "the ten you took joins the tens: 1 becomes 11",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -191,7 +225,10 @@
       "step:s3#1"
      ],
      "result": 7,
-     "reason": "subtract the tens digits: 11 − 4"
+     "reason": "subtract the tens digits: 11 − 4",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -207,7 +244,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -220,7 +260,10 @@
      "reason": "subtract the hundreds digits: 2 − 1",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -231,7 +274,8 @@
       "step:s8"
      ],
      "result": 178,
-     "reason": "read the missing number off the chart: 178"
+     "reason": "read the missing number off the chart: 178",
+     "aux": {}
     }
    ]
   }

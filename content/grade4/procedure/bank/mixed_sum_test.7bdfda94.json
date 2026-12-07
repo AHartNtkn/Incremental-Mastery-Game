@@ -44,7 +44,10 @@
      "reason": "add the first of the parts and the second of the parts: 2 + 3",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -60,7 +63,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s4",
@@ -73,7 +79,10 @@
      "reason": "how many 5s fit in 5? 1",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s5",
@@ -83,7 +92,10 @@
       "step:s4"
      ],
      "result": 5,
-     "reason": "1 × 5 is 5: that is what is used"
+     "reason": "1 × 5 is 5: that is what is used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s6",
@@ -93,7 +105,10 @@
       "step:s5"
      ],
      "result": 0,
-     "reason": "take what is used from what there is: 5 − 5: nothing is left"
+     "reason": "take what is used from what there is: 5 − 5: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0"
+     }
     },
     {
      "id": "s7",
@@ -103,7 +118,8 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "add the whole given and the wholes the parts make: 1 + 1"
+     "reason": "add the whole given and the wholes the parts make: 1 + 1",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -113,7 +129,8 @@
       "given:t_w"
      ],
      "result": true,
-     "reason": "2 wholes and 2 wholes"
+     "reason": "2 wholes and 2 wholes",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -123,7 +140,8 @@
       "given:t_n"
      ],
      "result": true,
-     "reason": "0 parts over and 0 parts over"
+     "reason": "0 parts over and 0 parts over",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -133,7 +151,8 @@
       "step:s9"
      ],
      "result": true,
-     "reason": "equal when both the wholes and the parts over match"
+     "reason": "equal when both the wholes and the parts over match",
+     "aux": {}
     }
    ]
   },
@@ -181,7 +200,10 @@
       "given:nums#0"
      ],
      "result": 7,
-     "reason": "add the next of the parts: 5 + 2"
+     "reason": "add the next of the parts: 5 + 2",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -191,7 +213,10 @@
       "given:nums#1"
      ],
      "result": 10,
-     "reason": "add the next of the parts: 7 + 3"
+     "reason": "add the next of the parts: 7 + 3",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -201,7 +226,10 @@
       "step:s2#0"
      ],
      "result": 10,
-     "reason": "multiply the wholes by the parts in one whole: 2 × 5"
+     "reason": "multiply the wholes by the parts in one whole: 2 × 5",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s6",
@@ -211,7 +239,10 @@
       "given:t_n"
      ],
      "result": 10,
-     "reason": "add the parts in the wholes and the extra parts: 10 + 0"
+     "reason": "add the parts in the wholes and the extra parts: 10 + 0",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s7",
@@ -221,7 +252,8 @@
       "step:s6"
      ],
      "result": true,
-     "reason": "10 parts and 10 parts"
+     "reason": "10 parts and 10 parts",
+     "aux": {}
     }
    ]
   }

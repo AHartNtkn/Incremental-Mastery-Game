@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-mul.fact-partial_products-p0-p1-6f28ac",
+ "family": "step:aux:mul.fact:partial_products:p0[],p1[]",
+ "numbers": "written (the work of mul_2by2.3d9b2c59 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:s2#1"
+  ]
+ },
+ "givens": {
+  "a": 95,
+  "b": 48,
+  "s1": [
+   5,
+   9
+  ],
+  "s2": [
+   8,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s1#1",
+      "given:s2#1"
+     ],
+     "result": 36,
+     "reason": "the tens digit of the first factor times the tens digit of the second factor: 9 × 4 = 36",
+     "aux": {
+      "key": "partial_products:p0[],p1[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:partial_products:p0[],p1[]"
+}

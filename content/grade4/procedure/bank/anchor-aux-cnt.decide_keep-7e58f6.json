@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-cnt.decide_keep-7e58f6",
+ "family": "step:aux:cnt.decide_keep",
+ "numbers": "written (the work of dec_between.21c29510 before step s7)",
+ "params": {
+  "inputs": [
+   "given:s5",
+   "given:s6"
+  ]
+ },
+ "givens": {
+  "x": "0.47",
+  "y": "0.62",
+  "s1": [
+   47,
+   100
+  ],
+  "s2": [
+   62,
+   100
+  ],
+  "s3": "already the same",
+  "s4": 54,
+  "s5": ">",
+  "s6": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "given:s5",
+      "given:s6"
+     ],
+     "result": "keep it",
+     "reason": "54 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cnt.decide_keep"
+}

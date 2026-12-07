@@ -81,7 +81,10 @@
       "step:s4#0"
      ],
      "result": 6,
-     "reason": "add the parts and one whole's parts: 1 + 5"
+     "reason": "add the parts and one whole's parts: 1 + 5",
+     "aux": {
+      "key": "mixed_sub:frac.whole_as#0,p1"
+     }
     },
     {
      "id": "s6",
@@ -91,7 +94,10 @@
       "given:w2"
      ],
      "result": 2,
-     "reason": "take the wholes taken away from the wholes: 4 − 2"
+     "reason": "take the wholes taken away from the wholes: 4 − 2",
+     "aux": {
+      "key": "mixed_sub:p0,p2"
+     }
     },
     {
      "id": "s7",
@@ -101,7 +107,10 @@
       "given:n2"
      ],
      "result": 3,
-     "reason": "take the parts taken away from the parts: 6 − 3"
+     "reason": "take the parts taken away from the parts: 6 − 3",
+     "aux": {
+      "key": "mixed_sub:add_any,p3"
+     }
     },
     {
      "id": "s8",
@@ -114,7 +123,8 @@
       3,
       5
      ],
-     "reason": "the 3 parts over, of size 1/5, are 3/5"
+     "reason": "the 3 parts over, of size 1/5, are 3/5",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -130,7 +140,8 @@
        5
       ]
      ],
-     "reason": "2 3/5"
+     "reason": "2 3/5",
+     "aux": {}
     }
    ]
   },
@@ -178,7 +189,10 @@
       "step:s2#0"
      ],
      "result": 25,
-     "reason": "multiply the wholes by the parts in one whole: 5 × 5"
+     "reason": "multiply the wholes by the parts in one whole: 5 × 5",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s4",
@@ -190,7 +204,10 @@
       5,
       2
      ],
-     "reason": "write the parts in the wholes, 25, in the place-value chart, one digit per place"
+     "reason": "write the parts in the wholes, 25, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -211,7 +228,10 @@
       "step:s5#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 5 + 1"
+     "reason": "add the ones digits: 5 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -226,7 +246,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -238,7 +261,10 @@
      "reason": "nothing else in the tens: bring the 2 down",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -248,7 +274,10 @@
       "step:s6"
      ],
      "result": 26,
-     "reason": "read the sum off the chart: 26"
+     "reason": "read the sum off the chart: 26",
+     "aux": {
+      "key": "to_improper:column_add_many"
+     }
     },
     {
      "id": "s10",
@@ -258,7 +287,10 @@
       "step:s2#0"
      ],
      "result": 10,
-     "reason": "multiply the wholes by the parts in one whole: 2 × 5"
+     "reason": "multiply the wholes by the parts in one whole: 2 × 5",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s11",
@@ -268,7 +300,10 @@
       "given:n2"
      ],
      "result": 13,
-     "reason": "add the parts in the wholes and the extra parts: 10 + 3"
+     "reason": "add the parts in the wholes and the extra parts: 10 + 3",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s12",
@@ -280,7 +315,10 @@
       3,
       1
      ],
-     "reason": "write the parts taken away, 13, in the place-value chart, one digit per place"
+     "reason": "write the parts taken away, 13, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s13",
@@ -296,7 +334,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -309,7 +350,10 @@
      "reason": "subtract the ones digits: 6 − 3",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -325,7 +369,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -338,7 +385,10 @@
      "reason": "subtract the tens digits: 2 − 1",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s17",
@@ -348,7 +398,8 @@
       "step:s14"
      ],
      "result": 13,
-     "reason": "read the difference off the chart: 13"
+     "reason": "read the difference off the chart: 13",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -364,7 +415,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s19",
@@ -377,7 +431,10 @@
      "reason": "how many 5s fit in 13? 2",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s20",
@@ -387,7 +444,10 @@
       "given:d"
      ],
      "result": 10,
-     "reason": "2 groups of 5 use up 10"
+     "reason": "2 groups of 5 use up 10",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s21",
@@ -397,7 +457,10 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "take what is used from what there is: 13 − 10"
+     "reason": "take what is used from what there is: 13 − 10",
+     "aux": {
+      "key": "divide:fact_or_one,p0"
+     }
     },
     {
      "id": "s22",
@@ -410,7 +473,8 @@
       3,
       5
      ],
-     "reason": "the 3 parts over, of size 1/5, are 3/5"
+     "reason": "the 3 parts over, of size 1/5, are 3/5",
+     "aux": {}
     },
     {
      "id": "s23",
@@ -426,7 +490,8 @@
        5
       ]
      ],
-     "reason": "2 3/5"
+     "reason": "2 3/5",
+     "aux": {}
     }
    ]
   }

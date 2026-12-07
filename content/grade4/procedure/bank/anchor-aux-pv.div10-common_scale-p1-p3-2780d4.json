@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-pv.div10-common_scale-p1-p3-2780d4",
+ "family": "step:aux:pv.div10:common_scale:p1,p3",
+ "numbers": "written (the work of decimal_test.b3f04a6d before step s3)",
+ "params": {
+  "inputs": [
+   "given:d",
+   "given:s1#1"
+  ]
+ },
+ "givens": {
+  "x": "0.3",
+  "n": 30,
+  "d": 100,
+  "s1": [
+   3,
+   10
+  ],
+  "s2": "scale one fraction"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:d",
+      "given:s1#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.div10:common_scale:p1,p3"
+}

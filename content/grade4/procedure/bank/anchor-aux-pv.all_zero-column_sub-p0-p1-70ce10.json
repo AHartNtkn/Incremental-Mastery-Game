@@ -1,0 +1,61 @@
+{
+ "id": "anchor-aux-pv.all_zero-column_sub-p0-p1-70ce10",
+ "family": "step:aux:pv.all_zero:column_sub:p0[],p1[]",
+ "numbers": "written (the work of dec_plot.3945a21a before step s6)",
+ "params": {
+  "inputs": [
+   "given:s4#0",
+   "given:s5#0"
+  ]
+ },
+ "givens": {
+  "x": "0.25",
+  "start": "0.20",
+  "end": "0.30",
+  "line": {
+   "intervals": 2
+  },
+  "s1": [
+   25,
+   100
+  ],
+  "s2": [
+   20,
+   100
+  ],
+  "s3": [
+   30,
+   100
+  ],
+  "s4": [
+   0,
+   3
+  ],
+  "s5": [
+   0,
+   2
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "given:s4#0",
+      "given:s5#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.all_zero:column_sub:p0[],p1[]"
+}

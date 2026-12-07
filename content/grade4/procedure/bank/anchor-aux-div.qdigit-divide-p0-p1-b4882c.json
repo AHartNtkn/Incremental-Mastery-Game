@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-div.qdigit-divide-p0-p1-b4882c",
+ "family": "step:aux:div.qdigit:divide:p0[],p1",
+ "numbers": "written (the work of div_1digit.aeb4182d before step s5)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:b"
+  ]
+ },
+ "givens": {
+  "a": 5372,
+  "b": 6,
+  "s1": [
+   2,
+   7,
+   3,
+   5
+  ],
+  "s2": "zero in this place",
+  "s3": 53,
+  "s4": "divide"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:s3",
+      "given:b"
+     ],
+     "result": 8,
+     "reason": "how many 6s fit in 53 hundreds? 8, so 8 in the hundreds of the quotient",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:div.qdigit:divide:p0[],p1"
+}

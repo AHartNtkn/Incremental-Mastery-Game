@@ -28,7 +28,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -44,7 +47,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -68,7 +74,10 @@
       "step:s4#0"
      ],
      "result": false,
-     "reason": "the ones digit is 9: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 9: a number is a multiple of 2 when its ones digit is even",
+     "aux": {
+      "key": "factor_pairs:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +92,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s7",
@@ -95,7 +107,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s8",
@@ -111,7 +126,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s9",
@@ -124,7 +142,10 @@
      "reason": "how many 3s fit in 29? 9",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s10",
@@ -134,7 +155,10 @@
       "step:s7"
      ],
      "result": 27,
-     "reason": "9 groups of 3 use up 27"
+     "reason": "9 groups of 3 use up 27",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s11",
@@ -146,7 +170,10 @@
       7,
       2
      ],
-     "reason": "write what is used, 27, in the place-value chart, one digit per place"
+     "reason": "write what is used, 27, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s12",
@@ -162,7 +189,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -175,7 +205,10 @@
      "reason": "subtract the ones digits: 9 − 7",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -191,7 +224,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -204,7 +240,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -213,7 +252,10 @@
       "step:s13"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s17",
@@ -228,7 +270,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s18",
@@ -240,7 +285,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s19",
@@ -256,7 +304,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s20",
@@ -269,7 +320,10 @@
      "reason": "is 29 in the 4s facts?",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s21",
@@ -284,7 +338,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s22",
@@ -296,7 +353,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s23",
@@ -312,7 +372,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s24",
@@ -325,7 +388,10 @@
      "reason": "is 29 in the 5s facts?",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s25",
@@ -340,7 +406,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s26",
@@ -352,7 +421,10 @@
      "reason": "the next number to try: 6",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s27",
@@ -368,7 +440,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s28",
@@ -381,7 +456,10 @@
      "reason": "is 29 in the 6s facts?",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s29",
@@ -396,7 +474,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s30",
@@ -408,7 +489,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s29"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s31",
@@ -424,7 +508,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s32",
@@ -437,7 +524,10 @@
      "reason": "is 29 in the 7s facts?",
      "after": [
       "step:s31"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s33",
@@ -452,7 +542,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s34",
@@ -464,7 +557,10 @@
      "reason": "the next number to try: 8",
      "after": [
       "step:s33"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s35",
@@ -480,7 +576,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s36",
@@ -493,7 +592,10 @@
      "reason": "is 29 in the 8s facts?",
      "after": [
       "step:s35"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s37",
@@ -508,7 +610,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s38",
@@ -520,7 +625,10 @@
      "reason": "the next number to try: 9",
      "after": [
       "step:s37"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s39",
@@ -536,7 +644,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s40",
@@ -549,7 +660,10 @@
      "reason": "is 29 in the 9s facts?",
      "after": [
       "step:s39"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s41",
@@ -564,7 +678,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s42",
@@ -576,7 +693,10 @@
      "reason": "the next number to try: 10",
      "after": [
       "step:s41"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s43",
@@ -592,7 +712,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s44",
@@ -605,7 +728,8 @@
      "reason": "the only factors written are 1 and 29, so 29 is prime",
      "after": [
       "step:s43"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -632,7 +756,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -648,7 +775,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -679,7 +809,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -692,7 +825,10 @@
      "reason": "how many 2s fit in 2 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -702,7 +838,10 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 tens used"
+     "reason": "1 × 2 is 2 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -712,7 +851,10 @@
       "step:s7"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 2 − 2: nothing is left"
+     "reason": "take the tens used from the tens there are: 2 − 2: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s9",
@@ -722,7 +864,10 @@
       "step:s4#0"
      ],
      "result": 9,
-     "reason": "nothing left over, so the ones are just the 9 ones"
+     "reason": "nothing left over, so the ones are just the 9 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s10",
@@ -738,7 +883,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -751,7 +899,10 @@
      "reason": "how many 2s fit in 9 ones? 4, so 4 in the ones of the quotient",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -761,7 +912,10 @@
       "step:s2"
      ],
      "result": 8,
-     "reason": "4 × 2 = 8 ones used"
+     "reason": "4 × 2 = 8 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s13",
@@ -771,7 +925,10 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "take the ones used from the ones there are: 9 − 8"
+     "reason": "take the ones used from the ones there are: 9 − 8",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s14",
@@ -780,7 +937,10 @@
       "step:s13"
      ],
      "result": false,
-     "reason": "1 left over: it does not divide"
+     "reason": "1 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s15",
@@ -795,7 +955,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s16",
@@ -807,7 +970,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s17",
@@ -823,7 +989,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s18",
@@ -836,7 +1005,10 @@
      "reason": "how many 3s fit in 29? 9",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s19",
@@ -846,7 +1018,10 @@
       "step:s16"
      ],
      "result": 27,
-     "reason": "9 groups of 3 use up 27"
+     "reason": "9 groups of 3 use up 27",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s20",
@@ -858,7 +1033,10 @@
       7,
       2
      ],
-     "reason": "write what is used, 27, in the place-value chart, one digit per place"
+     "reason": "write what is used, 27, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s21",
@@ -874,7 +1052,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -887,7 +1068,10 @@
      "reason": "subtract the ones digits: 9 − 7",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s23",
@@ -903,7 +1087,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s24",
@@ -916,7 +1103,10 @@
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s25",
@@ -925,7 +1115,10 @@
       "step:s22"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s26",
@@ -940,7 +1133,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s27",
@@ -952,7 +1148,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s26"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s28",
@@ -968,7 +1167,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s29",
@@ -981,7 +1183,10 @@
      "reason": "is 29 in the 4s facts?",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s30",
@@ -996,7 +1201,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s31",
@@ -1008,7 +1216,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s32",
@@ -1024,7 +1235,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s33",
@@ -1037,7 +1251,10 @@
      "reason": "is 29 in the 5s facts?",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s34",
@@ -1052,7 +1269,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s35",
@@ -1064,7 +1284,10 @@
      "reason": "the next number to try: 6",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s36",
@@ -1080,7 +1303,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s37",
@@ -1093,7 +1319,10 @@
      "reason": "is 29 in the 6s facts?",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s38",
@@ -1108,7 +1337,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s39",
@@ -1120,7 +1352,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s38"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s40",
@@ -1136,7 +1371,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s41",
@@ -1149,7 +1387,10 @@
      "reason": "is 29 in the 7s facts?",
      "after": [
       "step:s40"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s42",
@@ -1164,7 +1405,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s43",
@@ -1176,7 +1420,10 @@
      "reason": "the next number to try: 8",
      "after": [
       "step:s42"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s44",
@@ -1192,7 +1439,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s45",
@@ -1205,7 +1455,10 @@
      "reason": "is 29 in the 8s facts?",
      "after": [
       "step:s44"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s46",
@@ -1220,7 +1473,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s47",
@@ -1232,7 +1488,10 @@
      "reason": "the next number to try: 9",
      "after": [
       "step:s46"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s48",
@@ -1248,7 +1507,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s49",
@@ -1261,7 +1523,10 @@
      "reason": "is 29 in the 9s facts?",
      "after": [
       "step:s48"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s50",
@@ -1276,7 +1541,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s51",
@@ -1288,7 +1556,10 @@
      "reason": "the next number to try: 10",
      "after": [
       "step:s50"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s52",
@@ -1304,7 +1575,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s53",
@@ -1317,7 +1591,8 @@
      "reason": "the only factors written are 1 and 29, so 29 is prime",
      "after": [
       "step:s52"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

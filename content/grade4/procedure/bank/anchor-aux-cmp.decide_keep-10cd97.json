@@ -1,0 +1,86 @@
+{
+ "id": "anchor-aux-cmp.decide_keep-10cd97",
+ "family": "step:aux:cmp.decide_keep",
+ "numbers": "written (the work of dec_closest.45a3c9a0 before step s26)",
+ "params": {
+  "inputs": [
+   "given:s25"
+  ]
+ },
+ "givens": {
+  "x": "0.24",
+  "cands": [
+   "0.30",
+   "0.19",
+   "0.40"
+  ],
+  "s1": [
+   24,
+   100
+  ],
+  "s2": [
+   30,
+   100
+  ],
+  "s3": ">",
+  "s4": "take the number from it",
+  "s5": [
+   0,
+   3
+  ],
+  "s6": [
+   4,
+   2
+  ],
+  "s7": "regroup",
+  "s8": "take one here",
+  "s9": 2,
+  "s10": 10,
+  "s11": 6,
+  "s12": "no regroup",
+  "s13": 0,
+  "s14": [
+   19,
+   100
+  ],
+  "s15": "<",
+  "s16": "take it from the number",
+  "s17": [
+   9,
+   1
+  ],
+  "s18": "regroup",
+  "s19": "take one here",
+  "s20": 1,
+  "s21": 14,
+  "s22": 5,
+  "s23": "no regroup",
+  "s24": 0,
+  "s25": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "given:s25"
+     ],
+     "result": "take the new one",
+     "reason": "0.19 is closer",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cmp.decide_keep"
+}

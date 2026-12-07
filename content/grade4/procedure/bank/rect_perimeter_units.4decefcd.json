@@ -40,7 +40,8 @@
       12,
       7
      ],
-     "reason": "a rectangle has two sides of 12 and two of 7"
+     "reason": "a rectangle has two sides of 12 and two of 7",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -56,7 +57,8 @@
       12,
       7
      ],
-     "reason": "the distance around is the sum of the 4 sides"
+     "reason": "the distance around is the sum of the 4 sides",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -68,7 +70,10 @@
       2,
       1
      ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -79,7 +84,10 @@
      "result": [
       7
      ],
-     "reason": "write one of the sides, 7, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 7, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -91,7 +99,10 @@
       2,
       1
      ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -102,7 +113,10 @@
      "result": [
       7
      ],
-     "reason": "write one of the sides, 7, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 7, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -112,7 +126,10 @@
       "step:s4#0"
      ],
      "result": 9,
-     "reason": "add the ones digits: 2 + 7"
+     "reason": "add the ones digits: 2 + 7",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -122,7 +139,10 @@
       "step:s5#0"
      ],
      "result": 11,
-     "reason": "and the next ones digit: 9 + 2"
+     "reason": "and the next ones digit: 9 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -132,7 +152,10 @@
       "step:s6#0"
      ],
      "result": 18,
-     "reason": "and the next ones digit: 11 + 7"
+     "reason": "and the next ones digit: 11 + 7",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -147,7 +170,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -159,7 +185,10 @@
      "reason": "keep the 8 in the ones",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -168,7 +197,10 @@
       "step:s9"
      ],
      "result": 1,
-     "reason": "the 1 ten of 18 goes to the tens as 1"
+     "reason": "the 1 ten of 18 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -178,7 +210,10 @@
       "step:s5#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1"
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -188,7 +223,10 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1"
+     "reason": "and the 1 carried into the tens: 2 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s15",
@@ -203,7 +241,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -216,7 +257,10 @@
      "reason": "read the sum off the chart: 38",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s17",
@@ -225,7 +269,8 @@
       "given:story#0"
      ],
      "result": "meters",
-     "reason": "the sides are in meters, so the distance around is in meters"
+     "reason": "the sides are in meters, so the distance around is in meters",
+     "aux": {}
     },
     {
      "id": "s18",
@@ -238,7 +283,8 @@
       38,
       "meters"
      ],
-     "reason": "the perimeter and its unit"
+     "reason": "the perimeter and its unit",
+     "aux": {}
     }
    ]
   },
@@ -258,7 +304,8 @@
       12,
       7
      ],
-     "reason": "a rectangle has two sides of 12 and two of 7"
+     "reason": "a rectangle has two sides of 12 and two of 7",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -274,7 +321,8 @@
       12,
       7
      ],
-     "reason": "the distance around is the sum of the 4 sides"
+     "reason": "the distance around is the sum of the 4 sides",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -286,7 +334,10 @@
       2,
       1
      ],
-     "reason": "write the length, 12, in the place-value chart, one digit per place"
+     "reason": "write the length, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -296,7 +347,10 @@
       "step:s3#0"
      ],
      "result": 4,
-     "reason": "add the ones digits: 2 + 2"
+     "reason": "add the ones digits: 2 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -311,7 +365,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -324,7 +381,10 @@
      "reason": "add the tens digits: 1 + 1",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -339,7 +399,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -352,7 +415,8 @@
      "reason": "read the sum off the chart: 24",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s9",
@@ -362,7 +426,8 @@
       "step:s2#2"
      ],
      "result": 14,
-     "reason": "add the width and the same again: 7 + 7"
+     "reason": "add the width and the same again: 7 + 7",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -374,7 +439,10 @@
       4,
       1
      ],
-     "reason": "write two widths, 14, in the place-value chart, one digit per place"
+     "reason": "write two widths, 14, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s11",
@@ -384,7 +452,10 @@
       "step:s10#0"
      ],
      "result": 8,
-     "reason": "add the ones digits: 4 + 4"
+     "reason": "add the ones digits: 4 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -399,7 +470,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -412,7 +486,10 @@
      "reason": "add the tens digits: 2 + 1",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -427,7 +504,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -440,7 +520,8 @@
      "reason": "read the sum off the chart: 38",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s16",
@@ -449,7 +530,8 @@
       "given:story#0"
      ],
      "result": "meters",
-     "reason": "the sides are in meters, so the distance around is in meters"
+     "reason": "the sides are in meters, so the distance around is in meters",
+     "aux": {}
     },
     {
      "id": "s17",
@@ -462,7 +544,8 @@
       38,
       "meters"
      ],
-     "reason": "the perimeter and its unit"
+     "reason": "the perimeter and its unit",
+     "aux": {}
     }
    ]
   },
@@ -482,7 +565,8 @@
       12,
       7
      ],
-     "reason": "a rectangle has two sides of 12 and two of 7"
+     "reason": "a rectangle has two sides of 12 and two of 7",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -498,7 +582,8 @@
       12,
       7
      ],
-     "reason": "the distance around is the sum of the 4 sides"
+     "reason": "the distance around is the sum of the 4 sides",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -508,7 +593,8 @@
       "step:s2#2"
      ],
      "result": 19,
-     "reason": "add the length and the width: 12 + 7"
+     "reason": "add the length and the width: 12 + 7",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -520,7 +606,10 @@
       9,
       1
      ],
-     "reason": "write a length and a width, 19, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 19, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -530,7 +619,10 @@
       "step:s4#0"
      ],
      "result": 18,
-     "reason": "add the ones digits: 9 + 9"
+     "reason": "add the ones digits: 9 + 9",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -545,7 +637,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -557,7 +652,10 @@
      "reason": "keep the 8 in the ones",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -566,7 +664,10 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "the 1 ten of 18 goes to the tens as 1"
+     "reason": "the 1 ten of 18 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -576,7 +677,10 @@
       "step:s4#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1"
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -586,7 +690,10 @@
       "step:s8"
      ],
      "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1"
+     "reason": "and the 1 carried into the tens: 2 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s11",
@@ -601,7 +708,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -614,7 +724,8 @@
      "reason": "read the sum off the chart: 38",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s13",
@@ -623,7 +734,8 @@
       "given:story#0"
      ],
      "result": "meters",
-     "reason": "the sides are in meters, so the distance around is in meters"
+     "reason": "the sides are in meters, so the distance around is in meters",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -636,7 +748,8 @@
       38,
       "meters"
      ],
-     "reason": "the perimeter and its unit"
+     "reason": "the perimeter and its unit",
+     "aux": {}
     }
    ]
   }

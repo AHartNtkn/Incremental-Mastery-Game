@@ -36,7 +36,8 @@
       50,
       100
      ],
-     "reason": "0.50: 50 hundredths"
+     "reason": "0.50: 50 hundredths",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -48,7 +49,8 @@
       "step:s1#1"
      ],
      "result": "<",
-     "reason": "is 50 above or below 58?"
+     "reason": "is 50 above or below 58?",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -63,7 +65,8 @@
       "take the number from it",
       "take it from the number"
      ],
-     "feature": "the candidate is above the number"
+     "feature": "the candidate is above the number",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -78,7 +81,10 @@
      "reason": "write the number, 58, in the place-value chart, one digit per place",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +96,10 @@
       0,
       5
      ],
-     "reason": "write the candidate, 50, in the place-value chart, one digit per place"
+     "reason": "write the candidate, 50, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s7",
@@ -100,7 +109,10 @@
       "step:s6#0"
      ],
      "result": 8,
-     "reason": "8 and a 0 in the ones: bring the 8 down"
+     "reason": "8 and a 0 in the ones: bring the 8 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s8",
@@ -116,7 +128,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -129,7 +144,10 @@
      "reason": "subtract the tens digits: 5 − 5: nothing is left",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -141,7 +159,8 @@
       61,
       100
      ],
-     "reason": "0.61: 61 hundredths"
+     "reason": "0.61: 61 hundredths",
+     "aux": {}
     },
     {
      "id": "s11",
@@ -153,7 +172,8 @@
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "is 61 above or below 58?"
+     "reason": "is 61 above or below 58?",
+     "aux": {}
     },
     {
      "id": "s12",
@@ -168,7 +188,8 @@
       "take the number from it",
       "take it from the number"
      ],
-     "feature": "the candidate is above the number"
+     "feature": "the candidate is above the number",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -183,7 +204,10 @@
      "reason": "write the candidate, 61, in the place-value chart, one digit per place",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s14",
@@ -199,7 +223,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -217,7 +244,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -229,7 +259,10 @@
      "reason": "take one from the tens: 6 becomes 5",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -238,7 +271,10 @@
       "step:s13#0"
      ],
      "result": 11,
-     "reason": "the ten you took joins the ones: 1 becomes 11"
+     "reason": "the ten you took joins the ones: 1 becomes 11",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -248,7 +284,10 @@
       "step:s5#0"
      ],
      "result": 3,
-     "reason": "subtract the ones digits: 11 − 8"
+     "reason": "subtract the ones digits: 11 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -264,7 +303,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -277,7 +319,10 @@
      "reason": "subtract the tens digits: 5 − 5: nothing is left",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -289,7 +334,8 @@
       "step:s1#1"
      ],
      "result": "<",
-     "reason": "3 hundredths away, against 8 for the best so far"
+     "reason": "3 hundredths away, against 8 for the best so far",
+     "aux": {}
     },
     {
      "id": "s22",
@@ -304,7 +350,8 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
+     "feature": "the new candidate is closer than the best so far",
+     "aux": {}
     },
     {
      "id": "s23",
@@ -319,7 +366,8 @@
      "reason": "0.85: 85 hundredths",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s24",
@@ -331,7 +379,8 @@
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "is 85 above or below 58?"
+     "reason": "is 85 above or below 58?",
+     "aux": {}
     },
     {
      "id": "s25",
@@ -346,7 +395,8 @@
       "take the number from it",
       "take it from the number"
      ],
-     "feature": "the candidate is above the number"
+     "feature": "the candidate is above the number",
+     "aux": {}
     },
     {
      "id": "s26",
@@ -361,7 +411,10 @@
      "reason": "write the candidate, 85, in the place-value chart, one digit per place",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s27",
@@ -377,7 +430,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s28",
@@ -395,7 +451,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s29",
@@ -407,7 +466,10 @@
      "reason": "take one from the tens: 8 becomes 7",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s30",
@@ -416,7 +478,10 @@
       "step:s26#0"
      ],
      "result": 15,
-     "reason": "the ten you took joins the ones: 5 becomes 15"
+     "reason": "the ten you took joins the ones: 5 becomes 15",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s31",
@@ -426,7 +491,10 @@
       "step:s5#0"
      ],
      "result": 7,
-     "reason": "subtract the ones digits: 15 − 8"
+     "reason": "subtract the ones digits: 15 − 8",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s32",
@@ -442,7 +510,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s33",
@@ -455,7 +526,10 @@
      "reason": "subtract the tens digits: 7 − 5",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s34",
@@ -465,7 +539,8 @@
       "step:s31"
      ],
      "result": 27,
-     "reason": "read the difference off the chart: 27"
+     "reason": "read the difference off the chart: 27",
+     "aux": {}
     },
     {
      "id": "s35",
@@ -477,7 +552,8 @@
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "27 hundredths away, against 3 for the best so far"
+     "reason": "27 hundredths away, against 3 for the best so far",
+     "aux": {}
     },
     {
      "id": "s36",
@@ -492,7 +568,8 @@
       "take the new one",
       "keep the one you have"
      ],
-     "feature": "the new candidate is closer than the best so far"
+     "feature": "the new candidate is closer than the best so far",
+     "aux": {}
     },
     {
      "id": "s37",
@@ -504,7 +581,8 @@
      "reason": "0.61 is the closest",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

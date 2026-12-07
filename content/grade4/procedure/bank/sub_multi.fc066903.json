@@ -52,7 +52,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s4",
@@ -70,7 +73,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -82,7 +88,10 @@
      "reason": "take one from the tens: 5 becomes 4",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -91,7 +100,10 @@
       "step:s1#0"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -101,7 +113,10 @@
       "step:s2#0"
      ],
      "result": 7,
-     "reason": "subtract the ones digits: 10 − 3"
+     "reason": "subtract the ones digits: 10 − 3",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s8",
@@ -117,7 +132,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -135,7 +153,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -147,7 +168,10 @@
      "reason": "take one from the hundreds: 2 becomes 1",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -156,7 +180,10 @@
       "step:s5"
      ],
      "result": 14,
-     "reason": "the ten you took joins the tens: 4 becomes 14"
+     "reason": "the ten you took joins the tens: 4 becomes 14",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -166,7 +193,10 @@
       "step:s2#1"
      ],
      "result": 7,
-     "reason": "subtract the tens digits: 14 − 7"
+     "reason": "subtract the tens digits: 14 − 7",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -182,7 +212,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -200,7 +233,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s15",
@@ -212,7 +248,10 @@
      "reason": "take one from the thousands: 6 becomes 5",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s16",
@@ -221,7 +260,10 @@
       "step:s10"
      ],
      "result": 11,
-     "reason": "the ten you took joins the hundreds: 1 becomes 11"
+     "reason": "the ten you took joins the hundreds: 1 becomes 11",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -231,7 +273,10 @@
       "step:s2#2"
      ],
      "result": 2,
-     "reason": "subtract the hundreds digits: 11 − 9"
+     "reason": "subtract the hundreds digits: 11 − 9",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s18",
@@ -247,7 +292,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -260,7 +308,10 @@
      "reason": "subtract the thousands digits: 5 − 1",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -272,7 +323,8 @@
       "step:s7"
      ],
      "result": 4277,
-     "reason": "read the difference off the chart: 4277"
+     "reason": "read the difference off the chart: 4277",
+     "aux": {}
     }
    ]
   }

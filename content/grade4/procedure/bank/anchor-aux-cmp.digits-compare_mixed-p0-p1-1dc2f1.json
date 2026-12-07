@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-cmp.digits-compare_mixed-p0-p1-1dc2f1",
+ "family": "step:aux:cmp.digits:compare_mixed:p0,p1",
+ "numbers": "written (the work of W-between_test-gate before step s1)",
+ "params": {
+  "inputs": [
+   "given:lo#0",
+   "given:mid#0"
+  ]
+ },
+ "givens": {
+  "lo": [
+   1,
+   1,
+   4
+  ],
+  "mid": [
+   2,
+   3,
+   8
+  ],
+  "hi": [
+   2,
+   1,
+   2
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:lo#0",
+      "given:mid#0"
+     ],
+     "result": "<",
+     "reason": "compare the wholes: 1 and 2",
+     "aux": {
+      "key": "compare_mixed:p0,p1"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cmp.digits:compare_mixed:p0,p1"
+}

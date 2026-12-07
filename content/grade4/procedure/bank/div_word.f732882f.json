@@ -35,7 +35,8 @@
       936,
       8
      ],
-     "reason": "936 shared equally among 8: one share times 8 makes 936, so the share is the missing factor"
+     "reason": "936 shared equally among 8: one share times 8 makes 936, so the share is the missing factor",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -48,7 +49,10 @@
       3,
       9
      ],
-     "reason": "write the stickers, 936, in the place-value chart, one digit per place"
+     "reason": "write the stickers, 936, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s3",
@@ -64,7 +68,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s4",
@@ -77,7 +84,10 @@
      "reason": "how many 8s fit in 9 hundreds? 1, so 1 in the hundreds of the quotient",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -87,7 +97,10 @@
       "step:s4"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8 hundreds used"
+     "reason": "1 × 8 is 8 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s6",
@@ -97,7 +110,10 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "take the hundreds used from the hundreds there are: 9 − 8"
+     "reason": "take the hundreds used from the hundreds there are: 9 − 8",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s7",
@@ -107,7 +123,10 @@
       "step:s2#1"
      ],
      "result": 13,
-     "reason": "1 hundred left and 3 tens make 13 tens"
+     "reason": "1 hundred left and 3 tens make 13 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s8",
@@ -123,7 +142,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s9",
@@ -136,7 +158,10 @@
      "reason": "how many 8s fit in 13 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -146,7 +171,10 @@
       "step:s9"
      ],
      "result": 8,
-     "reason": "1 × 8 is 8 tens used"
+     "reason": "1 × 8 is 8 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s11",
@@ -156,7 +184,10 @@
       "step:s10"
      ],
      "result": 5,
-     "reason": "take the tens used from the tens there are: 13 − 8"
+     "reason": "take the tens used from the tens there are: 13 − 8",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s12",
@@ -166,7 +197,10 @@
       "step:s2#0"
      ],
      "result": 56,
-     "reason": "5 tens left and 6 ones make 56 ones"
+     "reason": "5 tens left and 6 ones make 56 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s13",
@@ -182,7 +216,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s14",
@@ -195,7 +232,10 @@
      "reason": "how many 8s fit in 56 ones? 7, so 7 in the ones of the quotient",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -205,7 +245,10 @@
       "step:s1#2"
      ],
      "result": 56,
-     "reason": "7 × 8 = 56 ones used"
+     "reason": "7 × 8 = 56 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s16",
@@ -215,7 +258,10 @@
       "step:s15"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 56 − 56: nothing is left"
+     "reason": "take the ones used from the ones there are: 56 − 56: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s17",
@@ -226,7 +272,10 @@
       "step:s14"
      ],
      "result": 117,
-     "reason": "read the quotient: the groups from each place off the chart: 117"
+     "reason": "read the quotient: the groups from each place off the chart: 117",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     }
    ]
   }

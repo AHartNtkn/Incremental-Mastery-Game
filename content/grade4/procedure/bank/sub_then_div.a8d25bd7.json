@@ -49,7 +49,8 @@
       486,
       95
      ],
-     "reason": "95 taken from 486: what is left is the other part of 486"
+     "reason": "95 taken from 486: what is left is the other part of 486",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -62,7 +63,10 @@
       8,
       4
      ],
-     "reason": "write the apples picked, 486, in the place-value chart, one digit per place"
+     "reason": "write the apples picked, 486, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s3",
@@ -74,7 +78,10 @@
       5,
       9
      ],
-     "reason": "write the apples sold, 95, in the place-value chart, one digit per place"
+     "reason": "write the apples sold, 95, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -90,7 +97,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -103,7 +113,10 @@
      "reason": "subtract the ones digits: 6 − 5",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s6",
@@ -119,7 +132,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s7",
@@ -137,7 +153,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -149,7 +168,10 @@
      "reason": "take one from the hundreds: 4 becomes 3",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -158,7 +180,10 @@
       "step:s2#1"
      ],
      "result": 18,
-     "reason": "the ten you took joins the tens: 8 becomes 18"
+     "reason": "the ten you took joins the tens: 8 becomes 18",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -168,7 +193,10 @@
       "step:s3#1"
      ],
      "result": 9,
-     "reason": "subtract the tens digits: 18 − 9"
+     "reason": "subtract the tens digits: 18 − 9",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -177,7 +205,10 @@
       "step:s8"
      ],
      "result": 3,
-     "reason": "nothing else in the hundreds: bring the 3 down"
+     "reason": "nothing else in the hundreds: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -188,7 +219,8 @@
       "step:s5"
      ],
      "result": 391,
-     "reason": "read the difference off the chart: 391"
+     "reason": "read the difference off the chart: 391",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -203,7 +235,8 @@
       391,
       3
      ],
-     "reason": "391 in groups of 3: 3 times the number of groups makes 391, so that number is the missing factor"
+     "reason": "391 in groups of 3: 3 times the number of groups makes 391, so that number is the missing factor",
+     "aux": {}
     },
     {
      "id": "s14",
@@ -216,7 +249,10 @@
       9,
       3
      ],
-     "reason": "write the apples left, 391, in the place-value chart, one digit per place"
+     "reason": "write the apples left, 391, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s15",
@@ -232,7 +268,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -245,7 +284,10 @@
      "reason": "how many 3s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s17",
@@ -255,7 +297,10 @@
       "step:s16"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3 hundreds used"
+     "reason": "1 × 3 is 3 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s18",
@@ -265,7 +310,10 @@
       "step:s17"
      ],
      "result": 0,
-     "reason": "take the hundreds used from the hundreds there are: 3 − 3: nothing is left"
+     "reason": "take the hundreds used from the hundreds there are: 3 − 3: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s19",
@@ -275,7 +323,10 @@
       "step:s14#1"
      ],
      "result": 9,
-     "reason": "nothing left over, so the tens are just the 9 tens"
+     "reason": "nothing left over, so the tens are just the 9 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s20",
@@ -291,7 +342,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s21",
@@ -304,7 +358,10 @@
      "reason": "how many 3s fit in 9 tens? 3, so 3 in the tens of the quotient",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s22",
@@ -314,7 +371,10 @@
       "step:s13#2"
      ],
      "result": 9,
-     "reason": "3 × 3 = 9 tens used"
+     "reason": "3 × 3 = 9 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s23",
@@ -324,7 +384,10 @@
       "step:s22"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 9 − 9: nothing is left"
+     "reason": "take the tens used from the tens there are: 9 − 9: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s24",
@@ -334,7 +397,10 @@
       "step:s14#0"
      ],
      "result": 1,
-     "reason": "nothing left over, so the ones are just the 1 one"
+     "reason": "nothing left over, so the ones are just the 1 one",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s25",
@@ -350,7 +416,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s26",
@@ -363,7 +432,10 @@
      "reason": "so 0 in the ones of the quotient",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s27",
@@ -374,7 +446,10 @@
       "step:s26"
      ],
      "result": 130,
-     "reason": "read the quotient: the groups from each place off the chart: 130"
+     "reason": "read the quotient: the groups from each place off the chart: 130",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s28",
@@ -390,7 +465,8 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "what the question says about every item",
+     "aux": {}
     },
     {
      "id": "s29",
@@ -402,7 +478,8 @@
      "reason": "write the answer",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

@@ -993,6 +993,32 @@ for _k, _v in PRODUCTIONS.items():
     CHECKERS[f"step:{_k}"] = _one_step(_v)
 
 
+def _where_step(name):
+    """A where-step's single-step problem (family step:aux:<operation>[:<method>:<positions>], note 151 §5): the
+    work so far is on the page and the operation's inputs are to be chosen; a choice is accepted when the
+    operation on it gives what it gives on the inputs the method chooses (the problem's params)."""
+    prod = PRODUCTIONS[name.split(":")[2]]
+
+    def value(g, ref):
+        _, _, rest = ref.partition(":")
+        k, _, comp = rest.partition("#")
+        return g[k][int(comp)] if comp else g[k]
+
+    def chk(g, p, r):
+        vals = [value(g, ref) for ref in p["inputs"]]
+        return prod["run"](vals) == r if "run" in prod else prod["check"](vals, r)
+    return chk
+
+
+class _Checkers(dict):
+    """The checkers by name; a where-step's is made from its name (its keys come from the traces)."""
+    def get(self, k, d=None):
+        return _where_step(k) if k.startswith("step:aux:") else super().get(k, d)
+
+
+CHECKERS = _Checkers(CHECKERS)
+
+
 # ---- one decision, one production (note 77 rules 1 and 3; decision "A computed decision is one unit,
 # keyed by its feature"). A choose production with a run is typed by (choose, goal, feature, option set):
 # the option picked is its result, not its key. These groups were registered one production per option

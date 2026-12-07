@@ -1,0 +1,54 @@
+{
+ "id": "anchor-aux-pv.term_thousands-eac907",
+ "family": "step:aux:pv.term_thousands",
+ "numbers": "written (the work of expanded_words_test.64737db5 before step s8)",
+ "params": {
+  "inputs": [
+   "given:s7"
+  ]
+ },
+ "givens": {
+  "coefs": [
+   4,
+   2,
+   9,
+   3
+  ],
+  "units": [
+   1000,
+   100,
+   10,
+   1
+  ],
+  "words": "four thousand, two hundred ninety-three",
+  "s1": 4000,
+  "s2": 200,
+  "s3": 90,
+  "s4": 3,
+  "s5": 4293,
+  "s6": [
+   "four",
+   "two hundred ninety-three"
+  ],
+  "s7": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "given:s7"
+     ],
+     "result": 4000,
+     "reason": "4 thousand is 4,000",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.term_thousands"
+}

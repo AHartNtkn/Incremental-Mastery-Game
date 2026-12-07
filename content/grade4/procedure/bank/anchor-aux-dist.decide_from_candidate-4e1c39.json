@@ -1,0 +1,52 @@
+{
+ "id": "anchor-aux-dist.decide_from_candidate-4e1c39",
+ "family": "step:aux:dist.decide_from_candidate",
+ "numbers": "written (the work of dec_closest.45a3c9a0 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s3"
+  ]
+ },
+ "givens": {
+  "x": "0.24",
+  "cands": [
+   "0.30",
+   "0.19",
+   "0.40"
+  ],
+  "s1": [
+   24,
+   100
+  ],
+  "s2": [
+   30,
+   100
+  ],
+  "s3": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "given:s3"
+     ],
+     "result": "take the number from it",
+     "reason": "30 is above 24: the distance is 30 − 24",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:dist.decide_from_candidate"
+}

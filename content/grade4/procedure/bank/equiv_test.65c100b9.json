@@ -72,7 +72,10 @@
       "step:s2"
      ],
      "result": "=",
-     "reason": "both in sixtieths: compare how many, 30 and 30"
+     "reason": "both in sixtieths: compare how many, 30 and 30",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s6",
@@ -81,7 +84,8 @@
       "step:s5"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": {}
     }
    ]
   },
@@ -149,7 +153,10 @@
       "step:s4"
      ],
      "result": "=",
-     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal"
+     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s6",
@@ -158,7 +165,8 @@
       "step:s5"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": {}
     }
    ]
   },
@@ -185,7 +193,10 @@
       0,
       1
      ],
-     "reason": "write one number, 10, in the place-value chart, one digit per place"
+     "reason": "write one number, 10, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s3",
@@ -194,7 +205,10 @@
       "step:s2"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s4",
@@ -215,7 +229,10 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s6",
@@ -225,7 +242,10 @@
       "step:s5"
      ],
      "result": "=",
-     "reason": "2 places and 2 places"
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s7",
@@ -240,7 +260,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s8",
@@ -253,7 +276,10 @@
      "reason": "compare the tens: 1 and 1",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -268,7 +294,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s10",
@@ -281,7 +310,10 @@
      "reason": "compare the ones: 0 and 0",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -300,7 +332,10 @@
       "given:c_d"
      ],
      "result": "=",
-     "reason": "6 against the 6 parts of the whole: the second fraction is exactly one half"
+     "reason": "6 against the 6 parts of the whole: the second fraction is exactly one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s13",
@@ -310,7 +345,10 @@
       "step:s12"
      ],
      "result": "=",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s14",
@@ -319,7 +357,8 @@
       "step:s13"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": {}
     }
    ]
   }

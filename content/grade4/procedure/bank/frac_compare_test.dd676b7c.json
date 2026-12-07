@@ -73,7 +73,10 @@
       "step:s2"
      ],
      "result": "<",
-     "reason": "both in tenths: compare how many, 4 and 5"
+     "reason": "both in tenths: compare how many, 4 and 5",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +86,8 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says <; the fractions say <"
+     "reason": "the statement says <; the fractions say <",
+     "aux": {}
     }
    ]
   },
@@ -108,7 +112,10 @@
       "given:a_d"
      ],
      "result": "<",
-     "reason": "4 against the 5 parts of the whole: the first fraction is less than one half"
+     "reason": "4 against the 5 parts of the whole: the first fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s3",
@@ -127,7 +134,10 @@
       "given:c_d"
      ],
      "result": "=",
-     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s5",
@@ -137,7 +147,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s6",
@@ -147,7 +160,8 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says <; the fractions say <"
+     "reason": "the statement says <; the fractions say <",
+     "aux": {}
     }
    ]
   }

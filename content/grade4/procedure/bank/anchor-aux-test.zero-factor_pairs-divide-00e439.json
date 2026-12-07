@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-test.zero-factor_pairs-divide-00e439",
+ "family": "step:aux:test.zero:factor_pairs:divide",
+ "numbers": "written (the work of W-factors-test.ends_0_or_5 before step s14)",
+ "params": {
+  "inputs": [
+   "given:s13"
+  ]
+ },
+ "givens": {
+  "n": 77,
+  "s1": [
+   1,
+   77
+  ],
+  "s2": 2,
+  "s3": "try it",
+  "s4": [
+   7,
+   7
+  ],
+  "s5": "divide",
+  "s6": 3,
+  "s7": 6,
+  "s8": 1,
+  "s9": 17,
+  "s10": "divide",
+  "s11": 8,
+  "s12": 16,
+  "s13": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.zero",
+     "inputs": [
+      "given:s13"
+     ],
+     "result": false,
+     "reason": "1 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:test.zero:factor_pairs:divide"
+}

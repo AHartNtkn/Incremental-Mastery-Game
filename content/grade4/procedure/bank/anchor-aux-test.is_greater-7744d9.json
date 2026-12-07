@@ -1,0 +1,40 @@
+{
+ "id": "anchor-aux-test.is_greater-7744d9",
+ "family": "step:aux:test.is_greater",
+ "numbers": "written (the work of more_than_one.e3f23353 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s3"
+  ]
+ },
+ "givens": {
+  "k": 5,
+  "a_n": 1,
+  "a_d": 2,
+  "s1": 5,
+  "s2": [
+   2,
+   2
+  ],
+  "s3": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.is_greater",
+     "inputs": [
+      "given:s3"
+     ],
+     "result": true,
+     "reason": "more parts than one whole holds means more than 1",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:test.is_greater"
+}

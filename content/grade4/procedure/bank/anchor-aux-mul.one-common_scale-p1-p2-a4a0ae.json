@@ -1,0 +1,56 @@
+{
+ "id": "anchor-aux-mul.one-common_scale-p1-p2-a4a0ae",
+ "family": "step:aux:mul.one:common_scale:p1,p2",
+ "numbers": "written (the work of order_fractions.eb80f902 before step s10)",
+ "params": {
+  "inputs": [
+   "given:f3#1",
+   "given:f1#0"
+  ]
+ },
+ "givens": {
+  "f1": [
+   1,
+   2
+  ],
+  "f2": [
+   4,
+   10
+  ],
+  "f3": [
+   3,
+   5
+  ],
+  "s1": "scale one fraction",
+  "s2": 5,
+  "s3": 5,
+  "s4": "<",
+  "s5": "go lower",
+  "s6": 0,
+  "s7": "use the product of the denominators",
+  "s8": 10,
+  "s9": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5",
+     "aux": {
+      "key": "common_scale:p1,p2"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.one:common_scale:p1,p2"
+}

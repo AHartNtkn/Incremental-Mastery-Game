@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-sub.fact-sub_many-p0-p1-8f4bd6",
+ "family": "step:aux:sub.fact:sub_many:p0,p1",
+ "numbers": "written (the work of frac_from_whole.17e9c416 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#0",
+   "given:nums#0"
+  ]
+ },
+ "givens": {
+  "nums": [
+   5,
+   1
+  ],
+  "d": 8,
+  "s1": [
+   8,
+   8
+  ],
+  "s2": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s1#0",
+      "given:nums#0"
+     ],
+     "result": 3,
+     "reason": "take the next of the parts taken away from what is left: 8 − 5",
+     "aux": {
+      "key": "sub_many:p0,p1"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:sub.fact:sub_many:p0,p1"
+}

@@ -20,7 +20,7 @@ order), and among its new atoms the one used first on its trace. The
 written anchors are bank problems of the family `step:<production>`, with
 the inputs that step had on that trace.
 """
-import json, re, pathlib, sys
+import hashlib, json, re, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -49,9 +49,14 @@ def main():
         qid, method = row.split("/", 1)
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
-        st = next((s for s in steps if s["rule"] == rule), None)
-        assert st, (atom, row, rule, [s["rule"] for s in steps])
-        a = single_step((qid, method), st, bank)
+        if rule.startswith("aux:"):
+            st = next((s for s in steps if construct.step_types([s], P)[-1:] == [rule]), None)
+            assert st, (atom, row, rule)
+            a = where_step(q, method, st, rule)
+        else:
+            st = next((s for s in steps if s["rule"] == rule), None)
+            assert st, (atom, row, rule, [s["rule"] for s in steps])
+            a = single_step((qid, method), st, bank)
         a["written_anchor"] = atom
         return a
 
@@ -65,18 +70,13 @@ def main():
     # step's first use on the traces, and the anchor points at it.
     aof = construct.atom_of(spl)
     base = set(P.BASE)
-    alone = set()
-    for q in written:
-        for t in q.get("traces") or []:
-            us = {aof.get(st["rule"]) for st in t["steps"] if st["rule"] not in base}
-            if len(us) == 1:
-                alone |= us
+    alone = {q["written_anchor"] for q in written}
     for atom in sorted(spl["atoms"]):
         if atom in alone:
             continue
         rules = set(spl["atoms"][atom]["steps"])
-        hit = next(((q["id"], t["method"], st["rule"]) for q in bank if not q.get("written_anchor")
-                    for t in q.get("traces") or [] for st in t["steps"] if st["rule"] in rules), None)
+        hit = next(((q["id"], t["method"], ty) for q in bank if not q.get("written_anchor")
+                    for t in q.get("traces") or [] for st in t["steps"] for ty in construct.step_types([st], P) if ty in rules), None)
         if hit:
             w = write(atom, f"{hit[0]}/{hit[1]}", hit[2])
             if all(x["id"] != w["id"] for x in written):
@@ -97,6 +97,27 @@ def main():
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
     print(f"{len(spl['atoms'])} atoms, {sum(1 for a in an['anchors'] if not any(q['id'] == an['anchors'][a] for q in written))} anchored by sampled problems, "
           f"{len(written)} single-step problems written")
+
+
+def where_step(q, method, st, atom):
+    """The anchor of a where-step (note 151 §5): the step inside the run of its method on the problem it comes
+    from, every earlier step done (their results are on the page, as givens named by the step) and the step's
+    inputs to be chosen. It is accepted when the inputs chosen are the method's: the stored step's."""
+    steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
+    givens = dict(q["givens"])
+    for s in steps:
+        if s["id"] == st["id"]:
+            break
+        givens[s["id"]] = s["result"]
+    step = {k: v for k, v in st.items() if k != "after"}
+    step["inputs"] = [("given:" + r[5:]) if r.startswith("step:") else r for r in st["inputs"]]
+    step["id"] = "s1"
+    # a file name: the key's punctuation is dropped, and a digest of the key keeps two keys apart
+    name = re.sub(r"[^A-Za-z0-9_.-]+", "-", atom).strip("-") + "-" + hashlib.sha1(atom.encode()).hexdigest()[:6]
+    return {"id": f"anchor-{name}", "family": f"step:{atom}",
+            "numbers": f"written (the work of {q['id']} before step {st['id']})",
+            # the inputs the method chooses, which the checker accepts: not on the page
+            "params": {"inputs": step["inputs"]}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}
 
 
 # Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,

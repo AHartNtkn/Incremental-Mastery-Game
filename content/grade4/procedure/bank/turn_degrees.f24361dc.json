@@ -32,7 +32,8 @@
       360,
       4
      ],
-     "reason": "1/4 of a full turn: the 360 degrees cut into 4 equal parts, so one part times 4 makes 360"
+     "reason": "1/4 of a full turn: the 360 degrees cut into 4 equal parts, so one part times 4 makes 360",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -45,7 +46,10 @@
       6,
       3
      ],
-     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s4",
@@ -61,7 +65,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -74,7 +81,10 @@
      "reason": "3 hundreds left and 6 tens make 36 tens",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +100,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -103,7 +116,10 @@
      "reason": "how many 4s fit in 36 tens? 9, so 9 in the tens of the quotient",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s8",
@@ -113,7 +129,10 @@
       "step:s2#2"
      ],
      "result": 36,
-     "reason": "9 × 4 = 36 tens used"
+     "reason": "9 × 4 = 36 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s9",
@@ -123,7 +142,10 @@
       "step:s8"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 36 − 36: nothing is left"
+     "reason": "take the tens used from the tens there are: 36 − 36: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s10",
@@ -133,7 +155,10 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "nothing left over, so the ones are just the 0 ones"
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s11",
@@ -143,7 +168,10 @@
       "step:s2#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient"
+     "reason": "so 0 in the ones of the quotient",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -153,7 +181,10 @@
       "step:s11"
      ],
      "result": 90,
-     "reason": "read the quotient: the groups from each place off the chart: 90"
+     "reason": "read the quotient: the groups from each place off the chart: 90",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     }
    ]
   }

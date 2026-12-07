@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-mul.fact-common_scale-p1-p3-e06197",
+ "family": "step:aux:mul.fact:common_scale:p1,p3",
+ "numbers": "written (the work of frac_compare_model.2a2408cb before step s6)",
+ "params": {
+  "inputs": [
+   "given:s1",
+   "given:s3"
+  ]
+ },
+ "givens": {
+  "models": [
+   [
+    6,
+    1
+   ],
+   [
+    8,
+    3
+   ]
+  ],
+  "s1": 6,
+  "s2": 1,
+  "s3": 8,
+  "s4": 3,
+  "s5": "use the product of the denominators"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s1",
+      "given:s3"
+     ],
+     "result": 48,
+     "reason": "multiply the first denominator by the second denominator: 6 × 8",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:common_scale:p1,p3"
+}

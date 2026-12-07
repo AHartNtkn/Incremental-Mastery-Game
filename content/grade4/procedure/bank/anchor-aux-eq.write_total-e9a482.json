@@ -1,0 +1,57 @@
+{
+ "id": "anchor-aux-eq.write_total-e9a482",
+ "family": "step:aux:eq.write_total",
+ "numbers": "written (the work of equation_product.5a08293e before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:s1#2",
+   "given:letter"
+  ]
+ },
+ "givens": {
+  "k": 3,
+  "each": 12,
+  "letter": "n",
+  "story": [
+   {
+    "text": "Tim has 3 packs of markers, and each pack has 12 markers. Write an equation with the letter n for the number of markers Tim has.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       12
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   3,
+   12
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_total",
+     "inputs": [
+      "given:s1#1",
+      "given:s1#2",
+      "given:letter"
+     ],
+     "result": "3 × 12 = n",
+     "reason": "equal groups: the total is the product, so write 3 × 12 = n",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:eq.write_total"
+}

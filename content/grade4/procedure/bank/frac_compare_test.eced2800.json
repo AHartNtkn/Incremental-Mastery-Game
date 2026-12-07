@@ -51,7 +51,10 @@
       "given:c_n"
      ],
      "result": 6,
-     "reason": "1 × 6 is 6"
+     "reason": "1 × 6 is 6",
+     "aux": {
+      "key": "common_scale:p2,quotient"
+     }
     },
     {
      "id": "s4",
@@ -63,7 +66,10 @@
       "given:a_d"
      ],
      "result": "<",
-     "reason": "both in twelfths: compare how many, 5 and 6"
+     "reason": "both in twelfths: compare how many, 5 and 6",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s5",
@@ -73,7 +79,8 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says <; the fractions say <"
+     "reason": "the statement says <; the fractions say <",
+     "aux": {}
     }
    ]
   },
@@ -100,7 +107,10 @@
       0,
       1
      ],
-     "reason": "write one number, 10, in the place-value chart, one digit per place"
+     "reason": "write one number, 10, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s3",
@@ -109,7 +119,10 @@
       "step:s2"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s4",
@@ -130,7 +143,10 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s6",
@@ -140,7 +156,10 @@
       "step:s5"
      ],
      "result": "=",
-     "reason": "2 places and 2 places"
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s7",
@@ -155,7 +174,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s8",
@@ -168,7 +190,10 @@
      "reason": "compare the tens: 1 and 1",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -183,7 +208,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s10",
@@ -196,7 +224,10 @@
      "reason": "compare the ones: 0 and 2",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -215,7 +246,10 @@
       "given:c_d"
      ],
      "result": "=",
-     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s13",
@@ -225,7 +259,10 @@
       "step:s12"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s14",
@@ -235,7 +272,8 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says <; the fractions say <"
+     "reason": "the statement says <; the fractions say <",
+     "aux": {}
     }
    ]
   }

@@ -49,7 +49,8 @@
       16,
       17
      ],
-     "reason": "16 and 17 are put together: the total is their sum"
+     "reason": "16 and 17 are put together: the total is their sum",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -61,7 +62,10 @@
       6,
       1
      ],
-     "reason": "write the first box, 16, in the place-value chart, one digit per place"
+     "reason": "write the first box, 16, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -73,7 +77,10 @@
       7,
       1
      ],
-     "reason": "write the second box, 17, in the place-value chart, one digit per place"
+     "reason": "write the second box, 17, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -83,7 +90,10 @@
       "step:s3#0"
      ],
      "result": 13,
-     "reason": "add the ones digits: 6 + 7"
+     "reason": "add the ones digits: 6 + 7",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -98,7 +108,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -110,7 +123,10 @@
      "reason": "keep the 3 in the ones",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -119,7 +135,10 @@
       "step:s4"
      ],
      "result": 1,
-     "reason": "the 1 ten of 13 goes to the tens as 1"
+     "reason": "the 1 ten of 13 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -129,7 +148,10 @@
       "step:s3#1"
      ],
      "result": 2,
-     "reason": "add the tens digits: 1 + 1"
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -139,7 +161,10 @@
       "step:s7"
      ],
      "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1"
+     "reason": "and the 1 carried into the tens: 2 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s10",
@@ -154,7 +179,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -167,7 +195,8 @@
      "reason": "read the sum off the chart: 33",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s12",
@@ -182,7 +211,8 @@
       33,
       4
      ],
-     "reason": "33 in groups of 4: 4 times the number of groups makes 33, so that number is the missing factor"
+     "reason": "33 in groups of 4: 4 times the number of groups makes 33, so that number is the missing factor",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -192,7 +222,10 @@
       "step:s12#2"
      ],
      "result": 8,
-     "reason": "how many 4s fit in 33? 8"
+     "reason": "how many 4s fit in 33? 8",
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s14",
@@ -202,7 +235,10 @@
       "step:s12#2"
      ],
      "result": 32,
-     "reason": "8 groups of 4 use up 32"
+     "reason": "8 groups of 4 use up 32",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s15",
@@ -214,7 +250,10 @@
       3,
       3
      ],
-     "reason": "write what there is, 33, in the place-value chart, one digit per place"
+     "reason": "write what there is, 33, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s16",
@@ -226,7 +265,10 @@
       2,
       3
      ],
-     "reason": "write what is used, 32, in the place-value chart, one digit per place"
+     "reason": "write what is used, 32, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s17",
@@ -242,7 +284,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s18",
@@ -255,7 +300,10 @@
      "reason": "subtract the ones digits: 3 − 2",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -271,7 +319,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -284,7 +335,10 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -300,7 +354,8 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "what the question says about every item",
+     "aux": {}
     },
     {
      "id": "s22",
@@ -312,7 +367,8 @@
      "reason": "write the answer",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

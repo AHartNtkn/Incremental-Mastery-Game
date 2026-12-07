@@ -47,7 +47,10 @@
       "round up",
       "round down"
      ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": {
+      "key": "round_digit:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -59,7 +62,10 @@
      "reason": "one more in the hundreds: 8 becomes 9",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "round_digit:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -68,7 +74,10 @@
       "step:s1#0"
      ],
      "result": 0,
-     "reason": "0 in the ones"
+     "reason": "0 in the ones",
+     "aux": {
+      "key": "round_digit:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -77,7 +86,10 @@
       "step:s1#1"
      ],
      "result": 0,
-     "reason": "0 in the tens"
+     "reason": "0 in the tens",
+     "aux": {
+      "key": "round_digit:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -86,7 +98,10 @@
       "step:s1#3"
      ],
      "result": 4,
-     "reason": "the thousands stay 4"
+     "reason": "the thousands stay 4",
+     "aux": {
+      "key": "round_digit:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -98,7 +113,10 @@
       "step:s5"
      ],
      "result": 4900,
-     "reason": "read the rounded number off the chart: 4900"
+     "reason": "read the rounded number off the chart: 4900",
+     "aux": {
+      "key": "round_digit:row"
+     }
     },
     {
      "id": "s9",
@@ -108,7 +126,8 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 4,900; the statement says 4,900"
+     "reason": "it rounds to 4,900; the statement says 4,900",
+     "aux": {}
     }
    ]
   },
@@ -147,6 +166,9 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
+     "aux": {
+      "key": "round_half:p0[]"
+     },
      "after": [
       "step:s2"
      ]
@@ -159,6 +181,9 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
+     "aux": {
+      "key": "round_half:p0[]"
+     },
      "after": [
       "step:s2"
      ]
@@ -171,6 +196,9 @@
      ],
      "result": 8,
      "reason": "the multiple below: the hundreds stay 8",
+     "aux": {
+      "key": "round_half:p0[]"
+     },
      "after": [
       "step:s2"
      ]
@@ -183,6 +211,9 @@
      ],
      "result": 4,
      "reason": "the multiple below: the thousands stay 4",
+     "aux": {
+      "key": "round_half:p0[]"
+     },
      "after": [
       "step:s2"
      ]
@@ -197,7 +228,10 @@
       "step:s3"
      ],
      "result": 4800,
-     "reason": "read the multiple below off the chart: 4800"
+     "reason": "read the multiple below off the chart: 4800",
+     "aux": {
+      "key": "round_half:row"
+     }
     },
     {
      "id": "s8",
@@ -216,7 +250,10 @@
       "step:s8"
      ],
      "result": 4850,
-     "reason": "no two of them share a place: write each digit in its place, 4,850"
+     "reason": "no two of them share a place: write each digit in its place, 4,850",
+     "aux": {
+      "key": "round_half:as_number,pv.half_unit"
+     }
     },
     {
      "id": "s10",
@@ -225,7 +262,10 @@
       "step:s1"
      ],
      "result": 4,
-     "reason": "count the places of the number: 4"
+     "reason": "count the places of the number: 4",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s11",
@@ -239,7 +279,10 @@
       8,
       4
      ],
-     "reason": "write the halfway number, 4,850, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 4,850, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s12",
@@ -248,7 +291,10 @@
       "step:s11"
      ],
      "result": 4,
-     "reason": "count the places of the halfway number: 4"
+     "reason": "count the places of the halfway number: 4",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s13",
@@ -258,7 +304,10 @@
       "step:s12"
      ],
      "result": "=",
-     "reason": "4 places and 4 places"
+     "reason": "4 places and 4 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s14",
@@ -273,7 +322,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s15",
@@ -286,7 +338,10 @@
      "reason": "compare the thousands: 4 and 4",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -301,7 +356,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s17",
@@ -314,7 +372,10 @@
      "reason": "compare the hundreds: 8 and 8",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s18",
@@ -329,7 +390,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s19",
@@ -342,7 +406,10 @@
      "reason": "compare the tens: 5 and 5",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -357,7 +424,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s21",
@@ -370,7 +440,10 @@
      "reason": "compare the ones: 1 and 0",
      "after": [
       "step:s20"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s22",
@@ -385,7 +458,10 @@
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number"
+     "feature": "the number is at or past the halfway number",
+     "aux": {
+      "key": "round_half:compare"
+     }
     },
     {
      "id": "s23",
@@ -411,7 +487,10 @@
       "step:s23#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s25",
@@ -421,7 +500,10 @@
       "step:s23#1"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s26",
@@ -431,7 +513,10 @@
       "step:s23#2"
      ],
      "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
+     "reason": "add the hundreds digits: 8 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s27",
@@ -446,7 +531,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s28",
@@ -458,7 +546,10 @@
      "reason": "nothing else in the thousands: bring the 4 down",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s29",
@@ -470,7 +561,10 @@
       "step:s24"
      ],
      "result": 4900,
-     "reason": "read the sum off the chart: 4900"
+     "reason": "read the sum off the chart: 4900",
+     "aux": {
+      "key": "round_half:column_add_many"
+     }
     },
     {
      "id": "s30",
@@ -480,7 +574,8 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 4,900; the statement says 4,900"
+     "reason": "it rounds to 4,900; the statement says 4,900",
+     "aux": {}
     }
    ]
   }

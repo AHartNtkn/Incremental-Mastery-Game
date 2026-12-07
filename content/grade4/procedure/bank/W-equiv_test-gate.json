@@ -76,7 +76,10 @@
       "step:s4#1"
      ],
      "result": 4,
-     "reason": "1 × 4 is 4"
+     "reason": "1 × 4 is 4",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -85,7 +88,10 @@
       "step:s5"
      ],
      "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s7",
@@ -95,7 +101,10 @@
       "given:a_d"
      ],
      "result": 16,
-     "reason": "the ones digit of the second numerator times the ones digit of the first denominator: 4 × 4 = 16"
+     "reason": "the ones digit of the second numerator times the ones digit of the first denominator: 4 × 4 = 16",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s8",
@@ -107,7 +116,10 @@
       0,
       4
      ],
-     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s9",
@@ -119,7 +131,10 @@
       6,
       1
      ],
-     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s10",
@@ -129,7 +144,10 @@
       "step:s8#0"
      ],
      "result": 6,
-     "reason": "6 and a 0 in the ones: bring the 6 down"
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -139,7 +157,10 @@
       "step:s9#1"
      ],
      "result": 5,
-     "reason": "add the tens digits: 4 + 1"
+     "reason": "add the tens digits: 4 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -154,7 +175,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -167,7 +191,10 @@
      "reason": "read the sum off the chart: 56",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s14",
@@ -179,7 +206,10 @@
       "step:s2"
      ],
      "result": ">",
-     "reason": "both in fortieths: compare how many, 70 and 56"
+     "reason": "both in fortieths: compare how many, 70 and 56",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s15",
@@ -188,7 +218,8 @@
       "step:s14"
      ],
      "result": false,
-     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
+     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not",
+     "aux": {}
     }
    ]
   },
@@ -234,7 +265,10 @@
       "step:s2"
      ],
      "result": 14,
-     "reason": "multiply the numerator by the scale: 7 × 2"
+     "reason": "multiply the numerator by the scale: 7 × 2",
+     "aux": {
+      "key": "frac_compare:p0,quotient"
+     }
     },
     {
      "id": "s4",
@@ -244,7 +278,10 @@
       "step:s2"
      ],
      "result": 8,
-     "reason": "multiply the denominator by the scale: 4 × 2"
+     "reason": "multiply the denominator by the scale: 4 × 2",
+     "aux": {
+      "key": "frac_compare:p1,quotient"
+     }
     },
     {
      "id": "s5",
@@ -256,7 +293,10 @@
       "given:c_d"
      ],
      "result": ">",
-     "reason": "the same number of parts: eighths are larger than tenths, so 14/8 is greater than 14/10"
+     "reason": "the same number of parts: eighths are larger than tenths, so 14/8 is greater than 14/10",
+     "aux": {
+      "key": "frac_compare:multiply,p2,p3"
+     }
     },
     {
      "id": "s6",
@@ -265,7 +305,8 @@
       "step:s5"
      ],
      "result": false,
-     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
+     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not",
+     "aux": {}
     }
    ]
   }

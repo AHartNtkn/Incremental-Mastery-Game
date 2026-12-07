@@ -1,0 +1,54 @@
+{
+ "id": "anchor-aux-pv.place_ratio-207409",
+ "family": "step:aux:pv.place_ratio",
+ "numbers": "written (the work of digit_ratio.b6577297 before step s7)",
+ "params": {
+  "inputs": [
+   "given:s6",
+   "given:s3"
+  ]
+ },
+ "givens": {
+  "a": 48624,
+  "b": 56273,
+  "digit": 6,
+  "s1": [
+   4,
+   2,
+   6,
+   8,
+   4
+  ],
+  "s2": 2,
+  "s3": 600,
+  "s4": [
+   3,
+   7,
+   2,
+   6,
+   5
+  ],
+  "s5": 3,
+  "s6": 6000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:s6",
+      "given:s3"
+     ],
+     "result": 10,
+     "reason": "6,000 is 10 times 600: each place is ten times the one to its right",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.place_ratio"
+}

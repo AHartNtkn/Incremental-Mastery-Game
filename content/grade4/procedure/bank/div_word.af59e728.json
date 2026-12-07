@@ -35,7 +35,8 @@
       5172,
       4
      ],
-     "reason": "5,172 shared equally among 4: one share times 4 makes 5,172, so the share is the missing factor"
+     "reason": "5,172 shared equally among 4: one share times 4 makes 5,172, so the share is the missing factor",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -49,7 +50,10 @@
       1,
       5
      ],
-     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place"
+     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0"
+     }
     },
     {
      "id": "s3",
@@ -65,7 +69,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s4",
@@ -78,7 +85,10 @@
      "reason": "how many 4s fit in 5 thousands? 1, so 1 in the thousands of the quotient",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -88,7 +98,10 @@
       "step:s4"
      ],
      "result": 4,
-     "reason": "1 × 4 is 4 thousands used"
+     "reason": "1 × 4 is 4 thousands used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s6",
@@ -98,7 +111,10 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "take the thousands used from the thousands there are: 5 − 4"
+     "reason": "take the thousands used from the thousands there are: 5 − 4",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s7",
@@ -108,7 +124,10 @@
       "step:s2#2"
      ],
      "result": 11,
-     "reason": "1 thousand left and 1 hundred make 11 hundreds"
+     "reason": "1 thousand left and 1 hundred make 11 hundreds",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s8",
@@ -124,7 +143,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s9",
@@ -137,7 +159,10 @@
      "reason": "how many 4s fit in 11 hundreds? 2, so 2 in the hundreds of the quotient",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -147,7 +172,10 @@
       "step:s1#2"
      ],
      "result": 8,
-     "reason": "2 × 4 = 8 hundreds used"
+     "reason": "2 × 4 = 8 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s11",
@@ -157,7 +185,10 @@
       "step:s10"
      ],
      "result": 3,
-     "reason": "take the hundreds used from the hundreds there are: 11 − 8"
+     "reason": "take the hundreds used from the hundreds there are: 11 − 8",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s12",
@@ -167,7 +198,10 @@
       "step:s2#1"
      ],
      "result": 37,
-     "reason": "3 hundreds left and 7 tens make 37 tens"
+     "reason": "3 hundreds left and 7 tens make 37 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s13",
@@ -183,7 +217,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s14",
@@ -196,7 +233,10 @@
      "reason": "how many 4s fit in 37 tens? 9, so 9 in the tens of the quotient",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -206,7 +246,10 @@
       "step:s1#2"
      ],
      "result": 36,
-     "reason": "9 × 4 = 36 tens used"
+     "reason": "9 × 4 = 36 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s16",
@@ -218,7 +261,10 @@
       6,
       3
      ],
-     "reason": "write the tens used, 36, in the place-value chart, one digit per place"
+     "reason": "write the tens used, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s17",
@@ -234,7 +280,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s18",
@@ -247,7 +296,10 @@
      "reason": "subtract the tens digits: 7 − 6",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s19",
@@ -263,7 +315,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s20",
@@ -276,7 +331,10 @@
      "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s21",
@@ -286,7 +344,10 @@
       "step:s2#0"
      ],
      "result": 12,
-     "reason": "1 ten left and 2 ones make 12 ones"
+     "reason": "1 ten left and 2 ones make 12 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s22",
@@ -302,7 +363,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s23",
@@ -315,7 +379,10 @@
      "reason": "how many 4s fit in 12 ones? 3, so 3 in the ones of the quotient",
      "after": [
       "step:s22"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s24",
@@ -325,7 +392,10 @@
       "step:s1#2"
      ],
      "result": 12,
-     "reason": "3 × 4 = 12 ones used"
+     "reason": "3 × 4 = 12 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s25",
@@ -335,7 +405,10 @@
       "step:s24"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 12 − 12: nothing is left"
+     "reason": "take the ones used from the ones there are: 12 − 12: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s26",
@@ -347,7 +420,10 @@
       "step:s23"
      ],
      "result": 1293,
-     "reason": "read the quotient: the groups from each place off the chart: 1293"
+     "reason": "read the quotient: the groups from each place off the chart: 1293",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     }
    ]
   }

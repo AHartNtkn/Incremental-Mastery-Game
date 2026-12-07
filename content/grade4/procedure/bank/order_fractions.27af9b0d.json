@@ -35,7 +35,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s2",
@@ -48,7 +51,10 @@
      "reason": "multiply the first denominator by the second denominator: 8 × 3",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s3",
@@ -58,7 +64,10 @@
       "given:f1#1"
      ],
      "result": 9,
-     "reason": "multiply the first numerator by the second denominator: 3 × 3"
+     "reason": "multiply the first numerator by the second denominator: 3 × 3",
+     "aux": {
+      "key": "common_scale:p0,p3"
+     }
     },
     {
      "id": "s4",
@@ -68,7 +77,10 @@
       "given:f2#1"
      ],
      "result": 16,
-     "reason": "multiply the second numerator by the first denominator: 2 × 8"
+     "reason": "multiply the second numerator by the first denominator: 2 × 8",
+     "aux": {
+      "key": "common_scale:p1,p2"
+     }
     },
     {
      "id": "s5",
@@ -80,7 +92,10 @@
       "step:s2"
      ],
      "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
+     "reason": "both in twenty-fourths: compare how many, 9 and 16",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s6",
@@ -95,7 +110,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -109,7 +127,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -126,7 +147,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s9",
@@ -139,7 +163,10 @@
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s10",
@@ -149,7 +176,10 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "multiply the numerator by the scale: 2 × 2"
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "aux": {
+      "key": "common_scale:p2,quotient"
+     }
     },
     {
      "id": "s11",
@@ -161,7 +191,10 @@
       "given:f3#1"
      ],
      "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4"
+     "reason": "both in sixths: compare how many, 5 and 4",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s12",
@@ -176,7 +209,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -191,7 +227,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s14",
@@ -242,7 +281,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s2",
@@ -255,7 +297,10 @@
      "reason": "multiply the first denominator by the second denominator: 8 × 3",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s3",
@@ -265,7 +310,10 @@
       "given:f1#1"
      ],
      "result": 9,
-     "reason": "multiply the first numerator by the second denominator: 3 × 3"
+     "reason": "multiply the first numerator by the second denominator: 3 × 3",
+     "aux": {
+      "key": "common_scale:p0,p3"
+     }
     },
     {
      "id": "s4",
@@ -275,7 +323,10 @@
       "given:f2#1"
      ],
      "result": 16,
-     "reason": "multiply the second numerator by the first denominator: 2 × 8"
+     "reason": "multiply the second numerator by the first denominator: 2 × 8",
+     "aux": {
+      "key": "common_scale:p1,p2"
+     }
     },
     {
      "id": "s5",
@@ -287,7 +338,10 @@
       "step:s2"
      ],
      "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
+     "reason": "both in twenty-fourths: compare how many, 9 and 16",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s6",
@@ -302,7 +356,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -316,7 +373,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -333,7 +393,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s9",
@@ -346,7 +409,10 @@
      "reason": "multiply the numerator by the other numerator: 5 × 2",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s10",
@@ -356,7 +422,10 @@
       "given:f1#0"
      ],
      "result": 12,
-     "reason": "multiply the denominator by the other numerator: 6 × 2"
+     "reason": "multiply the denominator by the other numerator: 6 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s11",
@@ -366,7 +435,10 @@
       "given:f3#0"
      ],
      "result": 15,
-     "reason": "multiply the denominator by the other numerator: 3 × 5"
+     "reason": "multiply the denominator by the other numerator: 3 × 5",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s12",
@@ -378,7 +450,10 @@
       "step:s11"
      ],
      "result": ">",
-     "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15"
+     "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s13",
@@ -393,7 +468,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s14",
@@ -408,7 +486,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s15",
@@ -459,7 +540,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s2",
@@ -472,7 +556,10 @@
      "reason": "multiply the first denominator by the second denominator: 8 × 3",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s3",
@@ -482,7 +569,10 @@
       "given:f1#1"
      ],
      "result": 9,
-     "reason": "multiply the first numerator by the second denominator: 3 × 3"
+     "reason": "multiply the first numerator by the second denominator: 3 × 3",
+     "aux": {
+      "key": "common_scale:p0,p3"
+     }
     },
     {
      "id": "s4",
@@ -492,7 +582,10 @@
       "given:f2#1"
      ],
      "result": 16,
-     "reason": "multiply the second numerator by the first denominator: 2 × 8"
+     "reason": "multiply the second numerator by the first denominator: 2 × 8",
+     "aux": {
+      "key": "common_scale:p1,p2"
+     }
     },
     {
      "id": "s5",
@@ -504,7 +597,10 @@
       "step:s2"
      ],
      "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 9 and 16"
+     "reason": "both in twenty-fourths: compare how many, 9 and 16",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s6",
@@ -519,7 +615,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -533,7 +632,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -543,7 +645,10 @@
       "given:f3#0"
      ],
      "result": 1,
-     "reason": "take the first fraction's parts from the parts in a whole: 6 − 5"
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 5",
+     "aux": {
+      "key": "frac_compare:p0,p1"
+     }
     },
     {
      "id": "s9",
@@ -553,7 +658,10 @@
       "given:f1#0"
      ],
      "result": 1,
-     "reason": "take the second fraction's parts from the parts in a whole: 3 − 2"
+     "reason": "take the second fraction's parts from the parts in a whole: 3 − 2",
+     "aux": {
+      "key": "frac_compare:p2,p3"
+     }
     },
     {
      "id": "s10",
@@ -565,7 +673,10 @@
       "given:f1#1"
      ],
      "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
+     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller",
+     "aux": {
+      "key": "frac_compare:missing_part_fact,p1,p3"
+     }
     },
     {
      "id": "s11",
@@ -574,7 +685,10 @@
       "step:s10"
      ],
      "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+     "reason": "the larger the piece missing from the whole, the smaller the fraction",
+     "aux": {
+      "key": "frac_compare:frac.via_numerators"
+     }
     },
     {
      "id": "s12",
@@ -589,7 +703,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -604,7 +721,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s14",
@@ -655,7 +775,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s2",
@@ -668,7 +791,10 @@
      "reason": "multiply the numerator by the other numerator: 3 × 2",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s3",
@@ -678,7 +804,10 @@
       "given:f1#0"
      ],
      "result": 16,
-     "reason": "multiply the denominator by the other numerator: 8 × 2"
+     "reason": "multiply the denominator by the other numerator: 8 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s4",
@@ -688,7 +817,10 @@
       "given:f2#0"
      ],
      "result": 9,
-     "reason": "multiply the denominator by the other numerator: 3 × 3"
+     "reason": "multiply the denominator by the other numerator: 3 × 3",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s5",
@@ -700,7 +832,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
+     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s6",
@@ -715,7 +850,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -729,7 +867,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -746,7 +887,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s9",
@@ -759,7 +903,10 @@
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s10",
@@ -769,7 +916,10 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "multiply the numerator by the scale: 2 × 2"
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "aux": {
+      "key": "common_scale:p2,quotient"
+     }
     },
     {
      "id": "s11",
@@ -781,7 +931,10 @@
       "given:f3#1"
      ],
      "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4"
+     "reason": "both in sixths: compare how many, 5 and 4",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s12",
@@ -796,7 +949,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -811,7 +967,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s14",
@@ -862,7 +1021,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s2",
@@ -875,7 +1037,10 @@
      "reason": "multiply the numerator by the other numerator: 3 × 2",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s3",
@@ -885,7 +1050,10 @@
       "given:f1#0"
      ],
      "result": 16,
-     "reason": "multiply the denominator by the other numerator: 8 × 2"
+     "reason": "multiply the denominator by the other numerator: 8 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s4",
@@ -895,7 +1063,10 @@
       "given:f2#0"
      ],
      "result": 9,
-     "reason": "multiply the denominator by the other numerator: 3 × 3"
+     "reason": "multiply the denominator by the other numerator: 3 × 3",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s5",
@@ -907,7 +1078,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
+     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s6",
@@ -922,7 +1096,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -936,7 +1113,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -953,7 +1133,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s9",
@@ -966,7 +1149,10 @@
      "reason": "multiply the numerator by the other numerator: 5 × 2",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s10",
@@ -976,7 +1162,10 @@
       "given:f1#0"
      ],
      "result": 12,
-     "reason": "multiply the denominator by the other numerator: 6 × 2"
+     "reason": "multiply the denominator by the other numerator: 6 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s11",
@@ -986,7 +1175,10 @@
       "given:f3#0"
      ],
      "result": 15,
-     "reason": "multiply the denominator by the other numerator: 3 × 5"
+     "reason": "multiply the denominator by the other numerator: 3 × 5",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s12",
@@ -998,7 +1190,10 @@
       "step:s11"
      ],
      "result": ">",
-     "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15"
+     "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s13",
@@ -1013,7 +1208,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s14",
@@ -1028,7 +1226,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s15",
@@ -1079,7 +1280,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s2",
@@ -1092,7 +1296,10 @@
      "reason": "multiply the numerator by the other numerator: 3 × 2",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s3",
@@ -1102,7 +1309,10 @@
       "given:f1#0"
      ],
      "result": 16,
-     "reason": "multiply the denominator by the other numerator: 8 × 2"
+     "reason": "multiply the denominator by the other numerator: 8 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s4",
@@ -1112,7 +1322,10 @@
       "given:f2#0"
      ],
      "result": 9,
-     "reason": "multiply the denominator by the other numerator: 3 × 3"
+     "reason": "multiply the denominator by the other numerator: 3 × 3",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s5",
@@ -1124,7 +1337,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9"
+     "reason": "the same number of parts: sixteenths are smaller than ninths, so 6/16 is less than 6/9",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s6",
@@ -1139,7 +1355,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -1153,7 +1372,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -1163,7 +1385,10 @@
       "given:f3#0"
      ],
      "result": 1,
-     "reason": "take the first fraction's parts from the parts in a whole: 6 − 5"
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 5",
+     "aux": {
+      "key": "frac_compare:p0,p1"
+     }
     },
     {
      "id": "s9",
@@ -1173,7 +1398,10 @@
       "given:f1#0"
      ],
      "result": 1,
-     "reason": "take the second fraction's parts from the parts in a whole: 3 − 2"
+     "reason": "take the second fraction's parts from the parts in a whole: 3 − 2",
+     "aux": {
+      "key": "frac_compare:p2,p3"
+     }
     },
     {
      "id": "s10",
@@ -1185,7 +1413,10 @@
       "given:f1#1"
      ],
      "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
+     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller",
+     "aux": {
+      "key": "frac_compare:missing_part_fact,p1,p3"
+     }
     },
     {
      "id": "s11",
@@ -1194,7 +1425,10 @@
       "step:s10"
      ],
      "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+     "reason": "the larger the piece missing from the whole, the smaller the fraction",
+     "aux": {
+      "key": "frac_compare:frac.via_numerators"
+     }
     },
     {
      "id": "s12",
@@ -1209,7 +1443,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -1224,7 +1461,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s14",
@@ -1267,7 +1507,10 @@
       "given:f2#0"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s2",
@@ -1277,7 +1520,10 @@
       "given:f2#1"
      ],
      "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
+     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s3",
@@ -1286,7 +1532,10 @@
       "given:f1#0"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s4",
@@ -1296,7 +1545,10 @@
       "given:f1#1"
      ],
      "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
+     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s5",
@@ -1306,7 +1558,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s6",
@@ -1321,7 +1576,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -1335,7 +1593,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -1352,7 +1613,10 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s9",
@@ -1365,7 +1629,10 @@
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "common_scale:p1,p3"
+     }
     },
     {
      "id": "s10",
@@ -1375,7 +1642,10 @@
       "step:s9"
      ],
      "result": 4,
-     "reason": "multiply the numerator by the scale: 2 × 2"
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "aux": {
+      "key": "common_scale:p2,quotient"
+     }
     },
     {
      "id": "s11",
@@ -1387,7 +1657,10 @@
       "given:f3#1"
      ],
      "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4"
+     "reason": "both in sixths: compare how many, 5 and 4",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s12",
@@ -1402,7 +1675,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -1417,7 +1693,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s14",
@@ -1460,7 +1739,10 @@
       "given:f2#0"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s2",
@@ -1470,7 +1752,10 @@
       "given:f2#1"
      ],
      "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
+     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s3",
@@ -1479,7 +1764,10 @@
       "given:f1#0"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s4",
@@ -1489,7 +1777,10 @@
       "given:f1#1"
      ],
      "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
+     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s5",
@@ -1499,7 +1790,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s6",
@@ -1514,7 +1808,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -1528,7 +1825,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -1545,7 +1845,10 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s9",
@@ -1558,7 +1861,10 @@
      "reason": "multiply the numerator by the other numerator: 5 × 2",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "frac_compare:p0,p2"
+     }
     },
     {
      "id": "s10",
@@ -1568,7 +1874,10 @@
       "given:f1#0"
      ],
      "result": 12,
-     "reason": "multiply the denominator by the other numerator: 6 × 2"
+     "reason": "multiply the denominator by the other numerator: 6 × 2",
+     "aux": {
+      "key": "frac_compare:p1,p2"
+     }
     },
     {
      "id": "s11",
@@ -1578,7 +1887,10 @@
       "given:f3#0"
      ],
      "result": 15,
-     "reason": "multiply the denominator by the other numerator: 3 × 5"
+     "reason": "multiply the denominator by the other numerator: 3 × 5",
+     "aux": {
+      "key": "frac_compare:p0,p3"
+     }
     },
     {
      "id": "s12",
@@ -1590,7 +1902,10 @@
       "step:s11"
      ],
      "result": ">",
-     "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15"
+     "reason": "the same number of parts: twelfths are larger than fifteenths, so 10/12 is greater than 10/15",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
     },
     {
      "id": "s13",
@@ -1605,7 +1920,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s14",
@@ -1620,7 +1938,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s13"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s15",
@@ -1663,7 +1984,10 @@
       "given:f2#0"
      ],
      "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s2",
@@ -1673,7 +1997,10 @@
       "given:f2#1"
      ],
      "result": "<",
-     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half"
+     "reason": "6 against the 8 parts of the whole: the first fraction is less than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s3",
@@ -1682,7 +2009,10 @@
       "given:f1#0"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": {
+      "key": "against_half:p0"
+     }
     },
     {
      "id": "s4",
@@ -1692,7 +2022,10 @@
       "given:f1#1"
      ],
      "result": ">",
-     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
+     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half",
+     "aux": {
+      "key": "against_half:mul.double,p1"
+     }
     },
     {
      "id": "s5",
@@ -1702,7 +2035,10 @@
       "step:s4"
      ],
      "result": "<",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": {
+      "key": "frac_compare:against_half"
+     }
     },
     {
      "id": "s6",
@@ -1717,7 +2053,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s7",
@@ -1731,7 +2070,10 @@
      "reason": "place 3/8 at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s8",
@@ -1741,7 +2083,10 @@
       "given:f3#0"
      ],
      "result": 1,
-     "reason": "take the first fraction's parts from the parts in a whole: 6 − 5"
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 5",
+     "aux": {
+      "key": "frac_compare:p0,p1"
+     }
     },
     {
      "id": "s9",
@@ -1751,7 +2096,10 @@
       "given:f1#0"
      ],
      "result": 1,
-     "reason": "take the second fraction's parts from the parts in a whole: 3 − 2"
+     "reason": "take the second fraction's parts from the parts in a whole: 3 − 2",
+     "aux": {
+      "key": "frac_compare:p2,p3"
+     }
     },
     {
      "id": "s10",
@@ -1763,7 +2111,10 @@
       "given:f1#1"
      ],
      "result": "<",
-     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller"
+     "reason": "each is 1 part short of a whole: sixths are smaller than thirds, so the first piece missing is smaller",
+     "aux": {
+      "key": "frac_compare:missing_part_fact,p1,p3"
+     }
     },
     {
      "id": "s11",
@@ -1772,7 +2123,10 @@
       "step:s10"
      ],
      "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+     "reason": "the larger the piece missing from the whole, the smaller the fraction",
+     "aux": {
+      "key": "frac_compare:frac.via_numerators"
+     }
     },
     {
      "id": "s12",
@@ -1787,7 +2141,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
     },
     {
      "id": "s13",
@@ -1802,7 +2159,10 @@
      "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
     },
     {
      "id": "s14",

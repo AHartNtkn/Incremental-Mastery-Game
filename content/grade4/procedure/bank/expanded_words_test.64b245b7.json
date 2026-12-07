@@ -29,7 +29,8 @@
       "given:units#0"
      ],
      "result": 60000,
-     "reason": "6 of the 10,000s: 6 × 10,000 = 60,000, each digit moved 4 places up"
+     "reason": "6 of the 10,000s: 6 × 10,000 = 60,000, each digit moved 4 places up",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -39,7 +40,8 @@
       "given:units#1"
      ],
      "result": 300,
-     "reason": "3 of the 100s: 3 × 100 = 300, each digit moved 2 places up"
+     "reason": "3 of the 100s: 3 × 100 = 300, each digit moved 2 places up",
+     "aux": {}
     },
     {
      "id": "s3",
@@ -49,7 +51,8 @@
       "given:units#2"
      ],
      "result": 80,
-     "reason": "8 of the 10s: 8 × 10 = 80, each digit moved 1 place up"
+     "reason": "8 of the 10s: 8 × 10 = 80, each digit moved 1 place up",
+     "aux": {}
     },
     {
      "id": "s4",
@@ -59,7 +62,8 @@
       "given:coefs#3"
      ],
      "result": 1,
-     "reason": "1 × 1 is 1"
+     "reason": "1 × 1 is 1",
+     "aux": {}
     },
     {
      "id": "s5",
@@ -71,7 +75,10 @@
       "step:s4"
      ],
      "result": 60381,
-     "reason": "no two of them share a place: write each digit in its place, 60,381"
+     "reason": "no two of them share a place: write each digit in its place, 60,381",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -92,7 +99,8 @@
       "step:s6#0"
      ],
      "result": 60,
-     "reason": "read the thousands: “sixty”"
+     "reason": "read the thousands: “sixty”",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -101,7 +109,8 @@
       "step:s7"
      ],
      "result": 60000,
-     "reason": "60 thousand is 60,000"
+     "reason": "60 thousand is 60,000",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -110,7 +119,8 @@
       "step:s6#1"
      ],
      "result": 381,
-     "reason": "read the rest: “three hundred eighty-one”"
+     "reason": "read the rest: “three hundred eighty-one”",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -120,7 +130,8 @@
       "step:s9"
      ],
      "result": 60381,
-     "reason": "no two of them share a place: write each digit in its place, 60,381"
+     "reason": "no two of them share a place: write each digit in its place, 60,381",
+     "aux": {}
     },
     {
      "id": "s11",
@@ -130,7 +141,8 @@
       "step:s10"
      ],
      "result": true,
-     "reason": "60,381 and 60,381"
+     "reason": "60,381 and 60,381",
+     "aux": {}
     }
    ]
   }

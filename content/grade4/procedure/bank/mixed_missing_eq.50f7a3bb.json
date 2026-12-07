@@ -42,7 +42,8 @@
       3,
       2
      ],
-     "reason": "the equation: 3 2/4 and the unknown make 4 1/4, so the unknown is the missing part"
+     "reason": "the equation: 3 2/4 and the unknown make 4 1/4, so the unknown is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -78,7 +79,10 @@
      "feature": "the first fraction's parts are fewer than the second's",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_sub:p1,p3"
+     }
     },
     {
      "id": "s4",
@@ -90,7 +94,10 @@
      "reason": "one whole fewer: 4 − 1",
      "after": [
       "step:s3"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_sub:p0"
+     }
     },
     {
      "id": "s5",
@@ -112,7 +119,10 @@
       "step:s5#0"
      ],
      "result": 5,
-     "reason": "add the parts and one whole's parts: 1 + 4"
+     "reason": "add the parts and one whole's parts: 1 + 4",
+     "aux": {
+      "key": "mixed_sub:frac.whole_as#0,p1"
+     }
     },
     {
      "id": "s7",
@@ -122,7 +132,10 @@
       "step:s1#3"
      ],
      "result": 0,
-     "reason": "take the wholes known from the wholes: 3 − 3: nothing is left"
+     "reason": "take the wholes known from the wholes: 3 − 3: nothing is left",
+     "aux": {
+      "key": "mixed_sub:p0,p2"
+     }
     },
     {
      "id": "s8",
@@ -132,7 +145,10 @@
       "step:s1#4"
      ],
      "result": 3,
-     "reason": "take the parts known from the parts: 5 − 2"
+     "reason": "take the parts known from the parts: 5 − 2",
+     "aux": {
+      "key": "mixed_sub:add_any,p3"
+     }
     },
     {
      "id": "s9",
@@ -145,7 +161,8 @@
       3,
       4
      ],
-     "reason": "the 3 parts over, of size 1/4, are 3/4"
+     "reason": "the 3 parts over, of size 1/4, are 3/4",
+     "aux": {}
     }
    ]
   },
@@ -166,7 +183,8 @@
       3,
       2
      ],
-     "reason": "the equation: 3 2/4 and the unknown make 4 1/4, so the unknown is the missing part"
+     "reason": "the equation: 3 2/4 and the unknown make 4 1/4, so the unknown is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -208,7 +226,10 @@
       "step:s3#0"
      ],
      "result": 16,
-     "reason": "multiply the wholes by the parts in one whole: 4 × 4"
+     "reason": "multiply the wholes by the parts in one whole: 4 × 4",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s5",
@@ -218,7 +239,10 @@
       "step:s1#2"
      ],
      "result": 17,
-     "reason": "add the parts in the wholes and the extra parts: 16 + 1"
+     "reason": "add the parts in the wholes and the extra parts: 16 + 1",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s6",
@@ -228,7 +252,10 @@
       "step:s3#0"
      ],
      "result": 12,
-     "reason": "multiply the wholes by the parts in one whole: 3 × 4"
+     "reason": "multiply the wholes by the parts in one whole: 3 × 4",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s7",
@@ -238,7 +265,10 @@
       "step:s1#4"
      ],
      "result": 14,
-     "reason": "add the parts in the wholes and the extra parts: 12 + 2"
+     "reason": "add the parts in the wholes and the extra parts: 12 + 2",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s8",
@@ -248,7 +278,8 @@
       "step:s7"
      ],
      "result": 3,
-     "reason": "take the parts known from the parts in all: 17 − 14"
+     "reason": "take the parts known from the parts in all: 17 − 14",
+     "aux": {}
     },
     {
      "id": "s9",
@@ -264,7 +295,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s10",
@@ -280,7 +314,8 @@
      "reason": "the 3 parts over, of size 1/4, are 3/4",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

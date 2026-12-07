@@ -1,0 +1,58 @@
+{
+ "id": "anchor-aux-rel.missing_part-cc7763",
+ "family": "step:aux:rel.missing_part",
+ "numbers": "written (the work of mixed_missing.275729ff before step s1)",
+ "params": {
+  "inputs": [
+   "given:story#0"
+  ]
+ },
+ "givens": {
+  "w1": 2,
+  "n1": 1,
+  "w2": 6,
+  "n2": 3,
+  "d": 4,
+  "story": [
+   {
+    "text": "A trail is 6 3/4 miles long, and a hiker has walked 2 1/4 miles of it. How many miles are left to walk?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       6,
+       3,
+       2,
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      "−",
+      6,
+      3,
+      2,
+      1
+     ],
+     "reason": "6 3/4 miles in all, and 2 1/4 of it walked: what is left is the missing part",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.missing_part"
+}

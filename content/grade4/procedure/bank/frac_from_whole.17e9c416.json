@@ -53,7 +53,10 @@
      "reason": "take the next of the parts taken away from what is left: 8 − 5",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "sub_many:p0,p1"
+     }
     },
     {
      "id": "s4",
@@ -63,7 +66,10 @@
       "given:nums#1"
      ],
      "result": 2,
-     "reason": "take the next of the parts taken away from what is left: 3 − 1"
+     "reason": "take the next of the parts taken away from what is left: 3 − 1",
+     "aux": {
+      "key": "sub_many:p0,p1"
+     }
     },
     {
      "id": "s5",
@@ -76,7 +82,8 @@
       2,
       8
      ],
-     "reason": "2 parts of size 1/8 are left: 2/8"
+     "reason": "2 parts of size 1/8 are left: 2/8",
+     "aux": {}
     }
    ]
   },
@@ -124,7 +131,10 @@
      "reason": "add the first of the parts taken away and the second of the parts taken away: 5 + 1",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -134,7 +144,10 @@
       "step:s3"
      ],
      "result": 2,
-     "reason": "take the known parts together from the whole: 8 − 6"
+     "reason": "take the known parts together from the whole: 8 − 6",
+     "aux": {
+      "key": "missing_part_of:add_many,p0"
+     }
     },
     {
      "id": "s5",
@@ -147,7 +160,8 @@
       2,
       8
      ],
-     "reason": "2 parts of size 1/8 are left: 2/8"
+     "reason": "2 parts of size 1/8 are left: 2/8",
+     "aux": {}
     }
    ]
   }

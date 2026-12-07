@@ -50,7 +50,10 @@
       "step:s2"
      ],
      "result": 10,
-     "reason": "multiply the numerator by the scale: 5 × 2"
+     "reason": "multiply the numerator by the scale: 5 × 2",
+     "aux": {
+      "key": "common_scale:p0,quotient"
+     }
     },
     {
      "id": "s4",
@@ -62,7 +65,10 @@
       "given:c_d"
      ],
      "result": "=",
-     "reason": "both in eighths: compare how many, 10 and 10"
+     "reason": "both in eighths: compare how many, 10 and 10",
+     "aux": {
+      "key": "frac_compare:common_scale"
+     }
     },
     {
      "id": "s5",
@@ -71,7 +77,8 @@
       "step:s4"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": {}
     }
    ]
   },
@@ -117,7 +124,10 @@
       "step:s2"
      ],
      "result": 10,
-     "reason": "multiply the numerator by the scale: 5 × 2"
+     "reason": "multiply the numerator by the scale: 5 × 2",
+     "aux": {
+      "key": "frac_compare:p0,quotient"
+     }
     },
     {
      "id": "s4",
@@ -127,7 +137,10 @@
       "step:s2"
      ],
      "result": 8,
-     "reason": "multiply the denominator by the scale: 4 × 2"
+     "reason": "multiply the denominator by the scale: 4 × 2",
+     "aux": {
+      "key": "frac_compare:p1,quotient"
+     }
     },
     {
      "id": "s5",
@@ -139,7 +152,10 @@
       "given:c_d"
      ],
      "result": "=",
-     "reason": "the same number of parts, and both in eighths: the parts are the same size, so the fractions are equal"
+     "reason": "the same number of parts, and both in eighths: the parts are the same size, so the fractions are equal",
+     "aux": {
+      "key": "frac_compare:multiply,p2,p3"
+     }
     },
     {
      "id": "s6",
@@ -148,7 +164,8 @@
       "step:s5"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": {}
     }
    ]
   }

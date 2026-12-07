@@ -44,7 +44,10 @@
      "reason": "add the first of the parts and the second of the parts: 4 + 3",
      "after": [
       "step:s1"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -60,7 +63,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s4",
@@ -83,7 +89,8 @@
       "given:t_n"
      ],
      "result": true,
-     "reason": "7 parts over and 7 parts over"
+     "reason": "7 parts over and 7 parts over",
+     "aux": {}
     },
     {
      "id": "s6",
@@ -93,7 +100,8 @@
       "step:s5"
      ],
      "result": true,
-     "reason": "equal when both the wholes and the parts over match"
+     "reason": "equal when both the wholes and the parts over match",
+     "aux": {}
     }
    ]
   },
@@ -141,7 +149,10 @@
       "given:nums#0"
      ],
      "result": 12,
-     "reason": "add the next of the parts: 8 + 4"
+     "reason": "add the next of the parts: 8 + 4",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -151,7 +162,10 @@
       "given:nums#1"
      ],
      "result": 15,
-     "reason": "add the next of the parts: 12 + 3"
+     "reason": "add the next of the parts: 12 + 3",
+     "aux": {
+      "key": "add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -161,7 +175,10 @@
       "given:t_n"
      ],
      "result": 15,
-     "reason": "add the parts in the wholes and the extra parts: 8 + 7"
+     "reason": "add the parts in the wholes and the extra parts: 8 + 7",
+     "aux": {
+      "key": "to_improper:p1,whole_as#0"
+     }
     },
     {
      "id": "s6",
@@ -171,7 +188,8 @@
       "step:s5"
      ],
      "result": true,
-     "reason": "15 parts and 15 parts"
+     "reason": "15 parts and 15 parts",
+     "aux": {}
     }
    ]
   }

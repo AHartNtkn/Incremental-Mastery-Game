@@ -33,7 +33,10 @@
       "step:s1"
      ],
      "result": 6,
-     "reason": "count the places of the first number: 6"
+     "reason": "count the places of the first number: 6",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s3",
@@ -58,7 +61,10 @@
       "step:s3"
      ],
      "result": 6,
-     "reason": "count the places of the second number: 6"
+     "reason": "count the places of the second number: 6",
+     "aux": {
+      "key": "compare_big:p1"
+     }
     },
     {
      "id": "s5",
@@ -68,7 +74,10 @@
       "step:s4"
      ],
      "result": "=",
-     "reason": "6 places and 6 places"
+     "reason": "6 places and 6 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +92,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s7",
@@ -96,7 +108,10 @@
      "reason": "compare the hundred-thousands: 4 and 4",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s8",
@@ -111,7 +126,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s9",
@@ -124,7 +142,10 @@
      "reason": "compare the ten-thousands: 8 and 8",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -139,7 +160,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s11",
@@ -152,7 +176,10 @@
      "reason": "compare the thousands: 2 and 2",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s12",
@@ -167,7 +194,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s13",
@@ -180,7 +210,10 @@
      "reason": "compare the hundreds: 9 and 9",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -195,7 +228,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s15",
@@ -208,7 +244,10 @@
      "reason": "compare the tens: 1 and 7",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -223,7 +262,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
     },
     {
      "id": "s17",
@@ -235,7 +277,8 @@
      "reason": "write the answer",
      "after": [
       "step:s16"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

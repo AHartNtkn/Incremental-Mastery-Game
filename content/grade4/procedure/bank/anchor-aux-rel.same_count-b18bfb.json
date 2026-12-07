@@ -1,0 +1,80 @@
+{
+ "id": "anchor-aux-rel.same_count-b18bfb",
+ "family": "step:aux:rel.same_count",
+ "numbers": "written (the work of mul_then_add.eb4008c6 before step s1)",
+ "params": {
+  "inputs": [
+   "given:story#0",
+   "given:story#1",
+   "given:story#2"
+  ]
+ },
+ "givens": {
+  "n": 80,
+  "p1": 3,
+  "p2": 2,
+  "story": [
+   {
+    "text": "A club buys 80 pens at $3 each",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       80,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and 80 notebooks at $2 each.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       80,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many dollars does it spend in all?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       240,
+       160
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.same_count",
+     "inputs": [
+      "given:story#0",
+      "given:story#1",
+      "given:story#2"
+     ],
+     "result": [
+      80,
+      3,
+      2
+     ],
+     "reason": "80 pens and 80 notebooks: 80 groups of one pen and one notebook",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.same_count"
+}

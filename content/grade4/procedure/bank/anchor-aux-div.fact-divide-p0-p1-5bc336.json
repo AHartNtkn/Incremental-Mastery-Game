@@ -1,0 +1,106 @@
+{
+ "id": "anchor-aux-div.fact-divide-p0-p1-5bc336",
+ "family": "step:aux:div.fact:divide:p0,p1",
+ "numbers": "written (the work of W-sum_times-gate before step s8)",
+ "params": {
+  "inputs": [
+   "given:s6",
+   "given:d"
+  ]
+ },
+ "givens": {
+  "nums": [
+   1,
+   2,
+   2
+  ],
+  "d": 5,
+  "days": 4,
+  "story": [
+   {
+    "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 2/5 mile.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       1,
+       2,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many miles does the runner run in 4 days?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       4,
+       5
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       4,
+       1
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       4,
+       2
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       4,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": "already the same",
+  "s2": [
+   "+",
+   1,
+   2,
+   2
+  ],
+  "s3": 3,
+  "s4": 5,
+  "s5": [
+   "×",
+   4,
+   5
+  ],
+  "s6": 20,
+  "s7": "make a whole"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:s6",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "how many 5s fit in 20? 4",
+     "aux": {
+      "key": "divide:p0,p1"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:div.fact:divide:p0,p1"
+}

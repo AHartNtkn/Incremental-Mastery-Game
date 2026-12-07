@@ -1,0 +1,42 @@
+{
+ "id": "anchor-aux-pv.tenths_as_hundredths-cafbe7",
+ "family": "step:aux:pv.tenths_as_hundredths",
+ "numbers": "written (the work of W-dec_compare-gate before step s4)",
+ "params": {
+  "inputs": [
+   "given:s2#0"
+  ]
+ },
+ "givens": {
+  "x": "6.08",
+  "y": "6.8",
+  "s1": [
+   608,
+   100
+  ],
+  "s2": [
+   68,
+   10
+  ],
+  "s3": "scale one fraction"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:s2#0"
+     ],
+     "result": 680,
+     "reason": "each tenth is ten hundredths: 68 tenths = 680 hundredths",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.tenths_as_hundredths"
+}

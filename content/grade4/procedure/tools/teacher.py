@@ -16,6 +16,8 @@ choice a method makes on the way is a decision step with its options and
 the feature that settles it (§7.16 rule 10).
 """
 import re
+import sys
+import functools
 import importlib.util, pathlib
 
 _spec = importlib.util.spec_from_file_location("productions", pathlib.Path(__file__).resolve().parents[1] / "productions.py")
@@ -70,6 +72,59 @@ def _grammar(text):
     return re.sub(r"(?<![\d.,])1 (part|whole|group|ten|one|hundred|thousand|tenth|hundredth) are\b", r"1 \1 is", text)
 
 
+def _refs(v):
+    if isinstance(v, Ref):
+        yield v
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            yield from _refs(x)
+
+
+def taught(fn):
+    """A taught method: every step its run writes records the method (note 151 §4 (a)). The solution writer
+    knows which taught method it is running, so nothing about it is inferred. The step's inputs are placed
+    in the method's layout by `Trace._where`."""
+    @functools.wraps(fn)
+    def run(t, *args, **kw):
+        parent = t.stack[-1] if t.stack else None
+        rid = len(t.runs)
+        # a run started by an operation the caller passed in stands, for the caller, in that parameter's place
+        tag = t.tags[-1][1] if t.tags and t.tags[-1][0] == parent else None
+        t.runs.append({"name": fn.__name__, "code": fn.__code__, "params": args, "parent": parent, "tag": tag})
+
+        def given_op(j, f):
+            """An operation passed to the method (the comparison an insertion makes): what it makes is the
+            parameter's result, whatever operation the caller passed."""
+            def op(*a, **k):
+                t.tags.append((rid, f"p{j}"))
+                try:
+                    return f(*a, **k)
+                finally:
+                    t.tags.pop()
+            return op
+        args = tuple(given_op(j, a) if callable(a) else a for j, a in enumerate(args))
+        outer = sys.getprofile()
+        if parent is None:
+            sys.setprofile(t._returned)
+        t.stack.append(rid)
+        try:
+            out = fn(t, *args, **kw)
+        finally:
+            t.stack.pop()
+            if parent is None:
+                sys.setprofile(outer)
+        if t.stack:      # what the run hands back stands, for the run that called it, in the place of that run's result
+            for r in _refs(out):
+                t.came[(t.stack[-1], r.ref)] = ("run", tag or fn.__name__)
+        if isinstance(out, list):       # a row the method wrote, lowest place first: its cells keep their places
+            for k, c in enumerate(out):
+                if isinstance(c, Ref):
+                    t.place.setdefault(c.ref, k)
+        return out
+    run.taught = True
+    return run
+
+
 class Trace:
     def __init__(self, givens):
         self.givens = givens
@@ -82,6 +137,13 @@ class Trace:
         self.taken = []    # method choices made on the way: (key, option, options, label)
         self.pending = None  # the decision just written, until the step it settles is written
         self.vals = {}       # step id -> the values of its inputs (build.py's free-choice rule reads them; never stored)
+        # where a step's inputs come from (note 151 §4): the taught-method runs, the run each step was made in,
+        # the rule as the writer wrote it, the cell an in-place change stands in, and the place of each cell
+        self.runs, self.stack, self.made, self.raw, self.origin, self.place = [], [], {}, {}, {}, {}
+        self.tags, self.tagged = [], {}     # an operation passed to a method, while it runs; the steps it made
+        # (run, value) -> what handed the value to the run, the last to hand it on: ("run", a method run inside it
+        # or an operation passed to it) or ("part", a helper the run's text calls)
+        self.came = {}
 
     def pick(self, key, options, label):
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""
@@ -97,8 +159,94 @@ class Trace:
     def g(self, name):
         return Ref(f"given:{name}", self.givens[name])
 
-    def step(self, rule, inputs, reason, decision=None, result=None):
+    def _returned(self, frame, event, value):
+        """Where a value came from in a method's layout: the part of the method's own text that handed it to
+        the method, whatever that part did inside, which can turn on the values. A method run inside this
+        one, or an operation passed to it, hands back its results (which stands even where the value is a
+        parameter); a helper its line calls (`sub_any`, `chart`, `fact_or_one`) hands back
+        a value whose place is still a parameter's when it is one. Set while a taught method runs,
+        as a profile hook on returns."""
+        if event != "return" or not self.stack or frame.f_back is None:
+            return
+        run = self.stack[-1]
+        if frame.f_back.f_code is not self.runs[run]["code"]:
+            return
+        q, loc = frame.f_code.co_qualname, frame.f_locals
+        if q == "taught.<locals>.run":
+            return
+        elif q.endswith("given_op.<locals>.op"):
+            kind, name = "run", f"p{loc['j']}"
+        elif frame.f_code.co_name.startswith(("<", "__")) or frame.f_code in _OWN:
+            return
+        else:
+            kind, name = "part", frame.f_code.co_name
+        for r in _refs(value):
+            self.came[(run, r.ref)] = (kind, name)
+
+    def slot(self, new, old):
+        """`new` takes `old`'s place in the method's layout (the last partner found, replaced by the next)."""
+        self.origin[new.ref] = self._cell(old.ref)
+        if self.stack:
+            self.came.pop((self.stack[-1], new.ref), None)
+        return new
+
+    def _cell(self, ref):
+        """The cell a value stands in: an in-place change (a regrouped digit, a running sum, the next number
+        tried) is followed back to the cell it changed."""
+        while ref in self.origin:
+            ref = self.origin[ref]
+        return ref
+
+    def _is_cell(self, ref):
+        """Whether a value is one cell of a chart or of a row a method wrote (one digit of a layout)."""
+        return ref in self.place or any(self._cell(c.ref) == ref for cells in self.charts.values() for c in cells)
+
+    def _where(self, ref):
+        """One input's position in the layout of the innermost method run (note 151 §4 (a)), in this order:
+        what a method run inside it or an operation passed to it handed back; a parameter of the run (the
+        value, or a cell of it, `[]`); what a helper its text calls handed back; what an operation passed to
+        it made; what a method run inside it made; the step its body wrote, by its rule as written."""
+        run = self.stack[-1]
+        cell = self._cell(ref)
+        how, name = self.came.get((run, ref), (None, None))
+        if how == "run":
+            return name
+        for j, p in enumerate(self.runs[run]["params"]):
+            for x in _refs(p):
+                if any(self._cell(c.ref) == cell for c in self.charts.get(x.ref, [])):
+                    return f"p{j}[]"
+                if self._cell(x.ref) == cell or x.ref in self.wholes and self.wholes[x.ref].ref == cell:
+                    return f"p{j}" + ("[]" if isinstance(p, (list, tuple)) and self._is_cell(cell) else "")
+        mark = "[]" if self._is_cell(cell) else ""
+        kind, _, rest = cell.partition(":")
+        sid, _, comp = rest.partition("#")
+        part = f"#{comp}" if comp and not mark else ""      # a part of a result that is not a cell
+        if how == "part":      # whether the helper handed back one cell or a number can turn on the values
+            return name + part
+        if kind != "step":
+            return "given" + part + mark
+        if self.made.get(sid) == run and sid in self.tagged:
+            return self.tagged[sid] + mark
+        r = self.made.get(sid)
+        while r is not None and r != run and self.runs[r]["parent"] != run:
+            r = self.runs[r]["parent"]
+        if r is not None and r != run:
+            return self.runs[r]["tag"] or self.runs[r]["name"]      # one cell or a number, as the values fall
+        return self.raw[sid] + part + mark
+
+    def _key(self, inputs, row=False):
+        """The method and the positions of a step's inputs in its layout (note 151 §4 (a)), as a set: a position
+        repeated (a variable number of inputs) is one position class, and which input of the operation each
+        fills is the operation's own skill (a number times 1 puts the 1 second, whichever digit it is). A row
+        read whole as one number is one position, the row, however its cells were made."""
+        out = sorted({self._where(i.ref) for i in inputs})
+        if row and len(out) > 1:
+            out = ["row"]
+        return self.runs[self.stack[-1]]["name"] + ":" + ",".join(out)
+
+    def step(self, rule, inputs, reason, decision=None, result=None, inplace=False, row=False):
         vals = [i.value for i in inputs]
+        raw = rule
         rule = P.canonical(rule, vals)      # the one step type for these inputs (P §7.3 "Ingredients")
         prod = P.PRODUCTIONS[rule]
         if "in_bounds" in prod and not prod["in_bounds"](vals):
@@ -126,7 +274,17 @@ class Trace:
         if self.pending and not any(r.partition("#")[0] == f"step:{self.pending}" for r in st["inputs"]):
             st["after"] = [f"step:{self.pending}"]
         self.pending = sid if st.get("kind") == "decision" else None
+        # choosing the inputs is a step of its own unless the statement hands them all over (note 151 §1, §4)
+        if not all(i.ref.startswith("given:") and "#" not in i.ref for i in inputs):
+            st["aux"] = {"key": self._key(inputs, row)} if self.stack else {}
         self.vals[sid] = vals
+        self.raw[sid] = raw
+        if self.stack:
+            self.made[sid] = self.stack[-1]
+            if self.tags and self.tags[-1][0] == self.stack[-1]:
+                self.tagged[sid] = self.tags[-1][1]
+        if inplace:
+            self.origin[f"step:{sid}"] = self._cell(inputs[0].ref)
         self.steps.append(st)
         return Ref(f"step:{sid}", result)
 
@@ -239,7 +397,7 @@ def compose(t, digits, what):
     """digits: highest place first. Read the number off the chart."""
     if len(digits) == 1:
         return digits[0]
-    n = t.step("pv.compose", digits, f"read {what} off the chart: {''.join(str(d.value) for d in digits)}")
+    n = t.step("pv.compose", digits, f"read {what} off the chart: {''.join(str(d.value) for d in digits)}", row=True)
     t.charts[n.ref] = list(reversed(digits))   # its digits are already in the chart: later work uses them there
     return n
 
@@ -259,6 +417,7 @@ def term(t, digit, k, reason=None):
     return t.step(TERM[k], [digit], reason or f"{digit.value} {PLACE[k]} is {digit.value * 10 ** k:,}")
 
 
+@taught
 def expanded(t, n, what="the number"):
     """The nonzero terms, highest first, with the decision at each place. Returns [(place, digit, term)]."""
     N = chart(t, n, what)
@@ -302,12 +461,13 @@ def column_add(t, a, b, wa="the first number", wb="the second number"):
 
 
 def _plus(t, x, y, reason):
-    """x + y inside a column: a fact, or a digit added on to a column sum past 19 (LOG item 47)."""
-    if _add_fact(x.value, y.value):
-        return t.step("add.fact", [x, y], reason)
-    return t.step("add.digit_on", [x, y], reason)
+    """y added on to x inside a column or a running sum: a fact, or a digit added on to a larger number
+    (P.canonical; LOG item 47). The sum takes x's place: the column's sum is written where its first digit
+    stands, and adding the next digit or the carry onto it is one move whatever was added before."""
+    return t.step("add.fact", [x, y], reason, inplace=True)
 
 
+@taught
 def column_add_many(t, nums, names):
     """Column addition of two or more numbers stacked once (LOG item 47). nums: numbers (Refs) or charts.
     Returns the sum's chart (lowest place first). Each column's digits are added in turn, then what was
@@ -354,6 +514,7 @@ def column_add_many(t, nums, names):
     return out
 
 
+@taught
 def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=0):
     """Column subtraction with regrouping. Returns the difference's chart (lowest place first, all places kept).
     A column with nothing taken away (no digit or a 0 below) brings its top digit down; it never needs
@@ -380,11 +541,11 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
                 t.step("sub.decide_lend_here", [top[j]], f"the {PL[j]} hold 0: look further left", lopts)
                 j += 1
             t.step("sub.decide_lend_here", [top[j]], f"the {PL[j]} hold {top[j].value}: take one here", lopts)
-            top[j] = t.step("sub.lend", [top[j]], f"take one from the {PL[j]}: {top[j].value} becomes {top[j].value - 1}")
+            top[j] = t.step("sub.lend", [top[j]], f"take one from the {PL[j]}: {top[j].value} becomes {top[j].value - 1}", inplace=True)
             for i in range(j - 1, k, -1):
-                ten = t.step("pv.add_ten", [top[i]], f"that one is ten {PL[i]}: {top[i].value} becomes {top[i].value + 10}")
-                top[i] = t.step("sub.lend", [ten], f"lend one of them on to the {PL[i - 1]}: {ten.value} becomes {ten.value - 1}")
-            top[k] = t.step("pv.add_ten", [top[k]], f"the ten you took joins the {place}: {top[k].value} becomes {top[k].value + 10}")
+                ten = t.step("pv.add_ten", [top[i]], f"that one is ten {PL[i]}: {top[i].value} becomes {top[i].value + 10}", inplace=True)
+                top[i] = t.step("sub.lend", [ten], f"lend one of them on to the {PL[i - 1]}: {ten.value} becomes {ten.value - 1}", inplace=True)
+            top[k] = t.step("pv.add_ten", [top[k]], f"the ten you took joins the {place}: {top[k].value} becomes {top[k].value + 10}", inplace=True)
         else:
             t.step("sub.decide_no_regroup", [top[k], db], f"{top[k].value} is at least {db.value}, so subtract the {place} as they are", opts)
         out.append(sub_digits(t, top[k], db, f"subtract the {place} digits: "))
@@ -438,17 +599,19 @@ def sub_any(t, a, b, wa="the larger number", wb="the number taken away", off=0):
     return as_number(t, column_sub(t, a, b, wa, wb, off), "the difference")
 
 
+@taught
 def sub_many(t, w, parts, what="the parts taken away"):
     """Several numbers taken away in turn; as in add_many, a difference in the chart stays there."""
     x = w
     for k in parts:
         if not isinstance(x, list) and k.value <= x.value and _add_fact(k.value, x.value - k.value):
-            x = sub_digits(t, x, k, f"take the next of {what} from what is left: ")
+            x = t.slot(sub_digits(t, x, k, f"take the next of {what} from what is left: "), x)     # what is left, in place
         else:
             x = column_sub(t, x, k, "what is left so far", f"the next of {what}")
     return as_number(t, x, "what is left") if isinstance(x, list) else x
 
 
+@taught
 def add_many(t, refs, what="the parts"):
     """Several numbers added. Numbers filling different places: each digit in its place. One-digit
     numbers: added in turn in the head. Otherwise stacked and added in one column pass (LOG item 47)."""
@@ -498,6 +661,12 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
             return t.step("pv.times_pow10", [other, p], f"{other.value:,} × {p.value:,}: each digit moves {len(str(p.value)) - 1} place{'s' if p.value > 10 else ''} up")
     if b.value > 9 and a.value <= 9:
         a, b, wa, wb = b, a, wb, wa
+    return partial_products(t, a, b, wa, wb)
+
+
+@taught
+def partial_products(t, a, b, wa, wb):
+    """a × b by partial products, a the factor with more digits (written on top)."""
     A = chart(t, a, wa)
     B = [b] if b.value <= 9 else chart(t, b, wb)
 
@@ -531,6 +700,7 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
 
 
 # ------------------------------------------------------------------ division: partial quotients
+@taught
 def divide(t, a, b, what="the number being divided", need_q=True):
     """a ÷ b (b one digit), place by place from the highest: how many groups of b the units of
     this place make, what they use up, and what is left, which joins the next place's units.
@@ -553,9 +723,10 @@ def divide(t, a, b, what="the number being divided", need_q=True):
             part = D[k]
         elif left.value == 0:
             # nothing left from the place above: that 0 licenses taking this place's digit as it is (LOG items 57, 77)
-            part = t.step("pv.compose", [left, D[k]], f"nothing left over, so the {PLACE[k]} are just the {D[k].value} {PLACE[k]}")
+            part = t.slot(t.step("pv.compose", [left, D[k]], f"nothing left over, so the {PLACE[k]} are just the {D[k].value} {PLACE[k]}"), D[k])
         else:
-            part = t.step("pv.compose", [left, D[k]], f"{left.value} {PLACE[k + 1]} left and {D[k].value} {PLACE[k]} make {left.value}{D[k].value} {PLACE[k]}")
+            # the units of this place, with what was left above: the number divided at this place, in place
+            part = t.slot(t.step("pv.compose", [left, D[k]], f"{left.value} {PLACE[k + 1]} left and {D[k].value} {PLACE[k]} make {left.value}{D[k].value} {PLACE[k]}"), D[k])
             if left.value <= 9:
                 t.charts[part.ref] = [D[k], left]     # its digits are on the page already
         if part.value < b.value:
@@ -635,6 +806,7 @@ def pair_decision(t, d, K):
     return d.value
 
 
+@taught
 def factor_pairs(t, n, first_only=False):
     """Factor pairs: 1 and n, then 2, 3, … in turn. Before each number, decide whether to try
     it: stop when it reaches the partner of the last pair found (every pair from there on is already
@@ -647,7 +819,7 @@ def factor_pairs(t, n, first_only=False):
     K, mate = first[0], first[1]
     opts = (["try it", "stop"], "the number to try is below the last partner found and at most 9")
     while True:
-        K = t.step("cnt.next", [K], f"the next number to try: {K.value + 1}")
+        K = t.step("cnt.next", [K], f"the next number to try: {K.value + 1}", inplace=True)
         if K.value >= mate.value or K.value >= 10:
             why = f"{K.value} has reached the partner {mate.value}: every pair from here on is found" if K.value >= mate.value \
                 else "the times tables up to 9 are done: any other pair was found as a partner"
@@ -662,13 +834,14 @@ def factor_pairs(t, n, first_only=False):
             lo.append(K)
             if q.value != K.value:
                 hi.insert(0, q)
-            mate = q
+            mate = t.slot(q, mate)     # the last partner found: one place in the layout
             if first_only:
                 break
     return lo + hi, tests
 
 
 # ------------------------------------------------------------------ comparing and rounding
+@taught
 def compare_big(t, a, b, wa="the first number", wb="the second number"):
     """Compare two whole numbers: first how many places, then place by place from the highest."""
     na, nb = count_places(t, a, wa), count_places(t, b, wb)
@@ -716,6 +889,7 @@ def round_to(t, n, unit, what="the number"):
     return round_digit(t, n, unit, what)
 
 
+@taught
 def round_half(t, n, unit, what):
     """The multiple below (the places after the rounding place made 0), the halfway number (that and half a
     unit), the number against it, then the multiple below or the one above."""
@@ -741,6 +915,7 @@ def round_half(t, n, unit, what):
     return add_any(t, low, unit, "the multiple below", "one more unit")
 
 
+@taught
 def round_digit(t, n, unit, what="the number"):
     """Round n to the place of unit: decide from the next digit to the right, change the rounding digit
     (carrying a 10 on), zeros in the places after it."""
@@ -754,11 +929,11 @@ def round_digit(t, n, unit, what="the number"):
         t.step("rnd.decide_down", [d], f"the digit after the {PLACE[k]} is {d.value}, 5 or more: round up", opts)
         j = k
         while True:
-            up = t.step("pv.digit_up", [digits[j]], f"one more in the {PLACE[j]}: {digits[j].value} becomes {digits[j].value + 1}")
+            up = t.step("pv.digit_up", [digits[j]], f"one more in the {PLACE[j]}: {digits[j].value} becomes {digits[j].value + 1}", inplace=True)
             if up.value < 10:
                 digits[j] = up
                 break
-            digits[j] = t.step("pv.ones", [up], f"10 {PLACE[j]}: write 0 in the {PLACE[j]}, the ten goes on to the {PLACE[j + 1]}")
+            digits[j] = t.step("pv.ones", [up], f"10 {PLACE[j]}: write 0 in the {PLACE[j]}, the ten goes on to the {PLACE[j + 1]}", inplace=True)
             if j + 1 == len(digits):
                 digits.append(t.step("pv.tens", [up], f"the ten becomes 1 in the new {PLACE[j + 1]} place"))
                 break
@@ -774,6 +949,7 @@ def round_digit(t, n, unit, what="the number"):
 
 
 # ------------------------------------------------------------------ fractions
+@taught
 def common_scale(t, a_n, a_d, c_n, c_d):
     """Two fractions over one denominator, which is written (review 3 M1). Returns (num1, num2, den)."""
     opts = (["already the same", "scale one fraction", "use the product of the denominators"],
@@ -810,6 +986,7 @@ def of_parts(t, n, d, why=""):
     return t.step("frac.of_parts", [n, d], why or f"{n.value} parts of size 1/{d.value} is {n.value}/{d.value}")
 
 
+@taught
 def against_half(t, n, d, what):
     """Where a fraction falls against one half, found once per fraction in a trace, then reused: a fraction
     placed against one half in an earlier comparison is not doubled again (as whole_as; review 20 L-2)."""
@@ -821,6 +998,7 @@ def against_half(t, n, d, what):
     return known[(n.ref, d.ref)]
 
 
+@taught
 def against_one(t, n, d, what):
     """Where a fraction falls against one whole, found once per fraction in a trace, then reused."""
     known = t.__dict__.setdefault("against_one", {})
@@ -830,6 +1008,7 @@ def against_one(t, n, d, what):
     return known[(n.ref, d.ref)]
 
 
+@taught
 def frac_compare(t, a_n, a_d, c_n, c_d):
     """The taught methods (§7.16 rule 11; LOG items 40, 66): over a common denominator always; against one
     half, or against one whole, when that settles it (the fractions fall on different sides of the benchmark,
@@ -903,6 +1082,7 @@ def whole_as(t, d):
     return wholes[d.ref]
 
 
+@taught
 def to_improper(t, w, n, d):
     """Each whole is written as parts (`frac.whole_as`; LOG item 51), then w of them (review 13 M-2)."""
     one = whole_as(t, d)
@@ -910,6 +1090,7 @@ def to_improper(t, w, n, d):
     return add_any(t, a, n, "the parts in the wholes", "the extra parts")
 
 
+@taught
 def compare_mixed(t, x, y):
     """x, y: (whole, numerator, denominator) Refs. Compare the wholes first, then the fractions."""
     r = compare(t, x[0], y[0], f"compare the wholes: {x[0].value} and {y[0].value}")
@@ -921,6 +1102,7 @@ def compare_mixed(t, x, y):
     return frac_compare(t, x[1], x[2], y[1], y[2])
 
 
+@taught
 def mixed_add(t, w1, n1, w2, n2, d):
     w = add_any(t, w1, w2, "the first wholes", "the second wholes")
     n = add_any(t, n1, n2, "the first parts", "the second parts")
@@ -928,17 +1110,18 @@ def mixed_add(t, w1, n1, w2, n2, d):
     if n.value >= d.value:
         t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
         n = sub_any(t, n, d, "the parts", "one whole's parts")
-        w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1")
+        w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1", inplace=True)
     else:
         t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
     return w, n
 
 
+@taught
 def mixed_sub(t, w1, n1, w2, n2, d, missing=False):
     opts = (["trade a whole", "subtract as is"], "the first fraction's parts are fewer than the second's")
     if n1.value < n2.value:
         t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
-        w1 = t.step("cnt.prev", [w1], f"one whole fewer: {w1.value} − 1")
+        w1 = t.step("cnt.prev", [w1], f"one whole fewer: {w1.value} − 1", inplace=True)
         one = t.step("frac.whole_as", [d], f"the whole traded is {d.value}/{d.value}")[0]     # LOG item 51; review 9 M-3
         n1 = add_any(t, n1, one, "the parts", "one whole's parts")
     else:
@@ -950,6 +1133,7 @@ def mixed_sub(t, w1, n1, w2, n2, d, missing=False):
     return w, n
 
 
+@taught
 def make_wholes(t, n, d):
     """n parts of size 1/d as wholes and parts: decide whether they make a whole, then divide."""
     opts = (["make a whole", "keep the fraction"], "the parts make at least one whole")
@@ -966,6 +1150,7 @@ def missing_part_fact(t, total, k, wa="the whole", wb="the known part"):
     return sub_any(t, total, k, wa, wb)
 
 
+@taught
 def missing_part_of(t, w, ks, what="the known parts", missing=False):
     """A whole less several known parts (review 6 M-3): take each away in turn, or add the known parts
     first and take their sum away; either always works (LOG item 52). missing: the whole is a total and
@@ -1031,3 +1216,6 @@ def read_dec(t, x):
     """A decimal read as a count of its last place's unit: '0.37' is 37 hundredths."""
     r = t.step("dec.read", [x], f"{x.value}: {P._dec_read(x.value)[0]} {'hundredths' if P._dec_read(x.value)[1] == 100 else 'tenths'}")
     return r[0], r[1]
+
+
+_OWN = {f.__code__ for f in vars(Trace).values() if callable(f)} | {Ref.__getitem__.__code__}

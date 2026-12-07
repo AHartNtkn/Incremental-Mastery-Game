@@ -28,7 +28,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -44,7 +47,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -68,7 +74,10 @@
       "step:s4#0"
      ],
      "result": false,
-     "reason": "the ones digit is 5: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 5: a number is a multiple of 2 when its ones digit is even",
+     "aux": {
+      "key": "factor_pairs:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +92,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s7",
@@ -95,7 +107,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s8",
@@ -111,7 +126,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s9",
@@ -130,7 +148,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s8"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -143,7 +164,10 @@
      "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -153,7 +177,10 @@
       "step:s10"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3 tens used"
+     "reason": "1 × 3 is 3 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -163,7 +190,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 3 − 3: nothing is left"
+     "reason": "take the tens used from the tens there are: 3 − 3: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -173,7 +203,10 @@
       "step:s4#0"
      ],
      "result": 5,
-     "reason": "nothing left over, so the ones are just the 5 ones"
+     "reason": "nothing left over, so the ones are just the 5 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -189,7 +222,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -202,7 +238,10 @@
      "reason": "how many 3s fit in 5 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -212,7 +251,10 @@
       "step:s15"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3 ones used"
+     "reason": "1 × 3 is 3 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s17",
@@ -222,7 +264,10 @@
       "step:s16"
      ],
      "result": 2,
-     "reason": "take the ones used from the ones there are: 5 − 3"
+     "reason": "take the ones used from the ones there are: 5 − 3",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s18",
@@ -231,7 +276,10 @@
       "step:s17"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s19",
@@ -246,7 +294,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s20",
@@ -258,7 +309,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s21",
@@ -274,7 +328,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s22",
@@ -287,7 +344,10 @@
      "reason": "is 35 in the 4s facts?",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s23",
@@ -302,7 +362,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s24",
@@ -314,7 +377,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s25",
@@ -330,7 +396,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s26",
@@ -343,7 +412,10 @@
      "reason": "is 35 in the 5s facts?",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s27",
@@ -358,7 +430,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s28",
@@ -371,7 +446,10 @@
      "reason": "5 × what is 35? 7",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s29",
@@ -380,7 +458,10 @@
       "step:s24"
      ],
      "result": 6,
-     "reason": "the next number to try: 6"
+     "reason": "the next number to try: 6",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s30",
@@ -396,7 +477,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s31",
@@ -409,7 +493,10 @@
      "reason": "is 35 in the 6s facts?",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s32",
@@ -424,7 +511,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s33",
@@ -436,7 +526,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s34",
@@ -452,7 +545,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s35",
@@ -472,7 +568,8 @@
      "reason": "the factors, smallest to largest",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {}
     }
    ]
   },
@@ -499,7 +596,10 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s3",
@@ -515,7 +615,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s4",
@@ -546,7 +649,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -559,7 +665,10 @@
      "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s7",
@@ -569,7 +678,10 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "1 × 2 is 2 tens used"
+     "reason": "1 × 2 is 2 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s8",
@@ -579,7 +691,10 @@
       "step:s7"
      ],
      "result": 1,
-     "reason": "take the tens used from the tens there are: 3 − 2"
+     "reason": "take the tens used from the tens there are: 3 − 2",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s9",
@@ -589,7 +704,10 @@
       "step:s4#0"
      ],
      "result": 15,
-     "reason": "1 ten left and 5 ones make 15 ones"
+     "reason": "1 ten left and 5 ones make 15 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s10",
@@ -605,7 +723,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -618,7 +739,10 @@
      "reason": "how many 2s fit in 15 ones? 7, so 7 in the ones of the quotient",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s12",
@@ -628,7 +752,10 @@
       "step:s2"
      ],
      "result": 14,
-     "reason": "7 × 2 = 14 ones used"
+     "reason": "7 × 2 = 14 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s13",
@@ -638,7 +765,10 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "take the ones used from the ones there are: 15 − 14"
+     "reason": "take the ones used from the ones there are: 15 − 14",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s14",
@@ -647,7 +777,10 @@
       "step:s13"
      ],
      "result": false,
-     "reason": "1 left over: it does not divide"
+     "reason": "1 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s15",
@@ -662,7 +795,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s16",
@@ -674,7 +810,10 @@
      "reason": "the next number to try: 3",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s17",
@@ -690,7 +829,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s18",
@@ -709,7 +851,10 @@
      "feature": "the number of these units is less than the divisor",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s19",
@@ -722,7 +867,10 @@
      "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient",
      "after": [
       "step:s18"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s20",
@@ -732,7 +880,10 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3 tens used"
+     "reason": "1 × 3 is 3 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s21",
@@ -742,7 +893,10 @@
       "step:s20"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 3 − 3: nothing is left"
+     "reason": "take the tens used from the tens there are: 3 − 3: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s22",
@@ -752,7 +906,10 @@
       "step:s4#0"
      ],
      "result": 5,
-     "reason": "nothing left over, so the ones are just the 5 ones"
+     "reason": "nothing left over, so the ones are just the 5 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s23",
@@ -768,7 +925,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s24",
@@ -781,7 +941,10 @@
      "reason": "how many 3s fit in 5 ones? 1, so 1 in the ones of the quotient",
      "after": [
       "step:s23"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s25",
@@ -791,7 +954,10 @@
       "step:s24"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3 ones used"
+     "reason": "1 × 3 is 3 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s26",
@@ -801,7 +967,10 @@
       "step:s25"
      ],
      "result": 2,
-     "reason": "take the ones used from the ones there are: 5 − 3"
+     "reason": "take the ones used from the ones there are: 5 − 3",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s27",
@@ -810,7 +979,10 @@
       "step:s26"
      ],
      "result": false,
-     "reason": "2 left over: it does not divide"
+     "reason": "2 left over: it does not divide",
+     "aux": {
+      "key": "factor_pairs:divide"
+     }
     },
     {
      "id": "s28",
@@ -825,7 +997,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s29",
@@ -837,7 +1012,10 @@
      "reason": "the next number to try: 4",
      "after": [
       "step:s28"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s30",
@@ -853,7 +1031,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s31",
@@ -866,7 +1047,10 @@
      "reason": "is 35 in the 4s facts?",
      "after": [
       "step:s30"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s32",
@@ -881,7 +1065,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s33",
@@ -893,7 +1080,10 @@
      "reason": "the next number to try: 5",
      "after": [
       "step:s32"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s34",
@@ -909,7 +1099,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s35",
@@ -922,7 +1115,10 @@
      "reason": "is 35 in the 5s facts?",
      "after": [
       "step:s34"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s36",
@@ -937,7 +1133,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s37",
@@ -950,7 +1149,10 @@
      "reason": "5 × what is 35? 7",
      "after": [
       "step:s36"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s38",
@@ -959,7 +1161,10 @@
       "step:s33"
      ],
      "result": 6,
-     "reason": "the next number to try: 6"
+     "reason": "the next number to try: 6",
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s39",
@@ -975,7 +1180,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s40",
@@ -988,7 +1196,10 @@
      "reason": "is 35 in the 6s facts?",
      "after": [
       "step:s39"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0,p0"
+     }
     },
     {
      "id": "s41",
@@ -1003,7 +1214,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "aux": {
+      "key": "factor_pairs:divides"
+     }
     },
     {
      "id": "s42",
@@ -1015,7 +1229,10 @@
      "reason": "the next number to try: 7",
      "after": [
       "step:s41"
-     ]
+     ],
+     "aux": {
+      "key": "factor_pairs:fac.one#0"
+     }
     },
     {
      "id": "s43",
@@ -1031,7 +1248,10 @@
       "try it",
       "stop"
      ],
-     "feature": "the number to try is below the last partner found and at most 9"
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": {
+      "key": "factor_pairs:fac.one#0,fac.one#1"
+     }
     },
     {
      "id": "s44",
@@ -1051,7 +1271,8 @@
      "reason": "the factors, smallest to largest",
      "after": [
       "step:s43"
-     ]
+     ],
+     "aux": {}
     }
    ]
   }

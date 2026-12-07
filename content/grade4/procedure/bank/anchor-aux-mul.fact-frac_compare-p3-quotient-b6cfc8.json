@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-mul.fact-frac_compare-p3-quotient-b6cfc8",
+ "family": "step:aux:mul.fact:frac_compare:p3,quotient",
+ "numbers": "written (the work of frac_compare_test.3493f6ed before step s4)",
+ "params": {
+  "inputs": [
+   "given:c_d",
+   "given:s2"
+  ]
+ },
+ "givens": {
+  "a_n": 4,
+  "a_d": 6,
+  "c_n": 2,
+  "c_d": 3,
+  "op": "=",
+  "s1": "scale one fraction",
+  "s2": 2,
+  "s3": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:s2"
+     ],
+     "result": 6,
+     "reason": "multiply the denominator by the scale: 3 × 2",
+     "aux": {
+      "key": "frac_compare:p3,quotient"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:frac_compare:p3,quotient"
+}

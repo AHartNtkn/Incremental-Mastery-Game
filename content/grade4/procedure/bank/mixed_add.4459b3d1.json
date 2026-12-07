@@ -67,7 +67,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "mixed_add:add_any,p4"
+     }
     },
     {
      "id": "s5",
@@ -80,7 +83,10 @@
      "reason": "take one whole's parts from the parts: 7 − 6",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "mixed_add:add_any,p4"
+     }
     },
     {
      "id": "s6",
@@ -89,7 +95,10 @@
       "step:s2"
      ],
      "result": 6,
-     "reason": "one more whole: 5 + 1"
+     "reason": "one more whole: 5 + 1",
+     "aux": {
+      "key": "mixed_add:add_any"
+     }
     },
     {
      "id": "s7",
@@ -102,7 +111,8 @@
       1,
       6
      ],
-     "reason": "the 1 part over, of size 1/6, is 1/6"
+     "reason": "the 1 part over, of size 1/6, is 1/6",
+     "aux": {}
     },
     {
      "id": "s8",
@@ -118,7 +128,8 @@
        6
       ]
      ],
-     "reason": "6 1/6"
+     "reason": "6 1/6",
+     "aux": {}
     }
    ]
   },
@@ -166,7 +177,10 @@
       "step:s2#0"
      ],
      "result": 18,
-     "reason": "multiply the wholes by the parts in one whole: 3 × 6"
+     "reason": "multiply the wholes by the parts in one whole: 3 × 6",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s4",
@@ -178,7 +192,10 @@
       8,
       1
      ],
-     "reason": "write the parts in the wholes, 18, in the place-value chart, one digit per place"
+     "reason": "write the parts in the wholes, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s5",
@@ -199,7 +216,10 @@
       "step:s5#0"
      ],
      "result": 12,
-     "reason": "add the ones digits: 8 + 4"
+     "reason": "add the ones digits: 8 + 4",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -214,7 +234,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -226,7 +249,10 @@
      "reason": "keep the 2 in the ones",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -235,7 +261,10 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the tens as 1"
+     "reason": "the 1 ten of 12 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -245,7 +274,10 @@
       "step:s9"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1"
+     "reason": "and the 1 carried into the tens: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
     },
     {
      "id": "s11",
@@ -260,7 +292,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -273,7 +308,10 @@
      "reason": "read the sum off the chart: 22",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "to_improper:column_add_many"
+     }
     },
     {
      "id": "s13",
@@ -283,7 +321,10 @@
       "step:s2#0"
      ],
      "result": 12,
-     "reason": "multiply the wholes by the parts in one whole: 2 × 6"
+     "reason": "multiply the wholes by the parts in one whole: 2 × 6",
+     "aux": {
+      "key": "to_improper:p0,whole_as#0"
+     }
     },
     {
      "id": "s14",
@@ -293,7 +334,10 @@
       "given:n2"
      ],
      "result": 15,
-     "reason": "add the parts in the wholes and the extra parts: 12 + 3"
+     "reason": "add the parts in the wholes and the extra parts: 12 + 3",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
     },
     {
      "id": "s15",
@@ -305,7 +349,10 @@
       5,
       1
      ],
-     "reason": "write the second number's parts, 15, in the place-value chart, one digit per place"
+     "reason": "write the second number's parts, 15, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s16",
@@ -315,7 +362,10 @@
       "step:s15#0"
      ],
      "result": 7,
-     "reason": "add the ones digits: 2 + 5"
+     "reason": "add the ones digits: 2 + 5",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s17",
@@ -330,7 +380,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s18",
@@ -343,7 +396,10 @@
      "reason": "add the tens digits: 2 + 1",
      "after": [
       "step:s17"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s19",
@@ -358,7 +414,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s20",
@@ -371,7 +430,8 @@
      "reason": "read the sum off the chart: 37",
      "after": [
       "step:s19"
-     ]
+     ],
+     "aux": {}
     },
     {
      "id": "s21",
@@ -387,7 +447,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "aux": {
+      "key": "make_wholes:p0,p1"
+     }
     },
     {
      "id": "s22",
@@ -400,7 +463,10 @@
      "reason": "how many 6s fit in 37? 6",
      "after": [
       "step:s21"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0,p1"
+     }
     },
     {
      "id": "s23",
@@ -410,7 +476,10 @@
       "given:d"
      ],
      "result": 36,
-     "reason": "6 groups of 6 use up 36"
+     "reason": "6 groups of 6 use up 36",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s24",
@@ -422,7 +491,10 @@
       6,
       3
      ],
-     "reason": "write what is used, 36, in the place-value chart, one digit per place"
+     "reason": "write what is used, 36, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s25",
@@ -438,7 +510,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s26",
@@ -451,7 +526,10 @@
      "reason": "subtract the ones digits: 7 − 6",
      "after": [
       "step:s25"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s27",
@@ -467,7 +545,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s28",
@@ -480,7 +561,10 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s27"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s29",
@@ -493,7 +577,8 @@
       1,
       6
      ],
-     "reason": "the 1 part over, of size 1/6, is 1/6"
+     "reason": "the 1 part over, of size 1/6, is 1/6",
+     "aux": {}
     },
     {
      "id": "s30",
@@ -509,7 +594,8 @@
        6
       ]
      ],
-     "reason": "6 1/6"
+     "reason": "6 1/6",
+     "aux": {}
     }
    ]
   }

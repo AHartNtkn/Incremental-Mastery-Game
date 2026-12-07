@@ -1,0 +1,37 @@
+{
+ "id": "anchor-aux-mul.fact-63bdf4",
+ "family": "step:aux:mul.fact",
+ "numbers": "written (the work of W-equiv_denominator-gate before step s2)",
+ "params": {
+  "inputs": [
+   "given:a_d",
+   "given:s1"
+  ]
+ },
+ "givens": {
+  "a_n": 2,
+  "a_d": 5,
+  "c_n": 6,
+  "s1": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:s1"
+     ],
+     "result": 15,
+     "reason": "multiply the denominator by the scale: 5 × 3",
+     "aux": {}
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact"
+}

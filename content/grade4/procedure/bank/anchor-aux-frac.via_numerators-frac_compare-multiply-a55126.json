@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-frac.via_numerators-frac_compare-multiply-a55126",
+ "family": "step:aux:frac.via_numerators:frac_compare:multiply",
+ "numbers": "written (the work of equiv_test.65c100b9 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s2",
+   "given:s3",
+   "given:s2",
+   "given:s4"
+  ]
+ },
+ "givens": {
+  "a_n": 5,
+  "a_d": 10,
+  "c_n": 3,
+  "c_d": 6,
+  "s1": "use the product of the numerators",
+  "s2": 15,
+  "s3": 30,
+  "s4": 30
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:s2",
+      "given:s3",
+      "given:s2",
+      "given:s4"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal",
+     "aux": {
+      "key": "frac_compare:multiply"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.via_numerators:frac_compare:multiply"
+}

@@ -16,7 +16,8 @@ dag.json, the step library (productions.py) and the taught methods. It carries n
              by its step alone: the anchor's own figure (its givens and goal) was taken from a sampled
              problem, so it stays on the skill side, and each of the step's problems states its own.
   steps      for each unit posed alone (a written anchor of the bank, keyed by its unit): the step as its
-             definition states it, never its inputs, result or reason: its rule, and its kind, options
+             definition states it, never its inputs, result or reason: its rule (and, for a where-step,
+             its `aux` key: the method and the positions it chooses the inputs from, note 151 §4), and its kind, options
              and deciding feature where the rule occurs at least twice in the stored worked solutions
              and every occurrence has the same one (one that differs between occurrences, or that only
              one occurrence shows, belongs to a figure, a sampled one included, and each problem of the
@@ -138,6 +139,9 @@ def build(subject):
                                                    if k in st and (k == "rule" or (count[st["rule"]] >= 2
                                                                    and len(seen[(st["rule"], k)]) == 1))},
                                           **(h.step_extra(q, proc) if h else {})}
+            if isinstance(st.get("aux"), dict) and q["written_anchor"].startswith("aux:"):
+                # a where-step is defined by the choice it makes (note 151 §4): its key, never its inputs
+                steps[q["written_anchor"]]["step"]["aux"] = dict(st["aux"])
         else:
             sampled.setdefault(opaque(q.get("family")), set()).add(digest(q.get("givens") or {}))
     return {"schema": "skill-definitions/1", "subject": subject.resolve().name,

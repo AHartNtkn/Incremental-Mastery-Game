@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-rnd.decide_down-round_digit-p0-fe3f3d",
+ "family": "step:aux:rnd.decide_down:round_digit:p0[]",
+ "numbers": "written (the work of round.fd6a37fc before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#2"
+  ]
+ },
+ "givens": {
+  "n": 231198,
+  "unit": 1000,
+  "s1": [
+   8,
+   9,
+   1,
+   1,
+   3,
+   2
+  ],
+  "s2": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "given:s1#2"
+     ],
+     "result": "round down",
+     "reason": "the digit after the thousands is 1, less than 5: round down, the thousands stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": {
+      "key": "round_digit:p0[]"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rnd.decide_down:round_digit:p0[]"
+}

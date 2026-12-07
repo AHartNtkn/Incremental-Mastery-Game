@@ -38,7 +38,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s3",
@@ -51,7 +54,10 @@
      "reason": "1 thousand left and 3 hundreds make 13 hundreds",
      "after": [
       "step:s2"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[]"
+     }
     },
     {
      "id": "s4",
@@ -67,7 +73,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -80,7 +89,10 @@
      "reason": "how many 3s fit in 13 hundreds? 4, so 4 in the hundreds of the quotient",
      "after": [
       "step:s4"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s6",
@@ -90,7 +102,10 @@
       "given:b"
      ],
      "result": 12,
-     "reason": "4 × 3 = 12 hundreds used"
+     "reason": "4 × 3 = 12 hundreds used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s7",
@@ -100,7 +115,10 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "take the hundreds used from the hundreds there are: 13 − 12"
+     "reason": "take the hundreds used from the hundreds there are: 13 − 12",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s8",
@@ -110,7 +128,10 @@
       "step:s1#1"
      ],
      "result": 12,
-     "reason": "1 hundred left and 2 tens make 12 tens"
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s9",
@@ -126,7 +147,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s10",
@@ -139,7 +163,10 @@
      "reason": "how many 3s fit in 12 tens? 4, so 4 in the tens of the quotient",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s11",
@@ -149,7 +176,10 @@
       "given:b"
      ],
      "result": 12,
-     "reason": "4 × 3 = 12 tens used"
+     "reason": "4 × 3 = 12 tens used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s12",
@@ -159,7 +189,10 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "take the tens used from the tens there are: 12 − 12: nothing is left"
+     "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s13",
@@ -169,7 +202,10 @@
       "step:s1#0"
      ],
      "result": 7,
-     "reason": "nothing left over, so the ones are just the 7 ones"
+     "reason": "nothing left over, so the ones are just the 7 ones",
+     "aux": {
+      "key": "divide:p0[],sub_any"
+     }
     },
     {
      "id": "s14",
@@ -185,7 +221,10 @@
       "divide",
       "zero in this place"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s15",
@@ -198,7 +237,10 @@
      "reason": "how many 3s fit in 7 ones? 2, so 2 in the ones of the quotient",
      "after": [
       "step:s14"
-     ]
+     ],
+     "aux": {
+      "key": "divide:p0[],p1"
+     }
     },
     {
      "id": "s16",
@@ -208,7 +250,10 @@
       "given:b"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6 ones used"
+     "reason": "2 × 3 = 6 ones used",
+     "aux": {
+      "key": "divide:div.qdigit,p1"
+     }
     },
     {
      "id": "s17",
@@ -218,7 +263,10 @@
       "step:s16"
      ],
      "result": 1,
-     "reason": "take the ones used from the ones there are: 7 − 6"
+     "reason": "take the ones used from the ones there are: 7 − 6",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]"
+     }
     },
     {
      "id": "s18",
@@ -229,7 +277,10 @@
       "step:s15"
      ],
      "result": 442,
-     "reason": "read the quotient: the groups from each place off the chart: 442"
+     "reason": "read the quotient: the groups from each place off the chart: 442",
+     "aux": {
+      "key": "divide:div.qdigit"
+     }
     },
     {
      "id": "s19",
@@ -242,7 +293,8 @@
       442,
       1
      ],
-     "reason": "1,327 ÷ 3 is 442 with 1 left over"
+     "reason": "1,327 ÷ 3 is 442 with 1 left over",
+     "aux": {}
     }
    ]
   }

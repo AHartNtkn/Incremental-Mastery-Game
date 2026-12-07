@@ -30,7 +30,10 @@
       "given:b"
      ],
      "result": 32,
-     "reason": "the tens digit of the first factor times the ones digit of the second factor: 4 × 8 = 32"
+     "reason": "the tens digit of the first factor times the ones digit of the second factor: 4 × 8 = 32",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s3",
@@ -39,7 +42,10 @@
       "step:s2"
      ],
      "result": 320,
-     "reason": "4 tens × 8 = 32 tens, which is 320"
+     "reason": "4 tens × 8 = 32 tens, which is 320",
+     "aux": {
+      "key": "partial_products:fact_or_one"
+     }
     },
     {
      "id": "s4",
@@ -49,7 +55,10 @@
       "given:b"
      ],
      "result": 56,
-     "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 8 = 56"
+     "reason": "the ones digit of the first factor times the ones digit of the second factor: 7 × 8 = 56",
+     "aux": {
+      "key": "partial_products:p0[],p1"
+     }
     },
     {
      "id": "s5",
@@ -62,7 +71,10 @@
       2,
       3
      ],
-     "reason": "write the first of the partial products, 320, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 320, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s6",
@@ -74,7 +86,10 @@
       6,
       5
      ],
-     "reason": "write the second of the partial products, 56, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 56, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s7",
@@ -84,7 +99,10 @@
       "step:s5#0"
      ],
      "result": 6,
-     "reason": "6 and a 0 in the ones: bring the 6 down"
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -94,7 +112,10 @@
       "step:s6#1"
      ],
      "result": 7,
-     "reason": "add the tens digits: 2 + 5"
+     "reason": "add the tens digits: 2 + 5",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -109,7 +130,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s10",
@@ -121,7 +145,10 @@
      "reason": "nothing else in the hundreds: bring the 3 down",
      "after": [
       "step:s9"
-     ]
+     ],
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s11",
@@ -132,7 +159,10 @@
       "step:s7"
      ],
      "result": 376,
-     "reason": "read the sum off the chart: 376"
+     "reason": "read the sum off the chart: 376",
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     }
    ]
   }

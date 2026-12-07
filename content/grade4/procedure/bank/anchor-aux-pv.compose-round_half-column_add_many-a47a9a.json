@@ -1,0 +1,89 @@
+{
+ "id": "anchor-aux-pv.compose-round_half-column_add_many-a47a9a",
+ "family": "step:aux:pv.compose:round_half:column_add_many",
+ "numbers": "written (the work of round.c9b466b6 before step s30)",
+ "params": {
+  "inputs": [
+   "given:s29",
+   "given:s27",
+   "given:s26",
+   "given:s25",
+   "given:s24"
+  ]
+ },
+ "givens": {
+  "n": 88678,
+  "unit": 1000,
+  "s1": [
+   8,
+   7,
+   6,
+   8,
+   8
+  ],
+  "s2": 3,
+  "s3": 0,
+  "s4": 0,
+  "s5": 0,
+  "s6": 8,
+  "s7": 8,
+  "s8": 88000,
+  "s9": 500,
+  "s10": 88500,
+  "s11": 5,
+  "s12": [
+   0,
+   0,
+   5,
+   8,
+   8
+  ],
+  "s13": 5,
+  "s14": "=",
+  "s15": "line up the places",
+  "s16": "=",
+  "s17": "compare the next place",
+  "s18": "=",
+  "s19": "compare the next place",
+  "s20": ">",
+  "s21": "settled",
+  "s22": "round up",
+  "s23": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "s24": 0,
+  "s25": 0,
+  "s26": 0,
+  "s27": 9,
+  "s28": "no carry",
+  "s29": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s29",
+      "given:s27",
+      "given:s26",
+      "given:s25",
+      "given:s24"
+     ],
+     "result": 89000,
+     "reason": "read the sum off the chart: 89000",
+     "aux": {
+      "key": "round_half:column_add_many"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:round_half:column_add_many"
+}

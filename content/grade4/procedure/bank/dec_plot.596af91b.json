@@ -60,7 +60,10 @@
       0,
       9
      ],
-     "reason": "write the end, 90, in the place-value chart, one digit per place"
+     "reason": "write the end, 90, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s5",
@@ -72,7 +75,10 @@
       0,
       8
      ],
-     "reason": "write the start, 80, in the place-value chart, one digit per place"
+     "reason": "write the start, 80, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s6",
@@ -82,7 +88,10 @@
       "step:s5#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s7",
@@ -98,7 +107,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s8",
@@ -111,7 +123,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s7"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s9",
@@ -121,7 +136,8 @@
       "step:s6"
      ],
      "result": 10,
-     "reason": "read the difference off the chart: 10"
+     "reason": "read the difference off the chart: 10",
+     "aux": {}
     },
     {
      "id": "s10",
@@ -144,7 +160,8 @@
       10,
       10
      ],
-     "reason": "the 10 hundredths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
+     "reason": "the 10 hundredths from start to end cut into 10 equal intervals: one interval times 10 makes 10",
+     "aux": {}
     },
     {
      "id": "s12",
@@ -154,7 +171,8 @@
       "step:s11#2"
      ],
      "result": 1,
-     "reason": "10 ÷ 10 is 1"
+     "reason": "10 ÷ 10 is 1",
+     "aux": {}
     },
     {
      "id": "s13",
@@ -166,7 +184,10 @@
       3,
       8
      ],
-     "reason": "write the hundredths of the number, 83, in the place-value chart, one digit per place"
+     "reason": "write the hundredths of the number, 83, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s14",
@@ -176,7 +197,10 @@
       "step:s5#0"
      ],
      "result": 3,
-     "reason": "3 and a 0 in the ones: bring the 3 down"
+     "reason": "3 and a 0 in the ones: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -192,7 +216,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s16",
@@ -205,7 +232,10 @@
      "reason": "subtract the tens digits: 8 − 8: nothing is left",
      "after": [
       "step:s15"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s17",
@@ -214,7 +244,8 @@
       "step:s14"
      ],
      "result": 3,
-     "reason": "the point is 3 ticks on from 0.80"
+     "reason": "the point is 3 ticks on from 0.80",
+     "aux": {}
     }
    ]
   }

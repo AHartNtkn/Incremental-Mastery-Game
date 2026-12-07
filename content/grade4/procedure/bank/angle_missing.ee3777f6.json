@@ -40,7 +40,8 @@
       40,
       20
      ],
-     "reason": "108 in all, and 40 and 20 of it known: the rest is the missing part"
+     "reason": "108 in all, and 40 and 20 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -53,7 +54,10 @@
       0,
       1
      ],
-     "reason": "write what is left so far, 108, in the place-value chart, one digit per place"
+     "reason": "write what is left so far, 108, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s3",
@@ -65,7 +69,10 @@
       0,
       4
      ],
-     "reason": "write the next of the known parts, 40, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 40, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s4",
@@ -75,7 +82,10 @@
       "step:s3#0"
      ],
      "result": 8,
-     "reason": "8 and a 0 in the ones: bring the 8 down"
+     "reason": "8 and a 0 in the ones: bring the 8 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s5",
@@ -91,7 +101,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s6",
@@ -109,7 +122,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s5"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -121,7 +137,10 @@
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s8",
@@ -130,7 +149,10 @@
       "step:s2#1"
      ],
      "result": 10,
-     "reason": "the ten you took joins the tens: 0 becomes 10"
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s9",
@@ -140,7 +162,10 @@
       "step:s3#1"
      ],
      "result": 6,
-     "reason": "subtract the tens digits: 10 − 4"
+     "reason": "subtract the tens digits: 10 − 4",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -152,7 +177,10 @@
       0,
       2
      ],
-     "reason": "write the next of the known parts, 20, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 20, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
     },
     {
      "id": "s11",
@@ -162,7 +190,10 @@
       "step:s10#0"
      ],
      "result": 8,
-     "reason": "8 and a 0 in the ones: bring the 8 down"
+     "reason": "8 and a 0 in the ones: bring the 8 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s12",
@@ -178,7 +209,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s13",
@@ -191,7 +225,10 @@
      "reason": "subtract the tens digits: 6 − 2",
      "after": [
       "step:s12"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s14",
@@ -201,7 +238,10 @@
       "step:s11"
      ],
      "result": 48,
-     "reason": "read what is left off the chart: 48"
+     "reason": "read what is left off the chart: 48",
+     "aux": {
+      "key": "sub_many:column_sub"
+     }
     }
    ]
   },
@@ -221,7 +261,8 @@
       40,
       20
      ],
-     "reason": "108 in all, and 40 and 20 of it known: the rest is the missing part"
+     "reason": "108 in all, and 40 and 20 of it known: the rest is the missing part",
+     "aux": {}
     },
     {
      "id": "s2",
@@ -233,7 +274,10 @@
       0,
       4
      ],
-     "reason": "write the first of the known parts, 40, in the place-value chart, one digit per place"
+     "reason": "write the first of the known parts, 40, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s3",
@@ -245,7 +289,10 @@
       0,
       2
      ],
-     "reason": "write the second of the known parts, 20, in the place-value chart, one digit per place"
+     "reason": "write the second of the known parts, 20, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
     },
     {
      "id": "s4",
@@ -255,7 +302,10 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s5",
@@ -265,7 +315,10 @@
       "step:s3#1"
      ],
      "result": 6,
-     "reason": "add the tens digits: 4 + 2"
+     "reason": "add the tens digits: 4 + 2",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s6",
@@ -280,7 +333,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]"
+     }
     },
     {
      "id": "s7",
@@ -293,7 +349,10 @@
      "reason": "read the sum off the chart: 60",
      "after": [
       "step:s6"
-     ]
+     ],
+     "aux": {
+      "key": "add_many:column_add_many"
+     }
     },
     {
      "id": "s8",
@@ -306,7 +365,10 @@
       0,
       1
      ],
-     "reason": "write the whole, 108, in the place-value chart, one digit per place"
+     "reason": "write the whole, 108, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s9",
@@ -316,7 +378,10 @@
       "step:s4"
      ],
      "result": 8,
-     "reason": "8 and a 0 in the ones: bring the 8 down"
+     "reason": "8 and a 0 in the ones: bring the 8 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s10",
@@ -332,7 +397,10 @@
       "regroup",
       "no regroup"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s11",
@@ -350,7 +418,10 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s10"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s12",
@@ -362,7 +433,10 @@
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
       "step:s11"
-     ]
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s13",
@@ -371,7 +445,10 @@
       "step:s8#1"
      ],
      "result": 10,
-     "reason": "the ten you took joins the tens: 0 becomes 10"
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
     },
     {
      "id": "s14",
@@ -381,7 +458,10 @@
       "step:s5"
      ],
      "result": 4,
-     "reason": "subtract the tens digits: 10 − 6"
+     "reason": "subtract the tens digits: 10 − 6",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
     },
     {
      "id": "s15",
@@ -391,7 +471,10 @@
       "step:s9"
      ],
      "result": 48,
-     "reason": "read the difference off the chart: 48"
+     "reason": "read the difference off the chart: 48",
+     "aux": {
+      "key": "missing_part_of:column_sub"
+     }
     }
    ]
   }

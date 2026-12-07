@@ -1,0 +1,83 @@
+{
+ "id": "anchor-aux-pv.combine-column_add_many-p0-pv.tens-4410af",
+ "family": "step:aux:pv.combine:column_add_many:p0[],pv.tens",
+ "numbers": "written (the work of mul_2by2.a6ba0c5e before step s25)",
+ "params": {
+  "inputs": [
+   "given:s24",
+   "given:s22"
+  ]
+ },
+ "givens": {
+  "a": 87,
+  "b": 36,
+  "s1": [
+   7,
+   8
+  ],
+  "s2": [
+   6,
+   3
+  ],
+  "s3": 24,
+  "s4": 80,
+  "s5": 30,
+  "s6": 100,
+  "s7": 2400,
+  "s8": 48,
+  "s9": 480,
+  "s10": 21,
+  "s11": 210,
+  "s12": 42,
+  "s13": [
+   0,
+   0,
+   4,
+   2
+  ],
+  "s14": [
+   0,
+   8,
+   4
+  ],
+  "s15": [
+   0,
+   1,
+   2
+  ],
+  "s16": [
+   2,
+   4
+  ],
+  "s17": 2,
+  "s18": 9,
+  "s19": 13,
+  "s20": "carry",
+  "s21": 3,
+  "s22": 1,
+  "s23": 8,
+  "s24": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:s24",
+      "given:s22"
+     ],
+     "result": 11,
+     "reason": "and the 1 carried into the hundreds: 10 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.combine:column_add_many:p0[],pv.tens"
+}
