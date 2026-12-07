@@ -1411,6 +1411,24 @@ rules that close them:
     all is real: a shortcut lets a player pass without the skill. The
     reason it was exhaustive was not: no recorded failure needed it, and it
     made one gates run take over 16 minutes.
+14. **A statement is one production per separable case** (2026-12-07,
+    from the locked "a skill is anything a learner can get wrong on its
+    own"). A statement whose cases differ in their hypotheses (two triangles
+    equal by angle-side-angle or by angle-angle-side; a pair of lines
+    parallel by an exterior angle or by interior angles) is one production
+    per case: a learner can know one case's hypotheses and not the
+    other's. A statement with several conclusions from one hypothesis is
+    one production per conclusion *kind* only where two conclusions share a
+    kind, since a pick (item 13) is keyed by the kind it concludes and so
+    already separates conclusions of different kinds; conclusions of one
+    kind that say the same thing of symmetric parts (the two remaining
+    angles of two triangles) are one. Where the cases differ in hypotheses,
+    a step names the statement and the case its inputs satisfy is the
+    production applied, computed, never chosen by the writer (Book I's
+    `productions.CASES`, `tools/trace.py`); where they differ in
+    conclusion, the conclusion the step states is the production. Book I
+    applies it as I.26 (two hypothesis cases), I.28 (two), I.29 (three
+    conclusions of one kind), I.32 (two) and I.3 (cut off, or on a line).
 
 ### 7.16 The worked solution comes first (rules from the answer-only guides)
 
