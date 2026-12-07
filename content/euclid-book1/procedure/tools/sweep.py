@@ -327,7 +327,9 @@ def work(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=500)
+    # 20 draws per family and per strip: the stage runs in about 13 minutes on four cores, and an automated run
+    # much longer than fifteen means the procedure is wrong (CLAUDE.md, "Output comes first"); 500 took hours
+    ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=12)
     ap.add_argument("--jobs", type=int, default=multiprocessing.cpu_count())
     ap.add_argument("--out", default=str(HERE.parent / "sweep.json"))
