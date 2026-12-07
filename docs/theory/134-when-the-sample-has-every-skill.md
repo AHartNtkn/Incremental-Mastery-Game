@@ -204,10 +204,17 @@ key the split lacks, apart from aux:I.25 and aux:I.43 (below).
   whether a requested meeting is drawn across, so the screen reads it as
   also standing for Postulate 5's route (a transversal, I.29, the
   whole-and-part inequality, post.5). 1,546 parts' sketches carry it;
-  every production of the route is traced, and none adds a key. No
-  sampled part was found whose shortest solution needs Definition 23
-  (def.I.23: two lines held parallel cannot share a point), so it is not a
-  unit.
+  every production of the route is traced, and none adds a key.
+- **Denials close by their own step.** A part whose requested result is
+  that something does not exist, cannot happen or is unique is proved by
+  supposing the opposite and closing on a contradiction, so its sketch
+  names the supposition and the closer (ax.absurd, I.7 or def.I.23); a
+  counterexample is closed by the whole-and-part inequality. 31 sketches
+  that lacked them were re-sketched (round-7 review). Nine sketches, ten
+  parts, close by Definition 23 (def.I.23: two lines held parallel cannot
+  share a point), where the supposition makes two lines parallel that
+  meet, so def.I.23 is needed; it was the one production in D sketches no
+  full trace had when this was written.
 - **c.I45 on a triangle.** c.I45 takes four or more corners, and sketches
   often wrote it where the figure is a triangle, where c.I42 is the card.
   The bound reads a sketch's c.I45 as c.I42 too.
@@ -268,15 +275,16 @@ name, and no fact names a gnomon before def.II.2 reads it; every sketch
 holding the card has one gnomon, read once. So pick:any:def.II.2 never
 has a rival (`screen.py` ABSENT).
 
-On Book I the bound clears 4,804 of the 6,441 sketched parts. The other
-1,637 hold one or more of 5 keys no trace in the split has:
+On Book I the bound clears 4,782 of the 6,441 sketched parts. The other
+1,659 hold one or more of 6 keys no trace in the split has:
 
 | key | parts | rival | state |
 |---|---|---|---|
-| pick:any:ax.absurd | 1,368 | I.7 | open |
+| pick:any:ax.absurd | 1,383 | I.7 | open |
 | pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it), for the kind not:in | open |
 | pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes | open |
 | pick:>:a:I.21 | 43 | I.16, I.18, I.25 and the common notions of inequality | open |
+| pick:any:def.I.23 | 10 | ax.absurd and I.7, the other closers | open; its witness is being traced |
 | pick:any:I.7 | 3 | ax.absurd | two of the three parts are traced and their I.7 steps have no rival; one left |
 
 pick:=:a:I.26.asa and pick:any:I.5.under, open before, are in the split

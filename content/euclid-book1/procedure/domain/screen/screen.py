@@ -354,7 +354,8 @@ def record():
     digest of its requested result), with the productions its sketch applies, every where-to-apply and pick
     key its bound holds (or, for a part sketched at the grain of its choices, the keys that sketch has
     beyond those a full trace already has), and nothing of its source. "absent" lists keys shown never to
-    occur (note 134 C7, C10). A part is complete when each of its keys is a unit of the split or shown absent."""
+    occur (note 134 C7, C10). "signature" lists the productions the sketches were written against: a production
+    not in it is unscreened, not unused. A part is complete when each of its keys is a unit of the split or shown absent."""
     import hashlib
     fam_of = {spec["item"]: spec["family"]
               for spec in json.loads((HERE.parent / "bank_params.json").read_text()).values()}
@@ -379,6 +380,7 @@ def record():
         out.append(e)
     out.sort(key=lambda e: (e["id"], json.dumps(e, sort_keys=True)))
     doc = {"about": " ".join(record.__doc__.split()),
+           "signature": sorted(P.PRODUCTIONS),
            "absent": {"pick": sorted(ABSENT), "aux": sorted(f"aux:{k}" for k in NEVER_REACHED | no_choice(P))},
            "parts": out}
     (HERE.parent / "screen.json").write_text(json.dumps(doc, indent=0) + "\n")

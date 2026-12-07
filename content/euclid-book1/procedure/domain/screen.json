@@ -1,5 +1,134 @@
 {
-"about": "domain/screen.json: the screen as the skill side may read it (procedure/tasks.md rows 1-2; note 134 C7, C10). One entry per in-scope part, by the id statements.json gives its problem (its family, or the digest of its requested result), with the productions its sketch applies, every where-to-apply and pick key its bound holds (or, for a part sketched at the grain of its choices, the keys that sketch has beyond those a full trace already has), and nothing of its source. \"absent\" lists keys shown never to occur (note 134 C7, C10). A part is complete when each of its keys is a unit of the split or shown absent.",
+"about": "domain/screen.json: the screen as the skill side may read it (procedure/tasks.md rows 1-2; note 134 C7, C10). One entry per in-scope part, by the id statements.json gives its problem (its family, or the digest of its requested result), with the productions its sketch applies, every where-to-apply and pick key its bound holds (or, for a part sketched at the grain of its choices, the keys that sketch has beyond those a full trace already has), and nothing of its source. \"absent\" lists keys shown never to occur (note 134 C7, C10). \"signature\" lists the productions the sketches were written against: a production not in it is unscreened, not unused. A part is complete when each of its keys is a unit of the split or shown absent.",
+"signature": [
+"I.13",
+"I.14",
+"I.15",
+"I.16",
+"I.17",
+"I.18",
+"I.19",
+"I.20",
+"I.21",
+"I.24",
+"I.25",
+"I.26.aas",
+"I.26.asa",
+"I.27",
+"I.28.ext",
+"I.28.int",
+"I.29.alt",
+"I.29.ext",
+"I.29.int",
+"I.30",
+"I.32.ext",
+"I.32.sum",
+"I.33",
+"I.34",
+"I.35",
+"I.36",
+"I.37",
+"I.38",
+"I.39",
+"I.4",
+"I.40",
+"I.41",
+"I.43",
+"I.47",
+"I.48",
+"I.5",
+"I.5.under",
+"I.6",
+"I.7",
+"I.8",
+"ax.absurd",
+"ax.add",
+"ax.add_unequal",
+"ax.cancel",
+"ax.coincide.arc",
+"ax.common",
+"ax.common_figure",
+"ax.doubles",
+"ax.halves",
+"ax.halves_unequal",
+"ax.not_not",
+"ax.subst",
+"ax.subtract",
+"ax.subtract_unequal",
+"ax.trans",
+"ax.trans_unequal",
+"ax.trichotomy.eq",
+"ax.trichotomy.gt",
+"ax.whole_part_ang",
+"ax.whole_part_seg",
+"ax.whole_part_sum",
+"c.I1",
+"c.I10",
+"c.I11",
+"c.I12",
+"c.I2",
+"c.I22",
+"c.I23",
+"c.I3",
+"c.I3.on",
+"c.I31.line",
+"c.I42",
+"c.I44",
+"c.I45",
+"c.I46",
+"c.I9",
+"def.I.23",
+"def.II.1",
+"def.II.2",
+"def.III.1",
+"def.III.10",
+"def.III.11",
+"def.III.2",
+"def.III.3",
+"def.III.4",
+"def.III.5",
+"def.III.6",
+"def.III.8",
+"def.IV.1",
+"def.IV.3",
+"def.IV.4",
+"def.IV.5",
+"def.IV.6",
+"def.IV.7",
+"def.circle",
+"def.parallelogram",
+"def.parallelogram_from",
+"def.rhombus",
+"def.right",
+"def.square",
+"def.square_from",
+"fig.ang_sum",
+"fig.area_split",
+"fig.area_split_tri",
+"fig.par_on_line",
+"fig.same_angle",
+"fig.seg_sum",
+"g.circle",
+"g.join",
+"g.mark",
+"g.point",
+"g.produce",
+"g.state",
+"lem.equal_squares",
+"lem.sq_of_equal",
+"lem.square_figure",
+"pick.not",
+"plan",
+"post.5",
+"rec.between",
+"rec.foot",
+"rec.inside",
+"rec.meets",
+"rec.on_line",
+"rec.ray",
+"rec.sector",
+"rec.side"
+],
 "absent": {
 "pick": [
 "pick:any:def.II.2"
@@ -2877,7 +3006,8 @@
 "c.I3.on",
 "def.circle",
 "I.5",
-"I.5.under"
+"I.5.under",
+"ax.whole_part_sum"
 ],
 "aux": [
 "aux:I.5",
@@ -2894,6 +3024,7 @@
 "pick": [
 "pick:any:I.5",
 "pick:any:I.5.under",
+"pick:any:ax.whole_part_sum",
 "pick:any:c.I3",
 "pick:any:c.I3.on",
 "pick:any:def.circle"
@@ -2906,7 +3037,8 @@
 "c.I3.on",
 "def.circle",
 "I.5",
-"I.5.under"
+"I.5.under",
+"ax.whole_part_sum"
 ],
 "aux": [
 "aux:I.5",
@@ -2923,6 +3055,7 @@
 "pick": [
 "pick:any:I.5",
 "pick:any:I.5.under",
+"pick:any:ax.whole_part_sum",
 "pick:any:c.I3",
 "pick:any:c.I3.on",
 "pick:any:def.circle"
@@ -4878,6 +5011,8 @@
 "def.III.2",
 "I.17",
 "I.19",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -4905,6 +5040,7 @@
 "pick:any:I.17",
 "pick:any:I.19",
 "pick:any:I.29.int",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
@@ -20358,7 +20494,7 @@
 "I.4",
 "I.27",
 "rec.meets",
-"ax.absurd",
+"def.I.23",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -20384,10 +20520,10 @@
 "pick:any:I.15",
 "pick:any:I.27",
 "pick:any:I.29.int",
-"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
-"pick:any:ax.whole_part_ang"
+"pick:any:ax.whole_part_ang",
+"pick:any:def.I.23"
 ]
 },
 {
@@ -24371,7 +24507,9 @@
 "sketch": [
 "c.I10",
 "c.I11",
-"I.28.int"
+"I.28.int",
+"suppose",
+"def.I.23"
 ],
 "aux": [
 "aux:I.28.int",
@@ -24387,7 +24525,8 @@
 "pick": [
 "pick:any:I.28.int",
 "pick:any:c.I10",
-"pick:any:c.I11"
+"pick:any:c.I11",
+"pick:any:def.I.23"
 ]
 },
 {
@@ -26144,6 +26283,8 @@
 "ax.add",
 "ax.subtract",
 "ax.whole_part_sum",
+"suppose",
+"ax.absurd",
 "c.I42"
 ],
 "aux": [
@@ -26166,6 +26307,7 @@
 "pick:any:I.36",
 "pick:any:I.43",
 "pick:any:I.47",
+"pick:any:ax.absurd",
 "pick:any:ax.add",
 "pick:any:ax.subtract",
 "pick:any:ax.whole_part_sum",
@@ -41360,6 +41502,8 @@
 "I.19",
 "def.III.2",
 "def.IV.5",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -41395,6 +41539,7 @@
 "pick:any:I.19",
 "pick:any:I.29.int",
 "pick:any:I.8",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.trans",
@@ -61864,7 +62009,9 @@
 "I.5.under",
 "I.32.ext",
 "ax.halves",
-"I.27"
+"I.27",
+"suppose",
+"def.I.23"
 ],
 "aux": [
 "aux:I.27",
@@ -61883,7 +62030,8 @@
 "pick:any:I.32.ext",
 "pick:any:I.5",
 "pick:any:I.5.under",
-"pick:any:ax.halves"
+"pick:any:ax.halves",
+"pick:any:def.I.23"
 ]
 },
 {
@@ -68794,7 +68942,9 @@
 "def.right",
 "I.17",
 "I.19",
-"def.circle"
+"def.circle",
+"suppose",
+"ax.absurd"
 ],
 "aux": [
 "aux:I.17",
@@ -68809,6 +68959,7 @@
 "pick": [
 "pick:any:I.17",
 "pick:any:I.19",
+"pick:any:ax.absurd",
 "pick:any:def.circle",
 "pick:any:def.right"
 ]
@@ -78877,7 +79028,9 @@
 "I.34",
 "fig.area_split",
 "ax.add",
-"ax.whole_part_sum"
+"ax.whole_part_sum",
+"suppose",
+"ax.absurd"
 ],
 "aux": [
 "aux:I.34",
@@ -78898,6 +79051,7 @@
 "pick:=:t:I.34",
 "pick:any:I.36",
 "pick:any:I.43",
+"pick:any:ax.absurd",
 "pick:any:ax.add",
 "pick:any:ax.whole_part_sum",
 "pick:any:c.I31.line",
@@ -96252,7 +96406,9 @@
 "sketch": [
 "I.19",
 "def.right",
-"I.32.sum"
+"I.32.sum",
+"suppose",
+"ax.absurd"
 ],
 "aux": [
 "aux:I.19",
@@ -96267,6 +96423,7 @@
 "pick": [
 "pick:any:I.19",
 "pick:any:I.32.sum",
+"pick:any:ax.absurd",
 "pick:any:def.right"
 ]
 },
@@ -104485,6 +104642,7 @@
 "I.5",
 "I.5.under",
 "I.13",
+"ax.whole_part_sum",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -104513,6 +104671,7 @@
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
+"pick:any:ax.whole_part_sum",
 "pick:any:c.I3",
 "pick:any:c.I3.on",
 "pick:any:def.circle"
@@ -105496,7 +105655,7 @@
 "I.15",
 "I.4",
 "I.27",
-"ax.absurd"
+"def.I.23"
 ],
 "aux": [
 "aux:I.15",
@@ -105515,7 +105674,7 @@
 "pick:=:t:I.4",
 "pick:any:I.15",
 "pick:any:I.27",
-"pick:any:ax.absurd"
+"pick:any:def.I.23"
 ]
 },
 {
@@ -107447,6 +107606,8 @@
 "def.circle",
 "rec.meets",
 "def.III.2",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -107472,6 +107633,7 @@
 "pick:=:t:I.4",
 "pick:any:I.29.int",
 "pick:any:I.8",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
@@ -135839,7 +136001,9 @@
 "I.43",
 "I.36",
 "ax.add",
-"ax.whole_part_sum"
+"ax.whole_part_sum",
+"suppose",
+"ax.absurd"
 ],
 "aux": [
 "aux:I.34",
@@ -135860,6 +136024,7 @@
 "pick:=:t:I.34",
 "pick:any:I.36",
 "pick:any:I.43",
+"pick:any:ax.absurd",
 "pick:any:ax.add",
 "pick:any:ax.whole_part_sum",
 "pick:any:c.I31.line",
@@ -151416,6 +151581,9 @@
 "I.17",
 "I.19",
 "I.29.alt",
+"suppose",
+"ax.absurd",
+"def.I.23",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -151449,11 +151617,13 @@
 "pick:any:I.19",
 "pick:any:I.29.alt",
 "pick:any:I.29.int",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
 "pick:any:c.I12",
 "pick:any:c.I9",
+"pick:any:def.I.23",
 "pick:any:def.III.2",
 "pick:any:def.circle"
 ]
@@ -152217,7 +152387,9 @@
 "sketch": [
 "I.28.int",
 "def.right",
-"I.29.int"
+"I.29.int",
+"suppose",
+"def.I.23"
 ],
 "aux": [
 "aux:I.28.int",
@@ -152232,6 +152404,7 @@
 "pick": [
 "pick:any:I.28.int",
 "pick:any:I.29.int",
+"pick:any:def.I.23",
 "pick:any:def.right"
 ]
 },
@@ -160505,6 +160678,8 @@
 "ax.subtract",
 "def.circle",
 "rec.meets",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -160525,6 +160700,7 @@
 "pick": [
 "pick:any:I.20",
 "pick:any:I.29.int",
+"pick:any:ax.absurd",
 "pick:any:ax.add",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
@@ -164674,7 +164850,9 @@
 "sketch": [
 "def.III.2",
 "I.29.int",
-"I.27"
+"I.27",
+"suppose",
+"def.I.23"
 ],
 "aux": [
 "aux:I.27",
@@ -164689,6 +164867,7 @@
 "pick": [
 "pick:any:I.27",
 "pick:any:I.29.int",
+"pick:any:def.I.23",
 "pick:any:def.III.2"
 ]
 },
@@ -166086,6 +166265,11 @@
 "def.circle",
 "rec.meets",
 "I.19",
+"suppose",
+"ax.absurd",
+"I.5",
+"I.5.under",
+"I.16",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -166093,8 +166277,11 @@
 "ax.cancel"
 ],
 "aux": [
+"aux:I.16",
 "aux:I.19",
 "aux:I.29.int",
+"aux:I.5",
+"aux:I.5.under",
 "aux:c.I3",
 "aux:c.I3.on",
 "aux:g.circle",
@@ -166105,8 +166292,12 @@
 ],
 "aux_from": "bound",
 "pick": [
+"pick:any:I.16",
 "pick:any:I.19",
 "pick:any:I.29.int",
+"pick:any:I.5",
+"pick:any:I.5.under",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
@@ -168547,6 +168738,7 @@
 "rec.meets",
 "I.5",
 "I.5.under",
+"ax.whole_part_sum",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -168573,6 +168765,7 @@
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
+"pick:any:ax.whole_part_sum",
 "pick:any:c.I3",
 "pick:any:c.I3.on",
 "pick:any:def.circle"
@@ -172818,9 +173011,13 @@
 {
 "id": "u961ede2251",
 "sketch": [
-"I.17"
+"I.17",
+"suppose",
+"ax.add_unequal",
+"ax.absurd"
 ],
 "aux": [
+"aux:I.17",
 "aux:g.circle",
 "aux:g.join",
 "aux:g.mark",
@@ -172829,7 +173026,9 @@
 ],
 "aux_from": "bound",
 "pick": [
-"pick:any:I.17"
+"pick:any:I.17",
+"pick:any:ax.absurd",
+"pick:any:ax.add_unequal"
 ]
 },
 {
@@ -179041,7 +179240,9 @@
 "sketch": [
 "c.I10",
 "c.I11",
-"I.28.int"
+"I.28.int",
+"suppose",
+"def.I.23"
 ],
 "aux": [
 "aux:I.28.int",
@@ -179057,7 +179258,8 @@
 "pick": [
 "pick:any:I.28.int",
 "pick:any:c.I10",
-"pick:any:c.I11"
+"pick:any:c.I11",
+"pick:any:def.I.23"
 ]
 },
 {
@@ -183591,7 +183793,8 @@
 "c.I3.on",
 "def.circle",
 "I.5",
-"I.5.under"
+"I.5.under",
+"ax.whole_part_sum"
 ],
 "aux": [
 "aux:I.5",
@@ -183608,6 +183811,7 @@
 "pick": [
 "pick:any:I.5",
 "pick:any:I.5.under",
+"pick:any:ax.whole_part_sum",
 "pick:any:c.I3",
 "pick:any:c.I3.on",
 "pick:any:def.circle"
@@ -186530,6 +186734,8 @@
 "rec.meets",
 "I.28.int",
 "I.29.alt",
+"suppose",
+"def.I.23",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -186562,7 +186768,8 @@
 "pick:any:ax.whole_part_ang",
 "pick:any:c.I10",
 "pick:any:c.I11",
-"pick:any:c.I9"
+"pick:any:c.I9",
+"pick:any:def.I.23"
 ]
 },
 {
@@ -186574,6 +186781,8 @@
 "rec.meets",
 "I.28.int",
 "I.29.alt",
+"suppose",
+"def.I.23",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -186602,7 +186811,8 @@
 "pick:any:ax.cancel",
 "pick:any:ax.halves",
 "pick:any:ax.whole_part_ang",
-"pick:any:c.I9"
+"pick:any:c.I9",
+"pick:any:def.I.23"
 ]
 },
 {
@@ -239602,6 +239812,8 @@
 "def.right",
 "I.26.asa",
 "I.26.aas",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -239632,6 +239844,7 @@
 "pick:any:I.32.sum",
 "pick:any:I.5",
 "pick:any:I.5.under",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.halves",
@@ -241065,7 +241278,9 @@
 "ax.add",
 "fig.ang_sum",
 "ax.halves",
-"def.square"
+"def.square",
+"suppose",
+"ax.absurd"
 ],
 "aux": [
 "aux:I.34",
@@ -241084,6 +241299,7 @@
 "pick:=:t:I.34",
 "pick:any:I.5",
 "pick:any:I.5.under",
+"pick:any:ax.absurd",
 "pick:any:ax.add",
 "pick:any:ax.halves",
 "pick:any:def.IV.3",
@@ -244064,6 +244280,8 @@
 "c.I3.on",
 "def.circle",
 "rec.meets",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -244088,6 +244306,7 @@
 "pick:any:I.17",
 "pick:any:I.19",
 "pick:any:I.29.int",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
@@ -246492,6 +246711,8 @@
 "def.circle",
 "I.20",
 "rec.meets",
+"suppose",
+"ax.absurd",
 "post.5",
 "I.29.int",
 "ax.whole_part_ang",
@@ -246511,6 +246732,7 @@
 "pick": [
 "pick:any:I.20",
 "pick:any:I.29.int",
+"pick:any:ax.absurd",
 "pick:any:ax.add_unequal",
 "pick:any:ax.cancel",
 "pick:any:ax.whole_part_ang",
@@ -288806,7 +289028,9 @@
 "def.circle",
 "c.I10",
 "I.8",
-"def.right"
+"def.right",
+"suppose",
+"ax.absurd"
 ],
 "aux": [
 "aux:I.8",
@@ -288820,6 +289044,7 @@
 "aux_from": "bound",
 "pick": [
 "pick:any:I.8",
+"pick:any:ax.absurd",
 "pick:any:c.I10",
 "pick:any:def.circle",
 "pick:any:def.right"
