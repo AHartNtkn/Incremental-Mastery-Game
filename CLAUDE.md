@@ -67,7 +67,7 @@
 
 **Process has to earn its place.** Every check, review or required step has a cost each time it's used. We add one only for a failure that has actually happened, and only if it would have caught that failure at a cost well below what the failure cost. Process that can't show this is removed.
 
-**Build, don't type.** Anything a rule determines is produced by the code that implements the rule, never written by hand.
+**Values come only from agreed constraints.** A value that follows from constraints, such as a price, which skills come before which, or a problem's expected time, is calculated by code from the constraints in accepted text and from nothing else. Code that brings in any rule, number or assumption that accepted text doesn't contain is wrong, even if its results look reasonable. Nobody writes such a value in by hand, so changing a constraint changes every value that follows from it.
 
 **Output comes first.** Process exists to produce work. Imperfect work that can be looked at and fixed is better than none. An automated run that takes much longer than fifteen minutes means the procedure is wrong.
 

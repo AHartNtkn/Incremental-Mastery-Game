@@ -2,7 +2,7 @@
 
 Each problem has its own set of prerequisite skills: the skill's own, plus any others the problem's writer
 chose to use. The writer chooses by writing the problem; which skills it then needs follows from its worked
-solutions, so it is computed here and never typed (locked, "Build, don't type"). Every subject's problems
+solutions, so it is computed here and never typed (locked, "Values come only from agreed constraints"). Every subject's problems
 tool calls `needs_of` on each problem and stores what it returns with the problem; the game poses the
 problem only once the player has learned every skill in it (game/src/core/problems.ts).
 

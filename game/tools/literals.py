@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse numeric literals typed into the game's core modules (CLAUDE.md "Build, don't type"; decision "Research
+"""Refuse numeric literals typed into the game's core modules (CLAUDE.md "Values come only from agreed constraints"; decision "Research
 certificates and game constants are written by stages").
 
     python3 procedure/pipeline.py run game literals     # the gate; also run by tools/constants.py
