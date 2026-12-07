@@ -3,10 +3,10 @@
 // model). Time is in days.
 
 // The model's constants are written by the game-constants stage (constants.generated.ts):
-// W, DECAY, DIFF, S_MAX and RHO are sourced; FACT and TARGET (R(S, S) = 0.9, so a unit's interval equals
+// W, DECAY, DIFF, RHO, DESIRED_RETENTION and MAX_INTERVAL are sourced; FACT and TARGET (R(S, S) = 0.9, so a unit's interval equals
 // its stability) follow from DECAY, and S0, the stability a new skill's passed lesson leaves (note 146), from W.
-import { DECAY, DIFF, FACT, RHO, S0, S0_EASY, S0_GOOD, S0_HARD, S_MAX, STABILITY_MIN, TARGET, W } from "./constants.generated";
-export { DECAY, DIFF, FACT, RHO, S0, S_MAX, STABILITY_MIN, TARGET, W };
+import { DECAY, DESIRED_RETENTION, DIFF, FACT, MAX_INTERVAL, RHO, S0, S0_EASY, S0_GOOD, S0_HARD, STABILITY_MIN, TARGET, W } from "./constants.generated";
+export { DECAY, DESIRED_RETENTION, DIFF, FACT, MAX_INTERVAL, RHO, S0, STABILITY_MIN, TARGET, W };
 
 /** The grade of an observed success, from its time against the item's par (src/core/pace.ts; decision
  *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS's Hard, Good and Easy. */
@@ -23,7 +23,12 @@ export const recall = (s: number, age: number) => Math.pow(s, -DECAY) / Math.pow
 
 // The planner simulates every future success as Good.
 export const sSuccess = (s: number, r: number, grade: Grade = "good") =>
-  Math.min(S_MAX, s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * GRADE_FACTOR[grade]));
+  s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * GRADE_FACTOR[grade]);
+
+/** FSRS-6's next interval in whole days (fsrs 6.3.4 Scheduler._next_interval): the age at which recall falls
+ *  to the desired retention, rounded, at least one day and at most MAX_INTERVAL. */
+export const nextInterval = (s: number) =>
+  Math.min(MAX_INTERVAL, Math.max(1, Math.round((s / FACT) * (Math.pow(DESIRED_RETENTION, 1 / DECAY) - 1))));
 
 export function sLapse(s: number, r: number): number {
   const scale = W[11] * Math.pow(DIFF, -W[12]) * Math.exp(W[14] * (1 - r));
@@ -38,7 +43,7 @@ export function sLapse(s: number, r: number): number {
 /** FSRS-6's same-day review (note 146): S e^(w17 (G - 3 + w18)) S^(-w19), never lowered by a success.
  *  A lesson's scored items after its first presentation are same-day reviews. */
 export const sSameDay = (s: number, grade: Grade) =>
-  Math.min(S_MAX, s * Math.max(1, Math.exp(W[17] * (GRADE_NUMBER[grade] - 3 + W[18])) * Math.pow(s, -W[19])));
+  s * Math.max(1, Math.exp(W[17] * (GRADE_NUMBER[grade] - 3 + W[18])) * Math.pow(s, -W[19]));
 
 export type UnitMem = { s: number; last: number };
 /** A learned skill's unit: its memory, and whether the skill is mastered (design.md "Philosophy: mastery

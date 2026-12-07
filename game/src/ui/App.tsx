@@ -5,7 +5,7 @@ import { Model } from "../core/planner";
 import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
   DAY_MS, advance, buildReward, nowDays, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
-  pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
+  pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
@@ -106,7 +106,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [nextResearch, setNextResearch] = useState<Map<string, number>>(new Map());
   const [forecastDone, setForecastDone] = useState(false);
   useEffect(() => {
-    const it = researchForecast(g, nodes, model, drawOf);
+    const it = researchForecast(g, nodes, model);
     let h = 0;
     setForecastDone(false);
     const step = () => {
@@ -266,7 +266,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           node={card}
           kind={open.kind}
           dev={dev}
-          reviewTree={g.day?.reviewTrees[card.id]}
           problems={g.problems}
           now={nowDays(g)}
           learned={learnedIn(g)}
@@ -280,9 +279,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
               flash(res.earned);
             } else {
               const res = finishReview(g, card, out, nodes);
-              // the day's research is done and the player is still here: the planner plans the extra time
-              // (decision 2026-11-24 "No daily goal")
-              setG((x) => { const r = finishReview(x, card, out, nodes).g; return pendingReviews(r).length ? r : studyMore(r, nodes, model, drawOf); });
+              setG((x) => finishReview(x, card, out, nodes).g);
               if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
             }
           }}

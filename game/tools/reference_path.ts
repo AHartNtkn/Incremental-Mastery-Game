@@ -5,21 +5,17 @@
 //
 // The member (note 90 §§1-2, as amended after review 1): a session at every daily return (note 11 δ₋ = 1),
 // at the start of each lattice day, every task passed on its first attempt, playing the game's own loop:
-// advance (which plans the day with planDay at assumedBudget and daySeed) and then completeToday, the
-// all-pass follower the game's research forecast uses (collect the ripe inspiration, do the day's research,
-// build the planned lessons while the store pays for them). The lesson's price in inspiration can hold a
-// lesson back; a held member is slower, and the run keeps it as it is. It takes as many lessons a day as the
-// plan holds (no cap: note 90 §1 as amended 2026-12-01). On a day with a lesson open and none planned it takes
-// the offer's first lesson (note 90 §2 as amended); it refuses a day with a node unbuilt and the offer empty.
+// advance (which plans the day: FSRS-6's due reviews and every ready lesson) and then completeToday, the
+// all-pass follower (collect the ripe inspiration, do the day's due research, build every ready lesson in offer
+// order while the store pays for them). The lesson's price in inspiration can hold a lesson back; a held member
+// is slower, and the run keeps it as it is. It refuses a day with a node unbuilt and no ready lesson.
 //
-// The start day (note 90 §3): the planner reads the clock only in the town's own days (game.ts townState: the
-// rollout seed and the rotation phase; decision 2026-12-01 "The planner's seed counts the town's days"), so every
+// The start day (note 90 §3): the plan reads the clock only in the town's own days (game.ts townState), so every
 // start day gives the same member and the run plays one (Q = 1). The envelope code stays general: each building
 // at the latest return any start builds its j-th building, and the pointwise least m̄ and L.
 //
 // Nothing here is a chosen number. Every rule it applies is the game's function that implements it:
-// normalize, Model, newGame, advance, completeToday, courseSchedule, rotationPeriod,
-// DAY_MS, amplifierDays. The clock is the run's: the time zone is UTC and each return is at a
+// normalize, Model, newGame, advance, completeToday, DAY_MS, amplifierDays. The clock is the run's: the time zone is UTC and each return is at a
 // lattice day's start, so the lattice day is the calendar day (residual, note 90 §5).
 
 process.env.TZ = "UTC";
@@ -30,8 +26,7 @@ import { monumentNeeds, type PuzzleMoves } from "../src/content/monuments";
 import { join } from "node:path";
 import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
-import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
-import { DAY_MS, advance, buy, canAfford, completeToday, finishLesson, lessonChoices, newGame, success, type GameState } from "../src/core/game";
+import { DAY_MS, advance, completeToday, lessonChoices, newGame, type GameState } from "../src/core/game";
 import { amplifierDays } from "../src/core/coins";
 import { normalize, type DagFile, type Monument, type Node } from "../src/content/schema";
 import type { ReferencePath } from "../src/core/coin-schedule";
@@ -44,14 +39,8 @@ export type StartRun = {
   /** Node ids in the order built, and the return at which each was built. */
   order: string[];
   at: number[];
-  budgets: number[];
-  regimes: string[];
   /** Returns at which the planned lesson was held back by its price. */
   held: number[];
-  /** Returns at which the plan had no lesson while one was open, so the member took the offer's first (note 90 §2). */
-  more: number[];
-  /** Rotation periods met on this run. */
-  periods: number[];
   /** Per return j: mean amplifier over [j, j + 1) after that return's tasks, and L on arrival. */
   mbar: number[];
   L: number[];
@@ -65,32 +54,20 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
   Date.now = () => clock;
   try {
     let g: GameState = newGame(subject, nodes);
-    const run: StartRun = { start, order: [], at: [], budgets: [], regimes: [], held: [], more: [], periods: [], mbar: [], L: [] };
+    const run: StartRun = { start, order: [], at: [], held: [], mbar: [], L: [] };
     let end = Infinity;
     for (let j = 0; j < Math.max(end, until); j++) {
       clock = (start + j) * DAY_MS;
       const t = start + j;
       g = advance(g, nodes, m);
-      const day = g.day!;
       const open = nodes.some((n) => g.sites[n.id] !== "built");
-      const schedule = courseSchedule(m, day.budget);
-      if (schedule.regime === "rotate" && !run.periods.includes(rotationPeriod(schedule))) run.periods.push(rotationPeriod(schedule));
-      run.budgets.push(day.budget);
-      run.regimes.push(schedule.regime);
       run.L.push(g.coins.L);
       const before = new Set(nodes.filter((n) => g.sites[n.id] === "built").map((n) => n.id));
       g = completeToday(g, nodes);
-      // Note 90 §2 as amended 2026-12-01: a lesson is open and the day's plan held none (every ready lesson is longer
-      // than the budget), so the member takes the offer's first lesson (game.ts lessonChoices), as a player who wants to
-      // go on may: the least departure from the plan that still finishes the course.
-      if (open && day.lessonSlots === 0) {
-        const id = lessonChoices(g, nodes, m)[0];
-        if (id === undefined) {
-          const stuck = nodes.filter((n) => g.sites[n.id] !== "built").map((n) => n.id);
-          throw new Refusal(`start ${start}, return ${j}: ${stuck.length} nodes are unbuilt but none is a ready lesson (game.ts lessonChoices is empty), e.g. ${stuck.slice(0, 5).join(", ")}`);
-        }
-        const n = nodes.find((x) => x.id === id)!;
-        if (canAfford(g, n)) { g = finishLesson(buy(g, n), n, success(n), nodes).g; run.more.push(j); }
+      // stuck: a node unbuilt, no lesson ready, and every learned skill already mastered, so no review can open one
+      if (open && !lessonChoices(g, nodes, m).length && Object.values(g.mem).every((u) => u.mastered)) {
+        const stuck = nodes.filter((n) => g.sites[n.id] !== "built").map((n) => n.id);
+        throw new Refusal(`start ${start}, return ${j}: ${stuck.length} nodes are unbuilt but none is a ready lesson, e.g. ${stuck.slice(0, 5).join(", ")}`);
       }
       const now = nodes.filter((n) => g.sites[n.id] === "built" && !before.has(n.id));
       if (open && !now.length) run.held.push(j);
@@ -107,7 +84,7 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
 }
 
 
-export type ReferenceOutput = { about: string; subject: string; Q: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
+export type ReferenceOutput = { about: string; subject: string; Q: number; path: ReferencePath; starts: StartRun[] };
 
 /** A monument as the run reads it: its id, its puzzle's id, and the nodes whose buildings must stand before it
  *  opens (monumentNeeds of src/content/monuments.ts, from the town file, the subject's puzzles and its catalog). */
@@ -130,7 +107,7 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
     throw new Refusal(`the DAG declares ${k}; monuments and their puzzles are town content (game/content/<subject>/town/monuments.json, decision 2026-11-30 "A monument opens when the units its puzzle's moves use are learned")`);
   const nodes = normalize({ dag, catalog: null as never, items: {}, label: dag.subject });
   const m = new Model(nodes);
-  // The planner reads the clock only in the town's own days (game.ts townState: the seed and the rotation phase),
+  // The plan reads the clock only in the town's own days (game.ts townState),
   // so every start day gives the same member, and one start is the whole class of starts (Q = 1).
   const Q = 1;
   const runs = new Map<number, StartRun>([[0, runFrom(nodes, m, dag.subject, 0)]]);
@@ -143,10 +120,9 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
     monuments: monuments.map((mo) => ({ id: mo.id, opens: Math.max(...starts.map((r) => openingOn(r, mo.needs))) })),
     puzzles: monuments.map((mo) => ({ id: mo.puzzle, monument: mo.id })),
   };
-  const rotationPeriods = [...new Set(starts.flatMap((r) => r.periods))].sort((a, b) => a - b);
   return {
     about: "Written by `python3 procedure/pipeline.py run game reference-path` (game/tools/reference_path.ts, note 90 Rule R); do not edit. `path` is the ReferencePath of game/src/core/coin-schedule.ts: the envelope over every start residue of the fastest member playing the game's loop (each building at the latest return any start builds its j-th, the least m̄ and L at each return); buildings carry their order of building as ids. `starts` are the per-start runs it is taken over.",
-    subject: dag.subject, Q, rotationPeriods, path, starts,
+    subject: dag.subject, Q, path, starts,
   };
 }
 

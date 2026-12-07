@@ -26,52 +26,28 @@
    "read": "DIFF"
   },
   {
-   "name": "S_MAX",
-   "source": "sim/mastery_sim.py",
-   "why": "Stability cap C = 3650 days (note 41 §1; note 09 cap growth); the certificate 49-course-bounds.py uses the same cap.",
-   "read": "S_MAX"
-  },
-  {
    "name": "RHO",
    "source": "sim/mastery_sim.py",
    "why": "Lesson success ceiling rho of a ready learner (note 41 equation (8)).",
    "read": "RHO"
   },
   {
+   "name": "DESIRED_RETENTION",
+   "value": "9/10",
+   "source": "2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it",
+   "why": "fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32."
+  },
+  {
+   "name": "MAX_INTERVAL",
+   "value": 36500,
+   "source": "2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it",
+   "why": "fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153)."
+  },
+  {
    "name": "MA_KP_QUESTIONS",
    "value": 5,
    "source": "2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window",
    "why": "Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02)."
-  },
-  {
-   "name": "ROTATE_STABILITY_FLOOR",
-   "value": "1/20",
-   "source": "docs/theory/75-planner-objective-below-hold.md",
-   "why": "Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]."
-  },
-  {
-   "name": "ROTATE_GAP_TIGHT",
-   "value": 6,
-   "source": "docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md",
-   "why": "Q2 (14), D = 5: the amortized recall-deficit certificate with alpha = ROTATE_DEFICIT_TIGHT holds for every review gap 2..6 days (a rotation of at most three baskets); verified by the archived verifier."
-  },
-  {
-   "name": "ROTATE_DEFICIT_TIGHT",
-   "value": "1/1000",
-   "source": "docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md",
-   "why": "Q2 (22): for gaps up to ROTATE_GAP_TIGHT a unit's long-run recall deficit is at most 1/1000 per day, so the gain g >= n - sum_v min(1, k_v/1000)."
-  },
-  {
-   "name": "ROTATE_GAP_WIDE",
-   "value": 43,
-   "source": "docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md",
-   "why": "Q2 (18), D = 5: the certificate with alpha = ROTATE_DEFICIT_WIDE holds for every gap 2..43 days (a rotation of at most 21 baskets)."
-  },
-  {
-   "name": "ROTATE_DEFICIT_WIDE",
-   "value": "1/100",
-   "source": "docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md",
-   "why": "Q2 (23): for gaps up to ROTATE_GAP_WIDE, g >= n - sum_v min(1, k_v/100). Beyond it only the floor fallback (25), g >= sum_v R(STABILITY_MIN, P)^k_v, holds; that is computed, not an input."
   },
   {
    "name": "COIN_RETURN_DAYS",
@@ -84,29 +60,6 @@
    "value": 7,
    "source": "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed",
    "why": "delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (docs/vision/project-lead-in-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it."
-  },
-  {
-   "name": "LP_GROUPS",
-   "value": [
-    1,
-    2,
-    4,
-    8,
-    16,
-    32,
-    64,
-    128,
-    256,
-    512
-   ],
-   "source": "sim/mastery_sim.py",
-   "why": "theory/08's dyadic age groups h <= l < 2h of the LP candidate, up to the cutoff the simulator's lp_review_rates uses (decision 2026-11-24 'The scheduler is derived': LP rounding stays in as a candidate plan)."
-  },
-  {
-   "name": "LP_TOLERANCE",
-   "value": "1/1000000000",
-   "source": "sim/mastery_sim.py",
-   "why": "The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound."
   },
   {
    "name": "FIRST_LESSON_EARNS",
@@ -165,102 +118,11 @@
    "readme_choice": 15
   },
   {
-   "name": "DELTA",
-   "value": "1/180",
-   "readme_choice": 5,
-   "source": "docs/decisions.md",
-   "why": "Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md."
-  },
-  {
    "name": "CELLS",
    "value": 24,
    "readme_choice": 5,
    "source": "game/README.md",
    "why": "Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5)."
-  },
-  {
-   "name": "PLANNER_HORIZON_DAYS",
-   "value": 10,
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "Rollout length: 'ten-day, eight-sample rollouts'. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts.md."
-  },
-  {
-   "name": "PLANNER_ROLLOUTS",
-   "value": 8,
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "Rollout samples per candidate. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts.md."
-  },
-  {
-   "name": "MA_TARGET",
-   "value": "9/10",
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "Recall threshold of the Math Academy-style continuation and candidate policies, outside the certified regimes."
-  },
-  {
-   "name": "MA_TARGET_LOW",
-   "value": "4/5",
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "The candidate policy with a lower recall threshold."
-  },
-  {
-   "name": "MA_TARGET_HIGH",
-   "value": "19/20",
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "The candidate policy with a higher recall threshold."
-  },
-  {
-   "name": "MA_MIN_READINESS",
-   "value": "9/20",
-   "readme_choice": 5,
-   "source": "docs/decisions.md",
-   "why": "Readiness below which a candidate policy reviews a weak prerequisite instead of a lesson. The decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44' says no result supports this cutoff and removed it from the lesson offer; it survives only inside the candidate policies."
-  },
-  {
-   "name": "LAMBDA_BISECTIONS",
-   "value": 30,
-   "readme_choice": 12,
-   "source": "game/README.md",
-   "why": "Bisection steps for the minute price lambda of note 41 §2 equation (6) (a computational limit of the review-length rule)."
-  },
-  {
-   "name": "RECENT_DAYS",
-   "value": 7,
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days)."
-  },
-  {
-   "name": "FIRST_DATES",
-   "value": 14,
-   "readme_choice": 12,
-   "source": "game/README.md",
-   "why": "Declared computational limit of the review-length rule: first dates up to 14 days."
-  },
-  {
-   "name": "MAX_LEAVES",
-   "value": 1024,
-   "readme_choice": 12,
-   "source": "game/README.md",
-   "why": "Declared computational limit: at most 1,024 records per review tree."
-  },
-  {
-   "name": "LEAF_GRID_PER_DOUBLING",
-   "value": 8,
-   "readme_choice": 5,
-   "source": "docs/theory/75-planner-objective-below-hold.md",
-   "why": "Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet)."
-  },
-  {
-   "name": "LEAF_CYCLES",
-   "value": 32,
-   "readme_choice": 5,
-   "source": "docs/theory/75-planner-objective-below-hold.md",
-   "why": "Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5)."
   },
   {
    "name": "TUNING.standardDayMin",

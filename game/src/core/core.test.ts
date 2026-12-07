@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
-import { recall, S0, S_MAX, sLapse, STABILITY_MIN, sSuccess, TARGET, W } from "./memory";
+import { MAX_INTERVAL, nextInterval, recall, S0, sLapse, STABILITY_MIN, TARGET, W } from "./memory";
 import { S_MASTERED } from "./constants.generated";
-import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
-import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, remediation, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, unstarted, nowMs, pendingReviews, studyMore, type GameState } from "./game";
+import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
+import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, unstarted, nowMs, pendingReviews, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -34,31 +34,33 @@ describe("inspiration coming in", () => {
 });
 
 describe("planner", () => {
-  it("plans a first lesson on an empty town within the budget", () => {
+  it("follows FSRS-6's intervals: a unit is due once its interval since its last practice has run out", () => {
+    // at desired retention 0.9 the interval is the stability, rounded, between one day and MAX_INTERVAL
+    expect(nextInterval(S0)).toBe(1);
+    expect(nextInterval(10.4)).toBe(10);
+    expect(nextInterval(1e6)).toBe(MAX_INTERVAL);
     const st = SimState.from(model, {}, 100);
-    for (let seed = 0; seed < 32; seed++) {
-      const plan = planDay(model, st, 15, seed);
-      expect(plan.actions.some((a) => a.kind === "lesson")).toBe(true);
-      const minutes = plan.actions.reduce((a, x) => a + (x.kind === "lesson" ? model.lessonMin[x.node] : model.reviewMin[x.node]), 0);
-      expect(minutes).toBeLessThanOrEqual(15);
-    }
-    expect(planDay(model, st, 0, 1).actions).toEqual([]);
+    const u = model.own[0];
+    st.learned[u] = 1; st.s[u] = 10; st.last[u] = 91;
+    expect(dueUnits(st).has(u)).toBe(false);
+    st.last[u] = 90;
+    expect(dueUnits(st).has(u)).toBe(true);
+  });
+
+  it("plans every due review and every ready lesson, whatever the minutes", () => {
+    const st = SimState.from(model, {}, 100);
+    const plan = planDay(model, st);
+    expect(plan.filter((a) => a.kind === "lesson").map((a) => a.node).sort()).toEqual(frontier(model, st).sort());
+    expect(plan.some((a) => a.kind === "review")).toBe(false);
+    for (const i of frontier(model, st)) { const u = model.own[i]; st.learned[u] = 1; st.s[u] = 1; st.last[u] = 99; }
+    const covered = new Set(planDay(model, st).filter((a) => a.kind === "review").flatMap((a) => model.K[a.node]));
+    for (const u of dueUnits(st)) expect(covered.has(u)).toBe(true);
   });
 
   it("caps a lapse at S / e^(w17 w18) and never lets it fall below FSRS-6's floor", () => {
     expect(sLapse(1, recall(1, 1))).toBeLessThanOrEqual(1 / Math.exp(W[17] * W[18]));
     expect(sLapse(STABILITY_MIN, recall(STABILITY_MIN, 30))).toBe(STABILITY_MIN);
     expect(sLapse(1.01 * STABILITY_MIN, recall(1.01 * STABILITY_MIN, 30))).toBe(STABILITY_MIN);
-  });
-
-  it("records the multi-node and single-unit guarantees in the saved day event", () => {
-    const town = advance(newGame("stub", nodes), nodes, model);
-    expect(town.day?.lessonSlots).toBe(1);
-    expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ [\d.]+ nodes a day, no finite bias bound against the cap ceiling exists/);
-    const one = [{ ...nodes[0], components: [], prereqs: [] }];
-    const start = advance(newGame("single", nodes), one, new Model(one));
-    expect(start.day?.lessonSlots).toBe(1);
-    expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ [\d.]+ nodes a day, no finite bias bound against the cap ceiling exists/);
   });
 });
 
@@ -78,18 +80,13 @@ describe("a few days of play", () => {
           reviews++;
           continue;
         }
-        if (lessonsLeft(g) > 0) {
-          const c = lessonChoices(g, nodes, model)[0];
-          if (!c) break;
-          const n = byId.get(c)!;
-          if (!canAfford(g, n)) break;
-          g = buy(g, n);
-          g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, nodes).g;
-          built++;
-          continue;
-        }
-        g = studyMore(g, nodes, model);
-        if (!pendingReviews(g).length && !lessonsLeft(g)) break;
+        const c = lessonChoices(g, nodes, model)[0];
+        if (!c) break;
+        const n = byId.get(c)!;
+        if (!canAfford(g, n)) break;
+        g = buy(g, n);
+        g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, nodes).g;
+        built++;
       }
       g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
       g = { ...g, purse: collect(g.purse) };
@@ -111,8 +108,8 @@ describe("lesson offer", () => {
     const st = SimState.from(model, g.mem, latticeDay(nowMs(g)));
     const ready = frontier(model, st).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
     expect(new Set(lessonChoices(g, nodes, model))).toEqual(new Set(ready));
-    // taking more lessons than the plan holds keeps the rest on offer
-    g = { ...g, lessonsDone: (g.day?.lessonSlots ?? 0) + 5 };
+    // taking many lessons keeps the rest on offer
+    g = { ...g, lessonsDone: 5 };
     expect(new Set(lessonChoices(g, nodes, model))).toEqual(new Set(ready));
   });
 
@@ -128,7 +125,7 @@ describe("lesson offer", () => {
   });
 });
 
-describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
+describe("after a failed lesson, a blamed prerequisite (note 153 item 6)", () => {
   // a town with add built and mastered (its teaching skipped, rated Good); the next day add is researched and
   // passed, then sub fails with add's commit wrong. Add was practised that day, so the failure is not a review
   // of it and add stays mastered; add is weak afterwards.
@@ -140,31 +137,15 @@ describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
     expect(g.mem.add.mastered).toBe(true);
     return advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
   };
-  const failSub = (sAdd: number, days = 1) => {
+  it("a failure the same day as its practice leaves the prerequisite mastered; its lapse brings its review due by FSRS", () => {
     let g = finishReview(mastered(), add, { pass: true, units: { add: true } }, nodes).g;
+    const sBefore = g.mem.add.s;
     g = finishLesson(buy(g, sub), sub, { pass: false, units: { add: false, sub: false } }, nodes).g;
     expect(g.mem.add.mastered).toBe(true);
-    expect(g.events.filter((e) => e.kind === "lesson").at(-1)!.failed).toEqual(["add"]);
-    g = { ...g, mem: { ...g.mem, add: { ...g.mem.add, s: sAdd } } };
-    return advance({ ...g, offsetMs: g.offsetMs + days * DAY_MS }, nodes, model);
-  };
-
-  it("holds the lesson and offers the prerequisite's research exactly when the planner's objective prefers it", () => {
-    const seen = new Set<boolean>();
-    for (const [s, days] of [[0.05, 1], [0.05, 4], [0.3, 4], [3, 4], [30, 4], [0.3, 12]]) {
-      const g = failSub(s, days);
-      const t = latticeDay(nowMs(g));
-      const st = SimState.from(model, g.mem, t);
-      const sub = nodes.findIndex((n) => n.id === "sub"), add = nodes.findIndex((n) => n.id === "add");
-      const seed = daySeed(t - g.founded);
-      const [retry, remedy] = scoreFirstDays(model, st, g.day!.budget, seed, [[{ kind: "lesson", node: sub }], [{ kind: "review", node: add }]]);
-      // with nothing else planned, the rule holds the lesson exactly when the remediation scores higher
-      expect("sub" in remediation(g, nodes, model, st, g.day!.budget, [], seed)).toBe(remedy > retry);
-      const held = "sub" in g.day!.remediate;
-      seen.add(held);
-      expect(lessonChoices(g, nodes, model).includes("sub")).toBe(!held);
-      if (held) expect(pendingReviews(g)).toContain("add");
-    }
+    expect(g.mem.add.s).toBeLessThanOrEqual(sBefore);
+    expect(lessonChoices(g, nodes, model)).not.toContain("sub");
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    expect(lessonChoices(g, nodes, model)).toContain("sub");
   });
 
   it("a failure on a later day takes the prerequisite's mastery away, and the lesson waits for a Good review of it", () => {
@@ -176,26 +157,6 @@ describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
     expect(g.mem.add.mastered).toBe(true);
     g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
     expect(lessonChoices(g, nodes, model)).toContain("sub");
-  });
-
-  it("a held lesson waits for the day; after the research the evidence is used up and it comes back", () => {
-    let g = failSub(0.05, 4);
-    g = { ...g, day: { ...g.day!, remediate: { sub: ["add"] } } };
-    expect(lessonChoices(g, nodes, model)).not.toContain("sub");
-    g = finishReview(g, byId.get("add")!, { pass: true, units: { add: true } }, nodes).g;
-    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
-    expect(g.day!.remediate).toEqual({});
-    expect(lessonChoices(g, nodes, model)).toContain("sub");
-  });
-
-  it("never holds a lesson whose failure blamed no earlier unit", () => {
-    let g: GameState = newGame("stub", nodes);
-    g = advance(g, nodes, model);
-    const add = byId.get("add")!;
-    g = finishLesson(buy(g, add), add, { pass: false, units: { add: false } }, nodes).g;
-    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
-    expect(g.day!.remediate).toEqual({});
-    expect(lessonChoices(g, nodes, model)).toContain("add");
   });
 });
 

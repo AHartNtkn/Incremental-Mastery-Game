@@ -19,7 +19,7 @@ class Derivations(unittest.TestCase):
     def test_pool_problems_note_129(self):
         # note 129 §3: the densest never-failing schedule (a 7-problem lesson, then all Hard) poses 16
         # problems within the 750 days a problem solved Easy stays at recall 1/2 or above
-        self.assertEqual(C.posings_within_recall(V["W"], V["DIFF"], V["S_MAX"], V["W"][15], C.FSRS_TARGET, 7,
+        self.assertEqual(C.posings_within_recall(V["W"], V["DIFF"], V["W"][15], C.FSRS_TARGET, 7,
                                                  V["REMEMBER_BOUND"], C.fsrs_fact(V["DECAY"]), V["DECAY"]), 16)
 
     def test_note_42(self):
@@ -79,8 +79,8 @@ class Refusals(unittest.TestCase):
     def test_the_stored_inputs_load(self):
         C.INPUTS = self.saved
         v, kind, _ = C.load_inputs()
-        self.assertEqual(kind["DELTA"], "provisional")
-        self.assertEqual(v["DELTA"], F(1, 180))
+        self.assertEqual(kind["DESIRED_RETENTION"], "sourced")
+        self.assertEqual(v["DESIRED_RETENTION"], F(9, 10))
 
 
 if __name__ == "__main__":

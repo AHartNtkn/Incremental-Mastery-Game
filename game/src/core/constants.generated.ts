@@ -15,41 +15,23 @@ export const DECAY = -0.1542;
 /** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, constraints.md K5). Source: sim/mastery_sim.py. */
 export const DIFF = 5;
 
-/** sourced: Stability cap C = 3650 days (note 41 §1; note 09 cap growth); the certificate 49-course-bounds.py uses the same cap. Source: sim/mastery_sim.py. */
-export const S_MAX = 3650;
-
 /** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: sim/mastery_sim.py. */
 export const RHO = 0.9;
 
+/** sourced: fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32. Source: 2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it. */
+export const DESIRED_RETENTION = 0.9;
+
+/** sourced: fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153). Source: 2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it. */
+export const MAX_INTERVAL = 36500;
+
 /** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
 export const MA_KP_QUESTIONS = 5;
-
-/** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold.md. */
-export const ROTATE_STABILITY_FLOOR = 0.05;
-
-/** sourced: Q2 (14), D = 5: the amortized recall-deficit certificate with alpha = ROTATE_DEFICIT_TIGHT holds for every review gap 2..6 days (a rotation of at most three baskets); verified by the archived verifier. Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
-export const ROTATE_GAP_TIGHT = 6;
-
-/** sourced: Q2 (22): for gaps up to ROTATE_GAP_TIGHT a unit's long-run recall deficit is at most 1/1000 per day, so the gain g >= n - sum_v min(1, k_v/1000). Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
-export const ROTATE_DEFICIT_TIGHT = 0.001;
-
-/** sourced: Q2 (18), D = 5: the certificate with alpha = ROTATE_DEFICIT_WIDE holds for every gap 2..43 days (a rotation of at most 21 baskets). Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
-export const ROTATE_GAP_WIDE = 43;
-
-/** sourced: Q2 (23): for gaps up to ROTATE_GAP_WIDE, g >= n - sum_v min(1, k_v/100). Beyond it only the floor fallback (25), g >= sum_v R(STABILITY_MIN, P)^k_v, holds; that is computed, not an input. Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
-export const ROTATE_DEFICIT_WIDE = 0.01;
 
 /** sourced: delta_- of note 85 Rule S, derived: the game plans and stamps practice on whole days, so a return more often than daily finds no new work and one day is the shortest gap that changes anything (note 88 §2, 798d907). Source: 2026-11-26. The game stamps practice on the memory model's day lattice. */
 export const COIN_RETURN_DAYS = 1;
 
 /** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (docs/vision/project-lead-in-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
 export const COIN_GATE_LEAD_DAYS = 7;
-
-/** sourced: theory/08's dyadic age groups h <= l < 2h of the LP candidate, up to the cutoff the simulator's lp_review_rates uses (decision 2026-11-24 'The scheduler is derived': LP rounding stays in as a candidate plan). Source: sim/mastery_sim.py. */
-export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
-
-/** sourced: The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound. Source: sim/mastery_sim.py. */
-export const LP_TOLERANCE = 0.000000001;
 
 /** sourced: the project lead 2026-12-02 00:56: the first lesson earns 1. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const FIRST_LESSON_EARNS = 1;
@@ -72,47 +54,8 @@ export const LESSON_AGREEING_SCORED = 2;
 /** provisional: PROVISIONAL (game/README.md choice 15). P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it. To be derived with the pass rule's tolerance (design.md Part D item 7). interfaces/src/engine/presentation.ts reads it from here. Source: procedure/P.md. */
 export const MAX_GUESS = 0.05;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md. Source: docs/decisions.md. */
-export const DELTA = 1 / 180;
-
 /** provisional: PROVISIONAL (game/README.md choice 5). Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5). Source: game/README.md. */
 export const CELLS = 24;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts.md. Source: game/README.md. */
-export const PLANNER_HORIZON_DAYS = 10;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Rollout samples per candidate. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts.md. Source: game/README.md. */
-export const PLANNER_ROLLOUTS = 8;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Recall threshold of the Math Academy-style continuation and candidate policies, outside the certified regimes. Source: game/README.md. */
-export const MA_TARGET = 0.9;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). The candidate policy with a lower recall threshold. Source: game/README.md. */
-export const MA_TARGET_LOW = 0.8;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). The candidate policy with a higher recall threshold. Source: game/README.md. */
-export const MA_TARGET_HIGH = 0.95;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Readiness below which a candidate policy reviews a weak prerequisite instead of a lesson. The decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44' says no result supports this cutoff and removed it from the lesson offer; it survives only inside the candidate policies. Source: docs/decisions.md. */
-export const MA_MIN_READINESS = 0.45;
-
-/** provisional: PROVISIONAL (game/README.md choice 12). Bisection steps for the minute price lambda of note 41 §2 equation (6) (a computational limit of the review-length rule). Source: game/README.md. */
-export const LAMBDA_BISECTIONS = 30;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days). Source: game/README.md. */
-export const RECENT_DAYS = 7;
-
-/** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit of the review-length rule: first dates up to 14 days. Source: game/README.md. */
-export const FIRST_DATES = 14;
-
-/** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit: at most 1,024 records per review tree. Source: game/README.md. */
-export const MAX_LEAVES = 1024;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet). Source: docs/theory/75-planner-objective-below-hold.md. */
-export const LEAF_GRID_PER_DOUBLING = 8;
-
-/** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5). Source: docs/theory/75-planner-objective-below-hold.md. */
-export const LEAF_CYCLES = 32;
 
 /** provisional: PROVISIONAL (game/README.md choice 10). Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's). Source: game/README.md. */
 export const STUB_LESSON_MIN = 8;
@@ -135,7 +78,7 @@ export const TARGET = 0.9;
 /** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
 export const S0 = 0.28420635927589494;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, S_MAX, DECAY, LESSON_AGREEING_SCORED. */
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, DECAY, LESSON_AGREEING_SCORED. */
 export const S_MASTERED = 2.7157725647516875;
 
 /** derived: FSRS-6 first-Again stability w0. From W. */
@@ -159,7 +102,7 @@ export const MAX_SCORED = 3;
 /** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall. From W, DIFF, S_MAX, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND. */
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall. From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND. */
 export const POOL_PROBLEMS = 16;
 
 export const TUNING = {
@@ -170,4 +113,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_LEAVES", "MAX_SCORED", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "POOL_PROBLEMS", "P_STAR", "RECENT_DAYS", "S0", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "S_MASTERED", "TUNING.standardDayMin"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_SCORED", "POOL_PROBLEMS", "P_STAR", "S0", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "S_MASTERED", "TUNING.standardDayMin"] as const;

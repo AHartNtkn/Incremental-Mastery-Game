@@ -29,21 +29,17 @@ describe("reference path (note 90 Rule R)", () => {
     expect(out.Q).toBe(1);
     expect(out.starts.map((s) => s.start)).toEqual([0]);
   });
-  it("gives the same member from every start day (the seed and the rotation phase count the town's days)", () => {
+  it("gives the same member from every start day (the plan reads only the town's days)", () => {
     const a = runFrom(nodes, model, stub.subject, 0), b = runFrom(nodes, model, stub.subject, 37);
     expect({ ...b, start: 0 }).toEqual(a);
   });
-  it("reproduces the stored stage output (the same on every run: no sampling outside the planner's seeded rollouts)", () => {
+  it("reproduces the stored stage output (the same on every run)", () => {
     const stored = JSON.parse(readFileSync(new URL("../test-fixtures/stub/reference.json", import.meta.url), "utf8"));
     expect(JSON.parse(JSON.stringify(out.path))).toEqual(stored.path);
   });
-  it("takes the offer's first lesson when every ready lesson is longer than the day's budget, and still builds the course (note 90 §2 as amended)", () => {
+  it("builds the course however long its lessons take: no day budget holds one back", () => {
     const heavy = { ...stub, nodes: stub.nodes.map((n) => ({ ...n, minutes: { lesson: 60, review: 1 } })) } as DagFile;
-    const h = referencePath(heavy);
-    for (const s of h.starts) {
-      expect(s.order.length).toBe(stub.nodes.length);
-      expect(s.more.length).toBeGreaterThan(0);
-    }
+    for (const s of referencePath(heavy).starts) expect(s.order.length).toBe(stub.nodes.length);
   }, 60_000);
   it("refuses a DAG that declares puzzles", () => {
     expect(() => referencePath({ ...stub, puzzles: [] } as DagFile)).toThrow(Refusal);

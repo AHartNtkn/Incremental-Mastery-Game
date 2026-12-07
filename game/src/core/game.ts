@@ -1,15 +1,13 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { S0, S_MAX, expose, firstStability, observe, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
+import { S0, expose, firstStability, observe, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
 import { bought, collect, economy, rateOf, ripen, setSkillEconomy, skillEconomy, skillPrice, TUNING, type Purse } from "./economy";
-import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFirstDays, type Action } from "./planner";
-import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
-import { courseSchedule } from "./course-schedule";
+import { Model, SimState, frontier, nextDueDays, planDay } from "./planner";
 import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
-import { LESSON_AGREEING_SCORED, PLANNER_HORIZON_DAYS, RECENT_DAYS } from "./constants.generated";
+import { LESSON_AGREEING_SCORED } from "./constants.generated";
 import { groupSize } from "./problems";
 import { posable, type Draw } from "../../../interfaces/src/engine/skillfree";
 import type { Node } from "../content/schema";
@@ -21,23 +19,14 @@ export type SiteState = "built" | "laid";
 export type DayPlan = {
   key: string;
   start: number;
-  budget: number;
+  /** The reviews due today (FSRS-6's own schedule, planner.ts dueReviews). */
   reviews: string[];
-  lessonSlots: number;
-  /** Each planned review's item tree (theory/42 Q3); its cap × item minutes is the review's
-   *  standard duration and budget charge (theory/44). */
-  reviewTrees: Record<string, ReviewTree>;
-  /** Nodes the planner chose for today's lessons, in its order. */
+  /** The lessons available at the day's start. */
   lessons: string[];
-  /** Failed lessons held today while a prerequisite is remediated first (note 42 Q3): lesson node → the
-   *  prerequisite nodes whose research comes first. The lesson returns the next day. */
-  remediate: Record<string, string[]>;
-  candidate: string;
-  rounds: number;
 };
 
 export type Event = { t: number; kind: "lesson" | "review" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string;
-  /** A failed lesson's call-tree evidence: the earlier units it observed failing (note 42 Q3's remediation reads it). */
+  /** A failed lesson's call-tree evidence: the earlier units it observed failing. */
   failed?: string[] };
 
 export type GameState = {
@@ -127,13 +116,6 @@ export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 /** Whether the player has learned a skill, by its node id: its lesson passed. */
 export const learnedIn = (g: GameState) => (skill: string) => g.sites[skill] === "built";
 
-/** The study budget the planner assumes: mean of recent study days, 15 minutes for a new player. */
-export function assumedBudget(g: GameState, today: string): number {
-  const days = Object.entries(g.minutes).filter(([k, v]) => k < today && v > 0).sort(([a], [b]) => (a < b ? -1 : 1)).slice(-RECENT_DAYS);
-  if (!days.length) return TUNING.standardDayMin;
-  return Math.max(TUNING.standardDayMin, days.reduce((a, [, v]) => a + v, 0) / days.length);
-}
-
 /** Bring the state up to the current time: ripen the fields and, on a new day, post prices and plan. */
 /** How each item's stored problems are drawn (the content's `draw`, theory/136) and how many it poses at its
  *  standard minutes (`n`, its worked example's group), for the scored groups a day's
@@ -180,28 +162,8 @@ export function advance(g: GameState, nodes: Node[], model: Model, drawOf?: Draw
   return g;
 }
 
-/** Size each planned review (theory/42 Q3) and keep reviews, in plan order, while every
- *  task's longest execution fits the budget together (theory/44 Q3 hard certificate). */
-function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[], lessonMinutes: number, budget: number): { kept: string[]; trees: Record<string, ReviewTree> } {
-  const lambda = minutePrice(model, st, budget);
-  let left = budget - lessonMinutes;
-  const protectBasket = courseSchedule(model, budget).regime !== "outside";
-  let reserved = protectBasket ? reviews.reduce((sum, i) => sum + model.reviewMin[i], 0) : 0;
-  const kept: string[] = [], trees: Record<string, ReviewTree> = {};
-  for (const i of reviews) {
-    const itemMin = model.reviewMin[i];
-    if (protectBasket) reserved -= itemMin;
-    if (itemMin > left) continue;
-    const tree = chooseReviewTree(model, st, i, Math.max(1, Math.floor((left - reserved) / itemMin)), lambda);
-    kept.push(nodes[i].id);
-    trees[nodes[i].id] = tree;
-    left -= tree.cap * itemMin;
-  }
-  return { kept, trees };
-}
-
-/** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
-export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees[n.id]?.cap ?? 1) * n.reviewMin;
+/** A review's standard duration: one scored item (a review is one FSRS rating). */
+export const reviewMinutes = (_g: GameState, n: Node) => n.reviewMin;
 
 /** The planner's state at lattice day t, in the town's own days: time counts from the day the town was
  *  founded, and each unit's last practice is shifted with it. Memory depends only on t − last, so this is the
@@ -219,119 +181,36 @@ export function townState(model: Model, g: GameState, t: number): SimState {
 export const daySeed = (day: number) => Math.floor(day * 1000) % 100000;
 
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
-  // The day is planned as of its start (local midnight), whenever the player
-  // first opens it: the plan is then a function of the state and the day
-  // alone, so researchDays can replay it exactly before the day comes.
+  // The day is planned as of its start (local midnight), whenever the player first opens it: the plan is
+  // then a function of the state and the day alone.
   const t = latticeDay(nowMs(g));
-  const budget = assumedBudget(g, key);
   const st = townState(model, g, t);
-  const plan = planDay(model, st, budget, daySeed(st.t));
-  // today's tasks at today's minutes (their scored groups, note 129 §3)
-  const today = model.dayModel?.(st.t) ?? model;
-  const remediate = remediation(g, nodes, today, st, budget, plan.actions, daySeed(st.t));
-  const held = new Set(Object.keys(remediate));
-  const lessons = plan.actions.filter((a) => a.kind === "lesson" && !held.has(nodes[a.node].id));
-  const lessonMinutes = lessons.reduce((a, x) => a + today.lessonMin[x.node], 0);
-  const idx = new Map(nodes.map((n, i) => [n.id, i]));
-  const planned = plan.actions.filter((a) => a.kind === "review").map((a) => a.node);
-  const extra = [...new Set(Object.values(remediate).flat())].map((id) => idx.get(id)!).filter((i) => !planned.includes(i));
-  const sized = sizeReviews(today, st, nodes, [...planned, ...extra], lessonMinutes, budget);
+  const plan = planDay(model, st);
   const day: DayPlan = {
-    key, start: t, budget, candidate: plan.candidate, rounds: 1,
-    reviews: sized.kept, reviewTrees: sized.trees,
-    lessonSlots: lessons.length,
-    lessons: lessons.map((a) => nodes[a.node].id),
-    remediate,
+    key, start: t,
+    reviews: plan.filter((a) => a.kind === "review").map((a) => nodes[a.node].id),
+    lessons: plan.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id),
   };
-  // Note 150's answer, Q1: against the cap ceiling every policy loses at a positive rate, so no finite bias bound exists.
-  const bias = "no finite bias bound against the cap ceiling exists (note 150)";
-  const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
-    + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper.toLocaleString("en")} nodes a day, ${bias}`
-    + (plan.leaves === "relative" ? " (note 75: rollouts undiscounted, leaves scored by the basket rule's relative value)." : ".");
+  const note = `FSRS-6 at desired retention: ${day.reviews.length} reviews due, ${day.lessons.length} lessons ready.`;
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
-/**
- * Note 42 Q3: after a failed lesson, "remediate a prerequisite first if its own call-tree evidence makes
- * that intervention preferable to retrying the new unit under the declared scheduling loss". The evidence
- * is the lesson's last failure: the earlier units it observed failing (Event.failed). The remediation is
- * research on the built nodes that own those units, while none of them has been practised since that
- * failure (a remediation is done once per failure). The two first days, today's planned reviews and other
- * lessons plus the retry, or plus the remediation, are scored by the planner's own objective at today's
- * budget (planner.ts scoreFirstDays); the remediation is chosen only when it scores strictly higher. The
- * lesson is then held for the day and its prerequisites' research is offered. Math Academy's version
- * (remedial reviews of key prerequisites after a second failure, The Math Academy Way, Remediation FAQ)
- * is a fixed rule; note 42 decides by the scheduling loss instead, at any failure.
- */
-export function remediation(g: GameState, nodes: Node[], model: Model, st: SimState, budget: number, planned: Action[], seed: number): Record<string, string[]> {
-  const out: Record<string, string[]> = {};
-  for (const i of frontier(model, st)) {
-    const v = nodes[i];
-    if (g.sites[v.id] === "built") continue;
-    const last = [...g.events].reverse().find((e) => e.kind === "lesson" && e.node === v.id);
-    if (!last || last.ok !== false || !last.failed?.length) continue;
-    const stamp = latticeDay(last.t * DAY_MS) + 1;
-    const owners = nodes.map((n, k) => [n, k] as const).filter(([n]) => isBuilt(g, n) && last.failed!.includes(n.unit) && (g.mem[n.unit]?.last ?? Infinity) <= stamp);
-    if (!owners.length) continue;
-    const ws = new Set(owners.map(([, k]) => k));
-    const base = planned.filter((a) => !(a.kind === "lesson" && a.node === i) && !(a.kind === "review" && ws.has(a.node)));
-    let left = budget - base.reduce((x, a) => x + (a.kind === "lesson" ? model.lessonMin[a.node] : model.reviewMin[a.node]), 0);
-    const fix: Action[] = [];
-    for (const [, k] of owners) if (model.reviewMin[k] <= left) { fix.push({ kind: "review", node: k }); left -= model.reviewMin[k]; }
-    if (!fix.length) continue;
-    const [retry, remedy] = scoreFirstDays(model, st, budget, seed, [[...base, { kind: "lesson", node: i }], [...base, ...fix]]);
-    if (remedy > retry) out[v.id] = fix.map((a) => nodes[a.node].id);
-  }
-  return out;
-}
-
-/** The player keeps going after the day's plan: replan with one more standard day's minutes
- *  (decision 2026-11-24 "No daily goal"). Lessons are always offered (lessonChoices), so what this
- *  adds is the research the planner would do with the extra time. */
-export function studyMore(g: GameState, nodes: Node[], base: Model, drawOf?: DrawOf): GameState {
-  if (!g.day) return g;
-  const t = latticeDay(nowMs(g));
-  const model = withGroups(g, nodes, base, drawOf);
-  const st = townState(model, g, t);
-  // one more standard day, and never less than the longest single task, so any lesson or research fits a round
-  const extra = Math.max(TUNING.standardDayMin, ...nodes.map((n) => Math.max(n.lessonMin, n.reviewMin)));
-  const plan = planDay(model, st, extra, daySeed(st.t) + g.day.rounds);
-  // A unit already practised today is not practised again today (as in the simulator).
-  const planned = plan.actions.filter((a) => a.kind === "review" && !g.day!.reviews.includes(nodes[a.node].id)).map((a) => a.node);
-  const slots = plan.actions.filter((a) => a.kind === "lesson").length;
-  const today = model.dayModel?.(st.t) ?? model;
-  const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + today.lessonMin[x.node], 0);
-  const sized = sizeReviews(today, st, nodes, planned, lessonMinutes, extra);
-  const reviews = sized.kept;
-  const lessons = [...g.day.lessons, ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
-  return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], reviewTrees: { ...g.day.reviewTrees, ...sized.trees }, lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
-}
-
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
-/** Lessons the day's plan still recommends. It bounds nothing the player may do; only the forecast
- *  path, which follows the plan, reads it. */
-export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
 
 /** Plots offered for a lesson now: every ready lesson, whatever was planned or studied today and
  *  however long it takes. A player takes as many lessons as they want (the project lead, 2026-12-01; and
  *  2026-11-25: "why would we want to limit the number of things the player sees?"), so neither the
- *  day's planned lesson count nor note 47's menu of one more than it bounds the offer. The planner's
- *  scores (note 41 §5) only order it: its best lessons for today come first. A lesson failed today
+ *  day's planned lesson count nor note 47's menu of one more than it bounds the offer. Each appears as a
+ *  bubble on its building when available; no order is modelled (the project lead, 12-07 02:37). A lesson failed today
  *  waits for a later day (note 42 Q3: "a fail stops the lesson and reschedules it"; Math Academy moves
  *  the student on to other lessons and brings the failed one back later), while every other ready
  *  lesson stays on offer. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   if (!g.day) return [];
   const st = townState(model, g, practiceDay(g).at);
-  const idx = new Map(nodes.map((n, i) => [n.id, i]));
-  const reviews = g.day.reviews.map((r) => idx.get(r)!).filter((i) => i !== undefined);
-  const ready = frontier(model, st);
-  const ranked = offerNodes(model, st, g.day.budget, reviews, ready.length);
-  const order = [...ranked, ...ready.filter((i) => !ranked.includes(i))];
   const today = latticeDay(nowMs(g));
   const failed = new Set(g.events.filter((e) => e.kind === "lesson" && e.ok === false && latticeDay(e.t * DAY_MS) === today).map((e) => e.node));
-  // a lesson whose prerequisite is remediated first waits for the next day (note 42 Q3, remediation)
-  for (const id of Object.keys(g.day.remediate)) failed.add(id);
+  const order = frontier(model, st);
   return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
 }
 
@@ -512,7 +391,7 @@ export function buyCoins(g: GameState, nodes: Node[], item: CoinItem): GameState
 export const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) });
 
 /** Finish what is left of today's plan on the forecast path: the player collects the
- *  inspiration, does every pending research and builds the planner's lessons in its order,
+ *  inspiration, does every due research and builds every affordable available lesson,
  *  and every task succeeds. */
 export function completeToday(g: GameState, nodes: Node[]): GameState {
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -520,52 +399,29 @@ export function completeToday(g: GameState, nodes: Node[]): GameState {
   for (const id of pendingReviews(h)) h = finishReview(h, byId.get(id)!, success(byId.get(id)!), nodes).g;
   // a skill paid for and not yet taken is taken first: no other is bought until it is (unstarted)
   const paid = unstarted(h);
-  if (paid !== undefined && lessonsLeft(h) > 0) h = finishLesson(h, byId.get(paid)!, success(byId.get(paid)!), nodes).g;
+  if (paid !== undefined) h = finishLesson(h, byId.get(paid)!, success(byId.get(paid)!), nodes).g;
   for (const id of h.day?.lessons ?? []) {
     if (unstarted(h) !== undefined) break;
     const n = byId.get(id);
-    if (!n || lessonsLeft(h) <= 0 || h.sites[id] === "built" || !canAfford(h, n)) continue;
+    if (!n || h.sites[id] === "built" || !canAfford(h, n)) continue;
     h = finishLesson(buy(h, n), n, success(n), nodes).g;
   }
   return h;
 }
 
-/**
- * When each building's research next comes, in day starts from now (1 = the
- * next midnight), on the forecast path: today's plan is finished with every
- * task succeeding, and so is each later day's, at the time of day it is now
- * (the hour decides how much inspiration has come in to pay for lessons; memory
- * does not depend on it, practiceDay). The next PLANNER_HORIZON_DAYS
- * days are replayed with the game's own rules (advance plans each day as of its
- * midnight, so the replay is the plan the game will make on that path). Beyond
- * them, the planner's own continuation is run (planner.ts nextReviewDays), as
- * its rollouts assume. A building absent from the map gets no research of its
- * own within S_MAX days: the buildings that use it keep it fresh, or nothing
- * does. Off the path (a failure, a skipped task, another pick), the state
- * changes and the forecast is recomputed from it. It yields before each
- * replayed day, so a screen can run it in slices without freezing.
- */
-export function* researchForecast(g: GameState, nodes: Node[], model: Model, drawOf?: DrawOf): Generator<undefined, Map<string, number>> {
+/** When each built building's research next comes, in day starts from now (0 = due today): FSRS-6's interval
+ *  from its unit's last practice (planner.ts nextDueDays). Practice of a building that uses it resets it; the
+ *  screen recomputes from the state. A generator so a screen can run it in slices. */
+export function* researchForecast(g: GameState, nodes: Node[], model: Model): Generator<undefined, Map<string, number>> {
   const out = new Map<string, number>();
-  if (!g.day) return out;
-  let h = completeToday(g, nodes);
-  for (let d = 1; d <= PLANNER_HORIZON_DAYS; d++) {
-    yield;
-    // the same time of day tomorrow: the hour sets how much inspiration has come in to pay for lessons
-    const now = nowMs(h);
-    h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(now) + (now - dayStartMs(now)) - now }, nodes, model, drawOf);
-    for (const id of h.day?.reviews ?? []) if (!out.has(id)) out.set(id, d);
-    if (nodes.every((n) => h.sites[n.id] !== "built" || out.has(n.id))) return out;
-    h = completeToday(h, nodes);
-  }
-  const rest = nextReviewDays(model, townState(model, h, latticeDay(nowMs(h))), h.day?.budget ?? TUNING.standardDayMin, [], S_MAX);
-  for (const [i, d] of rest) if (!out.has(nodes[i].id)) out.set(nodes[i].id, PLANNER_HORIZON_DAYS + d);
+  const st = townState(model, g, latticeDay(nowMs(g)));
+  for (const [i, d] of nextDueDays(model, st)) out.set(nodes[i].id, d);
   return out;
 }
 
-/** researchForecast run to the end at once (a replayed day takes one planner run). */
-export function researchDays(g: GameState, nodes: Node[], model: Model, drawOf?: DrawOf): Map<string, number> {
-  const it = researchForecast(g, nodes, model, drawOf);
+/** researchForecast run to the end at once. */
+export function researchDays(g: GameState, nodes: Node[], model: Model): Map<string, number> {
+  const it = researchForecast(g, nodes, model);
   for (;;) {
     const r = it.next();
     if (r.done) return r.value;

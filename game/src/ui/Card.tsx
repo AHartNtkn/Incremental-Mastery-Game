@@ -28,7 +28,6 @@ import { outcomeOf } from "../core/blame";
 import { gradeOf, pacesOf } from "../core/pace";
 import { lessonVerdict, mergeOutcomes, voteOf } from "../core/lesson";
 import type { Outcome } from "../core/game";
-import { reviewContinues, type ReviewTree } from "../core/review";
 import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 import type { Exposure, UnitMem } from "../core/memory";
 import { pickSeed, scoredSeeds as scoredDraw } from "../core/problems";
@@ -49,7 +48,6 @@ export function Card(props: {
   /** Build: the lesson's merged outcome. Research: one outcome per item. */
   onScored: (out: Outcome | Outcome[]) => void;
   /** Research: the review's item tree (theory/42 Q3). */
-  reviewTree?: ReviewTree;
   /** Per item, the memory of each stored problem the player has met (GameState.problems). */
   problems: Record<string, Record<number, UnitMem>>;
   /** Game time in days, for the problems' recall. */
@@ -189,13 +187,8 @@ export function Card(props: {
       const items = outs.filter((o) => o.pass).map((o) => gradeOf(o.pace?.[node.unit]));
       props.onScored({ ...mergeOutcomes(pass, outs), items, taught: tries.length > 0 });
     } else {
+      // a review is one FSRS rating: one scored item (note 153)
       const outs = all.map(outcome);
-      const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
-      if (props.reviewTree && reviewContinues(props.reviewTree, sound)) {
-        setResults(all);
-        setCounts((xs) => [...xs, pose(scoredId, posings())]);
-        return;
-      }
       props.onScored(outs);
       pass = outs.every((o) => o.pass);
       if (pass) close();

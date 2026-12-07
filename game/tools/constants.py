@@ -154,7 +154,7 @@ def lesson_stability(w, scored):
     return s
 
 
-def mastered_stability(w, diff, cap, s0, fact, decay):
+def mastered_stability(w, diff, s0, fact, decay):
     """The stability of a skill just mastered after its taught lesson (design.md "Philosophy: mastery learning"):
     its first review, planned when recall reaches the target (an interval equal to the stability) but no sooner
     than the next day, solved at Good: S <- S (1 + e^w8 (11 - D) S^-w9 (e^(w10 (1 - R)) - 1)), R the recall then
@@ -164,7 +164,7 @@ def mastered_stability(w, diff, cap, s0, fact, decay):
     t = max(s, Decimal(1))
     r = ((1 + (fact if isinstance(fact, Decimal) else dec(fact)) * t / s).ln() * dec(decay)).exp()
     grow = dec(w[8]).exp() * (11 - dec(diff)) * (s.ln() * -dec(w[9])).exp() * ((dec(w[10]) * (1 - r)).exp() - 1)
-    return min(dec(cap), s * (1 + grow))
+    return s * (1 + grow)
 
 
 def recall_window(bound, fact, decay, s):
@@ -173,7 +173,7 @@ def recall_window(bound, fact, decay, s):
     return (float(bound) ** (1 / float(decay)) - 1) * float(s) / float(fact)
 
 
-def posings_within_recall(w, diff, cap, hard, target, lesson, bound, fact, decay):
+def posings_within_recall(w, diff, hard, target, lesson, bound, fact, decay):
     """Theory/129 §3 (locked "A skill's problems": "when a problem comes back, the player is unlikely to remember
     its answer"): the distinct problems a skill needs so that, for every player who never fails, no problem's
     first repeat comes while its recall exceeds bound. A problem solved at its first posing has stability at most
@@ -189,7 +189,7 @@ def posings_within_recall(w, diff, cap, hard, target, lesson, bound, fact, decay
     while t + max(s, 1.0) < window:
         t += max(s, 1.0)
         n += 1
-        s = min(float(cap), s * (1 + inc * s ** (-float(w[9]))))
+        s = s * (1 + inc * s ** (-float(w[9])))
     return n
 
 
@@ -236,10 +236,10 @@ def derive(v, kind):
     put("S0", lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
         "note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review",
         ["W", "LESSON_AGREEING_SCORED"])
-    put("S_MASTERED", mastered_stability(v["W"], v["DIFF"], v["S_MAX"], lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
+    put("S_MASTERED", mastered_stability(v["W"], v["DIFF"], lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
                                          fsrs_fact(v["DECAY"]), v["DECAY"]),
         "design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0",
-        ["W", "DIFF", "S_MAX", "DECAY", "LESSON_AGREEING_SCORED"])
+        ["W", "DIFF", "DECAY", "LESSON_AGREEING_SCORED"])
     put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
@@ -250,10 +250,10 @@ def derive(v, kind):
         "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
-    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["S_MAX"], v["W"][15], FSRS_TARGET, lesson,
+    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["W"][15], FSRS_TARGET, lesson,
                                                         v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"])),
         "theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall",
-        ["W", "DIFF", "S_MAX", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND"])
+        ["W", "DIFF", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND"])
     return out
 
 
