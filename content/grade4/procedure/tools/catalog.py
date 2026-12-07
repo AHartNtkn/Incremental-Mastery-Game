@@ -130,7 +130,7 @@ def tenths_as_hundredths(t, n, ten, hundred):
     t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [n, ten, hundred], m,
            (ms, "either works when tenths are written as hundredths"), result=m)
     if m == ms[1]:
-        return t.step("pv.times10", [n], f"each tenth is ten hundredths: {n.value} tenths = {n.value * 10} hundredths")
+        return t.step("pv.tenths_as_hundredths", [n], f"each tenth is ten hundredths: {n.value} tenths = {n.value * 10} hundredths")
     k = quotient(t, hundred, ten, "the hundredths")
     return multiply(t, n, k, "the numerator", "the scale")
 
@@ -143,7 +143,7 @@ def hundredths_as_tenths(t, h, ten, hundred):
     t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [h, ten, hundred], m,
            (ms, "either works when hundredths are written as tenths"), result=m)
     if m == ms[1]:
-        return t.step("pv.tenths_of", [h], f"ten hundredths make a tenth: {h.value} hundredths = {h.value // 10} tenths")
+        return t.step("pv.hundredths_as_tenths", [h], f"ten hundredths make a tenth: {h.value} hundredths = {h.value // 10} tenths")
     k = quotient(t, hundred, ten, "the hundredths in a tenth")
     return quotient(t, h, k, "the hundredths")
 

@@ -330,41 +330,32 @@ QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perime
                 "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
                 "geo.rect_sides": "geo.rect_sides_from"}
 def canonical(rule, v):
-    """The one step type for a step whose inputs and result another type also covers (P §7.3 "Ingredients":
-    one schema, one type). The solver names a step by what it is doing; where two names would take the same
-    inputs to the same result, the case belongs to the type that is about that case: a number times 1 is
-    `mul.one`, a number less itself `sub.self`, a number shared into itself `div.self` and by 1 `div.one`, a
-    whole share that fits exactly is the fact `div.fact` (`div.qdigit` is the largest that fits, with some
-    left), 0s added to or taken from a number `pv.bring_down` / `pv.all_zero`, a number divided by ten
-    `pv.div10`, a two-digit number plus a digit `add.digit_on` (or `pv.combine` when their places differ),
-    and one function on one kind of premise under two names takes the broader name. A relation read from two
-    quantities rather than a clause is QTY_RELATION's."""
+    """The one step type for a step whose typed premises another name also covers (P §7.9 rule 3: a key is
+    the role, the typed conclusion and the typed premises; equal keys are one type, different keys never
+    united). Only two things in a key are read off the values here, because a bare number carries no other
+    sort: (1) a law's special premise: a number times 1 is `mul.one`, by 1 `div.one`, shared into itself
+    `div.self`, less itself `sub.self`, 0s added or taken `pv.bring_down` / `pv.all_zero`, and a share that
+    fits exactly is the fact `div.fact` (`div.qdigit` is the largest that fits, with some left); (2) whether
+    an addend is one digit: a digit and a digit is the fact `add.fact`, a larger number and a digit
+    `add.digit_on`, numbers whose places differ `pv.combine`. Two names for one schema take the one name:
+    the tens in a number, carried or not, are `pv.tens_count`; one taken from a place, lent or not, is
+    `cnt.prev` (what lending adds is where the one goes, a separate step). Every other name is the move the
+    solution writer made, never re-typed by a bound. A relation read from two quantities rather than a
+    clause is QTY_RELATION's."""
     if rule in QTY_RELATION and v and not _part(v[0]):
         return QTY_RELATION[rule]
-    # one function on one kind of premise under two names: the broader name is the type
-    rule = {"pv.tens": "pv.tens_count", "pv.tenths_of": "pv.div10", "sub.lend": "cnt.prev"}.get(rule, rule)
-    if rule == "pv.term_tens" and len(v) == 1:
-        return "pv.times10"         # a count of tens as a number is that count times ten
-    if rule == "add.fact" and _int(*v) and v[0] >= 10 and v[1] >= 1:
+    rule = {"pv.tens": "pv.tens_count", "sub.lend": "cnt.prev"}.get(rule, rule)
+    if rule == "add.fact" and _int(*v) and max(v) >= 10 and min(v) >= 1:
         rule = "add.digit_on"
     if rule == "add.digit_on" and _int(*v) and _disjoint(v):
         return "pv.combine"
-    if rule in ("div.fact", "pv.units_in", "pv.place_ratio") and _int(*v) and len(v) == 2 and v[1] == 10 \
-            and PRODUCTIONS["pv.div10"]["in_bounds"](v):
-        return "pv.div10"
-    if rule == "pv.div10" and len(v) == 1:
-        return "pv.tens_count"      # the tens in a number, whether or not its ones are 0
-    if rule == "pv.place_ratio" and _pow10(v[0]) and _pow10(v[1]):
-        return "pv.units_in"
-    if rule == "div.fact" and _int(*v) and v[1] >= 1 and PRODUCTIONS["pv.place_ratio"]["in_bounds"](v):
-        return "pv.place_ratio"
     if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
         rule = "div.fact"
     if rule == "mul.fact" and _int(*v) and v[1] == 1:
         return "mul.one"
     if rule == "div.fact" and _int(*v) and v[1] == 1:
         return "div.one"
-    if rule in ("div.fact",) and _int(*v) and v[0] == v[1] >= 1:
+    if rule == "div.fact" and _int(*v) and v[0] == v[1] >= 1:
         return "div.self"
     if rule == "sub.fact" and _int(*v) and v[0] == v[1] >= 1:
         return "sub.self"
@@ -421,9 +412,10 @@ PRODUCTIONS = {
                                  check=lambda v, r: r == "find the scale"),
     "frac.meth_tenths": dict(role="choose", arity=3, picks="each tenth is ten hundredths", in_bounds=lambda v: _int(*v),
                              check=lambda v, r: r == "each tenth is ten hundredths" and v[1] == 10 and v[2] == 100),
-    "pv.times10": dict(role="execute", arity=1, run=lambda v: v[0] * 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 99_999),
+    # each tenth is ten hundredths: a count of tenths as hundredths (LOG item 78)
+    "pv.tenths_as_hundredths": dict(role="execute", arity=1, run=lambda v: v[0] * 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 99_999),
     # dividing by ten (inputs: the number, and the 10 it is divided by where that is a value shown; review 11 L-1)
-    "pv.div10": dict(role="execute", arity=None, run=lambda v: v[0] // 10, in_bounds=lambda v: len(v) in (1, 2) and _int(v[0]) and 0 <= v[0] <= 990 and v[0] % 10 == 0 and (len(v) == 1 or v[1] == 10)),
+    "pv.div10": dict(role="execute", arity=None, run=lambda v: v[0] // 10, in_bounds=lambda v: len(v) in (1, 2) and _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[0] % 10 == 0 and (len(v) == 1 or v[1] == 10)),
     # how many tens a number has (all its digits above the ones): 46 has 4 tens
     "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
@@ -676,6 +668,7 @@ PRODUCTIONS = {
     # a rectangle whose length and width are equal is a square (inputs: its length and width; LOG item 79)
     "geo.is_square": dict(role="recognize", arity=2, run=lambda v: "square", in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     # ten hundredths make a tenth (tenths as hundredths in reverse; LOG item 78): a count of hundredths, a multiple of ten, as tenths
+    "pv.hundredths_as_tenths": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999_990 and v[0] % 10 == 0),
 
     # ---- number names
     "name.periods": dict(role="execute", arity=1, run=lambda v: _periods(v[0]), in_bounds=lambda v: isinstance(v[0], str)),
@@ -1261,7 +1254,8 @@ PORTS = {
     'pv.term_hundreds': [["number*"]],
     'pv.term_ten_thousands': [["number*"]],
     'pv.term_thousands': [["number*"]],
-    'pv.times10': [["number"]],
+    'pv.tenths_as_hundredths': [["number"]],
+    'pv.hundredths_as_tenths': [["number"]],
     'pv.times_pow10': [["number", "number"]],
     'pv.unit_product': [["number", "number"]],
     'pv.units_in': [["number", "number"]],

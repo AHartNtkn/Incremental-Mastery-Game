@@ -359,10 +359,6 @@
    "title": "value of the thousands",
    "role": "execute"
   },
-  "pv.times10": {
-   "title": "ten hundredths in each tenth",
-   "role": "execute"
-  },
   "pv.times_pow10": {
    "title": "times ten, a hundred or a thousand",
    "role": "execute"
@@ -1100,21 +1096,6 @@
    ]
   },
   {
-   "id": "pv.times10",
-   "title": "Equivalent fractions",
-   "newUnit": "pv.times10",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.times10"
-   ],
-   "status": "provisional",
-   "families": [
-    "equiv_denominator",
-    "equiv_numerator"
-   ]
-  },
-  {
    "id": "test.is_less",
    "title": "Less",
    "newUnit": "test.is_less",
@@ -1479,6 +1460,20 @@
    ]
   },
   {
+   "id": "pv.term_tens",
+   "title": "A count of tens as a number",
+   "newUnit": "pv.term_tens",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.term_tens"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.term_tens"
+   ]
+  },
+  {
    "id": "dec.in_units",
    "title": "Tenths in the end",
    "newUnit": "dec.in_units",
@@ -1560,6 +1555,20 @@
    "status": "provisional",
    "families": [
     "step:ord.place"
+   ]
+  },
+  {
+   "id": "pv.div10",
+   "title": "Divide by ten",
+   "newUnit": "pv.div10",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.div10"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.div10"
    ]
   },
   {
@@ -1686,20 +1695,6 @@
    "status": "provisional",
    "families": [
     "step:pv.term_hundreds"
-   ]
-  },
-  {
-   "id": "pv.term_tens",
-   "title": "A count of tens as a number",
-   "newUnit": "pv.term_tens",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_tens"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_tens"
    ]
   },
   {
@@ -2207,20 +2202,6 @@
    ]
   },
   {
-   "id": "pv.div10",
-   "title": "Divide by ten",
-   "newUnit": "pv.div10",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.div10"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.div10"
-   ]
-  },
-  {
    "id": "pv.term_hundred_thousands",
    "title": "Value of the hundred-thousands",
    "newUnit": "pv.term_hundred_thousands",
@@ -2334,7 +2315,7 @@
   }
  ],
  "notes": [
-  "methods not taught (another method of every problem that uses them needs fewer units; note 144): cnt.choose, cnt.decide_keep, div.one, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.digit_up, rel.same_count, rnd.decide_down, test.ends_0_or_5, test.even",
-  "115 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
+  "methods not taught (another method of every problem that uses them needs fewer units; note 144): cnt.choose, cnt.decide_keep, div.one, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.digit_up, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down, test.ends_0_or_5, test.even",
+  "116 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }
