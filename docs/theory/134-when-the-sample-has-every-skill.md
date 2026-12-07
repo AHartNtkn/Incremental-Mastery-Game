@@ -131,7 +131,14 @@ that lists productions bounds the item's where-to-apply keys by
   B(S) = { aux:g : g a gesture } ∪ { aux:c : c ∈ S proposition-level, S having another proposition-level step },
 
 because every choosing step is a gesture or a production of S,
-and a proposition-level step chooses only when a later one reaches it. An
+and a proposition-level step chooses only when a later one reaches it. A
+step whose conclusions are all inequalities is in B(S) only when S has a
+step that takes an inequality of the same kind (of lines, or of angles):
+outside a reductio the restatements keep an inequality an inequality of
+its kind, and nothing inside a reductio reaches past it. Which steps take
+an inequality is read from the productions' declared inputs
+(`productions.DECL`); for I.18 and I.19, which declare a bare fact,
+`screen.py` names the kind with its reason. An
 item whose B(S) holds no key that a trace or a witness has not already
 found adds no key. Otherwise it gets a sketch at the grain of its choices:
 the production sketch plus every choosing step with the step it is for,
@@ -145,15 +152,15 @@ production keys only, so it is sketched at the grain of its choices like
 any other.
 
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
-`screen.py` reports it). Witnesses in `choices.tsv` find 12 keys that no
-trace has: aux:I.14, I.19, I.20, I.24, I.25, I.32.cor1, I.37, I.39, I.41,
-c.I22, c.I42 and c.I45. The one part whose bound held aux:I.7 is sketched,
-and there I.7 is a final step, so I.7 is no key. The bound now clears all
-but 149 in-D parts: the 67 of C9, and 82 whose bound holds aux:I.21 or
-aux:I.35, both unfound. On a first read of those parts I.21 concludes inside a
-reductio or feeds only an inequality the axioms combine, and I.35 concludes
-an equality the axioms combine; each part is sketched before either key is
-declared absent.
+`screen.py` reports it). Witnesses in `choices.tsv` find 9 keys that no
+trace has: aux:I.14, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and
+c.I45 (the I.14 and I.24 witnesses are unsure until traced). Three parts
+first read as witnesses are not: there I.19, I.20 and I.25 conclude an
+inequality that no later proposition takes as an input. The one part whose
+bound held aux:I.7 is sketched, and I.7 is a final step there. The bound
+clears all but 563 in-D parts: the 67 of C9, and parts whose bound holds
+aux:I.19, I.20, I.21, I.25 or I.35, all unfound; each is sketched until a
+witness turns up or every such part shows the key absent.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no

@@ -87,15 +87,39 @@ def covered(k, have, P):
     return bool(readings) and all(r in have for r in readings)
 
 
+# What a declared input `fact` of these productions is (productions.DECL leaves it generic): the greater
+# side I.18 turns into the greater angle, the greater angle I.19 turns into the greater side; every other
+# generic `fact` input is an equality or a right angle.
+GENERIC_GT = {"I.18": ">:s", "I.19": ">:a"}
+
+
+def _takes_gt(rule, kind, P):
+    """Whether a step of `rule` can take an inequality of this kind (`>:s`, `>:a`) as an input."""
+    d = P.DECL.get(rule)
+    toks = {t for sig in (d[0] if d else []) for t in sig}
+    return GENERIC_GT.get(rule) == kind or any(kind in t.split("|") or t == f"fact:{kind}" for t in toks)
+
+
 def bound(keys, P):
     """note 134 C6: every where-to-apply key a solution applying these productions could have. A key is
     the choosing rule alone (note 151 §4); a proposition-level step chooses only when a later
-    proposition-level step reaches it (note 147 §4), so only when the sketch has another one. The
-    gestures are always possible."""
+    proposition-level step reaches it (note 147 §4), so only when the sketch has another one that can
+    take what it concludes. An inequality stays an inequality of its kind through every restatement
+    outside a reductio (and a reductio's inside reaches nothing outside it), so a step concluding only
+    inequalities chooses only when S has a step that takes an inequality of that kind. The gestures are
+    always possible."""
     keys = [x for k in keys for x in ([r for r in P.PRODUCTIONS if r.startswith(k + ".")] or [k])]
     pl = {k for k in keys if P.PURPOSEFUL(k)}
     out = {f"aux:{g}" for g in GESTURES}
-    return out | {f"aux:{c}" for c in pl if pl - {c}}
+    for c in pl:
+        d = P.DECL.get(c)
+        kinds = d[1] if d else None
+        if kinds and all(k.startswith(">:") for k in kinds):
+            if any(_takes_gt(t, k, P) for t in pl for k in kinds):
+                out.add(f"aux:{c}")
+        elif pl - {c}:
+            out.add(f"aux:{c}")
+    return out
 
 
 def choices():
