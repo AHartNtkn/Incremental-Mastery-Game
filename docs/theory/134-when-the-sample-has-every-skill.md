@@ -154,8 +154,8 @@ any other.
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
 `screen.py` reports it). Witnesses in `choices.tsv` find 9 keys that no
 trace had: aux:I.19, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and
-c.I45. Full traces have confirmed five of them (aux:I.19, I.32.cor1, I.39,
-I.41 and c.I22), and the I.24 sketch is the least sure. Some first reads
+c.I45. Full traces have confirmed six of them (aux:I.19, I.24, I.32.cor1,
+I.39, I.41 and c.I22). Some first reads
 were wrong:
 - In two parts first read as witnesses, I.20 and I.25 conclude an
   inequality that no later proposition takes as an input.
