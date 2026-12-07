@@ -99,6 +99,8 @@
 
 **How speed is rated.** Each problem has an expected time, predicted from its intended solution by adding up standard times for each move it takes. A correct answer is rated Easy, Good or Hard by how its time compares with that prediction. The cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time.
 
+**How rarely guessing can pass.** A player who doesn't have a skill should pass a scored test of it at most 1 time in 10, whatever they try: guessing, random moves, copying the worked example, or a common wrong method.
+
 ### A8. Coins
 
 **What coins buy.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. An upgrade's price depends both on how many upgrades you've bought in total and on how many its own building already has. So a building's 11th upgrade can cost more than a new building's first, and late in the game you may be able to buy a new building's early upgrades relatively cheaply.
@@ -116,86 +118,3 @@
 ### A11. The demo and the release
 
 **The demo and the release.** The demo is a browser game covering part of fourth-grade math, enough to show how the game plays. Book I of Euclid is for the release game, and it gets its own town, buildings and upgrade art once its skill graph is finished, never fourth grade's. In the long run, the game is meant to be a desktop companion, like Rusty's Retirement: it sits at the edge of the screen while you do other things.
-
----
-
-## Part D. What no research covers yet
-
-1. **The leftover playtime gap.** The study-funded harvest leaves about
-   1.2–1.5× more inspiration per skill for the slower-daily player (real
-   extra reviews). The 11-24 proposal soaked it up with extras that raise
-   no income; whether that, or anything, should close it is open.
-2. **The skill price curve.** Settled 12-02 (Part R, "Skill prices";
-   decision 2026-12-02 "Skill prices grow by one multiplier, scaled from
-   the first lesson to the end harvest"). Still open within it:
-   - q depends on the number of skills, so growing the course changes the
-     prices of a town in progress.
-3. **Coin prices, gates, the puzzle budget and k from the course
-   alone.** Every coin number the game computes (Rule S's prices and
-   gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
-   rule II.19's θ and g, and rule (b) and Rule M″ where they bound the
-   number of puzzles)
-   is read off a simulated reference player (Part B), which gives
-   no guarantee for any other player. [Note 138](theory/138-coins-on-the-memory-clock.md)
-   derives the replacement as far as it goes. Prices in what has been
-   bought fix the total. With the content ending at about the last lesson
-   (its skill is mastered at its first review, a day or so later;
-   decision 2026-12-07 "When a skill is learned and mastered"), completion and a
-   month's leave-one-out wall for one player need the town to earn, from a
-   week to a month after its last lesson, less than about 1/(P − 1) of
-   everything before. So unless income falls when the lessons end, a
-   player whose lessons take T days allows at most (T + 30)/23 puzzles: 3
-   at an hour a day, 1 at three hours. The current production, rising
-   with stability, allows 1. The ways out are income that falls when the
-   lessons end, few puzzles, or coin buying that runs on past the
-   lessons (note 138 §5). Reviews are to raise rates permanently (12-06 23:57), which
-   rules out the first; the wall's length comes from a defined method,
-   not the month he gave as an example (12-07 00:06; note 148). Then open: players who return every 2 to 7 days,
-   the mid-course price shape and monument
-   prices. Asked, self-contained:
-   [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
-   to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md) that
-   do not use the reference stand: minimax over all purchase policies is
-   degenerate, and θ·g^U·b_ℓ meets (P), (Q)'s ordering and (D).
-
-4. **The planner's score where some lesson does not fit a day.** Closed
-   12-07: there is no budget and no planner score; reviews follow FSRS-6's
-   own schedule (note 153). Note 120's ask is moot.
-5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
-6. **What the pools hold.** Pools are stored, chosen and gated, and
-   repeats are priced by each problem's recall (A5). The count is derived
-   from the game's own forgetting model applied to each problem, the
-   locked criterion that when a problem comes back the player is unlikely
-   (less likely than not, `REMEMBER_BOUND` = 1/2) to remember its answer,
-   not from "10 or so", which was a suggestion. On FSRS-6 a problem
-   solved Easy stays at recall one half or above for 750 days; the
-   densest schedule of a player who never fails (the longest lesson's 7
-   problems, then every review rated Hard at the target recall) poses 16
-   problems in that time, so POOL_PROBLEMS = 16
-   ([note 129](theory/129-problems-a-skill-poses.md) §3, built;
-   `game/tools/constants.py` `posings_within_recall`). Open: later
-   repeats, reviews the planner times early or poses as several items,
-   and players who fail, who are covered by grouping scored repeats (A5).
-   A pool with fewer
-   problems is reported short until problems are written for it (A7).
-   Problems with extra prerequisites do not count toward it.
-7. **The guess bound.** Settled 12-07: a player without the skill passes
-   a scored problem at most 1 in 10, FSRS's own 1 − 0.9 (the project lead
-   chose this goal, 02:49; constraints L9; [note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md)).
-   It bounds the best skill-free strategy computed for a posing, with no
-   reserve; a passed lesson is then wrong at most 2.8% of the time. The
-   lesson's cost ratio and p* were removed (note 154 §2).
-8. **What "time until the next review" means for the harvest.** A3's rate
-   is g(I) with I each building's time until its next review (constraints
-   I2). Since 12-07 that is FSRS-6's interval, round(S) between 1 and
-   36,500 days at retention 0.9; the code uses ln(1 + S), which differs
-   from it only by the rounding. The code is to follow, with the price
-   curve (Part R, "Skill prices") recomputed.
-
-Each is a constraint-satisfaction problem, so each becomes a research note
-(`procedure/note.py new`) whose answer is a procedure that calculates the
-mechanism or number from the goals; never guess and check, never a
-question for the project lead. Where a well-defined question can settle it, the
-note goes to the outside researchers.
-The question registry ([`questions.md`](questions.md)) records each with
-this file's section.
