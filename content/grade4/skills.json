@@ -2727,7 +2727,7 @@
     "aux": {
      "op": "add.fact"
     },
-    "rule": "add.fact"
+    "rule": "pv.combine"
    }
   },
   "aux:add_many:s_,x": {
@@ -2922,9 +2922,15 @@
    "step": {
     "aux": {
      "key": "columns:top[j]",
-     "op": "cnt.prev"
+     "op": "sub.decide_lend_here"
     },
-    "rule": "cnt.prev"
+    "feature": "the next place holds 0",
+    "kind": "decision",
+    "options": [
+     "look further left",
+     "take one here"
+    ],
+    "rule": "sub.decide_lend_here"
    }
   },
   "aux:columns:top[k]": {
@@ -3049,7 +3055,7 @@
     "aux": {
      "op": "div.fact"
     },
-    "rule": "div.fact"
+    "rule": "pv.units_in"
    }
   },
   "aux:divide:D[k],left": {

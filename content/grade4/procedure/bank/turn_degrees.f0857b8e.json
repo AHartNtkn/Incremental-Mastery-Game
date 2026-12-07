@@ -102,6 +102,12 @@
      "reason": "how many 3s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
      "after": [
       "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
      ]
     },
     {
@@ -281,7 +287,13 @@
       "step:s2#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient"
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s15",

@@ -24,7 +24,12 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -73,7 +78,13 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -83,7 +94,13 @@
       "step:s3#1"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s6",

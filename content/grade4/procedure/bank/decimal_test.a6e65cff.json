@@ -22,7 +22,12 @@
       3,
       10
      ],
-     "reason": "0.3: 3 tenths"
+     "reason": "0.3: 3 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -83,7 +88,13 @@
       "step:s1#1"
      ],
      "result": "=",
-     "reason": "same-size parts: 3 = 3, so the fractions compare the same way"
+     "reason": "same-size parts: 3 = 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -93,7 +104,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "equal only if they are the same number of same-size parts"
+     "reason": "equal only if they are the same number of same-size parts",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

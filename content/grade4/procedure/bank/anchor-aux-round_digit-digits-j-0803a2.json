@@ -1,10 +1,10 @@
 {
  "id": "anchor-aux-round_digit-digits-j-0803a2",
  "family": "step:aux:round_digit:digits[j]",
- "numbers": "sampled (the work of estimate_total.5e616103 before step s11)",
+ "numbers": "sampled (the work of estimate_total.5e616103 before step s22)",
  "params": {
   "inputs": [
-   "given:s8#2"
+   "given:s19#2"
   ],
   "rule": "cnt.next"
  },
@@ -36,18 +36,33 @@
    6
   ],
   "s2": 2,
-  "s3": "round down",
+  "s3": 0,
   "s4": 0,
-  "s5": 0,
-  "s6": 6,
-  "s7": 600,
-  "s8": [
+  "s5": 6,
+  "s6": 600,
+  "s7": 50,
+  "s8": 650,
+  "s9": 3,
+  "s10": [
+   0,
+   5,
+   6
+  ],
+  "s11": 3,
+  "s12": "=",
+  "s13": "line up the places",
+  "s14": "=",
+  "s15": "compare the next place",
+  "s16": "<",
+  "s17": "settled",
+  "s18": "round down",
+  "s19": [
    2,
    5,
    3
   ],
-  "s9": 2,
-  "s10": "round up"
+  "s20": 2,
+  "s21": "round up"
  },
  "traces": [
   {
@@ -58,7 +73,7 @@
      "id": "s1",
      "rule": "cnt.next",
      "inputs": [
-      "given:s8#2"
+      "given:s19#2"
      ],
      "result": 4,
      "reason": "one more in the hundreds: 3 becomes 4",

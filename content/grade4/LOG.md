@@ -1395,9 +1395,9 @@ failed the translation on one high finding and three medium ones.
       instance.
     - *Every where-step has only its operation as a prerequisite* (eighth
       review). Replaced (eleventh and twelfth reviews): a choice a taught
-      method's text fixes, like every other skill, comes after what every
-      use of it on the domain's problems reads, back to the givens (note
-      156 §4: every in-scope problem is traced, so that is "always").
+      method's text fixes comes after what every run of that call reads,
+      back to the givens; a step a problem can pose on stated inputs has
+      no edge but its operation (note 156 §5).
     - *A containment cycle.* Multiplying tens by ones is the task of
       multiplying by one digit (`checkers.SAME_TASK`).
     - *Assumed structure.* `card.put`'s place is counted from the ones,
@@ -1457,15 +1457,13 @@ failed the translation on one high finding and three medium ones.
       to pose each skill, which supply the work before it, so the graph
       depended on how a skill is presented (depth 1, against the locked
       "independent of how any skill is presented" and P §7.9 item 1 as
-      §7.13 restricts it). `procedure/dag.py` now also reads them off
-      every use of a skill on the domain's problems: it comes after the
-      units of the steps whose products that use reads, followed back to
-      the givens, and of the decisions it follows, wherever every use does
-      (P §7.13 item 2). The twelfth review found edges from one family's
-      uses; the domain screen (note 156 §4) shows every in-scope problem
-      is traced, so those uses are all there are, and the problems
-      written to extend the bank (`extends`) and to pose a skill are left
-      out. A choice no learner can get wrong is not
+      §7.13 restricts it). `procedure/dag.py` now reads a method
+      choice's edges off every run of its call on the bank's problems:
+      its whole problem runs the method up to it. A step a problem can
+      pose on stated inputs has its own whole problem, so no edge but its
+      operation enters it (note 156 §5; the twelfth and fourteenth
+      reviews found edges from one family's context when every skill was
+      read so). A choice no learner can get wrong is not
       written: every way to take its inputs from the page that the
       operation applies to gives the method's result (`tools/build.py`
       `no_rival`; the one picture on the page, a digit that becomes 0
@@ -1482,7 +1480,19 @@ failed the translation on one high finding and three medium ones.
       each problem needs fewer units); a where-step's anchor is, among the
       occurrences above, the one where the fewest other ways to take the
       inputs pass its checker (`split_anchor.passing`); either factor 1 is
-      `mul.one`. *Thirteenth review:* a part of the result just written is
+      `mul.one`. *Fourteenth review:* edges from every in-scope context
+      gave "70 ÷ 10 after a fraction decision"; a step a problem can pose
+      on stated inputs has its own whole problem, so only method choices
+      take edges from their runs (note 156 §5). A choice is dropped only
+      where no page that makes it leaves a rival (R2: the values never
+      enter). Anchors are written so their operation is placed before
+      them; one taken from a problem written to extend the bank says so;
+      equation checkers accept every correct form, and a tie for closest
+      passes either; "the story says" for a relation read. Kept: the
+      method choice of two denominators (`common_scale:a_d,c_d`) beside
+      the decision's choice outside every method (`aux:frac.decide_same`):
+      one is the method's text, the other completes what the decision
+      needs wherever it is made (note 151 §4 (a), (b)). *Thirteenth review:* a part of the result just written is
       chosen among its parts, so it is a where-step (the ones digit of a
       chart just written, one period of a number); `eq.write_*` accept
       the factors or addends in either order (`accepts`); × 0 and 0 ÷ k
@@ -1498,7 +1508,7 @@ failed the translation on one high finding and three medium ones.
       problem side's (design A5), and the anchor is not posed. Titles of an operation's choice say "what to use";
       nine anchors' reasons now say what they show.
     The bag, on 364 problems: 223 skills (120 one-step, 103 where-steps,
-    59 of them `aux:<operation>`) and 236 edges, 6 deep. Two unit sets
+    59 of them `aux:<operation>`) and 156 edges, 2 deep. Two unit sets
     of 223 tie on units; steps pick one (5,561 steps over the bank
     against 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is

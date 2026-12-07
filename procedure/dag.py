@@ -23,9 +23,10 @@ The construction, by note 67's clauses:
   C5 u -> v iff u is called on every route of some gate item of v (only then: a step on some routes is
      not an edge), except a gate's own prerequisites beyond its skill's (its problem's `beyond`: the skills a
      choice's posed slice holds that some other use of the choice does not), which are posed, not edges;
-     and u -> v iff u's unit is involved in every use of v on the domain's problems (the units of the steps
-     whose products the use reads, followed back to the givens, and of the decisions it follows), so no edge
-     depends on how a gate written to pose v supplies its earlier work (note 156) (P, locked: the graph is
+     and, for a choice a taught method's text fixes (whose whole gate runs the method up to it), u -> v iff
+     u's unit is involved in every run of that call on the bank's problems (the units of the steps whose
+     products it reads, followed back to the givens, and of the decisions it follows), so no edge depends on
+     how a gate written to pose v supplies the method's earlier work (note 156 §5) (P, locked: the graph is
      independent of how any skill is presented; §7.9 item 1, §7.13 item 4); cycles are refused; the
      published prereqs are the transitive reduction;
   C6 components: the union over gate items of the units on every route;
@@ -494,13 +495,17 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     # graph is "independent of how any skill is presented"; §7.9 item 1 as restricted by §7.13). A use
     # involves the units of the steps whose products it reads, followed back to the givens, and the decisions
     # it follows; a choice or pick also involves the step it is made on.
-    # The uses are read off the domain's problems only: not the problems written to pose a skill, nor those
-    # written to extend the bank. Where every problem of the domain is traced, they are all the uses there are
-    # and the intersection is "always" exactly (note 156 §4); where they are a sample, it can hold an edge the
-    # subject lacks, and the subject screens its domain before it publishes (note 156).
+    # Whose uses (note 156 §5): a gate is a whole problem with no supplied work (P §7.13). A one-step skill or a
+    # choice keyed by its operation has one, its step on stated inputs, and doing it there involves nothing
+    # else, so no use elsewhere gives it an edge. A choice a taught method's text fixes has none: its inputs
+    # are the method's own earlier results, so every whole problem that poses it runs the method up to that
+    # call, and what every run of that call involves is an edge. Its runs are read off the bank's problems
+    # (those written to extend the bank too, as D's support, item 87 of grade 4's LOG), never off the problems
+    # written to pose a skill.
+    in_method = lambda a: a.startswith("aux:") and ":" in a[4:]
     involves = {}
     for i, it in items.items():
-        if it.get("anchor") or it.get("extends") or i not in routes:
+        if it.get("anchor") or i not in routes:
             continue
         for rt in routes[i]:
             by = {}
@@ -601,7 +606,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             # which no other use shares) are not edges: the skill comes after only what every use involves
             # (P, locked; design A5)
             pred[v] = ps - beyond_of(n)
-            if n["kind"] == "step":
+            if n["kind"] == "step" and in_method(n["unit"]):
                 pred[v] |= {u for u in involves.get(n["unit"], ()) if u in nodes and u != v}
         # A sampled family whose gate and a step node's written anchor each execute the other's whole contract
         # is that step done on a problem of the domain: the step node is the skill, and the family is not a

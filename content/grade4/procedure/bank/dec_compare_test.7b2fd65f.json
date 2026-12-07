@@ -264,7 +264,12 @@
       "step:s2#1"
      ],
      "result": "=",
-     "reason": "same-size parts: 60 = 60, so the fractions compare the same way"
+     "reason": "same-size parts: 60 = 60, so the fractions compare the same way",
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -274,7 +279,12 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says =; the decimals say ="
+     "reason": "the statement says =; the decimals say =",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -503,7 +513,12 @@
       "step:s2#1"
      ],
      "result": "=",
-     "reason": "same-size parts: 60 = 60, so the fractions compare the same way"
+     "reason": "same-size parts: 60 = 60, so the fractions compare the same way",
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -513,7 +528,12 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says =; the decimals say ="
+     "reason": "the statement says =; the decimals say =",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

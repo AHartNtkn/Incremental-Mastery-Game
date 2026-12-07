@@ -281,7 +281,13 @@
       "step:s1"
      ],
      "result": "=",
-     "reason": "same-size parts: 10 = 10, so the fractions compare the same way"
+     "reason": "same-size parts: 10 = 10, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -291,7 +297,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "the model shows the fraction only if the relation is =: it is"
+     "reason": "the model shows the fraction only if the relation is =: it is",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -466,7 +477,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "the model shows the fraction only if the relation is =: it is"
+     "reason": "the model shows the fraction only if the relation is =: it is",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

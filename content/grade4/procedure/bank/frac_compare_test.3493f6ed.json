@@ -145,7 +145,13 @@
       "given:a_d"
      ],
      "result": "=",
-     "reason": "same-size parts: 4 = 4, so the fractions compare the same way"
+     "reason": "same-size parts: 4 = 4, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -155,7 +161,12 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says =; the fractions say ="
+     "reason": "the statement says =; the fractions say =",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -312,7 +323,12 @@
       "given:op"
      ],
      "result": true,
-     "reason": "the statement says =; the fractions say ="
+     "reason": "the statement says =; the fractions say =",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

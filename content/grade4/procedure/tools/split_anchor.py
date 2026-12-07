@@ -48,7 +48,7 @@ def main():
     R = construct.rows(bank, P)
     spl = construct.split(R, P)
 
-    def write(atom, row, rule):
+    def write(atom, row, rule, allowed=None):
         qid, method = row.split("/", 1)
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
@@ -63,6 +63,10 @@ def main():
             occ = [(b, t["method"], s, k) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
                    for k, s in enumerate(t["steps"]) if rule in construct.aux_keys(s)]
+            if allowed is not None:
+                # an anchor's atoms are its atom plus earlier ones (§7.3 step 4): its operation is placed before it
+                # (fourteenth review: an anchor did a fact placed after the choice made for it)
+                occ = [o for o in occ if o[2]["rule"] in P.BASE or aof.get(o[2]["rule"]) in allowed] or occ
             assert occ, (atom, row, rule)
 
             def op_of(s):
@@ -105,7 +109,9 @@ def main():
         hit = next(((q["id"], t["method"], ty) for q in bank if not q.get("written_anchor")
                     for t in q.get("traces") or [] for st in t["steps"] for ty in construct.step_types([st], P) if ty in rules), None)
         if hit:
-            w = write(atom, f"{hit[0]}/{hit[1]}", hit[2])
+            order = an["order"]
+            w = write(atom, f"{hit[0]}/{hit[1]}", hit[2],
+                      allowed=set(order[:order.index(atom) + 1]) if atom in order else None)
             if all(x["id"] != w["id"] for x in written):
                 written.append(w)
             if atom in an["anchors"]:
@@ -221,7 +227,7 @@ def where_step(q, method, st, atom):
     # a file name: the key's punctuation is dropped, and a digest of the key keeps two keys apart
     name = re.sub(r"[^A-Za-z0-9_.-]+", "-", atom).strip("-") + "-" + hashlib.sha1(atom.encode()).hexdigest()[:6]
     return {"id": f"anchor-{name}", "family": f"step:{atom}",
-            "numbers": f"sampled (the work of {q['id']} before step {st['id']})",
+            "numbers": f"{'written to extend the bank' if q.get('extends') else 'sampled'} (the work of {q['id']} before step {st['id']})",
             # the inputs the method chooses, which the checker accepts, and the operation done on them: not on
             # the page (the key names the operation as the method's text writes it, note 151 §4)
             "params": {"inputs": chosen, "rule": rule}, "givens": givens,

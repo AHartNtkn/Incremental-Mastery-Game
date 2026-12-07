@@ -584,6 +584,12 @@
      "feature": "the number is at or past the halfway number",
      "after": [
       "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "round_half:rel",
+       "op": "rnd.decide_down_half"
+      }
      ]
     },
     {
@@ -625,7 +631,13 @@
       "step:s26#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -635,7 +647,13 @@
       "step:s26#1"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -645,7 +663,13 @@
       "step:s26#2"
      ],
      "result": 0,
-     "reason": "every digit in the hundreds is 0: write 0"
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s30",

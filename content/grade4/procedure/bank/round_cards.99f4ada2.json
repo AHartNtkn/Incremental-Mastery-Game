@@ -24,7 +24,12 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -72,7 +77,13 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -352,7 +363,12 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -370,6 +386,11 @@
      "feature": "the card equals the bound's digit in this place",
      "after": [
       "step:s20"
+     ],
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
      ]
     },
     {
@@ -611,7 +632,12 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50"
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -659,7 +685,13 @@
       "step:s3#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -939,7 +971,12 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -957,6 +994,11 @@
      "feature": "the card equals the bound's digit in this place",
      "after": [
       "step:s20"
+     ],
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
      ]
     },
     {

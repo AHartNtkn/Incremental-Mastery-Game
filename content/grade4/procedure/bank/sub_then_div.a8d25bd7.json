@@ -191,6 +191,12 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
      ]
     },
     {
@@ -354,6 +360,12 @@
      "reason": "how many 3s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
      "after": [
       "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
      ]
     },
     {

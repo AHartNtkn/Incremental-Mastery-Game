@@ -122,7 +122,7 @@ def no_rival(written):
             if k < lo:
                 return None
         return out if i == len(vals) else None
-    n = 0
+    n, occ, failable = 0, [], set()
     for _, ts in written:
         for _, t in ts:
             seen = {}
@@ -135,12 +135,13 @@ def no_rival(written):
             for v in t.givens.values():
                 show(v)
             for st in t.steps:
-                keep = []
                 for ax in st.get("aux") or []:
                     # a call's choice is of the call's inputs, for its operation and what the call gives
                     c = ax.get("call")
+                    k = construct.aux_keys({"rule": st["rule"], "aux": [ax]})[0]
+                    occ.append((st, ax, k))
                     if c and c.get("out") is None:
-                        keep.append(ax)
+                        failable.add(k)
                         continue
                     ins, rule = (c["inputs"], ax["op"]) if c else (st["inputs"], st["rule"])
                     res = _value(t, c["out"]) if c else st["result"]
@@ -151,17 +152,18 @@ def no_rival(written):
                     size = 1
                     for pl in pools or []:
                         size *= len(pl)
-                    if pools and size <= 20_000 and all(teacher.P.where_ok(rule, list(x), res) or not teacher.P.where_applies(rule, list(x))
-                                                                 for x in itertools.product(*pools)):
-                        n += 1
-                    else:
-                        keep.append(ax)
-                if "aux" in st:
-                    if keep:
-                        st["aux"] = keep
-                    else:
-                        del st["aux"]
+                    if not (pools and size <= 20_000 and all(teacher.P.where_ok(rule, list(x), res) or not teacher.P.where_applies(rule, list(x))
+                                                             for x in itertools.product(*pools))):
+                        failable.add(k)
                 show(st["result"])
+    # a choice is one rule wherever it is made (note 151 R2), so it is dropped only where no occurrence of it can
+    # be got wrong; one page whose values happen to leave no rival does not remove it (fourteenth review)
+    for st, ax, k in occ:
+        if k not in failable:
+            n += 1
+            st["aux"] = [a for a in st["aux"] if a is not ax]
+            if not st["aux"]:
+                del st["aux"]
     return n
 
 

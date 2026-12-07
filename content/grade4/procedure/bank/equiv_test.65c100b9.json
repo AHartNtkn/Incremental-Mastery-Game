@@ -260,7 +260,13 @@
       "step:s2"
      ],
      "result": "=",
-     "reason": "same-size parts: 30 = 30, so the fractions compare the same way"
+     "reason": "same-size parts: 30 = 30, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -270,7 +276,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -402,7 +413,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -612,7 +628,13 @@
       "step:s12"
      ],
      "result": "=",
-     "reason": "where each falls against one half settles it"
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -622,7 +644,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "reason": "the fractions are equivalent only if the relation is =: it is",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

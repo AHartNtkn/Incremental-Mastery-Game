@@ -201,7 +201,7 @@ def single_step(key, st, bank):
     if said_here:
         step["reason"] = said_here
     elif st["rule"].startswith("rel.") and st["rule"][4:] in teacher.REL_WHY:
-        step["reason"] = "the clause reads: " + teacher.REL_WHY[st["rule"][4:]](st["result"][1:])
+        step["reason"] = "the story says " + teacher.REL_WHY[st["rule"][4:]](st["result"][1:])
     elif reason and said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", reason):
         step["reason"] = reason
     elif st.get("kind") == "decision":

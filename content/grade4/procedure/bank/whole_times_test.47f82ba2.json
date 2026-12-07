@@ -231,7 +231,13 @@
       "step:s2#1"
      ],
      "result": "=",
-     "reason": "same-size parts: 28 = 28, so the fractions compare the same way"
+     "reason": "same-size parts: 28 = 28, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -241,7 +247,12 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "the two sides are equal only if the fractions are"
+     "reason": "the two sides are equal only if the fractions are",
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

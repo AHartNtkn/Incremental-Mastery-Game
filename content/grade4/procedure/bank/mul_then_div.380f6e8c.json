@@ -170,7 +170,13 @@
       "step:s7#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -466,7 +472,13 @@
       "step:s15#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient"
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s25",
