@@ -59,6 +59,10 @@ and traces), `check.py --stage translate` and `interfaces/src/engine/`
 
 **What a DAG covers.** A DAG is built to cover a subject, such as fourth-grade math or Book I of Euclid. What belongs to a subject isn't sharply defined, and no rule settles it. The best guide is material described as being about that subject, especially problems for it shown with their full solutions. Most of the skills those solutions use should be fairly clear. Whoever builds the DAG has to make an honest effort to be thorough, including every skill the subject really involves and leaving out what isn't relevant to it.
 
+## Methods don't assume what a skill looks like
+
+**Methods don't assume what a skill looks like.** Skills come in many forms: a single operation, a choice between moves, several steps done together, and so on. Finding skills, writing their problems, grading answers and checking the results each use one method for every form of skill, with no special cases. If a method fails for some form, the method is fixed rather than given an exception.
+
 ## 7. Identifying the skills, and their grain
 
 Revised 2026-11-24 after the project lead's follow-ups. Before anything can be

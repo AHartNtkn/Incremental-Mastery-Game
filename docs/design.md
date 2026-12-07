@@ -197,61 +197,6 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Which problem comes up.** Each time you're tested on a skill, you get one of its problems you haven't seen yet. Once you've seen them all, you get the one you're least likely to remember.
 
-### A6. Mastery, grading and scheduling
-
-- **The skill graph is fixed, the frontier is the player's.** "We are
-  building the DAG in advance, and it will not vary from person to person.
-  What will is there competency frontier on that DAG" (11-24 22:28). "We
-  CANNOT form the DAG in a data driven manner" (11-25 00:27).
-- **Prerequisites are containment only.** He agreed: "assume only
-  containment edges, and the apparent usage of other kinds of edges points
-  to a trace deficiency" (11-25 00:54, "Yes" at 00:54:50).
-- **A skill's structure is its own.** The project lead, 12-03 13:18: "Any rule
-  which relies on skills having specific structure should not exist. There
-  should not be rules dictating anything about the specific structure of
-  skills. It is up to the skills to determine what their structure is.
-  Always." What problems a skill has, and what form they take, is part of
-  that skill's own definition (12-03 13:10). Every rule, gate and tool
-  applies the same way to every skill.
-- **Where problem sets are few, we write our own.** The project lead, 12-02 19:52:
-  "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." So a subject without enough problem sets gets an authored set
-  aimed at full coverage, with our own worked solutions, and P derives its
-  skills from them; a subject with instruments is sampled from them and
-  its gaps are filled the same way (note 39 S6). Not needed for grade 4 or
-  Book I.
-- **Skills come from worked examples.** "the only real way to do it was to
-  find an example of the skill being exercised ... diagram out ... all of
-  the different steps and try and identify what those skills are" (11-24
-  21:10). Skills are finer than textbook names: "most skill nodes are not
-  something that have common names" (11-24 20:43).
-- **The scheduler is derived, not copied.** "The mathematical research has
-  settled the design. I don't believe what math academy does is actually
-  the correct thing, and we were able to derive what the correct thing is"
-  (11-24 19:44). Success on a skill feeds its prerequisites' schedules
-  (11-23 21:13).
-- **Grading is by time against par.** "the speed and the efficiency with
-  which a player does a particular lesson should be used to calculate how
-  well they did, mapping onto analogs of, easy, medium, and hard Anki
-  ratings ... relative to the expected amount of time that going through
-  the intended solution should take ... If they get within a small multiple
-  of that, or better, it's considered easy ... the usage of undo ...
-  wouldn't undo the amount of time that's taken" (12-01 19:07).
-- **Blame goes to the skill whose part was slow or wrong.** "we can
-  distribute blame across the different skill interfaces, indicating which
-  things the player is actually weak on" (11-24 23:21). "if you fail a
-  particular lesson, that should act as negative assignment for sub-skills
-  as well" (12-01 19:02).
-- **A failed lesson ends after a few tries and waits.** "it actually does
-  make sense to end a lesson after a certain amount of tries. Forcing the
-  player to wait for another lesson ... we can copy what Math Academy does
-  ... a bad idea to give a player infinite retries" (12-01 19:02). The
-  purchase is not lost.
-- **A player who already knows a skill moves through quickly.** "if the
-  player encounters a skill that they've already mastered, they can quickly
-  go through the instructions by actually just solving it very quickly ...
-  making sure the player isn't stuck on revisions for stuff that they've
-  clearly already mastered" (11-24 23:18).
-
 ### A7. Interfaces, lessons, tests and puzzles
 
 Governed by [`vision/interfaces-in-the-project-leads-words.md`](vision/interfaces-in-the-project-leads-words.md),
