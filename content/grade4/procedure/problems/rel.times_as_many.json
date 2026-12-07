@@ -438,6 +438,64 @@
     }
    ],
    "why": "Large quantities, thousands written with commas: the counts the comparisons name are four-digit numbers, and the page writes them as a posted count does, the rooms one after another with a comma between them, so a comma inside a number (2,350) stands next to commas between rooms, and the reading has to take each number whole. The page is three comparisons, then the count they read: the dinosaur hall's (\"4 times as many visitors as the ocean room\"), the movie dome's (\"3 times as many visitors as the space room\"), the robot lab's (\"2 times as many visitors as the bug room\"), and last \"Saturday's visitor count: space room 2,350, bug room 1,206, ocean room 1,875.\" Each comparison is read with the count, finding its room by name: [\"×\", 4, 1875], [\"×\", 3, 2350], [\"×\", 2, 1206] (the factors in either order); the problem asks all three and is right only when all three are, so it takes three correct readings rather than two. The rooms are named in the count in an order no positional reading follows: the first comparison takes the last room, the second the first, the third the middle. Repeating the worked example's moves, reading each comparison with the first sentence of the page, reads a comparison with another comparison and fails; taking the second count for the first comparison and the first for the second, as the worked example does, gives the bug room for the dinosaur hall and fails. Pairing the comparisons with the rooms in the order they come gives 4 × 2,350 and fails every comparison, and taking one room's count for every comparison (the first written, the last, or any) gets at least two of them wrong. Splitting a number at its comma reads 1,875 as 1 and 875 and fails. Multiplying every number shown because the page says \"times\" fails; the number of the \"times as many\" phrase with another number shown at random passes each comparison 1 time in 5, the problem 1 in 125; pressing × and two of the six numbers passes each 1 in 15, the problem 1 in 3,375. Reading \"times as many\" as \"more\" gives + and fails. 4 × 1,875, 3 × 2,350 and 2 × 1,206 are not recalled facts, so the page asks for the relations, not products the player already knows."
+  },
+  {
+   "page": [
+    {
+     "text": "This basketball season, Jada scored 2 times as many points as Rosa,",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        2,
+        148
+       ]
+      }
+     ]
+    },
+    {
+     "text": "who scored 4 times as many points as Lin.",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        4,
+        37
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Lin scored 37 points, and the coach has worked out Rosa's total:",
+     "asks": []
+    },
+    148
+   ],
+   "steps": [
+    {
+     "inputs": [
+      0,
+      3
+     ],
+     "result": [
+      "×",
+      2,
+      148
+     ]
+    },
+    {
+     "inputs": [
+      1,
+      2
+     ],
+     "result": [
+      "×",
+      4,
+      37
+     ]
+    }
+   ],
+   "why": "A comparison that points to the result of another comparison: Jada's points are compared with Rosa's, and Rosa's are not stated in words anywhere; they are what Rosa's own comparison gives, 4 times Lin's 37, and the page carries that result as a found number, the way a quantity worked out earlier stands on the page (the rule's earlier result, read as an input of the comparison that refers to it). The page is a basketball season in one sentence of three clauses and a card: \"This basketball season, Jada scored 2 times as many points as Rosa,\" \"who scored 4 times as many points as Lin.\" \"Lin scored 37 points, and the coach has worked out Rosa's total:\" and the card 148. Jada's comparison is read with the card that holds Rosa's total, [\"×\", 2, 148]; Rosa's with Lin's clause, [\"×\", 4, 37] (the factors in either order); the problem is right only when both are. The chain is where a reader goes wrong: following \"as Rosa\" on to Rosa's clause and taking a number written there gives 2 × 4, and following the chain to the only count stated in words gives 2 × 37; both fail. The comparisons are chained by \"who\", so the second clause has no name of its own and the reading has to carry Rosa over from the first. Repeating the worked example's moves, reading each comparison with a sentence of the page that states a count, finds only Lin's 37 and fails for Jada; picking the clauses at the worked example's places reads Rosa's clause with Jada's and fails. Multiplying every number shown because the page says \"times\" fails; the number of the \"times as many\" phrase with another number written in the story at random never gives 148, which no clause writes, so it fails Jada's comparison; pressing × and two of the four numbers shown passes each comparison 1 time in 6, the problem 1 in 36. Reading \"times as many\" as \"more\" gives + and fails. 2 × 148 and 4 × 37 are not recalled facts, so the page asks for the relations, not products the player already knows."
   }
  ]
 }
