@@ -193,77 +193,9 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost inspiration, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day. Prices should be set so that, as closely as possible, a player who keeps up with reviews can afford a new skill soon after one becomes available.
 
-### A5. Reviews: research bars at each building
+### A5. Reviews
 
-- **The player doesn't control when reviews happen.** "It's very important
-  that the player doesn't have full control over when reviews are
-  available" (11-23 20:48).
-- **A review is a bar that fills at its building.** "a little bar that
-  fills up that says, oh, when this fills up, that's when you have a new
-  task to do. And we know, as the designers, that task is a review. The
-  player doesn't necessarily need to be consciously aware of this" (11-23
-  20:48). It belongs to "the same building" as the lesson it reviews, framed
-  as researchers working the skill: "it takes a little while for the
-  research bar to fill up. And this is just the time till the next review
-  bar" (same).
-- **Positive framing, no decay metaphor.** "the concept of repair ...
-  doesn't actually make sense to try and turn the game state into a
-  metaphor for the player forgetting things" (11-23 20:48).
-- **Honest scoring, overdue included.** "should overdue reviews be scored
-  honestly or gently? I think the answer is honestly" (11-23 21:08).
-- **Where review problems come from.** "I suggest 10 or so per skill, with
-  the selected one being random? It's also conceivable that some problems
-  for a skill can have prerequisites the skill doesn't itself have, and
-  these enter the pool of possible problems when its prerequisites are met"
-  (11-24 19:55).
-- **No repeated problem.** "I don't think a retry should repeat the same
-  problem" (12-02 03:00). Each problem posed, on any day, is one the player
-  has not been shown while the skill's pool has one left; then the one the
-  player is least likely to recall. "repeating a problem is not in and of
-  itself a bad thing. It's only a problem to keep repeating problems
-  because the solution can be memorized" (12-02 14:27); "We're literally
-  modeling forgetting curves" (14:28). Each problem met has its own memory
-  under the game's model. A posing is held against the best a player
-  without the skill can do, mixing per problem recall, an answer chosen
-  without the skill (copying the worked example, the commonest answer) and
-  random play, since note 42's bound is on every such player: each member
-  is its answer class's least-recalled problem, the class drawn at random,
-  and members are added until that player passes with at most MAX_GUESS;
-  every member is recorded as met, and the planner prices the group in the
-  day's minutes ([note 136](theory/136-skill-free-pass-of-a-group.md)). Pools are stored and
-  gated; nothing is generated during play ("Why are you generating
-  problems on the fly?", 14:25). A pool's problems are our own, written for the
-  skill. A skill's problems need not share one interface, and a problem
-  may need prerequisites beyond its skill's own; it is posed only once
-  the player has them, and it exercises what the skill adds to that set,
-  nothing more: "there's a set of prerequisites for each problem (this
-  may be larger than the set for the skill itself), and the skill
-  exercises what the skill ads to that set, nothing more" (12-07 00:16).
-  Which skills a problem needs follows from its worked solutions, so it
-  is computed, never typed (`procedure/prereqs.py`), and stored with the
-  problem; every practice try, scored item and review draws only from
-  the problems whose prerequisites the player has learned, and the
-  planner prices each day's groups on the problems posable as the town
-  stands. Ours, with the reason: the worked example and the group it is
-  posed in are drawn from the problems the player can do when the lesson
-  starts, and a posing's size at the lesson is held to the guess bound
-  over those problems alone, since that is all the lesson can pose. For
-  most skills these are the problems that need nothing beyond the
-  skill's own prerequisites. A choice whose every use serves some other
-  step, a different one from use to use (where to join two points,
-  what to suppose), has no problem without such a step, yet none of
-  those steps is one every use involves, so none is its prerequisite
-  (P, locked: an edge only where doing B always involves doing A); its
-  lesson opens once the player holds a step one of its problems serves
-  ([note 147](theory/147-combination-skills.md) §4, Edges).
-  It is an option for whoever writes the problems, not a requirement; no problem examined to find skills is ever posed, and no posed
-  problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 16: the
-  posings of the densest never-failing schedule within the time a problem
-  solved Easy stays at recall one half or above, which keeps every first
-  repeat for a player who never fails a review at a point where the player
-  is unlikely to remember its answer. Problems with extra prerequisites
-  do not count toward the 16, since a player may never meet them
-  ([note 129](theory/129-problems-a-skill-poses.md) §3).
+**Which problem comes up.** Each time you're tested on a skill, you get one of its problems you haven't seen yet. Once you've seen them all, you get the one you're least likely to remember.
 
 ### A6. Mastery, grading and scheduling
 
