@@ -3,28 +3,18 @@
 //
 // Each puzzle is written by the subject's puzzles stage (content/grade4/procedure/tools/puzzles.py) as givens,
 // stored worked solutions (the intended one first), metrics with their box, the curated front and ε. It is
-// posed here by compileItem on the grade 4 record's own templates, ports and roles for its rules: the same
-// drag components as the lessons (interfaces-in-the-project-leads-words §8), so every act is taken on any pieces and
-// judged by its rule (decision 2026-12-01 "Items are playgrounds, not replays of one stored method"). A
-// solution is read off the carriers the state made validly (Item.made), by the family's reading below.
+// posed here on the skills' own components (engine/skill.ts SkillBook): the same drag components as the
+// lessons, so every act is taken on any pieces and judged by its rule ("Components work on any values"). A
+// solution is read off the carriers the state made validly (SkillBook.made), by the family's reading below.
 
 import type { Metric, Puzzle } from "../engine/puzzle";
-import { compileItem, type CState } from "../engine/compile";
-import type { BankProblem, Role } from "../engine/types";
-import type { Ports, Reading, Sorted } from "../engine/bindings";
-import { KIT } from "../kits/grade4/index";
-import { CATALOGS, INSTRUMENT, RULES } from "./index";
-import data from "./items.json";
+import type { SState } from "../engine/skill";
+import type { BankProblem } from "../engine/types";
+import { BOOK, RULES } from "./index";
 
-type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
 type Rec = {
   id: string; family: string; operands: number; table: Record<string, number[]>; metric_ids: string[]; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
   metrics: { id: string; name: string; worst: number; ideal: number }[]; curated: number[][]; epsilon: number;
-  commits: Record<string, Record<string, { size: number; listed: string[] }>>; sorts: Record<string, Sorted>; units: string[];
-  /** The puzzle's layout as the puzzles stage derived it with the subject's chart module (note 79 §2.2), and
-   *  each stored solution's chart places and the steps that write a number in (chart.py place_of, SPLIT). */
-  layout: { layout_id: string; chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"];
-    places?: Record<string, [number, string, number]>[]; written?: string[][] };
 };
 let files: Record<string, Rec>;
 try {
@@ -36,14 +26,7 @@ try {
   files = fs.existsSync(dir) ? Object.fromEntries(fs.readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => [n, JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")) as Rec])) : {};
 }
 
-// The record's rows are one per rule across the subject (translation.json): read each from any item that uses it.
-type ItemRec = { types: Record<string, { mode: string; template: string }>; ports: Record<string, Ports>; roles: Record<string, Role>; base: string[]; carriers: string[] };
-const RECS = Object.values((data as unknown as { items: Record<string, ItemRec> }).items);
-const rowOf = (k: "types" | "ports" | "roles", rule: string): unknown => RECS.find((r) => rule in r[k])?.[k][rule];
-const BASE = new Set(RECS.flatMap((r) => r.base));
-const CARRIERS = [...new Set(RECS.flatMap((r) => r.carriers))];
-
-type Made = NonNullable<ReturnType<NonNullable<ReturnType<typeof compileItem>["item"]["made"]>>>[number];
+type Made = ReturnType<typeof BOOK.made>[number];
 
 /** A solution read off the carriers the state made validly (Item.made), as the puzzles stage reads its stored
  *  solutions (content/grade4/procedure/tools/puzzles.py reading_key): from the last stated answer (ans.state)
@@ -83,41 +66,32 @@ function solutionOf(made: Made[], g: Record<string, unknown>, rec: Rec): number[
   return found;
 }
 
-function pose(rec: Rec): Puzzle<CState> {
+function pose(rec: Rec): Puzzle<SState> {
   // the target is the goal, stated in the prompt, not a piece on the table: no worked solution reads it, and on
   // the rack it would look like one more card to use
   const { target: _goal, ...pieces } = rec.givens;
-  const problem: BankProblem = { id: `puzzle:${rec.id}`, family: rec.family, givens: pieces, traces: rec.traces };
-  const rules = [...new Set(rec.traces.flatMap((t) => t.steps.map((s) => s.rule)))].sort();
-  const need = <T,>(k: "types" | "ports" | "roles", r: string): T => { const x = rowOf(k, r); if (x === undefined && k !== "ports") throw new Error(`puzzle ${rec.id}: no ${k} row for ${r} in the grade 4 record`); return x as T; };
-  const tr = { types: Object.fromEntries(rules.map((r) => [r, need<{ mode: string; template: string }>("types", r)])), conventions: { carriers: CARRIERS, laws: INSTRUMENT.laws }, families: { [rec.family]: { layout_id: rec.layout.layout_id, chart: rec.layout.chart, rows: rec.layout.rows, tray: rec.layout.tray } } };
-  const ports = Object.fromEntries(rules.flatMap((r) => { const p = rowOf("ports", r) as Ports | undefined; return p ? [[r, p]] : []; }));
-  // each commit's language, as the puzzles stage computed it with the record's own function
-  const kit = { ...KIT, responses: (_t: string, st: { rule: string }, _g: unknown, at: { trace: number; id: string }) => {
-    const x = rec.commits[String(at.trace)]?.[at.id];
-    if (!x) throw new Error(`puzzle ${rec.id}: no commit for trace ${at.trace} ${at.id} (${st.rule}); run the puzzles stage`);
-    return x;
-  } } as typeof KIT;
-  const c = compileItem(problem, tr as Parameters<typeof compileItem>[1], kit, {
-    prompt: rec.prompt, base: new Set(rules.filter((r) => BASE.has(r))), roles: Object.fromEntries(rules.map((r) => [r, need<Role>("roles", r)])),
-    place: rec.layout.places ? (at) => rec.layout.places![at.trace]?.[at.id] : undefined,
-    writtenIn: rec.layout.written ? (at) => rec.layout.written![at.trace]?.includes(at.id) ?? false : undefined,
-    ports, sortOf: (v: string) => (v in rec.sorts ? rec.sorts[v] : undefined), reading: (INSTRUMENT as { reading?: Reading }).reading, rules: RULES,
-  });
-  // the one catalog dispatches by the state's problem (compile.ts mergeCatalogs), so the puzzle's moves run there
-  CATALOGS[problem.id] = c.catalog;
+  const rules = [...new Set(rec.traces.flatMap((t) => t.steps.map((s) => s.rule)))].filter((r) => r in BOOK.components).sort();
+  const key = `puzzle:${rec.id}`;
+  BOOK.pose(key, [{ givens: pieces, steps: rec.traces[0].steps, answer: "" }]);
+  const start: SState = { posing: key, acts: [] };
   // one reading per state: every metric reads the same solution
-  let last: [CState, number[] | undefined] | undefined;
-  const scores = (s: CState) => { if (last?.[0] !== s) last = [s, solutionOf(c.item.made!(s), rec.givens, rec)]; return last[1]; };
-  const metrics: Metric<CState>[] = rec.metrics.map((m, i) => ({ ...m, of: (s) => scores(s)?.[i] ?? m.worst }));
+  let last: [SState, number[] | undefined] | undefined;
+  const scores = (s: SState) => { if (last?.[0] !== s) last = [s, solutionOf(BOOK.made(s), rec.givens, rec)]; return last![1]; };
+  const metrics: Metric<SState>[] = rec.metrics.map((m, i) => ({ ...m, of: (s) => scores(s)?.[i] ?? m.worst }));
   return {
     id: rec.id, prompt: rec.prompt, moves: rules,
-    givens: () => c.item.givens(0),
+    givens: () => start,
     solved: (s) => (RULES ? (scores(s) ? { ok: true } : { ok: false, error: "There is no stated answer made this way yet." }) : { ok: false, error: "The rules did not load, so no answer can be judged." }),
     metrics, curated: rec.curated, epsilon: rec.epsilon,
-    display: c.item.display, face: c.item.face, layout: c.item.layout, cellOf: c.item.cellOf,
+    display: (s) => BOOK.display(s), face: BOOK.kit.face,
   };
 }
 
-// puzzles/designs.json is the stage's report of every design through the filter, not a puzzle
-export const PUZZLES: Record<string, Puzzle<CState>> = Object.fromEntries(Object.values(files).filter((r) => "traces" in r).map((r) => [r.id, pose(r)]));
+// puzzles/designs.json is the stage's report of every design through the filter, not a puzzle. A puzzle whose
+// stored solutions use a step type no skill's component does is not posed: a puzzle never adds anything that
+// would be a skill (design.md, "What a puzzle is"), so it is remade by the puzzles stage; it is listed here.
+const recs = Object.values(files).filter((r) => "traces" in r);
+const stale = (r: Rec) => [...new Set(r.traces.flatMap((t) => t.steps.map((s) => s.rule)))].filter((k) => !(k in BOOK.components) && k !== "copy");
+/** Each stored puzzle that is not posed, with the step types it uses that no skill has a component for. */
+export const UNPOSED: Record<string, string[]> = Object.fromEntries(recs.flatMap((r) => (stale(r).length ? [[r.id, stale(r)]] : [])));
+export const PUZZLES: Record<string, Puzzle<SState>> = Object.fromEntries(recs.filter((r) => !UNPOSED[r.id]).map((r) => [r.id, pose(r)]));

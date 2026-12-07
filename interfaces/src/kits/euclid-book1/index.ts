@@ -1,47 +1,18 @@
 // Book I's template kit: a chosen input of the interfaces stage, written by Book I's translate thread
 // (content/euclid-book1/TRANSLATE.md §5).
 //
-// responses: what a template offers at one commit, read from the translation record's `commits`
-// (content/euclid-book1/procedure/tools/record.py), and for a stored instance from instance_commits.json
-// (tools/instances.py, by the record's function), per problem, trace and the step's scope path
-// (its id, inside a supposition "<supposition id>/<id>"; the compiler's at.id): the
-// listed responses, the template's number of distinct responses there (m, every card on every legal
-// binding for cite, note 69 §4 rule 4) and the listed response whose product is the step's result.
-//
-// product: the product a response sets on the step's inputs. Trace-restricted (note 69 §5): the right
-// response gives the step's result; any other gives undefined (no product) until the production
-// evaluator exists. For option-drop the right response is the result itself.
-//
 // face: the words a carrier shows: a fact in Book I's words, a card by its name and enunciation (the
 // record's conventions.faces, from faces.json), an option chip by what it says.
 //
-// givenCarrier / productCarrier: the carriers of TRANSLATE.md §1 by the value's shape: a point
+// carrier / product: the carriers of TRANSLATE.md §1 by the value's shape: a point
 // ({pt, at}), a line ({seg}, {ray}), a circle ({circle}), a fact-card (a fact, or a list of facts).
-import type { CompiledStep, Language, StepAt, TemplateKit, Visible } from "../../engine/compile";
+import type { Kit } from "../../engine/skill";
 import record from "../../../../content/euclid-book1/procedure/translation.json";
-// the stored instances' commits (content/euclid-book1/procedure/tools/instances.py), keyed <family>@<seed>
-import instanceCommits from "../../../../content/euclid-book1/procedure/instance_commits.json";
 
-type Commit = { size: number; listed: string[]; right: string };
 const REC = record as unknown as {
-  commits: Record<string, Record<string, Record<string, Commit>>>;
   conventions: { faces?: Record<string, string>; relations?: Record<string, { words: string }> };
   option_faces?: Record<string, string>;
 };
-// instance_commits.json stores each distinct listed-responses list once; a commit names its list by index
-const INST = instanceCommits as unknown as {
-  lists: string[][];
-  commits: Record<string, Record<string, Record<string, Omit<Commit, "listed"> & { listed: number }>>>;
-};
-const decoded: typeof REC.commits = {};
-for (const [p, ts] of Object.entries(INST.commits)) {
-  decoded[p] = {};
-  for (const [t, ss] of Object.entries(ts)) {
-    decoded[p][t] = {};
-    for (const [id, c] of Object.entries(ss)) decoded[p][t][id] = { ...c, listed: INST.lists[c.listed] };
-  }
-}
-const COMMITS = { ...REC.commits, ...decoded };
 const CARDS = REC.conventions?.faces ?? {};
 // a relation-chip of the supposition tray, by its relation's words (TRANSLATE.md §1, "The supposition")
 const RELATIONS = (REC.conventions?.relations ?? {}) as Record<string, { words: string; ports?: string[] }>;
@@ -128,12 +99,6 @@ const isPlace = (v: unknown) => {
   const x = typeof v === "string" && v.startsWith("[") ? (() => { try { return JSON.parse(v) as unknown; } catch { return v; } })() : v;
   return Array.isArray(x) && x.length === 2 && x.every((n) => typeof n === "number");
 };
-
-function commitAt(at: StepAt, step: CompiledStep, template: string): Commit {
-  const c = COMMITS?.[at.problem]?.[String(at.trace)]?.[at.id];
-  if (!c) throw new Error(`euclid-book1 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the translate and instances stages`);
-  return c;
-}
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -246,35 +211,12 @@ function normSupposed(f: unknown[]): unknown[] {
   return f;
 }
 
-export const KIT: TemplateKit = {
-  goal,
-  typeName(rule: string): string | undefined {
-    return TYPE_NAMES[rule];
-  },
-  responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
-    const c = commitAt(at, step, template);
-    return { listed: c.listed, size: c.size };
-  },
-  product(template: string, step: CompiledStep, response: string, at: StepAt): string | undefined {
-    return response === commitAt(at, step, template).right ? step.result : undefined;
-  },
-  // a supposition's commit binds the carriers of its fact's terms: the first ordered group of the carriers
-  // visible there, in their order, that its relation-chip makes the fact of (TRANSLATE.md §1)
-  binding(template: string, step: CompiledStep, shown: Visible[]): string[] | undefined {
-    if (template !== "suppose" || step.supposed === undefined) return undefined;
-    const want = JSON.parse(step.supposed) as unknown[], rel = chipOf(want), ports = RELATIONS[rel]?.ports;
-    if (!ports) return undefined;
-    const goal = JSON.stringify(normSupposed(want));
-    const fits = ports.map((t) => shown.filter((c) => fitsPort(t, c.value)));
-    const pick = (i: number, acc: Visible[]): string[] | undefined => {
-      if (i === ports.length) return JSON.stringify(supposedBy(rel, acc.map((c) => c.value))) === goal ? acc.map((c) => c.id) : undefined;
-      for (const c of fits[i]) { const got = pick(i + 1, [...acc, c]); if (got) return got; }
-      return undefined;
-    };
-    return pick(0, []);
-  },
-  givenCarrier(_layoutId: string, _name: string, value: unknown): string {
+export const KIT: Kit = {
+  carrier(_name: string, value: unknown): string {
     return carrierOf(value);
+  },
+  product(template: string): string {
+    return PRODUCT[template] ?? "fact-card";
   },
   face(carrier: string, value: unknown): string | undefined {
     if (carrier === "proposition-card") return CARDS[String(value)];
@@ -293,8 +235,5 @@ export const KIT: TemplateKit = {
       if (isObj(value) && Array.isArray(value.facts)) return (value.facts as unknown[]).map(sentence).join("; and ");
     }
     return undefined;
-  },
-  productCarrier(template: string, step: CompiledStep): string {
-    return PRODUCT[template] ?? carrierOf(JSON.parse(step.result));
   },
 };

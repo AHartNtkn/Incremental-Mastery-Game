@@ -178,7 +178,6 @@
    "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/euclid-book1/) is a chosen input written by the kit thread.",
    "outputs": [
     "/interfaces/src/euclid-book1/items.json",
-    "/interfaces/src/euclid-book1/instances.json",
     "/interfaces/src/euclid-book1/index.ts"
    ],
    "run": [
@@ -192,27 +191,6 @@
      "--",
      "euclid-book1"
     ]
-   ]
-  },
-  {
-   "id": "gates",
-   "governs": "note 15 §7.16 rule 5, §7.18 rule 13; brainstorm 08 §§2-5; docs/tools/item-compiler-and-gates.md",
-   "run": [
-    [
-     "npm",
-     "--prefix",
-     "../../../interfaces",
-     "run",
-     "-s",
-     "gates:subject",
-     "--",
-     "euclid-book1"
-    ]
-   ],
-   "note": "Item gates P, G1-G5, G8-G14, G16 on the compiled items. The dag stage reads nothing this stage writes (procedure/tasks.md row 3). G6, G7 and G15 read the DAG and run after it.",
-   "outputs": [
-    "gates/report.md",
-    "gates/routes.json"
    ]
   },
   {

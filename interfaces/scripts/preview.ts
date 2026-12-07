@@ -4,8 +4,8 @@
 //
 //   node --import tsx interfaces/scripts/preview.ts <items.json> <out dir>
 //
-// <items.json> is a compiled-items file (schema compiled-items/1, as compile_items.ts writes it, for
-// any subset of a subject's problems). For each item it writes <out>/<item>-start.png (as posed) and
+// <items.json> is a skill-items file (schema skill-items/1, as compile_items.ts writes it, for any
+// subset of a subject's skills). For each item it writes <out>/<item>-start.png (as posed) and
 // <out>/<item>-end.png (after its worked example is committed through the session). It writes the
 // items into interfaces/src/__preview__ for the page to load and removes that folder when done. It
 // fails if a page shows a console error, or if the worked example is refused anywhere.
@@ -19,11 +19,10 @@ const [file, out] = process.argv.slice(2);
 if (!file || !out) { console.error("usage: preview.ts <items.json> <out dir>"); process.exit(2); }
 const HERE = resolve(new URL("..", import.meta.url).pathname);
 const data = JSON.parse(readFileSync(file, "utf8")) as { schema?: string; subject?: string; items?: Record<string, unknown> };
-if (data.schema !== "compiled-items/1" || !data.subject || !data.items) { console.error(`preview: ${file} is not a compiled-items/1 file`); process.exit(1); }
+if (data.schema !== "skill-items/1" || !data.subject || !data.items) { console.error(`preview: ${file} is not a skill-items/1 file`); process.exit(1); }
 const DIR = join(HERE, "src", "__preview__");
 mkdirSync(DIR, { recursive: true });
 copyFileSync(file, join(DIR, "items.json"));
-writeFileSync(join(DIR, "instances.json"), "{}\n"); // a preview poses the bank problems only
 writeFileSync(join(DIR, "index.ts"), indexSource(data.subject));
 mkdirSync(out, { recursive: true });
 

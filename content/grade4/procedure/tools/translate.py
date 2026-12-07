@@ -1,12 +1,14 @@
-"""P step 4, Translate (note 15 §7.18; resolution of problem 38): part 1, the step types.
+"""Each skill's component (P step 5): the drag template every step type is done with.
 
-Publishes the instrument conventions (§7.18 rule 6) and, for every step type in the traces, the
-candidate templates with their evidence e = 1 − s − g at every required commit context of the bank
-(rules 7–9), under the default laws: the able responder always gives a legal correct response
-(s = 0); the blind responder is uniform on the distinct semantic responses the template can
-produce, one physical target per response (g = a/m). The selection itself (rule 11) is made by
-`procedure/check.py`'s joint rule on the recorded candidates; every candidate is a drag (§7.18
-rule 8). See content/grade4/TRANSLATE.md for the conventions' sources and each template's law.
+Publishes the instrument conventions (each template's pick and drop law, each field's language) and, for
+every step type the skills' problems use (solved/, the problems stage), its candidate templates with the
+rate at which guessing beats each at every place the problems use the step: g = a/m, a the responses the
+step's rule accepts there and m the responses the template can give. The component is the candidate
+guessing beats least often (P step 5 rule 4), among the templates whose law picks the step's inputs from
+whatever is on the page and builds or chooses the response: the player's act is then the rule applied to
+inputs they chose, and the game judges it by the rule on those inputs ("Components work on any values").
+A template that drops onto a place reserved for one step of a stored solution is not a candidate, since
+the place would be laid out by the answer (step 5 rule 2).
 
 Run from content/grade4/procedure: python3 tools/translate.py  (writes translation_types.json)
 """
@@ -17,7 +19,6 @@ sys.path.insert(0, str(HERE))
 import productions as P  # noqa: E402
 sys.path.insert(0, str(HERE / "tools"))
 import chart as CH  # noqa: E402
-import bindings as BI  # noqa: E402
 from teacher import PLACE as _PLACE  # noqa: E402
 
 # ---------------------------------------------------------------- the instrument (rule 6)
@@ -128,7 +129,7 @@ VOCAB = {
                           "frac.via_numerators", "unit.compare")},
     **{r: YESNO for r in P.PRODUCTIONS if r.startswith(("test.", "logic.")) or r in ("fac.is_prime", "ang.is_straight")},
     "geo.is_square": ["square", "not a square"],
-    "geo.name_angle": FIGURE_NAMES,
+    "geo.name_figure": FIGURE_NAMES,
     "unit.area": ["the length unit", "the square of the length unit"],
     "unit.perimeter": ["the length unit", "the square of the length unit"],
 }
@@ -140,7 +141,7 @@ VOCAB = {
 WRITTEN = {"pv.split": "chart-field", "pv.compose": "number-field", "pv.combine": "number-field",
            "pv.term_tens": "number-field", "pv.term_hundreds": "number-field", "pv.term_thousands": "number-field",
            "pv.term_ten_thousands": "number-field", "pv.term_hundred_thousands": "number-field",
-           "frac.of_parts": "fraction-field", "dec.write": "decimal-field", "name.read": "number-field",
+           "frac.of_parts": "fraction-field", "frac.whole_as": "fraction-field", "dec.write": "decimal-field", "name.read": "number-field",
            **{r: "equation-field" for r in P.PRODUCTIONS if r.startswith("eq.write")}}
 
 
@@ -153,7 +154,9 @@ def walk(steps, out, ctx):
 
 
 def resolve(ref, givens, results):
-    """A step input's value: given:name, given:name#k, step:sN, step:sN#k."""
+    """A step input's value: given:name, given:name#k, step:sN, step:sN#k, or a column's place place:k (k)."""
+    if ref.startswith("place:"):
+        return int(ref[6:])
     m = re.fullmatch(r"(given|step):([^#]+)(?:#(\d+))?", ref)
     base = givens.get(m.group(2)) if m.group(1) == "given" else results.get(m.group(2))
     return base[int(m.group(3))] if m.group(3) is not None and isinstance(base, (list, tuple)) else base
@@ -205,7 +208,6 @@ def contexts_of(problems):
             steps = []
             walk(t["steps"], steps, q)
             walked.append(steps)
-        bind = BI.annotate(q, [[s for s, _ in steps] for steps in walked])
         for ti, t in enumerate(q.get("traces") or []):
             steps = walked[ti]
             results, placed, row, taken, written = {}, [], 0, 0, []
@@ -220,7 +222,7 @@ def contexts_of(problems):
             for s, _ in steps:
                 ins = [resolve(r, g, results) for r in s["inputs"]]
                 ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "written": list(written), "shown": set(shown),
-                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"]), "bind": bind[(ti, s["id"])]}
+                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"])}
                 occ[s["rule"]].append((s, ctx))
                 results[s["id"]] = s["result"]
                 flat_ints(s["result"], shown)
@@ -244,50 +246,9 @@ def _ints(x):
     return isinstance(x, int) and not isinstance(x, bool)
 
 
-# The published `ports` pick law (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on
-# unmixed signatures"; note 104 §§3-5): the reading tools/bindings.py counts and decodes it by.
-PORTS_LAW = "H"
-# The reasons a `ports` candidate is ineligible at one context, which the certify stage records over Θ
-BINDING_REFUSALS = ("rule 7(a):", "note 104 §1:")
-
-
 def candidates(rule, occ):
-    """Each candidate: (mode, template, m-and-a per context, or a reason it is not eligible). Under a `ports`
-    law (note 104's (H), PORTS_LAW) the counts take in the binding alternatives (note 69 §4 rule 4, note
-    100 §3): m is the legal groups times the responses, and a sums, over the bindings of the type's enabled
-    steps on the alive methods, the responses each accepts. A `ports` candidate is ineligible where no law
-    is stated (a mixed signature, note 104 §1) and where a context's own binding is not a legal ordered
-    group, so the pick does not decode to the step's input occurrences (rule 7(a))."""
-    out = []
-    mixed = BI.mixed(rule)
-    for c in _candidates(rule, occ):
-        if len(c) != 3 or not c[2] or CONVENTIONS["laws"][c[1]]["pick"]["binds"] != "ports":
-            out.append(c)
-            continue
-        if mixed:
-            out.append((c[0], c[1], None, "note 104 §1: no ports law is stated on a mixed signature (two ports of one sort, "
-                                          f"one of them taking a list): {[[t[0] for t in toks] for toks in mixed]}"))
-            continue
-        bad = next(((s, ctx) for s, ctx in occ
-                    if not BI.decodes(rule, ctx["bind"]["own"], ctx["inputs"], PORTS_LAW)), None)
-        if bad is not None:
-            out.append((c[0], c[1], None, f"rule 7(a): step {bad[0]['id']}'s binding {bad[1]['bind']['own']} is not a legal "
-                                          f"ordered group under ({PORTS_LAW}), so the pick does not decode to its inputs"))
-            continue
-        ms = []
-        for (m, a), (s, ctx) in zip(c[2], occ):
-            b = BI.count(rule, ctx["bind"]["sorts"], None, PORTS_LAW)
-            acc = 0
-            for o, ins in ctx["bind"]["accept"]:
-                if o is s:
-                    acc += a
-                else:
-                    oc = dict(ctx, inputs=ins, id=o["id"])
-                    got = [x for x in _candidates(rule, [(o, oc)]) if x[1] == c[1] and len(x) == 3 and x[2]]
-                    acc += got[0][2][0][1] if got else 1
-            ms.append((m * max(b, 1), acc))
-        out.append((c[0], c[1], ms))
-    return out
+    """Each candidate: (mode, template, (m, a) per context), or (mode, template, None, why not)."""
+    return _candidates(rule, occ)
 
 
 def _candidates(rule, occ):
@@ -386,7 +347,7 @@ def _candidates(rule, occ):
         out.append(("drag", "pair-field", const(10 ** (2 * DIGITS))))
         out.append(("drag", "number-board", None, "the response is a pair; one drop gives one value"))
         return out
-    if rule.startswith("rel.") or rule == "geo.rect_sides":
+    if rule in RELS:
         out.append(("drag", "relation-field", const(len(RELS) * 10 ** DIGITS)))
         out.append(("drag", "slot-fill", None, "the quantities must be put in roles and the relation named; one drag places one value"))
         return out
@@ -437,7 +398,7 @@ def response_values(rule, tpl, c):
     return None
 
 
-RELS = sorted(r for r in P.PRODUCTIONS if r.startswith("rel.")) + ["geo.rect_sides"]
+RELS = sorted(r for r in P.PRODUCTIONS if r.startswith("rel.")) + ["geo.rect_sides"] + sorted(set(P.QTY_RELATION.values()))
 
 
 def field_m(tpl, s):
@@ -455,35 +416,33 @@ def evidence(ms):
     return min((1 - a / m) if m else 0.0 for m, a in ms) if ms else 1.0
 
 
+def picks_inputs(tpl):
+    """Does the template's law pick the step's inputs from the page and take any response of its language?"""
+    return CONVENTIONS["laws"][tpl]["pick"]["binds"] == "ports"
+
+
 def main():
     occ = contexts()
-    rules = sorted(occ)
     types = {}
-    for r in rules:
-        cands = candidates(r, occ[r])
-        types[r] = []
-        for c in cands:
+    for r in sorted(occ):
+        rows = []
+        for c in candidates(r, occ[r]):
             if len(c) == 4 or c[2] is None:
-                types[r].append({"mode": c[0], "template": c[1], "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
-                continue
-            e = evidence(c[2])
-            row = {"mode": c[0], "template": c[1], "e": round(e, 6), "contexts": len(c[2]),
-                   "least_m": min(m for m, _ in c[2])}
-            if e <= 0:
-                worst = [occ[r][i][1]["problem"] + ":" + occ[r][i][0]["id"] for i, (m, a) in enumerate(c[2]) if not m or 1 - a / m <= 0]
-                row["zero_at"] = worst[:5]
-            types[r].append(row)
-    (HERE / "translation_types.json").write_text(json.dumps({"conventions": CONVENTIONS, "types": types}, indent=1) + "\n")
-    sel = collections.Counter()
-    for r, cs in types.items():
-        ok = [c for c in cs if c["e"] > 0]
-        drag = [c for c in ok if c["mode"] == "drag"]
-        pick = max(drag or ok, key=lambda c: c["e"]) if ok else None
-        sel[(pick or {}).get("mode", "NONE")] += 1
-        if not drag:
-            why = "; ".join(f"{c['template']}: " + (c.get("ineligible") or f"e=0 at {c.get('zero_at')}") for c in cs if c["mode"] == "drag") or "no drag template for this sort"
-            print(f"{r:28} NO DRAG TEMPLATE  ({why})")
-    print(dict(sel), "board", BOARD)
+                rows.append({"template": c[1], "eligible": False, "why": c[3] if len(c) == 4 else "no count"})
+            elif not picks_inputs(c[1]):
+                rows.append({"template": c[1], "eligible": False, "why": "drops onto a place reserved for one stored step"})
+            else:
+                rows.append({"template": c[1], "eligible": True, "g": round(1 - evidence(c[2]), 9)})
+        ok = [x for x in rows if x["eligible"]]
+        best = min(ok, key=lambda x: x["g"]) if ok else None
+        types[r] = {"mode": "drag", "template": best["template"] if best else None,
+                    **({"g": best["g"]} if best else {}),
+                    **({"options": VOCAB[r]} if best and best["template"] == "option-drop" and r in VOCAB else {}),
+                    "candidates": rows}
+        if not best:
+            print(f"{r:28} NO COMPONENT: " + "; ".join(f"{x['template']}: {x['why']}" for x in rows))
+    (HERE / "translation_types.json").write_text(json.dumps({"conventions": CONVENTIONS, "types": types}, indent=1, default=str) + "\n")
+    print(collections.Counter(t["template"] for t in types.values()))
 
 
 if __name__ == "__main__":

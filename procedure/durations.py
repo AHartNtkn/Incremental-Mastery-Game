@@ -17,22 +17,23 @@ This file has two parts, one per rule:
 1. The `durations` stage (run from content/<subject>/procedure):
        python3 ../../../procedure/durations.py ../../<subject>
    reads the compiled items (interfaces/src/<subject>/items.json, schema
-   compiled-items/1, written by the interfaces stage) and the declared box
+   skill-items/1, written by the interfaces stage: one item per skill, its
+   problems and their worked solutions) and the declared box
    (procedure/durations.json), counts note 44's features on what each item
    displays and accepts, and writes procedure/durations.out.json: per item,
    unscaled minutes of its shortest and typical runs in each mode the game
    runs it in, and its par (below).
 2. `node_minutes(pool, table)`: the lesson and review protocols of note 42
-   composed over a node's item pool. Called by procedure/dag.py, which knows
-   the pools (a node's gate items, note 67 C10).
+   composed over a node's item pool.
 
 Features (note 44 item 2; note 67 §4), all counted, none declared:
-  commit:<mode>      one per commit, by the mode the translation record gives
-                     its step type (a box key commit:<mode>:<template> takes
-                     precedence for that template)
-  extra_options      at a decision, its number of options minus one
-  sentences          lines displayed: the item's prompt_sentences, and each
-                     non-empty goal and direction line of the guided walk
+  commit:drag        one per commit of a worked step that has a component
+                     (every component is dragged; a box key
+                     commit:drag:<template> takes precedence for that template)
+  extra_options      at a choice, its number of options minus one
+  sentences          lines displayed: the item's prompt, and each worked
+                     step's reason, shown as the guided walk's goal and
+                     direction lines
   done               one per Done (Next, Close) a run ends with
 
 No mode refuses a wrong move, and nothing caps kept moves or undo (decision
@@ -40,15 +41,15 @@ No mode refuses a wrong move, and nothing caps kept moves or undo (decision
 run has no longest time. Each item is priced, in each mode the game runs it
 in (game/src/ui/Card.tsx), at two runs:
   shortest  the fastest correct run (every feature at its fast cost, the
-            cheapest method): `walk` the guided walk of the script (the
-            worked example; "Show me how" after a miss), `lesson` one
-            practice instance, `test` a scored item, and `test_any` the
-            shortest submission (Done before any commit);
+            skill's cheapest problem): `walk` the guided walk of the worked
+            example ("Show me how" after a miss), `lesson` one practice
+            problem, `test` a scored problem, and `test_any` the shortest
+            submission (Done before any commit);
   typical   the careful correct run the game plans by (every feature at its
-            slow cost, the cheapest method; decision 2026-12-01 "Lessons are
+            slow cost, the cheapest problem; decision 2026-12-01 "Lessons are
             priced at a careful correct run, not the worst case").
-An item is refused when a method can never complete (a cycle in its deps and
-after), or when its script does not name its steps (script[].key).
+An item is refused when one of its problems' worked solutions takes no
+commit.
 
 durations.json, the chosen inputs (note 44 item 3; this tool supplies no
 default numbers):
@@ -67,101 +68,81 @@ def _lines(text):
     return sum(1 for ln in str(text or "").splitlines() if ln.strip())
 
 
-def _commit_key(step, box):
-    t = f"commit:{step.get('mode')}:{step.get('template')}"
+def _commit_key(template, box):
+    t = f"commit:drag:{template}"
     if t in box:
         return t
-    k = f"commit:{step.get('mode')}"
-    if k not in box:
-        raise DurationsError(f"durations.json: the box declares no cost range for {k!r} (note 44 item 3)")
-    return k
+    if "commit:drag" not in box:
+        raise DurationsError("durations.json: the box declares no cost range for 'commit:drag' (note 44 item 3)")
+    return "commit:drag"
 
 
-def _step_cost(step, box, end):
-    c = box[_commit_key(step, box)][end]
-    if step.get("kind") == "decision":
-        opts = step.get("options") or 0
-        opts = len(opts) if isinstance(opts, list) else int(opts)
-        if opts > 1:
-            if "extra_options" not in box:
-                raise DurationsError("durations.json: the box declares no cost range for 'extra_options'")
-            c += box["extra_options"][end] * (opts - 1)
+def _step_cost(comp, box, end):
+    """One commit of a component: every component is dragged (theory/110); a choice adds its other options."""
+    c = box[_commit_key(comp["template"], box)][end]
+    opts = len(comp.get("options") or [])
+    if opts > 1:
+        if "extra_options" not in box:
+            raise DurationsError("durations.json: the box declares no cost range for 'extra_options'")
+        c += box["extra_options"][end] * (opts - 1)
     return c
 
 
-def _methods(iid, it):
-    """Each method as (its sigs, its own dependencies: deps and after, per method as compile.ts keeps them)."""
-    out = []
-    for m in it["methods"]:
-        sigs = [st["sig"] for st in m["steps"]]
-        dep = {st["sig"]: frozenset(st.get("deps") or []) | frozenset(st.get("after") or []) for st in m["steps"]}
-        left, done = set(sigs), set()
-        while left:                                          # D5: a method the engine can never complete
-            ready = {x for x in left if dep[x] <= done}
-            if not ready:
-                raise DurationsError(f"{iid}: method {m.get('method')} can never complete: its steps {sorted(left)[:4]} "
-                                     f"wait on each other (a cycle in deps and after), so the item has no payable "
-                                     f"execution (note 44: P_i nonempty)")
-            done |= ready; left -= ready
-        out.append((frozenset(sigs), dep))
-    return out
+def _acts(iid, problem, components):
+    """A problem's worked solution as the commits it takes: its steps that have a component (a step with
+    none, a value taken as it is, is no commit)."""
+    acts = [st for st in problem["steps"] if st["rule"] in components]
+    if not acts:
+        raise DurationsError(f"{iid}: a problem whose worked solution takes no commit")
+    return acts
 
 
-def _enabled(ms, done):
-    """compile.ts `enabled`: steps of a method still alive (it holds every done step), not done, its own
-    dependencies done."""
-    out = set()
-    for sigs, dep in ms:
-        if done <= sigs:
-            out |= {x for x in sigs - done if dep[x] <= done}
-    return out
-
-
-def item_row(iid, it, box):
-    """Unscaled minutes for one compiled item: its `shortest` run in each mode the game runs it in (walk,
+def item_row(iid, it, box, components):
+    """Unscaled minutes for one skill's item: its `shortest` run in each mode the game runs it in (walk,
     lesson, test, test_any), its `typical` run in each, and its `par` (see the module docstring)."""
     for f in ("sentences", "done"):
         if f not in box:
             raise DurationsError(f"durations.json: the box declares no cost range for {f!r}")
-    if not it.get("methods") or not all(m.get("steps") for m in it["methods"]):
-        raise DurationsError(f"{iid}: no compiled method with steps")
-    ms = _methods(iid, it)
     sl, sh = box["sentences"]
     dl, dh = box["done"]
-    steps = {st["sig"]: st for m in it["methods"] for st in m["steps"]}
-    clo = {x: _step_cost(st, box, 0) for x, st in steps.items()}
-    chi = {x: _step_cost(st, box, 1) for x, st in steps.items()}
-    prompt = it.get("prompt_sentences", 0)
-    fast = min(sum(clo[x] for x in sigs) for sigs, _ in ms)
-    slow = min(sum(chi[x] for x in sigs) for sigs, _ in ms)
-
-    # the guided walk of the script: its directed commits, with the guide's goal and direction lines
-    script = it.get("script") or []
-    walk_fast = walk_slow = 0.0
-    if script:
-        key = {st.get("key"): st["sig"] for st in steps.values() if st.get("key") is not None}
-        if not all(x.get("key") in key for x in script):
-            raise DurationsError(f"{iid}: the script does not name its steps (script[].key), so the guided walk's moves "
-                                 f"cannot be priced (review 2 of durations, D3)")
-        done = frozenset()
-        for j, x in enumerate(script):
-            d = key[x["key"]]
-            if d not in _enabled(ms, done):
-                raise DurationsError(f"{iid}: script step {j} ({d}) is not offered where the walk reaches it")
-            done |= {d}
-        lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
-        walk_fast = sum(clo[key[x["key"]]] for x in script) + dl + sl * lines
-        walk_slow = sum(chi[key[x["key"]]] for x in script) + dh + sh * lines
-    shortest = {"walk": walk_fast, "lesson": fast + dl + sl * prompt, "test": fast + dl + sl * prompt,
+    prompt = _lines(it.get("prompt"))
+    cost = lambda acts, end: sum(_step_cost(components[st["rule"]], box, end) for st in acts)
+    runs = [_acts(iid, p, components) for p in it["problems"]]
+    # a scored problem is any of the skill's problems: priced at its cheapest correct run
+    fast, slow = min(cost(a, 0) for a in runs), min(cost(a, 1) for a in runs)
+    # the guided walk of the worked example: its commits, each with its goal and direction line
+    walk = runs[0]
+    lines = prompt + 2 * sum(_lines(st.get("reason")) for st in walk)
+    shortest = {"walk": cost(walk, 0) + dl + sl * lines, "lesson": fast + dl + sl * prompt, "test": fast + dl + sl * prompt,
                 "test_any": dl + sl * prompt}
-    typical = {"walk": walk_slow, "lesson": slow + dh + sh * prompt, "test": slow + dh + sh * prompt}
+    typical = {"walk": cost(walk, 1) + dh + sh * lines, "lesson": slow + dh + sh * prompt, "test": slow + dh + sh * prompt}
     # one commit of each unit's step at both ends, and the prompt's lines (item_par; the game's per-unit pace)
     per_unit = {}
-    for x, st in steps.items():
-        lo_hi = per_unit.setdefault(st.get("rule") or x.split("(")[0], [0.0, 0.0])   # the step's unit
-        lo_hi[0], lo_hi[1] = max(lo_hi[0], clo[x]), max(lo_hi[1], chi[x])
+    for a in runs:
+        for st in a:
+            c = components[st["rule"]]
+            lo_hi = per_unit.setdefault(st["rule"], [0.0, 0.0])
+            lo_hi[0], lo_hi[1] = max(lo_hi[0], _step_cost(c, box, 0)), max(lo_hi[1], _step_cost(c, box, 1))
     par = {"commit": per_unit, "read": [sl * prompt, sh * prompt]}
     return {"shortest": shortest, "typical": typical, "par": par}
+
+
+def table(items_record, decl):
+    box, speed = decl.get("box") or {}, decl.get("speed")
+    if not (isinstance(speed, list) and len(speed) == 2 and 0 < speed[0] <= speed[1]):
+        raise DurationsError("durations.json: speed must be [σ-, σ+] with 0 < σ- <= σ+ (note 44 item 3)")
+    for f, ab in box.items():
+        if not (isinstance(ab, list) and len(ab) == 2 and 0 <= ab[0] <= ab[1]):
+            raise DurationsError(f"durations.json: box[{f!r}] must be [a-, a+] with 0 <= a- <= a+")
+    rows, errs = {}, []
+    for iid, it in sorted(items_record["items"].items()):
+        try:
+            rows[iid] = item_row(iid, it, box, items_record["components"])
+        except DurationsError as e:
+            errs.append(str(e) if str(e).startswith(iid + ":") else f"{iid}: {e}")
+    if errs:
+        raise DurationsError("; ".join(errs))
+    return {"schema": "item-minutes/1", "box": box, "speed": speed, "items": rows}
 
 
 def item_par(row, tab):
@@ -175,24 +156,6 @@ def item_par(row, tab):
     return {"fast": s_lo * row["shortest"]["test"], "careful": s_hi * row["typical"]["test"],
             "read": [s_lo * p["read"][0], s_hi * p["read"][1]],
             "commit": {u: [s_lo * lo, s_hi * hi] for u, (lo, hi) in sorted(p["commit"].items())}}
-
-
-def table(items_record, decl):
-    box, speed = decl.get("box") or {}, decl.get("speed")
-    if not (isinstance(speed, list) and len(speed) == 2 and 0 < speed[0] <= speed[1]):
-        raise DurationsError("durations.json: speed must be [σ-, σ+] with 0 < σ- <= σ+ (note 44 item 3)")
-    for f, ab in box.items():
-        if not (isinstance(ab, list) and len(ab) == 2 and 0 <= ab[0] <= ab[1]):
-            raise DurationsError(f"durations.json: box[{f!r}] must be [a-, a+] with 0 <= a- <= a+")
-    rows, errs = {}, []
-    for iid, it in sorted(items_record["items"].items()):
-        try:
-            rows[iid] = item_row(iid, it, box)
-        except DurationsError as e:
-            errs.append(str(e) if str(e).startswith(iid + ":") else f"{iid}: {e}")
-    if errs:
-        raise DurationsError("; ".join(errs))
-    return {"schema": "item-minutes/1", "box": box, "speed": speed, "items": rows}
 
 
 def node_minutes(pool, tab):
@@ -229,8 +192,8 @@ def run(subject, items_path=None):
     if not items_path.exists():
         raise DurationsError(f"{items_path} does not exist: run the interfaces stage first (note 67 §5)")
     rec = json.loads(items_path.read_text())
-    if rec.get("schema") != "compiled-items/1":
-        raise DurationsError(f"{items_path}: schema {rec.get('schema')!r}, expected 'compiled-items/1'")
+    if rec.get("schema") != "skill-items/1":
+        raise DurationsError(f"{items_path}: schema {rec.get('schema')!r}, expected 'skill-items/1'")
     decl = json.loads((proc / "durations.json").read_text())
     if "tasks" in decl:
         raise DurationsError("durations.json lists tasks by hand; the pools are the DAG's gates (note 67 §1 item 2). "

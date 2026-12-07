@@ -27,6 +27,8 @@ PROC = HERE.parent
 sys.path.insert(0, str(PROC))
 sys.path.insert(0, str(HERE))
 import catalog as C  # noqa: E402
+sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+import construct as K  # noqa: E402
 
 OUT = PROC / "hosts"      # scratch, not committed (.gitignore)
 R = random.Random(20261207)
@@ -289,6 +291,13 @@ def _dec_plot():
 
 
 def _round_cards():
+    if R.random() < 0.15:
+        # the cards make fewer places than the greatest number that rounds to the target: 3 cards, all
+        # making numbers from 950, rounding to 1,000 at the nearest hundred
+        cards = [9, ri(5, 9), ri(0, 9)]
+        R.shuffle(cards)
+        cards = sorted(cards, reverse=True) if cards[0] != 9 else cards
+        return dict(cards=cards, target=1000, unit=100, want=R.choice(["greatest", "least", "any"]))
     k = ri(3, 4)
     cards = R.sample(range(10), k)
     if cards[0] == 0:
@@ -307,7 +316,7 @@ DRAW["round_cards"] = _round_cards
 
 
 def run(n_per=60):
-    occ, fails, done = {}, {}, {}
+    occ, fails, done, hosts, where = {}, {}, {}, [], {}
     for fid, cls in sorted(C.FAMILIES.items()):
         draw = DRAW.get(fid)
         if draw is None:
@@ -334,7 +343,13 @@ def run(n_per=60):
                 fails.setdefault(fid, []).append(f"{json.dumps(g)[:120]}: {type(e).__name__}: {e}"[:300])
                 continue
             ok += 1
+            hosts.append({"family": fid, "givens": g})
             for method, t in runs:
+                nth = {}
+                for i, s_ in enumerate(t.steps):
+                    for key in K.aux_keys(s_):
+                        where.setdefault(key, []).append({"host": len(hosts) - 1, "method": method, "at": nth.get(key, 0)})
+                        nth[key] = nth.get(key, 0) + 1
                 res = {s["id"]: s["result"] for s in t.steps}
                 for s in t.steps:
                     vals = []
@@ -351,13 +366,15 @@ def run(n_per=60):
                                                          **({"aux": s["aux"]} if "aux" in s else {}),
                                                          **({k_: s[k_] for k_ in ("options", "feature") if k_ in s})})
         done[fid] = ok
-    return occ, fails, done
+    return occ, fails, done, hosts, where
 
 
 if __name__ == "__main__":
-    occ, fails, done = run(int(sys.argv[1]) if len(sys.argv) > 1 else 60)
+    occ, fails, done, hosts, where = run(int(sys.argv[1]) if len(sys.argv) > 1 else 60)
     OUT.mkdir(exist_ok=True)
     (OUT / "occurrences.json").write_text(json.dumps(occ, ensure_ascii=False, default=str) + "\n")
+    (OUT / "hosts.json").write_text(json.dumps(hosts, ensure_ascii=False, default=str) + "\n")
+    (OUT / "where.json").write_text(json.dumps(where, ensure_ascii=False) + "\n")
     for f, n in sorted(done.items()):
         if n < 10:
             print(f"{f}: {n} hosts", (fails.get(f) or [""])[:2])

@@ -32,7 +32,7 @@ import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 import type { Exposure, UnitMem } from "../core/memory";
 import { pickSeed, scoredSeeds as scoredDraw } from "../core/problems";
 import type { Item } from "../../../interfaces/src/engine/types";
-import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
+import { MAX_GUESS } from "../core/constants.generated";
 import { posable } from "../../../interfaces/src/engine/skillfree";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";

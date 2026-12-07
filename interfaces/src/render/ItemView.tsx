@@ -151,27 +151,15 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   // step is offered, since its options may name points the worked solution has not yet made.
   const item = session.item;
   const { templates, vocab, perStep } = useMemo(() => {
-    // a template is drawn where some step of this item can be done with it along the worked solution: the
-    // one catalog holds every item's base steps, and a target none of this item's moves can use is clutter
-    const used = new Set<string>();
+    // every component of the item is drawn from the start, whatever step comes next; a choice's chips are its
+    // step type's options (MoveSpec.vocabulary), the same on every problem of the skill
+    const specs = cat.visible(item.palette);
     const v = new Map<string, Set<string>>();
-    const opts = new Map<string, Set<string>>(); // "<template> <kind>\n<step>" -> the step's options
-    let st = item.givens(0);
-    for (const step of item.script) {
-      for (const sp of cat.visible(item.palette)) if (sp.template && !used.has(sp.template) && sp.offers(st).length) used.add(sp.template);
-      for (const o of cat.visible(item.palette).flatMap((sp) => (["vocabulary", "operands"].includes(lawOf(sp.template ?? "")?.drop?.among ?? "") ? sp.offers(st) : [])))
-        { // a vocabulary per step type (its decision's options); one palette per template
-          const t = cat.spec(o.kind).template!, k = lawOf(t)?.drop?.among === "vocabulary" ? `${t} ${o.kind}` : t;
-          v.set(k, (v.get(k) ?? new Set()).add(String(o.args[1])));
-          if (k !== t) { const at = `${k}\n${String(o.args[0])}`; opts.set(at, (opts.get(at) ?? new Set()).add(String(o.args[1]))); }
-        }
-      st = cat.spec(step.move.kind).apply(st, step.move).state;
+    for (const sp of specs) if (sp.template && sp.vocabulary?.length) {
+      const k = lawOf(sp.template)?.drop?.among === "vocabulary" ? `${sp.template} ${sp.kind}` : sp.template;
+      v.set(k, new Set([...(v.get(k) ?? []), ...sp.vocabulary]));
     }
-    // the step types whose steps offer different options
-    const sets = new Map<string, Set<string>>();
-    for (const [at, os] of opts) { const k = at.slice(0, at.indexOf("\n")); sets.set(k, (sets.get(k) ?? new Set()).add([...os].sort().join("\n"))); }
-    const ts = [...used].sort();
-    return { templates: ts, vocab: v, perStep: new Set([...sets].filter(([, x]) => x.size > 1).map(([k]) => k)) };
+    return { templates: [...new Set(specs.map((sp) => sp.template).filter((t): t is string => !!t))].sort(), vocab: v, perStep: new Set<string>() };
   }, [item, cat]);
   const operands = (m: Move) => cat.spec(m.kind).operands?.(s, m) ?? [];
 

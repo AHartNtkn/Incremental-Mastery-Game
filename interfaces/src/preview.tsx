@@ -7,7 +7,7 @@
 // It reads the items preview.ts writes beside it (src/__preview__/index.ts); nothing here is subject
 // content.
 import { createRoot } from "react-dom/client";
-import type { CState } from "./engine/compile";
+import type { SState as CState } from "./engine/skill";
 import { Session, type Catalog } from "./engine/session";
 import type { Item } from "./engine/types";
 import { ItemView, type Instrument } from "./render/ItemView";

@@ -52,10 +52,9 @@ sys.path.insert(0, str(HERE))
 import productions as P      # noqa: E402
 import catalog as C          # noqa: E402
 import wrong as W            # noqa: E402
-import translate as TR       # noqa: E402
-import chart as CH           # noqa: E402
 sys.path.insert(0, str(PROC.parents[2] / "procedure"))
 import prereqs as PR         # noqa: E402
+import construct as K        # noqa: E402
 
 SRC = PROC / "problems"
 # the skill side's handoff (procedure/definitions.py): the families, each step posed alone, the sampled digests
@@ -67,7 +66,12 @@ NAMES = json.loads((PROC.parent / "names.json").read_text())
 
 
 def goal_of(rule):
-    """The prompt of one step posed alone: its type's name as a sentence."""
+    """The prompt of one step posed alone: its type's name as a sentence; a where-step's, its title (the words
+    names.json gives the choice, as the dag stage writes them)."""
+    if rule.startswith("aux:"):
+        w = json.loads((PROC.parent / "dag.json").read_text())
+        w = next(n["title"] for n in w["nodes"] if n["id"] == rule)
+        return w[0].upper() + w[1:] + "."
     w = NAMES["types"].get(rule)
     if not w:
         raise SystemExit(f"names.json has no words for {rule}: write its name there")
@@ -188,6 +192,67 @@ def solve_step(rule, prob):
     return g, traces, passes
 
 
+# ---- a where-step: choosing an operation's inputs among the work on the page (note 151 §5)
+
+def where_page(key, prob):
+    """A where-step's problem, written as a host problem, the taught method run on it and which of the
+    method's choices of `key` is posed (`at`, counted in the method's own order): the page is the host's
+    givens and every result the method wrote before the choice, each a carrier on the page (note 151 §5:
+    "every earlier step's result on the page as a given"); the posed steps are the one the choice is made
+    for, or, for a choice made for a call whose values gave the operation several steps, the call's steps up
+    to its result. Returns (page givens, posed steps, answer step id, the choice's binding)."""
+    fid, host, method, at = prob["family"], prob["host"], prob.get("method", "taught"), prob.get("at", 0)
+    cls = C.FAMILIES.get(fid)
+    if cls is None:
+        raise Refused(f"no taught family {fid!r}")
+    try:
+        runs = dict(cls.solve_all(cls.finish(host)))
+    except Exception as e:
+        raise Refused(f"the taught method fails on the host: {type(e).__name__}: {e}")
+    if method not in runs:
+        raise Refused(f"the host has no method {method!r} (it has {', '.join(runs)})")
+    t = runs[method]
+    hits = [(i, s) for i, s in enumerate(t.steps) if key in K.aux_keys(s)]
+    if at >= len(hits):
+        raise Refused(f"the method makes the choice {key} {len(hits)} times on this host, not {at + 1}")
+    i, st = hits[at]
+    b = next(a for a in (st["aux"] if isinstance(st["aux"], list) else [st["aux"]]) if K._aux_one(st, a) == key)
+    span = (b.get("call") or {}).get("span", 1)
+    posed = [dict(x) for x in t.steps[i:i + span]]
+    used = {k_ for x in posed for k_ in K.aux_keys(x)}
+    page = dict(t.givens)
+    for x in t.steps[:i]:
+        if x["id"] in page:
+            raise Refused(f"a given is named like the step {x['id']}")
+        page[x["id"]] = x["result"]
+    inside = {x["id"] for x in posed}
+    for x in posed:
+        x["inputs"] = [r if r.startswith(("given:", "place:")) or r.partition("#")[0][5:] in inside
+                       else "given:" + r[5:] for r in x["inputs"]]
+        x.pop("aux", None)
+        if "after" in x:
+            x["after"] = [a for a in x["after"] if a[5:] in inside]
+            if not x["after"]:
+                del x["after"]
+    out = (b.get("call") or {}).get("out")
+    ans_id = out[5:] if out and out.startswith("step:") and out.partition("#")[0][5:] in inside and "#" not in out else posed[-1]["id"]
+    return page, posed, ans_id, used, b
+
+
+def solve_where(key, prob):
+    page, posed, ans_id, used, b = where_page(key, prob)
+    r = next(x["result"] for x in posed if x["id"] == ans_id)
+    traces = [{"method": "taught", "answer": f"step:{ans_id}", "steps": posed, "choices": sorted(used)}]
+    # what the choice took and the operation it was for, for the writer's tools (not stored)
+    solve_where.last = {"op": b.get("op") or posed[0]["rule"],
+                        "inputs": [r if not r.startswith("step:") else "given:" + r[5:] for r in (b.get("call") or {}).get("inputs", posed[0]["inputs"])]
+                        if b.get("call") else posed[0]["inputs"]}
+
+    def passes(a):
+        return json.dumps(a, sort_keys=True, default=str) == json.dumps(r, sort_keys=True, default=str)
+    return page, traces, passes
+
+
 # ---- what the record needs over the set (P §7.18 rule 12: every per-template property the build needs is
 # computed over the problems the game poses)
 
@@ -200,49 +265,6 @@ def runs(vals):
         else:
             out.append([v, v])
     return out
-
-
-def evidence(problems):
-    """Over a family's posed problems: per step type the templates that can commit it at every problem
-    (rule 7(d)), the least evidence per type and template, each type's whole-number results R_T, each drag
-    template's whole-number responses, the inputs of each check type with whole-number results (note 78
-    rule 4), the (type, template) pairs whose pick law fails at some problem (note 104 §6 step 5), and the
-    place-value chart's tally (note 79 §2.2)."""
-    least, results, resp, chk_in, inel, tpls = {}, {}, {}, {}, {}, {}
-    tally = CH.Tally()
-    for q in problems:
-        occ = TR.contexts_of([q])
-        avail = {}
-        for rule, os_ in occ.items():
-            for c in TR.candidates(rule, os_):
-                if len(c) == 4 and c[3].startswith(TR.BINDING_REFUSALS):
-                    inel.setdefault(f"{rule}|{c[1]}", {"reason": c[3], "givens": q["givens"]})
-                if len(c) == 4 or c[2] is None:
-                    continue
-                avail.setdefault(rule, set()).add(c[1])
-                if c[1] != "tile-to-cell":
-                    k = (rule, c[1])
-                    least[k] = min(least.get(k, 2), TR.evidence(c[2]))
-                for _, ctx in os_:
-                    v = TR.response_values(rule, c[1], ctx)
-                    if v is not None:
-                        resp.setdefault((rule, c[1]), set()).update(v)
-            ints = {s["result"] for s, _ in os_ if TR._ints(s["result"])}
-            if ints:
-                results.setdefault(rule, set()).update(ints)
-                if "check" in P.PRODUCTIONS[rule]:
-                    chk_in.setdefault(rule, set()).update(json.dumps(ctx["inputs"], sort_keys=True, default=str) for _, ctx in os_)
-        for r in occ:
-            tpls[r] = tpls[r] & avail.get(r, set()) if r in tpls else set(avail.get(r, set()))
-        tally.add([tr["steps"] for tr in q["traces"]])
-    return {"least_evidence": {f"{r}|{t}": math.floor(e * 1e6) / 1e6 for (r, t), e in sorted(least.items())},
-            "results": {k: runs(v) for k, v in sorted(results.items())},
-            "largest_result": {k: max(v) for k, v in sorted(results.items())},
-            "responses": {f"{r}|{t}": sorted(v) for (r, t), v in sorted(resp.items())},
-            "check_inputs": {k: [json.loads(x) for x in sorted(v)] for k, v in sorted(chk_in.items())},
-            "ineligible": dict(sorted(inel.items())),
-            "templates": {r: sorted(v) for r, v in sorted(tpls.items())},
-            "chart": tally.derive()}
 
 
 def posed(nodes=None):
@@ -265,24 +287,33 @@ def posed(nodes=None):
 
 def cases_of(node, nodes, traces_by_seed):
     """The skill's cases and the seeds that show each: every unit it contains, every option of every
-    decision in it, every taught method."""
+    decision in it, every taught method. A where-step's own choice is shown by every problem of it (each is
+    that choice made), and a choice's decision options are those of the step it is defined on."""
     want = {}
     units = set(node["components"]) | ({node["newUnit"]} if not node["composite"] else set())
+    rule_of = {}
     for u in units:
         want[f"unit {u}"] = []
-        for opt in anchor_step(u).get("options", []) if u in DEFS["steps"] else []:
+        d = anchor_step(u) if u in DEFS["steps"] else {}
+        rule_of[u] = d.get("rule", u)
+        for opt in d.get("options", []):
             want[f"{u} → {opt}"] = []
     for seed, traces in traces_by_seed.items():
         for tr in traces:
             want.setdefault(f"method {tr['method']}", []).append(seed)
+            shown = {s["rule"] for s in tr["steps"]} | set(tr.get("choices", []))
+            if node["newUnit"].startswith("aux:"):
+                shown.add(node["newUnit"])
+            for u in units:
+                if u in shown and seed not in want[f"unit {u}"]:
+                    want[f"unit {u}"].append(seed)
             for s in tr["steps"]:
-                k = f"unit {s['rule']}"
-                if k in want and seed not in want[k]:
-                    want[k].append(seed)
                 if s.get("kind") == "decision":
-                    k = f"{s['rule']} → {s['result']}"
-                    if k in want and seed not in want[k]:
-                        want[k].append(seed)
+                    for u in units:
+                        if rule_of[u] == s["rule"] and (u == s["rule"] or u in shown):
+                            k = f"{u} → {s['result']}"
+                            if k in want and seed not in want[k]:
+                                want[k].append(seed)
     return want
 
 
@@ -306,7 +337,10 @@ def build(nid, nodes, base, sampled):
     seeds, seen, refused = [], set(), []
     for i, p in enumerate(src["problems"], 1):
         try:
-            if step:
+            if node["newUnit"].startswith("aux:"):
+                g, traces, passes = solve_where(node["newUnit"], p)
+                k = key([p["family"], p["host"], p.get("method", "taught"), p.get("at", 0)])
+            elif step:
                 g, traces, passes = solve_step(node["newUnit"], p)
                 k = key(p["inputs"])
             else:
@@ -318,7 +352,8 @@ def build(nid, nodes, base, sampled):
                 raise Refused("it repeats an earlier problem of the set")
             # the problem's own prerequisites: every skill any of its worked solutions uses
             try:
-                needs, inside = PR.needs_of(nodes, base, nid, {s["rule"] for tr in traces for s in tr["steps"]})
+                needs, inside = PR.needs_of(nodes, base, nid, {s["rule"] for tr in traces for s in tr["steps"]}
+                                            | {k_ for tr in traces for k_ in tr.get("choices", [])})
             except PR.Refused as e:
                 raise Refused(str(e))
             if node["composite"]:
@@ -327,7 +362,7 @@ def build(nid, nodes, base, sampled):
                     for y in (nodes[x] for x in sorted(inside) if nodes[x]["composite"]):
                         if used <= set(y["components"]) | base:
                             raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which is in the problem's prerequisites")
-            arg = p["inputs"] if step else g
+            arg = p.get("inputs") if step else g
             for w in wrongs:
                 try:
                     a = w["answer"](arg)
@@ -353,10 +388,7 @@ def build(nid, nodes, base, sampled):
         for k, e in enumerate(seeds, 1):
             e["seed"] = k
     cases = cases_of(node, nodes, {s["seed"]: s["traces"] for s in seeds})
-    probs = [{"id": f"{fid}@{s['seed']}", "family": fid, "givens": s["givens"], "traces": s["traces"],
-              **({"written_anchor": node["newUnit"]} if step else {})}
-             for s in seeds]
-    return {"node": nid, "family": fid, "seeds": seeds, "evidence": evidence(probs),
+    return {"node": nid, "family": fid, "seeds": seeds,
             "uncovered": sorted(c for c, v in cases.items() if not v),
             "wrong": [w["name"] for w in wrongs],
             **({"short": POOL_PROBLEMS - posable} if (posable := PR.floor([e.get("needs") for e in seeds])) < POOL_PROBLEMS else {})}, refused

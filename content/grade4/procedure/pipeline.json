@@ -81,7 +81,7 @@
      "tools/problems.py"
     ]
    ],
-   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs; any tool may help the writer) and its well-known wrong methods in wrong.py, each with its source. The tool builds every worked solution by the taught methods, step-checked, computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is a problem of a skill among them, that a listed wrong method passes, or that repeats one, reports the skill's cases no problem shows and a set short of POOL_PROBLEMS, and computes the evidence the record needs over the set.",
+   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs; any tool may help the writer) and its well-known wrong methods in wrong.py, each with its source. The tool builds every worked solution by the taught methods, step-checked, computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is a problem of a skill among them, that a listed wrong method passes, or that repeats one, reports the skill's cases no problem shows and a set short of POOL_PROBLEMS.",
    "outputs": [
     "solved/*.json"
    ]
@@ -97,39 +97,12 @@
    ],
    "outputs": [
     "translation_types.json"
-   ]
-  },
-  {
-   "id": "record",
-   "governs": "P §7.18 rules 11, 14 (joint selection, the build record), over every skill's problems",
-   "run": [
-    [
-     "python3",
-     "tools/record.py"
-    ]
    ],
-   "outputs": [
-    "translation.json",
-    "bounds.json"
-   ]
-  },
-  {
-   "id": "check-translate",
-   "governs": "procedure/check.py --stage translate: must pass before step 5 (interfaces)",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/check.py",
-     "../../grade4",
-     "--stage",
-     "translate"
-    ]
-   ],
-   "outputs": []
+   "note": "For each step type, the templates that could pose it and each one's guessing rate; the component is the eligible template (its law picks the step's inputs from the page) with the least rate (translation_types.json)."
   },
   {
    "id": "interfaces",
-   "governs": "note 56 §4; note 15 §7.16 rules 4-6, §7.18 rules 7-10; docs/tools/item-compiler-and-gates.md",
+   "governs": "procedure/P.md \"A skill's problems\", \"It must take the skill to pass\", \"How rarely guessing can pass\" (locked); P step 5",
    "run": [
     [
      "npm",
@@ -146,33 +119,11 @@
      "tools/gate_work.py"
     ]
    ],
-   "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
+   "note": "One item per skill (scripts/compile_items.ts, engine/skill.ts): the skill's problems (solved/) posed on its page, the first the worked example; every move is the component of its step type, judged by the subject's rule on the values it was given. A skill passes when each asked step is made right from that problem's own values. The members posed together are as many as keep a skill-free strategy's pass at or below MAX_GUESS (engine/skillfree.ts); a skill that cannot is listed in items.json findings, as is a problem whose asked step has no component. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
    "outputs": [
     "/interfaces/src/grade4/items.json",
-    "/interfaces/src/grade4/instances.json",
     "/interfaces/src/grade4/index.ts",
     "gate_work.json"
-   ]
-  },
-  {
-   "id": "gates",
-   "governs": "note 15 §7.16 rule 5, §7.18 rule 13; brainstorm 08 §§2-5; docs/tools/item-compiler-and-gates.md",
-   "run": [
-    [
-     "npm",
-     "--prefix",
-     "../../../interfaces",
-     "run",
-     "-s",
-     "gates:subject",
-     "--",
-     "grade4"
-    ]
-   ],
-   "note": "Item gates P, G1-G5, G8-G14, G16 on the compiled items; routes.json is what the dag stage reads. G6, G7 and G15 read the DAG and run after it.",
-   "outputs": [
-    "gates/report.md",
-    "gates/routes.json"
    ]
   },
   {

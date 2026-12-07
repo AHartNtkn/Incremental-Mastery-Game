@@ -19,10 +19,11 @@ function play(id: string, steps: Step[]) {
   const at = new Map<string, string>();
   for (const st of steps) {
     const ids = st.inputs.map((r) => { const m = /^step:([^#]+)(#\d+)?$/.exec(r); return m ? at.get(m[1])! + (m[2] ?? "") : r; });
-    const done = Object.keys(s.state.done), acts = s.state.acts.length;
+    // a step with no component (a value taken as it is) is no act: its result is its input's carrier
+    if (!p.moves.includes(st.rule)) { at.set(st.id, ids[0]); continue; }
+    const acts = s.state.acts.length;
     expect(s.commit({ kind: st.rule, args: [`@${JSON.stringify(ids)}`, JSON.stringify(st.result)] }).accepted, `${id} ${st.id} ${st.rule}`).toBe(true);
-    const made = Object.keys(s.state.done).find((k) => !done.includes(k));
-    at.set(st.id, made ? `product:${made}` : `act:${acts}`);
+    at.set(st.id, `act:${acts}`);
   }
   return s;
 }
@@ -33,7 +34,8 @@ describe.skipIf(!RULES)("grade 4 puzzles", () => {
     expect(recs.length).toBeGreaterThan(0);
     expect(Object.keys(PUZZLES).sort()).toEqual(recs.map((r) => r.id).sort());
   });
-  for (const rec of recs) {
+  // a puzzle whose worked solutions use step types that are no longer skills is not posed; the test above names it
+  for (const rec of recs.filter((r) => PUZZLES[r.id])) {
     const p = PUZZLES[rec.id];
     it(`${rec.id}: the intended solution solves it at the curated best`, () => {
       const s = play(rec.id, rec.traces[0].steps);

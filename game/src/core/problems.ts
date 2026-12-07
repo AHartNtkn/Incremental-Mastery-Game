@@ -9,7 +9,7 @@
 // player has learned all of them (P, locked, "Made for this skill"; engine/skillfree.ts posable). Each
 // function takes the posable seeds as `open`.
 import { recall, type UnitMem } from "./memory";
-import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
+import { MAX_GUESS } from "./constants.generated";
 import { memberRate, type Draw } from "../../../interfaces/src/engine/skillfree";
 
 export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, open: (seed: number) => boolean, random: () => number = Math.random): number {

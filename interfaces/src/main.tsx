@@ -5,7 +5,7 @@
 // interfaces stage has compiled.
 import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { CState } from "./engine/compile";
+import type { SState as CState } from "./engine/skill";
 import { Session, type Catalog, type Mode } from "./engine/session";
 import type { Item, Move } from "./engine/types";
 import { ItemView, type Instrument } from "./render/ItemView";

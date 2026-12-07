@@ -306,5 +306,2520 @@
   "ranking_law": "where |R_T| >= 2: uniform on the template's responses that are in R_T, the type's certified whole-number results; otherwise blind_law",
   "bounds": {}
  },
- "types": {}
+ "types": {
+  "add.decide_carry": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "add.digit_on": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "add.fact": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ang.decide_inner": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "ang.full_turn": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ang.is_straight": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "ang.read": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ang.straight": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ans.state": {
+   "mode": "drag",
+   "template": "answer-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "answer-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "some answers have two or more parts, and one drop places one; one template serves every occurrence (rule 7d)"
+    }
+   ]
+  },
+  "card.decide_binds": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "card.decide_fits_high": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "card.decide_fits_low": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "card.decide_places_free": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "card.largest_left": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "card-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "card.put": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "card-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "card.smallest_left": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "card-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cmp.decide_keep": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "cmp.decide_more_places": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "cmp.decide_next_place": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "cmp.digits": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "options": [
+    "<",
+    "=",
+    ">"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "cnt.choose": {
+   "mode": "drag",
+   "template": "number-board",
+   "g": 0.997701149,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.997701149
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 0.9999999
+    }
+   ]
+  },
+  "cnt.decide_keep": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "cnt.intervals": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cnt.items": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cnt.level": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cnt.next": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 3,156, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cnt.parts": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cnt.prev": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 9,949, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "cnt.shaded": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "copy": {
+   "mode": "drag",
+   "template": null,
+   "candidates": [
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    }
+   ]
+  },
+  "dec.in_units": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "dec.read": {
+   "mode": "drag",
+   "template": "count-unit-field",
+   "g": 5e-08,
+   "candidates": [
+    {
+     "template": "count-unit-field",
+     "eligible": true,
+     "g": 5e-08
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the response has two parts, a count and a unit; one drop gives one"
+    }
+   ]
+  },
+  "dec.read_model": {
+   "mode": "drag",
+   "template": "count-unit-field",
+   "g": 5e-08,
+   "candidates": [
+    {
+     "template": "count-unit-field",
+     "eligible": true,
+     "g": 5e-08
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the response has two parts, a count and a unit; one drop gives one"
+    }
+   ]
+  },
+  "dec.write": {
+   "mode": "drag",
+   "template": "decimal-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "decimal-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "dist.decide_from_candidate": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "div.decide_divide": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "div.fact": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "div.qdigit": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "div.self": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "div.zero": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "eq.write_difference": {
+   "mode": "drag",
+   "template": "equation-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "equation-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "eq.write_frac_sum": {
+   "mode": "drag",
+   "template": "equation-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "equation-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "eq.write_product": {
+   "mode": "drag",
+   "template": "equation-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "equation-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "eq.write_quotient": {
+   "mode": "drag",
+   "template": "equation-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "equation-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "eq.write_total": {
+   "mode": "drag",
+   "template": "equation-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "equation-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "fac.decide_go_on": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "fac.decide_stop": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "fac.is_prime": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "fac.one": {
+   "mode": "drag",
+   "template": "pair-field",
+   "g": 0.0,
+   "candidates": [
+    {
+     "template": "pair-field",
+     "eligible": true,
+     "g": 0.0
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the response is a pair; one drop gives one value"
+    }
+   ]
+  },
+  "fac.recall_pair": {
+   "mode": "drag",
+   "template": "pair-field",
+   "g": 0.0,
+   "candidates": [
+    {
+     "template": "pair-field",
+     "eligible": true,
+     "g": 0.0
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the response is a pair; one drop gives one value"
+    }
+   ]
+  },
+  "frac.as_whole": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "frac.cmp_like": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "options": [
+    "<",
+    "=",
+    ">"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "frac.decide_num_same": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "frac.decide_num_scale_first": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "frac.decide_same": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "frac.decide_scale_first": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "frac.of_parts": {
+   "mode": "drag",
+   "template": "fraction-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "fraction-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "frac.via_benchmark": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "options": [
+    "<",
+    "=",
+    ">"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "frac.via_gap": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "options": [
+    "<",
+    "=",
+    ">"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "frac.via_numerators": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "options": [
+    "<",
+    "=",
+    ">"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "frac.whole_as": {
+   "mode": "drag",
+   "template": "fraction-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "fraction-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "geo.is_square": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    "square",
+    "not a square"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "geo.name_figure": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.2,
+   "options": [
+    "point",
+    "line",
+    "line segment",
+    "ray",
+    "angle"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.2
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.2
+    }
+   ]
+  },
+  "geo.rect_sides": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "geo.rect_sides_from": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "geo.side_count": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ins.decide_here": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "logic.and": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "logic.and_not": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "mix.decide_keep": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "mix.decide_no_trade": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "mix.decide_wholes_differ": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "mul.double": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "mul.fact": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "mul.one": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 10,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "mul.square_fact": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "name.periods": {
+   "mode": "drag",
+   "template": "word-field",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "gap-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "name.read": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "name.thousand": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 796,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ord.by_digit": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 0.01,
+   "candidates": [
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 0.01
+    },
+    {
+     "template": "gap-drop",
+     "eligible": false,
+     "why": "each item is ranked; one drop ranks one item"
+    }
+   ]
+  },
+  "ord.by_places": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 0.0001,
+   "candidates": [
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 0.0001
+    },
+    {
+     "template": "gap-drop",
+     "eligible": false,
+     "why": "each item is ranked; one drop ranks one item"
+    }
+   ]
+  },
+  "ord.decide_next_place": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "ord.next": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "card-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "ord.place": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "gap-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.add_ten": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.all_zero": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.bring_down": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 5,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.combine": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "pv.compose": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "pv.count_places": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.decide_no_term": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "pv.div10": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.half_unit": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 500,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.hundredths_as_tenths": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.ones": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.place_of": {
+   "mode": "drag",
+   "template": "word-field",
+   "g": 0.142857143,
+   "candidates": [
+    {
+     "template": "place-drop",
+     "eligible": false,
+     "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.142857143
+    }
+   ]
+  },
+  "pv.place_of_unit": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.place_ratio": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 100,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.split": {
+   "mode": "drag",
+   "template": "chart-field",
+   "g": 0.1,
+   "candidates": [
+    {
+     "template": "chart-field",
+     "eligible": true,
+     "g": 0.1
+    },
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution \u00a73 (c)\u2013(d))"
+    }
+   ]
+  },
+  "pv.tens_count": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.tenths_as_hundredths": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 980, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.term": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 7,200,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.times_pow10": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 80,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.unit_product": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 10,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.units_in": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 1,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "pv.zero_out": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "qty.groups_total": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "qty.how_many": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "qty.share": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.add_to_make": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.area": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.area_side": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.arrays": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "rel.equal_groups_total": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.equation_addend": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.how_many_groups": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.join": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.missing_part": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.perimeter": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.same_count": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.share_equally": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.square_area": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.square_perimeter": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.square_side": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.take_away": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rel.times_as_many": {
+   "mode": "drag",
+   "template": "relation-field",
+   "g": 5e-09,
+   "candidates": [
+    {
+     "template": "relation-field",
+     "eligible": true,
+     "g": 5e-09
+    },
+    {
+     "template": "slot-fill",
+     "eligible": false,
+     "why": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ]
+  },
+  "rem.decide_drop": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "rnd.decide_down": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "rnd.decide_down_half": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "sub.decide_lend_here": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "sub.decide_no_regroup": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "sub.fact": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "sub.self": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": true,
+     "g": 0.002298851
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "test.divides": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "test.ends_0_or_5": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "test.equal": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "test.even": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "test.relation": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "test.zero": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    true,
+    false
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "unit.area": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    "the length unit",
+    "the square of the length unit"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  },
+  "unit.compare": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.333333333,
+   "options": [
+    "<",
+    "=",
+    ">"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.333333333
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.333333333
+    }
+   ]
+  },
+  "unit.factor": {
+   "mode": "drag",
+   "template": "number-field",
+   "g": 1e-07,
+   "candidates": [
+    {
+     "template": "number-board",
+     "eligible": false,
+     "why": "a required output, 1,000, is beyond the board's 435 detents"
+    },
+    {
+     "template": "number-field",
+     "eligible": true,
+     "g": 1e-07
+    }
+   ]
+  },
+  "unit.perimeter": {
+   "mode": "drag",
+   "template": "option-drop",
+   "g": 0.5,
+   "options": [
+    "the length unit",
+    "the square of the length unit"
+   ],
+   "candidates": [
+    {
+     "template": "option-drop",
+     "eligible": true,
+     "g": 0.5
+    },
+    {
+     "template": "word-field",
+     "eligible": true,
+     "g": 0.5
+    }
+   ]
+  }
+ }
 }

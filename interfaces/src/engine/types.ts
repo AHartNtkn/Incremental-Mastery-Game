@@ -72,8 +72,11 @@ export interface MoveSpec<S> {
   preview?(s: S, m: Move): Carrier[];
   /** The visible carrier holding this commit's product after it is committed (G12). */
   productCarrier?(before: S, after: S, m: Move): string;
-  /** The published template (procedure/translation.json conventions) this move instantiates. */
+  /** The published template (procedure/translation_types.json conventions) this move instantiates. */
   template?: string;
+  /** A choice's options as the move language writes them: the chips its component shows, the same on every
+   *  problem of the skill. */
+  vocabulary?: string[];
   /** Distinct responses m and accepted a at this commit's context, from the template's declared
    *  language (§7.18 rules 8-9), where the language is too large for `offers` to list (a field).
    *  When absent, G14 counts the offers. */
