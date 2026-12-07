@@ -288,7 +288,7 @@ def main():
         print("CHOICES ROW NOT A D ROW", k)
     aux_new = {}
     cleared = pending = 0
-    found = have | {k for ks in ch.values() for k in ks}   # a sketched witness finds its key
+    found = have   # a sketched witness proposes its key; only a trace finds it (sketches cannot see bindings)
     waiting = Counter()
     for r in d:
         key = (r["doc"], r["form"], r["item"], r["part"])
