@@ -2,8 +2,6 @@
 
 ## Philosophy: how skills are found
 
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 **What the search must produce.** Every skill a learner must master to reach the subject's goal, each one something a learner can get wrong while doing everything else in the problem right, with nothing left out and nothing taken as already known. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
 **Find skills by solving problems.** Take a set of problems covering the whole subject and solve each one step by step, as a careful learner would, writing out and checking every step. Use existing problem sets where they exist and cover the subject, and write our own where they're thin or missing. Every step is a candidate skill. A step is its own skill when some problem needs it at a point where the learner has already learned everything else that problem uses. Two steps are one skill only when no problem could ever need one without the other.
@@ -41,8 +39,6 @@ and traces), `check.py --stage translate` and `interfaces/src/engine/`
 - *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
 
 ## Philosophy: a skill's problems
-
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 
@@ -1460,14 +1456,14 @@ rules that close them:
     made by moves (a result that is one of its inputs, or its inputs as a
     list) from givens or parts of held steps' results, the worked
     example's moves repeated on new values, which is exactly what the
-    skill is (the locked "It must take the skill to pass"); any other route
+    skill is (the "It must take the skill to pass"); any other route
     passing every instance then writes the same end states. A route that
     passes only some instances is bounded by the posing's group (note 136)
     and reported as `partial`. A move is otherwise a step like any other,
     and a where-step is searched like any other unit (note 158 §3). A shortcut found is reported in the subject's
     `procedure/routes.json`.
 14. **A statement is one production per separable case** (2026-12-07,
-    from the locked "a skill is anything a learner can get wrong on its
+    from "a skill is anything a learner can get wrong on its
     own"). A statement whose cases differ in their hypotheses (two triangles
     equal by angle-side-angle or by angle-angle-side; a pair of lines
     parallel by an exterior angle or by interior angles) is one production

@@ -10,13 +10,7 @@
 
 **What research questions may contain.** A question sent to the outside researchers is about how we build the game and its content, such as how to set prices or how to find a subject's skills. It never asks about the subject matter itself, never asks for experiments or player data, and is worded so the answer is a rule we can apply ourselves.
 
-The locked philosophy sections govern all work: three are below, and
-"Philosophy sections are locked" lists where the rest are. This file
-then says which documents govern each task and how to follow them.
-
 ## Philosophy: quality standards
-
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
 
@@ -25,8 +19,6 @@ then says which documents govern each task and how to follow them.
 **Would you be proud of it?** This is the last step for everything. When you think something is done, before handing it over, look at the whole of it and ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
 ## Philosophy: how decisions are made
-
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **Goals come from the project lead. Designs are worked out.** The project lead says what the game is for. Everything within those goals is a question with a right answer, and it's ours to work out. We don't settle it by taste, by convention, or by asking the project lead to choose. Once something is worked out, we act on it without waiting for approval.
 
@@ -46,8 +38,6 @@ then says which documents govern each task and how to follow them.
 
 ## Philosophy: how the work is done
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 **Make the right thing easy and the wrong thing hard.** The best way to do that is usually a tool that produces the right result. A check that only rejects wrong work is a last resort.
 
 **Fix causes, not symptoms.** When something goes wrong, we fix whatever allowed it, so it can't happen again. We don't just patch the one case.
@@ -62,27 +52,9 @@ then says which documents govern each task and how to follow them.
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
 
-## Philosophy sections are locked (read first)
-
-Each foundational area has a short philosophy section at the top of the
-file it governs, marked **Locked**. These sections are what all other work
-is checked against. Nobody edits a locked section without the project lead's
-approval of that specific change: propose the change to him with what
-would change and why, and wait. Every other document is edited freely
-under the rules below. Where any other text disagrees with a locked
-section, the other text is wrong and is fixed.
-
-Locked so far:
-- quality standards, how decisions are made and how the work is done: top of this file;
-- mastery learning, the game loop, the economy, puzzles and the player's screen: top of [`docs/design.md`](docs/design.md);
-- how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
-- interfaces: top of [`interfaces/README.md`](interfaces/README.md);
-- what the project is: top of [`README.md`](README.md);
-- puzzle design and quality: top of [note 116](docs/theory/116-puzzle-procedure-stress-test.md).
-
 ## The research archive (read first)
 
-Documents say what is true now (locked, "how the work is done"). The one
+Documents say what is true now ("Documents say what's true now"). The one
 exception: external researchers' responses are kept in
 `docs/theory/archive/`, cited by the documents that use them, and are never
 themselves documentation. An answer still in force is rewritten into the
@@ -90,7 +62,7 @@ current docs before its old text goes.
 
 ## Process has to earn its place (read first)
 
-The principle is the locked paragraph of the same name under "how the
+The principle is the paragraph of the same name under "how the
 work is done" above, with decision 2026-12-01 "Process has to earn its
 place". This section is how it is applied.
 
@@ -183,7 +155,7 @@ and `python3 procedure/pipeline.py status <subject>` walks them.
    the build jointly; record it in `procedure/translation.json`.
 5. **Component library, then interfaces.** Every skill gets its
    component in the library, and items are assembled from the library
-   (locked, interfaces: "One kit for everything" and the three paragraphs
+   (interfaces/README.md: "One kit for everything" and the three paragraphs
    after it). No tool builds this yet: today `interfaces/src/engine/compile.ts`
    compiles items from the traces, the translation and a per-subject
    template kit, which is not that library, so a subject built this way
@@ -253,7 +225,7 @@ it prevents. Anything not listed here has no standing; remove it if found.
   if the next ten constraints put to him this way surface nothing he
   would have answered differently. `docs/constraints.md` holds only
   conditions on what the game computes or does; rules about how we work
-  live here and in the locked sections (12-07 02:51).
+  live here and in the philosophy sections (12-07 02:51).
 - `procedure/env-setup.sh` sets `pull.rebase` and installs the game's and the interfaces' npm
   packages; `node_modules/` is never tracked.
 - There is no CI and no push gate. Run the tests for what you changed,

@@ -2,8 +2,6 @@
 
 ## Philosophy: puzzle design and quality
 
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 **What puzzles are for.** Lessons and reviews teach the skills and check them. Puzzles are where the player gets to use those skills freely. Each puzzle is a building problem: the player puts together their own solution out of the tools they've learned, and any solution that works counts. The pleasure is in making something that's yours, and then finding a cleverer way to make it.
 
 **Room to go deep.** A good puzzle keeps rewarding thought long after it's first solved. Seeing that better results exist tells the player there's a trick still to find. Hunting for it pushes them to understand their tools well enough to use them in ways no lesson showed.

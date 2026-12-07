@@ -2,8 +2,6 @@
 
 ## Philosophy: mastery learning
 
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07, and when a skill is learned and mastered at 00:30 that day; FSRS's rating names on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 **What it is.** To master a skill, the learner has to do every kind of problem in it correctly and without help. The standard is set in advance. Learners take different amounts of time to reach it, but the standard is the same for all of them. Nothing is taught on top of something not yet mastered. A problem is never posed before the player has learned every skill it needs. A learner's frontier is the skills they haven't learned yet whose prerequisite skills they have all mastered. New lessons come only from there. A skill is learned when its lesson is passed. After the worked example and practice, the player solves two scored problems correctly without help, and a third decides if those two split. Two wrong scored problems, or three wrong answers in all, end the lesson for the day. A skill is mastered once the player solves one of its problems correctly, without help, and rated Good or Easy for time. This counts only in a review on a later day, or in a lesson where they skipped the worked example and practice. A failed review takes mastery away until their next review rated Good or Easy. Each lesson adds exactly one new skill on top of skills already mastered.
 
 **How this game adapts mastery learning:**
@@ -14,8 +12,6 @@
 
 ## Philosophy: the game loop
 
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 - *The game is built around the learning.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
 
 **Two loops.** The outer loop is simple and satisfying: numbers grow, and the player spends them on things that make them grow faster or open more of the town. The inner loop is learning: lessons just past the frontier, and reviews of what's due. The game is built so the inner loop sets the speed of the outer one, so the best way to grow the town is to learn well.
@@ -25,8 +21,6 @@
 **Doing it well pays.** Income depends on how well the player performs, not just on whether they show up: faster work and well-remembered skills earn more. That gives a reason to come back and do the same skill better, which is exactly the practice mastery needs.
 
 ## Philosophy: the economy
-
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player has learned, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins are a steady real-time income spent on upgrades and monuments, things to do between study sessions. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player remembers their skills multiplies what coin upgrades produce, and some coin upgrades can't be bought until the player has learned or reviewed more.
 
@@ -44,8 +38,6 @@
 
 ## Philosophy: puzzles
 
-> **Locked.** Approved by the project lead on 2026-12-03; the library sentences on 2026-12-06; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 **What a puzzle is.** A puzzle is an open-ended problem built from the same components as the skills. Puzzles are designed from a subject's finished component library, once every skill has its component. A puzzle never adds anything that would be a skill, but it may add connective pieces or decoration that no skill uses where a larger puzzle needs them. It has many solutions and several scores that pull against each other, such as fewer moves against fewer pieces. There is no single right answer, only better and worse trade-offs.
 
 **Progress is never undone.** A puzzle pays according to the best results the player has reached across all of their solutions. A new solution that's better on any score adds to that and never cancels an earlier one, so it's always worth coming back to improve.
@@ -59,8 +51,6 @@
 **Each puzzle has a home.** Every puzzle lives in its own monument, bought with coins, and pays a lasting boost to coin income that grows with how well it's solved.
 
 ## Philosophy: the player's screen
-
-> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
 

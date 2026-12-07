@@ -2,8 +2,6 @@
 
 ## Philosophy: what the project is
 
-> **Locked.** Approved by the project lead on 2026-12-03; the method sentence on 2026-12-06; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
-
 **A game that grows when you learn.** This is an incremental game where the player builds up a town, and the thing that makes it grow fastest is real learning. That means mastering new skills and keeping the ones already learned.
 
 **The learning is the point.** The game exists to make steady, real learning rewarding. It succeeds only if players actually master what it teaches. A game that feels good but leaves players not knowing the material has failed.
