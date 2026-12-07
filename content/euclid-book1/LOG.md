@@ -9,7 +9,8 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    angle-angle-side cases of one proposition are two productions; a step names the statement and the
    case its inputs satisfy is applied (`productions.CASES`, `tools/trace.py`).
 3. **A pick is tested both ways.** Each pick unit's definition (skills.json) states both outcomes and
-   the union of the menus at which any worked solution makes the pick (P §7.15 item 13); the problems
+   its rivals, the step library's cards that can conclude the kind it is picked for (P §7.15 item 13;
+   `tools/definitions_hook.py`); the problems
    the problem side writes for it hold sites of both outcomes, the negative committed by `pick.not`
    (note 149). Its written anchor isolates the atom for the split (P step 4) and is the item `dag.py`
    reads the atom's edges from; it shows the positive outcome only, and like every problem examined
@@ -36,19 +37,32 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    compared by `ax.coincide.arc`, Common Notions 4 and 5 applied by superposition as I.4's proof applies
    them.
 
+7. **A meeting of two straight lines beyond both drawn lines is Postulate 5's.** The figure shows a
+   meeting only where it falls on one of the two finite straight lines; beyond both, the order of the
+   drawn points does not imply it, so it is proved by `post.5` as Euclid proves it in I.44 (note 157).
+   Π holds Postulate 5 and Definition 23; Definition 23 and `ax.whole_part_seg` are applied by no
+   trace or sketch, so they are not skills (`dag.json` `unused_productions`).
+
 Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage
 writes into dag.json (`open_keys`, with `complete` false while any remain): five picks note 134 C10
 discusses, and two where-steps, I.25 and I.43, whose every traced use has only the one binding where it
 is made, so no trace yet shows the choice (note 147 §4; I.43's witness to trace is the sampled statement
-note 134 C7 names); and six solvers that fail near their boxes' edges
-(`tools/sweep.py`, n = 20): equilateral_parallelogram_greatest, parallelogram_inner_triangle_less,
-parallelogram_rectangle_base_altitude, rhombus_greatest_given_diagonals,
-squares_sum_constant_circle and two_triangles_half_parallelogram. In each, a point the method must
-construct falls within the margin of another point or line in figures the box keeps (most are near-flat
-parallelograms), and the method has no free choice that moves it. Note 64 J6 then asks for a case of the
-method or another method; triangles_parallel_through_diagonal, parallelograms_on_two_sides and
-square_equal_to_figure were fixed that way (methods through the halves of parallelograms, which construct
-no meeting point near another, and the choice of side).
+note 134 C7 names). The 67 parts the model test admits have no bound on their pick and where-to-apply
+keys until each has a written solution (note 134 C9; `dag.json` `unscreened_parts`). The domain
+screen's sketches predate `post.5`: a sketch whose meeting falls beyond both drawn lines, or whose
+requested result is a meeting, names it on the screen's next run (note 157 §3). Whether a supposition and
+the steps that close it can be ordered as the uses rule says is open (note 156 §3). Ten solvers fail on
+some figures near their boxes' edges (`tools/sweep.py`, n = 20; `sweep.json`): equilateral_parallelogram_greatest,
+isosceles_equal_to_triangle, parallelogram_inner_triangle_less, parallelogram_rectangle_base_altitude,
+quad_bisectors_angle, rectangle_point_squares, rectangle_point_squares_oblong,
+rhombus_greatest_given_diagonals, squares_sum_constant_circle and two_triangles_half_parallelogram. In
+most, a point the method must construct falls within the margin of another point or line in figures
+the box keeps (most are near-flat parallelograms), and the method has no free choice that moves it;
+in quad_bisectors_angle the two bisectors meet beyond both drawn lines where no parallel is held, and
+the proof that the half-angles fall short of two right angles is not written. Note 64 J6 then asks for a
+case of the method or another method; triangles_parallel_through_diagonal, parallelograms_on_two_sides
+and square_equal_to_figure were fixed that way (methods through the halves of parallelograms, which
+construct no meeting point near another, and the choice of side).
 
 For the problem side, when it starts on this bag: (1) `procedure/faces.json` came in with the problem
 side's port (7b3d682a) and no tool or stage reads or writes it; declare it in a stage or delete it.

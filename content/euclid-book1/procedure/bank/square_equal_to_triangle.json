@@ -611,7 +611,7 @@
      "reason": "join GH, so that: the triangle GCH is right-angled at C: the square on GH is the squares on GC and CH",
      "aux": {
       "for": "I.47",
-      "at": "s124"
+      "at": "s129"
      }
     },
     {
@@ -1145,7 +1145,7 @@
      "reason": "GF falls on GP and FN making the interior angles on one side two right angles: GP is parallel to FN, so that: FN and CH are both parallel to GP, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s59"
+      "at": "s64"
      },
      "pick": {
       "goal": "any",
@@ -1228,7 +1228,7 @@
      "reason": "FN falls on FG and NP making the interior angles on one side two right angles: GF is parallel to PN, so that: NP and QV are both parallel to MF, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s60"
+      "at": "s65"
      },
      "pick": {
       "goal": "any",
@@ -1336,7 +1336,7 @@
      "reason": "GF equals GP, so the angles GFP and GPF at the base FP are equal, so that: the angles at Q and P of the triangle SQP are equal, so the sides opposite them, SP and SQ, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s77"
+      "at": "s82"
      },
      "pick": {
       "goal": "any",
@@ -1541,7 +1541,7 @@
      "reason": "CG falls on CH and GP making the interior angles on one side two right angles: CH is parallel to GP, so that: ML and GP are both parallel to CH, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s58"
+      "at": "s63"
      },
      "pick": {
       "goal": "any",
@@ -1697,7 +1697,7 @@
      "reason": "mark R where it meets NP, so that: FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s67"
+      "at": "s72"
      }
     },
     {
@@ -1725,7 +1725,7 @@
      "reason": "through Q draw a straight line parallel to MF, so that: NP and QV are both parallel to MF, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s60"
+      "at": "s65"
      },
      "pick": {
       "goal": "any",
@@ -1804,7 +1804,7 @@
      "reason": "produce VQ beyond Q, towards GP, so that: FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s67"
+      "at": "s72"
      }
     },
     {
@@ -1839,7 +1839,7 @@
      "reason": "mark S where it meets GP, so that: FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s67"
+      "at": "s72"
      }
     },
     {
@@ -1908,48 +1908,217 @@
      "reason": "mark T where it meets FN, so that: FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s67"
+      "at": "s72"
      }
     },
     {
      "id": "s55",
-     "rule": "rec.meets",
+     "rule": "g.join",
      "inputs": [
-      "step:s3#M",
-      "step:s3#L",
-      "step:s52",
-      "step:s54"
+      "given:A",
+      "step:s45"
      ],
-     "result": "beyond M, beyond S",
-     "reason": "the straight line ML meets ST beyond M, beyond S",
-     "kind": "decision",
-     "options": [
-      "between M and L, between S and T",
-      "between M and L, beyond T",
-      "between M and L, beyond S",
-      "between M and L, at S",
-      "between M and L, at T",
-      "beyond L, between S and T",
-      "beyond L, beyond T",
-      "beyond L, beyond S",
-      "beyond L, at S",
-      "beyond L, at T",
-      "beyond M, between S and T",
-      "beyond M, beyond T",
-      "beyond M, beyond S",
-      "beyond M, at S",
-      "beyond M, at T",
-      "at M, between S and T",
-      "at M, beyond T",
-      "at M, beyond S",
-      "at L, between S and T",
-      "at L, beyond T",
-      "at L, beyond S"
-     ],
-     "feature": "where the straight line ML meets the straight line ST: between M and L, beyond L, beyond M or at either, and between S and T, beyond either end or at either"
+     "result": {
+      "seg": "AQ"
+     },
+     "reason": "join AQ, so that: AQ falls on the parallels LM, CE: the interior angles MAQ, AQH on one side together equal two right angles",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s56"
+     }
     },
     {
      "id": "s56",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s23",
+      "given:A",
+      "step:s3#M",
+      "given:B",
+      "step:s17",
+      "given:A",
+      "step:s45",
+      "given:C",
+      "step:s3#E",
+      "step:s3#L"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AQH",
+       "a:MAQ"
+      ]
+     ],
+     "reason": "AQ falls on the parallels LM, CE: the interior angles MAQ, AQH on one side together equal two right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "ax.whole_part_ang",
+     "inputs": [
+      "given:A",
+      "step:s45",
+      "step:s17",
+      "step:s52"
+     ],
+     "result": [
+      ">",
+      [
+       "a:AQH"
+      ],
+      [
+       "a:AQS"
+      ]
+     ],
+     "reason": "S is inside the angle AQH: the angle AQH is greater than the angle AQS",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.21",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s57",
+      "step:s56"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R",
+       "a:AQH"
+      ],
+      [
+       "a:AQH",
+       "a:AQS",
+       "a:MAQ"
+      ]
+     ],
+     "reason": "add the angle MAQ to each",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.21",
+       "ax.add_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AQS",
+       "a:MAQ"
+      ]
+     ],
+     "reason": "take the angle AQH from both: the angles MAQ, AQS together are less than two right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.21",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "post.5",
+     "inputs": [
+      "step:s59",
+      "step:s3#M",
+      "step:s52",
+      "given:A",
+      "step:s45"
+     ],
+     "result": "beyond M, beyond S",
+     "reason": "AQ falls on AM and QS making the interior angles on the side of M and S less than two right angles: produced, they meet on that side, beyond M, beyond S",
+     "kind": "decision",
+     "options": [
+      "between A and M, between Q and S",
+      "between A and M, beyond S",
+      "between A and M, beyond Q",
+      "between A and M, at Q",
+      "between A and M, at S",
+      "beyond M, between Q and S",
+      "beyond M, beyond S",
+      "beyond M, beyond Q",
+      "beyond M, at Q",
+      "beyond M, at S",
+      "beyond A, between Q and S",
+      "beyond A, beyond S",
+      "beyond A, beyond Q",
+      "beyond A, at Q",
+      "beyond A, at S",
+      "at A, between Q and S",
+      "at A, beyond S",
+      "at A, beyond Q",
+      "at M, between Q and S",
+      "at M, beyond S",
+      "at M, beyond Q"
+     ],
+     "feature": "where the straight lines AM and QS, which Postulate 5 says meet on the side of M and S, meet: between A and M, at M or beyond it, and between Q and S, at S or beyond it"
+    },
+    {
+     "id": "s61",
      "rule": "g.produce",
      "inputs": [
       "step:s6",
@@ -1965,14 +2134,14 @@
      "reason": "produce LM beyond M, towards ST, so that: MGSU and GFTS stand on the equal bases MG, GF in one straight line and between the same parallels: they are equal",
      "aux": {
       "for": "I.36",
-      "at": "s68"
+      "at": "s73"
      }
     },
     {
-     "id": "s57",
+     "id": "s62",
      "rule": "g.mark",
      "inputs": [
-      "step:s56",
+      "step:s61",
       "step:s51",
       "step:s3#M",
       "step:s3#L",
@@ -2005,11 +2174,11 @@
      "reason": "mark U where it meets ST, so that: MGSU and GFTS stand on the equal bases MG, GF in one straight line and between the same parallels: they are equal",
      "aux": {
       "for": "I.36",
-      "at": "s68"
+      "at": "s73"
      }
     },
     {
-     "id": "s58",
+     "id": "s63",
      "rule": "I.30",
      "inputs": [
       "step:s24",
@@ -2030,7 +2199,7 @@
      "reason": "ML and GP are both parallel to CH, so they are parallel to one another, so that: MGSU and GFTS stand on the equal bases MG, GF in one straight line and between the same parallels: they are equal",
      "aux": {
       "for": "I.36",
-      "at": "s68"
+      "at": "s73"
      },
      "pick": {
       "goal": "any",
@@ -2044,7 +2213,7 @@
      }
     },
     {
-     "id": "s59",
+     "id": "s64",
      "rule": "I.30",
      "inputs": [
       "step:s33",
@@ -2064,7 +2233,7 @@
      "reason": "FN and CH are both parallel to GP, so they are parallel to one another, so that: FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s67"
+      "at": "s72"
      },
      "pick": {
       "goal": "any",
@@ -2078,7 +2247,7 @@
      }
     },
     {
-     "id": "s60",
+     "id": "s65",
      "rule": "I.30",
      "inputs": [
       "step:s35",
@@ -2099,7 +2268,7 @@
      "reason": "NP and QV are both parallel to MF, so they are parallel to one another, so that: FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s67"
+      "at": "s72"
      },
      "pick": {
       "goal": "any",
@@ -2113,14 +2282,14 @@
      }
     },
     {
-     "id": "s61",
+     "id": "s66",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s13",
       "step:s54",
       "step:s45",
       "given:C",
-      "step:s59",
+      "step:s64",
       "step:s48#0",
       "step:s17",
       "step:s25#N",
@@ -2143,14 +2312,14 @@
      }
     },
     {
-     "id": "s62",
+     "id": "s67",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s25#P",
       "step:s47",
       "step:s45",
       "step:s52",
-      "step:s60",
+      "step:s65",
       "step:s43",
       "step:s25#N",
       "step:s48",
@@ -2174,7 +2343,7 @@
      }
     },
     {
-     "id": "s63",
+     "id": "s68",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s14",
@@ -2205,13 +2374,13 @@
      }
     },
     {
-     "id": "s64",
+     "id": "s69",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s3#M",
       "given:C",
       "step:s45",
-      "step:s57",
+      "step:s62",
       "step:s48#0",
       "step:s24",
       "step:s13",
@@ -2236,15 +2405,15 @@
      }
     },
     {
-     "id": "s65",
+     "id": "s70",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s3#M",
       "step:s14",
       "step:s52",
-      "step:s57",
+      "step:s62",
       "step:s48#0",
-      "step:s58",
+      "step:s63",
       "step:s13",
       "step:s45",
       "step:s48",
@@ -2267,7 +2436,7 @@
      }
     },
     {
-     "id": "s66",
+     "id": "s71",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s14",
@@ -2298,12 +2467,12 @@
      }
     },
     {
-     "id": "s67",
+     "id": "s72",
      "rule": "I.43",
      "inputs": [
       "step:s36",
-      "step:s61",
-      "step:s62",
+      "step:s66",
+      "step:s67",
       "step:s13",
       "step:s25#N",
       "step:s25#P",
@@ -2336,17 +2505,17 @@
      }
     },
     {
-     "id": "s68",
+     "id": "s73",
      "rule": "I.36",
      "inputs": [
       "step:s14#0",
       "step:s48#0",
-      "step:s65",
-      "step:s66",
+      "step:s70",
+      "step:s71",
       "step:s3#M",
       "step:s14",
       "step:s52",
-      "step:s57",
+      "step:s62",
       "step:s14",
       "step:s13",
       "step:s54",
@@ -2378,7 +2547,7 @@
      }
     },
     {
-     "id": "s69",
+     "id": "s74",
      "rule": "I.29.ext",
      "inputs": [
       "step:s48#0",
@@ -2404,7 +2573,7 @@
      "reason": "QS is parallel to FG and FP falls on them: the exterior angle PQS equals the interior opposite angle QFG, so that: the angles at Q and P of the triangle SQP are equal, so the sides opposite them, SP and SQ, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s77"
+      "at": "s82"
      },
      "pick": {
       "goal": "any",
@@ -2439,7 +2608,7 @@
      }
     },
     {
-     "id": "s70",
+     "id": "s75",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s25#P",
@@ -2490,7 +2659,7 @@
      }
     },
     {
-     "id": "s71",
+     "id": "s76",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s14",
@@ -2541,7 +2710,7 @@
      }
     },
     {
-     "id": "s72",
+     "id": "s77",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s13",
@@ -2592,11 +2761,11 @@
      }
     },
     {
-     "id": "s73",
+     "id": "s78",
      "rule": "ax.trans",
      "inputs": [
-      "step:s69",
-      "step:s70"
+      "step:s74",
+      "step:s75"
      ],
      "result": [
       "=",
@@ -2641,10 +2810,10 @@
      }
     },
     {
-     "id": "s74",
+     "id": "s79",
      "rule": "ax.trans",
      "inputs": [
-      "step:s73",
+      "step:s78",
       "step:s39"
      ],
      "result": [
@@ -2690,11 +2859,11 @@
      }
     },
     {
-     "id": "s75",
+     "id": "s80",
      "rule": "ax.trans",
      "inputs": [
-      "step:s74",
-      "step:s71"
+      "step:s79",
+      "step:s76"
      ],
      "result": [
       "=",
@@ -2739,11 +2908,11 @@
      }
     },
     {
-     "id": "s76",
+     "id": "s81",
      "rule": "ax.trans",
      "inputs": [
-      "step:s75",
-      "step:s72"
+      "step:s80",
+      "step:s77"
      ],
      "result": [
       "=",
@@ -2788,10 +2957,10 @@
      }
     },
     {
-     "id": "s77",
+     "id": "s82",
      "rule": "I.6",
      "inputs": [
-      "step:s76",
+      "step:s81",
       "step:s25#P",
       "step:s45",
       "step:s52"
@@ -2808,7 +2977,7 @@
      "reason": "the angles at Q and P of the triangle SQP are equal, so the sides opposite them, SP and SQ, are equal, so that: the figure SQRP is the square on SQ",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s91"
+      "at": "s96"
      },
      "pick": {
       "goal": "any",
@@ -2831,10 +3000,10 @@
      }
     },
     {
-     "id": "s78",
+     "id": "s83",
      "rule": "I.34",
      "inputs": [
-      "step:s62"
+      "step:s67"
      ],
      "result": [
       [
@@ -2895,11 +3064,11 @@
      "reason": "the opposite sides and angles of the parallelogram PRQS are equal, so that: the figure SQRP is the square on SQ",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s91"
+      "at": "s96"
      }
     },
     {
-     "id": "s79",
+     "id": "s84",
      "rule": "def.square",
      "inputs": [
       "step:s25#0"
@@ -2948,7 +3117,7 @@
      }
     },
     {
-     "id": "s80",
+     "id": "s85",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s14",
@@ -3000,7 +3169,7 @@
      }
     },
     {
-     "id": "s81",
+     "id": "s86",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s25#N",
@@ -3052,11 +3221,11 @@
      }
     },
     {
-     "id": "s82",
+     "id": "s87",
      "rule": "ax.trans",
      "inputs": [
-      "step:s81",
-      "step:s80"
+      "step:s86",
+      "step:s85"
      ],
      "result": [
       "=",
@@ -3102,11 +3271,11 @@
      }
     },
     {
-     "id": "s83",
+     "id": "s88",
      "rule": "ax.trans",
      "inputs": [
-      "step:s82",
-      "step:s79"
+      "step:s87",
+      "step:s84"
      ],
      "result": [
       "=",
@@ -3152,7 +3321,7 @@
      }
     },
     {
-     "id": "s84",
+     "id": "s89",
      "rule": "I.29.ext",
      "inputs": [
       "step:s48#0",
@@ -3178,7 +3347,7 @@
      "reason": "SQ is parallel to GF and PG falls on them: the exterior angle PSQ equals the interior opposite angle SGF, so that: the figure SQRP is the square on SQ",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s91"
+      "at": "s96"
      },
      "pick": {
       "goal": "any",
@@ -3214,7 +3383,7 @@
      }
     },
     {
-     "id": "s85",
+     "id": "s90",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s25#P",
@@ -3266,11 +3435,11 @@
      }
     },
     {
-     "id": "s86",
+     "id": "s91",
      "rule": "ax.trans",
      "inputs": [
-      "step:s84",
-      "step:s85"
+      "step:s89",
+      "step:s90"
      ],
      "result": [
       "=",
@@ -3316,10 +3485,10 @@
      }
     },
     {
-     "id": "s87",
+     "id": "s92",
      "rule": "ax.trans",
      "inputs": [
-      "step:s86",
+      "step:s91",
       "step:s29"
      ],
      "result": [
@@ -3366,11 +3535,11 @@
      }
     },
     {
-     "id": "s88",
+     "id": "s93",
      "rule": "ax.trans",
      "inputs": [
-      "step:s78#2",
-      "step:s83"
+      "step:s83#2",
+      "step:s88"
      ],
      "result": [
       "=",
@@ -3416,11 +3585,11 @@
      }
     },
     {
-     "id": "s89",
+     "id": "s94",
      "rule": "ax.trans",
      "inputs": [
-      "step:s78#3",
-      "step:s87"
+      "step:s83#3",
+      "step:s92"
      ],
      "result": [
       "=",
@@ -3466,20 +3635,20 @@
      }
     },
     {
-     "id": "s90",
+     "id": "s95",
      "rule": "def.square_from",
      "inputs": [
       "step:s52",
       "step:s45",
       "step:s47",
       "step:s25#P",
-      "step:s77",
-      "step:s78#1",
-      "step:s78#0",
-      "step:s87",
-      "step:s88",
-      "step:s89",
-      "step:s83"
+      "step:s82",
+      "step:s83#1",
+      "step:s83#0",
+      "step:s92",
+      "step:s93",
+      "step:s94",
+      "step:s88"
      ],
      "result": [
       "sq",
@@ -3495,10 +3664,10 @@
      }
     },
     {
-     "id": "s91",
+     "id": "s96",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s90",
+      "step:s95",
       "step:s52",
       "step:s45"
      ],
@@ -3514,14 +3683,14 @@
      "reason": "the figure SQRP is the square on SQ, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      }
     },
     {
-     "id": "s92",
+     "id": "s97",
      "rule": "I.34",
      "inputs": [
-      "step:s63"
+      "step:s68"
      ],
      "result": [
       [
@@ -3582,7 +3751,7 @@
      "reason": "the opposite sides of the parallelogram GCQS are equal, so that: SQ equals GC, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s93"
+      "at": "s98"
      },
      "pick": {
       "goal": "=:s",
@@ -3607,10 +3776,10 @@
      }
     },
     {
-     "id": "s93",
+     "id": "s98",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s92#0"
+      "step:s97#0"
      ],
      "result": [
       "=",
@@ -3624,7 +3793,7 @@
      "reason": "SQ equals GC, so the squares on them are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      },
      "pick": {
       "goal": "any",
@@ -3635,7 +3804,7 @@
      }
     },
     {
-     "id": "s94",
+     "id": "s99",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s3#M",
@@ -3687,7 +3856,7 @@
      }
     },
     {
-     "id": "s95",
+     "id": "s100",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s17",
@@ -3739,11 +3908,11 @@
      }
     },
     {
-     "id": "s96",
+     "id": "s101",
      "rule": "ax.trans",
      "inputs": [
-      "step:s95",
-      "step:s94"
+      "step:s100",
+      "step:s99"
      ],
      "result": [
       "=",
@@ -3789,10 +3958,10 @@
      }
     },
     {
-     "id": "s97",
+     "id": "s102",
      "rule": "ax.trans",
      "inputs": [
-      "step:s96",
+      "step:s101",
       "step:s22"
      ],
      "result": [
@@ -3839,7 +4008,7 @@
      }
     },
     {
-     "id": "s98",
+     "id": "s103",
      "rule": "I.29.ext",
      "inputs": [
       "step:s43",
@@ -3864,7 +4033,7 @@
      "reason": "QC is parallel to PG and FP falls on them: the exterior angle FQC equals the interior opposite angle QPG, so that: the angles at Q and F of the triangle CQF are equal, so the sides opposite them, CF and CQ, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s106"
+      "at": "s111"
      },
      "pick": {
       "goal": "any",
@@ -3900,7 +4069,7 @@
      }
     },
     {
-     "id": "s99",
+     "id": "s104",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s13",
@@ -3952,7 +4121,7 @@
      }
     },
     {
-     "id": "s100",
+     "id": "s105",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s14",
@@ -4004,7 +4173,7 @@
      }
     },
     {
-     "id": "s101",
+     "id": "s106",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s25#P",
@@ -4056,11 +4225,11 @@
      }
     },
     {
-     "id": "s102",
+     "id": "s107",
      "rule": "ax.trans",
      "inputs": [
-      "step:s98",
-      "step:s99"
+      "step:s103",
+      "step:s104"
      ],
      "result": [
       "=",
@@ -4106,10 +4275,10 @@
      }
     },
     {
-     "id": "s103",
+     "id": "s108",
      "rule": "ax.trans",
      "inputs": [
-      "step:s102",
+      "step:s107",
       "step:s39"
      ],
      "result": [
@@ -4156,11 +4325,11 @@
      }
     },
     {
-     "id": "s104",
+     "id": "s109",
      "rule": "ax.trans",
      "inputs": [
-      "step:s103",
-      "step:s100"
+      "step:s108",
+      "step:s105"
      ],
      "result": [
       "=",
@@ -4206,11 +4375,11 @@
      }
     },
     {
-     "id": "s105",
+     "id": "s110",
      "rule": "ax.trans",
      "inputs": [
-      "step:s104",
-      "step:s101"
+      "step:s109",
+      "step:s106"
      ],
      "result": [
       "=",
@@ -4256,10 +4425,10 @@
      }
     },
     {
-     "id": "s106",
+     "id": "s111",
      "rule": "I.6",
      "inputs": [
-      "step:s105",
+      "step:s110",
       "given:C",
       "step:s13",
       "step:s45"
@@ -4276,7 +4445,7 @@
      "reason": "the angles at Q and F of the triangle CQF are equal, so the sides opposite them, CF and CQ, are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      },
      "pick": {
       "goal": "any",
@@ -4302,12 +4471,12 @@
      }
     },
     {
-     "id": "s107",
+     "id": "s112",
      "rule": "def.II.1",
      "inputs": [
-      "step:s64",
-      "step:s97",
-      "step:s106"
+      "step:s69",
+      "step:s102",
+      "step:s111"
      ],
      "result": [
       "=",
@@ -4321,7 +4490,7 @@
      "reason": "MCQU is right-angled at C: it is contained by MC, CQ, and CQ equals CF, so it is the rectangle MC, CF"
     },
     {
-     "id": "s108",
+     "id": "s113",
      "rule": "fig.area_split",
      "inputs": [
       "step:s14",
@@ -4356,7 +4525,7 @@
      }
     },
     {
-     "id": "s109",
+     "id": "s114",
      "rule": "fig.area_split",
      "inputs": [
       "given:C",
@@ -4391,7 +4560,7 @@
      }
     },
     {
-     "id": "s110",
+     "id": "s115",
      "rule": "fig.area_split",
      "inputs": [
       "step:s13",
@@ -4427,11 +4596,11 @@
      }
     },
     {
-     "id": "s111",
+     "id": "s116",
      "rule": "ax.subst",
      "inputs": [
-      "step:s108",
-      "step:s109"
+      "step:s113",
+      "step:s114"
      ],
      "result": [
       "=",
@@ -4460,11 +4629,11 @@
      }
     },
     {
-     "id": "s112",
+     "id": "s117",
      "rule": "ax.subst",
      "inputs": [
-      "step:s111",
-      "step:s110"
+      "step:s116",
+      "step:s115"
      ],
      "result": [
       "=",
@@ -4495,11 +4664,11 @@
      }
     },
     {
-     "id": "s113",
+     "id": "s118",
      "rule": "ax.subst",
      "inputs": [
-      "step:s112",
-      "step:s67"
+      "step:s117",
+      "step:s72"
      ],
      "result": [
       "=",
@@ -4530,13 +4699,13 @@
      }
     },
     {
-     "id": "s114",
+     "id": "s119",
      "rule": "fig.area_split",
      "inputs": [
       "step:s3#M",
       "given:C",
       "step:s45",
-      "step:s57",
+      "step:s62",
       "step:s14",
       "step:s52"
      ],
@@ -4567,7 +4736,7 @@
      }
     },
     {
-     "id": "s115",
+     "id": "s120",
      "rule": "fig.area_split",
      "inputs": [
       "step:s14",
@@ -4604,11 +4773,11 @@
      }
     },
     {
-     "id": "s116",
+     "id": "s121",
      "rule": "ax.subst",
      "inputs": [
-      "step:s114",
-      "step:s68"
+      "step:s119",
+      "step:s73"
      ],
      "result": [
       "=",
@@ -4637,11 +4806,11 @@
      }
     },
     {
-     "id": "s117",
+     "id": "s122",
      "rule": "ax.subst",
      "inputs": [
-      "step:s116",
-      "step:s115"
+      "step:s121",
+      "step:s120"
      ],
      "result": [
       "=",
@@ -4671,11 +4840,11 @@
      }
     },
     {
-     "id": "s118",
+     "id": "s123",
      "rule": "ax.subst",
      "inputs": [
-      "step:s113",
-      "step:s117"
+      "step:s118",
+      "step:s122"
      ],
      "result": [
       "=",
@@ -4704,11 +4873,11 @@
      }
     },
     {
-     "id": "s119",
+     "id": "s124",
      "rule": "ax.subst",
      "inputs": [
-      "step:s118",
-      "step:s107"
+      "step:s123",
+      "step:s112"
      ],
      "result": [
       "=",
@@ -4733,11 +4902,11 @@
      }
     },
     {
-     "id": "s120",
+     "id": "s125",
      "rule": "ax.subst",
      "inputs": [
-      "step:s119",
-      "step:s91"
+      "step:s124",
+      "step:s96"
      ],
      "result": [
       "=",
@@ -4759,11 +4928,11 @@
      }
     },
     {
-     "id": "s121",
+     "id": "s126",
      "rule": "ax.subst",
      "inputs": [
-      "step:s120",
-      "step:s93"
+      "step:s125",
+      "step:s98"
      ],
      "result": [
       "=",
@@ -4787,7 +4956,7 @@
      }
     },
     {
-     "id": "s122",
+     "id": "s127",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s25#0",
@@ -4806,7 +4975,7 @@
      "reason": "the figure GFNP is the square on GF, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      },
      "pick": {
       "goal": "any",
@@ -4820,11 +4989,11 @@
      }
     },
     {
-     "id": "s123",
+     "id": "s128",
      "rule": "ax.subst",
      "inputs": [
-      "step:s121",
-      "step:s122"
+      "step:s126",
+      "step:s127"
      ],
      "result": [
       "=",
@@ -4846,7 +5015,7 @@
      }
     },
     {
-     "id": "s124",
+     "id": "s129",
      "rule": "I.47",
      "inputs": [
       "step:s22",
@@ -4867,7 +5036,7 @@
      "reason": "the triangle GCH is right-angled at C: the square on GH is the squares on GC and CH, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      },
      "pick": {
       "goal": "any",
@@ -4880,7 +5049,7 @@
      }
     },
     {
-     "id": "s125",
+     "id": "s130",
      "rule": "def.circle",
      "inputs": [
       "step:s15",
@@ -4923,10 +5092,10 @@
      }
     },
     {
-     "id": "s126",
+     "id": "s131",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s125"
+      "step:s130"
      ],
      "result": [
       "=",
@@ -4940,7 +5109,7 @@
      "reason": "so the squares on GH and GF are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      },
      "pick": {
       "goal": "any",
@@ -4954,11 +5123,11 @@
      }
     },
     {
-     "id": "s127",
+     "id": "s132",
      "rule": "ax.subst",
      "inputs": [
-      "step:s124",
-      "step:s126"
+      "step:s129",
+      "step:s131"
      ],
      "result": [
       "=",
@@ -4984,11 +5153,11 @@
      }
     },
     {
-     "id": "s128",
+     "id": "s133",
      "rule": "ax.trans",
      "inputs": [
-      "step:s123",
-      "step:s127"
+      "step:s128",
+      "step:s132"
      ],
      "result": [
       "=",
@@ -5013,10 +5182,10 @@
      }
     },
     {
-     "id": "s129",
+     "id": "s134",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s128"
+      "step:s133"
      ],
      "result": [
       "=",
@@ -5040,7 +5209,7 @@
      }
     },
     {
-     "id": "s130",
+     "id": "s135",
      "rule": "def.II.1",
      "inputs": [
       "step:s3#0",
@@ -5069,11 +5238,11 @@
      }
     },
     {
-     "id": "s131",
+     "id": "s136",
      "rule": "ax.trans",
      "inputs": [
-      "step:s129",
-      "step:s130"
+      "step:s134",
+      "step:s135"
      ],
      "result": [
       "=",
@@ -5097,10 +5266,10 @@
      }
     },
     {
-     "id": "s132",
+     "id": "s137",
      "rule": "ax.trans",
      "inputs": [
-      "step:s131",
+      "step:s136",
       "step:s3#1"
      ],
      "result": [
@@ -5123,7 +5292,7 @@
      }
     },
     {
-     "id": "s133",
+     "id": "s138",
      "rule": "c.I46",
      "inputs": [
       "given:C",
@@ -5150,7 +5319,7 @@
      "reason": "on CH describe the square CHWX, so that: the figure CHWX is the square on CH",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s136"
+      "at": "s141"
      },
      "pick": {
       "goal": "any",
@@ -5161,11 +5330,11 @@
      }
     },
     {
-     "id": "s134",
+     "id": "s139",
      "rule": "g.join",
      "inputs": [
       "step:s17",
-      "step:s133#W"
+      "step:s138#W"
      ],
      "result": {
       "seg": "HW"
@@ -5173,11 +5342,11 @@
      "reason": "join HW"
     },
     {
-     "id": "s135",
+     "id": "s140",
      "rule": "g.join",
      "inputs": [
-      "step:s133#W",
-      "step:s133#X"
+      "step:s138#W",
+      "step:s138#X"
      ],
      "result": {
       "seg": "WX"
@@ -5185,10 +5354,10 @@
      "reason": "join WX"
     },
     {
-     "id": "s136",
+     "id": "s141",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s133#0",
+      "step:s138#0",
       "given:C",
       "step:s17"
      ],
@@ -5204,7 +5373,7 @@
      "reason": "the figure CHWX is the square on CH, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s138"
+      "at": "s143"
      },
      "pick": {
       "goal": "any",
@@ -5218,11 +5387,11 @@
      }
     },
     {
-     "id": "s137",
+     "id": "s142",
      "rule": "ax.trans",
      "inputs": [
-      "step:s136",
-      "step:s132"
+      "step:s141",
+      "step:s137"
      ],
      "result": [
       "=",
@@ -5249,11 +5418,11 @@
      }
     },
     {
-     "id": "s138",
+     "id": "s143",
      "rule": "g.state",
      "inputs": [
-      "step:s133#0",
-      "step:s137"
+      "step:s138#0",
+      "step:s142"
      ],
      "result": [
       [

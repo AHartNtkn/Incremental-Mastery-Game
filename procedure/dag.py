@@ -796,6 +796,12 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         notes.append(f"edges: {sum(len(r) for r in reduced.values())} published, the gates' own (a lower bound); "
                      f"{len(up)} before reduction if every use in the bank's solutions were always so (an upper bound); the domain is "
                      f"not traced whole, so the edges between are undecided (P §7.13 item 2; note 156 §4, §5)")
+    prov = sum(n["status"] == "provisional" for n in out_nodes)
+    if prov:
+        notes.append(f"{prov} of {len(out_nodes)} nodes are provisional, not certified: "
+                     + ("the route search over the step library that P §7.3 seeds with the traces is not built "
+                        "(ROUTES_SEARCHED), so no gate is shown to separate its unit on every route; " if not ROUTES_SEARCHED else "")
+                     + "a generated gate stays provisional until an item realizes it (P §7.15 item 7)")
     used = set().union(*K.values()) if K else set()
     # a where-step's unit is a choice of inputs (note 151): titled as its node, with role "where"
     unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names)
@@ -839,17 +845,46 @@ def run(subject):
         sc = json.loads(screen.read_text())
         units = set(json.loads((proc / "split.json").read_text())["atoms"])
         absent = {k for ks in (sc.get("absent") or {}).values() for k in ks}
-        open_ = {}
+        cases = getattr(P, "CASES", {})
+        prods = P.PRODUCTIONS
+
+        def known(k):
+            """A sketch's production key: a unit, a base production, or a statement whose cases are units."""
+            return k in units or prods.get(k, {}).get("base") or (k in cases and all(c in units for c in cases[k]))
+        open_, unscreened = {}, 0
         for part in sc.get("parts") or []:
+            # a part whose choice keys were never bounded (null, not empty) is unscreened, not clear (note 134 C9)
+            if part.get("pick") is None or part.get("aux") is None:
+                unscreened += 1
+            for k in set(part.get("sketch") or []) - absent:
+                if not known(k):
+                    open_[k] = open_.get(k, 0) + 1
             for k in set(part.get("pick") or []) | set(part.get("aux") or []):
                 if k not in units and k not in absent:
                     open_[k] = open_.get(k, 0) + 1
-        dag["complete"] = not open_
+        dag["complete"] = not open_ and not unscreened
         dag["open_keys"] = {k: {"parts": n} for k, n in sorted(open_.items())}
+        dag["unscreened_parts"] = unscreened
         if open_:
             dag.setdefault("notes", []).append(
                 f"not complete: {len(open_)} keys the domain screen bounds are neither units nor shown absent "
                 f"(open_keys, with the parts holding each; note 134 §3)")
+        if unscreened:
+            dag.setdefault("notes", []).append(
+                f"not complete: {unscreened} of the screen's {len(sc.get('parts') or [])} parts have no bound on their "
+                f"pick and where-to-apply keys (unscreened_parts; note 134 C9), so the bag is screened over the other "
+                f"{len(sc.get('parts') or []) - unscreened} only")
+        # the productions no item uses are not skills; they are reported, not dropped from the signature
+        # (note 134 §3 step 5). Choices (plan, pick.not) are not production keys.
+        used = {k for part in sc.get("parts") or [] for k in part.get("sketch") or []}
+        unused = sorted(k for k, d in prods.items()
+                        if d.get("role") != "choose" and not d.get("base") and k not in units
+                        and k not in used and not any(k in cs and c in used for c, cs in cases.items()))
+        dag["unused_productions"] = unused
+        if unused:
+            dag.setdefault("notes", []).append(
+                f"{len(unused)} productions of the signature are applied by no trace and no sketch, so they are not "
+                f"skills (unused_productions; note 134 §3 step 5)")
     defined = {n["id"]: n.pop("defined_by") for n in dag["nodes"]}
     (proc / "defined_by.json").write_text(json.dumps(defined, indent=1, sort_keys=True) + "\n")
     out = subject / "dag.json"

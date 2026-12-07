@@ -446,7 +446,7 @@
      "reason": "join GH, so that: the triangle GAH is right-angled at A: the square on GH is the squares on GA and AH",
      "aux": {
       "for": "I.47",
-      "at": "s120"
+      "at": "s125"
      }
     },
     {
@@ -1037,7 +1037,7 @@
      "reason": "GL falls on GF and LE making the interior angles on one side two right angles: FG is parallel to EL, so that: EL and MS are both parallel to XF, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s56"
+      "at": "s61"
      },
      "pick": {
       "goal": "any",
@@ -1146,7 +1146,7 @@
      "reason": "GF equals GL, so the angles GFL and GLF at the base FL are equal, so that: the angles at M and L of the triangle PML are equal, so the sides opposite them, PL and PM, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s73"
+      "at": "s78"
      },
      "pick": {
       "goal": "any",
@@ -1347,7 +1347,7 @@
      "reason": "AG falls on AH and GL making the interior angles on one side two right angles: AH is parallel to GL, so that: XY and GL are both parallel to AH, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s54"
+      "at": "s59"
      },
      "pick": {
       "goal": "any",
@@ -1501,7 +1501,7 @@
      "reason": "mark N where it meets EL, so that: FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s63"
+      "at": "s68"
      }
     },
     {
@@ -1529,7 +1529,7 @@
      "reason": "through M draw a straight line parallel to XF, so that: EL and MS are both parallel to XF, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s56"
+      "at": "s61"
      },
      "pick": {
       "goal": "any",
@@ -1609,7 +1609,7 @@
      "reason": "produce SM beyond M, towards GL, so that: FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s63"
+      "at": "s68"
      }
     },
     {
@@ -1644,7 +1644,7 @@
      "reason": "mark P where it meets GL, so that: FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s63"
+      "at": "s68"
      }
     },
     {
@@ -1713,48 +1713,214 @@
      "reason": "mark Q where it meets FE, so that: FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s63"
+      "at": "s68"
      }
     },
     {
      "id": "s51",
-     "rule": "rec.meets",
+     "rule": "g.join",
      "inputs": [
-      "step:s3#X",
       "step:s3#Y",
-      "step:s48",
-      "step:s50"
+      "step:s41"
      ],
-     "result": "beyond X, beyond P",
-     "reason": "the straight line XY meets PQ beyond X, beyond P",
-     "kind": "decision",
-     "options": [
-      "between X and Y, between P and Q",
-      "between X and Y, beyond Q",
-      "between X and Y, beyond P",
-      "between X and Y, at P",
-      "between X and Y, at Q",
-      "beyond Y, between P and Q",
-      "beyond Y, beyond Q",
-      "beyond Y, beyond P",
-      "beyond Y, at P",
-      "beyond Y, at Q",
-      "beyond X, between P and Q",
-      "beyond X, beyond Q",
-      "beyond X, beyond P",
-      "beyond X, at P",
-      "beyond X, at Q",
-      "at X, between P and Q",
-      "at X, beyond Q",
-      "at X, beyond P",
-      "at Y, between P and Q",
-      "at Y, beyond Q",
-      "at Y, beyond P"
-     ],
-     "feature": "where the straight line XY meets the straight line PQ: between X and Y, beyond Y, beyond X or at either, and between P and Q, beyond either end or at either"
+     "result": {
+      "seg": "MY"
+     },
+     "reason": "join YM, so that: YM falls on the parallels XY, AD: the interior angles XYM, YMH on one side together equal two right angles",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s52"
+     }
     },
     {
      "id": "s52",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s19",
+      "step:s3#Y",
+      "step:s3#X",
+      "given:A",
+      "step:s13",
+      "step:s3#Y",
+      "step:s41",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:HMY",
+       "a:MYX"
+      ]
+     ],
+     "reason": "YM falls on the parallels XY, AD: the interior angles XYM, YMH on one side together equal two right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "ax.whole_part_ang",
+     "inputs": [
+      "step:s3#Y",
+      "step:s41",
+      "step:s13",
+      "step:s48"
+     ],
+     "result": [
+      ">",
+      [
+       "a:HMY"
+      ],
+      [
+       "a:PMY"
+      ]
+     ],
+     "reason": "P is inside the angle YMH: the angle YMH is greater than the angle YMP",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.21",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s53",
+      "step:s52"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R",
+       "a:HMY"
+      ],
+      [
+       "a:HMY",
+       "a:MYX",
+       "a:PMY"
+      ]
+     ],
+     "reason": "add the angle XYM to each",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.21",
+       "ax.add_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:MYX",
+       "a:PMY"
+      ]
+     ],
+     "reason": "take the angle YMH from both: the angles XYM, YMP together are less than two right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.21",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "post.5",
+     "inputs": [
+      "step:s55",
+      "step:s3#X",
+      "step:s48",
+      "step:s3#Y",
+      "step:s41"
+     ],
+     "result": "beyond X, beyond P",
+     "reason": "YM falls on YX and MP making the interior angles on the side of X and P less than two right angles: produced, they meet on that side, beyond X, beyond P",
+     "kind": "decision",
+     "options": [
+      "between Y and X, between M and P",
+      "between Y and X, beyond P",
+      "between Y and X, beyond M",
+      "between Y and X, at M",
+      "between Y and X, at P",
+      "beyond X, between M and P",
+      "beyond X, beyond P",
+      "beyond X, beyond M",
+      "beyond X, at M",
+      "beyond X, at P",
+      "beyond Y, between M and P",
+      "beyond Y, beyond P",
+      "beyond Y, beyond M",
+      "beyond Y, at M",
+      "beyond Y, at P",
+      "at Y, between M and P",
+      "at Y, beyond P",
+      "at Y, beyond M",
+      "at X, between M and P",
+      "at X, beyond P",
+      "at X, beyond M"
+     ],
+     "feature": "where the straight lines YX and MP, which Postulate 5 says meet on the side of X and P, meet: between Y and X, at X or beyond it, and between M and P, at P or beyond it"
+    },
+    {
+     "id": "s57",
      "rule": "g.produce",
      "inputs": [
       "step:s5",
@@ -1770,14 +1936,14 @@
      "reason": "produce YX beyond X, towards PQ, so that: XGPR and GFQP stand on the equal bases XG, GF in one straight line and between the same parallels: they are equal",
      "aux": {
       "for": "I.36",
-      "at": "s64"
+      "at": "s69"
      }
     },
     {
-     "id": "s53",
+     "id": "s58",
      "rule": "g.mark",
      "inputs": [
-      "step:s52",
+      "step:s57",
       "step:s47",
       "step:s3#X",
       "step:s3#Y",
@@ -1810,11 +1976,11 @@
      "reason": "mark R where it meets PQ, so that: XGPR and GFQP stand on the equal bases XG, GF in one straight line and between the same parallels: they are equal",
      "aux": {
       "for": "I.36",
-      "at": "s64"
+      "at": "s69"
      }
     },
     {
-     "id": "s54",
+     "id": "s59",
      "rule": "I.30",
      "inputs": [
       "step:s20",
@@ -1835,7 +2001,7 @@
      "reason": "XY and GL are both parallel to AH, so they are parallel to one another, so that: XGPR and GFQP stand on the equal bases XG, GF in one straight line and between the same parallels: they are equal",
      "aux": {
       "for": "I.36",
-      "at": "s64"
+      "at": "s69"
      },
      "pick": {
       "goal": "any",
@@ -1850,7 +2016,7 @@
      }
     },
     {
-     "id": "s55",
+     "id": "s60",
      "rule": "I.30",
      "inputs": [
       "step:s29",
@@ -1870,7 +2036,7 @@
      "reason": "FE and AH are both parallel to GL, so they are parallel to one another, so that: FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s63"
+      "at": "s68"
      },
      "pick": {
       "goal": "any",
@@ -1885,7 +2051,7 @@
      }
     },
     {
-     "id": "s56",
+     "id": "s61",
      "rule": "I.30",
      "inputs": [
       "step:s31",
@@ -1906,7 +2072,7 @@
      "reason": "EL and MS are both parallel to XF, so they are parallel to one another, so that: FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal",
      "aux": {
       "for": "I.43",
-      "at": "s63"
+      "at": "s68"
      },
      "pick": {
       "goal": "any",
@@ -1921,14 +2087,14 @@
      }
     },
     {
-     "id": "s57",
+     "id": "s62",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s9",
       "step:s50",
       "step:s41",
       "given:A",
-      "step:s55",
+      "step:s60",
       "step:s44#0",
       "step:s13",
       "step:s21#E",
@@ -1951,14 +2117,14 @@
      }
     },
     {
-     "id": "s58",
+     "id": "s63",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s21#L",
       "step:s43",
       "step:s41",
       "step:s48",
-      "step:s56",
+      "step:s61",
       "step:s39",
       "step:s21#E",
       "step:s44",
@@ -1982,7 +2148,7 @@
      }
     },
     {
-     "id": "s59",
+     "id": "s64",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s10",
@@ -2013,13 +2179,13 @@
      }
     },
     {
-     "id": "s60",
+     "id": "s65",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s3#X",
       "given:A",
       "step:s41",
-      "step:s53",
+      "step:s58",
       "step:s44#0",
       "step:s20",
       "step:s9",
@@ -2044,15 +2210,15 @@
      }
     },
     {
-     "id": "s61",
+     "id": "s66",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s3#X",
       "step:s10",
       "step:s48",
-      "step:s53",
+      "step:s58",
       "step:s44#0",
-      "step:s54",
+      "step:s59",
       "step:s9",
       "step:s41",
       "step:s44",
@@ -2075,7 +2241,7 @@
      }
     },
     {
-     "id": "s62",
+     "id": "s67",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s10",
@@ -2106,12 +2272,12 @@
      }
     },
     {
-     "id": "s63",
+     "id": "s68",
      "rule": "I.43",
      "inputs": [
       "step:s32",
-      "step:s57",
-      "step:s58",
+      "step:s62",
+      "step:s63",
       "step:s9",
       "step:s21#E",
       "step:s21#L",
@@ -2146,17 +2312,17 @@
      }
     },
     {
-     "id": "s64",
+     "id": "s69",
      "rule": "I.36",
      "inputs": [
       "step:s10#0",
       "step:s44#0",
-      "step:s61",
-      "step:s62",
+      "step:s66",
+      "step:s67",
       "step:s3#X",
       "step:s10",
       "step:s48",
-      "step:s53",
+      "step:s58",
       "step:s10",
       "step:s9",
       "step:s50",
@@ -2188,7 +2354,7 @@
      }
     },
     {
-     "id": "s65",
+     "id": "s70",
      "rule": "I.29.ext",
      "inputs": [
       "step:s44#0",
@@ -2214,7 +2380,7 @@
      "reason": "MP is parallel to FG and FL falls on them: the exterior angle LMP equals the interior opposite angle MFG, so that: the angles at M and L of the triangle PML are equal, so the sides opposite them, PL and PM, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s73"
+      "at": "s78"
      },
      "pick": {
       "goal": "any",
@@ -2248,7 +2414,7 @@
      }
     },
     {
-     "id": "s66",
+     "id": "s71",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s21#L",
@@ -2298,7 +2464,7 @@
      }
     },
     {
-     "id": "s67",
+     "id": "s72",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s10",
@@ -2348,7 +2514,7 @@
      }
     },
     {
-     "id": "s68",
+     "id": "s73",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s9",
@@ -2398,11 +2564,11 @@
      }
     },
     {
-     "id": "s69",
+     "id": "s74",
      "rule": "ax.trans",
      "inputs": [
-      "step:s65",
-      "step:s66"
+      "step:s70",
+      "step:s71"
      ],
      "result": [
       "=",
@@ -2446,10 +2612,10 @@
      }
     },
     {
-     "id": "s70",
+     "id": "s75",
      "rule": "ax.trans",
      "inputs": [
-      "step:s69",
+      "step:s74",
       "step:s35"
      ],
      "result": [
@@ -2494,11 +2660,11 @@
      }
     },
     {
-     "id": "s71",
+     "id": "s76",
      "rule": "ax.trans",
      "inputs": [
-      "step:s70",
-      "step:s67"
+      "step:s75",
+      "step:s72"
      ],
      "result": [
       "=",
@@ -2542,11 +2708,11 @@
      }
     },
     {
-     "id": "s72",
+     "id": "s77",
      "rule": "ax.trans",
      "inputs": [
-      "step:s71",
-      "step:s68"
+      "step:s76",
+      "step:s73"
      ],
      "result": [
       "=",
@@ -2590,10 +2756,10 @@
      }
     },
     {
-     "id": "s73",
+     "id": "s78",
      "rule": "I.6",
      "inputs": [
-      "step:s72",
+      "step:s77",
       "step:s21#L",
       "step:s41",
       "step:s48"
@@ -2610,7 +2776,7 @@
      "reason": "the angles at M and L of the triangle PML are equal, so the sides opposite them, PL and PM, are equal, so that: the figure PMNL is the square on PM",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s87"
+      "at": "s92"
      },
      "pick": {
       "goal": "any",
@@ -2633,10 +2799,10 @@
      }
     },
     {
-     "id": "s74",
+     "id": "s79",
      "rule": "I.34",
      "inputs": [
-      "step:s58"
+      "step:s63"
      ],
      "result": [
       [
@@ -2697,11 +2863,11 @@
      "reason": "the opposite sides and angles of the parallelogram LNMP are equal, so that: the figure PMNL is the square on PM",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s87"
+      "at": "s92"
      }
     },
     {
-     "id": "s75",
+     "id": "s80",
      "rule": "def.square",
      "inputs": [
       "step:s21#0"
@@ -2749,7 +2915,7 @@
      }
     },
     {
-     "id": "s76",
+     "id": "s81",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s10",
@@ -2800,7 +2966,7 @@
      }
     },
     {
-     "id": "s77",
+     "id": "s82",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s21#E",
@@ -2851,11 +3017,11 @@
      }
     },
     {
-     "id": "s78",
+     "id": "s83",
      "rule": "ax.trans",
      "inputs": [
-      "step:s77",
-      "step:s76"
+      "step:s82",
+      "step:s81"
      ],
      "result": [
       "=",
@@ -2900,11 +3066,11 @@
      }
     },
     {
-     "id": "s79",
+     "id": "s84",
      "rule": "ax.trans",
      "inputs": [
-      "step:s78",
-      "step:s75"
+      "step:s83",
+      "step:s80"
      ],
      "result": [
       "=",
@@ -2949,7 +3115,7 @@
      }
     },
     {
-     "id": "s80",
+     "id": "s85",
      "rule": "I.29.ext",
      "inputs": [
       "step:s44#0",
@@ -2975,7 +3141,7 @@
      "reason": "PM is parallel to GF and LG falls on them: the exterior angle LPM equals the interior opposite angle PGF, so that: the figure PMNL is the square on PM",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s87"
+      "at": "s92"
      },
      "pick": {
       "goal": "any",
@@ -3010,7 +3176,7 @@
      }
     },
     {
-     "id": "s81",
+     "id": "s86",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s21#L",
@@ -3061,11 +3227,11 @@
      }
     },
     {
-     "id": "s82",
+     "id": "s87",
      "rule": "ax.trans",
      "inputs": [
-      "step:s80",
-      "step:s81"
+      "step:s85",
+      "step:s86"
      ],
      "result": [
       "=",
@@ -3110,10 +3276,10 @@
      }
     },
     {
-     "id": "s83",
+     "id": "s88",
      "rule": "ax.trans",
      "inputs": [
-      "step:s82",
+      "step:s87",
       "step:s26"
      ],
      "result": [
@@ -3159,11 +3325,11 @@
      }
     },
     {
-     "id": "s84",
+     "id": "s89",
      "rule": "ax.trans",
      "inputs": [
-      "step:s74#2",
-      "step:s79"
+      "step:s79#2",
+      "step:s84"
      ],
      "result": [
       "=",
@@ -3208,11 +3374,11 @@
      }
     },
     {
-     "id": "s85",
+     "id": "s90",
      "rule": "ax.trans",
      "inputs": [
-      "step:s74#3",
-      "step:s83"
+      "step:s79#3",
+      "step:s88"
      ],
      "result": [
       "=",
@@ -3257,20 +3423,20 @@
      }
     },
     {
-     "id": "s86",
+     "id": "s91",
      "rule": "def.square_from",
      "inputs": [
       "step:s48",
       "step:s41",
       "step:s43",
       "step:s21#L",
-      "step:s73",
-      "step:s74#1",
-      "step:s74#0",
-      "step:s83",
-      "step:s84",
-      "step:s85",
-      "step:s79"
+      "step:s78",
+      "step:s79#1",
+      "step:s79#0",
+      "step:s88",
+      "step:s89",
+      "step:s90",
+      "step:s84"
      ],
      "result": [
       "sq",
@@ -3286,10 +3452,10 @@
      }
     },
     {
-     "id": "s87",
+     "id": "s92",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s86",
+      "step:s91",
       "step:s48",
       "step:s41"
      ],
@@ -3305,14 +3471,14 @@
      "reason": "the figure PMNL is the square on PM, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      }
     },
     {
-     "id": "s88",
+     "id": "s93",
      "rule": "I.34",
      "inputs": [
-      "step:s59"
+      "step:s64"
      ],
      "result": [
       [
@@ -3373,7 +3539,7 @@
      "reason": "the opposite sides of the parallelogram GAMP are equal, so that: PM equals GA, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s89"
+      "at": "s94"
      },
      "pick": {
       "goal": "=:s",
@@ -3398,10 +3564,10 @@
      }
     },
     {
-     "id": "s89",
+     "id": "s94",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s88#0"
+      "step:s93#0"
      ],
      "result": [
       "=",
@@ -3415,7 +3581,7 @@
      "reason": "PM equals GA, so the squares on them are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      },
      "pick": {
       "goal": "any",
@@ -3426,7 +3592,7 @@
      }
     },
     {
-     "id": "s90",
+     "id": "s95",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s3#X",
@@ -3477,7 +3643,7 @@
      }
     },
     {
-     "id": "s91",
+     "id": "s96",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s13",
@@ -3528,11 +3694,11 @@
      }
     },
     {
-     "id": "s92",
+     "id": "s97",
      "rule": "ax.trans",
      "inputs": [
-      "step:s91",
-      "step:s90"
+      "step:s96",
+      "step:s95"
      ],
      "result": [
       "=",
@@ -3577,10 +3743,10 @@
      }
     },
     {
-     "id": "s93",
+     "id": "s98",
      "rule": "ax.trans",
      "inputs": [
-      "step:s92",
+      "step:s97",
       "step:s18"
      ],
      "result": [
@@ -3626,7 +3792,7 @@
      }
     },
     {
-     "id": "s94",
+     "id": "s99",
      "rule": "I.29.ext",
      "inputs": [
       "step:s39",
@@ -3651,7 +3817,7 @@
      "reason": "MA is parallel to LG and FL falls on them: the exterior angle FMA equals the interior opposite angle MLG, so that: the angles at M and F of the triangle AMF are equal, so the sides opposite them, AF and AM, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s102"
+      "at": "s107"
      },
      "pick": {
       "goal": "any",
@@ -3686,7 +3852,7 @@
      }
     },
     {
-     "id": "s95",
+     "id": "s100",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s9",
@@ -3737,7 +3903,7 @@
      }
     },
     {
-     "id": "s96",
+     "id": "s101",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s10",
@@ -3788,7 +3954,7 @@
      }
     },
     {
-     "id": "s97",
+     "id": "s102",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s21#L",
@@ -3839,11 +4005,11 @@
      }
     },
     {
-     "id": "s98",
+     "id": "s103",
      "rule": "ax.trans",
      "inputs": [
-      "step:s94",
-      "step:s95"
+      "step:s99",
+      "step:s100"
      ],
      "result": [
       "=",
@@ -3888,10 +4054,10 @@
      }
     },
     {
-     "id": "s99",
+     "id": "s104",
      "rule": "ax.trans",
      "inputs": [
-      "step:s98",
+      "step:s103",
       "step:s35"
      ],
      "result": [
@@ -3937,11 +4103,11 @@
      }
     },
     {
-     "id": "s100",
+     "id": "s105",
      "rule": "ax.trans",
      "inputs": [
-      "step:s99",
-      "step:s96"
+      "step:s104",
+      "step:s101"
      ],
      "result": [
       "=",
@@ -3986,11 +4152,11 @@
      }
     },
     {
-     "id": "s101",
+     "id": "s106",
      "rule": "ax.trans",
      "inputs": [
-      "step:s100",
-      "step:s97"
+      "step:s105",
+      "step:s102"
      ],
      "result": [
       "=",
@@ -4035,10 +4201,10 @@
      }
     },
     {
-     "id": "s102",
+     "id": "s107",
      "rule": "I.6",
      "inputs": [
-      "step:s101",
+      "step:s106",
       "given:A",
       "step:s9",
       "step:s41"
@@ -4055,7 +4221,7 @@
      "reason": "the angles at M and F of the triangle AMF are equal, so the sides opposite them, AF and AM, are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      },
      "pick": {
       "goal": "any",
@@ -4081,12 +4247,12 @@
      }
     },
     {
-     "id": "s103",
+     "id": "s108",
      "rule": "def.II.1",
      "inputs": [
-      "step:s60",
-      "step:s93",
-      "step:s102"
+      "step:s65",
+      "step:s98",
+      "step:s107"
      ],
      "result": [
       "=",
@@ -4100,7 +4266,7 @@
      "reason": "XAMR is right-angled at A: it is contained by XA, AM, and AM equals AF, so it is the rectangle XA, AF"
     },
     {
-     "id": "s104",
+     "id": "s109",
      "rule": "fig.area_split",
      "inputs": [
       "step:s10",
@@ -4135,7 +4301,7 @@
      }
     },
     {
-     "id": "s105",
+     "id": "s110",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
@@ -4170,7 +4336,7 @@
      }
     },
     {
-     "id": "s106",
+     "id": "s111",
      "rule": "fig.area_split",
      "inputs": [
       "step:s9",
@@ -4206,11 +4372,11 @@
      }
     },
     {
-     "id": "s107",
+     "id": "s112",
      "rule": "ax.subst",
      "inputs": [
-      "step:s104",
-      "step:s105"
+      "step:s109",
+      "step:s110"
      ],
      "result": [
       "=",
@@ -4239,11 +4405,11 @@
      }
     },
     {
-     "id": "s108",
+     "id": "s113",
      "rule": "ax.subst",
      "inputs": [
-      "step:s107",
-      "step:s106"
+      "step:s112",
+      "step:s111"
      ],
      "result": [
       "=",
@@ -4274,11 +4440,11 @@
      }
     },
     {
-     "id": "s109",
+     "id": "s114",
      "rule": "ax.subst",
      "inputs": [
-      "step:s108",
-      "step:s63"
+      "step:s113",
+      "step:s68"
      ],
      "result": [
       "=",
@@ -4309,13 +4475,13 @@
      }
     },
     {
-     "id": "s110",
+     "id": "s115",
      "rule": "fig.area_split",
      "inputs": [
       "step:s3#X",
       "given:A",
       "step:s41",
-      "step:s53",
+      "step:s58",
       "step:s10",
       "step:s48"
      ],
@@ -4346,7 +4512,7 @@
      }
     },
     {
-     "id": "s111",
+     "id": "s116",
      "rule": "fig.area_split",
      "inputs": [
       "step:s10",
@@ -4383,11 +4549,11 @@
      }
     },
     {
-     "id": "s112",
+     "id": "s117",
      "rule": "ax.subst",
      "inputs": [
-      "step:s110",
-      "step:s64"
+      "step:s115",
+      "step:s69"
      ],
      "result": [
       "=",
@@ -4416,11 +4582,11 @@
      }
     },
     {
-     "id": "s113",
+     "id": "s118",
      "rule": "ax.subst",
      "inputs": [
-      "step:s112",
-      "step:s111"
+      "step:s117",
+      "step:s116"
      ],
      "result": [
       "=",
@@ -4450,11 +4616,11 @@
      }
     },
     {
-     "id": "s114",
+     "id": "s119",
      "rule": "ax.subst",
      "inputs": [
-      "step:s109",
-      "step:s113"
+      "step:s114",
+      "step:s118"
      ],
      "result": [
       "=",
@@ -4483,11 +4649,11 @@
      }
     },
     {
-     "id": "s115",
+     "id": "s120",
      "rule": "ax.subst",
      "inputs": [
-      "step:s114",
-      "step:s103"
+      "step:s119",
+      "step:s108"
      ],
      "result": [
       "=",
@@ -4512,11 +4678,11 @@
      }
     },
     {
-     "id": "s116",
+     "id": "s121",
      "rule": "ax.subst",
      "inputs": [
-      "step:s115",
-      "step:s87"
+      "step:s120",
+      "step:s92"
      ],
      "result": [
       "=",
@@ -4538,11 +4704,11 @@
      }
     },
     {
-     "id": "s117",
+     "id": "s122",
      "rule": "ax.subst",
      "inputs": [
-      "step:s116",
-      "step:s89"
+      "step:s121",
+      "step:s94"
      ],
      "result": [
       "=",
@@ -4566,7 +4732,7 @@
      }
     },
     {
-     "id": "s118",
+     "id": "s123",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s21#0",
@@ -4585,7 +4751,7 @@
      "reason": "the figure GFEL is the square on GF, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      },
      "pick": {
       "goal": "any",
@@ -4599,11 +4765,11 @@
      }
     },
     {
-     "id": "s119",
+     "id": "s124",
      "rule": "ax.subst",
      "inputs": [
-      "step:s117",
-      "step:s118"
+      "step:s122",
+      "step:s123"
      ],
      "result": [
       "=",
@@ -4625,7 +4791,7 @@
      }
     },
     {
-     "id": "s120",
+     "id": "s125",
      "rule": "I.47",
      "inputs": [
       "step:s18",
@@ -4646,7 +4812,7 @@
      "reason": "the triangle GAH is right-angled at A: the square on GH is the squares on GA and AH, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      },
      "pick": {
       "goal": "any",
@@ -4659,7 +4825,7 @@
      }
     },
     {
-     "id": "s121",
+     "id": "s126",
      "rule": "def.circle",
      "inputs": [
       "step:s11",
@@ -4702,10 +4868,10 @@
      }
     },
     {
-     "id": "s122",
+     "id": "s127",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s121"
+      "step:s126"
      ],
      "result": [
       "=",
@@ -4719,7 +4885,7 @@
      "reason": "so the squares on GH and GF are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      },
      "pick": {
       "goal": "any",
@@ -4733,11 +4899,11 @@
      }
     },
     {
-     "id": "s123",
+     "id": "s128",
      "rule": "ax.subst",
      "inputs": [
-      "step:s120",
-      "step:s122"
+      "step:s125",
+      "step:s127"
      ],
      "result": [
       "=",
@@ -4763,11 +4929,11 @@
      }
     },
     {
-     "id": "s124",
+     "id": "s129",
      "rule": "ax.trans",
      "inputs": [
-      "step:s119",
-      "step:s123"
+      "step:s124",
+      "step:s128"
      ],
      "result": [
       "=",
@@ -4792,10 +4958,10 @@
      }
     },
     {
-     "id": "s125",
+     "id": "s130",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s124"
+      "step:s129"
      ],
      "result": [
       "=",
@@ -4819,7 +4985,7 @@
      }
     },
     {
-     "id": "s126",
+     "id": "s131",
      "rule": "def.II.1",
      "inputs": [
       "step:s3#0",
@@ -4848,11 +5014,11 @@
      }
     },
     {
-     "id": "s127",
+     "id": "s132",
      "rule": "ax.trans",
      "inputs": [
-      "step:s125",
-      "step:s126"
+      "step:s130",
+      "step:s131"
      ],
      "result": [
       "=",
@@ -4876,10 +5042,10 @@
      }
     },
     {
-     "id": "s128",
+     "id": "s133",
      "rule": "ax.trans",
      "inputs": [
-      "step:s127",
+      "step:s132",
       "step:s3#1"
      ],
      "result": [
@@ -4904,7 +5070,7 @@
      }
     },
     {
-     "id": "s129",
+     "id": "s134",
      "rule": "c.I46",
      "inputs": [
       "given:A",
@@ -4931,7 +5097,7 @@
      "reason": "on AH describe the square AHTU, so that: the figure AHTU is the square on AH",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s132"
+      "at": "s137"
      },
      "pick": {
       "goal": "any",
@@ -4942,11 +5108,11 @@
      }
     },
     {
-     "id": "s130",
+     "id": "s135",
      "rule": "g.join",
      "inputs": [
       "step:s13",
-      "step:s129#T"
+      "step:s134#T"
      ],
      "result": {
       "seg": "HT"
@@ -4954,11 +5120,11 @@
      "reason": "join HT"
     },
     {
-     "id": "s131",
+     "id": "s136",
      "rule": "g.join",
      "inputs": [
-      "step:s129#T",
-      "step:s129#U"
+      "step:s134#T",
+      "step:s134#U"
      ],
      "result": {
       "seg": "TU"
@@ -4966,10 +5132,10 @@
      "reason": "join TU"
     },
     {
-     "id": "s132",
+     "id": "s137",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s129#0",
+      "step:s134#0",
       "given:A",
       "step:s13"
      ],
@@ -4985,7 +5151,7 @@
      "reason": "the figure AHTU is the square on AH, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s134"
+      "at": "s139"
      },
      "pick": {
       "goal": "any",
@@ -4999,11 +5165,11 @@
      }
     },
     {
-     "id": "s133",
+     "id": "s138",
      "rule": "ax.trans",
      "inputs": [
-      "step:s132",
-      "step:s128"
+      "step:s137",
+      "step:s133"
      ],
      "result": [
       "=",
@@ -5031,11 +5197,11 @@
      }
     },
     {
-     "id": "s134",
+     "id": "s139",
      "rule": "g.state",
      "inputs": [
-      "step:s129#0",
-      "step:s133"
+      "step:s134#0",
+      "step:s138"
      ],
      "result": [
       [

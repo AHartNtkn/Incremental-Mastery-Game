@@ -2414,3 +2414,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: par is the Keystroke-Level Model's prediction of the stored intended solution, with one standard time per operator. Easy is t ≤ r·par and Medium is t ≤ r²·par, with r computed so that a skilled, error-free run is rated Easy with probability 0.9: r ≈ 1.50, from the KLM's published variability (coefficient of variation 0.31 per observation, 21% model error).
 - Why: one multiple must mean the same thing on every problem, which needs par to be one procedure's prediction; 0.9 is the rate he approved for FSRS and the guess bound.
 - Supersedes: each item's own KLM box spread as r, with par at the box's fast end (decision 2026-12-01 "Lessons and reviews are graded by time against par"). Built when compiled items exist again (note 155 §4).
+
+## 2026-12-07: A meeting beyond both drawn lines is proved by Postulate 5
+
+- Who: Claude, from note 134 §3 step 0 (Π holds every statement of the target) and the round-6 review of the Book I bag ([note 157](theory/157-meetings-and-postulate-five.md)).
+- What: a reading of where two straight lines meet holds only where the meeting falls on one of the two finite straight lines it names; a meeting beyond both is the conclusion of Postulate 5 (Book I's `post.5`), proved from the interior angles as Euclid proves it in I.44. Book I's Π holds Postulate 5 and Definition 23.
+- Why: within one of the lines, the order of the drawn points implies the meeting without the parallel postulate (crossbar); beyond both it does not, since the hyperbolic plane keeps that order with lines that never meet. Reading it there let solutions take Postulate 5 from the figure, a key no sketch could name.
+- Supersedes: `rec.meets` reading every meeting of two straight lines.

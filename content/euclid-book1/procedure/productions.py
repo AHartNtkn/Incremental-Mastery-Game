@@ -2879,8 +2879,15 @@ def _meets(v):
     # reading is the end's gap from the other line (note 64 J2; trace review
     # 10 M4)
     on = lambda X, A, B: incident(data, X, A, B)
-    return (f"{_place_on(at, p, k, P_['pt'], K['pt'], on(P_, C, D), on(K, C, D), measured=True)}, "
-            f"{_place_on(at, c, d, C['pt'], D['pt'], on(C, P_, K), on(D, P_, K), measured=True)}")
+    first = _place_on(at, p, k, P_['pt'], K['pt'], on(P_, C, D), on(K, C, D), measured=True)
+    second = _place_on(at, c, d, C['pt'], D['pt'], on(C, P_, K), on(D, P_, K), measured=True)
+    # the figure shows a meeting only where it falls on one of the two finite straight lines (at an end or
+    # between): then one of them has its ends on opposite sides of the other line, or the meeting at an end,
+    # which the drawn points show. Beyond both, no order of the four points makes the lines meet, so the
+    # meeting is Postulate 5's conclusion (post.5), never a reading (note 157)
+    assert not (first.startswith("beyond") and second.startswith("beyond")), \
+        "a meeting beyond both straight lines is not shown by the figure: Postulate 5 concludes it"
+    return f"{first}, {second}"
 
 
 def _places(A, B):
@@ -2895,6 +2902,58 @@ def meets_options(Pn, Kn, Cn, Dn):
 
 
 reg("rec.meets", "recognize", arity=None, run=_meets)
+
+
+def _post5(v):
+    """Postulate 5: the straight line EF falling on the straight lines EB and FD makes the interior angles
+    BEF, EFD on one side together less than two right angles: EB and FD, produced indefinitely, meet on that
+    side. Inputs: the fact (two right angles greater than the angles BEF, EFD together), then B, D, E, F
+    (B and D on one side of EF). Result: where the two straight lines meet, read as rec.meets reads it:
+    on EB (between E and B, at B, or beyond B) and on FD; the postulate puts the meeting on the side of B
+    and D, and where along each line is read off the figure (note 157)."""
+    f = one_fact(v[0])
+    assert f is not None and f[0] == ">" and f[1] == ["R", "R"], "not less than two right angles"
+    b, d, e, ff = v[1:]
+    assert all(is_point(x) for x in (b, d, e, ff))
+    B, D, Ee, F = names(v[1:])
+    assert f == gt(["R", "R"], [ang(B, Ee, F), ang(Ee, F, D)])
+    pb, pd, pe, pf = (xy(x) for x in (b, d, e, ff))
+    assert triangle(pb, pe, pf) and triangle(pe, pf, pd) and same_side(pb, pd, pe, pf)
+    u, w = sub(pb, pe), sub(pd, pf)
+    den = cross(u, w)
+    assert abs(den) > EPS
+    s_ = cross(sub(pf, pe), w) / den
+    t_ = cross(sub(pf, pe), u) / den
+    assert s_ > 0 and t_ > 0, "the lines meet on the other side"
+    at = (pe[0] + s_ * u[0], pe[1] + s_ * u[1])
+    return f"{_place_on(at, pe, pb, Ee, B)}, {_place_on(at, pf, pd, F, D)}"
+
+
+reg("post.5", "recognize", arity=5, run=_post5)
+
+
+def _def_I23(v):
+    """Def. I.23: parallel straight lines, produced indefinitely, do not meet. Inputs: the parallel AB, CD,
+    then X, A, B, C, D, then two facts stating X on the straight line AB and on CD (a supposition's or a
+    statement's); result: the impossible."""
+    f = one_fact(v[0])
+    assert f is not None and f[0] == "par"
+    data = v[6:]
+    # the facts first, then each point against them, so that a binding that fails is refused early
+    assert all(is_fact(g) and g[0] == "line" for g in data) and len(data) == 2
+    on = set(f[1] + f[2])
+    for x in v[2:6]:
+        assert is_point(x) and x["pt"] in on
+    assert is_point(v[1]) and all(v[1]["pt"] in g[1] for g in data)
+    X, A, B, C, D = names(v[1:6])
+    assert f == par(A + B, C + D)
+    assert all(is_fact(g) and g[0] == "line" for g in data) and len(data) == 2
+    assert any({X, A, B} <= set(g[1]) for g in data) and any({X, C, D} <= set(g[1]) for g in data), \
+        "the point is not stated on both straight lines"
+    return ["absurd"]
+
+
+reg("def.I.23", "infer", arity=8, run=_def_I23, contradiction=True)
 
 
 def _foot_place(v):
@@ -4552,6 +4611,8 @@ DECL = {
     "c.I12": ([_P3], {"=:a"}),
     "c.I31.line": ([_P3], {"par"}),
     "I.7": ([["fact:=:s", "fact:=:s"] + _P4], {"absurd"}),
+    "post.5": ([["fact:>:a"] + _P4], set()),
+    "def.I.23": ([[PAR] + _P5 + ["fact:line", "fact:line"]], {"absurd"}),
     "I.14": ([["fact:=:a"] + _P4], {"line"}),
     "I.21": ([_P4], {">:s", ">:a"}),
     "I.24": ([["fact:=:s", "fact:=:s", "fact:>:a"]], {">:s"}),

@@ -164,6 +164,29 @@ class Menus(unittest.TestCase):
         self.assertIn("at K, between C and D", P.meets_options("P", "K", "C", "D"))
         self.assertNotIn("at K, at C", P.meets_options("P", "K", "C", "D"))
 
+    def test_meeting_beyond_both_is_postulate_five(self):
+        """The figure shows a meeting only on one of the two finite straight lines; beyond both, Postulate 5
+        concludes it from the interior angles (note 157 R1-R2)."""
+        P_, K, C, D = pt("P", 0, 0), pt("K", 1, 0.2), pt("C", 3, 2), pt("D", 3.5, 1.2)
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["rec.meets"]["run"]([P_, K, C, D])
+        E, F, B, G = pt("E", 0, 0), pt("F", 0, 1), pt("B", 1, 0.1), pt("G", 1, 0.8)
+        f = P.gt(["R", "R"], [P.ang("B", "E", "F"), P.ang("E", "F", "G")])
+        self.assertEqual(P.PRODUCTIONS["post.5"]["run"]([f, B, G, E, F]), "beyond B, beyond G")
+        with self.assertRaises(AssertionError):
+            # the lines meet on the other side of EF
+            P.PRODUCTIONS["post.5"]["run"]([f, pt("B", 1, -0.1), pt("G", 1, 1.2), E, F])
+
+    def test_gesture_bindings(self):
+        """A mark's bindings are the unnamed meetings of drawn objects; a point's are the other objects and
+        the plane, never other places on its own object (note 147 §4)."""
+        a = {"pt": {k: pt(k, x, y) for k, x, y in (("A", 0, 0), ("B", 2, 0), ("C", 0, 2), ("D", 2, 2))},
+             "obj": [{"seg": "AD"}, {"seg": "BC"}, {"seg": "AB"}], "fact": []}
+        self.assertEqual([tuple(r["at"]) for r in M._mark_bindings(a)], [(1.0, 1.0)])
+        rs = M._point_bindings(a, {"pt": "X", "at": [1, 0], "on": [{"seg": "AB"}]})
+        self.assertEqual(sorted(json.dumps(r.get("on")) for r in rs),
+                         sorted(json.dumps(x) for x in (None, [{"seg": "AD"}], [{"seg": "BC"}])))
+
     def test_replay_holds_the_builders_refusals(self):
         """The replay reports a second join of a drawn line and a dead produce (review 6 M3)."""
         g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 0, 1), "sAB": {"seg": "AB"}}

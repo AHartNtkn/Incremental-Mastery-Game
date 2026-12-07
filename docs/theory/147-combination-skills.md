@@ -111,7 +111,7 @@ of its statement it brings about. A step chooses only where it has a choice: whe
 step has a binding other than the one taken that brings about something else (on what the figure and
 the statements in hand offer it there). A step whose binding is the only one there chooses nothing,
 whatever it is for; nor does one whose every binding concludes the same statement (I.7, whose every
-application concludes the impossible, never chooses). A proposition's pick unit (note 149) tests that it is the card for a statement
+application concludes the impossible, never chooses). A gesture's bindings are read off the figure where it is made: a mark's are the places where two drawn objects meet that no named point holds, so a mark chooses where the figure offers two such meetings or more. A point taken on a drawn object has as its bindings the other drawn objects and the plane off every object, not other places on its object: a method that takes any point of the object chooses the object, not the place, and a place it restricts is a part of the figure the trace draws or names (a straight line produced, an arc). (`tools/menus.py` `GESTURE_BINDINGS`.) A proposition's pick unit (note 149) tests that it is the card for a statement
 already known to be needed; it does not test choosing, before that statement is in hand, the instance
 a later step will need, and that is the step a learner holding every rule and every pick still lacks
 in a rider (the "deciding how they fit" of the project lead's card). So it is a where-to-apply unit too,

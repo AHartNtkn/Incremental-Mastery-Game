@@ -42,6 +42,21 @@ reading of the text's dataflow would make it exact by construction.
 A static reading of the methods' text would give (a)'s edges without depending on which paths the
 bank's problems run; it is not built.
 
+**Suppositions and the steps that close them (Book I).** A closer (a production whose result is the
+impossible) reads two statements that cannot both hold, so in a problem whose givens are consistent
+every use of it reads a supposition: `suppose` is in Inv of every use, and the edge suppose → closer is
+in E by that argument, not by a sample. Every use of `suppose` reads a closer, but not always the same
+one, so no closer has an edge into `suppose`. Then every problem that poses `suppose` needs a closer,
+and every closer comes after `suppose`: E leaves `suppose` no problem whose prerequisites are held
+first (design A5), however it is presented. The published gate edges hold suppose → I.7 and not
+suppose → ax.absurd for this reason: I.7's hypotheses can be stated only inside a supposition (as
+givens they would hold on no figure, and the item's box leaves such a figure out), while ax.absurd's
+two statements need no figure and can be given, so its gate poses it alone and `suppose` is posed
+closed by it. Whether such a gate, whose givens contradict each other, is a problem of ax.absurd in
+the sense of P's locked "a skill's problems", and so whether E's edge suppose → ax.absurd stands, is
+open: if it stands, `suppose` and its closers need a teaching order E does not give, and the answer
+decides which.
+
 ## 4. Grade 4: every admitted item screened (2026-12-07)
 
 **The screen is the whole support, not a sample.** Grade 4's D is the in-scope rows of its item table

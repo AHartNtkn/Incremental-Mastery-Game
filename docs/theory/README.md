@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **157**.
+Next free number: **158**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -72,6 +72,7 @@ Next free number: **157**.
 | [149](149-rival-rule-choice.md) | Claude's research | Resolution, built (P §7.15 item 13) | The problems a pick unit (P §7.15 item 13, note 54 C2) must contain; its handoff in skills.json |
 | [151](151-binding-skills.md) | Claude's research | Settled; built for grade 4 | The where-steps (aux units) of a subject whose operations are not base: which step occurrences carry one and what its key is (note 147 §4 for grade 4) |
 | [156](156-edges-from-uses.md) | Rule (Claude) | Settled for grade 4 by its domain screen (§4) | procedure/dag.py edges read off uses (C5); P §7.13 item 2 |
+| [157](157-meetings-and-postulate-five.md) | Claude's research | In progress | rec.meets reads a meeting only on one of its two finite straight lines; a meeting beyond both is Postulate 5's (post.5), as in Euclid's I.44; Book I's Π holds Post. 5 and Def. I.23 |
 
 ## Interfaces
 

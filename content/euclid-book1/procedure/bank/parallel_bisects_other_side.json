@@ -187,11 +187,7 @@
        }
       ]
      },
-     "reason": "mark F where it meets BC, so that: the opposite sides of the parallelogram DBFE are equal",
-     "aux": {
-      "for": "I.34",
-      "at": "s8"
-     }
+     "reason": "mark F where it meets BC"
     },
     {
      "id": "s6",
@@ -938,48 +934,27 @@
        ]
       ]
      },
-     "reason": "through C draw a straight line parallel to AB, so that: the opposite sides of the parallelogram DBCF are equal",
+     "reason": "through C draw a straight line parallel to AB, so that: KD falls on the parallels CK, AB: the interior angles CKD, KDA on one side together equal two right angles",
      "aux": {
-      "for": "I.34",
-      "at": "s11"
+      "for": "I.29.int",
+      "at": "s5"
      }
     },
     {
      "id": "s3",
-     "rule": "rec.meets",
+     "rule": "g.join",
      "inputs": [
-      "given:C",
       "step:s2",
-      "given:D",
-      "given:E"
+      "given:D"
      ],
-     "result": "beyond C, beyond E",
-     "reason": "the straight line CK meets DE beyond C, beyond E",
-     "kind": "decision",
-     "options": [
-      "between C and K, between D and E",
-      "between C and K, beyond E",
-      "between C and K, beyond D",
-      "between C and K, at D",
-      "between C and K, at E",
-      "beyond K, between D and E",
-      "beyond K, beyond E",
-      "beyond K, beyond D",
-      "beyond K, at D",
-      "beyond K, at E",
-      "beyond C, between D and E",
-      "beyond C, beyond E",
-      "beyond C, beyond D",
-      "beyond C, at D",
-      "beyond C, at E",
-      "at C, between D and E",
-      "at C, beyond E",
-      "at C, beyond D",
-      "at K, between D and E",
-      "at K, beyond E",
-      "at K, beyond D"
-     ],
-     "feature": "where the straight line CK meets the straight line DE: between C and K, beyond K, beyond C or at either, and between D and E, beyond either end or at either"
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "join KD, so that: KD falls on the parallels CK, AB: the interior angles CKD, KDA on one side together equal two right angles",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s5"
+     }
     },
     {
      "id": "s4",
@@ -995,6 +970,180 @@
     },
     {
      "id": "s5",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s2#0",
+      "step:s2",
+      "given:C",
+      "given:B",
+      "given:A",
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADK",
+       "a:CKD"
+      ]
+     ],
+     "reason": "KD falls on the parallels CK, AB: the interior angles CKD, KDA on one side together equal two right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.whole_part_ang",
+     "inputs": [
+      "step:s2",
+      "given:D",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ADK"
+      ],
+      [
+       "a:EDK"
+      ]
+     ],
+     "reason": "E is inside the angle KDA: the angle KDA is greater than the angle KDE",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R",
+       "a:ADK"
+      ],
+      [
+       "a:ADK",
+       "a:CKD",
+       "a:EDK"
+      ]
+     ],
+     "reason": "add the angle CKD to each",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CKD",
+       "a:EDK"
+      ]
+     ],
+     "reason": "take the angle KDA from both: the angles CKD, KDE together are less than two right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "post.5",
+     "inputs": [
+      "step:s8",
+      "given:C",
+      "given:E",
+      "step:s2",
+      "given:D"
+     ],
+     "result": "beyond C, beyond E",
+     "reason": "KD falls on KC and DE making the interior angles on the side of C and E less than two right angles: produced, they meet on that side, beyond C, beyond E",
+     "kind": "decision",
+     "options": [
+      "between K and C, between D and E",
+      "between K and C, beyond E",
+      "between K and C, beyond D",
+      "between K and C, at D",
+      "between K and C, at E",
+      "beyond C, between D and E",
+      "beyond C, beyond E",
+      "beyond C, beyond D",
+      "beyond C, at D",
+      "beyond C, at E",
+      "beyond K, between D and E",
+      "beyond K, beyond E",
+      "beyond K, beyond D",
+      "beyond K, at D",
+      "beyond K, at E",
+      "at K, between D and E",
+      "at K, beyond E",
+      "at K, beyond D",
+      "at C, between D and E",
+      "at C, beyond E",
+      "at C, beyond D"
+     ],
+     "feature": "where the straight lines KC and DE, which Postulate 5 says meet on the side of C and E, meet: between K and C, at C or beyond it, and between D and E, at E or beyond it"
+    },
+    {
+     "id": "s10",
      "rule": "g.produce",
      "inputs": [
       "step:s4",
@@ -1010,11 +1159,11 @@
      "reason": "produce KC beyond C, towards DE, so that: the opposite sides of the parallelogram DBCF are equal",
      "aux": {
       "for": "I.34",
-      "at": "s11"
+      "at": "s16"
      }
     },
     {
-     "id": "s6",
+     "id": "s11",
      "rule": "g.produce",
      "inputs": [
       "given:sDE",
@@ -1030,15 +1179,15 @@
      "reason": "produce DE beyond E, so that: the opposite sides of the parallelogram DBCF are equal",
      "aux": {
       "for": "I.34",
-      "at": "s11"
+      "at": "s16"
      }
     },
     {
-     "id": "s7",
+     "id": "s12",
      "rule": "g.mark",
      "inputs": [
-      "step:s5",
-      "step:s6",
+      "step:s10",
+      "step:s11",
       "given:C",
       "step:s2",
       "given:D",
@@ -1068,17 +1217,17 @@
      "reason": "mark F where it meets DE, so that: the opposite sides of the parallelogram DBCF are equal",
      "aux": {
       "for": "I.34",
-      "at": "s11"
+      "at": "s16"
      }
     },
     {
-     "id": "s8",
+     "id": "s13",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s2#0",
       "given:C",
       "step:s2",
-      "step:s7"
+      "step:s12"
      ],
      "result": [
       "par",
@@ -1089,19 +1238,20 @@
      "pick": {
       "goal": "any",
       "menu": [
+       "I.28.int",
        "c.I31.line",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s9",
+     "id": "s14",
      "rule": "fig.par_on_line",
      "inputs": [
       "given:h2",
       "given:D",
       "given:E",
-      "step:s7"
+      "step:s12"
      ],
      "result": [
       "par",
@@ -1112,21 +1262,22 @@
      "pick": {
       "goal": "any",
       "menu": [
+       "I.28.int",
        "c.I31.line",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s10",
+     "id": "s15",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
       "given:B",
       "given:C",
-      "step:s7",
-      "step:s8",
-      "step:s9",
+      "step:s12",
+      "step:s13",
+      "step:s14",
       "given:A"
      ],
      "result": [
@@ -1145,10 +1296,10 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s16",
      "rule": "I.34",
      "inputs": [
-      "step:s10"
+      "step:s15"
      ],
      "result": [
       [
@@ -1223,11 +1374,11 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
       "given:h1",
-      "step:s11#1"
+      "step:s16#1"
      ],
      "result": [
       "=",
@@ -1259,14 +1410,14 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s18",
      "rule": "I.29.alt",
      "inputs": [
-      "step:s8",
+      "step:s13",
       "given:B",
       "given:D",
       "given:C",
-      "step:s7",
+      "step:s12",
       "given:A",
       "given:C"
      ],
@@ -1282,7 +1433,7 @@
      "reason": "AC falls on the parallels AB and CF: the alternate angles BAC and ACF are equal, so that: the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE",
      "aux": {
       "for": "I.26.asa",
-      "at": "s25"
+      "at": "s30"
      },
      "pick": {
       "goal": "any",
@@ -1312,7 +1463,7 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s19",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -1358,7 +1509,7 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s20",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -1406,12 +1557,12 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s21",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "given:C",
-      "step:s7",
+      "step:s12",
       "given:E"
      ],
      "result": [
@@ -1454,11 +1605,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s22",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
-      "step:s14"
+      "step:s20",
+      "step:s19"
      ],
      "result": [
       "=",
@@ -1500,11 +1651,11 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s23",
      "rule": "ax.trans",
      "inputs": [
-      "step:s17",
-      "step:s13"
+      "step:s22",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -1546,11 +1697,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s24",
      "rule": "ax.trans",
      "inputs": [
-      "step:s18",
-      "step:s16"
+      "step:s23",
+      "step:s21"
      ],
      "result": [
       "=",
@@ -1592,16 +1743,16 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s25",
      "rule": "I.29.alt",
      "inputs": [
-      "step:s8",
+      "step:s13",
       "given:A",
       "given:B",
       "step:s2",
       "given:C",
       "given:D",
-      "step:s7"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -1615,7 +1766,7 @@
      "reason": "DF falls on the parallels AB and CF: the alternate angles ADF and DFC are equal, so that: the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE",
      "aux": {
       "for": "I.26.asa",
-      "at": "s25"
+      "at": "s30"
      },
      "pick": {
       "goal": "any",
@@ -1647,10 +1798,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
-      "step:s7",
+      "step:s12",
       "given:D",
       "given:A",
       "given:E"
@@ -1695,11 +1846,11 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s27",
      "rule": "fig.same_angle",
      "inputs": [
       "given:D",
-      "step:s7",
+      "step:s12",
       "given:C",
       "given:E"
      ],
@@ -1743,11 +1894,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s28",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s20"
+      "step:s26",
+      "step:s25"
      ],
      "result": [
       "=",
@@ -1789,11 +1940,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s29",
      "rule": "ax.trans",
      "inputs": [
-      "step:s23",
-      "step:s22"
+      "step:s28",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1835,17 +1986,17 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s30",
      "rule": "I.26.asa",
      "inputs": [
-      "step:s19",
       "step:s24",
-      "step:s12",
+      "step:s29",
+      "step:s17",
       "given:A",
       "given:D",
       "given:E",
       "given:C",
-      "step:s7",
+      "step:s12",
       "given:E"
      ],
      "result": [

@@ -36,6 +36,7 @@ binding, the menu is marked incomplete (note 54 C3).
 """
 import itertools
 import json
+import math
 import pathlib
 import sys
 
@@ -479,6 +480,10 @@ def bindings_at(steps, givens, target, cards, goal):
                 P.READING.update(log=None, known=(dict(m), lines) if scope == 0 else None)
                 found, unsettled = [], []
                 for card in cards:
+                    if P.PRODUCTIONS[card].get("gesture") in GESTURE_BINDINGS:
+                        rs = GESTURE_BINDINGS[P.PRODUCTIONS[card]["gesture"]](a, target.get("result"))
+                        (found if any(goal(r) if callable(goal) else goal <= kinds_of(r) for r in rs) else []).append(card)
+                        continue
                     if "ports" not in P.PRODUCTIONS[card]:
                         unsettled.append(card)
                         continue
@@ -514,6 +519,97 @@ def bindings_at(steps, givens, target, cards, goal):
         raise ValueError("the step is not on the solution")
     finally:
         P.READING.update(old)
+
+
+def _geom(o, m):
+    """A drawn object as geometry, or None when one of its points is not accessible."""
+    try:
+        return P._obj_pts(o, m)
+    except (KeyError, ValueError):
+        return None
+
+
+def _meetings(g1, g2):
+    """The places where two drawn objects meet (each a ("seg"|"ray", a, b) or ("circle", c, r))."""
+    out = []
+    if g1[0] == "circle" and g2[0] != "circle":
+        g1, g2 = g2, g1
+    if g1[0] != "circle" and g2[0] != "circle":
+        a, b, c, d = g1[1], g1[2], g2[1], g2[2]
+        u, w = P.sub(b, a), P.sub(d, c)
+        den = P.cross(u, w)
+        if abs(den) > P.EPS:
+            k = P.cross(P.sub(c, a), w) / den
+            out.append((a[0] + k * u[0], a[1] + k * u[1]))
+    elif g2[0] == "circle" and g1[0] != "circle":
+        a, b, (cx, cy), r = g1[1], g1[2], g2[1], g2[2]
+        u = P.sub(b, a)
+        f = P.sub(a, (cx, cy))
+        A, B, C = P.dot(u, u), 2 * P.dot(f, u), P.dot(f, f) - r * r
+        disc = B * B - 4 * A * C
+        if disc > P.EPS:
+            for sg in (1, -1):
+                k = (-B + sg * disc ** 0.5) / (2 * A)
+                out.append((a[0] + k * u[0], a[1] + k * u[1]))
+    else:
+        (x1, y1), r1, (x2, y2), r2 = g1[1], g1[2], g2[1], g2[2]
+        d = P.dist((x1, y1), (x2, y2))
+        if P.EPS < d < r1 + r2 - P.EPS and d > abs(r1 - r2) + P.EPS:
+            l = (r1 * r1 - r2 * r2 + d * d) / (2 * d)
+            h = max(r1 * r1 - l * l, 0) ** 0.5
+            mx, my = x1 + l * (x2 - x1) / d, y1 + l * (y2 - y1) / d
+            out += [(mx + h * (y2 - y1) / d, my - h * (x2 - x1) / d), (mx - h * (y2 - y1) / d, my + h * (x2 - x1) / d)]
+    return [p for p in out if P._on(g1, p) and P._on(g2, p)]
+
+
+def _mark_bindings(a, taken=None):
+    """Every point g.mark can make where it is made: each place where two accessible drawn objects meet that
+    no named point holds (a mark never makes a point where one already is). The binding is the pair of
+    objects and the meeting (note 147 §4: which meeting it marks)."""
+    m = {k: tuple(v["at"]) for k, v in a["pt"].items()}
+    gs = [(o, _geom(o, m)) for o in a["obj"]]
+    gs = [(o, g) for o, g in gs if g is not None]
+    out = []
+    for (o1, g1), (o2, g2) in itertools.combinations(gs, 2):
+        for at in _meetings(g1, g2):
+            if P.place_of(at, m) is None:
+                out.append({"pt": "?", "at": list(at), "on": [o1, o2]})
+    return out
+
+
+def _point_bindings(a, taken=None):
+    """Every point g.point can take where it is taken, up to what it brings about: a point on each accessible
+    drawn object other than the one taken on, and a point on none. Where on its object the point falls is
+    not a binding: a method that takes any point of the object chooses the object, not the place, and a
+    place it restricts is a part of the figure the trace draws or names (a straight line produced, an arc).
+    So a point taken on the one object a method can use, with no free point to take instead, chooses
+    nothing; otherwise taking it elsewhere brings about a point the method cannot use."""
+    m = {k: tuple(v["at"]) for k, v in a["pt"].items()}
+    own = [json.dumps(o, sort_keys=True) for o in ((taken or {}).get("on") or [])]
+    out = []
+    if own:
+        # a point on none of the drawn objects: apart from every named point and every object
+        far = max((abs(c) for p_ in m.values() for c in p_), default=1.0) * 3 + 1
+        out.append({"pt": "?", "at": [far * 0.731, far * 0.419]})
+    for o in a["obj"]:
+        if json.dumps(o, sort_keys=True) in own:
+            continue
+        g = _geom(o, m)
+        if g is None:
+            continue
+        for k in (0.37, 0.61, 1.43):
+            if g[0] == "circle":
+                at = (g[1][0] + g[2] * math.cos(k * 4.1), g[1][1] + g[2] * math.sin(k * 4.1))
+            else:
+                at = (g[1][0] + k * (g[2][0] - g[1][0]), g[1][1] + k * (g[2][1] - g[1][1]))
+            if P._on(g, at) and P.place_of(at, m) is None:
+                out.append({"pt": "?", "at": list(at), "on": [o]})
+                break
+    return out
+
+
+# the gestures whose result is checked, not run: their bindings are enumerated on the figure (round-6 review F4)
+GESTURE_BINDINGS = {"mark": _mark_bindings, "point": _point_bindings}
 
 
 def palette_of(fam):

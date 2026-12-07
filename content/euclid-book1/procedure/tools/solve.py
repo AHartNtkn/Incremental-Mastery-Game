@@ -36,6 +36,8 @@ of four kinds, and each is on the trace:
 - Which of equivalent witnesses (which letter to give a point, which of two
   marked meetings to name first): a free pick, with no decision.
 """
+import copy
+import itertools
 import json
 import math
 import pathlib
@@ -130,7 +132,14 @@ def idle_steps(steps):
     `dead_produces` and the figure, since a point or line can be used by being on the figure."""
     out = []
     byid = {x["id"]: x for x in steps}
-    need, todo = set(), [steps[-1]["id"]] if steps else []
+
+    def prunable(x):
+        role = P.PRODUCTIONS.get(x["rule"], {}).get("role")
+        return (x["rule"] not in P.BASE and role in ("infer", "recognize") and not x["rule"].startswith("rec.")
+                and x.get("kind") not in ("suppose", "decision"))
+    # what the last step reads is used, and so is what every step kept for another reason reads (a decision,
+    # a construction, a gesture): only a conclusion nothing kept reads is idle
+    need, todo = set(), ([steps[-1]["id"]] if steps else []) + [x["id"] for x in steps if not prunable(x)]
     while todo:
         y = todo.pop()
         if y in need or y not in byid:
@@ -138,8 +147,7 @@ def idle_steps(steps):
         need.add(y)
         todo += [str(i).partition("#")[0][5:] for i in byid[y].get("inputs") or [] if str(i).startswith("step:")]
     for x in steps:
-        role = P.PRODUCTIONS.get(x["rule"], {}).get("role")
-        if x["id"] not in need and x["rule"] not in P.BASE and role in ("infer", "recognize") and not x["rule"].startswith("rec.") and x.get("kind") not in ("suppose", "decision"):
+        if x["id"] not in need and prunable(x):
             out.append(x["id"])
         if x.get("expansion"):
             out += [f"{x['id']}/{i}" for i in idle_steps(x["expansion"])]
@@ -556,10 +564,36 @@ def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
     Pn, Kn, Cn, Dn = (x.value["pt"] for x in (Pr, K, Cr, Dr))
     reads = [d for d in data if any({x, *o} <= set(d.value[1]) for x, o in
                                     ((Pn, (Cn, Dn)), (Kn, (Cn, Dn)), (Cn, (Pn, Kn)), (Dn, (Pn, Kn))))]
-    where = t.step("rec.meets", [Pr, K, Cr, Dr] + reads, "",
-                   decision=(P.meets_options(Pn, Kn, Cn, Dn),
-                             f"where the straight line {Pn}{Kn} meets the straight line {Cn}{Dn}: between {Pn} and {Kn}, beyond {Kn}, beyond {Pn} or at either, and between {Cn} and {Dn}, beyond either end or at either")).value
-    t.steps[-1]["reason"] = f"the straight line {Pn}{Kn} meets {Cn}{Dn} {where.split(', ')[0]}, {where.split(', ')[1]}"
+    at0, s0 = _line_meet(m[Pn], m[Kn], m[Cn], m[Dn])
+    k0 = _line_meet(m[Cn], m[Dn], m[Pn], m[Kn])[1]
+    if at0 is not None and not (-1e-9 < s0 < 1 + 1e-9) and not (-1e-9 < k0 < 1 + 1e-9):
+        # beyond both straight lines the figure does not show the meeting (note 157 R1), unless two other
+        # drawn points of one line hold it between them: then it is read on those
+        where = f"{P._place_on(at0, m[Pn], m[Kn], Pn, Kn)}, {P._place_on(at0, m[Cn], m[Dn], Cn, Dn)}"
+        held = None
+        for (X, Y), other in (((Cn, Dn), (Pn, Kn)), ((Pn, Kn), (Cn, Dn))):
+            on_ = [Z for Z in sorted(t.points) if Z in (X, Y) or (P.collinear(m[X], m[Y], m[Z]) and _known_line(t, (X, Y, Z)))]
+            for U, V in itertools.combinations(on_, 2):
+                if P.between(m[U], at0, m[V]):
+                    held = (other, (U, V))
+                    break
+            if held:
+                break
+        if held is None:
+            # nor do any: Postulate 5 concludes it (note 157 R2)
+            post5_meets(t, Pr, K, Cr, Dr, at0)
+        else:
+            (A1, A2), (B1, B2) = held
+            R_ = t.points
+            got = t.step("rec.meets", [R_[A1], R_[A2], R_[B1], R_[B2]], "",
+                         decision=(P.meets_options(A1, A2, B1, B2),
+                                   f"where the straight line {A1}{A2} meets the straight line {B1}{B2}: between {A1} and {A2}, beyond {A2}, beyond {A1} or at either, and between {B1} and {B2}, beyond either end or at either")).value
+            t.steps[-1]["reason"] = f"the straight line {A1}{A2} meets {B1}{B2} {got}"
+    else:
+        where = t.step("rec.meets", [Pr, K, Cr, Dr] + reads, "",
+                       decision=(P.meets_options(Pn, Kn, Cn, Dn),
+                                 f"where the straight line {Pn}{Kn} meets the straight line {Cn}{Dn}: between {Pn} and {Kn}, beyond {Kn}, beyond {Pn} or at either, and between {Cn} and {Dn}, beyond either end or at either")).value
+        t.steps[-1]["reason"] = f"the straight line {Pn}{Kn} meets {Cn}{Dn} {where.split(', ')[0]}, {where.split(', ')[1]}"
     forward = not where.startswith(f"beyond {Pn}")
     old = next((x[3:] for x in where.split(", ") if x.startswith("at ")), None)
     at = m[old] if old is not None else _line_meet(m[Pn], m[Kn], m[Cn], m[Dn])[0]
@@ -589,6 +623,167 @@ def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
     ends = [k for o in (o1, o2) for k in (o.value.get("seg") or o.value.get("ray") or [])]
     extra = [t.points[k] for k in dict.fromkeys(ends) if k not in (Pn, Kn, Cn, Dn)]
     return t.step("g.mark", [o1, o2, Pr, K, Cr, Dr] + extra, f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
+
+
+def _par_refs(t):
+    """Every parallel the trace holds, with the reference that states it."""
+    out = []
+    for k, v in t.givens.items():
+        for f in P.facts_of(v) if (P.is_fact(v) or isinstance(v, (list, dict))) else []:
+            if P.is_fact(f) and f[0] == "par":
+                out.append(t.g(k) if P.is_fact(v) else pick(t.g(k), f))
+    for st in t.steps:
+        r = st["result"]
+        for f in P.facts_of(r) if (P.is_fact(r) or isinstance(r, (list, dict))) else []:
+            if P.is_fact(f) and f[0] == "par":
+                ref = Ref(f"step:{st['id']}", r)
+                out.append(ref if P.is_fact(r) else pick(ref, f))
+    return out
+
+
+def _known_line(t, names_):
+    """Whether the trace holds the named points on one straight line."""
+    return len(set(names_)) < 3 or any(set(names_) <= set(L) for L in t.lines)
+
+
+def post5_meets(t, Pr, K, Cr, Dr, at):
+    """The straight lines PK and CD meet beyond both (at the place `at`), which only Postulate 5 shows. One of
+    them, L1, is held parallel to a straight line L0 that the other, L2, meets at a drawn point F. A straight
+    line from a point E of L1 to F falls on the parallels: the interior angles on the side of the meeting are
+    two right angles (I.29); the angle at F between EF and L2 is part of the one between EF and L0 (axiom 5),
+    so the interior angles EF makes with L1 and L2 on that side are less than two right angles, and L1 and L2
+    meet there (Postulate 5). Euclid's own use of it (I.44). Where no drawn point of a line lies on the side
+    of the meeting, the line is drawn on that side and a point taken on it."""
+    m = t.coords
+    Pn, Kn, Cn, Dn = (x.value["pt"] for x in (Pr, K, Cr, Dr))
+
+    def on(line, X):
+        a, b = line
+        return X in line or (P.collinear(m[a], m[b], m[X]) and _known_line(t, (a, b, X)))
+
+    def take(X, Y, frm, towards):
+        """A point of the straight line XY, taken from `frm` a little way towards the place `towards`."""
+        d = P.dist(m[frm], towards)
+        k = min(t.scale, d / 2)
+        place = (m[frm][0] + k * (towards[0] - m[frm][0]) / d, m[frm][1] + k * (towards[1] - m[frm][1]) / d)
+        name = [c for c in "ZYXWVUTSRQ" if c not in t.points and c not in m][0]
+        obj = line_through(t, t.points[X], t.points[Y], place)
+        ends = obj.value.get("seg") or obj.value.get("ray")
+        t.step("g.point", [obj] + [t.points[c] for c in ends], f"take a point {name} on {X}{Y}", result=pt(name, *place))
+        return name
+
+    def attempt(create):
+        for par in _par_refs(t):
+            for L1, L2 in (((Pn, Kn), (Cn, Dn)), ((Cn, Dn), (Pn, Kn))):
+                for i in (0, 1):
+                    S1, S0 = par.value[1 + i], par.value[2 - i]
+                    if not all(P.collinear(m[L1[0]], m[L1[1]], m[c]) for c in S1):
+                        continue
+                    pts = sorted(t.points)
+                    on0 = [X for X in pts if on(tuple(S0), X)]
+                    on2 = [X for X in pts if on(L2, X)]
+                    for F in [X for X in on0 if X in on2]:
+                        for E in [X for X in pts if on(L1, X)]:
+                            saved = _snapshot(t) if create else None
+                            try:
+                                if _post5_try(t, par, S1, S0, L1, L2, E, F, at, on, take if create else None):
+                                    return True
+                            except (AssertionError, ValueError, IndexError):
+                                pass
+                            if saved is not None:
+                                _restore(t, saved)
+        return False
+
+    if attempt(False) or attempt(True):
+        return
+    raise ValueError(f"{Pn}{Kn} and {Cn}{Dn} meet beyond both, and no parallel the trace holds shows it by Postulate 5")
+
+
+def _post5_try(t, par, S1, S0, L1, L2, E, F, at, on, take):
+    """`post5_meets` with the transversal EF: its points on the side of the meeting are drawn points, or,
+    with `take`, points taken where none is drawn. True when its steps went through."""
+    m = t.coords
+    if P.collinear(m[E], m[F], at):
+        return False
+
+    def side(X):
+        return not P.collinear(m[E], m[F], m[X]) and P.same_side(m[X], at, m[E], m[F])
+    pts = sorted(t.points)
+    Bs = [X for X in pts if on(L1, X) and X != E and side(X)]
+    Ds = [X for X in pts if on(tuple(S0), X) and X != F and side(X)]
+    Gs = [X for X in pts if on(L2, X) and X != F and side(X) and P.on_ray(m[X], m[F], at)]
+    if take is None:
+        if not (Bs and Ds and Gs):
+            return False
+        return any(_post5_steps(t, par, S1, S0, [X for X in pts if on(L1, X)], [X for X in pts if on(tuple(S0), X)],
+                                E, F, B, D, G) for B, D, G in itertools.product(Bs, Ds, Gs))
+    if Bs and Ds and Gs:
+        return False                      # the drawn points were tried without taking any
+    B = Bs[0] if Bs else take(L1[0], L1[1], E, at)
+    G = Gs[0] if Gs else take(L2[0], L2[1], F, at)
+    if not Ds:
+        # along L0 from F, the direction on the side of the meeting
+        a0, b0 = m[S0[0]], m[S0[1]]
+        d = P.sub(b0, a0)
+        step = (m[F][0] + d[0], m[F][1] + d[1])
+        if not P.same_side(step, at, m[E], m[F]):
+            step = (m[F][0] - d[0], m[F][1] - d[1])
+        D = take(S0[0], S0[1], F, step)
+    else:
+        D = Ds[0]
+    pts = sorted(t.points)
+    return _post5_steps(t, par, S1, S0, [X for X in pts if on(L1, X)], [X for X in pts if on(tuple(S0), X)], E, F, B, D, G)
+
+
+def _snapshot(t):
+    return copy.deepcopy({k: v for k, v in t.__dict__.items() if k != "givens"}), copy.deepcopy(t.givens)
+
+
+def _restore(t, saved):
+    """Put the trace back as `_snapshot` saw it, in place, since callers hold its dicts and lists."""
+    state, givens = saved
+    for k, v in state.items():
+        cur = t.__dict__.get(k)
+        if isinstance(cur, dict) and isinstance(v, dict):
+            cur.clear()
+            cur.update(v)
+        elif isinstance(cur, list) and isinstance(v, list):
+            cur[:] = v
+        else:
+            t.__dict__[k] = v
+    for k in [k for k in t.__dict__ if k not in state and k != "givens"]:
+        del t.__dict__[k]
+    t.givens.clear()
+    t.givens.update(givens)
+
+
+def _post5_steps(t, par, S1, S0, on1, on0, E, F, B, D, G):
+    """The steps of `post5_meets` on one choice of its points, or nothing (and the trace as it was) where one
+    of them reads the figure within the margin."""
+    saved = _snapshot(t)
+    R_ = t.points
+    A = next((X for X in on1 if X not in (B,)), E)
+    C = next((X for X in on0 if X not in (D,)), F)
+    try:
+        # the straight lines the angles stand on are drawn (§7.16 rule 1), as in I.44
+        for x, y in ((E, F), (E, B), (F, D), (F, G)):
+            if not t.drawn(x, y):
+                t.step("g.join", [R_[x], R_[y]], f"join {x}{y}")
+        e1 = t.step("I.29.int", [par, R_[A], R_[B], R_[C], R_[D], R_[E], R_[F]],
+                    f"{E}{F} falls on the parallels {S1}, {S0}: the interior angles {B}{E}{F}, {E}{F}{D} on one side together equal two right angles")
+        w = t.step("ax.whole_part_ang", [R_[E], R_[F], R_[D], R_[G]],
+                   f"{G} is inside the angle {E}{F}{D}: the angle {E}{F}{D} is greater than the angle {E}{F}{G}")
+        s_ = t.step("ax.add_unequal", [w, e1], f"add the angle {B}{E}{F} to each")
+        c_ = t.step("ax.cancel", [s_], f"take the angle {E}{F}{D} from both: the angles {B}{E}{F}, {E}{F}{G} together are less than two right angles")
+        where = P.PRODUCTIONS["post.5"]["run"]([c_.value, R_[B].value, R_[G].value, R_[E].value, R_[F].value])
+        t.step("post.5", [c_, R_[B], R_[G], R_[E], R_[F]],
+               f"{E}{F} falls on {E}{B} and {F}{G} making the interior angles on the side of {B} and {G} less than two right angles: produced, they meet on that side, {where}",
+               decision=(P.meets_options(E, B, F, G),
+                         f"where the straight lines {E}{B} and {F}{G}, which Postulate 5 says meet on the side of {B} and {G}, meet: between {E} and {B}, at {B} or beyond it, and between {F} and {G}, at {G} or beyond it"))
+        return True
+    except (AssertionError, ValueError):
+        _restore(t, saved)
+        return False
 
 
 def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None, free=None, then=()):
