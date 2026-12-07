@@ -177,10 +177,18 @@ closure opens suppositions (§3). That is the remaining build for Book I.
   the step library and can run `routes.separation` on its own pool; until its bound includes those routes, a
   skill with a `partial` route is certified here on the posing's account and the posing does not yet hold it.
 - **A where-step's other instances.** A where-step's or a pick's gate has only its own problem as an
-  instance, though its operation's other stored occurrences are instances of the same choice: their givens
-  are named by each trace (`s3`, `s17`), so a route on one cannot be replayed on another without a
-  correspondence between their places. Until one is built (the operation's inputs by position are the
-  natural one), such a gate's route is judged on its own problem alone (§3 item 1).
+  instance, though its operation's other stored occurrences are instances of the same choice, each posed as
+  its own page (the work before the step, as `where_step` builds the anchor). A route is a strategy over the
+  places a player sees, so replaying it on another page needs the same place there. The operation's chosen
+  inputs by position are not that correspondence: which values are the chosen inputs is what the step
+  teaches, so a route mapped through them is handed the skill. What is: a given of the sampled problem, under
+  its name, on a page of a problem of the same family (the same givens, shown the same way); for a place an
+  earlier step made (`s17`), the same step of the same method, which the traces do not identify across
+  problems (their step ids are per trace). The problem: define, from what the interface shows, when two places
+  on two pages are the same place, so that a route replays wherever its places exist; until then such a gate's
+  route is judged on its own page alone (§3 item 1). A partial build (sampled givens only, same family) would
+  replay only routes that read no earlier step's result, which few of grade 4's 20 do.
+
 - **Where the closure is infinite.** Arithmetic and constructions make the closure infinite, so a search that
   stops proves nothing (grade 4's 17; nearly all of Book I's). Whether a carrier is in the closure of
   arbitrary computable productions is undecidable in general (it contains the halting problem), so no
