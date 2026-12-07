@@ -111,7 +111,7 @@ Next free number: **152**.
 | [120](120-planner-discount-horizon-rollouts.md) | Claude's research | Open: ask for the outside researchers (δ below B_lesson, which scores 169 of grade 4's 172 days; H and K by the loss they allow) | DELTA, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS (game/constants.inputs.json); game/src/core/value.ts, planner.ts |
 | [143](143-mastery-in-other-systems.md) | Reference | Survey done: no system ends a skill at a long memory horizon; our constraints favour mastered = lesson passed and kept (end-harvest state: every unit at S₀) | What "mastered" means for the end harvest (I9) and the stability cap's role (K5) |
 | [146](146-first-review-after-a-lesson.md) | Claude's research | In progress | the memory a passed lesson leaves: FSRS first rating, same-day practice, first review |
-| [150](150-planner-certificates-on-fsrs6-ask.md) | Open ask | Open | the certified bounds of the planner's high-budget, rotation and single-unit rules under FSRS-6 |
+| [150](150-planner-certificates-on-fsrs6-ask.md) | Answered ([archive](archive/150-planner-certificates-on-fsrs6-answer.md)) | Negative on the model as asked: no finite certificate, rotation gain 0. Our model lacked FSRS-6's stability floor (added) and its day lattice counts consecutive days as age 0 (to be corrected); then restated | the certified bounds of the planner's high-budget, rotation and single-unit rules under FSRS-6 |
 
 ## Economy (governs `game/src/core/economy.ts`)
 

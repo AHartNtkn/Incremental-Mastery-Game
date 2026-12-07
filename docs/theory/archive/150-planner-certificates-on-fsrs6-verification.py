@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Outward-rounded certificates for the exact model in note 150.
 
-Run: python3 verify_fsrs6.py
+Run: python3 150-planner-certificates-on-fsrs6-verification.py
 Python 3.10+; standard library only. No binary floating-point arithmetic.
 
 Decimal +,-,*,/ use separate downward/upward contexts. Decimal exp and ln

@@ -6,6 +6,9 @@
 /** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: sim/mastery_sim.py. */
 export const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
 
+/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists). Source: sim/mastery_sim.py. */
+export const STABILITY_MIN = 0.001;
+
 /** sourced: FSRS-6 forgetting curve exponent, -w20. Source: sim/mastery_sim.py. */
 export const DECAY = -0.1542;
 

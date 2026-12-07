@@ -92,8 +92,12 @@ W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.166
 DECAY = -0.1542
 FACT = 0.9 ** (1 / DECAY) - 1
 DIFF = 5.0
-S0 = W[2]          # initial stability after a passed lesson (FSRS 'Good')
 S_MAX = 3650.0     # stability cap (docs/theory/09: cap growth)
+STABILITY_MIN = 0.001  # FSRS-6's floor: every stability is clamped to at least this (fsrs 6.3.4 STABILITY_MIN)
+# a new skill's lesson (note 146): first rating Again (w0), then two same-day reviews at Good
+S0 = W[0]
+for _ in range(2):
+    S0 = S0 * max(1.0, math.exp(W[17] * W[18]) * S0 ** (-W[19]))
 RHO = 0.9          # lesson success ceiling
 B = 20.0           # minutes per day
 
@@ -108,8 +112,8 @@ def s_success(s, r):
 
 
 def s_lapse(s, r):
-    return np.minimum(s / math.exp(W[17] * W[18]), W[11] * DIFF ** (-W[12]) * ((s + 1) ** W[13] - 1)
-                      * np.exp(W[14] * (1 - r)))
+    return np.maximum(STABILITY_MIN, np.minimum(s / math.exp(W[17] * W[18]), W[11] * DIFF ** (-W[12]) * ((s + 1) ** W[13] - 1)
+                      * np.exp(W[14] * (1 - r))))
 
 
 def review_cost(i):
@@ -227,7 +231,7 @@ def apply_day(st, actions, rng, L=DEFAULT, obs=None):
             s_new = s_success(st.s[u], r[u])
             st.s[u] = min(S_MAX, st.s[u] + L.gain * (s_new - st.s[u]))
         else:
-            st.s[u] = min(st.s[u], s_lapse(st.s[u], r[u]) * L.lapse)
+            st.s[u] = max(STABILITY_MIN, min(st.s[u], s_lapse(st.s[u], r[u]) * L.lapse))
         st.mastered[u] = ok
         st.last[u] = t + 1
     st.t = t + 1

@@ -8,6 +8,12 @@
    "read": "W"
   },
   {
+   "name": "STABILITY_MIN",
+   "source": "sim/mastery_sim.py",
+   "why": "FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists).",
+   "read": "STABILITY_MIN"
+  },
+  {
    "name": "DECAY",
    "source": "sim/mastery_sim.py",
    "why": "FSRS-6 forgetting curve exponent, -w20.",

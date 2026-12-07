@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
-import { recall, S0, S_MAX, sLapse, sSuccess, TARGET, W } from "./memory";
+import { recall, S0, S_MAX, sLapse, STABILITY_MIN, sSuccess, TARGET, W } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
 import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, remediation, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, unstarted, nowMs, pendingReviews, studyMore, type GameState } from "./game";
@@ -45,10 +45,10 @@ describe("planner", () => {
     expect(planDay(model, st, 0, 1).actions).toEqual([]);
   });
 
-  it("keeps a tiny positive stability positive on a lapse, at FSRS-6's short-term cap", () => {
-    expect(sLapse(1e-20, recall(1e-20, 1))).toBeCloseTo(1e-20 / Math.exp(W[17] * W[18]), 30);
-    expect(recall(Number.MIN_VALUE, 1)).toBeGreaterThan(0);
-    expect(sLapse(1e-300, recall(1e-300, 1))).toBeGreaterThan(0);
+  it("caps a lapse at S / e^(w17 w18) and never lets it fall below FSRS-6's floor", () => {
+    expect(sLapse(1, recall(1, 1))).toBeLessThanOrEqual(1 / Math.exp(W[17] * W[18]));
+    expect(sLapse(STABILITY_MIN, recall(STABILITY_MIN, 30))).toBe(STABILITY_MIN);
+    expect(sLapse(1.01 * STABILITY_MIN, recall(1.01 * STABILITY_MIN, 30))).toBe(STABILITY_MIN);
   });
 
   it("records the multi-node and single-unit guarantees in the saved day event", () => {

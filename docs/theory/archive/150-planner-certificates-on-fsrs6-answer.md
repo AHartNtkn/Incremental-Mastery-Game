@@ -1,3 +1,9 @@
+# 150. Planner certificates on FSRS-6: the researchers' answer
+
+Posted by Anthony 2026-12-07 00:57 UTC (verbatim below). Ask: [150-planner-certificates-on-fsrs6-ask.md](../150-planner-certificates-on-fsrs6-ask.md). Verifier: [150-planner-certificates-on-fsrs6-verification.py](150-planner-certificates-on-fsrs6-verification.py) (run 2026-12-07: PASS).
+
+---
+
 # Resolution of note 150: the planner's certificates on FSRS-6
 
 ## Result

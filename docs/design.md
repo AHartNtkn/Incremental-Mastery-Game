@@ -925,10 +925,20 @@ computed from it)
   ask 126 replaces it, so the stage is not reworked to run faster.
 - Note 49's and note 48's certificates (regime H's bounds, the rotation
   bound, the one-skill rule) were proved on FSRS-4.5 and fail on FSRS-6's
-  lapse rule; they are re-asked in [ask 150](theory/150-planner-certificates-on-fsrs6-ask.md).
-  Until it returns, regime H is scored with the discounted value, the
-  rotation reports the trivial gain bound n, and a one-skill course is
-  planned like any course.
+  lapse rule. [Ask 150](theory/150-planner-certificates-on-fsrs6-ask.md)'s
+  answer ([archive](theory/archive/150-planner-certificates-on-fsrs6-answer.md),
+  verified) proves that on the model as asked no such certificate exists:
+  every lapse multiplies stability by at most e^(−w17·w18), nothing held it
+  above zero, and a review the day after practice is at age 0 on the day
+  lattice, so it cannot raise stability; a run of failures then has positive
+  probability of never being repaired, and a fixed rotation's long-run gain
+  is 0. Two of those premises were our model's errors, not FSRS-6's: the
+  published FSRS-6 clamps every stability to at least 0.001 days
+  (`STABILITY_MIN`, now in the model), and the lattice counts practice on
+  consecutive days as zero days apart. The lattice is to be corrected, then
+  ask 150 restated on the corrected model. Until then, regime H is scored
+  with the discounted value, the rotation reports the trivial gain bound n,
+  and a one-skill course is planned like any course.
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review

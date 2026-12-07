@@ -5,8 +5,8 @@
 // The model's constants are written by the game-constants stage (constants.generated.ts):
 // W, DECAY, DIFF, S_MAX and RHO are sourced; FACT and TARGET (R(S, S) = 0.9, so a unit's interval equals
 // its stability) follow from DECAY, and S0, the stability a new skill's passed lesson leaves (note 146), from W.
-import { DECAY, DIFF, FACT, RHO, S0, S0_EASY, S0_GOOD, S0_HARD, S_MAX, TARGET, W } from "./constants.generated";
-export { DECAY, DIFF, FACT, RHO, S0, S_MAX, TARGET, W };
+import { DECAY, DIFF, FACT, RHO, S0, S0_EASY, S0_GOOD, S0_HARD, S_MAX, STABILITY_MIN, TARGET, W } from "./constants.generated";
+export { DECAY, DIFF, FACT, RHO, S0, S_MAX, STABILITY_MIN, TARGET, W };
 
 /** The grade of an observed success, from its time against the item's par (src/core/pace.ts; decision
  *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS's Hard, Good and Easy. */
@@ -31,8 +31,8 @@ export function sLapse(s: number, r: number): number {
   // precision. Multiply S last so an intermediate cannot round it to zero.
   const lapse = s < Number.EPSILON ? s * (W[13] * scale)
     : Math.expm1(W[13] * Math.log1p(s)) * scale;
-  // FSRS-6 also caps a lapse at S / e^(w17 w18).
-  return Math.min(s / Math.exp(W[17] * W[18]), lapse);
+  // FSRS-6 also caps a lapse at S / e^(w17 w18), and clamps every stability to at least STABILITY_MIN.
+  return Math.max(STABILITY_MIN, Math.min(s / Math.exp(W[17] * W[18]), lapse));
 }
 
 /** FSRS-6's same-day review (note 146): S e^(w17 (G - 3 + w18)) S^(-w19), never lowered by a success.
