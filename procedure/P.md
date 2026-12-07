@@ -1442,10 +1442,14 @@ rules that close them:
     whatever problem is posed) that passes more of the skill's instances
     than the guess bound allows: for a step posed alone, its own problem
     and its production's other stored applications, the route replayed on
-    each; where a gate has no other instance, its own problem. A move (a
-    copy, the givens written as the answer) is a step like any other, and
-    a where-step is searched like any other unit
-    (note 158 §3). A shortcut found is reported in the subject's
+    each; where a gate has no other instance, its own problem. A route
+    whose every step is a move (its result is one of its inputs, or its
+    inputs written as a list) and that passes every instance, on at least
+    one whose givens differ from the gate's, is the worked example's moves
+    repeated on new values, which is exactly what the skill is (the locked
+    "It must take the skill to pass"), so it is not a shortcut; a move in
+    any other route is a step like any other, and a where-step is searched
+    like any other unit (note 158 §3). A shortcut found is reported in the subject's
     `procedure/routes.json`.
 14. **A statement is one production per separable case** (2026-12-07,
     from the locked "a skill is anything a learner can get wrong on its

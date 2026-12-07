@@ -139,6 +139,10 @@
      "result": 8
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 6,
    "made_by": [
     "card.largest_left"
@@ -167,6 +171,10 @@
      ],
      "result": 4
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 8,
    "made_by": [
@@ -205,6 +213,10 @@
      ],
      "result": 4
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 33,
    "made_by": [
@@ -274,6 +286,10 @@
      "result": 3
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 63,
    "made_by": [
     "pv.bring_down"
@@ -317,6 +333,10 @@
      "result": 1
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 863,
    "made_by": [
     "pv.tens_count"
@@ -336,6 +356,10 @@
      ],
      "result": 10
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 55,
    "made_by": [
@@ -448,6 +472,10 @@
      "result": 10
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 10,
    "made_by": [
     "dec.in_units"
@@ -521,6 +549,10 @@
      ]
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 106,
    "made_by": [
     "pv.split"
@@ -575,6 +607,10 @@
      ],
      "result": 4
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 81,
    "made_by": [
@@ -702,6 +738,10 @@
      "result": "<"
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 59,
    "made_by": [
     "frac.cmp_like"
@@ -735,6 +775,10 @@
      ]
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 27,
    "made_by": [
     "frac.of_parts"
@@ -758,6 +802,10 @@
       8
      ]
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 25,
    "made_by": [
@@ -796,6 +844,10 @@
      ]
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 6,
    "made_by": [
     "geo.rect_sides"
@@ -823,6 +875,10 @@
       36
      ]
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 281,
    "made_by": [
@@ -853,6 +909,10 @@
      ],
      "result": ">"
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 61,
    "made_by": [
@@ -892,6 +952,10 @@
      ],
      "result": true
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 2,
    "made_by": [
@@ -1002,6 +1066,10 @@
      ],
      "result": 3600
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 5566,
    "made_by": [
@@ -1203,6 +1271,10 @@
      "result": 7
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 54,
    "made_by": [
     "copy"
@@ -1235,6 +1307,10 @@
      ],
      "result": 9
     }
+   ],
+   "passes": [
+    1,
+    1
    ],
    "moves": 41,
    "made_by": [
@@ -1319,6 +1395,10 @@
      ]
     }
    ],
+   "passes": [
+    1,
+    1
+   ],
    "moves": 9,
    "made_by": [
     "frac.whole_as"
@@ -1395,6 +1475,10 @@
      "result": 9
     }
    ],
+   "passes": [
+    2,
+    3
+   ],
    "moves": 1,
    "made_by": [
     "card.largest_left"
@@ -1423,6 +1507,10 @@
      ],
      "result": 3
     }
+   ],
+   "passes": [
+    2,
+    2
    ],
    "moves": 5,
    "made_by": [
@@ -1543,6 +1631,10 @@
      "result": 10
     }
    ],
+   "passes": [
+    2,
+    2
+   ],
    "moves": 3,
    "made_by": [
     "dec.in_units"
@@ -1628,6 +1720,22 @@
    "route": [
     {
      "id": "r1",
+     "rule": "sub.self",
+     "inputs": [
+      "given:in1",
+      "given:in1"
+     ],
+     "result": 0
+    }
+   ],
+   "passes": [
+    6,
+    6
+   ],
+   "moves": 152,
+   "repeated": [
+    {
+     "id": "r1",
      "rule": "copy",
      "inputs": [
       "given:in0"
@@ -1635,7 +1743,6 @@
      "result": 0
     }
    ],
-   "moves": 1,
    "made_by": [
     "div.zero"
    ],
@@ -1734,8 +1841,9 @@
   {
    "node": "frac.cmp_like",
    "item": "anchor-frac.cmp_like",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 4,
+   "repeated": [
     {
      "id": "r1",
      "rule": "ans.state",
@@ -1745,11 +1853,9 @@
      "result": "="
     }
    ],
-   "moves": 1,
    "made_by": [
     "frac.cmp_like"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "frac.decide_same",
@@ -1772,8 +1878,9 @@
   {
    "node": "frac.of_parts",
    "item": "anchor-frac.of_parts",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 6,
+   "repeated": [
     {
      "id": "r1",
      "rule": "ans.state",
@@ -1787,17 +1894,16 @@
      ]
     }
    ],
-   "moves": 6,
    "made_by": [
     "frac.of_parts"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "frac.whole_as",
    "item": "anchor-frac.whole_as",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 2,
+   "repeated": [
     {
      "id": "r1",
      "rule": "ans.state",
@@ -1811,11 +1917,9 @@
      ]
     }
    ],
-   "moves": 2,
    "made_by": [
     "frac.whole_as"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "geo.name_figure",
@@ -1838,8 +1942,9 @@
   {
    "node": "geo.rect_sides_from",
    "item": "anchor-geo.rect_sides_from",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 18,
+   "repeated": [
     {
      "id": "r1",
      "rule": "ans.state",
@@ -1857,11 +1962,9 @@
      ]
     }
    ],
-   "moves": 13,
    "made_by": [
     "geo.rect_sides_from"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "geo.side_count",
@@ -1929,8 +2032,9 @@
   {
    "node": "mul.one",
    "item": "anchor-mul.one",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 4,
+   "repeated": [
     {
      "id": "r1",
      "rule": "copy",
@@ -1940,11 +2044,9 @@
      "result": 5
     }
    ],
-   "moves": 1,
    "made_by": [
     "mul.one"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "mul.square_fact",
@@ -2014,6 +2116,10 @@
      "result": 0
     }
    ],
+   "passes": [
+    2,
+    2
+   ],
    "moves": 1,
    "made_by": [
     "pv.all_zero"
@@ -2023,8 +2129,9 @@
   {
    "node": "pv.bring_down",
    "item": "anchor-pv.bring_down",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 4,
+   "repeated": [
     {
      "id": "r1",
      "rule": "copy",
@@ -2034,11 +2141,9 @@
      "result": 10
     }
    ],
-   "moves": 1,
    "made_by": [
     "pv.bring_down"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "pv.combine",
@@ -2101,6 +2206,10 @@
      "result": 7
     }
    ],
+   "passes": [
+    3,
+    3
+   ],
    "moves": 5916,
    "made_by": [
     "pv.div10"
@@ -2140,6 +2249,10 @@
      ],
      "result": 0
     }
+   ],
+   "passes": [
+    12,
+    12
    ],
    "moves": 16,
    "made_by": [
@@ -2207,6 +2320,10 @@
      ],
      "result": 4
     }
+   ],
+   "passes": [
+    13,
+    13
    ],
    "moves": 8,
    "made_by": [

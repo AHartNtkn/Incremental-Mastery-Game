@@ -54,14 +54,28 @@ class Search(unittest.TestCase):
         self.assertEqual(r["route"][-1]["result"], 7)
         self.assertFalse(routes.stored(r["route"], problem({"a": 3, "b": 4}, ADD)))
 
-    def test_copying_an_input_that_is_always_the_answer_is_a_shortcut(self):
-        # n + 0: copying n passes every instance without `add`; a move is a step like any other (note 158 §3)
+    def _zero(self, others):
         q = problem({"a": 7, "b": 0}, ADD)
         P2 = types.SimpleNamespace(**{**vars(P), "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
-        r = routes.separation(routes.Library(P2, BANK), P2, None, q, {"id": "F", "checker": "sum"},
-                              {"copy", "ans", "add"}, {"add"}, others=[{"a": k, "b": 0} for k in range(1, 12)])
+        return routes.separation(routes.Library(P2, BANK), P2, None, q, {"id": "F", "checker": "sum"},
+                                 {"copy", "ans", "add"}, {"add"}, others=others)
+
+    def test_moves_that_pass_every_instance_are_the_skill_repeated(self):
+        # n + 0: copying n passes every instance; repeating that move on new values is exactly what the skill is
+        # (P, "It must take the skill to pass"; note 158 §3), so it does not count
+        r = self._zero([{"a": k, "b": 0} for k in range(1, 12)])
+        self.assertEqual(r["status"], "separated")
+        self.assertEqual(r["repeated"][0]["rule"], "copy")
+
+    def test_moves_on_no_new_values_are_not_the_skill_repeated(self):
+        # every instance is the gate's own problem: nothing shows the moves on new values
+        self.assertEqual(self._zero([{"a": 7, "b": 0}] * 3)["status"], "shortcut")
+
+    def test_moves_that_pass_some_instances_are_a_shortcut(self):
+        # copying a is right where b is 0 (half the instances): a wrong method past the guess bound
+        r = self._zero([{"a": k, "b": k % 2} for k in range(1, 12)])
         self.assertEqual(r["status"], "shortcut")
-        self.assertEqual(r["route"][0]["rule"], "copy")
+        self.assertNotIn("repeated", r)
 
     def test_copying_a_value_that_is_right_by_chance_is_not(self):
         # 7 + 0 copied from a: on instances whose b is not 0 the copy fails; at 1 in 12 it is within the guess bound

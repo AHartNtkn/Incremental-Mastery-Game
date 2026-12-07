@@ -97,10 +97,19 @@ MAX_GUESS = 1/10, whatever they do, note 136 §2) settle when one counts:
    the anchor's numbers only is a coincidence and counts once among them. Where a gate has no other instance
    (a where-step's or a pick's anchor, a sampled family), its own problem is the only evidence, and a route
    that passes it is a shortcut of the gate as posed.
-2. **A move is a step like any other.** Copying a given, writing the givens as the answer, or reading a part
-   of a value computes nothing, but it is a strategy, and copying the input passes every instance of `× 1`.
-   Note 136's skill-free strategies (recall, an answer sheet, random play) do not include it, so gate G14
-   does not bound it either; it is bounded here.
+2. **A move is a step like any other, except where the moves are the skill.** A move computes nothing: its
+   result is one of its inputs, or its inputs (some or all, repeated or in any order) written as a list; reading
+   a cell of a value reads a carrier and is not a step. Note 136's skill-free strategies (recall, an answer
+   sheet, random play) do not include copying, so gate G14 does not bound it either; it is bounded here. The
+   locked "It must take the skill to pass" makes one exception: the worked example's moves may pass "unless
+   repeating those moves on new values is exactly what the skill is". A route is that case when every step of
+   it is a move and, replayed, it passes every instance (the gate's own problem and its production's other
+   stored applications, at least one of whose givens differ from the gate's). Then on the skill's whole
+   evidence (P §7.2) the moves give what the skill gives, so they are the skill, not a way around it: n × 1
+   written as n, a whole written as n/n. The route does not count, the search goes on, and `routes.json`
+   records it as `repeated`. Copying that passes only some instances (above the bound) is a wrong method that
+   is right on some problems, a shortcut the problem's choice fixes; a route that passes every instance with a
+   step that computes is not the moves repeated, and stays a shortcut (below).
 3. **An answer every instance shares is no exemption.** If every instance's answer is one value, a route (or
    an answer sheet, note 136 §3) that writes it passes all of them.
 4. **An act is typed as the subject types it** (P §7.9 rule 3, grade 4's `canonical`): a "largest that fits"
@@ -109,10 +118,14 @@ MAX_GUESS = 1/10, whatever they do, note 136 §2) settle when one counts:
    gives on the inputs chosen (`where_ok`), so a route that reaches that value without the operation passes
    it, and the gate does not show the choice (§1).
 
-Where a skill's content is exactly a move (n × 1 is n, a whole as n/n), every route of it is moves and the
-locked text allows its problems to be passed by them ("unless repeating those moves on new values is exactly
-what the skill is"); the search cannot tell that case from a bypass, so such a gate stays provisional and is
-listed, and its certificate is the problem side's posing, which mixes it with problems those moves fail (§5).
+A shortcut that passes every instance of the skill cannot be fixed by choosing among them or by posing
+another like them: no problem of the skill fails it, so the gate as built shows nothing about the unit
+("A problem that can be passed without the skill doesn't count as evidence", locked). It is a finding for the
+split, not for the posing: either the unit's step is done on its whole evidence by held skills with nothing
+beyond them (a combination that needs nothing new is not a skill, the project lead's ruling of 12-07 00:18,
+note 147), or the step's stored inputs show more than its problems show (a picture given as its counts). The
+gate stays provisional until the split or the inputs change. There is no "mixing" certificate: a gate is
+certified by its own search, and the problem side's mixing of skills in practice certifies nothing here.
 
 **Choosing the problem.** The anchor chooser (grade 4's `tools/split_anchor.py`) takes, among the stored
 applications of a step in its existing order, the first whose anchor the search finds no shortcut for, under
@@ -130,16 +143,21 @@ nothing (grade 4's `teacher.partner`). The 12 unsearched recognitions now declar
 
 Now (§3 as above), with the anchor chooser searching every skill's stored occurrences (§3, "Choosing the
 problem") and grade 4's pictures drawn (a shape, a protractor reading and two rays are dicts of what is drawn,
-so their counts are not on the page as numbers; they were lists, whose counts the search read as cells): 165
-separated, 34 shortcuts, 24 stopped, so 165 of 223 nodes are certified. No stored occurrence avoids the 34. In
-25 the answer is a given, a part of one, or the givens rearranged (`mul.one`, `pv.bring_down`, `div.zero`,
-`pv.all_zero`, `frac.whole_as`, `geo.rect_sides_from`, `frac.of_parts`, `frac.cmp_like`, `dec.in_units`,
-`card.largest_left`, `card.smallest_left`; 14 where-steps whose operation copies the value chosen). In four
-(`pv.ones`, `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`) it is a digit of a number written in
-the chart. Five where-steps (`aux:divide:part,used`, `aux:frac.cmp_like`, `aux:insert_all:placed[i - 1],x`,
-`aux:logic.and_not`, `aux:partial_products:p,u`) show in every occurrence's earlier work values a held step
-turns into the answer. Each is listed in `content/grade4/procedure/routes.json`; where the moves are the skill,
-the posing settles them (§3).
+so their counts are not on the page as numbers; they were lists, whose counts the search read as cells): 171
+separated, 28 shortcuts, 24 stopped, so 171 of 223 nodes are certified. Seven gates are passed by the skill's
+own moves repeated (§3 item 2): `mul.one`, `pv.bring_down`, `frac.whole_as`, `frac.of_parts`, `frac.cmp_like`,
+`geo.rect_sides_from` and `div.zero`; all but `div.zero` are certified by it. The 28 shortcuts, with the
+instances each passes (`passes` in `content/grade4/procedure/routes.json`):
+
+- 20 where-steps and picks, each with only its own problem as an instance (§5): 13 whose route copies or
+  writes givens, 7 with a computing step.
+- `card.smallest_left`, `dec.in_units`, `pv.all_zero` (copying, 2 of 2): the step's one other stored
+  application has the anchor's own givens, so nothing shows the copy on new values. `card.largest_left`
+  (copying, 2 of 3) is a wrong method right on most of the evidence.
+- `div.zero` (6 of 6): every answer is 0, and the held `sub.self` makes 0 from the divisor. `pv.ones`,
+  `pv.tens_count`, `pv.div10` (every instance): the held `pv.split` then reading a digit gives the answer.
+  These pass every instance with a computing step, so no problem of the skill fails them (§3): findings for
+  the split.
 
 Book I, 275 gate items: 270 stopped, 5 finished but unsearched (Book I's traces open suppositions), no
 shortcut within the limit. No Book I node is certified, and none can be until its hook gives `apply` and the
@@ -147,6 +165,11 @@ closure opens suppositions (§3). That is the remaining build for Book I.
 
 ## 5. Not settled here
 
+- **A where-step's other instances.** A where-step's or a pick's gate has only its own problem as an
+  instance, though its operation's other stored occurrences are instances of the same choice: their givens
+  are named by each trace (`s3`, `s17`), so a route on one cannot be replayed on another without a
+  correspondence between their places. Until one is built (the operation's inputs by position are the
+  natural one), such a gate's route is judged on its own problem alone (§3 item 1).
 - **Where the closure is infinite.** Arithmetic and constructions make the closure infinite, so a search that
   stops proves nothing (grade 4's 17; nearly all of Book I's). Whether a carrier is in the closure of
   arbitrary computable productions is undecidable in general (it contains the halting problem), so no

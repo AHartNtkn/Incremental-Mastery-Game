@@ -19,8 +19,8 @@ What it is run for (`separation`, from dag.py for every node): a route of the no
 mask (the base, what a player holds when the gate is posed, and the node's unit; P §7.15 item 10), that never
 makes the node's new unit and passes is a shortcut (§7.16 rule 11) when, as a skill-free strategy (the same
 steps on the same places of whatever problem is posed), it passes more of the skill's instances than the guess
-bound allows (MAX_GUESS; a step posed alone is replayed on its production's other stored applications; a move
-is a step like any other). A gate item's route set is certified when that search finishes with none over every
+bound allows (MAX_GUESS; a step posed alone is replayed on its production's other stored applications), unless
+it is moves alone that pass every instance on new values, the skill repeated (skill_repeated). A gate item's route set is certified when that search finishes with none over every
 valid derivation (note 158 §3). Each route found is returned in the
 stored trace format, so it can be checked against the stored traces; the search never supplies a trace.
 
@@ -481,9 +481,10 @@ def unit_steps(unit, split, gate_steps, forms=None):
     return {unit}
 
 
-def replay(lib, route, givens, passes):
-    """Does the route, its steps on the same places, pass on another problem's givens? A step that chose among
-    several results makes the same choice (the same place in its results): the route is one fixed strategy."""
+def run_route(lib, route, givens, passes):
+    """The route, its steps on the same places, run on another problem's givens: the (inputs, result) of each
+    step of a run that passes, or None when none does. A step that chose among several results makes the same
+    choice (the same place in its results): the route is one fixed strategy."""
     def val(ref, res):
         base, _, comp = str(ref).partition("#")
         kind, _, name = base.partition(":")
@@ -492,32 +493,65 @@ def replay(lib, route, givens, passes):
             v = dict(components(v)).get(c) if v is not None else None
         return v
 
-    def go(k, res):
+    def go(k, res, done):
         if k == len(route):
-            return False
+            return None
         st = route[k]
         vals = [val(r, res) for r in st["inputs"]]
         if any(v is None for v in vals):
-            return False
+            return None
         rs = lib.results(st["rule"], vals, [])
         if "choice" in st:
             rs = rs[st["choice"]:st["choice"] + 1]
         for r in rs:
+            path = done + [(vals, r)]
             if k == len(route) - 1:
                 if passes(r):
-                    return True
-            elif go(k + 1, {**res, st["id"]: r}):
-                return True
+                    return path
+            else:
+                found = go(k + 1, {**res, st["id"]: r}, path)
+                if found is not None:
+                    return found
+        return None
+    return go(0, {}, [])
+
+
+def replay(lib, route, givens, passes):
+    """Does the route pass on another problem's givens (run_route)?"""
+    return run_route(lib, route, givens, passes) is not None
+
+
+def is_move(vals, r):
+    """A step that computes nothing: its result is one of its inputs, or its inputs (some or all, repeated or
+    in any order) written as a list. Reading a cell of a value is reading a carrier, not a step."""
+    keys = {_key(v) for v in vals}
+    return _key(r) in keys or (isinstance(r, list) and bool(r) and all(_key(x) in keys for x in r))
+
+
+def skill_repeated(lib, route, anchor, ends):
+    """Is the route the worked example's moves repeated on new values (P, "It must take the skill to pass": they
+    may pass "unless repeating those moves on new values is exactly what the skill is"; note 158 §3)? It is when
+    every step of it computes nothing (is_move) and it passes every instance of the skill, the gate's own problem
+    and at least one other whose givens differ from it. Then on the skill's whole evidence (its stored
+    applications, P §7.2) the moves give what the skill gives, so they are the skill, not a way around it."""
+    if not any(_key(g) != _key(anchor[0]) for g, _ in ends):
         return False
-    return go(0, {})
+    for g, f in [anchor] + list(ends):
+        path = run_route(lib, route, g, f)
+        if path is None or not all(is_move(v, r) for v, r in path):
+            return False
+    return True
 
 
 def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, others=()):
     """Does the gate problem separate its unit? Searches for a route under `allowed` (the gate's mask, P §7.15
     item 10) that never applies a production in `made_by` and passes. Returns a dict:
-      status  "separated" (the closure finished with no such route), "shortcut" (one found: `route`),
+      status  "separated" (the closure finished with no such route), "shortcut" (one found: `route`, and
+              `passes`, the instances it passes of those there are),
               "stopped" (the limit came first), "unsearched" (`why`)
-      moves   the moves tried."""
+      moves   the moves tried
+      repeated  where present, a route of moves that passes every instance: the skill repeated, which does
+                not count (skill_repeated)."""
     passes, why = end_state(P, hook, family, problem)
     if passes is None:
         return {"status": "unsearched", "why": why, "moves": 0}
@@ -549,26 +583,36 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, oth
     # the skill's other instances (its step's other stored applications): a route found is a skill-free strategy,
     # the same steps on the same places of whatever problem is posed, and it is a shortcut when it passes more of
     # the instances than the guess bound allows a player without the skill (decision 2026-12-07 "The guess bound
-    # is FSRS's own 1 in 10"; note 158 §3). A move is a step like any other: copying the number n × 1 gives
-    # passes every instance. With no other instance, a route that passes is a shortcut of the gate as posed.
+    # is FSRS's own 1 in 10"; note 158 §3). With no other instance, a route that passes is a shortcut of the gate
+    # as posed.
     ends = []
     for g in others:
         f = end_state(P, hook, family, {**problem, "givens": g})[0]
         if f is not None:
             ends.append((g, f))
 
+    # A route of moves that passes every instance is the skill repeated, not a strategy around it: it does not
+    # count, and is reported beside the result (skill_repeated).
+    repeated = []
+
     def holds(rt):
+        if skill_repeated(lib, rt, (problem.get("givens", {}), passes), ends):
+            repeated.append(rt)
+            return False
         hits = 1 + sum(1 for g, f in ends if replay(lib, rt, g, f))     # the gate's own problem passes
         return hits / (1 + len(ends)) > construct.guess_bound()
     holds = holds if ends else None
     status, route = cl.run(passes, holds)
+    extra = {"repeated": repeated[0]} if repeated else {}
     if status == "passed":
-        return {"status": "shortcut", "route": route, "moves": cl.tried}
+        # how many of the instances the route passes (the gate's own problem first)
+        hits = 1 + sum(1 for g, f in ends if replay(lib, route, g, f))
+        return {"status": "shortcut", "route": route, "passes": [hits, 1 + len(ends)], "moves": cl.tried, **extra}
     if status == "finished":
         if why:
-            return {"status": "unsearched", "why": why, "moves": cl.tried}
-        return {"status": "separated", "moves": cl.tried}
-    return {"status": "stopped", "moves": cl.tried}
+            return {"status": "unsearched", "why": why, "moves": cl.tried, **extra}
+        return {"status": "separated", "moves": cl.tried, **extra}
+    return {"status": "stopped", "moves": cl.tried, **extra}
 
 
 def stored(route, problem):
