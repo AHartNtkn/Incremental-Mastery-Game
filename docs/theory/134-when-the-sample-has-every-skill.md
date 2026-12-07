@@ -152,18 +152,28 @@ production keys only, so it is sketched at the grain of its choices like
 any other.
 
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
-`screen.py` reports it). Witnesses in `choices.tsv` find 10 keys that no
-trace had: aux:I.14, I.19, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42
-and c.I45. Full traces have confirmed four of them (aux:I.19, I.39, I.41, c.I22);
-the I.14 and I.24 sketches are the least sure. Two parts first read as
-witnesses are not: there I.20 and I.25 conclude an inequality that no later
-proposition takes as an input. The one part whose bound held aux:I.7 is
-sketched, and I.7 is a final step there. A sketch's key stands for every
-reading of its production (`c.I3` for I.3 on a ray or on a line, which
-takes the greater line as an input). The bound clears all but 211 in-D
-parts: the 67 of C9, and 144 whose bound holds aux:I.20, I.21, I.25 or I.35,
-none found yet. Each of those parts is sketched until a witness turns up,
-or until every one of them shows the key absent.
+`screen.py` reports it). Witnesses in `choices.tsv` find 9 keys that no
+trace had: aux:I.19, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and
+c.I45. Full traces have confirmed five of them (aux:I.19, I.32.cor1, I.39,
+I.41 and c.I22), and the I.24 sketch is the least sure. Some first reads
+were wrong:
+- In two parts first read as witnesses, I.20 and I.25 conclude an
+  inequality that no later proposition takes as an input.
+- In the part first read for aux:I.14, the full trace shows that no step
+  cites I.14's line. That holds for every part: I.14's inputs are two drawn
+  straight lines through a point, so the line it proves is a reading of the
+  figure, posed only when the statement states it (note 65 K1), and then
+  I.14 has nothing to prove. `screen.py` therefore never counts I.14 as a
+  choice.
+- The one part whose bound held aux:I.7 is sketched, and I.7 is a final
+  step there.
+
+A sketch's key stands for every reading of its production (`c.I3` for I.3
+on a ray or on a line, which takes the greater line as an input). The bound
+clears all but 211 in-D parts: the 67 of C9, and 144 whose bound holds
+aux:I.20, I.21, I.25 or I.35, none found yet. Each of those parts is
+sketched until a witness turns up, or until every one of them shows the key
+absent.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no

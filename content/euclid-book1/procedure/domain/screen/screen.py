@@ -87,6 +87,13 @@ def covered(k, have, P):
     return bool(readings) and all(r in have for r in readings)
 
 
+# Steps whose conclusion no later step can take, so they never choose. I.14 proves a straight line
+# through two drawn straight lines meeting at a point (its inputs); in any posable figure that line is a
+# reading within the margin, posed only when the statement states it (note 65 K1), and then I.14 has nothing
+# to prove: so no later step cites the line I.14 proves (the trace builder requires the citation).
+NEVER_REACHED = {"I.14"}
+
+
 def _takes_gt(rule, kind, P):
     """Whether a step of `rule` can take an inequality of this kind (`>:s`, `>:a`) as an input."""
     d = P.DECL.get(rule)
@@ -109,7 +116,7 @@ def bound(keys, P):
             or [k]]
     pl = {k for k in keys if P.PURPOSEFUL(k)}
     out = {f"aux:{g}" for g in GESTURES}
-    for c in pl:
+    for c in pl - NEVER_REACHED:
         d = P.DECL.get(c)
         kinds = d[1] if d else None
         if kinds and all(k.startswith(">:") for k in kinds):
