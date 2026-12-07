@@ -39,13 +39,12 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   that comes in over the day; the counter's button collects what has come
   in. A build bubble you can't pay for yet says, when tapped, when enough
   will have come in.
-- **Today.** At the first visit of each day the planner plans the day for
-  the study time of your recent days (15 minutes at first): which buildings
-  get research (reviews), and which lessons it recommends. Every ready plot
-  shows a build bubble at all times, the planner's picks first; take as many
-  as you want and can pay for (decision 2026-12-01 "No cap on the lessons a
-  player takes"). When the day's research is done, the planner plans more
-  for the extra time.
+- **Today.** At the first visit of each day the game lists the research
+  due today: every building whose skill FSRS-6 schedules for review (its
+  interval at desired retention 0.9 has run out). Every available plot
+  shows a build bubble at all times, with no order; take as many as you
+  want and can pay for (decision 2026-12-01 "No cap on the lessons a player
+  takes"). Nothing depends on how long you study (decision 2026-12-07).
 - **Fast forward.** The ⏩ button in the corner moves the clock on a day.
   It is a prototype testing aid, not part of the game.
 - **A task** opens in a card over the town straight from its bubble and
@@ -58,10 +57,10 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   problem that counts. After a miss, "Show me how" picks up that same
   problem where it went wrong: your sound moves stay, and the guide directs
   the rest, explaining the steps of the skills you got wrong (note 25 C5,
-  `interfaces/src/engine/correction.ts`). After a failed lesson whose
-  evidence blames an earlier skill, the planner compares researching that
-  skill first with retrying the lesson (note 42 Q3; `remediation` in
-  `src/core/game.ts`).
+  `interfaces/src/engine/correction.ts`). A failed lesson that blames an
+  earlier skill is a failed retrieval of it: FSRS's lapse brings its research
+  due, and on a later day it takes that skill's mastery away, which closes
+  the lesson until research restores it.
 - **Inspiration** (decision 2026-11-26 "The learning currency is
   inspiration, not timber"). Passed lessons and all research inspire the
   town at their standard minutes × the town rate; it comes in over a day
@@ -102,8 +101,8 @@ view (its text rendering plus the engine's offered moves as buttons).
 
 | Path | What it holds |
 |---|---|
-| `src/core/memory.ts` | Per-unit capped FSRS, ported from `sim/mastery_sim.py` |
-| `src/core/planner.ts` | The rollout day planner, ported from `sim/mastery_sim.py` |
+| `src/core/memory.ts` | Per-unit FSRS-6 with its stability floor and interval rule |
+| `src/core/planner.ts` | The day's plan: FSRS-6's due reviews and every available lesson |
 | `src/core/economy.ts` | Rate, price, inspiration coming in; the tuning numbers |
 | `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
 | `src/core/blame.ts` | One attempt's log → per-unit outcomes |
@@ -145,24 +144,11 @@ These fill gaps no decision covers yet. None is settled design.
    on a first attempt. The store has no capacity (decision 2026-12-01
    "The storehouse has no capacity").
 4. **What is coming in** arrives over one town-wide window of about a day (TUNING.ripenDays = 1, the window the project lead accepted, design.md A3; no longer a choice), all of it: there is no full town to pause it.
-5. **The planner** evaluates at most eight candidates (the simulator's, theory/08's LP rounding plan included: `lpReviewRates`, `roundRates` in `src/core/planner.ts`, solved exactly by the bounded simplex in `src/core/lp.ts`) with ten-day, eight-sample rollouts. Below B_lesson (some lesson does not fit) it scores discounted daily integrals with the terminal value from theory/41 §3, and the discount δ = 1/180 remains provisional there only. In regime L (every lesson fits, below the hold budget) it follows note 75 §6 (decision 2026-11-26 "The planner scores rollouts without a discount below the hold budget (note 75)"): each candidate first day is scored against the worst pick from that day's lesson offer, by undiscounted rollouts under the basket rule plus the rule's relative value h at the leaf (`src/core/relative-value.ts`). h is tabulated once per course and budget: each unit's stability chain on a log grid from the protected floor 1/20 to C (LEAF_GRID_PER_DOUBLING points per doubling), its periodic stationary law by an exact linear solve, and the phase offsets c_φ; a leaf sums E_x r_t − μ_{φ+t}(r) for LEAF_CYCLES cycles, each unit exact until its first basket date. An acquisition leaf is extended under the rule to the end of acquisition, centred on g(π). π's own day wins ties. The grid and the truncation are computational limits with no certified error (note 75 §5), so the day log reports no bias-loss bound there. In regime H (the hold regime) rollouts are scored discounted: ask 150's answer proves no finite undiscounted leaf interval against the cap ceiling exists on FSRS-6, and the day log says no finite bias bound exists. The lesson offer is every ready lesson, ordered by theory/41 §5's scores (decision "No cap on the lessons a player takes"). When every lesson fits, each continuation day follows the course rule: above the hold budget it acquires the course, then reviews every unit every day (note 152 §2); below it, it acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states ask 150's certified gain loss (`gainLossUpper` in `src/core/course-schedule.ts`). At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. A one-skill course is planned like any other: ask 150's one-skill rule bounds only the first time the skill reaches the cap, which the objective does not use. Its stopgaps: every daily integral uses CELLS = 24 midpoint-rule cells (of equal discount mass where discounted, of equal width otherwise). The Math Academy-style continuation reviews at recall target MA_TARGET = 0.9, and its candidate policies also use 0.8 and 0.95 (MA_TARGET_LOW, MA_TARGET_HIGH) and review a weak prerequisite instead of a lesson below readiness MA_MIN_READINESS = 0.45. The day's budget is the mean study time of the last RECENT_DAYS = 7 days with any study, and at least TUNING.standardDayMin = 15 minutes (prototype-blockers 3).
-6. **The research bar** fills from the unit's last practice to the midnight
-   on which that building's research next comes, and shows full whenever
-   the planner has scheduled it today. That day comes from `researchDays`
-   (`researchForecast` in `src/core/game.ts`) on a declared path: the player
-   finishes each day's plan (collects the inspiration, does the research, builds
-   the planner's lessons in its order) at the time of day it is now, and
-   every task succeeds. The next ten days (the planner's own horizon) are replayed
-   with the game's own rules; the planner's continuation (`nextReviewDays`
-   in `src/core/planner.ts`) covers the days after. Each day is planned as
-   of its midnight and practice is stamped on the day lattice (choice 13),
-   so the memory does not depend on the hour; the hour only sets how much
-   inspiration has come in to pay for lessons. On the path, every day named up
-   to ten days ahead is the day the game plans it (`src/core/forecast.test.ts`,
-   working at 0:00, 14:00 and 23:00). Any step off the path (a miss, a
-   skipped task, another pick, work at another hour when inspiration is short)
-   changes the state, and the countdown is recomputed in the background,
-   one replayed day per slice. A building with no research of
+5. **The day's plan** (`src/core/planner.ts`; decisions 2026-12-07 "The schedule does not plan around how long a player studies" and "Scheduling is FSRS-6's own, with nothing of ours over it"; theory note 153): a unit is due on the day its FSRS-6 interval since its last practice has run out (`nextInterval`: the age at which recall falls to the desired retention 0.9, rounded, 1 to 36,500 days). The day's reviews retrieve every due unit: skills whose units are all due go first, the most due units per minute first, and each due unit left is reviewed by its own skill. Every available lesson is offered, with no order. Nothing depends on the player's minutes.
+6. **The research bar** fills from the unit's last practice to the day its
+   FSRS-6 interval runs out (`researchForecast` in `src/core/game.ts`), and
+   shows full on that day. Practice of a building that uses it resets it,
+   and the bar is recomputed from the state. A building with no research of
    its own coming shows "🔬 –".
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
@@ -194,8 +180,7 @@ These fill gaps no decision covers yet. None is settled design.
    whatever the teaching was, so a skip changes only the time spent.
 10. **Standard minutes**: a DAG built by procedure P supplies each node's
     lesson and review minutes as τ = U from `procedure/durations.py`
-    (theory/44), which also equals the day-budget charge H under the
-    theory/42 lesson profile. The simulator's 8 + 0.5|K| and 1.5 + 0.5|K|
+    (theory/44). The simulator's 8 + 0.5|K| and 1.5 + 0.5|K|
     remain only as the stopgap when the DAG gives none (the stub).
 11. **Guide delay** 0: every direction shows at once, in walkthroughs and
     in "Show me how" (decision 2026-11-26, "The game's guide shows each
@@ -203,24 +188,12 @@ These fill gaps no decision covers yet. None is settled design.
     engine but nothing reads them yet, so a hold would buy no information.
     A positive delay, once something reads guide timing, shows a countdown
     bar to the direction (`src/ui/ItemRunner.tsx`).
-12. **Review length** (theory/42 Q3, `src/core/review.ts`): each planned
-    review gets the item tree with the largest value of information per
-    minute. The scheduling decision it informs is the reviewed node's next
-    maintenance policy among note 41's closed-form families (rest; one more
-    review on day j; a review on day j then daily; j ≤ 14), priced at the
-    minute price λ of note 41 eq. (6). Allowed trees: fixed length k, or
-    stop at the first unsound unit with cap k, for k up to what the day's
-    budget holds. Declared computational limits: first dates up to 14 days,
-    at most 1,024 records per tree, and the minute price λ is found by
-    LAMBDA_BISECTIONS = 30 bisection steps. A review's standard duration and budget
-    charge are its cap × item minutes (theory/44), and reviews are kept in
-    plan order while the day's longest executions fit the budget. The
-    decision set and policy families are this implementation's choice
-    within the resolution, not part of it. They are uses of the δ above,
-    so they are provisional with it.
+12. **Review length**: one scored item. A review is one FSRS rating
+    (note 153); note 42 Q3's value-of-information trees priced the
+    scheduling decision by our deleted objective and a daily budget.
 13. **Days are planned as of their midnight**: `startDay` plans with the
-    clock at the day's local midnight and seeds the planner from it, not
-    from the moment the player first opens the day, and practice follows
+    clock at the day's local midnight, not from the moment the player first
+    opens the day, and practice follows
     the model's day lattice: it is placed at the day's end, judged by the
     recall at the next day start and stamped there, so practice on
     consecutive days is a day apart, and a unit already practised today

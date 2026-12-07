@@ -824,8 +824,8 @@ this table is the summary by area and must agree with it.
 | Area | Result | What it settles |
 |---|---|---|
 | Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-skill gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
-| Scheduler | Notes [01](theory/01-formulation.md), [02–08](theory/archive/), [09](theory/09-status-after-three-rounds.md), [10](theory/10-simulation-results.md) | A rollout planner over capped component FSRS, not Math Academy's rules. |
-| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Gain first, then bias; terminal values; planner certificates. The objective is agreed ([`constraints.md`](constraints.md) K3, 12-06 23:21). |
+| Scheduler | [Note 153](theory/153-scheduling-is-fsrs6s-own.md); constraints K3 | FSRS-6's own schedule at its default desired retention 0.9: a unit is due when its interval runs out, and the day's reviews cover every due unit. No objective of ours over it (the project lead 12-07 02:32). Notes 01–10 are the research behind the earlier planner. |
+| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Not in use since 12-07: the scheduler has no objective of ours, and lessons are offered with no order. Kept as research. |
 | Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled, all given a cost ratio between a false pass and a false fail that no goal fixes (Part B; Part D item 7). Note 44's durations were set aside on 12-01; the planned durations in use are in Part B. |
 | Credit assignment | Note [25](theory/archive/25-interface-composition-answer.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
@@ -867,20 +867,11 @@ goal or a derivation, and is to be redone from A8 for every player:
 - Rule II.19's θ and g: computed from the reference's daily stops, so
   that its purchases replay exactly, which is why the growth is invisible
   (Part D, item 3).
-- Note 119 (ε) and note 120 (δ, horizon, rollouts) measure against the
-  same player.
-- The 15 assumed minutes a day (`TUNING.standardDayMin`). He named 15
-  minutes as one kind of player, not a number for the game: "Some players
-  may only spend 15 minutes, whereas others may spend an hour" (11-24
-  16:51). It is the new player's planning budget, the stand-in's day, and
-  the reason the planner is outside notes 49's and 75's certified regimes
-  on 169 of grade 4's 172 days.
-- The planner's fallback outside those regimes: Math Academy-style recall
-  targets 9/10, 4/5 and 19/20 and readiness 9/20 (`MA_TARGET*`,
-  `MA_MIN_READINESS`). Nothing derives them, and he rejected Math Academy
-  as the model for scheduling ("I don't believe what math academy does is
-  actually the correct thing", 11-24 19:44). Because of the 15 minutes, it
-  decides most days.
+- Note 119 (ε) measures against the same player.
+- The 15 minutes a day (`TUNING.standardDayMin`) survive only in the
+  reward preview's "per day" figure; nothing schedules by them (decision
+  2026-12-07 "The schedule does not plan around how long a player
+  studies").
 
 **Values that rest on a choice no goal makes** (found by the trace of
 2026-12-06 against [`constraints.md`](constraints.md); each is provisional
@@ -894,17 +885,15 @@ computed from it)
 - The guess bound `MAX_GUESS` = 0.05 (P §7.18 rule 9 says "provisionally";
   no source fixes it). From it come gate G14, G4's copy and group tests,
   each posing's group size (note 136) and the puzzles' M3 threshold. Part D item 7.
-- The scheduler's objective (note 46: gain first, then bias, every skill
-  worth 1). Agreed by the project lead 12-06 23:21 ([`constraints.md`](constraints.md)
-  K3); no longer a gap.
 - The memory model's numbers: FSRS-6's published default weights `W`
   (w0–w20, fsrs 6.3.4; decision 2026-12-06 "The memory model is FSRS-6"),
-  the fixed difficulty 5, the stability cap 3650 days and the lesson
-  success ceiling 0.9 (`sim/mastery_sim.py`). The weights are a population
+  the fixed difficulty 5, FSRS-6's interval rule at its default desired
+  retention 0.9 with its maximum interval 36,500 days and no cap on
+  stability, and the lesson success ceiling 0.9 (`sim/mastery_sim.py`). The weights are a population
   fit, not measurements of this game's players; the project lead accepted
   the published defaults (12-06 23:28) and FSRS-6 as their version (23:47).
-  The fixed difficulty, the cap and the success ceiling are ours and still
-  open ([`constraints.md`](constraints.md) K5).
+  The fixed difficulty and the success ceiling are ours and still open
+  ([`constraints.md`](constraints.md) K5).
   A passed lesson leaves, per [note 146](theory/146-first-review-after-a-lesson.md),
   FSRS-6's first rating Again (w0) followed by its scored items as
   same-day reviews; a player who skipped the teaching is rated at first
@@ -912,61 +901,25 @@ computed from it)
   S₀ ≈ 0.28 days, so its first review is the next day. A skill is mastered
   by its first review rated Good or Easy (the locked mastery section); after
   a taught lesson that leaves `S_MASTERED` ≈ 2.72 days.
-  The cap is not what mastery means (the project lead 12-06 23:30) and no
-  longer sets prices. The planner's proofs need some finite cap (note 09;
-  note 49's continuation trains every unit to it), but leave its value
-  free. It does not affect `POOL_PROBLEMS` (note 129 §3).
-- The reference path (`game/reference-path`, note 90) did not finish in
-  15 minutes on FSRS-6 (it was stopped), so its stored output and the coin
-  schedule computed from it are still FSRS-4.5's. A new skill now comes
-  back the next day and stabilities grow from 0.28 days, so the path plans
-  many more reviews; a run that long means the procedure is wrong (locked,
-  "Output comes first"). The reference player was ruled out on 12-02 and
-  ask 126 replaces it, so the stage is not reworked to run faster.
-- Note 49's and note 48's certificates (regime H's bounds, the rotation
-  bound, the one-skill rule) were proved on FSRS-4.5 and fail on FSRS-6's
-  lapse rule. [Ask 150](theory/150-planner-certificates-on-fsrs6-ask.md)'s
-  answer ([archive](theory/archive/150-planner-certificates-on-fsrs6-answer.md),
-  verified) proves that on the model as asked no such certificate exists:
-  every lapse multiplies stability by at most e^(−w17·w18), nothing held it
-  above zero, and a review the day after practice is at age 0 on the day
-  lattice, so it cannot raise stability; a run of failures then has positive
-  probability of never being repaired, and a fixed rotation's long-run gain
-  is 0. Two of those premises were our model's errors, not FSRS-6's: the
-  published FSRS-6 clamps every stability to at least 0.001 days
-  (`STABILITY_MIN`, now in the model), and the lattice counted practice on
-  consecutive days as zero days apart; practice is now judged at the end of
-  its day, so consecutive days are a day apart (decision 2026-12-07
-  "Practice is judged at the end of its day"). Ask 150 was restated on the
-  corrected model; its answer ([archive](theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md),
-  verified) settles what the planner can certify. Against the cap ceiling
-  no finite total deficit exists for any course: every policy loses at a
-  positive rate, so regime H is scored with the discounted value and the
-  day log says no finite bias bound exists. A rotation's gain loss is
-  certified for every finite period P: node v loses at most
-  min(1 − R(0.001, P)^k_v, α·k_v) nodes a day, with α = 1/1000 for P ≤ 6 and
-  1/100 for P ≤ 43; the hold regime, which now reviews every unit every
-  day (its rest days belonged to the old clock and only lowered the gain,
-  [note 152](theory/152-optimal-gain-and-bias-on-fsrs6-ask.md) §2), gets the floor term at P = 1. The day
-  log reports this sum. The answer's one-skill rule bounds only the time
-  until the skill first reaches the cap, which the objective does not use,
-  so a one-skill course is planned like any course. A bias bound against
-  the best achievable schedule, and whether the daily hold rule attains it,
-  was written as [note 152](theory/152-optimal-gain-and-bias-on-fsrs6-ask.md)
-  and is held: the project lead ruled on 12-07 (02:26) that the schedule
-  does not bend to a player who reviews less than it asks, so it stops
-  planning around a daily budget, and the rotation regime and its
-  certificate go once the rule for when a review is due replaces the
-  budget (decision 2026-12-07 "The schedule does not plan around how long
-  a player studies").
+  Our former stability cap of 3,650 days existed for the planner's proofs
+  and went with them on 12-07; FSRS-6 has none.
+- The reference path (`game/reference-path`, note 90) now plays FSRS-6's
+  schedule, but it is not rerun: the reference player was ruled out on
+  12-02, and coin prices, puzzle bonuses, monument prices and the puzzle
+  count are being derived analytically instead. The stored coin schedule is
+  stale until that lands.
+- Scheduling is FSRS-6's own (decisions 2026-12-07 "The schedule does not
+  plan around how long a player studies" and "Scheduling is FSRS-6's own,
+  with nothing of ours over it"; [note 153](theory/153-scheduling-is-fsrs6s-own.md)).
+  The rollout planner, its budget, regimes, certificates (asks 150 and 152,
+  the latter withdrawn), review trees and objective-scored remediation are
+  gone; a review poses one scored item.
 - Planned durations: lessons and reviews are planned at a careful correct
-  run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
-  set the planner's day and, through the shortest lesson L₋ and the review
-  minutes Σr_i, the skill price multiplier q.
-- The computational limits: `CELLS`, `LAMBDA_BISECTIONS`, `MAX_LEAVES`,
-  `LEAF_GRID_PER_DOUBLING`, `LEAF_CYCLES`, `FIRST_DATES`, `LP_TOLERANCE`.
-  No error they allow is measured or bounded; K3's companion N3 (agreed
-  12-06) asks that none changes what the player is offered.
+  run (decision 2026-12-01; Q-DURATIONS). Through the shortest lesson L₋
+  and the review minutes Σr_i they set the skill price multiplier q.
+- The computational limit `CELLS` (the coin side's daily node-days
+  integral). No error it allows is measured or bounded; N3 (agreed 12-06)
+  asks that none changes what the player is offered.
 
 **Mechanisms with no goal and no derivation**
 - Hiding the coin side until a level past the opening exists.
@@ -1022,16 +975,6 @@ above, it says so)
   only for a player at the curated best. Nothing stated weighs them; the
   ask is [note 119](theory/119-puzzle-bonus-epsilon.md) (Part
   D, item 5).
-- The planner's discount δ = 1/180, horizon of 10 days and 8 rollouts.
-  The objective (note 46: gain, then bias) is undiscounted, so δ is a
-  device, and on grade 4 it scores nearly every day's plan: the planner is
-  outside note 49's and note 75's certified regimes on 169 of the
-  reference path's 172 days, because those regimes need every lesson to
-  fit the day and the longest takes 103 minutes, while the day's budget
-  starts at 15. The horizon and rollout count are computational
-  limits whose error is measured against that score. The ask is [note
-  120](theory/120-planner-discount-horizon-rollouts.md) (Part
-  D, item 4).
 
 ---
 
@@ -1074,11 +1017,9 @@ above, it says so)
    do not use the reference stand: minimax over all purchase policies is
    degenerate, and θ·g^U·b_ℓ meets (P), (Q)'s ordering and (D).
 
-4. **The planner's score where some lesson does not fit a day.** Whether
-   gain-optimal policies there have finite bias and a Blackwell-optimal
-   one exists, so that δ can be removed as notes 49 and 75 removed it in
-   their regimes, and how the horizon and rollout count are then set by
-   the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
+4. **The planner's score where some lesson does not fit a day.** Closed
+   12-07: there is no budget and no planner score; reviews follow FSRS-6's
+   own schedule (note 153). Note 120's ask is moot.
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
 6. **What the pools hold.** Pools are stored, chosen and gated, and
    repeats are priced by each problem's recall (A5). The count is derived
@@ -1099,25 +1040,18 @@ above, it says so)
    Problems with extra prerequisites do not count toward it.
 7. **The pass rule's tolerance and the guess bound.** One undetermined
    quantity sits under the lesson pass rule, every guess and copy gate and
-   each posing's group size: how likely a player without
-   the skill may be to pass. Today it is two unrelated numbers, the
-   declared cost ratio 9 : 1 (p* = 0.9) and MAX_GUESS = 0.05. The problem:
-   on the game's memory model and note 46's objective, a released unit that
-   was not learned costs ΔV_P in long-run value (note 41's value of a
-   learned unit, lost and relearned), and a held-back unit that was learned
-   costs ΔV_F (one more lesson's minutes at the day's marginal value).
-   Derive p* = ΔV_P / (ΔV_P + ΔV_F), then the largest per-item pass rate
-   g of a player without the skill for which note 42's certificate still
-   holds at p*. That g replaces MAX_GUESS everywhere.
-   He agreed this is to be derived (constraints.md K3, K4, 12-06 23:21).
+   each posing's group size: how likely a player without the skill may be
+   to pass. Today it is two unrelated numbers, the declared cost ratio
+   9 : 1 (p* = 0.9) and MAX_GUESS = 0.05. Their planned derivation used
+   note 46's objective, which was deleted on 12-07 (note 153), so they need
+   a new basis from the agreed constraints (K4: worked out, not set as
+   tolerances) and the mastery-learning literature.
 8. **What "time until the next review" means for the harvest.** A3's rate
-   is g(I) with I each building's time until its next review; the code
-   uses the mean over learned units of ln(1 + S), S the stability, which
-   equals the interval only for reviews at recall 0.9, while the planner
-   times reviews by its own objective. The project lead confirmed I is
-   the scheduled interval (12-06 23:21, constraints.md I2), so the rate
-   changes with the plan, and the price curve (Part R, "Skill prices")
-   must be recomputed with it: the code is to follow.
+   is g(I) with I each building's time until its next review (constraints
+   I2). Since 12-07 that is FSRS-6's interval, round(S) between 1 and
+   36,500 days at retention 0.9; the code uses ln(1 + S), which differs
+   from it only by the rounding. The code is to follow, with the price
+   curve (Part R, "Skill prices") recomputed.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the
