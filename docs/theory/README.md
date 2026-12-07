@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **148**.
+Next free number: **149**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -136,6 +136,7 @@ Next free number: **148**.
 | [126](126-coin-prices-from-the-course-ask.md) | Open ask | On hold | design Part D item 3: a real-time coin income whose earnings by the last lesson do not depend on playtime or how often the player returns (the least fall of a kept skill's income, for each P); mid-course prices and monument prices (rewritten 12-07 from note 138) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
 | [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on the project lead's choice (note 138 §5); replaces note 95 P2 |
+| [148](148-unreasonable-wait.md) | Claude's research | In progress | the leave-one-out wall's length, and through it the puzzle count (Q-PUZZLESET) and when coin buying ends |
 
 ## Coordinating the work
 
