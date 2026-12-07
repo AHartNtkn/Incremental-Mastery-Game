@@ -18,7 +18,7 @@ fails on it. The binding F still has to find is X's own skill, which F holds, si
 predecessor and is mastered first. So the unit's votes are passed by every player who holds X,
 whether or not they can tell when X is the card. Note 136 §2 counts a fixed answer sheet among the
 skill-free strategies that the bound g must cover, and the locked "It must take the skill to pass"
-says the same. On Book I, 179 of the 395 nodes are such units.
+says the same. On Book I, 179 of the 395 nodes were such units when this was written (180 of 599 after the where-to-apply units of note 147 §4).
 
 Note 77 kept item 13's key for picks among rival productions. Its reasons are the following: each
 card has its own applicability condition, adding cards must not multiply nodes, and a correct pick
@@ -48,6 +48,12 @@ is 1/20 at k = 6 and n = 3, within MAX_GUESS = 0.05.
 sites the commit executes X, and the negative judgment reads X's premises. In a larger problem a
 pick still grades only the selected card (§7.15 item 5). The rejected cards are rejected by
 complement there, and each card's own unit tests its negatives.
+
+**The negative commit.** A negative site's stored step applies Book I's production `pick.not`:
+its inputs are every value accessible at the site, its result `{"not": X, "needed": S}`, and it holds
+exactly when X has a binding concluding a statement of S's kind and none concluding S, by the menus'
+exhaustive binding search (note 54 C1–C3; a search that runs out of budget certifies nothing). Its
+pick names the card (`pick.card = X`), so `construct.step_types` keys it as `pick:G:X`.
 
 ## 3. What crosses to the problem side
 

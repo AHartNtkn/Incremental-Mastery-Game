@@ -5,7 +5,7 @@
   {
    "id": "sample",
    "governs": "note 39 S1-S5; note 50 H1-H4; content/euclid-book1/procedure/domain/README.md; content/euclid-book1/DOMAIN.md; procedure/tasks.md row 1",
-   "note": "Chosen inputs: domain/forms.json (the first build's transcribed forms), domain/screen/ (the screen of every other form found, note 134 C1, C4), families.json (each family's declaration, the skill definitions), domain/bank_params.json (each traced problem's figure). domain/build.py writes sources.csv, items.csv and statements.json from them; statements.json is all the skill side reads of the domain (procedure/tasks.md row 2): each traced problem's id, family, figure and weight, and each untraced in-scope part's weight and requested result, never a part's source, heading, class or reference.",
+   "note": "Chosen inputs: domain/forms.json (the first build's transcribed forms), domain/screen/ (the screen of every other form found, note 134 C1, C4), families.json (each family's declaration: a problem of D, never a skill's definition, note 147 C5), domain/bank_params.json (each traced problem's figure). domain/build.py writes sources.csv, items.csv and statements.json from them; statements.json is all the skill side reads of the domain (procedure/tasks.md row 2): each traced problem's id, family, figure and weight, and each untraced in-scope part's weight and requested result, never a part's source, heading, class or reference.",
    "outputs": [
     "domain/sources.csv",
     "domain/items.csv",
@@ -85,7 +85,7 @@
   {
    "id": "problems",
    "governs": "procedure/P.md \"A skill's problems\" (locked); P §7.18 rule 12; procedure/tasks.md rows 6-7",
-   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs, written by problem-writing threads; any tool may help the writer): a family's figure in its declared parameters, or one step posed alone, taken from a figure of any family. The tool writes every worked solution by the taught methods, checks it as every stored worked solution is checked, computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is a problem of a skill among them, that repeats one, or that is a sampled problem (by digest, skills.json), and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It reads the skill side only through dag.json, skills.json, the step library and the taught methods.",
+   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs, written by problem-writing threads; any tool may help the writer): one skill's step posed on a figure of its own, as skills.json defines the step (a traced family's declaration never crosses, note 147 C5). The tool writes every worked solution by the taught methods, checks it as every stored worked solution is checked, computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is a problem of a skill among them, that repeats one, or that is a sampled problem (by digest, skills.json), and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It reads the skill side only through dag.json, skills.json, the step library and the taught methods.",
    "run": [
     [
      "python3",

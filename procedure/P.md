@@ -1373,7 +1373,10 @@ rules that close them:
     (2026-12-07): a pick among rival rules keeps this key, and its
     problems show both outcomes, sites where the card concludes the
     statement needed and sites where it has a binding of the goal's kind
-    but concludes nothing needed, committed as an explicit negative.*
+    but concludes nothing needed, committed as an explicit negative. The
+    negative's step applies the subject's negative-commit production and
+    names the card in its pick (`pick.card`); it is keyed as that card's
+    pick, never as a unit of its own (`construct.step_types`).*
     A choice written by hand on a trace is keyed the same way, by the
     option it selects, so hand and realized routes name one node. Where
     the commit is the selected inference itself, a choice's minimal gate

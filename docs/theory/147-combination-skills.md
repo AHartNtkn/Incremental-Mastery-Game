@@ -1,6 +1,6 @@
 # 147. When a combination is a skill
 
-**Status:** rule (Claude, 2026-12-07), carried into P §7.13 item 1 and §7.15 item 1 and built in `procedure/dag.py` (C2). The project lead, asked what "doing several skills together" meant, chose "Only combinations needing something new" (12-07 00:18 UTC; design.md "Words used in this file", Skill). Governs: which composite nodes a bag teaches; what a composite skill's definition is. §4 (the key of a construction choice) is worked out in Book I's `tools/purposes.py`.
+**Status:** rule (Claude, 2026-12-07), carried into P §7.13 item 1 and §7.15 item 1 and built in `procedure/dag.py` (C2). The project lead, asked what "doing several skills together" meant, chose "Only combinations needing something new" (12-07 00:18 UTC; design.md "Words used in this file", Skill). Governs: which composite nodes a bag teaches; what a composite skill's definition is. §4 (the key of a choice of where to apply a step) is built in Book I's `tools/purposes.py`.
 
 **The question.** `procedure/dag.py` makes one node per traced family (its clause C2) and gives
 it as components every unit on its route (C6). A family whose route adds no unit over the nodes it
@@ -84,7 +84,7 @@ definition, so no sampled problem's statement crosses to the problem side.
 - **Grade 4** applies C1 and C2 the same way; whether any of its composites carries an integrative
   step is read from its traces.
 
-## 4. The key of a construction choice
+## 4. The key of a choice of where to apply a step
 
 A construction choice is the step "make this object here, for that". §7.9 rule 3 types a decision
 by (role `choose`, its goal, its feature schema). Its goal is what the construction is for. Its
@@ -107,6 +107,19 @@ proposition, a taught construction or a lemma.
   perpendicular it drops, the parallel it draws, a side of the square it describes) carries that
   construction out. It is not a choice either.
 
+**Which steps choose.** A base gesture chooses its place: which points it joins, which line it
+produces, where it describes a circle, which point it takes, which meeting it marks (the base
+declarations say "which ... is a separate step"). A proposition, taught construction or lemma
+chooses its binding: which triangles, which angle, which line it is applied to, and so which instance
+of its statement it brings about. Its pick unit (note 149) tests that it is the card for a statement
+already known to be needed; it does not test choosing, before that statement is in hand, the instance
+a later step will need, and that is the step a learner holding every rule and every pick still lacks
+in a rider (the "deciding how they fit" of the project lead's card). So it is keyed the same way, by
+the step and what it is for, and a proposition-level step whose result no later proposition-level
+step reaches (the one that concludes the goal) has none: its instance is the goal's, which its pick
+tests. A restatement (definition, axiom, reading, recognition) chooses nothing of its own: its
+instance is fixed by the statement it is wanted for, and its pick tests that.
+
 Nothing here is particular to geometry. The operation is any step that chooses where to apply
 itself: which objects it takes, or where its product goes (§7.15 item 6: "Choosing where to apply an
 operation is a separate step"). A choice that a method determines is still a choice for the learner:
@@ -123,13 +136,15 @@ This is computed, never typed. Book I's `tools/purposes.py` runs as each worked 
 stores `aux: {for, at}` on the step and puts the purpose into the step's reason (§7.16 rule 1: "what
 the step is for").
 
-**The key.** The unit is `aux:<construction>:<rule it is for>`. This is the key at the grain where a
+**The key.** The unit is `aux:<step's rule>:<rule it is for>`. This is the key at the grain where a
 learner can know one and not the other: knowing to join two points to get the triangle one statement
 needs is separate from knowing what another statement needs.
 
 **Its anchor.** A choice cannot be posed apart from what it is for, so its written anchor is the slice
-of the source from the construction to that step. The slice holds the construction, each reached step
-that the purpose reads, and the purpose step, taken whole with its scope when it lies inside a
+of a source from the step to what it is for. Between the two, occurrences differ, and the unit comes
+after only what doing it always involves (P, locked), so the source is the clean occurrence whose slice
+holds the fewest other skills. The slice holds the step, each reached step that the purpose reads, the
+drawing on what the slice makes, and the purpose step, taken whole with its scope when it lies inside a
 supposition. Every other input is given, with the straight lines it speaks of drawn; anything drawn
 through a point the slice makes is left out, so the figure never gives that point away. Its goal is
 the purpose step's statement, which can name a point the player has yet to make; the problem side poses
@@ -137,8 +152,8 @@ such a point by what it is, never by a letter that is not yet on the figure. Its
 ones, so `construct.anchor_order` places it once they are placed. `dag.py` takes a written anchor as
 the gate of its atom (P §7.3 step 4).
 
-**Edges.** The step it is for, and the readings in between, come before it. The construction itself is
-base.
+**Edges.** The step it is for, and the readings in that minimal slice, come before it; so does the
+step's own rule where it is not base.
 
 **Guessing.** Any pair of points can be joined, and any line produced, so the options are far more than
 twenty. Random play is held well within 0.05 (note 136), and the problem side measures this on each
