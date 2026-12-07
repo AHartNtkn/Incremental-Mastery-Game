@@ -4,25 +4,25 @@
  "item": null,
  "anchor_of": "c.I10",
  "written_anchor": "pick:=:s:c.I10",
- "taken_from": "square_on_diagonal",
+ "taken_from": "circle_about_a_triangle",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.3,
-    0.55
+    0.48,
+    0.72
    ]
   },
-  "C": {
-   "pt": "C",
+  "B": {
+   "pt": "B",
    "at": [
-    0.72,
-    0.4
+    0.31,
+    0.39
    ]
   },
   "d1": {
-   "seg": "AC"
+   "seg": "AB"
   }
  },
  "traces": [
@@ -34,33 +34,34 @@
      "rule": "c.I10",
      "inputs": [
       "given:A",
-      "given:C"
+      "given:B"
      ],
      "result": {
-      "pt": "O",
+      "pt": "D",
       "at": [
-       0.51,
-       0.475
+       0.395,
+       0.555
       ],
       "facts": [
        [
         "=",
         [
-         "s:AO"
+         "s:AD"
         ],
         [
-         "s:CO"
+         "s:BD"
         ]
        ]
       ]
      },
-     "reason": "bisect AC at O, so that: at O draw OF at right angles to AC",
+     "reason": "bisect AB at D, so that: at D draw DK at right angles to AB",
      "pick": {
       "goal": "=:s",
       "menu": [
        "ax.common",
        "c.I1",
-       "c.I10"
+       "c.I10",
+       "c.I2"
       ]
      }
     }

@@ -46,6 +46,15 @@
     "a:ACB"
    ]
   ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -146,28 +155,10 @@
     },
     {
      "id": "s5",
-     "rule": "ax.common",
-     "inputs": [
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BC"
-      ],
-      [
-       "s:BC"
-      ]
-     ],
-     "reason": "BC is common to the triangles DBC and ACB"
-    },
-    {
-     "id": "s6",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s5",
+      "given:h3",
       "step:s4",
       "given:A",
       "given:B",
@@ -214,7 +205,7 @@
        ]
       ]
      ],
-     "reason": "DB, BC equal AC, CB and contain equal angles: the triangle DBC equals the triangle ACB, so that: the less equal to the greater, which is impossible"
+     "reason": "DB, BC equal AC, CB and contain equal angles: the triangle DBC equals the triangle ACB"
     }
    ]
   }

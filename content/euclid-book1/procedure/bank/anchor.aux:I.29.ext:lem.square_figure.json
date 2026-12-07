@@ -58,19 +58,30 @@
   "h2": [
    "=",
    [
+    "a:CBX"
+   ],
+   [
+    "a:DBX"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
     "R"
    ],
    [
     "a:CBX"
    ]
   ],
-  "Y": {
-   "pt": "Y",
-   "at": [
-    0.8,
-    -0.057282196
+  "h4": [
+   "=",
+   [
+    "a:CDG"
+   ],
+   [
+    "a:CKG"
    ]
-  },
+  ],
   "K": {
    "pt": "K",
    "at": [
@@ -86,31 +97,13 @@
     }
    ]
   },
-  "h3": [
-   "=",
-   [
-    "R"
-   ],
-   [
-    "a:BCY"
-   ]
-  ],
-  "h4": [
-   "=",
-   [
-    "a:DCK"
-   ],
-   [
-    "a:DGK"
-   ]
-  ],
   "h5": [
    "=",
    [
-    "a:CDG"
+    "s:CD"
    ],
    [
-    "a:CKG"
+    "s:DG"
    ]
   ],
   "h6": [
@@ -119,19 +112,10 @@
     "s:CD"
    ],
    [
-    "s:DG"
-   ]
-  ],
-  "h7": [
-   "=",
-   [
-    "s:CD"
-   ],
-   [
     "s:GK"
    ]
   ],
-  "h8": [
+  "h7": [
    "=",
    [
     "s:CK"
@@ -140,19 +124,41 @@
     "s:DG"
    ]
   ],
+  "h8": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:DGK"
+   ]
+  ],
+  "h9": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:DCK"
+   ]
+  ],
   "d1": {
    "seg": "BC"
   },
   "d2": {
    "seg": "BX"
   },
-  "d3": {
-   "seg": "XY"
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.8,
+    -0.057282196
+   ]
   },
-  "d4": {
+  "d3": {
    "seg": "CY"
   },
-  "d5": {
+  "d4": {
    "seg": "CX"
   },
   "M": {
@@ -162,7 +168,7 @@
     -0.307282196
    ]
   },
-  "d6": {
+  "d5": {
    "seg": "DM"
   },
   "N": {
@@ -172,10 +178,10 @@
     0.092717804
    ]
   },
-  "d7": {
+  "d6": {
    "seg": "GN"
   },
-  "d8": {
+  "d7": {
    "seg": "HN"
   },
   "l1": [
@@ -247,6 +253,9 @@
    "line",
    "CKY"
   ],
+  "d8": {
+   "seg": "XY"
+  },
   "l10": [
    "line",
    "DGFM"
@@ -290,30 +299,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "given:X",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:DBX"
-      ]
-     ],
-     "reason": "D is on BC, so the angle DBX is the angle CBX"
-    },
-    {
-     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -327,11 +316,11 @@
      "reason": "so the angle CDG equals the angle CBX"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "given:h2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -345,105 +334,11 @@
      "reason": "which is a right angle"
     },
     {
-     "id": "s5",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:C",
-      "given:Y",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCY"
-      ],
-      [
-       "a:DCY"
-      ]
-     ],
-     "reason": "D is on CB, so the angle DCY is the angle BCY"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:K",
-      "given:C",
-      "given:D",
-      "given:Y"
-     ],
-     "result": [
-      "=",
-      [
-       "a:DCK"
-      ],
-      [
-       "a:DCY"
-      ]
-     ],
-     "reason": "K is on CY, so the angle DCK is the angle DCY"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s6",
-      "step:s5"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCY"
-      ],
-      [
-       "a:DCK"
-      ]
-     ],
-     "reason": "so the angle DCK is the angle BCY"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s7",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DCK"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s9",
+     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
       "given:h4",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DGK"
-      ]
-     ],
-     "reason": "the angle DGK equals its opposite angle KCD, a right angle"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h5",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -457,20 +352,20 @@
      "reason": "the angle GKC equals its opposite angle CDG, a right angle"
     },
     {
-     "id": "s11",
+     "id": "s5",
      "rule": "def.square_from",
      "inputs": [
       "given:D",
       "given:G",
       "given:K",
       "given:C",
+      "given:h5",
       "given:h6",
       "given:h7",
+      "step:s3",
       "given:h8",
       "step:s4",
-      "step:s9",
-      "step:s10",
-      "step:s8"
+      "given:h9"
      ],
      "result": [
       "sq",
@@ -479,10 +374,10 @@
      "reason": "DGKC has its four sides equal and its four angles right: it is a square"
     },
     {
-     "id": "s12",
+     "id": "s6",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s11",
+      "step:s5",
       "given:D",
       "given:C"
      ],

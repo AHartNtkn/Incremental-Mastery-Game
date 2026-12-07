@@ -45,6 +45,16 @@
     }
    ]
   },
+  "h2": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:GL",
+    "s:KL"
+   ]
+  ],
   "B": {
    "pt": "B",
    "at": [
@@ -59,45 +69,7 @@
     0.556644237
    ]
   },
-  "h2": [
-   "par",
-   "AE",
-   "FG"
-  ],
-  "E": {
-   "pt": "E",
-   "at": [
-    0.671532893,
-    0.321004212
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.781413641,
-    0.556644237
-   ]
-  },
   "h3": [
-   "par",
-   "AD",
-   "BC"
-  ],
-  "C": {
-   "pt": "C",
-   "at": [
-    0.700580198,
-    0.683527327
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.300580198,
-    0.683527327
-   ]
-  },
-  "h4": [
    "=",
    [
     "s:AB"
@@ -107,59 +79,104 @@
     "s:BE"
    ]
   ],
-  "o1": {
-   "seg": "AB"
+  "E": {
+   "pt": "E",
+   "at": [
+    0.671532893,
+    0.321004212
+   ]
   },
-  "o2": {
-   "seg": "CD"
+  "h4": [
+   "=",
+   [
+    "s:BN"
+   ],
+   [
+    "s:KL"
+   ]
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.391532894,
+    0.321004212
+   ],
+   "on": [
+    {
+     "ray": [
+      "Y",
+      "L"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
   },
   "h5": [
    "par",
-   "AD",
-   "BC"
+   "AE",
+   "FG"
   ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.781413641,
+    0.556644237
+   ]
+  },
   "h6": [
-   "par",
-   "AD",
-   "BC"
+   "pg",
+   "BKLN"
   ],
   "h7": [
-   "par",
-   "AG",
-   "EF"
-  ],
-  "h8": [
-   "par",
-   "AE",
-   "FG"
-  ],
-  "h9": [
-   "par",
-   "AE",
-   "FG"
-  ],
-  "h10": [
-   "par",
-   "AE",
-   "FG"
+   "pg",
+   "BEFK"
   ],
   "d1": {
-   "seg": "BC"
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.700580198,
+    0.683527327
+   ]
   },
   "d2": {
-   "seg": "AD"
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.300580198,
+    0.683527327
+   ]
   },
   "d3": {
-   "seg": "BE"
+   "seg": "AD"
   },
   "d4": {
-   "seg": "EF"
+   "seg": "BE"
   },
   "d5": {
-   "seg": "FG"
+   "seg": "EF"
   },
   "d6": {
+   "seg": "FG"
+  },
+  "d7": {
    "seg": "AC"
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.670460947,
+    0.919167352
+   ]
+  },
+  "d8": {
+   "seg": "NY"
   },
   "l1": [
    "line",
@@ -185,9 +202,26 @@
    "line",
    "FLG"
   ],
+  "d9": {
+   "seg": "CD"
+  },
+  "d10": {
+   "seg": "LY"
+  },
+  "d11": {
+   "seg": "LN"
+  },
   "l7": [
    "line",
+   "ANBE"
+  ],
+  "l8": [
+   "line",
    "FKLG"
+  ],
+  "l9": [
+   "line",
+   "NLY"
   ]
  },
  "traces": [
@@ -220,133 +254,9 @@
     },
     {
      "id": "s2",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:K",
-      "given:G",
-      "given:h2",
-      "given:h3",
-      "given:E",
-      "given:F",
-      "given:D",
-      "given:C"
-     ],
-     "result": [
-      "pg",
-      "ABKG"
-     ],
-     "reason": "AB is parallel to GK and AG to BK: ABKG is a parallelogram"
-    },
-    {
-     "id": "s3",
-     "rule": "I.34",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:AB"
-       ],
-       [
-        "s:GK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:AG"
-       ],
-       [
-        "s:BK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BAG"
-       ],
-       [
-        "a:BKG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:ABK"
-       ],
-       [
-        "a:AGK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABK"
-       ],
-       [
-        "t:AGK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABG"
-       ],
-       [
-        "t:BGK"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides of ABKG are equal: GK equals AB, so that: NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.seg_sum",
-     "inputs": [
-      "given:G",
-      "given:L",
-      "given:K"
-     ],
-     "result": [
-      "=",
-      [
-       "s:GK"
-      ],
-      [
-       "s:GL",
-       "s:KL"
-      ]
-     ],
-     "reason": "L is on GK: GK is GL and LK together"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s3#0",
-      "step:s4"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:GL",
-       "s:KL"
-      ]
-     ],
-     "reason": "AB equals GL and LK together"
-    },
-    {
-     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
-      "step:s5",
+      "given:h2",
       "step:s1"
      ],
      "result": [
@@ -362,11 +272,11 @@
      "reason": "put AG for its equal GL: AB equals AG and LK together"
     },
     {
-     "id": "s7",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s6",
-      "given:h4"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -382,10 +292,10 @@
      "reason": "and AB equals AG and BE together: AG with LK equals AG with BE"
     },
     {
-     "id": "s8",
+     "id": "s4",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s7"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -399,285 +309,11 @@
      "reason": "take away AG from both: LK equals BE"
     },
     {
-     "id": "s9",
-     "rule": "c.I31.line",
-     "inputs": [
-      "given:L",
-      "given:A",
-      "given:D"
-     ],
-     "result": {
-      "pt": "Y",
-      "at": [
-       0.670460947,
-       0.919167352
-      ],
-      "facts": [
-       [
-        "par",
-        "AD",
-        "LY"
-       ]
-      ]
-     },
-     "reason": "through L draw a straight line parallel to AD, so that: LN and BC are both parallel to AD, so they are parallel to one another"
-    },
-    {
-     "id": "s10",
-     "rule": "g.join",
-     "inputs": [
-      "step:s9",
-      "given:L"
-     ],
-     "result": {
-      "seg": "LY"
-     },
-     "reason": "join YL"
-    },
-    {
-     "id": "s11",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s10",
-      "step:s9",
-      "given:L"
-     ],
-     "result": {
-      "ray": [
-       "Y",
-       "L"
-      ]
-     },
-     "reason": "produce YL beyond L, towards AB, so that: LN and BC are both parallel to AD, so they are parallel to one another"
-    },
-    {
-     "id": "s12",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s11",
-      "given:o1",
-      "given:L",
-      "step:s9",
-      "given:A",
-      "given:B"
-     ],
-     "result": {
-      "pt": "N",
-      "at": [
-       0.391532894,
-       0.321004212
-      ],
-      "on": [
-       {
-        "ray": [
-         "Y",
-         "L"
-        ]
-       },
-       {
-        "seg": "AB"
-       }
-      ]
-     },
-     "reason": "mark N where it meets AB, so that: LN and BC are both parallel to AD, so they are parallel to one another"
-    },
-    {
-     "id": "s13",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s10",
-      "given:o2",
-      "given:L",
-      "step:s9",
-      "given:D",
-      "given:C"
-     ],
-     "result": {
-      "pt": "M",
-      "at": [
-       0.560580199,
-       0.683527327
-      ],
-      "on": [
-       {
-        "seg": "LY"
-       },
-       {
-        "seg": "CD"
-       }
-      ]
-     },
-     "reason": "mark M where it meets DC, so that: LM and BC are both parallel to AD, so they are parallel to one another"
-    },
-    {
-     "id": "s14",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s9#0",
-      "given:L",
-      "step:s9",
-      "step:s12"
-     ],
-     "result": [
-      "par",
-      "AD",
-      "LN"
-     ],
-     "reason": "N is on the parallel through L, so LN is parallel to AD"
-    },
-    {
-     "id": "s15",
-     "rule": "I.30",
-     "inputs": [
-      "step:s14",
-      "given:h5",
-      "given:A",
-      "given:D",
-      "given:L",
-      "step:s12",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "LN"
-     ],
-     "reason": "LN and BC are both parallel to AD, so they are parallel to one another, so that: the opposite sides of NBKL are equal: NB equals LK"
-    },
-    {
-     "id": "s16",
-     "rule": "I.30",
-     "inputs": [
-      "given:h6",
-      "given:h7",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C",
-      "given:G",
-      "given:E",
-      "given:F"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "EF"
-     ],
-     "reason": "BC and EF are both parallel to AD, so they are parallel to one another, so that: NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal"
-    },
-    {
-     "id": "s17",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "step:s12",
-      "given:B",
-      "given:K",
-      "given:L",
-      "given:h8",
-      "step:s15",
-      "given:A",
-      "given:E",
-      "given:F",
-      "given:G",
-      "given:C"
-     ],
-     "result": [
-      "pg",
-      "BKLN"
-     ],
-     "reason": "NB is parallel to LK and NL to BK: NBKL is a parallelogram"
-    },
-    {
-     "id": "s18",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:B",
-      "given:E",
-      "given:F",
-      "given:K",
-      "given:h9",
-      "step:s16",
-      "given:A",
-      "given:G",
-      "given:C"
-     ],
-     "result": [
-      "pg",
-      "BEFK"
-     ],
-     "reason": "BE is parallel to KF and BK to EF: BEFK is a parallelogram"
-    },
-    {
-     "id": "s19",
-     "rule": "I.34",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:BK"
-       ],
-       [
-        "s:LN"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:BN"
-       ],
-       [
-        "s:KL"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:KBN"
-       ],
-       [
-        "a:KLN"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BKL"
-       ],
-       [
-        "a:BNL"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BKL"
-       ],
-       [
-        "t:BLN"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BKN"
-       ],
-       [
-        "t:KLN"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides of NBKL are equal: NB equals LK, so that: NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal"
-    },
-    {
-     "id": "s20",
+     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
-      "step:s19#1",
-      "step:s8"
+      "given:h4",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -691,14 +327,14 @@
      "reason": "and LK equals BE: NB equals BE"
     },
     {
-     "id": "s21",
+     "id": "s6",
      "rule": "I.36",
      "inputs": [
-      "step:s20",
-      "given:h10",
-      "step:s17",
-      "step:s18",
-      "step:s12",
+      "step:s5",
+      "given:h5",
+      "given:h6",
+      "given:h7",
+      "given:N",
       "given:B",
       "given:K",
       "given:L",
@@ -718,7 +354,7 @@
        "q:BKLN"
       ]
      ],
-     "reason": "NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal, so that: put BEFK for its equal NBKL: GKCD is greater than BEFK"
+     "reason": "NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal"
     }
    ]
   }

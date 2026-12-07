@@ -55,6 +55,15 @@
     0.8
    ]
   },
+  "h2": [
+   "=",
+   [
+    "a:BAE"
+   ],
+   [
+    "a:DAE"
+   ]
+  ],
   "D": {
    "pt": "D",
    "at": [
@@ -62,15 +71,14 @@
     0.475
    ]
   },
-  "h2": [
-   "par",
-   "BC",
-   "DE"
-  ],
   "h3": [
-   "par",
-   "AB",
-   "EF"
+   "=",
+   [
+    "a:ADE"
+   ],
+   [
+    "a:CFE"
+   ]
   ],
   "h4": [
    "=",
@@ -154,30 +162,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:A",
-      "given:E",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAE"
-      ],
-      [
-       "a:DAE"
-      ]
-     ],
-     "reason": "the angle BAE is the angle DAE, since D is on AB"
-    },
-    {
-     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -191,153 +179,11 @@
      "reason": "so the angle CEF equals the angle DAE"
     },
     {
-     "id": "s4",
-     "rule": "I.29.ext",
-     "inputs": [
-      "given:h2",
-      "given:D",
-      "given:E",
-      "given:B",
-      "given:C",
-      "given:D",
-      "given:B",
-      "given:A"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADE"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "DE is parallel to BC and AB falls on them: the exterior angle ADE equals the interior opposite angle DBC, so that: the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC"
-    },
-    {
-     "id": "s5",
-     "rule": "I.29.ext",
-     "inputs": [
-      "given:h3",
-      "given:F",
-      "given:E",
-      "given:B",
-      "given:A",
-      "given:F",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABF"
-      ],
-      [
-       "a:CFE"
-      ]
-     ],
-     "reason": "EF is parallel to AB and BC falls on them: the exterior angle CFE equals the interior opposite angle FBA, so that: the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "the angle DBC is the angle ABC, since D is on BA"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "given:A",
-      "given:F"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ABF"
-      ]
-     ],
-     "reason": "the angle FBA is the angle CBA, since F is on BC"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s4",
-      "step:s6"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ADE"
-      ]
-     ],
-     "reason": "so the angle ADE equals the angle ABC"
-    },
-    {
-     "id": "s9",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s8",
-      "step:s7"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABF"
-      ],
-      [
-       "a:ADE"
-      ]
-     ],
-     "reason": "and so the angle ADE equals the angle FBA"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s9",
-      "step:s5"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADE"
-      ],
-      [
-       "a:CFE"
-      ]
-     ],
-     "reason": "and so the angle ADE equals the angle CFE"
-    },
-    {
-     "id": "s11",
+     "id": "s3",
      "rule": "I.26.asa",
      "inputs": [
-      "step:s3",
-      "step:s10",
+      "step:s2",
+      "given:h3",
       "given:h4",
       "given:A",
       "given:D",

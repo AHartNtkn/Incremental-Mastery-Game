@@ -110,11 +110,22 @@
     ]
    ]
   },
-  "C": {
-   "pt": "C",
+  "S": {
+   "pt": "S",
    "at": [
-    0.55,
-    0.730940108
+    0.52499999987,
+    0.687638837525
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ASR"
+     ]
+    ]
    ]
   },
   "N": {
@@ -135,30 +146,18 @@
     ]
    ]
   },
-  "P": {
-   "pt": "P",
+  "h3": [
+   "par",
+   "NQ",
+   "RS"
+  ],
+  "C": {
+   "pt": "C",
    "at": [
-    0.7,
-    0.687638837
-   ],
-   "on": [
-    {
-     "ray": [
-      "A",
-      "L"
-     ]
-    }
+    0.55,
+    0.730940108
    ]
   },
-  "h3": [
-   "=",
-   [
-    "R"
-   ],
-   [
-    "a:ANP"
-   ]
-  ],
   "d1": {
    "seg": "AC"
   },
@@ -187,41 +186,43 @@
   "d5": {
    "seg": "BE"
   },
-  "L": {
-   "pt": "L",
-   "at": [
-    0.6,
-    0.601036297
-   ]
-  },
   "d6": {
-   "seg": "AL"
-  },
-  "d7": {
-   "seg": "AP"
-  },
-  "d8": {
    "seg": "AM"
   },
-  "d9": {
+  "P": {
+   "pt": "P",
+   "at": [
+    0.7,
+    0.687638837
+   ],
+   "on": [
+    {
+     "ray": [
+      "A",
+      "L"
+     ]
+    }
+   ]
+  },
+  "d7": {
    "seg": "NP"
   },
-  "d10": {
+  "d8": {
    "seg": "BP"
   },
-  "d11": {
+  "d9": {
    "seg": "EP"
   },
-  "d12": {
+  "d10": {
    "seg": "FP"
   },
-  "d13": {
+  "d11": {
    "seg": "NQ"
   },
-  "d14": {
+  "d12": {
    "seg": "FQ"
   },
-  "d15": {
+  "d13": {
    "seg": "EQ"
   },
   "W": {
@@ -231,22 +232,25 @@
     0.466361654989
    ]
   },
-  "d16": {
+  "d14": {
    "seg": "AW"
   },
-  "d17": {
+  "d15": {
    "seg": "AR"
   },
-  "d18": {
+  "d16": {
    "circle": [
     "A",
     "P"
    ]
   },
-  "d19": {
+  "d17": {
    "seg": "FR"
   },
-  "d20": {
+  "d18": {
+   "seg": "RS"
+  },
+  "d19": {
    "seg": "QR"
   },
   "l1": [
@@ -257,6 +261,13 @@
    "line",
    "ACE"
   ],
+  "L": {
+   "pt": "L",
+   "at": [
+    0.6,
+    0.601036297
+   ]
+  },
   "l3": [
    "line",
    "BLE"
@@ -288,21 +299,30 @@
    "line",
    "AWR"
   ],
-  "d21": {
+  "d20": {
    "seg": "AB"
   },
+  "d21": {
+   "seg": "AL"
+  },
   "d22": {
-   "seg": "MP"
+   "seg": "AP"
   },
   "d23": {
-   "seg": "AR"
+   "seg": "MP"
   },
   "d24": {
+   "seg": "AR"
+  },
+  "d25": {
    "seg": "EF"
+  },
+  "d26": {
+   "seg": "NQ"
   },
   "l9": [
    "line",
-   "AFCNE"
+   "AFSCNE"
   ],
   "l10": [
    "line",
@@ -341,6 +361,18 @@
      "id": "s2",
      "rule": "g.join",
      "inputs": [
+      "given:Q",
+      "given:S"
+     ],
+     "result": {
+      "seg": "QS"
+     },
+     "reason": "join QS"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
       "given:N",
       "given:R"
      ],
@@ -350,181 +382,15 @@
      "reason": "join NR"
     },
     {
-     "id": "s3",
-     "rule": "c.I12",
-     "inputs": [
-      "given:R",
-      "given:A",
-      "given:C"
-     ],
-     "result": {
-      "pt": "S",
-      "at": [
-       0.52499999987,
-       0.687638837525
-      ],
-      "facts": [
-       [
-        "=",
-        [
-         "R"
-        ],
-        [
-         "a:ASR"
-        ]
-       ]
-      ]
-     },
-     "reason": "from R draw RS perpendicular to AC, so that: the triangles ARS and APM have two angles equal and the sides AR, AP opposite the right angles equal: RS equals PM"
-    },
-    {
      "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:Q",
-      "step:s3"
-     ],
-     "result": {
-      "seg": "QS"
-     },
-     "reason": "join QS"
-    },
-    {
-     "id": "s5",
-     "rule": "g.join",
-     "inputs": [
-      "given:R",
-      "step:s3"
-     ],
-     "result": {
-      "seg": "RS"
-     },
-     "reason": "join RS"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s3",
-      "given:N",
-      "given:Q",
-      "given:A"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ANQ"
-      ],
-      [
-       "a:QNS"
-      ]
-     ],
-     "reason": "S is on NA, so the angle QNS is the angle QNA"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:P",
-      "given:N",
-      "given:A",
-      "given:Q"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ANP"
-      ],
-      [
-       "a:ANQ"
-      ]
-     ],
-     "reason": "P is on NQ, so the angle ANQ is the angle ANP"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s6",
-      "step:s7"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ANP"
-      ],
-      [
-       "a:QNS"
-      ]
-     ],
-     "reason": "so the angle QNS is the angle ANP"
-    },
-    {
-     "id": "s9",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s8",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:QNS"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s3#0",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ASR"
-      ],
-      [
-       "a:QNS"
-      ]
-     ],
-     "reason": "the exterior angle ASR and the interior opposite angle SNQ are both right, so they are equal"
-    },
-    {
-     "id": "s11",
-     "rule": "I.28.ext",
-     "inputs": [
-      "step:s10",
-      "step:s3",
-      "given:R",
-      "given:N",
-      "given:Q",
-      "step:s3",
-      "given:N",
-      "given:A"
-     ],
-     "result": [
-      "par",
-      "NQ",
-      "RS"
-     ],
-     "reason": "AN falls on SR and NQ making the exterior angle ASR equal to the interior opposite angle SNQ: SR is parallel to NQ, so that: the opposite sides of the parallelogram RSNQ are equal"
-    },
-    {
-     "id": "s12",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:R",
-      "step:s3",
+      "given:S",
       "given:N",
       "given:Q",
       "step:s1",
-      "step:s11",
+      "given:h3",
       "given:A",
       "given:F"
      ],
@@ -535,10 +401,10 @@
      "reason": "RQ is parallel to SN and RS to QN: RSNQ is a parallelogram"
     },
     {
-     "id": "s13",
+     "id": "s5",
      "rule": "I.34",
      "inputs": [
-      "step:s12"
+      "step:s4"
      ],
      "result": [
       [
@@ -596,7 +462,7 @@
        ]
       ]
      ],
-     "reason": "the opposite sides of the parallelogram RSNQ are equal, so that: RS equals NQ, which is twice NP"
+     "reason": "the opposite sides of the parallelogram RSNQ are equal"
     }
    ]
   }

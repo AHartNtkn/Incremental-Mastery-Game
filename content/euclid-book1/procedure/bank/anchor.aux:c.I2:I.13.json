@@ -28,23 +28,8 @@
     0.4065
    ]
   },
-  "M": {
-   "pt": "M",
-   "at": [
-    0.5105,
-    0.5935
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:MX"
-     ],
-     [
-      "s:MY"
-     ]
-    ]
-   ]
+  "o1": {
+   "seg": "KM"
   },
   "K": {
    "pt": "K",
@@ -60,6 +45,24 @@
      ],
      [
       "a:KMX"
+     ]
+    ]
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.5105,
+    0.5935
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:MX"
+     ],
+     [
+      "s:MY"
      ]
     ]
    ]
@@ -147,22 +150,10 @@
     },
     {
      "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:M",
-      "given:K"
-     ],
-     "result": {
-      "seg": "KM"
-     },
-     "reason": "draw MK"
-    },
-    {
-     "id": "s5",
      "rule": "g.mark",
      "inputs": [
       "step:s3",
-      "step:s4",
+      "given:o1",
       "given:X",
       "step:s1",
       "given:M",
@@ -189,10 +180,10 @@
      "reason": "mark O where the circle meets MK, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "g.join",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:X"
      ],
      "result": {
@@ -201,10 +192,10 @@
      "reason": "join OX, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "g.join",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:Y"
      ],
      "result": {
@@ -213,12 +204,12 @@
      "reason": "join OY, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "rec.ray",
      "inputs": [
       "given:M",
       "given:K",
-      "step:s5"
+      "step:s4"
      ],
      "result": "same",
      "reason": "O lies on the straight line MK: on the ray MK, or beyond M",
@@ -230,10 +221,10 @@
      "feature": "whether O lies on the ray from M through K or on the ray opposite"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "I.13",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:M",
       "given:X",
       "given:Y"

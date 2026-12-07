@@ -62,6 +62,15 @@
     0.490698425
    ]
   },
+  "h4": [
+   "=",
+   [
+    "a:CBE"
+   ],
+   [
+    "a:CBO"
+   ]
+  ],
   "O": {
    "pt": "O",
    "at": [
@@ -69,6 +78,15 @@
     0.444807372
    ]
   },
+  "h5": [
+   "=",
+   [
+    "a:BCF"
+   ],
+   [
+    "a:BCO"
+   ]
+  ],
   "A": {
    "pt": "A",
    "at": [
@@ -166,50 +184,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:E",
-      "given:B",
-      "given:C",
-      "given:O"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBE"
-      ],
-      [
-       "a:CBO"
-      ]
-     ],
-     "reason": "O is on BE, so the angle EBC is the angle OBC"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:F",
-      "given:C",
-      "given:B",
-      "given:O"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCF"
-      ],
-      [
-       "a:BCO"
-      ]
-     ],
-     "reason": "O is on CF, so the angle FCB is the angle OCB"
-    },
-    {
-     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
       "step:s1#2",
-      "step:s2"
+      "given:h4"
      ],
      "result": [
       "=",
@@ -223,11 +201,11 @@
      "reason": "so the angle OBC equals the angle FCB"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
-      "step:s3"
+      "step:s2",
+      "given:h5"
      ],
      "result": [
       "=",
@@ -241,10 +219,10 @@
      "reason": "and so equals the angle OCB"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "I.6",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:B",
       "given:C",
       "given:O"

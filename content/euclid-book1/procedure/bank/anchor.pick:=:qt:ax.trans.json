@@ -4,32 +4,28 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:qt:ax.trans",
- "taken_from": "quadrilateral_half_the_triangle",
+ "taken_from": "parallelograms_two_sides_and_angle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "t:ABC"
+    "q:ABCD"
    ],
    [
-    "t:ADE",
-    "t:ADE",
-    "t:ADF",
-    "t:ADF"
+    "t:ABD",
+    "t:ABD"
    ]
   ],
   "h2": [
    "=",
    [
-    "q:AEDF",
-    "q:AEDF"
+    "t:ABD",
+    "t:ABD"
    ],
    [
-    "t:ADE",
-    "t:ADE",
-    "t:ADF",
-    "t:ADF"
+    "t:EFH",
+    "t:EFH"
    ]
   ]
  },
@@ -47,22 +43,21 @@
      "result": [
       "=",
       [
-       "q:AEDF",
-       "q:AEDF"
+       "q:ABCD"
       ],
       [
-       "t:ABC"
+       "t:EFH",
+       "t:EFH"
       ]
      ],
-     "reason": "so the triangle ABC is double of the quadrilateral EDFA: the quadrilateral is half the triangle",
+     "reason": "so ABCD is twice the triangle EFH",
      "pick": {
       "goal": "=:qt",
       "menu": [
+       "I.41",
        "ax.add",
        "ax.doubles",
-       "ax.halves",
        "ax.subst",
-       "ax.subtract",
        "ax.trans",
        "c.I42",
        "c.I44",

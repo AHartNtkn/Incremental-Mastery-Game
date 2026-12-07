@@ -49,6 +49,15 @@
     }
    ]
   },
+  "h3": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AB"
+   ]
+  ],
   "A": {
    "pt": "A",
    "at": [
@@ -354,27 +363,9 @@
     },
     {
      "id": "s3",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AB"
-      ]
-     ],
-     "reason": "AB is a side of both rectangles"
-    },
-    {
-     "id": "s4",
      "rule": "lem.rect_of_equal",
      "inputs": [
-      "step:s3",
+      "given:h3",
       "step:s2"
      ],
      "result": [

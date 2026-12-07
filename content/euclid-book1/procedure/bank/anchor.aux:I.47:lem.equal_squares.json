@@ -40,10 +40,11 @@
   "h2": [
    "=",
    [
-    "R"
+    "S:AC"
    ],
    [
-    "a:ADC"
+    "S:AD",
+    "S:CD"
    ]
   ],
   "D": {
@@ -56,10 +57,10 @@
   "h3": [
    "=",
    [
-    "s:AB"
+    "S:AB"
    ],
    [
-    "s:AD"
+    "S:AD"
    ]
   ],
   "d1": {
@@ -109,31 +110,10 @@
     },
     {
      "id": "s2",
-     "rule": "I.47",
-     "inputs": [
-      "given:h2",
-      "given:A",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AC"
-      ],
-      [
-       "S:AD",
-       "S:CD"
-      ]
-     ],
-     "reason": "ADC is right-angled at D, so the square on AC equals the squares on AD and DC, so that: equal squares stand on equal straight lines, so CB equals CD"
-    },
-    {
-     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -149,28 +129,11 @@
      "reason": "both equal the square on AC, so the squares on AB, BC together equal the squares on AD, DC"
     },
     {
-     "id": "s4",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AB"
-      ],
-      [
-       "S:AD"
-      ]
-     ],
-     "reason": "AB equals AD, so the squares on them are equal, so that: equal squares stand on equal straight lines, so CB equals CD"
-    },
-    {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.subtract",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -184,10 +147,10 @@
      "reason": "take the equal squares on AB and AD away: the squares on BC and DC are equal"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "lem.equal_squares",
      "inputs": [
-      "step:s5"
+      "step:s3"
      ],
      "result": [
       "=",

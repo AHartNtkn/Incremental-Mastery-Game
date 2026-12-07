@@ -99,6 +99,15 @@
     "a:FBK"
    ]
   ],
+  "h4": [
+   "=",
+   [
+    "s:BF"
+   ],
+   [
+    "s:BF"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -259,29 +268,11 @@
     },
     {
      "id": "s5",
-     "rule": "ax.common",
-     "inputs": [
-      "given:F",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BF"
-      ],
-      [
-       "s:BF"
-      ]
-     ],
-     "reason": "FB is common to the triangles FBK and FBG"
-    },
-    {
-     "id": "s6",
      "rule": "I.26.aas",
      "inputs": [
       "given:h3",
       "step:s4",
-      "step:s5",
+      "given:h4",
       "given:F",
       "given:B",
       "given:K",
@@ -318,7 +309,7 @@
        ]
       ]
      ],
-     "reason": "two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG, so that: FK equals FG, the radius: K is on the circle"
+     "reason": "two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG"
     }
    ]
   }

@@ -32,7 +32,10 @@
    ]
   },
   "o2": {
-   "seg": "AC"
+   "ray": [
+    "A",
+    "C"
+   ]
   },
   "d1": {
    "seg": "AB"
@@ -94,22 +97,6 @@
     },
     {
      "id": "s3",
-     "rule": "g.produce",
-     "inputs": [
-      "given:o2",
-      "given:A",
-      "given:C"
-     ],
-     "result": {
-      "ray": [
-       "A",
-       "C"
-      ]
-     },
-     "reason": "produce AC beyond C, so that: bisect BE at L"
-    },
-    {
-     "id": "s4",
      "rule": "g.circle",
      "inputs": [
       "step:s2",
@@ -124,11 +111,11 @@
      "reason": "with centre F and radius FA describe a circle, so that: bisect BE at L"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "g.mark",
      "inputs": [
-      "step:s4",
       "step:s3",
+      "given:o2",
       "step:s2",
       "given:A",
       "given:A",
@@ -158,11 +145,11 @@
      "reason": "mark E where it meets AC produced, so that: bisect BE at L"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s5"
+      "step:s4"
      ],
      "result": {
       "seg": "BE"
@@ -170,11 +157,11 @@
      "reason": "join BE, so that: bisect BE at L"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "c.I10",
      "inputs": [
       "given:B",
-      "step:s5"
+      "step:s4"
      ],
      "result": {
       "pt": "L",

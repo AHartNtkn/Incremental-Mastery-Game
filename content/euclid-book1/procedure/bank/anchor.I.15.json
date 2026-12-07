@@ -4,69 +4,66 @@
  "item": null,
  "anchor_of": "I.15",
  "written_anchor": "I.15",
- "taken_from": "bisecting_diagonals_parallelogram",
+ "taken_from": "crossed_triangles_equal",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.2,
-    0.5
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.8,
-    0.5
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.6,
-    0.673205081
+    0.289753449,
+    0.252674821
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.4,
-    0.326794919
+    0.638837473,
+    0.720398398
    ]
   },
-  "O": {
-   "pt": "O",
+  "C": {
+   "pt": "C",
    "at": [
-    0.5,
-    0.5
+    0.29415476,
+    0.659621535
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.782157326,
+    0.33949891
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.495096993,
+    0.527806337
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AC"
   },
   "d3": {
-   "seg": "CD"
+   "seg": "BD"
   },
   "d4": {
    "seg": "AD"
   },
   "d5": {
-   "seg": "AC"
-  },
-  "d6": {
-   "seg": "BD"
+   "seg": "BC"
   },
   "l1": [
    "line",
-   "AOC"
+   "ARD"
   ],
   "l2": [
    "line",
-   "BOD"
+   "BRC"
   ]
  },
  "traces": [
@@ -78,21 +75,21 @@
      "rule": "I.15",
      "inputs": [
       "given:A",
+      "given:D",
       "given:C",
       "given:B",
-      "given:D",
-      "given:O"
+      "given:R"
      ],
      "result": [
       "=",
       [
-       "a:AOB"
+       "a:ARC"
       ],
       [
-       "a:COD"
+       "a:BRD"
       ]
      ],
-     "reason": "AC and BD cut at O, so the vertical angles AOB and COD are equal, so that: the triangles AOB and COD have two sides and the included angle equal, so the angles OAB and OCD are equal"
+     "reason": "AD and BC cut at R: the vertical angles ARC and BRD are equal, so that: the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal"
     }
    ]
   }

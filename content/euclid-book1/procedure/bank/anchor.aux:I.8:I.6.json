@@ -62,19 +62,15 @@
     0.683527327
    ]
   },
-  "o1": {
-   "seg": "AC"
-  },
-  "o2": {
-   "seg": "FG"
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.781413641,
-    0.556644237
+  "h4": [
+   "=",
+   [
+    "a:ALG"
+   ],
+   [
+    "a:BAC"
    ]
-  },
+  ],
   "G": {
    "pt": "G",
    "at": [
@@ -82,24 +78,39 @@
     0.556644237
    ]
   },
-  "h4": [
-   "pg",
-   "AEFG"
-  ],
-  "E": {
-   "pt": "E",
+  "L": {
+   "pt": "L",
    "at": [
-    0.671532893,
-    0.321004212
-   ]
-  },
-  "K": {
-   "pt": "K",
-   "at": [
-    0.641413641,
+    0.501413642,
     0.556644237
+   ],
+   "on": [
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "FG"
+    }
    ]
   },
+  "h5": [
+   "=",
+   [
+    "a:CAD"
+   ],
+   [
+    "a:CAG"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:CAG"
+   ],
+   [
+    "a:GAL"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -112,11 +123,28 @@
   "d4": {
    "seg": "AD"
   },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.671532893,
+    0.321004212
+   ]
+  },
   "d5": {
    "seg": "BE"
   },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.781413641,
+    0.556644237
+   ]
+  },
   "d6": {
-   "seg": "EF"
+   "seg": "FG"
+  },
+  "d7": {
+   "seg": "AC"
   },
   "l1": [
    "line",
@@ -126,6 +154,13 @@
    "line",
    "AGD"
   ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.641413641,
+    0.556644237
+   ]
+  },
   "l3": [
    "line",
    "GKF"
@@ -133,6 +168,17 @@
   "l4": [
    "line",
    "BKC"
+  ],
+  "d8": {
+   "seg": "EF"
+  },
+  "l5": [
+   "line",
+   "FKLG"
+  ],
+  "l6": [
+   "line",
+   "ALC"
   ]
  },
  "traces": [
@@ -170,153 +216,9 @@
     },
     {
      "id": "s2",
-     "rule": "g.mark",
-     "inputs": [
-      "given:o1",
-      "given:o2",
-      "given:A",
-      "given:C",
-      "given:G",
-      "given:F"
-     ],
-     "result": {
-      "pt": "L",
-      "at": [
-       0.501413642,
-       0.556644237
-      ],
-      "on": [
-       {
-        "seg": "AC"
-       },
-       {
-        "seg": "FG"
-       }
-      ]
-     },
-     "reason": "mark L where it meets GF, so that: AL falls on the parallels AB and GK: the alternate angles BAL and ALG are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "def.parallelogram",
-     "inputs": [
-      "given:h4"
-     ],
-     "result": [
-      "par",
-      "AE",
-      "FG"
-     ],
-     "reason": "the opposite sides AE and GF of AEFG are parallel"
-    },
-    {
-     "id": "s4",
-     "rule": "I.29.alt",
-     "inputs": [
-      "step:s3",
-      "given:B",
-      "given:A",
-      "given:K",
-      "given:G",
-      "given:A",
-      "step:s2",
-      "given:E",
-      "given:F"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ALG"
-      ],
-      [
-       "a:BAL"
-      ]
-     ],
-     "reason": "AL falls on the parallels AB and GK: the alternate angles BAL and ALG are equal, so that: the angles GAL, GLA of the triangle AGL are equal: GL equals GA"
-    },
-    {
-     "id": "s5",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:A",
-      "given:B",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAC"
-      ],
-      [
-       "a:BAL"
-      ]
-     ],
-     "reason": "L is on AC: the angle BAL is the angle BAC"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:A",
-      "given:C",
-      "given:G"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CAD"
-      ],
-      [
-       "a:CAG"
-      ]
-     ],
-     "reason": "G is on AD: the angle DAC is the angle GAC"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:A",
-      "given:G",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CAG"
-      ],
-      [
-       "a:GAL"
-      ]
-     ],
-     "reason": "L is on AC: the angle GAC is the angle GAL"
-    },
-    {
-     "id": "s8",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
-      "step:s5"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ALG"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "so the angle ALG equals the angle BAC"
-    },
-    {
-     "id": "s9",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s8",
+      "given:h4",
       "step:s1"
      ],
      "result": [
@@ -331,11 +233,11 @@
      "reason": "which equals the angle DAC"
     },
     {
-     "id": "s10",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s9",
-      "step:s6"
+      "step:s2",
+      "given:h5"
      ],
      "result": [
       "=",
@@ -349,11 +251,11 @@
      "reason": "which is the angle GAC"
     },
     {
-     "id": "s11",
+     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "step:s10",
-      "step:s7"
+      "step:s3",
+      "given:h6"
      ],
      "result": [
       "=",
@@ -367,13 +269,13 @@
      "reason": "which is the angle GAL: the angles GLA and GAL are equal"
     },
     {
-     "id": "s12",
+     "id": "s5",
      "rule": "I.6",
      "inputs": [
-      "step:s11",
+      "step:s4",
       "given:A",
       "given:G",
-      "step:s2"
+      "given:L"
      ],
      "result": [
       "=",

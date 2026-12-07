@@ -7,6 +7,65 @@
  "taken_from": "square_diagonal_less_than_rectangle",
  "params": {},
  "givens": {
+  "F": {
+   "pt": "F",
+   "at": [
+    0.835714286,
+    0.511967462
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.485714286,
+    0.511967462
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.485714286,
+    0.861967462
+   ],
+   "on": [
+    {
+     "circle": [
+      "G",
+      "B"
+     ]
+    },
+    {
+     "seg": "GK"
+    }
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:FGL"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:FLG"
+   ],
+   [
+    "a:GFL"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:EFL"
+   ],
+   [
+    "a:GFL"
+   ]
+  ],
   "E": {
    "pt": "E",
    "at": [
@@ -14,6 +73,24 @@
     0.511967462
    ]
   },
+  "h4": [
+   "=",
+   [
+    "a:EFL"
+   ],
+   [
+    "a:GFL"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "a:EFL"
+   ],
+   [
+    "a:EFM"
+   ]
+  ],
   "M": {
    "pt": "M",
    "at": [
@@ -29,30 +106,23 @@
     }
    ]
   },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.835714286,
-    0.511967462
-   ]
-  },
-  "h1": [
+  "h6": [
    "=",
    [
-    "R"
+    "a:EFL"
    ],
    [
-    "a:FEM"
+    "a:EFM"
    ]
   ],
-  "h2": [
+  "h7": [
    "=",
    [
     "R"
    ],
    [
     "a:EFM",
-    "a:EFM"
+    "a:EMF"
    ]
   ],
   "B": {
@@ -82,33 +152,30 @@
   "d2": {
    "seg": "DH"
   },
-  "L": {
-   "pt": "L",
-   "at": [
-    0.485714286,
-    0.861967462
-   ],
-   "on": [
-    {
-     "circle": [
-      "G",
-      "B"
-     ]
-    },
-    {
-     "seg": "GK"
-    }
-   ]
-  },
   "d3": {
-   "seg": "FL"
+   "seg": "GH"
   },
-  "G": {
-   "pt": "G",
+  "K": {
+   "pt": "K",
    "at": [
     0.485714286,
-    0.511967462
+    1.211967462
    ]
+  },
+  "d4": {
+   "seg": "GK"
+  },
+  "d5": {
+   "circle": [
+    "G",
+    "B"
+   ]
+  },
+  "d6": {
+   "seg": "BL"
+  },
+  "d7": {
+   "seg": "FL"
   },
   "l1": [
    "line",
@@ -122,90 +189,21 @@
    "line",
    "DEH"
   ],
-  "K": {
-   "pt": "K",
-   "at": [
-    0.485714286,
-    1.211967462
-   ]
-  },
   "l4": [
    "line",
    "GLK"
   ],
   "l5": [
    "line",
-   "DMH"
+   "BGEF"
   ],
   "l6": [
    "line",
-   "FML"
-  ],
-  "N": {
-   "pt": "N",
-   "at": [
-    0.485714286,
-    0.711967462
-   ],
-   "on": [
-    {
-     "ray": [
-      "P",
-      "M"
-     ]
-    },
-    {
-     "seg": "GK"
-    }
-   ]
-  },
-  "l7": [
-   "line",
-   "GNK"
-  ],
-  "d4": {
-   "seg": "GH"
-  },
-  "d5": {
-   "seg": "GK"
-  },
-  "d6": {
-   "circle": [
-    "G",
-    "B"
-   ]
-  },
-  "d7": {
-   "seg": "BL"
-  },
-  "P": {
-   "pt": "P",
-   "at": [
-    1.335714286,
-    0.711967462
-   ]
-  },
-  "d8": {
-   "seg": "MP"
-  },
-  "d9": {
-   "seg": "NP"
-  },
-  "l8": [
-   "line",
-   "NMP"
-  ],
-  "l9": [
-   "line",
-   "BGEF"
-  ],
-  "l10": [
-   "line",
    "DEMH"
   ],
-  "l11": [
+  "l7": [
    "line",
-   "GNLK"
+   "FML"
   ]
  },
  "traces": [
@@ -216,9 +214,9 @@
      "id": "s1",
      "rule": "I.32.sum",
      "inputs": [
-      "given:E",
-      "given:M",
-      "given:F"
+      "given:F",
+      "given:G",
+      "given:L"
      ],
      "result": [
       "=",
@@ -227,12 +225,12 @@
        "R"
       ],
       [
-       "a:EFM",
-       "a:EMF",
-       "a:FEM"
+       "a:FGL",
+       "a:FLG",
+       "a:GFL"
       ]
      ],
-     "reason": "the three angles of the triangle EMF together equal two right angles, so that: so the sides EM and EF opposite them are equal",
+     "reason": "the three angles of the triangle FGL together equal two right angles, so that: so the sides EM and EF opposite them are equal",
      "aux": {
       "for": "I.6",
       "at": "s68"
@@ -253,11 +251,11 @@
       ],
       [
        "R",
-       "a:EFM",
-       "a:EMF"
+       "a:FLG",
+       "a:GFL"
       ]
      ],
-     "reason": "the angle MEF is a right angle"
+     "reason": "the angle FGL is a right angle"
     },
     {
      "id": "s3",
@@ -271,18 +269,113 @@
        "R"
       ],
       [
-       "a:EFM",
-       "a:EMF"
+       "a:FLG",
+       "a:GFL"
       ]
      ],
-     "reason": "take a right angle from both: the angles EMF, EFM together make a right angle"
+     "reason": "take one right angle from both: the angles GFL and GLF together make one right angle"
     },
     {
      "id": "s4",
-     "rule": "ax.trans",
+     "rule": "ax.subst",
      "inputs": [
       "step:s3",
       "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:GFL",
+       "a:GFL"
+      ]
+     ],
+     "reason": "put the angle GFL for its equal GLF"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EFL",
+       "a:GFL"
+      ]
+     ],
+     "reason": "put the angle EFL for GFL"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "given:h4"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EFL",
+       "a:EFL"
+      ]
+     ],
+     "reason": "and for the other"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s6",
+      "given:h5"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EFL",
+       "a:EFM"
+      ]
+     ],
+     "reason": "put the angle MFE for LFE"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s7",
+      "given:h6"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EFM",
+       "a:EFM"
+      ]
+     ],
+     "reason": "and for the other: twice the angle EFM is a right angle"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h7",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -298,10 +391,10 @@
      "reason": "as twice the angle EFM does"
     },
     {
-     "id": "s5",
+     "id": "s10",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s4"
+      "step:s9"
      ],
      "result": [
       "=",
@@ -315,10 +408,10 @@
      "reason": "take the angle EFM from both: the angles EMF and EFM are equal"
     },
     {
-     "id": "s6",
+     "id": "s11",
      "rule": "I.6",
      "inputs": [
-      "step:s5",
+      "step:s10",
       "given:E",
       "given:F",
       "given:M"

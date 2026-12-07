@@ -72,7 +72,34 @@
     "a:BPG"
    ],
    [
+    "a:GPH"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:BPG"
+   ],
+   [
     "a:GBP"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "a:CBP"
+   ],
+   [
+    "a:GBP"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "a:CBH"
+   ],
+   [
+    "a:CBP"
    ]
   ],
   "A": {
@@ -305,70 +332,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:H",
-      "given:P",
-      "given:G",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BPG"
-      ],
-      [
-       "a:GPH"
-      ]
-     ],
-     "reason": "H is on PB, so the angle GPH is the angle GPB"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:G",
-      "given:B",
-      "given:P",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBP"
-      ],
-      [
-       "a:GBP"
-      ]
-     ],
-     "reason": "C is on BG, so the angle GBP is the angle CBP"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:P",
-      "given:B",
-      "given:C",
-      "given:H"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBH"
-      ],
-      [
-       "a:CBP"
-      ]
-     ],
-     "reason": "H is on BP, so the angle CBP is the angle CBH"
-    },
-    {
-     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -382,11 +349,11 @@
      "reason": "so the angle BHC equals the angle GPB"
     },
     {
-     "id": "s6",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s5",
-      "given:h2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -400,11 +367,11 @@
      "reason": "which equals the angle GBP"
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "step:s6",
-      "step:s3"
+      "step:s3",
+      "given:h4"
      ],
      "result": [
       "=",
@@ -418,11 +385,11 @@
      "reason": "which is the angle CBP"
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
-      "step:s7",
-      "step:s4"
+      "step:s4",
+      "given:h5"
      ],
      "result": [
       "=",
@@ -436,10 +403,10 @@
      "reason": "which is the angle CBH: the angles CHB and CBH are equal"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "I.6",
      "inputs": [
-      "step:s8",
+      "step:s5",
       "given:B",
       "given:C",
       "given:H"

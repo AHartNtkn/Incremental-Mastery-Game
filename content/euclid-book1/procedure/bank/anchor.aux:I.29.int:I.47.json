@@ -9,13 +9,20 @@
  "givens": {
   "h1": [
    "par",
-   "AD",
-   "EP"
+   "AB",
+   "CD"
   ],
   "A": {
    "pt": "A",
    "at": [
     0.247,
+    0.288
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.797,
     0.288
    ]
   },
@@ -26,6 +33,57 @@
     0.688
    ]
   },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.797,
+    0.688
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BAD"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:ADC"
+   ],
+   [
+    "a:ADG"
+   ]
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.412,
+    0.688
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "R",
+    "R"
+   ],
+   [
+    "a:ADG",
+    "a:DGE"
+   ]
+  ],
   "E": {
    "pt": "E",
    "at": [
@@ -44,21 +102,15 @@
     }
    ]
   },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.412,
-    0.688
+  "h5": [
+   "=",
+   [
+    "a:DGE"
    ],
-   "on": [
-    {
-     "seg": "KP"
-    },
-    {
-     "seg": "CD"
-    }
+   [
+    "a:DGP"
    ]
-  },
+  ],
   "P": {
    "pt": "P",
    "at": [
@@ -66,48 +118,39 @@
     0.548
    ]
   },
-  "h2": [
+  "h6": [
    "=",
    [
+    "R",
     "R"
    ],
    [
-    "a:DAE"
+    "a:CGP",
+    "a:DGP"
    ]
   ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.797,
-    0.288
-   ]
-  },
   "d1": {
    "seg": "AB"
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.797,
-    0.688
-   ]
-  },
   "d2": {
-   "seg": "CD"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "AD"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "AP"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "BP"
+   "seg": "AP"
   },
   "d6": {
-   "seg": "CP"
+   "seg": "BP"
   },
   "d7": {
+   "seg": "CP"
+  },
+  "d8": {
    "seg": "DP"
   },
   "K": {
@@ -117,10 +160,10 @@
     0.948
    ]
   },
-  "d8": {
+  "d9": {
    "seg": "KP"
   },
-  "d9": {
+  "d10": {
    "seg": "EK"
   },
   "l1": [
@@ -139,11 +182,8 @@
    "line",
    "CGD"
   ],
-  "d10": {
-   "seg": "BC"
-  },
   "d11": {
-   "seg": "EP"
+   "seg": "GE"
   },
   "l5": [
    "line",
@@ -160,12 +200,11 @@
      "inputs": [
       "given:h1",
       "given:A",
+      "given:B",
       "given:D",
-      "given:E",
-      "given:G",
+      "given:C",
       "given:A",
-      "given:E",
-      "given:P"
+      "given:D"
      ],
      "result": [
       "=",
@@ -174,14 +213,14 @@
        "R"
       ],
       [
-       "a:AEG",
-       "a:DAE"
+       "a:ADC",
+       "a:BAD"
       ]
      ],
-     "reason": "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles, so that: AEP is right-angled at E: the square on PA equals the squares on PE and EA",
+     "reason": "AD falls on the parallels AB and DC: the interior angles BAD and ADC together equal two right angles, so that: CGP is right-angled at G: the square on PC equals the squares on PG and GC",
      "aux": {
       "for": "I.47",
-      "at": "s41"
+      "at": "s43"
      }
     },
     {
@@ -199,10 +238,10 @@
       ],
       [
        "R",
-       "a:AEG"
+       "a:ADC"
       ]
      ],
-     "reason": "the angle DAE is a right angle"
+     "reason": "the angle BAD is a right angle"
     },
     {
      "id": "s3",
@@ -216,37 +255,17 @@
        "R"
       ],
       [
-       "a:AEG"
+       "a:ADC"
       ]
      ],
-     "reason": "take one right angle from both: the angle AEG is a right angle"
+     "reason": "take one right angle from both: the angle ADC is a right angle"
     },
     {
      "id": "s4",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:G",
-      "given:E",
-      "given:A",
-      "given:P"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AEG"
-      ],
-      [
-       "a:AEP"
-      ]
-     ],
-     "reason": "P is on EG, so the angle PEA is the angle GEA"
-    },
-    {
-     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
       "step:s3",
-      "step:s4"
+      "given:h3"
      ],
      "result": [
       "=",
@@ -254,31 +273,123 @@
        "R"
       ],
       [
-       "a:AEP"
+       "a:ADG"
       ]
      ],
-     "reason": "so the angle PEA is a right angle"
+     "reason": "so the angle GDA is a right angle"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h4",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:DGE"
+      ]
+     ],
+     "reason": "the angle ADG is a right angle"
     },
     {
      "id": "s6",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DGE"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle DGE is a right angle"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s6",
+      "given:h5"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DGP"
+      ]
+     ],
+     "reason": "so the angle PGD is a right angle"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h6",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:CGP"
+      ]
+     ],
+     "reason": "the angle DGP is a right angle"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CGP"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle CGP is a right angle"
+    },
+    {
+     "id": "s10",
      "rule": "I.47",
      "inputs": [
-      "step:s5",
-      "given:A",
-      "given:E",
+      "step:s9",
+      "given:C",
+      "given:G",
       "given:P"
      ],
      "result": [
       "=",
       [
-       "S:AE",
-       "S:EP"
+       "S:CG",
+       "S:GP"
       ],
       [
-       "S:AP"
+       "S:CP"
       ]
      ],
-     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA, so that: add: the squares on PA and PC equal the squares on PE, EA, PG and GC"
+     "reason": "CGP is right-angled at G: the square on PC equals the squares on PG and GC"
     }
    ]
   }

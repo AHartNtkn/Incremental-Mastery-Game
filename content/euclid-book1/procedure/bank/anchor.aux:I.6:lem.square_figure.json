@@ -45,37 +45,6 @@
     }
    ]
   },
-  "h2": [
-   "par",
-   "BX",
-   "DG"
-  ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.3,
-    0.442717804
-   ]
-  },
-  "X": {
-   "pt": "X",
-   "at": [
-    0.3,
-    -0.057282196
-   ]
-  },
-  "h3": [
-   "par",
-   "BX",
-   "CY"
-  ],
-  "Y": {
-   "pt": "Y",
-   "at": [
-    0.8,
-    -0.057282196
-   ]
-  },
   "K": {
    "pt": "K",
    "at": [
@@ -91,15 +60,41 @@
     }
    ]
   },
+  "h2": [
+   "=",
+   [
+    "s:CD"
+   ],
+   [
+    "s:GK"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:CK"
+   ],
+   [
+    "s:DG"
+   ]
+  ],
   "h4": [
-   "par",
-   "BC",
-   "GK"
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CDG"
+   ]
   ],
   "h5": [
-   "par",
-   "BX",
-   "DG"
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:DGK"
+   ]
   ],
   "h6": [
    "=",
@@ -107,7 +102,7 @@
     "R"
    ],
    [
-    "a:CBX"
+    "a:CKG"
    ]
   ],
   "h7": [
@@ -116,22 +111,37 @@
     "R"
    ],
    [
-    "a:BCY"
+    "a:DCK"
    ]
   ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.3,
+    0.442717804
+   ]
+  },
   "d1": {
    "seg": "BC"
   },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.8,
+    -0.057282196
+   ]
+  },
   "d2": {
-   "seg": "BX"
-  },
-  "d3": {
-   "seg": "XY"
-  },
-  "d4": {
    "seg": "CY"
   },
-  "d5": {
+  "X": {
+   "pt": "X",
+   "at": [
+    0.3,
+    -0.057282196
+   ]
+  },
+  "d3": {
    "seg": "CX"
   },
   "M": {
@@ -141,7 +151,7 @@
     -0.307282196
    ]
   },
-  "d6": {
+  "d4": {
    "seg": "DM"
   },
   "N": {
@@ -151,10 +161,10 @@
     0.092717804
    ]
   },
-  "d7": {
+  "d5": {
    "seg": "GN"
   },
-  "d8": {
+  "d6": {
    "seg": "HN"
   },
   "l1": [
@@ -226,6 +236,12 @@
    "line",
    "CKY"
   ],
+  "d7": {
+   "seg": "BX"
+  },
+  "d8": {
+   "seg": "XY"
+  },
   "l10": [
    "line",
    "DGFM"
@@ -265,301 +281,6 @@
     },
     {
      "id": "s2",
-     "rule": "I.30",
-     "inputs": [
-      "given:h2",
-      "given:h3",
-      "given:B",
-      "given:X",
-      "given:D",
-      "given:G",
-      "given:C",
-      "given:Y"
-     ],
-     "result": [
-      "par",
-      "CY",
-      "DG"
-     ],
-     "reason": "DG and CY are both parallel to BX, so they are parallel to one another, so that: the opposite sides and angles of the parallelogram DGKC are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:D",
-      "given:G",
-      "given:K",
-      "given:C",
-      "step:s2",
-      "given:h4",
-      "given:Y",
-      "given:B"
-     ],
-     "result": [
-      "pg",
-      "CDGK"
-     ],
-     "reason": "DG is parallel to CK and GK to DC: DGKC is a parallelogram"
-    },
-    {
-     "id": "s4",
-     "rule": "I.34",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:CD"
-       ],
-       [
-        "s:GK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:CK"
-       ],
-       [
-        "s:DG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:DCK"
-       ],
-       [
-        "a:DGK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:CDG"
-       ],
-       [
-        "a:CKG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:CDG"
-       ],
-       [
-        "t:CGK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:CDK"
-       ],
-       [
-        "t:DGK"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides and angles of the parallelogram DGKC are equal, so that: the figure DGKC is the square on DC"
-    },
-    {
-     "id": "s5",
-     "rule": "I.29.ext",
-     "inputs": [
-      "given:h5",
-      "given:D",
-      "given:G",
-      "given:B",
-      "given:X",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CDG"
-      ],
-      [
-       "a:DBX"
-      ]
-     ],
-     "reason": "DG is parallel to BX and CB falls on them: the exterior angle CDG equals the interior opposite angle DBX, so that: the figure DGKC is the square on DC"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "given:X",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:DBX"
-      ]
-     ],
-     "reason": "D is on BC, so the angle DBX is the angle CBX"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s5",
-      "step:s6"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:CDG"
-      ]
-     ],
-     "reason": "so the angle CDG equals the angle CBX"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s7",
-      "given:h6"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:CDG"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s9",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:C",
-      "given:Y",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCY"
-      ],
-      [
-       "a:DCY"
-      ]
-     ],
-     "reason": "D is on CB, so the angle DCY is the angle BCY"
-    },
-    {
-     "id": "s10",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:K",
-      "given:C",
-      "given:D",
-      "given:Y"
-     ],
-     "result": [
-      "=",
-      [
-       "a:DCK"
-      ],
-      [
-       "a:DCY"
-      ]
-     ],
-     "reason": "K is on CY, so the angle DCK is the angle DCY"
-    },
-    {
-     "id": "s11",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s10",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCY"
-      ],
-      [
-       "a:DCK"
-      ]
-     ],
-     "reason": "so the angle DCK is the angle BCY"
-    },
-    {
-     "id": "s12",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s11",
-      "given:h7"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DCK"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s13",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s4#2",
-      "step:s12"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DGK"
-      ]
-     ],
-     "reason": "the angle DGK equals its opposite angle KCD, a right angle"
-    },
-    {
-     "id": "s14",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s4#3",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:CKG"
-      ]
-     ],
-     "reason": "the angle GKC equals its opposite angle CDG, a right angle"
-    },
-    {
-     "id": "s15",
      "rule": "def.square_from",
      "inputs": [
       "given:D",
@@ -567,12 +288,12 @@
       "given:K",
       "given:C",
       "step:s1",
-      "step:s4#0",
-      "step:s4#1",
-      "step:s8",
-      "step:s13",
-      "step:s14",
-      "step:s12"
+      "given:h2",
+      "given:h3",
+      "given:h4",
+      "given:h5",
+      "given:h6",
+      "given:h7"
      ],
      "result": [
       "sq",
@@ -581,10 +302,10 @@
      "reason": "DGKC has its four sides equal and its four angles right: it is a square"
     },
     {
-     "id": "s16",
+     "id": "s3",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s15",
+      "step:s2",
       "given:D",
       "given:C"
      ],

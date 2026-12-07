@@ -4,31 +4,31 @@
  "item": null,
  "anchor_of": "g.circle",
  "written_anchor": "aux:g.circle:I.47",
- "taken_from": "obtuse_from_greater_square",
+ "taken_from": "square_eight_times",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
-   "at": [
-    0.435218188,
-    0.424474351
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.329563623,
-    0.651051298
+    0.535238473,
+    0.512825755
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.464761527,
+    0.487174245
    ]
   },
   "o1": {
-   "seg": "AK"
+   "seg": "BK"
   },
   "K": {
    "pt": "K",
    "at": [
-    0.435218188,
-    0.124474351
+    0.496761208,
+    0.618541174
    ],
    "facts": [
     [
@@ -37,16 +37,9 @@
       "R"
      ],
      [
-      "a:CAK"
+      "a:ABK"
      ]
     ]
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.735218188,
-    0.424474351
    ]
   },
   "h1": [
@@ -55,17 +48,11 @@
     "R"
    ],
    [
-    "a:CAK"
+    "a:ABK"
    ]
   ],
   "d1": {
    "seg": "AB"
-  },
-  "d2": {
-   "seg": "BC"
-  },
-  "d3": {
-   "seg": "AC"
   }
  },
  "traces": [
@@ -76,16 +63,16 @@
      "id": "s1",
      "rule": "g.circle",
      "inputs": [
-      "given:A",
-      "given:B"
+      "given:B",
+      "given:A"
      ],
      "result": {
       "circle": [
-       "A",
-       "B"
+       "B",
+       "A"
       ]
      },
-     "reason": "with centre A and distance AB describe a circle, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC",
+     "reason": "with centre B and distance BA describe a circle, so that: ABC is right-angled at B: the square on AC equals the squares on AB and BC",
      "aux": {
       "for": "I.47",
       "at": "s9"
@@ -97,50 +84,50 @@
      "inputs": [
       "step:s1",
       "given:o1",
-      "given:A",
       "given:B",
       "given:A",
+      "given:B",
       "given:K"
      ],
      "result": {
-      "pt": "D",
+      "pt": "C",
       "at": [
-       0.435218188,
-       0.174474351
+       0.509586963,
+       0.583302701
       ],
       "on": [
        {
         "circle": [
-         "A",
-         "B"
+         "B",
+         "A"
         ]
        },
        {
-        "seg": "AK"
+        "seg": "BK"
        }
       ]
      },
-     "reason": "mark D where the circle meets AK, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC"
+     "reason": "mark C where the circle meets BK, so that: ABC is right-angled at B: the square on AC equals the squares on AB and BC"
     },
     {
      "id": "s3",
      "rule": "fig.same_angle",
      "inputs": [
       "given:K",
+      "given:B",
       "given:A",
-      "given:C",
       "step:s2"
      ],
      "result": [
       "=",
       [
-       "a:CAD"
+       "a:ABC"
       ],
       [
-       "a:CAK"
+       "a:ABK"
       ]
      ],
-     "reason": "D is on AK, so the angle CAD is the angle CAK"
+     "reason": "C is on BK, so the angle ABC is the angle ABK"
     },
     {
      "id": "s4",
@@ -155,22 +142,22 @@
        "R"
       ],
       [
-       "a:CAD"
+       "a:ABC"
       ]
      ],
-     "reason": "so the angle CAD is a right angle"
+     "reason": "so the angle ABC is a right angle"
     },
     {
      "id": "s5",
      "rule": "g.join",
      "inputs": [
-      "given:C",
+      "given:A",
       "step:s2"
      ],
      "result": {
-      "seg": "CD"
+      "seg": "AC"
      },
-     "reason": "join CD, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC"
+     "reason": "join AC, so that: ABC is right-angled at B: the square on AC equals the squares on AB and BC"
     },
     {
      "id": "s6",
@@ -178,20 +165,20 @@
      "inputs": [
       "step:s4",
       "given:A",
-      "given:C",
+      "given:B",
       "step:s2"
      ],
      "result": [
       "=",
       [
-       "S:AC",
-       "S:AD"
+       "S:AB",
+       "S:BC"
       ],
       [
-       "S:CD"
+       "S:AC"
       ]
      ],
-     "reason": "CAD is right-angled at A: the square on CD equals the squares on AD and AC, so that: the greater square stands on the greater straight line: BC is greater than CD"
+     "reason": "ABC is right-angled at B: the square on AC equals the squares on AB and BC"
     }
    ]
   }

@@ -16,53 +16,14 @@
     "S:DF"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.202326586,
-    0.464843469
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.297895275138,
-    0.410376730706
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:AEO"
-     ]
-    ]
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.393463965,
-    0.355909992
-   ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
-   ]
-  },
   "h2": [
    "=",
    [
-    "s:AE"
+    "s:CD"
    ],
    [
-    "s:BE"
+    "s:CF",
+    "s:DF"
    ]
   ],
   "C": {
@@ -70,24 +31,6 @@
    "at": [
     0.677074331,
     0.670211212
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.640030393346,
-    0.56663637557
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:CFP"
-     ]
-    ]
    ]
   },
   "D": {
@@ -105,15 +48,52 @@
     }
    ]
   },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.640030393346,
+    0.56663637557
+   ]
+  },
   "h3": [
    "=",
    [
-    "s:AB"
+    "s:AE",
+    "s:AE"
    ],
    [
     "s:CD"
    ]
   ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.202326586,
+    0.464843469
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.297895275138,
+    0.410376730706
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.393463965,
+    0.355909992
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
@@ -200,68 +180,9 @@
     },
     {
      "id": "s2",
-     "rule": "fig.seg_sum",
-     "inputs": [
-      "given:A",
-      "given:E",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AE",
-       "s:BE"
-      ]
-     ],
-     "reason": "E is on AB: AB is AE and EB together"
-    },
-    {
-     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "given:h2"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AE",
-       "s:AE"
-      ]
-     ],
-     "reason": "EB equals AE: so AB is twice AE"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.seg_sum",
-     "inputs": [
-      "given:C",
-      "given:F",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CD"
-      ],
-      [
-       "s:CF",
-       "s:DF"
-      ]
-     ],
-     "reason": "F is on CD: CD is CF and FD together"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s4",
+      "given:h2",
       "step:s1"
      ],
      "result": [
@@ -277,30 +198,11 @@
      "reason": "FD equals CF: so CD is twice CF"
     },
     {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s3",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AE",
-       "s:AE"
-      ],
-      [
-       "s:CD"
-      ]
-     ],
-     "reason": "AB equals CD: so twice AE equals CD"
-    },
-    {
-     "id": "s7",
+     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "given:h3",
+      "step:s2"
      ],
      "result": [
       "=",
@@ -316,10 +218,10 @@
      "reason": "and CD is twice CF"
     },
     {
-     "id": "s8",
+     "id": "s4",
      "rule": "ax.halves",
      "inputs": [
-      "step:s7"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -333,10 +235,10 @@
      "reason": "halves of equals are equal: AE equals CF"
     },
     {
-     "id": "s9",
+     "id": "s5",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s8"
+      "step:s4"
      ],
      "result": [
       "=",

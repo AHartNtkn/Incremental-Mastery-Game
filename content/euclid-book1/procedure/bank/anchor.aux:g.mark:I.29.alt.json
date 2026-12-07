@@ -55,12 +55,11 @@
     0.319191596
    ]
   },
-  "o3": {
-   "seg": "EO"
-  },
-  "o4": {
-   "seg": "CD"
-  },
+  "h1": [
+   "par",
+   "AB",
+   "CD"
+  ],
   "C": {
    "pt": "C",
    "at": [
@@ -75,22 +74,53 @@
     0.636399322
    ]
   },
-  "h1": [
-   "pg",
-   "ABCD"
-  ],
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.440746906,
+    0.636399322
+   ],
+   "on": [
+    {
+     "ray": [
+      "O",
+      "E"
+     ]
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
   "d1": {
    "seg": "BC"
   },
   "d2": {
-   "seg": "AD"
+   "seg": "CD"
   },
   "d3": {
+   "seg": "AD"
+  },
+  "d4": {
    "seg": "AC"
+  },
+  "d5": {
+   "seg": "EO"
+  },
+  "d6": {
+   "seg": "OY"
   },
   "l1": [
    "line",
    "AOC"
+  ],
+  "l2": [
+   "line",
+   "YEO"
+  ],
+  "l3": [
+   "line",
+   "CYD"
   ]
  },
  "traces": [
@@ -134,73 +164,13 @@
     },
     {
      "id": "s2",
-     "rule": "g.produce",
-     "inputs": [
-      "given:o3",
-      "given:O",
-      "given:E"
-     ],
-     "result": {
-      "ray": [
-       "O",
-       "E"
-      ]
-     },
-     "reason": "produce OE beyond E, towards CD, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s2",
-      "given:o4",
-      "given:E",
-      "given:O",
-      "given:C",
-      "given:D"
-     ],
-     "result": {
-      "pt": "Y",
-      "at": [
-       0.440746906,
-       0.636399322
-      ],
-      "on": [
-       {
-        "ray": [
-         "O",
-         "E"
-        ]
-       },
-       {
-        "seg": "CD"
-       }
-      ]
-     },
-     "reason": "mark Y where it meets CD, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal"
-    },
-    {
-     "id": "s4",
-     "rule": "def.parallelogram",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "par",
-      "AB",
-      "CD"
-     ],
-     "reason": "AB is parallel to DC, the opposite side"
-    },
-    {
-     "id": "s5",
      "rule": "I.29.alt",
      "inputs": [
-      "step:s4",
+      "given:h1",
       "step:s1",
       "given:B",
       "given:D",
-      "step:s3",
+      "given:Y",
       "given:A",
       "given:C"
      ],

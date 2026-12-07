@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "I.47",
  "written_anchor": "aux:I.47:I.48",
- "taken_from": "right_angle_from_mean_rectangle",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
   "h1": [
@@ -13,79 +13,141 @@
     "R"
    ],
    [
-    "a:ADB"
+    "a:BGF"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.45,
-    0.671846589
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.3,
-    0.442717804
+    0.753593371,
+    0.54126087
    ]
   },
-  "D": {
-   "pt": "D",
+  "F": {
+   "pt": "F",
    "at": [
-    0.45,
-    0.442717804
+    0.361335322,
+    0.696676295
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AG"
+     ],
+     [
+      "s:CG"
+     ]
+    ]
    ]
   },
   "h2": [
    "=",
    [
-    "R"
+    "S:BD",
+    "S:CG"
    ],
    [
-    "a:ADC"
+    "S:BG"
    ]
   ],
   "C": {
    "pt": "C",
    "at": [
-    0.8,
-    0.442717804
+    0.557988565,
+    0.506770465
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.602715692,
+    0.825020514
    ]
   },
   "h3": [
    "=",
    [
-    "S:AD"
+    "S:CF"
    ],
    [
-    "r:BDCD"
+    "S:CG",
+    "S:FG"
    ]
   ],
   "h4": [
    "=",
    [
-    "S:AD"
+    "S:CF"
    ],
    [
-    "r:BDCD"
+    "S:DF"
    ]
   ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24149334,
+    0.450963818
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "AC"
+   "seg": "AD"
   },
   "d3": {
-   "seg": "BC"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "AD"
+   "seg": "BD"
+  },
+  "d5": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "d6": {
+   "circle": [
+    "F",
+    "A"
+   ]
+  },
+  "d7": {
+   "seg": "AF"
+  },
+  "d8": {
+   "seg": "CF"
+  },
+  "d9": {
+   "seg": "DF"
+  },
+  "d10": {
+   "seg": "FG"
+  },
+  "d11": {
+   "seg": "BF"
   },
   "l1": [
    "line",
-   "BDC"
+   "ACB"
+  ],
+  "l2": [
+   "line",
+   "AGC"
+  ],
+  "l3": [
+   "line",
+   "AGCB"
   ]
  },
  "traces": [
@@ -97,2262 +159,92 @@
      "rule": "I.47",
      "inputs": [
       "given:h1",
-      "given:A",
       "given:B",
-      "given:D"
+      "given:F",
+      "given:G"
      ],
      "result": [
       "=",
       [
-       "S:AB"
+       "S:BF"
       ],
       [
-       "S:AD",
-       "S:BD"
+       "S:BG",
+       "S:FG"
       ]
      ],
-     "reason": "ADB is right-angled at D: the square on AB equals the squares on AD and DB, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
+     "reason": "FGB is right-angled at G: the square on FB equals the squares on FG and GB, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s160"
      }
     },
     {
      "id": "s2",
-     "rule": "I.47",
+     "rule": "ax.subst",
      "inputs": [
-      "given:h2",
-      "given:A",
-      "given:C",
-      "given:D"
+      "step:s1",
+      "given:h2"
      ],
      "result": [
       "=",
       [
-       "S:AC"
+       "S:BD",
+       "S:CG",
+       "S:FG"
       ],
       [
-       "S:AD",
-       "S:CD"
+       "S:BF"
       ]
      ],
-     "reason": "ADC is right-angled at D: the square on AC equals the squares on AD and DC, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
+     "reason": "so the square on FB is the squares on FG, GC and BD"
     },
     {
      "id": "s3",
-     "rule": "c.I46",
-     "inputs": [
-      "given:C",
-      "given:B"
-     ],
-     "result": {
-      "points": {
-       "X": [
-        0.3,
-        -0.057282196
-       ],
-       "Y": [
-        0.8,
-        -0.057282196
-       ]
-      },
-      "facts": [
-       [
-        "sq",
-        "BCYX"
-       ]
-      ]
-     },
-     "reason": "on CB describe the square CBXY, on the side away from A, so that: CB falls on CY and BX making the interior angles on one side two right angles: CY is parallel to BX"
-    },
-    {
-     "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:B",
-      "step:s3#X"
-     ],
-     "result": {
-      "seg": "BX"
-     },
-     "reason": "join BX"
-    },
-    {
-     "id": "s5",
-     "rule": "g.join",
-     "inputs": [
-      "step:s3#X",
-      "step:s3#Y"
-     ],
-     "result": {
-      "seg": "XY"
-     },
-     "reason": "join XY"
-    },
-    {
-     "id": "s6",
-     "rule": "g.join",
-     "inputs": [
-      "step:s3#Y",
-      "given:C"
-     ],
-     "result": {
-      "seg": "CY"
-     },
-     "reason": "join YC"
-    },
-    {
-     "id": "s7",
-     "rule": "def.square",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BCY"
-      ]
-     ],
-     "reason": "CBXY is a square, so its angle YCB is a right angle"
-    },
-    {
-     "id": "s8",
-     "rule": "def.square",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:CBX"
-      ]
-     ],
-     "reason": "CBXY is a square, so its angle CBX is a right angle"
-    },
-    {
-     "id": "s9",
-     "rule": "def.square",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BXY"
-      ]
-     ],
-     "reason": "CBXY is a square, so its angle BXY is a right angle"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s7",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BCY",
-       "a:CBX"
-      ]
-     ],
-     "reason": "the angles YCB and CBX together make two right angles"
-    },
-    {
-     "id": "s11",
-     "rule": "I.28.int",
-     "inputs": [
-      "step:s10",
-      "given:C",
-      "step:s3#Y",
-      "given:B",
-      "step:s3#X",
-      "given:C",
-      "given:B"
-     ],
-     "result": [
-      "par",
-      "BX",
-      "CY"
-     ],
-     "reason": "CB falls on CY and BX making the interior angles on one side two right angles: CY is parallel to BX, so that: DG and CY are both parallel to BX, so they are parallel to one another"
-    },
-    {
-     "id": "s12",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s8",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BXY",
-       "a:CBX"
-      ]
-     ],
-     "reason": "the angles CBX and BXY together make two right angles"
-    },
-    {
-     "id": "s13",
-     "rule": "I.28.int",
-     "inputs": [
-      "step:s12",
-      "given:B",
-      "given:C",
-      "step:s3#X",
-      "step:s3#Y",
-      "given:B",
-      "step:s3#X"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "XY"
-     ],
-     "reason": "BX falls on BC and XY making the interior angles on one side two right angles: CB is parallel to YX, so that: GH and XY are both parallel to BC, so they are parallel to one another"
-    },
-    {
-     "id": "s14",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "step:s3#X",
-      "step:s3#Y",
-      "step:s13",
-      "step:s11"
-     ],
-     "result": [
-      "pg",
-      "BCYX"
-     ],
-     "reason": "both pairs of opposite sides of CBXY are parallel, so it is a parallelogram"
-    },
-    {
-     "id": "s15",
-     "rule": "def.square",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BC"
-      ],
-      [
-       "s:BX"
-      ]
-     ],
-     "reason": "the sides CB and BX of the square are equal"
-    },
-    {
-     "id": "s16",
-     "rule": "g.join",
-     "inputs": [
-      "step:s3#X",
-      "given:C"
-     ],
-     "result": {
-      "seg": "CX"
-     },
-     "reason": "join the diameter XC, so that: through G draw GN parallel to BC"
-    },
-    {
-     "id": "s17",
-     "rule": "c.I31.line",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "step:s3#X"
-     ],
-     "result": {
-      "pt": "M",
-      "at": [
-       0.45,
-       -0.307282196
-      ],
-      "facts": [
-       [
-        "par",
-        "BX",
-        "DM"
-       ]
-      ]
-     },
-     "reason": "through D draw DM parallel to BX, so that: through G draw GN parallel to BC"
-    },
-    {
-     "id": "s18",
-     "rule": "g.join",
-     "inputs": [
-      "given:D",
-      "step:s17"
-     ],
-     "result": {
-      "seg": "DM"
-     },
-     "reason": "join DM"
-    },
-    {
-     "id": "s19",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s18",
-      "step:s16",
-      "given:D",
-      "step:s17",
-      "step:s3#X",
-      "given:C"
-     ],
-     "result": {
-      "pt": "G",
-      "at": [
-       0.45,
-       0.092717804
-      ],
-      "on": [
-       {
-        "seg": "DM"
-       },
-       {
-        "seg": "CX"
-       }
-      ]
-     },
-     "reason": "mark G where it meets XC, so that: through G draw GN parallel to BC"
-    },
-    {
-     "id": "s20",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s18",
-      "step:s5",
-      "given:D",
-      "step:s17",
-      "step:s3#X",
-      "step:s3#Y"
-     ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.45,
-       -0.057282196
-      ],
-      "on": [
-       {
-        "seg": "DM"
-       },
-       {
-        "seg": "XY"
-       }
-      ]
-     },
-     "reason": "mark F where it meets XY, so that: the opposite sides and angles of the parallelogram HXFG are equal"
-    },
-    {
-     "id": "s21",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s17#0",
-      "given:D",
-      "step:s17",
-      "step:s19"
-     ],
-     "result": [
-      "par",
-      "BX",
-      "DG"
-     ],
-     "reason": "G is on the parallel through D, so DG is parallel to BX"
-    },
-    {
-     "id": "s22",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s17#0",
-      "given:D",
-      "step:s17",
-      "step:s20"
-     ],
-     "result": [
-      "par",
-      "BX",
-      "DF"
-     ],
-     "reason": "F is on the parallel through D, so DF is parallel to BX"
-    },
-    {
-     "id": "s23",
-     "rule": "c.I31.line",
-     "inputs": [
-      "step:s19",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "N",
-      "at": [
-       0.95,
-       0.092717804
-      ],
-      "facts": [
-       [
-        "par",
-        "BC",
-        "GN"
-       ]
-      ]
-     },
-     "reason": "through G draw GN parallel to BC, so that: GH is parallel to BC and XC falls on them: the exterior angle XGH equals the interior opposite angle GCB"
-    },
-    {
-     "id": "s24",
-     "rule": "g.join",
-     "inputs": [
-      "step:s23",
-      "step:s19"
-     ],
-     "result": {
-      "seg": "GN"
-     },
-     "reason": "join NG"
-    },
-    {
-     "id": "s25",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s24",
-      "step:s23",
-      "step:s19"
-     ],
-     "result": {
-      "ray": [
-       "N",
-       "G"
-      ]
-     },
-     "reason": "produce NG beyond G, towards BX, so that: GH is parallel to BC and XC falls on them: the exterior angle XGH equals the interior opposite angle GCB"
-    },
-    {
-     "id": "s26",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s25",
-      "step:s4",
-      "step:s19",
-      "step:s23",
-      "given:B",
-      "step:s3#X"
-     ],
-     "result": {
-      "pt": "H",
-      "at": [
-       0.3,
-       0.092717804
-      ],
-      "on": [
-       {
-        "ray": [
-         "N",
-         "G"
-        ]
-       },
-       {
-        "seg": "BX"
-       }
-      ]
-     },
-     "reason": "mark H where it meets BX, so that: GH is parallel to BC and XC falls on them: the exterior angle XGH equals the interior opposite angle GCB"
-    },
-    {
-     "id": "s27",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s24",
-      "step:s6",
-      "step:s19",
-      "step:s23",
-      "given:C",
-      "step:s3#Y"
-     ],
-     "result": {
-      "pt": "K",
-      "at": [
-       0.8,
-       0.092717804
-      ],
-      "on": [
-       {
-        "seg": "GN"
-       },
-       {
-        "seg": "CY"
-       }
-      ]
-     },
-     "reason": "mark K where it meets CY, so that: the opposite sides and angles of the parallelogram DGKC are equal"
-    },
-    {
-     "id": "s28",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s23#0",
-      "step:s19",
-      "step:s23",
-      "step:s26"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "GH"
-     ],
-     "reason": "H is on the parallel through G, so GH is parallel to BC"
-    },
-    {
-     "id": "s29",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s23#0",
-      "step:s19",
-      "step:s23",
-      "step:s27"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "GK"
-     ],
-     "reason": "K is on the parallel through G, so GK is parallel to BC"
-    },
-    {
-     "id": "s30",
-     "rule": "I.5",
-     "inputs": [
-      "step:s15",
-      "given:B",
-      "given:C",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCX"
-      ],
-      [
-       "a:BXC"
-      ]
-     ],
-     "reason": "BC equals BX, so the angles BCX and BXC at the base of the triangle BCX are equal, so that: the angles DGC and DCG of the triangle DGC are equal, so the sides opposite them, DC and DG, are equal"
-    },
-    {
-     "id": "s31",
-     "rule": "I.29.ext",
-     "inputs": [
-      "step:s21",
-      "step:s19",
-      "given:D",
-      "step:s3#X",
-      "given:B",
-      "step:s19",
-      "step:s3#X",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXG"
-      ],
-      [
-       "a:CGD"
-      ]
-     ],
-     "reason": "DG is parallel to BX and CX falls on them: the exterior angle CGD equals the interior opposite angle GXB, so that: the angles DGC and DCG of the triangle DGC are equal, so the sides opposite them, DC and DG, are equal"
-    },
-    {
-     "id": "s32",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s19",
-      "step:s3#X",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXC"
-      ],
-      [
-       "a:BXG"
-      ]
-     ],
-     "reason": "G is on XC, so the angle GXB is the angle CXB"
-    },
-    {
-     "id": "s33",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s19",
-      "given:C",
-      "given:D",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:DCG"
-      ],
-      [
-       "a:DCX"
-      ]
-     ],
-     "reason": "G is on CX, so the angle DCG is the angle DCX"
-    },
-    {
-     "id": "s34",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:C",
-      "step:s3#X",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCX"
-      ],
-      [
-       "a:DCX"
-      ]
-     ],
-     "reason": "D is on CB, so the angle DCX is the angle BCX"
-    },
-    {
-     "id": "s35",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s31",
-      "step:s32"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXC"
-      ],
-      [
-       "a:CGD"
-      ]
-     ],
-     "reason": "so the angle CGD equals the angle CXB"
-    },
-    {
-     "id": "s36",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s35",
-      "step:s30"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCX"
-      ],
-      [
-       "a:CGD"
-      ]
-     ],
-     "reason": "which equals the angle BCX"
-    },
-    {
-     "id": "s37",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s36",
-      "step:s34"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CGD"
-      ],
-      [
-       "a:DCX"
-      ]
-     ],
-     "reason": "which is the angle DCX"
-    },
-    {
-     "id": "s38",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s37",
-      "step:s33"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CGD"
-      ],
-      [
-       "a:DCG"
-      ]
-     ],
-     "reason": "which is the angle DCG: the angles CGD and DCG are equal"
-    },
-    {
-     "id": "s39",
-     "rule": "I.6",
-     "inputs": [
-      "step:s38",
-      "given:C",
-      "given:D",
-      "step:s19"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CD"
-      ],
-      [
-       "s:DG"
-      ]
-     ],
-     "reason": "the angles DGC and DCG of the triangle DGC are equal, so the sides opposite them, DC and DG, are equal, so that: the figure DGKC is the square on DC"
-    },
-    {
-     "id": "s40",
-     "rule": "I.29.ext",
-     "inputs": [
-      "step:s28",
-      "step:s19",
-      "step:s26",
-      "given:C",
-      "given:B",
-      "step:s19",
-      "given:C",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCG"
-      ],
-      [
-       "a:HGX"
-      ]
-     ],
-     "reason": "GH is parallel to BC and XC falls on them: the exterior angle XGH equals the interior opposite angle GCB, so that: the angles XGH and GXH of the triangle GHX are equal, so the sides opposite them, HX and HG, are equal"
-    },
-    {
-     "id": "s41",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s19",
-      "given:C",
-      "given:B",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCG"
-      ],
-      [
-       "a:BCX"
-      ]
-     ],
-     "reason": "G is on CX, so the angle GCB is the angle XCB"
-    },
-    {
-     "id": "s42",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s26",
-      "step:s3#X",
-      "given:C",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXC"
-      ],
-      [
-       "a:CXH"
-      ]
-     ],
-     "reason": "H is on XB, so the angle CXH is the angle CXB"
-    },
-    {
-     "id": "s43",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s19",
-      "step:s3#X",
-      "step:s26",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CXH"
-      ],
-      [
-       "a:GXH"
-      ]
-     ],
-     "reason": "G is on XC, so the angle HXG is the angle HXC"
-    },
-    {
-     "id": "s44",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s40",
-      "step:s41"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCX"
-      ],
-      [
-       "a:HGX"
-      ]
-     ],
-     "reason": "so the angle XGH equals the angle XCB"
-    },
-    {
-     "id": "s45",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s44",
-      "step:s30"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXC"
-      ],
-      [
-       "a:HGX"
-      ]
-     ],
-     "reason": "which equals the angle BXC"
-    },
-    {
-     "id": "s46",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s45",
-      "step:s42"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CXH"
-      ],
-      [
-       "a:HGX"
-      ]
-     ],
-     "reason": "which is the angle HXC"
-    },
-    {
-     "id": "s47",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s46",
-      "step:s43"
-     ],
-     "result": [
-      "=",
-      [
-       "a:GXH"
-      ],
-      [
-       "a:HGX"
-      ]
-     ],
-     "reason": "which is the angle HXG: the angles XGH and HXG are equal"
-    },
-    {
-     "id": "s48",
-     "rule": "I.6",
-     "inputs": [
-      "step:s47",
-      "step:s19",
-      "step:s26",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "s:GH"
-      ],
-      [
-       "s:HX"
-      ]
-     ],
-     "reason": "the angles XGH and GXH of the triangle GHX are equal, so the sides opposite them, HX and HG, are equal, so that: the figure HXFG is the square on HG"
-    },
-    {
-     "id": "s49",
-     "rule": "I.30",
-     "inputs": [
-      "step:s21",
-      "step:s11",
-      "given:B",
-      "step:s3#X",
-      "given:D",
-      "step:s19",
-      "given:C",
-      "step:s3#Y"
-     ],
-     "result": [
-      "par",
-      "CY",
-      "DG"
-     ],
-     "reason": "DG and CY are both parallel to BX, so they are parallel to one another, so that: the opposite sides and angles of the parallelogram DGKC are equal"
-    },
-    {
-     "id": "s50",
-     "rule": "I.30",
-     "inputs": [
-      "step:s28",
-      "step:s13",
-      "given:B",
-      "given:C",
-      "step:s19",
-      "step:s26",
-      "step:s3#X",
-      "step:s3#Y"
-     ],
-     "result": [
-      "par",
-      "GH",
-      "XY"
-     ],
-     "reason": "GH and XY are both parallel to BC, so they are parallel to one another, so that: the opposite sides and angles of the parallelogram HXFG are equal"
-    },
-    {
-     "id": "s51",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:D",
-      "step:s19",
-      "step:s27",
-      "given:C",
-      "step:s49",
-      "step:s29",
-      "step:s3#Y",
-      "given:B"
-     ],
-     "result": [
-      "pg",
-      "CDGK"
-     ],
-     "reason": "DG is parallel to CK and GK to DC: DGKC is a parallelogram"
-    },
-    {
-     "id": "s52",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "step:s26",
-      "step:s3#X",
-      "step:s20",
-      "step:s19",
-      "step:s22",
-      "step:s50",
-      "given:B",
-      "given:D",
-      "step:s3#Y"
-     ],
-     "result": [
-      "pg",
-      "FGHX"
-     ],
-     "reason": "HX is parallel to GF and HG to XF: HXFG is a parallelogram"
-    },
-    {
-     "id": "s53",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:B",
-      "given:D",
-      "step:s19",
-      "step:s26",
-      "step:s28",
-      "step:s21",
-      "given:C",
-      "step:s3#X"
-     ],
-     "result": [
-      "pg",
-      "BDGH"
-     ],
-     "reason": "BD is parallel to HG and BH to DG: BDGH is a parallelogram"
-    },
-    {
-     "id": "s54",
-     "rule": "I.34",
-     "inputs": [
-      "step:s51"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:CD"
-       ],
-       [
-        "s:GK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:CK"
-       ],
-       [
-        "s:DG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:DCK"
-       ],
-       [
-        "a:DGK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:CDG"
-       ],
-       [
-        "a:CKG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:CDG"
-       ],
-       [
-        "t:CGK"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:CDK"
-       ],
-       [
-        "t:DGK"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides and angles of the parallelogram DGKC are equal, so that: the figure DGKC is the square on DC"
-    },
-    {
-     "id": "s55",
-     "rule": "I.34",
-     "inputs": [
-      "step:s52"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:FG"
-       ],
-       [
-        "s:HX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:FX"
-       ],
-       [
-        "s:GH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:GFX"
-       ],
-       [
-        "a:GHX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:FGH"
-       ],
-       [
-        "a:FXH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:FGH"
-       ],
-       [
-        "t:FHX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:FGX"
-       ],
-       [
-        "t:GHX"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides and angles of the parallelogram HXFG are equal, so that: the figure HXFG is the square on HG"
-    },
-    {
-     "id": "s56",
-     "rule": "I.34",
-     "inputs": [
-      "step:s53"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:BD"
-       ],
-       [
-        "s:GH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:BH"
-       ],
-       [
-        "s:DG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:DBH"
-       ],
-       [
-        "a:DGH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BDG"
-       ],
-       [
-        "a:BHG"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BDG"
-       ],
-       [
-        "t:BGH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BDH"
-       ],
-       [
-        "t:DGH"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides of the parallelogram BDGH are equal, so that: HG equals BD, so the squares on them are equal"
-    },
-    {
-     "id": "s57",
-     "rule": "I.29.ext",
-     "inputs": [
-      "step:s21",
-      "given:D",
-      "step:s19",
-      "given:B",
-      "step:s3#X",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CDG"
-      ],
-      [
-       "a:DBX"
-      ]
-     ],
-     "reason": "DG is parallel to BX and CB falls on them: the exterior angle CDG equals the interior opposite angle DBX, so that: the figure DGKC is the square on DC"
-    },
-    {
-     "id": "s58",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "step:s3#X",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:DBX"
-      ]
-     ],
-     "reason": "D is on BC, so the angle DBX is the angle CBX"
-    },
-    {
-     "id": "s59",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s57",
-      "step:s58"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:CDG"
-      ]
-     ],
-     "reason": "so the angle CDG equals the angle CBX"
-    },
-    {
-     "id": "s60",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s59",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:CDG"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s61",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:C",
-      "step:s3#Y",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCY"
-      ],
-      [
-       "a:DCY"
-      ]
-     ],
-     "reason": "D is on CB, so the angle DCY is the angle BCY"
-    },
-    {
-     "id": "s62",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s27",
-      "given:C",
-      "given:D",
-      "step:s3#Y"
-     ],
-     "result": [
-      "=",
-      [
-       "a:DCK"
-      ],
-      [
-       "a:DCY"
-      ]
-     ],
-     "reason": "K is on CY, so the angle DCK is the angle DCY"
-    },
-    {
-     "id": "s63",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s62",
-      "step:s61"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCY"
-      ],
-      [
-       "a:DCK"
-      ]
-     ],
-     "reason": "so the angle DCK is the angle BCY"
-    },
-    {
-     "id": "s64",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s63",
-      "step:s7"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DCK"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s65",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s54#2",
-      "step:s64"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DGK"
-      ]
-     ],
-     "reason": "the angle DGK equals its opposite angle KCD, a right angle"
-    },
-    {
-     "id": "s66",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s54#3",
-      "step:s60"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:CKG"
-      ]
-     ],
-     "reason": "the angle GKC equals its opposite angle CDG, a right angle"
-    },
-    {
-     "id": "s67",
-     "rule": "def.square_from",
-     "inputs": [
-      "given:D",
-      "step:s19",
-      "step:s27",
-      "given:C",
-      "step:s39",
-      "step:s54#0",
-      "step:s54#1",
-      "step:s60",
-      "step:s65",
-      "step:s66",
-      "step:s64"
-     ],
-     "result": [
-      "sq",
-      "CDGK"
-     ],
-     "reason": "DGKC has its four sides equal and its four angles right: it is a square"
-    },
-    {
-     "id": "s68",
-     "rule": "lem.square_figure",
-     "inputs": [
-      "step:s67",
-      "given:D",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CD"
-      ],
-      [
-       "q:CDGK"
-      ]
-     ],
-     "reason": "the figure DGKC is the square on DC, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
-    },
-    {
-     "id": "s69",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s26",
-      "step:s3#X",
-      "step:s3#Y",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXY"
-      ],
-      [
-       "a:HXY"
-      ]
-     ],
-     "reason": "H is on XB, so the angle HXY is the angle BXY"
-    },
-    {
-     "id": "s70",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s20",
-      "step:s3#X",
-      "step:s26",
-      "step:s3#Y"
-     ],
-     "result": [
-      "=",
-      [
-       "a:FXH"
-      ],
-      [
-       "a:HXY"
-      ]
-     ],
-     "reason": "F is on XY, so the angle HXF is the angle HXY"
-    },
-    {
-     "id": "s71",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s70",
-      "step:s69"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BXY"
-      ],
-      [
-       "a:FXH"
-      ]
-     ],
-     "reason": "so the angle HXF is the angle BXY"
-    },
-    {
-     "id": "s72",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s71",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:FXH"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s73",
-     "rule": "I.29.ext",
-     "inputs": [
-      "step:s28",
-      "step:s26",
-      "step:s19",
-      "given:B",
-      "given:C",
-      "step:s26",
-      "given:B",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBH"
-      ],
-      [
-       "a:GHX"
-      ]
-     ],
-     "reason": "HG is parallel to BC and XB falls on them: the exterior angle XHG equals the interior opposite angle HBC, so that: the figure HXFG is the square on HG"
-    },
-    {
-     "id": "s74",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s26",
-      "given:B",
-      "given:C",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBH"
-      ],
-      [
-       "a:CBX"
-      ]
-     ],
-     "reason": "H is on BX, so the angle HBC is the angle XBC"
-    },
-    {
-     "id": "s75",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s73",
-      "step:s74"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:GHX"
-      ]
-     ],
-     "reason": "so the angle XHG equals the angle XBC"
-    },
-    {
-     "id": "s76",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s75",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:GHX"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s77",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s55#2",
-      "step:s76"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:GFX"
-      ]
-     ],
-     "reason": "the angle XFG equals its opposite angle GHX, a right angle"
-    },
-    {
-     "id": "s78",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s55#3",
-      "step:s72"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:FGH"
-      ]
-     ],
-     "reason": "the angle FGH equals its opposite angle HXF, a right angle"
-    },
-    {
-     "id": "s79",
-     "rule": "def.square_from",
-     "inputs": [
-      "step:s26",
-      "step:s3#X",
-      "step:s20",
-      "step:s19",
-      "step:s48",
-      "step:s55#0",
-      "step:s55#1",
-      "step:s76",
-      "step:s72",
-      "step:s77",
-      "step:s78"
-     ],
-     "result": [
-      "sq",
-      "FGHX"
-     ],
-     "reason": "HXFG has its four sides equal and its four angles right: it is a square"
-    },
-    {
-     "id": "s80",
-     "rule": "lem.square_figure",
-     "inputs": [
-      "step:s79",
-      "step:s26",
-      "step:s19"
-     ],
-     "result": [
-      "=",
-      [
-       "S:GH"
-      ],
-      [
-       "q:FGHX"
-      ]
-     ],
-     "reason": "the figure HXFG is the square on HG, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
-    },
-    {
-     "id": "s81",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s56#0"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD"
-      ],
-      [
-       "S:GH"
-      ]
-     ],
-     "reason": "HG equals BD, so the squares on them are equal, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
-    },
-    {
-     "id": "s82",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s26",
-      "given:B",
-      "given:D",
-      "step:s3#X"
-     ],
-     "result": [
-      "=",
-      [
-       "a:DBH"
-      ],
-      [
-       "a:DBX"
-      ]
-     ],
-     "reason": "H is on BX, so the angle DBH is the angle DBX"
-    },
-    {
-     "id": "s83",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s82",
-      "step:s58"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBX"
-      ],
-      [
-       "a:DBH"
-      ]
-     ],
-     "reason": "so the angle DBH is the angle CBX"
-    },
-    {
-     "id": "s84",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s83",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DBH"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s85",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s53",
-      "step:s84"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BDGH"
-      ],
-      [
-       "r:BDBH"
-      ]
-     ],
-     "reason": "BDGH is right-angled at B: it is the rectangle contained by BD and BH"
-    },
-    {
-     "id": "s86",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s56#1",
-      "step:s39"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BH"
-      ],
-      [
-       "s:CD"
-      ]
-     ],
-     "reason": "BH equals DG, which equals DC"
-    },
-    {
-     "id": "s87",
-     "rule": "ax.common",
-     "inputs": [
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BD"
-      ],
-      [
-       "s:BD"
-      ]
-     ],
-     "reason": "BD is a side of both rectangles"
-    },
-    {
-     "id": "s88",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s87",
-      "step:s86"
-     ],
-     "result": [
-      "=",
-      [
-       "r:BDBH"
-      ],
-      [
-       "r:BDCD"
-      ]
-     ],
-     "reason": "BD is BD and BH equals DC: the rectangle BD, BH is the rectangle BD, DC, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
-    },
-    {
-     "id": "s89",
-     "rule": "I.43",
-     "inputs": [
-      "step:s14",
-      "step:s51",
-      "step:s52",
-      "given:C",
-      "step:s3#Y",
-      "step:s3#X",
-      "given:B",
-      "step:s27",
-      "step:s20",
-      "step:s26",
-      "given:D",
-      "step:s19"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BDGH"
-      ],
-      [
-       "q:FGKY"
-      ]
-     ],
-     "reason": "DGKC and HXFG are the parallelograms about the diameter CX of the square: their complements GKYF and BDGH are equal, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
-    },
-    {
-     "id": "s90",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "step:s3#X",
-      "step:s3#Y",
-      "given:D",
-      "step:s20"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BCYX"
-      ],
-      [
-       "q:BDFX",
-       "q:CDFY"
-      ]
-     ],
-     "reason": "DF cuts the square CBXY into CDFY and DBXF"
-    },
-    {
-     "id": "s91",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "step:s3#X",
-      "step:s20",
-      "step:s26",
-      "step:s19"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BDFX"
-      ],
-      [
-       "q:BDGH",
-       "q:FGHX"
-      ]
-     ],
-     "reason": "HG cuts DBXF into DBHG and HXFG"
-    },
-    {
-     "id": "s92",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:C",
-      "given:D",
-      "step:s20",
-      "step:s3#Y",
-      "step:s19",
-      "step:s27"
-     ],
-     "result": [
-      "=",
-      [
-       "q:CDFY"
-      ],
-      [
-       "q:CDGK",
-       "q:FGKY"
-      ]
-     ],
-     "reason": "GK cuts CDFY into CDGK and GFYK"
-    },
-    {
-     "id": "s93",
      "rule": "ax.subst",
      "inputs": [
-      "step:s90",
-      "step:s91"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BCYX"
-      ],
-      [
-       "q:BDGH",
-       "q:CDFY",
-       "q:FGHX"
-      ]
-     ],
-     "reason": "put DBHG and HXFG for DBXF"
-    },
-    {
-     "id": "s94",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s93",
-      "step:s92"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BCYX"
-      ],
-      [
-       "q:BDGH",
-       "q:CDGK",
-       "q:FGHX",
-       "q:FGKY"
-      ]
-     ],
-     "reason": "put CDGK and GFYK for CDFY: the square CBXY is the four figures"
-    },
-    {
-     "id": "s95",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s94",
-      "step:s68"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CD",
-       "q:BDGH",
-       "q:FGHX",
-       "q:FGKY"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put the square on DC for DGKC"
-    },
-    {
-     "id": "s96",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s95",
-      "step:s80"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CD",
-       "S:GH",
-       "q:BDGH",
-       "q:FGKY"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put the square on HG for HXFG"
-    },
-    {
-     "id": "s97",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s96",
-      "step:s81"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "q:BDGH",
-       "q:FGKY"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put the square on BD for the square on HG"
-    },
-    {
-     "id": "s98",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s97",
-      "step:s89"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "q:BDGH",
-       "q:BDGH"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put BDGH for its equal GFYK"
-    },
-    {
-     "id": "s99",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s98",
-      "step:s85"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "q:BDGH",
-       "r:BDBH"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put the rectangle BD, BH for BDGH"
-    },
-    {
-     "id": "s100",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s99",
-      "step:s85"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "r:BDBH",
-       "r:BDBH"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "and for the other BDGH"
-    },
-    {
-     "id": "s101",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s100",
-      "step:s88"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "r:BDBH",
-       "r:BDCD"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put the rectangle BD, DC for the rectangle BD, BH"
-    },
-    {
-     "id": "s102",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s101",
-      "step:s88"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "r:BDCD",
-       "r:BDCD"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "and for the other"
-    },
-    {
-     "id": "s103",
-     "rule": "lem.square_figure",
-     "inputs": [
-      "step:s3#0",
-      "given:C",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BC"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "the figure CBXY is the square on CB, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
-    },
-    {
-     "id": "s104",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s102",
-      "step:s103"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BC"
-      ],
-      [
-       "S:BD",
-       "S:CD",
-       "r:BDCD",
-       "r:BDCD"
-      ]
-     ],
-     "reason": "the square on BC equals the squares on BD, DC with twice the rectangle BD, DC"
-    },
-    {
-     "id": "s105",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s104",
+      "step:s2",
       "given:h3"
      ],
      "result": [
       "=",
       [
-       "S:AD",
        "S:BD",
-       "S:CD",
-       "r:BDCD"
+       "S:CF"
       ],
       [
-       "S:BC"
+       "S:BF"
       ]
      ],
-     "reason": "put the square on AD for the rectangle BD, DC"
+     "reason": "the squares on FG, GC are the square on FC"
     },
     {
-     "id": "s106",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s105",
+      "step:s3",
       "given:h4"
      ],
      "result": [
       "=",
       [
-       "S:AD",
-       "S:AD",
        "S:BD",
-       "S:CD"
+       "S:DF"
       ],
       [
-       "S:BC"
+       "S:BF"
       ]
      ],
-     "reason": "and for the other: the square on BC is the squares on BD, DC and twice the square on AD"
+     "reason": "the square on FC equals the square on FD"
     },
     {
-     "id": "s107",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s1",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AB",
-       "S:AC"
-      ],
-      [
-       "S:AD",
-       "S:AD",
-       "S:BD",
-       "S:CD"
-      ]
-     ],
-     "reason": "the squares on AB and AC together are the squares on BD, DC and twice the square on AD"
-    },
-    {
-     "id": "s108",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s106",
-      "step:s107"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AB",
-       "S:AC"
-      ],
-      [
-       "S:BC"
-      ]
-     ],
-     "reason": "so the square on BC equals the squares on AB and AC"
-    },
-    {
-     "id": "s109",
+     "id": "s5",
      "rule": "I.48",
      "inputs": [
-      "step:s108",
-      "given:A",
+      "step:s4",
       "given:B",
-      "given:C"
+      "given:D",
+      "given:F"
      ],
      "result": [
       "=",
@@ -2360,10 +252,10 @@
        "R"
       ],
       [
-       "a:BAC"
+       "a:BDF"
       ]
      ],
-     "reason": "the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
+     "reason": "the square on FB equals the squares on FD and DB: the angle FDB is a right angle, so that: the angles at B and C of the triangle DBC are equal: DC equals DB"
     }
    ]
   }

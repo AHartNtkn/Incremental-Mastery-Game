@@ -66,10 +66,10 @@
   "h3": [
    "=",
    [
-    "s:AE"
+    "t:ADE"
    ],
    [
-    "s:CE"
+    "t:CDE"
    ]
   ],
   "C": {
@@ -77,25 +77,6 @@
    "at": [
     0.85,
     0.75
-   ]
-  },
-  "h4": [
-   "par",
-   "AC",
-   "DL"
-  ],
-  "L": {
-   "pt": "L",
-   "at": [
-    0.7,
-    1.075
-   ],
-   "facts": [
-    [
-     "par",
-     "AC",
-     "DL"
-    ]
    ]
   },
   "d1": {
@@ -118,9 +99,6 @@
   },
   "d7": {
    "seg": "EK"
-  },
-  "d8": {
-   "seg": "DL"
   },
   "l1": [
    "line",
@@ -166,35 +144,10 @@
     },
     {
      "id": "s2",
-     "rule": "I.38",
-     "inputs": [
-      "given:h3",
-      "given:h4",
-      "given:A",
-      "given:E",
-      "given:E",
-      "given:C",
-      "given:D",
-      "given:D",
-      "given:L"
-     ],
-     "result": [
-      "=",
-      [
-       "t:ADE"
-      ],
-      [
-       "t:CDE"
-      ]
-     ],
-     "reason": "AE equals EC, on one straight line, and D is on the parallel to AC: the triangles ADE and EDC are equal, so that: the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC"
-    },
-    {
-     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h3"
      ],
      "result": [
       "=",
@@ -208,11 +161,11 @@
      "reason": "both equal the triangle ADE, so the triangles DBE and EDC are equal"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "I.39",
      "inputs": [
-      "step:s3",
-      "step:s3",
+      "step:s2",
+      "step:s2",
       "given:D",
       "given:E",
       "given:D",

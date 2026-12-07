@@ -83,31 +83,13 @@
   "h4": [
    "=",
    [
-    "R"
-   ],
-   [
-    "a:EAH"
-   ]
-  ],
-  "h5": [
-   "=",
-   [
-    "a:EAH"
-   ],
-   [
-    "a:EOH"
-   ]
-  ],
-  "h6": [
-   "=",
-   [
     "s:AE"
    ],
    [
     "s:HO"
    ]
   ],
-  "h7": [
+  "h5": [
    "=",
    [
     "s:AH"
@@ -116,7 +98,7 @@
     "s:EO"
    ]
   ],
-  "h8": [
+  "h6": [
    "=",
    [
     "s:AE"
@@ -125,13 +107,22 @@
     "s:AH"
    ]
   ],
-  "h9": [
+  "h7": [
    "=",
    [
     "R"
    ],
    [
     "a:EAH"
+   ]
+  ],
+  "h8": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:EOH"
    ]
   ],
   "B": {
@@ -300,36 +291,18 @@
     },
     {
      "id": "s5",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h4",
-      "given:h5"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:EOH"
-      ]
-     ],
-     "reason": "the opposite angle EOH equals HAE, so it is a right angle"
-    },
-    {
-     "id": "s6",
      "rule": "def.square_from",
      "inputs": [
       "given:A",
       "given:E",
       "given:O",
       "given:H",
+      "given:h4",
+      "given:h5",
       "given:h6",
       "given:h7",
-      "given:h8",
-      "given:h9",
       "step:s3",
-      "step:s5",
+      "given:h8",
       "step:s4"
      ],
      "result": [
@@ -339,10 +312,10 @@
      "reason": "AEOH has its four sides equal and its four angles right angles: it is a square"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "given:A",
       "given:E"
      ],
@@ -355,7 +328,7 @@
        "q:AEOH"
       ]
      ],
-     "reason": "so the figure AEOH is the square on AE, so that: put the square on AE for its equal AEOH"
+     "reason": "so the figure AEOH is the square on AE"
     }
    ]
   }

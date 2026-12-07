@@ -51,6 +51,15 @@
     0.413998013
    ]
   },
+  "h1": [
+   ">",
+   [
+    "a:OCS"
+   ],
+   [
+    "a:BCR"
+   ]
+  ],
   "S": {
    "pt": "S",
    "at": [
@@ -66,23 +75,29 @@
     }
    ]
   },
-  "o1": {
-   "circle": [
-    "C",
-    "A"
+  "h2": [
+   "=",
+   [
+    "s:CO"
+   ],
+   [
+    "s:CO"
    ]
-  },
+  ],
+  "h3": [
+   "=",
+   [
+    "s:CR"
+   ],
+   [
+    "s:CS"
+   ]
+  ],
   "A": {
    "pt": "A",
    "at": [
     0.177538875,
     0.38785129
-   ]
-  },
-  "o2": {
-   "circle": [
-    "C",
-    "A"
    ]
   },
   "d1": {
@@ -95,6 +110,12 @@
    "seg": "CS"
   },
   "d4": {
+   "circle": [
+    "C",
+    "A"
+   ]
+  },
+  "d5": {
    "seg": "OS"
   },
   "l1": [
@@ -132,75 +153,6 @@
     },
     {
      "id": "s2",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:B",
-      "given:C",
-      "given:S",
-      "given:R"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCR",
-       "a:RCS"
-      ],
-      [
-       "a:BCS"
-      ]
-     ],
-     "reason": "the angle ACR is greater than ACS, so CS falls within the angle ACR and CR within the angle BCS: the angle BCS is the angles BCR, RCS together"
-    },
-    {
-     "id": "s3",
-     "rule": "ax.whole_part_sum",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": [
-      [
-       ">",
-       [
-        "a:BCS"
-       ],
-       [
-        "a:BCR"
-       ]
-      ],
-      [
-       ">",
-       [
-        "a:BCS"
-       ],
-       [
-        "a:RCS"
-       ]
-      ]
-     ],
-     "reason": "the whole is greater than its part: the angle BCS is greater than the angle BCR"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:C",
-      "given:S",
-      "given:O"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BCS"
-      ],
-      [
-       "a:OCS"
-      ]
-     ],
-     "reason": "O is on CB, so the angle BCS is the angle OCS"
-    },
-    {
-     "id": "s5",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -220,29 +172,11 @@
      "reason": "O is on CB, so the angle BCR is the angle OCR"
     },
     {
-     "id": "s6",
+     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s3#0",
-      "step:s4"
-     ],
-     "result": [
-      ">",
-      [
-       "a:OCS"
-      ],
-      [
-       "a:BCR"
-      ]
-     ],
-     "reason": "so the angle OCS is greater than the angle BCR"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s6",
-      "step:s5"
+      "given:h1",
+      "step:s2"
      ],
      "result": [
       ">",
@@ -256,88 +190,12 @@
      "reason": "and the angle BCR is the angle OCR: the angle OCS is greater than the angle OCR"
     },
     {
-     "id": "s8",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o1",
-      "given:C",
-      "given:A",
-      "given:R"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AC"
-      ],
-      [
-       "s:CR"
-      ]
-     ],
-     "reason": "R is on the circle with centre C, so CR equals CA"
-    },
-    {
-     "id": "s9",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o2",
-      "given:C",
-      "given:A",
-      "given:S"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AC"
-      ],
-      [
-       "s:CS"
-      ]
-     ],
-     "reason": "S is on the circle with centre C, so CS equals CA"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s8",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CR"
-      ],
-      [
-       "s:CS"
-      ]
-     ],
-     "reason": "so CR equals CS"
-    },
-    {
-     "id": "s11",
-     "rule": "ax.common",
-     "inputs": [
-      "given:C",
-      "given:O"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CO"
-      ],
-      [
-       "s:CO"
-      ]
-     ],
-     "reason": "CO is common to the triangles OCR and OCS"
-    },
-    {
-     "id": "s12",
+     "id": "s4",
      "rule": "I.24",
      "inputs": [
-      "step:s11",
-      "step:s10",
-      "step:s7",
+      "given:h2",
+      "given:h3",
+      "step:s3",
       "given:O",
       "given:C",
       "given:S",

@@ -4,12 +4,12 @@
  "item": null,
  "anchor_of": "I.34",
  "written_anchor": "pick:=:s:I.34",
- "taken_from": "parallels_through_outer_point",
+ "taken_from": "parallel_bisects_other_side",
  "params": {},
  "givens": {
   "h1": [
    "pg",
-   "ACGD"
+   "BDEF"
   ]
  },
  "traces": [
@@ -26,67 +26,70 @@
       [
        "=",
        [
-        "s:AC"
+        "s:BD"
        ],
        [
-        "s:DG"
+        "s:EF"
        ]
       ],
       [
        "=",
        [
-        "s:AD"
+        "s:BF"
        ],
        [
-        "s:CG"
+        "s:DE"
        ]
       ],
       [
        "=",
        [
-        "a:CAD"
+        "a:DBF"
        ],
        [
-        "a:CGD"
+        "a:DEF"
        ]
       ],
       [
        "=",
        [
-        "a:ACG"
+        "a:BDE"
        ],
        [
-        "a:ADG"
+        "a:BFE"
        ]
       ],
       [
        "=",
        [
-        "t:ACG"
+        "t:BDE"
        ],
        [
-        "t:ADG"
+        "t:BEF"
        ]
       ],
       [
        "=",
        [
-        "t:ACD"
+        "t:BDF"
        ],
        [
-        "t:CDG"
+        "t:DEF"
        ]
       ]
      ],
-     "reason": "the opposite sides of the parallelogram ADGC are equal, so that: AD and BE are equal and parallel, and AB, DE join their ends towards the same parts: so DE equals AB",
+     "reason": "the opposite sides of the parallelogram DBFE are equal, so that: the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC",
      "pick": {
       "goal": "=:s",
       "menu": [
        "I.34",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I2"
+       "c.I2",
+       "fig.seg_sum"
       ]
      }
     }

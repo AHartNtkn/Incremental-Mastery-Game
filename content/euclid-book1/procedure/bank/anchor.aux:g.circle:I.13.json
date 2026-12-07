@@ -33,7 +33,10 @@
    ]
   },
   "o1": {
-   "seg": "FO"
+   "ray": [
+    "F",
+    "O"
+   ]
   },
   "F": {
    "pt": "F",
@@ -53,6 +56,12 @@
     ]
    ]
   },
+  "o2": {
+   "ray": [
+    "F",
+    "O"
+   ]
+  },
   "C": {
    "pt": "C",
    "at": [
@@ -62,6 +71,9 @@
   },
   "d1": {
    "seg": "AC"
+  },
+  "d2": {
+   "seg": "FO"
   },
   "l1": [
    "line",
@@ -93,26 +105,10 @@
     },
     {
      "id": "s2",
-     "rule": "g.produce",
-     "inputs": [
-      "given:o1",
-      "given:F",
-      "given:O"
-     ],
-     "result": {
-      "ray": [
-       "F",
-       "O"
-      ]
-     },
-     "reason": "produce FO beyond O, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
-    },
-    {
-     "id": "s3",
      "rule": "g.mark",
      "inputs": [
       "step:s1",
-      "step:s2",
+      "given:o1",
       "given:O",
       "given:A",
       "given:F",
@@ -142,11 +138,11 @@
      "reason": "mark B where the circle meets OF, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "g.mark",
      "inputs": [
       "step:s1",
-      "step:s2",
+      "given:o2",
       "given:O",
       "given:A",
       "given:F",
@@ -176,11 +172,23 @@
      "reason": "mark D where the circle meets FO produced, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
     },
     {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3",
+      "given:O"
+     ],
+     "result": {
+      "seg": "DO"
+     },
+     "reason": "join DO"
+    },
+    {
      "id": "s5",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s3"
+      "step:s2"
      ],
      "result": {
       "seg": "AB"
@@ -191,7 +199,7 @@
      "id": "s6",
      "rule": "g.join",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:C"
      ],
      "result": {
@@ -204,7 +212,7 @@
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s4"
+      "step:s3"
      ],
      "result": {
       "seg": "CD"
@@ -215,7 +223,7 @@
      "id": "s8",
      "rule": "g.join",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:A"
      ],
      "result": {
@@ -229,8 +237,8 @@
      "inputs": [
       "given:C",
       "given:O",
-      "step:s3",
-      "step:s4"
+      "step:s2",
+      "step:s3"
      ],
      "result": [
       "=",

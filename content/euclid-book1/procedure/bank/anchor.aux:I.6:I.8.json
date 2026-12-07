@@ -37,13 +37,6 @@
     0.444807372
    ]
   },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.436877889,
-    0.857983283
-   ]
-  },
   "h2": [
    "=",
    [
@@ -51,6 +44,22 @@
    ],
    [
     "s:AC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.436877889,
+    0.857983283
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:AO"
    ]
   ],
   "d1": {
@@ -132,28 +141,10 @@
     },
     {
      "id": "s2",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:O"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AO"
-      ],
-      [
-       "s:AO"
-      ]
-     ],
-     "reason": "AO is a side of both the triangles ABO and ACO"
-    },
-    {
-     "id": "s3",
      "rule": "I.8",
      "inputs": [
       "given:h2",
-      "step:s2",
+      "given:h3",
       "step:s1",
       "given:B",
       "given:A",

@@ -46,28 +46,14 @@
    ]
   },
   "h2": [
-   "par",
-   "BG",
-   "HM"
-  ],
-  "G": {
-   "pt": "G",
-   "at": [
-    0.3997409525,
-    0.4788671415
+   "=",
+   [
+    "s:BM"
    ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AG"
-     ],
-     [
-      "s:CG"
-     ]
-    ]
+   [
+    "s:CH"
    ]
-  },
+  ],
   "M": {
    "pt": "M",
    "at": [
@@ -87,17 +73,14 @@
    ]
   },
   "h3": [
-   "par",
-   "BQ",
-   "CH"
-  ],
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.8159870995,
-    0.1874084515
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AB"
    ]
-  },
+  ],
   "A": {
    "pt": "A",
    "at": [
@@ -112,6 +95,13 @@
    "circle": [
     "A",
     "B"
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.8159870995,
+    0.1874084515
    ]
   },
   "d3": {
@@ -154,6 +144,13 @@
    "line",
    "ACB"
   ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ]
+  },
   "l2": [
    "line",
    "AGC"
@@ -259,9 +256,6 @@
    "line",
    "ANV"
   ],
-  "d11": {
-   "seg": "HM"
-  },
   "l13": [
    "line",
    "AGCB"
@@ -309,122 +303,9 @@
     },
     {
      "id": "s2",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "given:h2",
-      "given:B",
-      "given:G",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "HM"
-     ],
-     "reason": "C is on BG, so BC is parallel to HM"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "given:h3",
-      "given:B",
-      "given:Q",
-      "given:M"
-     ],
-     "result": [
-      "par",
-      "BM",
-      "CH"
-     ],
-     "reason": "M is on BQ, so BM is parallel to CH"
-    },
-    {
-     "id": "s4",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "given:M",
-      "given:H",
-      "step:s2",
-      "step:s3"
-     ],
-     "result": [
-      "pg",
-      "BCHM"
-     ],
-     "reason": "CB is parallel to MH and BM to HC: CBMH is a parallelogram"
-    },
-    {
-     "id": "s5",
-     "rule": "I.34",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:BC"
-       ],
-       [
-        "s:HM"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:BM"
-       ],
-       [
-        "s:CH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:CBM"
-       ],
-       [
-        "a:CHM"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BCH"
-       ],
-       [
-        "a:BMH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BCH"
-       ],
-       [
-        "t:BHM"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BCM"
-       ],
-       [
-        "t:CHM"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides and angles of the parallelogram CBMH are equal, so that: AB is AB and BM equals BC: the rectangle AB, BM is the rectangle AB, BC"
-    },
-    {
-     "id": "s6",
      "rule": "ax.trans",
      "inputs": [
-      "step:s5#1",
+      "given:h2",
       "step:s1"
      ],
      "result": [
@@ -439,29 +320,11 @@
      "reason": "BM equals CH, which equals CB"
     },
     {
-     "id": "s7",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AB"
-      ]
-     ],
-     "reason": "AB is a side of both rectangles"
-    },
-    {
-     "id": "s8",
+     "id": "s3",
      "rule": "lem.rect_of_equal",
      "inputs": [
-      "step:s7",
-      "step:s6"
+      "given:h3",
+      "step:s2"
      ],
      "result": [
       "=",

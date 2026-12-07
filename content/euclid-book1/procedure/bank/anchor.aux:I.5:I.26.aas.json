@@ -37,6 +37,15 @@
     0.373413567
    ]
   },
+  "h2": [
+   "=",
+   [
+    "a:ACB"
+   ],
+   [
+    "a:BCE"
+   ]
+  ],
   "E": {
    "pt": "E",
    "at": [
@@ -44,6 +53,15 @@
     0.546507874
    ]
   },
+  "h3": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:CBF"
+   ]
+  ],
   "F": {
    "pt": "F",
    "at": [
@@ -51,22 +69,22 @@
     0.490698425
    ]
   },
-  "h2": [
+  "h4": [
    "=",
-   [
-    "R"
-   ],
    [
     "a:BEC"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "R"
    ],
    [
     "a:BFC"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:BC"
    ]
   ],
   "d1": {
@@ -141,50 +159,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:C",
-      "given:B",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "a:BCE"
-      ]
-     ],
-     "reason": "E is on CA, so the angle ACB is the angle ECB"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:F"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:CBF"
-      ]
-     ],
-     "reason": "F is on BA, so the angle ABC is the angle FBC"
-    },
-    {
-     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -198,11 +176,11 @@
      "reason": "so the angle ABC equals the angle ECB"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
-      "step:s3"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -216,48 +194,12 @@
      "reason": "and the angle ECB equals the angle FBC"
     },
     {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h2",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BEC"
-      ],
-      [
-       "a:BFC"
-      ]
-     ],
-     "reason": "the angles BEC and CFB are both right angles, so they are equal"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.common",
-     "inputs": [
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BC"
-      ],
-      [
-       "s:BC"
-      ]
-     ],
-     "reason": "BC is a side of both the triangles BEC and CFB"
-    },
-    {
-     "id": "s8",
+     "id": "s4",
      "rule": "I.26.aas",
      "inputs": [
-      "step:s6",
-      "step:s5",
-      "step:s7",
+      "given:h4",
+      "step:s3",
+      "given:h5",
       "given:B",
       "given:E",
       "given:C",

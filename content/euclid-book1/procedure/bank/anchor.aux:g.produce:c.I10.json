@@ -24,6 +24,12 @@
     0.730940108
    ]
   },
+  "o2": {
+   "circle": [
+    "F",
+    "A"
+   ]
+  },
   "F": {
    "pt": "F",
    "at": [
@@ -89,24 +95,9 @@
     },
     {
      "id": "s2",
-     "rule": "g.circle",
-     "inputs": [
-      "given:F",
-      "given:A"
-     ],
-     "result": {
-      "circle": [
-       "F",
-       "A"
-      ]
-     },
-     "reason": "with centre F and radius FA describe a circle, so that: bisect BE at L"
-    },
-    {
-     "id": "s3",
      "rule": "g.mark",
      "inputs": [
-      "step:s2",
+      "given:o2",
       "step:s1",
       "given:F",
       "given:A",
@@ -137,11 +128,11 @@
      "reason": "mark E where it meets AC produced, so that: bisect BE at L"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s3"
+      "step:s2"
      ],
      "result": {
       "seg": "BE"
@@ -149,11 +140,11 @@
      "reason": "join BE, so that: bisect BE at L"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "c.I10",
      "inputs": [
       "given:B",
-      "step:s3"
+      "step:s2"
      ],
      "result": {
       "pt": "L",

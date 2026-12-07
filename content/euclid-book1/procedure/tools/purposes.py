@@ -14,8 +14,9 @@ reached, as an input; a straight line joined is reached by a step that takes bot
 
 The step gets `aux: {"for": <that rule>, "at": <that step's path of ids>}` (a step inside a supposition is
 reached through what the supposition takes in) and its reason says what it is for:
-the unit `aux:<construction>:<rule>` (construct.step_types). A construction that reaches no such step
-gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field.
+the unit `aux:<construction>:<rule>` (construct.step_types). A base gesture that reaches no such step
+gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field, nor
+does a proposition-level step that reaches no later one (note 147 §4).
 A join that draws a straight line the taught construction making one of its ends
 states (the perpendicular it drops, the parallel it draws, a side of the square it describes) carries
 that construction out and is no choice either.
@@ -91,12 +92,15 @@ def purpose(nodes, n):
     reached = {ck}
     ends = set(c["result"]["seg"]) if c["rule"] == "g.join" and isinstance(c.get("result"), dict) and "seg" in c["result"] else None
     first = None
+    # a base gesture made for nothing proposition-level is for the first taught step it reaches; a
+    # proposition-level step whose result no later one reaches concludes for the goal, and its pick tests it
+    base = c["rule"] in CONSTRUCTIONS
     for key, t, keys, pts in nodes[n + 1:]:
         if not (keys & reached or (ends and ends <= pts)):
             continue
         if t["rule"] in P.BASE or not P.PURPOSEFUL(t["rule"]):
             reached.add(key)
-            if first is None and t["rule"] not in P.BASE and t["rule"] != "suppose":
+            if base and first is None and t["rule"] not in P.BASE and t["rule"] != "suppose":
                 first = (t["rule"], key)
             continue
         return t["rule"], key

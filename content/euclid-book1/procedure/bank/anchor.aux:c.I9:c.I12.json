@@ -28,6 +28,27 @@
     0.39
    ]
   },
+  "o1": {
+   "seg": "CE"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.380915642441,
+    0.561765787076
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:ACE"
+     ],
+     [
+      "a:BCE"
+     ]
+    ]
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
@@ -76,34 +97,6 @@
     },
     {
      "id": "s2",
-     "rule": "c.I9",
-     "inputs": [
-      "given:A",
-      "given:C",
-      "given:B"
-     ],
-     "result": {
-      "pt": "E",
-      "at": [
-       0.380915642441,
-       0.561765787076
-      ],
-      "facts": [
-       [
-        "=",
-        [
-         "a:ACE"
-        ],
-        [
-         "a:BCE"
-        ]
-       ]
-      ]
-     },
-     "reason": "bisect the angle ACB by the straight line CE, so that: from F draw FG perpendicular to BC"
-    },
-    {
-     "id": "s3",
      "rule": "g.join",
      "inputs": [
       "given:B",
@@ -115,27 +108,15 @@
      "reason": "join BD"
     },
     {
-     "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:C",
-      "step:s2"
-     ],
-     "result": {
-      "seg": "CE"
-     },
-     "reason": "join CE"
-    },
-    {
-     "id": "s5",
+     "id": "s3",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
-      "step:s4",
+      "step:s2",
+      "given:o1",
       "given:B",
       "step:s1",
       "given:C",
-      "step:s2"
+      "given:E"
      ],
      "result": {
       "pt": "F",
@@ -155,10 +136,10 @@
      "reason": "mark F where it meets CE, so that: from F draw FG perpendicular to BC"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "c.I12",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:B",
       "given:C"
      ],
@@ -183,11 +164,11 @@
      "reason": "from F draw FG perpendicular to BC, so that: two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "g.join",
      "inputs": [
-      "step:s5",
-      "step:s6"
+      "step:s3",
+      "step:s4"
      ],
      "result": {
       "seg": "FG"

@@ -61,6 +61,15 @@
     0.15
    ]
   },
+  "h2": [
+   "=",
+   [
+    "a:BAC"
+   ],
+   [
+    "a:DAE"
+   ]
+  ],
   "E": {
    "pt": "E",
    "at": [
@@ -68,26 +77,25 @@
     0.475
    ]
   },
-  "h2": [
-   "par",
-   "AB",
-   "CF"
-  ],
-  "K": {
-   "pt": "K",
-   "at": [
-    0.6,
-    1.45
-   ],
-   "facts": [
-    [
-     "par",
-     "AB",
-     "CK"
-    ]
-   ]
-  },
   "h3": [
+   "=",
+   [
+    "a:ACF"
+   ],
+   [
+    "a:ECF"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "a:ADE"
+   ],
+   [
+    "a:CFE"
+   ]
+  ],
+  "h5": [
    "=",
    [
     "s:AD"
@@ -107,6 +115,13 @@
   },
   "d4": {
    "seg": "DE"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.6,
+    1.45
+   ]
   },
   "d5": {
    "seg": "CK"
@@ -135,6 +150,9 @@
   ],
   "d8": {
    "seg": "CF"
+  },
+  "d9": {
+   "seg": "FE"
   }
  },
  "traces": [
@@ -170,87 +188,9 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:A",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAC"
-      ],
-      [
-       "a:CAD"
-      ]
-     ],
-     "reason": "D is on AB, so the angle DAC is the angle BAC"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:A",
-      "given:D",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CAD"
-      ],
-      [
-       "a:DAE"
-      ]
-     ],
-     "reason": "E is on AC, so the angle DAE is the angle DAC"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:C",
-      "given:F",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACF"
-      ],
-      [
-       "a:ECF"
-      ]
-     ],
-     "reason": "E is on CA, so the angle ECF is the angle ACF"
-    },
-    {
-     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAC"
-      ],
-      [
-       "a:DAE"
-      ]
-     ],
-     "reason": "so the angle DAE equals the angle BAC"
-    },
-    {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s5",
+      "given:h2",
       "step:s1"
      ],
      "result": [
@@ -265,11 +205,11 @@
      "reason": "and so equals the angle ACF"
     },
     {
-     "id": "s7",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s6",
-      "step:s4"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -283,111 +223,12 @@
      "reason": "and so equals the angle ECF"
     },
     {
-     "id": "s8",
-     "rule": "I.29.alt",
-     "inputs": [
-      "given:h2",
-      "given:A",
-      "given:B",
-      "given:K",
-      "given:C",
-      "given:D",
-      "given:F"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADF"
-      ],
-      [
-       "a:CFD"
-      ]
-     ],
-     "reason": "DF falls on the parallels AB and CF: the alternate angles ADF and DFC are equal, so that: the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE"
-    },
-    {
-     "id": "s9",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:F",
-      "given:D",
-      "given:A",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADE"
-      ],
-      [
-       "a:ADF"
-      ]
-     ],
-     "reason": "E is on DF, so the angle ADE is the angle ADF"
-    },
-    {
-     "id": "s10",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:F",
-      "given:C",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CFD"
-      ],
-      [
-       "a:CFE"
-      ]
-     ],
-     "reason": "E is on FD, so the angle EFC is the angle DFC"
-    },
-    {
-     "id": "s11",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s9",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADE"
-      ],
-      [
-       "a:CFD"
-      ]
-     ],
-     "reason": "so the angle ADE equals the angle DFC"
-    },
-    {
-     "id": "s12",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s11",
-      "step:s10"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADE"
-      ],
-      [
-       "a:CFE"
-      ]
-     ],
-     "reason": "and so equals the angle EFC"
-    },
-    {
-     "id": "s13",
+     "id": "s4",
      "rule": "I.26.asa",
      "inputs": [
-      "step:s7",
-      "step:s12",
-      "given:h3",
+      "step:s3",
+      "given:h4",
+      "given:h5",
       "given:A",
       "given:D",
       "given:E",

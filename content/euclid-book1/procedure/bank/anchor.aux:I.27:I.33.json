@@ -65,16 +65,7 @@
   "h2": [
    "=",
    [
-    "s:AD"
-   ],
-   [
     "s:BD"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "s:AD"
    ],
    [
     "s:CF"
@@ -147,27 +138,9 @@
     },
     {
      "id": "s2",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h2",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BD"
-      ],
-      [
-       "s:CF"
-      ]
-     ],
-     "reason": "DB and CF both equal AD, so DB equals CF"
-    },
-    {
-     "id": "s3",
      "rule": "I.33",
      "inputs": [
-      "step:s2",
+      "given:h2",
       "step:s1",
       "given:D",
       "given:B",
@@ -190,7 +163,7 @@
        "DF"
       ]
      ],
-     "reason": "DB and FC are equal and parallel, so DF and BC, which join their ends, are equal and parallel, so that: E is on DF, so DE is parallel to BC"
+     "reason": "DB and FC are equal and parallel, so DF and BC, which join their ends, are equal and parallel"
     }
    ]
   }

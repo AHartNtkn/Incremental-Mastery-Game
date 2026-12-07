@@ -16,20 +16,6 @@
     "S:CD"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.435218188,
-    0.424474351
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.735218188,
-    0.424474351
-   ]
-  },
   "h2": [
    "=",
    [
@@ -39,6 +25,13 @@
     "s:AD"
    ]
   ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.435218188,
+    0.424474351
+   ]
+  },
   "B": {
    "pt": "B",
    "at": [
@@ -62,6 +55,22 @@
     {
      "seg": "AK"
     }
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "s:AC"
+   ],
+   [
+    "s:AC"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.735218188,
+    0.424474351
    ]
   },
   "d1": {
@@ -124,28 +133,10 @@
     },
     {
      "id": "s2",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AC"
-      ],
-      [
-       "s:AC"
-      ]
-     ],
-     "reason": "AC is common to the triangles BAC and DAC"
-    },
-    {
-     "id": "s3",
      "rule": "I.25",
      "inputs": [
       "given:h2",
-      "step:s2",
+      "given:h3",
       "step:s1",
       "given:B",
       "given:A",
@@ -163,7 +154,7 @@
        "a:CAD"
       ]
      ],
-     "reason": "the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC, so that: and the angle DAC is a right angle: so the angle BAC is greater than a right angle, that is, obtuse"
+     "reason": "the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC"
     }
    ]
   }

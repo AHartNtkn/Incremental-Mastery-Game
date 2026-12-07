@@ -49,10 +49,12 @@
   "h1": [
    ">",
    [
-    "a:ATU"
+    "a:ATU",
+    "a:ATY"
    ],
    [
-    "R"
+    "R",
+    "a:ATY"
    ]
   ],
   "h2": [
@@ -96,7 +98,7 @@
    "seg": "TU"
   },
   "d5": {
-   "seg": "YT"
+   "seg": "TY"
   }
  },
  "traces": [
@@ -131,48 +133,9 @@
     },
     {
      "id": "s2",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:T",
-      "given:Y"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ATY"
-      ],
-      [
-       "a:ATY"
-      ]
-     ],
-     "reason": "the angle ATY equals itself"
-    },
-    {
-     "id": "s3",
-     "rule": "ax.add_unequal",
-     "inputs": [
-      "given:h1",
-      "step:s2"
-     ],
-     "result": [
-      ">",
-      [
-       "a:ATU",
-       "a:ATY"
-      ],
-      [
-       "R",
-       "a:ATY"
-      ]
-     ],
-     "reason": "add the angle ATY to both: the angles ATU, ATY together are greater than a right angle and the angle ATY"
-    },
-    {
-     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s3",
+      "given:h1",
       "step:s1"
      ],
      "result": [
@@ -189,10 +152,10 @@
      "reason": "those two angles are two right angles: two right angles are greater than a right angle and the angle ATY"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s4"
+      "step:s2"
      ],
      "result": [
       ">",
@@ -206,10 +169,10 @@
      "reason": "take a right angle from both: a right angle is greater than the angle ATY"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:h2"
      ],
      "result": [
@@ -224,10 +187,10 @@
      "reason": "and the angle AYT is a right angle: it is greater than the angle ATY"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "I.19",
      "inputs": [
-      "step:s6",
+      "step:s4",
       "given:A",
       "given:T",
       "given:Y"
@@ -241,7 +204,7 @@
        "s:AY"
       ]
      ],
-     "reason": "the greater angle has the greater side opposite it: AT is greater than AY, so that: AT is the radius: so AY is less than the radius"
+     "reason": "the greater angle has the greater side opposite it: AT is greater than AY"
     }
    ]
   }

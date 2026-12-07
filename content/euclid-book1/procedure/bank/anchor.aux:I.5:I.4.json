@@ -83,10 +83,19 @@
   "h4": [
    "=",
    [
-    "s:AB"
+    "s:BC"
    ],
    [
-    "s:BC"
+    "s:BE"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:BD"
    ]
   ],
   "d1": {
@@ -191,46 +200,10 @@
     },
     {
      "id": "s4",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:E",
-      "given:h4"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BC"
-      ],
-      [
-       "s:BE"
-      ]
-     ],
-     "reason": "BE equals AB, which equals BC: so BE equals BC"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.common",
-     "inputs": [
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BD"
-      ],
-      [
-       "s:BD"
-      ]
-     ],
-     "reason": "BD is a side of both triangles EBD and CBD"
-    },
-    {
-     "id": "s6",
      "rule": "I.4",
      "inputs": [
-      "step:s4",
-      "step:s5",
+      "given:h4",
+      "given:h5",
       "step:s3",
       "given:B",
       "given:C",
@@ -277,7 +250,7 @@
        ]
       ]
      ],
-     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC, so that: put DC for its equal DE: AD and DC together are greater than AB and BC"
+     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC"
     }
    ]
   }

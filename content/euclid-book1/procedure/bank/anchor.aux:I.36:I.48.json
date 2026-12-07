@@ -131,20 +131,17 @@
     }
    ]
   },
-  "P": {
-   "pt": "P",
-   "at": [
-    0.462134681,
-    0.125014723
+  "h5": [
+   "=",
+   [
+    "q:BGLM",
+    "q:CGLH",
+    "q:HKPL"
+   ],
+   [
+    "q:BGPQ"
    ]
-  },
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.8159870995,
-    0.1874084515
-   ]
-  },
+  ],
   "K": {
    "pt": "K",
    "at": [
@@ -160,16 +157,31 @@
     }
    ]
   },
-  "h5": [
+  "P": {
+   "pt": "P",
+   "at": [
+    0.462134681,
+    0.125014723
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.8159870995,
+    0.1874084515
+   ]
+  },
+  "h6": [
    "=",
    [
-    "q:CGLH"
+    "q:ABMN"
    ],
    [
-    "q:HKQM"
+    "q:AGLN",
+    "q:BGLM"
    ]
   ],
-  "h6": [
+  "h7": [
    "=",
    [
     "q:ABMN"
@@ -178,7 +190,7 @@
     "r:ABBM"
    ]
   ],
-  "h7": [
+  "h8": [
    "=",
    [
     "r:ABBC"
@@ -187,7 +199,7 @@
     "r:ABBM"
    ]
   ],
-  "h8": [
+  "h9": [
    "=",
    [
     "S:HL"
@@ -196,7 +208,7 @@
     "q:HKPL"
    ]
   ],
-  "h9": [
+  "h10": [
    "=",
    [
     "S:CG"
@@ -205,11 +217,16 @@
     "S:HL"
    ]
   ],
-  "h10": [
-   "sq",
-   "BGPQ"
-  ],
   "h11": [
+   "=",
+   [
+    "S:BG"
+   ],
+   [
+    "q:BGPQ"
+   ]
+  ],
+  "h12": [
    "=",
    [
     "S:AC"
@@ -218,13 +235,13 @@
     "r:ABBC"
    ]
   ],
-  "h12": [
+  "h13": [
    "=",
    [
-    "s:AC"
+    "S:AC"
    ],
    [
-    "s:BD"
+    "S:BD"
    ]
   ],
   "D": {
@@ -234,7 +251,7 @@
     0.825020514
    ]
   },
-  "h13": [
+  "h14": [
    "=",
    [
     "S:BF"
@@ -251,7 +268,7 @@
     0.696676295
    ]
   },
-  "h14": [
+  "h15": [
    "=",
    [
     "S:CF"
@@ -261,13 +278,13 @@
     "S:FG"
    ]
   ],
-  "h15": [
+  "h16": [
    "=",
    [
-    "s:CF"
+    "S:CF"
    ],
    [
-    "s:DF"
+    "S:DF"
    ]
   ],
   "d1": {
@@ -466,118 +483,9 @@
     },
     {
      "id": "s2",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:G",
-      "given:P",
-      "given:Q",
-      "given:B",
-      "given:L",
-      "given:M"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BGLM",
-       "q:LMQP"
-      ],
-      [
-       "q:BGPQ"
-      ]
-     ],
-     "reason": "LM cuts the square BGPQ into GLMB and LPQM"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:L",
-      "given:M",
-      "given:Q",
-      "given:P",
-      "given:H",
-      "given:K"
-     ],
-     "result": [
-      "=",
-      [
-       "q:HKPL",
-       "q:HKQM"
-      ],
-      [
-       "q:LMQP"
-      ]
-     ],
-     "reason": "HK cuts LMQP into LHKP and HMQK"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:M",
-      "given:N",
-      "given:G",
-      "given:L"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABMN"
-      ],
-      [
-       "q:AGLN",
-       "q:BGLM"
-      ]
-     ],
-     "reason": "GL cuts ABMN into AGLN and GBML"
-    },
-    {
-     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "step:s3"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BGLM",
-       "q:HKPL",
-       "q:HKQM"
-      ],
-      [
-       "q:BGPQ"
-      ]
-     ],
-     "reason": "put LHKP and HMQK for LPQM"
-    },
-    {
-     "id": "s6",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s5",
-      "given:h5"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BGLM",
-       "q:CGLH",
-       "q:HKPL"
-      ],
-      [
-       "q:BGPQ"
-      ]
-     ],
-     "reason": "put GCHL for its equal HMQK"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s6",
+      "given:h5",
       "step:s1"
      ],
      "result": [
@@ -594,11 +502,11 @@
      "reason": "put AGLN for its equal GCHL"
     },
     {
-     "id": "s8",
+     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s7",
-      "step:s4"
+      "step:s2",
+      "given:h6"
      ],
      "result": [
       "=",
@@ -613,11 +521,11 @@
      "reason": "AGLN and GBML together are ABMN"
     },
     {
-     "id": "s9",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s8",
-      "given:h6"
+      "step:s3",
+      "given:h7"
      ],
      "result": [
       "=",
@@ -632,11 +540,11 @@
      "reason": "ABMN is the rectangle AB, BM"
     },
     {
-     "id": "s10",
+     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s9",
-      "given:h7"
+      "step:s4",
+      "given:h8"
      ],
      "result": [
       "=",
@@ -651,11 +559,11 @@
      "reason": "which is the rectangle AB, BC"
     },
     {
-     "id": "s11",
+     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
-      "step:s10",
-      "given:h8"
+      "step:s5",
+      "given:h9"
      ],
      "result": [
       "=",
@@ -670,11 +578,11 @@
      "reason": "LHKP is the square on LH"
     },
     {
-     "id": "s12",
+     "id": "s7",
      "rule": "ax.subst",
      "inputs": [
-      "step:s11",
-      "given:h9"
+      "step:s6",
+      "given:h10"
      ],
      "result": [
       "=",
@@ -689,30 +597,11 @@
      "reason": "which equals the square on GC"
     },
     {
-     "id": "s13",
-     "rule": "lem.square_figure",
-     "inputs": [
-      "given:h10",
-      "given:B",
-      "given:G"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BG"
-      ],
-      [
-       "q:BGPQ"
-      ]
-     ],
-     "reason": "the figure BGPQ is the square on BG, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle"
-    },
-    {
-     "id": "s14",
+     "id": "s8",
      "rule": "ax.subst",
      "inputs": [
-      "step:s12",
-      "step:s13"
+      "step:s7",
+      "given:h11"
      ],
      "result": [
       "=",
@@ -727,11 +616,11 @@
      "reason": "the square on GB is the rectangle AB, BC with the square on GC"
     },
     {
-     "id": "s15",
+     "id": "s9",
      "rule": "ax.subst",
      "inputs": [
-      "step:s14",
-      "given:h11"
+      "step:s8",
+      "given:h12"
      ],
      "result": [
       "=",
@@ -746,28 +635,11 @@
      "reason": "the rectangle AB, BC equals the square on AC"
     },
     {
-     "id": "s16",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "given:h12"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AC"
-      ],
-      [
-       "S:BD"
-      ]
-     ],
-     "reason": "BD equals AC, so the squares on them are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle"
-    },
-    {
-     "id": "s17",
+     "id": "s10",
      "rule": "ax.subst",
      "inputs": [
-      "step:s15",
-      "step:s16"
+      "step:s9",
+      "given:h13"
      ],
      "result": [
       "=",
@@ -782,11 +654,11 @@
      "reason": "which equals the square on BD"
     },
     {
-     "id": "s18",
+     "id": "s11",
      "rule": "ax.subst",
      "inputs": [
-      "given:h13",
-      "step:s17"
+      "given:h14",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -802,11 +674,11 @@
      "reason": "so the square on FB is the squares on FG, GC and BD"
     },
     {
-     "id": "s19",
+     "id": "s12",
      "rule": "ax.subst",
      "inputs": [
-      "step:s18",
-      "given:h14"
+      "step:s11",
+      "given:h15"
      ],
      "result": [
       "=",
@@ -821,28 +693,11 @@
      "reason": "the squares on FG, GC are the square on FC"
     },
     {
-     "id": "s20",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "given:h15"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CF"
-      ],
-      [
-       "S:DF"
-      ]
-     ],
-     "reason": "FC equals FD, so the squares on them are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle"
-    },
-    {
-     "id": "s21",
+     "id": "s13",
      "rule": "ax.subst",
      "inputs": [
-      "step:s19",
-      "step:s20"
+      "step:s12",
+      "given:h16"
      ],
      "result": [
       "=",
@@ -857,10 +712,10 @@
      "reason": "the square on FC equals the square on FD"
     },
     {
-     "id": "s22",
+     "id": "s14",
      "rule": "I.48",
      "inputs": [
-      "step:s21",
+      "step:s13",
       "given:B",
       "given:D",
       "given:F"

@@ -60,17 +60,19 @@
     0.323337787
    ]
   },
-  "o3": {
-   "seg": "KP"
-  },
-  "o4": {
-   "seg": "BC"
-  },
-  "C": {
-   "pt": "C",
+  "F": {
+   "pt": "F",
    "at": [
-    0.83650827,
-    0.699214836
+    0.747583033,
+    0.454894754
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "BC"
+    }
    ]
   },
   "h2": [
@@ -78,24 +80,42 @@
    "AB",
    "CD"
   ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.83650827,
+    0.699214836
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "CD"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "AP"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "BP"
+   "seg": "AP"
   },
   "d5": {
-   "seg": "CP"
+   "seg": "BP"
   },
   "d6": {
+   "seg": "CP"
+  },
+  "d7": {
    "seg": "DP"
-  }
+  },
+  "l1": [
+   "line",
+   "KFP"
+  ],
+  "l2": [
+   "line",
+   "BFC"
+  ]
  },
  "traces": [
   {
@@ -170,40 +190,12 @@
     },
     {
      "id": "s4",
-     "rule": "g.mark",
-     "inputs": [
-      "given:o3",
-      "given:o4",
-      "given:P",
-      "given:K",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.747583033,
-       0.454894754
-      ],
-      "on": [
-       {
-        "seg": "KP"
-       },
-       {
-        "seg": "BC"
-       }
-      ]
-     },
-     "reason": "mark F where it meets BC, so that: EF and DC are both parallel to AB, so they are parallel to one another"
-    },
-    {
-     "id": "s5",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s3",
       "step:s2",
       "given:P",
-      "step:s4"
+      "given:F"
      ],
      "result": [
       "par",
@@ -213,15 +205,15 @@
      "reason": "F is on EP produced, so EF is parallel to AB"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "I.30",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:h2",
       "given:A",
       "given:B",
       "step:s2",
-      "step:s4",
+      "given:F",
       "given:C",
       "given:D"
      ],

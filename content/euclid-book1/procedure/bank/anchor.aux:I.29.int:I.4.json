@@ -43,20 +43,11 @@
   "h2": [
    "=",
    [
-    "s:AB"
-   ],
-   [
-    "s:BC"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
     "R",
     "R"
    ],
    [
-    "a:CBD",
+    "a:BAC",
     "a:DBE"
    ]
   ],
@@ -78,22 +69,22 @@
     ]
    ]
   },
-  "h4": [
-   "=",
-   [
-    "a:ACB"
-   ],
-   [
-    "a:CBD"
-   ]
-  ],
-  "h5": [
+  "h3": [
    "=",
    [
     "s:AB"
    ],
    [
-    "s:BC"
+    "s:BE"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:BD"
    ]
   ],
   "d1": {
@@ -163,69 +154,9 @@
     },
     {
      "id": "s2",
-     "rule": "I.5",
-     "inputs": [
-      "given:h2",
-      "given:A",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "AB equals BC, so the angles at the base AC of the triangle ABC are equal, so that: the triangles EBD and ABD have two sides and the included angle equal, so DE equals DA"
-    },
-    {
-     "id": "s3",
-     "rule": "ax.subst",
-     "inputs": [
-      "given:h3",
-      "given:h4"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:ACB",
-       "a:DBE"
-      ]
-     ],
-     "reason": "put the angle BCA for its equal DBC"
-    },
-    {
-     "id": "s4",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s3",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BAC",
-       "a:DBE"
-      ]
-     ],
-     "reason": "put the angle BAC for its equal BCA"
-    },
-    {
-     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
+      "given:h2",
       "step:s1"
      ],
      "result": [
@@ -242,10 +173,10 @@
      "reason": "both are two right angles: DBE, BAC together equal DBA, BAC together"
     },
     {
-     "id": "s6",
+     "id": "s3",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s5"
+      "step:s2"
      ],
      "result": [
       "=",
@@ -259,48 +190,12 @@
      "reason": "take the common angle BAC away: the angle EBD equals the angle DBA"
     },
     {
-     "id": "s7",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:E",
-      "given:h5"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:BE"
-      ]
-     ],
-     "reason": "BE equals CB, which equals BA: so BE equals BA"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.common",
-     "inputs": [
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BD"
-      ],
-      [
-       "s:BD"
-      ]
-     ],
-     "reason": "BD is a side of both triangles EBD and ABD"
-    },
-    {
-     "id": "s9",
+     "id": "s4",
      "rule": "I.4",
      "inputs": [
-      "step:s7",
-      "step:s8",
-      "step:s6",
+      "given:h3",
+      "given:h4",
+      "step:s3",
       "given:A",
       "given:B",
       "given:D",
@@ -346,7 +241,7 @@
        ]
       ]
      ],
-     "reason": "the triangles EBD and ABD have two sides and the included angle equal, so DE equals DA, so that: put DA for its equal DE: AD and DC together are greater than AB and BC"
+     "reason": "the triangles EBD and ABD have two sides and the included angle equal, so DE equals DA"
     }
    ]
   }

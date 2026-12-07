@@ -4,51 +4,23 @@
  "item": null,
  "anchor_of": "I.13",
  "written_anchor": "aux:I.13:I.4",
- "taken_from": "square_on_diagonal",
+ "taken_from": "circle_about_a_triangle",
  "params": {},
  "givens": {
-  "C": {
-   "pt": "C",
-   "at": [
-    0.72,
-    0.4
-   ]
-  },
-  "O": {
-   "pt": "O",
+  "F": {
+   "pt": "F",
    "at": [
     0.51,
-    0.475
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AO"
-     ],
-     [
-      "s:CO"
-     ]
-    ]
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.585,
-    0.685
+    0.495757576
    ],
    "on": [
     {
-     "circle": [
-      "O",
-      "A"
-     ]
+     "seg": "DK"
     },
     {
      "ray": [
-      "F",
-      "O"
+      "L",
+      "E"
      ]
     }
    ]
@@ -56,22 +28,33 @@
   "D": {
    "pt": "D",
    "at": [
-    0.435,
-    0.265
+    0.395,
+    0.555
    ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
+   "facts": [
+    [
+     "=",
+     [
+      "s:AD"
+     ],
+     [
+      "s:BD"
      ]
-    },
-    {
-     "ray": [
-      "F",
-      "O"
-     ]
-    }
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.48,
+    0.72
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.31,
+    0.39
    ]
   },
   "h1": [
@@ -80,95 +63,62 @@
     "R"
    ],
    [
-    "a:BOC"
+    "a:ADF"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AO"
+    "R"
    ],
    [
-    "s:BO"
+    "a:ADF"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.3,
-    0.55
-   ]
-  },
   "h3": [
    "=",
    [
-    "s:AO"
+    "s:AD"
    ],
    [
-    "s:DO"
+    "s:BD"
    ]
   ],
   "h4": [
    "=",
    [
-    "R"
+    "s:DF"
    ],
    [
-    "a:BOC"
+    "s:DF"
    ]
   ],
   "d1": {
-   "seg": "AC"
+   "seg": "AB"
   },
-  "F": {
-   "pt": "F",
+  "K": {
+   "pt": "K",
    "at": [
-    0.66,
-    0.895
+    0.725,
+    0.385
    ]
   },
   "d2": {
-   "seg": "FO"
+   "seg": "DK"
   },
   "d3": {
-   "circle": [
-    "O",
-    "A"
-   ]
+   "seg": "AF"
   },
   "d4": {
-   "seg": "DF"
-  },
-  "d5": {
-   "seg": "AB"
-  },
-  "d6": {
-   "seg": "BC"
-  },
-  "d7": {
-   "seg": "CD"
-  },
-  "d8": {
-   "seg": "AD"
+   "seg": "BF"
   },
   "l1": [
    "line",
-   "AOC"
+   "ADB"
   ],
   "l2": [
    "line",
-   "FBO"
-  ],
-  "l3": [
-   "line",
-   "DOF"
-  ],
-  "d9": {
-   "seg": "DO"
-  },
-  "l4": [
-   "line",
-   "FBOD"
+   "DFK"
   ]
  },
  "traces": [
@@ -179,10 +129,10 @@
      "id": "s1",
      "rule": "I.13",
      "inputs": [
-      "given:C",
-      "given:O",
-      "given:B",
-      "given:D"
+      "given:F",
+      "given:D",
+      "given:A",
+      "given:B"
      ],
      "result": [
       "=",
@@ -191,14 +141,14 @@
        "R"
       ],
       [
-       "a:BOC",
-       "a:COD"
+       "a:ADF",
+       "a:BDF"
       ]
      ],
-     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles, so that: BO, OC equal DO, OC and contain equal angles: BC equals DC",
+     "reason": "FD stands on AB: the angles FDA and FDB together equal two right angles, so that: AD, DF equal BD, DF and contain equal angles: so FA equals FB",
      "aux": {
       "for": "I.4",
-      "at": "s38"
+      "at": "s20"
      }
     },
     {
@@ -216,10 +166,10 @@
       ],
       [
        "R",
-       "a:COD"
+       "a:BDF"
       ]
      ],
-     "reason": "the angle COB is a right angle"
+     "reason": "the angle FDA is a right angle"
     },
     {
      "id": "s3",
@@ -233,118 +183,82 @@
        "R"
       ],
       [
-       "a:COD"
+       "a:BDF"
       ]
      ],
-     "reason": "take one right angle from both: the angle COD is a right angle"
+     "reason": "take one right angle from both: the angle FDB is a right angle"
     },
     {
      "id": "s4",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BO"
-      ],
-      [
-       "s:DO"
-      ]
-     ],
-     "reason": "OB and OD both equal OA, so OB equals OD"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.common",
-     "inputs": [
-      "given:O",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CO"
-      ],
-      [
-       "s:CO"
-      ]
-     ],
-     "reason": "OC is common to the triangles BOC and DOC"
-    },
-    {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h4",
       "step:s3"
      ],
      "result": [
       "=",
       [
-       "a:BOC"
+       "a:ADF"
       ],
       [
-       "a:COD"
+       "a:BDF"
       ]
      ],
-     "reason": "both are right angles, so the angles BOC and DOC are equal"
+     "reason": "both are right angles, so the angles FDA and FDB are equal"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "I.4",
      "inputs": [
+      "given:h3",
+      "given:h4",
       "step:s4",
-      "step:s5",
-      "step:s6",
-      "given:B",
-      "given:C",
-      "given:O",
-      "given:C",
+      "given:A",
       "given:D",
-      "given:O"
+      "given:F",
+      "given:B",
+      "given:D",
+      "given:F"
      ],
      "result": [
       [
        "=",
        [
-        "s:BC"
+        "s:AF"
        ],
        [
-        "s:CD"
+        "s:BF"
        ]
       ],
       [
        "=",
        [
-        "a:CBO"
+        "a:DAF"
        ],
        [
-        "a:CDO"
+        "a:DBF"
        ]
       ],
       [
        "=",
        [
-        "a:BCO"
+        "a:AFD"
        ],
        [
-        "a:DCO"
+        "a:BFD"
        ]
       ],
       [
        "=",
        [
-        "t:BCO"
+        "t:ADF"
        ],
        [
-        "t:CDO"
+        "t:BDF"
        ]
       ]
      ],
-     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC"
+     "reason": "AD, DF equal BD, DF and contain equal angles: so FA equals FB"
     }
    ]
   }

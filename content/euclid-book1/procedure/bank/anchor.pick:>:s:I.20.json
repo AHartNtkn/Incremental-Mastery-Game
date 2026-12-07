@@ -4,49 +4,86 @@
  "item": null,
  "anchor_of": "I.20",
  "written_anchor": "pick:>:s:I.20",
- "taken_from": "difference_of_two_sides",
+ "taken_from": "point_on_diameter_greatest_least",
  "params": {},
  "givens": {
+  "F": {
+   "pt": "F",
+   "at": [
+    0.566754624,
+    0.458676168
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.467135154,
+    0.449960594
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.531839915,
+    0.69144205
+   ],
+   "on": [
+    {
+     "circle": [
+      "E",
+      "A"
+     ]
+    }
+   ]
+  },
   "A": {
    "pt": "A",
    "at": [
-    0.326190539,
-    0.427495377
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.427618922,
-    0.645009246
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.746190539,
-    0.427495377
+    0.218086479,
+    0.428171658
    ]
   },
   "d1": {
-   "seg": "AB"
+   "circle": [
+    "E",
+    "A"
+   ]
   },
   "d2": {
-   "seg": "BC"
+   "seg": "FG"
   },
   "d3": {
-   "seg": "AC"
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.566190539178,
-    0.427495377
-   ]
+   "seg": "EG"
   },
   "l1": [
    "line",
-   "ADC"
+   "AEF"
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.716183828,
+    0.47174953
+   ],
+   "on": [
+    {
+     "circle": [
+      "E",
+      "A"
+     ]
+    }
+   ]
+  },
+  "l2": [
+   "line",
+   "EFD"
+  ],
+  "d4": {
+   "seg": "AD"
+  },
+  "l3": [
+   "line",
+   "AEFD"
   ]
  },
  "traces": [
@@ -57,28 +94,25 @@
      "id": "s1",
      "rule": "I.20",
      "inputs": [
-      "given:A",
-      "given:B",
-      "given:C"
+      "given:F",
+      "given:E",
+      "given:G"
      ],
      "result": [
       ">",
       [
-       "s:AB",
-       "s:BC"
+       "s:EF",
+       "s:EG"
       ],
       [
-       "s:AC"
+       "s:FG"
       ]
      ],
-     "reason": "the two sides AB, BC of the triangle ABC are together greater than the third AC, so that: so AB, BC together are greater than AD, DC together",
+     "reason": "in the triangle FEG the sides FE, EG together are greater than FG",
      "pick": {
       "goal": ">:s",
       "menu": [
        "I.20",
-       "ax.add_unequal",
-       "ax.subst",
-       "ax.trans_unequal",
        "ax.whole_part_seg"
       ]
      }

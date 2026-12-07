@@ -14,94 +14,6 @@
     0.280258779
    ]
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.50527406,
-    0.350923153
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.292294528,
-    0.500053026
-   ]
-  },
-  "h1": [
-   "=",
-   [
-    "a:COD"
-   ],
-   [
-    "a:COQ",
-    "a:DOQ"
-   ]
-  ],
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.359137414,
-    0.368866477
-   ]
-  },
-  "h2": [
-   "=",
-   [
-    "a:DCO"
-   ],
-   [
-    "a:DCQ",
-    "a:OCQ"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "a:CDO"
-   ],
-   [
-    "a:CDQ",
-    "a:ODQ"
-   ]
-  ],
-  "h4": [
-   "=",
-   [
-    "a:COQ"
-   ],
-   [
-    "a:OCQ"
-   ]
-  ],
-  "h5": [
-   "=",
-   [
-    "a:DOQ"
-   ],
-   [
-    "a:ODQ"
-   ]
-  ],
-  "h6": [
-   "=",
-   [
-    "a:CDQ"
-   ],
-   [
-    "a:DCQ"
-   ]
-  ],
-  "h7": [
-   "=",
-   [
-    "a:COD"
-   ],
-   [
-    "a:COQ",
-    "a:DOQ"
-   ]
-  ],
   "A": {
    "pt": "A",
    "at": [
@@ -116,14 +28,14 @@
     0.557403195
    ]
   },
-  "h8": [
+  "h1": [
    "=",
    [
-    "R"
+    "a:AOB"
    ],
    [
-    "a:AOB",
-    "a:BAP"
+    "a:AOP",
+    "a:BOP"
    ]
   ],
   "P": {
@@ -131,6 +43,94 @@
    "at": [
     0.310673254,
     0.410258779
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "a:BAO"
+   ],
+   [
+    "a:BAP",
+    "a:OAP"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:ABO"
+   ],
+   [
+    "a:ABP",
+    "a:OBP"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "a:AOP"
+   ],
+   [
+    "a:OAP"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "a:BOP"
+   ],
+   [
+    "a:OBP"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:ABP"
+   ],
+   [
+    "a:BAP"
+   ]
+  ],
+  "h7": [
+   "=",
+   [
+    "a:AOB"
+   ],
+   [
+    "a:AOP",
+    "a:BOP"
+   ]
+  ],
+  "h8": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:AOB",
+    "a:DCQ"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.50527406,
+    0.350923153
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.292294528,
+    0.500053026
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.359137414,
+    0.368866477
    ]
   },
   "h9": [
@@ -220,8 +220,8 @@
      "rule": "I.32.sum",
      "inputs": [
       "given:O",
-      "given:C",
-      "given:D"
+      "given:A",
+      "given:B"
      ],
      "result": [
       "=",
@@ -230,12 +230,12 @@
        "R"
       ],
       [
-       "a:CDO",
-       "a:COD",
-       "a:DCO"
+       "a:ABO",
+       "a:AOB",
+       "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle OCD together equal two right angles, so that: the triangles PAB, QCD have the angles at A, B equal to the angles at C, D and the sides AB, CD between them equal: they are equal in all respects",
+     "reason": "the three angles of the triangle OAB together equal two right angles, so that: the triangles PAB, QCD have the angles at A, B equal to the angles at C, D and the sides AB, CD between them equal: they are equal in all respects",
      "aux": {
       "for": "I.26.asa",
       "at": "s55"
@@ -255,13 +255,13 @@
        "R"
       ],
       [
-       "a:CDO",
-       "a:COQ",
-       "a:DCO",
-       "a:DOQ"
+       "a:ABO",
+       "a:AOP",
+       "a:BAO",
+       "a:BOP"
       ]
      ],
-     "reason": "the angle at O is the angles COQ, QOD"
+     "reason": "the angle at O is the angles AOP, POB"
     },
     {
      "id": "s3",
@@ -277,14 +277,14 @@
        "R"
       ],
       [
-       "a:CDO",
-       "a:COQ",
-       "a:DCQ",
-       "a:DOQ",
-       "a:OCQ"
+       "a:ABO",
+       "a:AOP",
+       "a:BAP",
+       "a:BOP",
+       "a:OAP"
       ]
      ],
-     "reason": "the angle at C is the angles OCQ, QCD"
+     "reason": "the angle at A is the angles OAP, PAB"
     },
     {
      "id": "s4",
@@ -300,15 +300,15 @@
        "R"
       ],
       [
-       "a:CDQ",
-       "a:COQ",
-       "a:DCQ",
-       "a:DOQ",
-       "a:OCQ",
-       "a:ODQ"
+       "a:ABP",
+       "a:AOP",
+       "a:BAP",
+       "a:BOP",
+       "a:OAP",
+       "a:OBP"
       ]
      ],
-     "reason": "the angle at D is the angles ODQ, QDC"
+     "reason": "the angle at B is the angles OBP, PBA"
     },
     {
      "id": "s5",
@@ -324,15 +324,15 @@
        "R"
       ],
       [
-       "a:CDQ",
-       "a:COQ",
-       "a:COQ",
-       "a:DCQ",
-       "a:DOQ",
-       "a:ODQ"
+       "a:ABP",
+       "a:AOP",
+       "a:AOP",
+       "a:BAP",
+       "a:BOP",
+       "a:OBP"
       ]
      ],
-     "reason": "the angle OCQ equals the angle COQ"
+     "reason": "the angle OAP equals the angle AOP"
     },
     {
      "id": "s6",
@@ -348,15 +348,15 @@
        "R"
       ],
       [
-       "a:CDQ",
-       "a:COQ",
-       "a:COQ",
-       "a:DCQ",
-       "a:DOQ",
-       "a:DOQ"
+       "a:ABP",
+       "a:AOP",
+       "a:AOP",
+       "a:BAP",
+       "a:BOP",
+       "a:BOP"
       ]
      ],
-     "reason": "the angle ODQ equals the angle QOD"
+     "reason": "the angle OBP equals the angle POB"
     },
     {
      "id": "s7",
@@ -372,15 +372,15 @@
        "R"
       ],
       [
-       "a:COQ",
-       "a:COQ",
-       "a:DCQ",
-       "a:DCQ",
-       "a:DOQ",
-       "a:DOQ"
+       "a:AOP",
+       "a:AOP",
+       "a:BAP",
+       "a:BAP",
+       "a:BOP",
+       "a:BOP"
       ]
      ],
-     "reason": "the angle QDC equals the angle QCD: twice the angles COQ, QOD, QCD together are two right angles"
+     "reason": "the angle PBA equals the angle PAB: twice the angles AOP, POB, PAB together are two right angles"
     },
     {
      "id": "s8",
@@ -394,12 +394,12 @@
        "R"
       ],
       [
-       "a:COQ",
-       "a:DCQ",
-       "a:DOQ"
+       "a:AOP",
+       "a:BAP",
+       "a:BOP"
       ]
      ],
-     "reason": "halves of equals: the angles COQ, QOD, QCD together are a right angle"
+     "reason": "halves of equals: the angles AOP, POB, PAB together are a right angle"
     },
     {
      "id": "s9",
@@ -414,95 +414,18 @@
        "R"
       ],
       [
-       "a:COD",
-       "a:DCQ"
+       "a:AOB",
+       "a:BAP"
       ]
      ],
-     "reason": "the angles COQ, QOD are the angle COD: it and the angle QCD together are a right angle"
+     "reason": "the angles AOP, POB are the angle AOB: it and the angle PAB together are a right angle"
     },
     {
      "id": "s10",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:O",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AOB"
-      ],
-      [
-       "a:BOC"
-      ]
-     ],
-     "reason": "C is on OA: the angle COB is the angle AOB"
-    },
-    {
-     "id": "s11",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:O",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BOC"
-      ],
-      [
-       "a:COD"
-      ]
-     ],
-     "reason": "D is on OB: the angle COD is the angle COB"
-    },
-    {
-     "id": "s12",
      "rule": "ax.trans",
-     "inputs": [
-      "step:s10",
-      "step:s11"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AOB"
-      ],
-      [
-       "a:COD"
-      ]
-     ],
-     "reason": "so the angle COD is the angle AOB"
-    },
-    {
-     "id": "s13",
-     "rule": "ax.subst",
      "inputs": [
       "step:s9",
-      "step:s12"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:AOB",
-       "a:DCQ"
-      ]
-     ],
-     "reason": "so the angle AOB and the angle QCD together are a right angle"
-    },
-    {
-     "id": "s14",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h8",
-      "step:s13"
+      "given:h8"
      ],
      "result": [
       "=",
@@ -518,10 +441,10 @@
      "reason": "the angle AOB with the angle PAB, and with the angle QCD, makes a right angle"
     },
     {
-     "id": "s15",
+     "id": "s11",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s14"
+      "step:s10"
      ],
      "result": [
       "=",
@@ -535,11 +458,11 @@
      "reason": "take away the angle AOB: the angle PAB equals the angle QCD"
     },
     {
-     "id": "s16",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
       "given:h9",
-      "step:s15"
+      "step:s11"
      ],
      "result": [
       "=",
@@ -553,10 +476,10 @@
      "reason": "the angle PBA equals the angle PAB, which equals the angle QCD"
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "ax.trans",
      "inputs": [
-      "step:s16",
+      "step:s12",
       "given:h10"
      ],
      "result": [
@@ -571,11 +494,11 @@
      "reason": "and the angle QCD equals the angle QDC: the angle PBA equals the angle QDC"
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "I.26.asa",
      "inputs": [
-      "step:s15",
-      "step:s17",
+      "step:s11",
+      "step:s13",
       "given:h11",
       "given:P",
       "given:A",
@@ -613,7 +536,7 @@
        ]
       ]
      ],
-     "reason": "the triangles PAB, QCD have the angles at A, B equal to the angles at C, D and the sides AB, CD between them equal: they are equal in all respects, so that: PO equals PA, which equals QC"
+     "reason": "the triangles PAB, QCD have the angles at A, B equal to the angles at C, D and the sides AB, CD between them equal: they are equal in all respects"
     }
    ]
   }

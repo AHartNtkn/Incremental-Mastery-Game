@@ -157,11 +157,16 @@ Problem-side rows (4–7, 9) exclude, for each subject:
 and the skill side's tools (`tools/build.py`, `tools/split_anchor.py`,
 Book I's `tools/definitions_hook.py` and `tools/test_menus.py`, which
 replays the bank). What they read from the skill side is
-`content/<subject>/dag.json`, `content/<subject>/skills.json`,
-`families.json` (the families' declarations), the step library
-(`productions.py`) and the taught methods (grade 4's `tools/teacher.py`
-and `tools/catalog.py`; Book I's `tools/solve*.py`, and `tools/anchors.py`,
-whose constructor poses one step alone). Row 9 also excludes `problems/`,
+`content/<subject>/dag.json`, `content/<subject>/skills.json`, the step
+library (`productions.py`) and the taught methods that hold no sampled
+problem (grade 4's `tools/teacher.py` and `tools/catalog.py`). They also
+exclude `families.json` and `sweep.json` (the traced families'
+declarations and parameter grids), and Book I's `tools/solve*.py` and
+`tools/anchors.py` (one solver per sampled family, and the slices of
+their solutions): each is written from a sampled problem, and nothing
+sampled crosses (note 147 C5). Book I's `tools/problems.py` still poses
+from those solvers, so it is rebuilt on a figure constructor that names
+no sampled family before a problem-side thread runs it. Row 9 also excludes `problems/`,
 `solved/`, `instance_commits.json` and the compiled items
 (`interfaces/src/<subject>/items.json`, `instances.json`), and reads
 `gate_work.json`.
@@ -210,8 +215,9 @@ held by these tools:
   codes once cited in grade 4's step library, taught methods and log are
   gone;
 - every sampled problem and what was written from it sits in `domain/`,
-  `bank/` and the anchor records; the families' declarations, which are
-  the skills' definitions, sit in `families.json`, outside `domain/`;
+  `bank/`, the anchor records, `families.json` (the families'
+  declarations: problems of D, never a skill's definition, note 147 C5),
+  `sweep.json` and Book I's solvers, all on the skill side;
 - the dag stage writes `skills.json` (`procedure/definitions.py`), and
   `dag.json` names no sampled problem (`defined_by.json` keeps that on
   the skill side); `dag.py` takes the step library's equivalences from
@@ -228,15 +234,16 @@ held by these tools:
 - no subject compiles a sampled problem into an item, and no posed
   problem is drawn from a sampled problem's worked solutions.
 
-Still crossing: nothing in the tools. Every skill of both subjects has
+Still crossing: Book I's problems tool, which poses from the sampled
+families' solvers (above), until it is rebuilt. Every skill of both subjects has
 no problems yet: the pools once in Book I's `written/`, and the instances
 built from the bank, were made with the sampled problems in view and are
 deleted; problem-writing threads write them again (rows 6–7). Grade 4's
 puzzles were measured against items compiled from sampled problems; the
 puzzle thread measures them again once every skill has its problems
-(row 9). Book I's `suppose` node is a generated gate with no family, so
-the problems tool builds no problem of it and refuses one with that
-reason; the skill side settles what its problems are.
+(row 9). Book I's `suppose` node is defined in `skills.json` like every
+other (supposing the contrary, posed with the argument it opens, note
+51).
 
 The project folder is shared by every thread, so no checkout narrows it:
 it holds nothing made from sampled problems (its previews of them were

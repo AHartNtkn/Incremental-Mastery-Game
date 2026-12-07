@@ -59,26 +59,39 @@
    ]
   },
   "h2": [
-   "par",
-   "AC",
-   "BD"
+   "=",
+   [
+    "a:ACB"
+   ],
+   [
+    "a:BAC"
+   ]
   ],
   "h3": [
    "=",
    [
-    "s:AB"
+    "a:ACB"
    ],
    [
-    "s:BC"
+    "a:CBD"
    ]
   ],
   "h4": [
    "=",
    [
-    "s:AB"
+    "s:BC"
    ],
    [
-    "s:BC"
+    "s:BE"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:BD"
    ]
   ],
   "d1": {
@@ -109,6 +122,9 @@
    "line",
    "ABE"
   ],
+  "d9": {
+   "seg": "BE"
+  },
   "l2": [
    "line",
    "CDE"
@@ -148,53 +164,10 @@
     },
     {
      "id": "s2",
-     "rule": "I.29.alt",
-     "inputs": [
-      "given:h2",
-      "given:D",
-      "given:B",
-      "given:C",
-      "given:A",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "BD is parallel to AC and BC falls on them: the alternate angles DBC and BCA are equal, so that: the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC"
-    },
-    {
-     "id": "s3",
-     "rule": "I.5",
-     "inputs": [
-      "given:h3",
-      "given:A",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "AB equals BC, so the angles at the base AC of the triangle ABC are equal, so that: the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC"
-    },
-    {
-     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s3"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -208,11 +181,11 @@
      "reason": "so the angle EBD equals the angle BCA"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
-      "step:s2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -226,48 +199,12 @@
      "reason": "and so the angle EBD equals the angle DBC"
     },
     {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:E",
-      "given:h4"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BC"
-      ],
-      [
-       "s:BE"
-      ]
-     ],
-     "reason": "BE equals AB, which equals BC: so BE equals BC"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.common",
-     "inputs": [
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BD"
-      ],
-      [
-       "s:BD"
-      ]
-     ],
-     "reason": "BD is a side of both triangles EBD and CBD"
-    },
-    {
-     "id": "s8",
+     "id": "s4",
      "rule": "I.4",
      "inputs": [
-      "step:s6",
-      "step:s7",
-      "step:s5",
+      "given:h4",
+      "given:h5",
+      "step:s3",
       "given:B",
       "given:C",
       "given:D",
@@ -313,7 +250,7 @@
        ]
       ]
      ],
-     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC, so that: put DC for its equal DE: AD and DC together are greater than AB and BC"
+     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC"
     }
    ]
   }

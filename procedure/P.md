@@ -34,9 +34,7 @@ the rule sections stop citing them.
 
 Enforced by `procedure/construct.py` and `procedure/check.py` (P's units
 and traces), `check.py --stage translate` and `interfaces/src/engine/`
-(§7.18), and the subject pipelines (§7.16's order of work). The rules that
-no code refuses yet are listed in
-`docs/audit-research-vs-workflow.md`.
+(§7.18), and the subject pipelines (§7.16's order of work).
 
 **The graph.** A skill is anything a learner can get wrong on its own: an operation, recognising that a move applies, choosing between moves, or doing several skills together. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
 
@@ -1535,7 +1533,7 @@ that builds an interface before its traces pass rule 2 is not following P.
 
 ### 7.17 Three conflicts in this section, resolved (2026-11-25)
 
-The audit of 2026-11-25 (`docs/audit-research-vs-workflow.md`) found
+The audit of 2026-11-25 found
 places where earlier text in §7 contradicts later rules, so two readers
 following "exactly" could do different things. Each is settled here from
 the results themselves, not by recency; the earlier text has been edited

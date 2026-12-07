@@ -4,51 +4,41 @@
  "item": null,
  "anchor_of": "g.mark",
  "written_anchor": "aux:g.mark:I.13",
- "taken_from": "square_on_diagonal",
+ "taken_from": "circle_about_a_triangle",
  "params": {},
  "givens": {
   "o1": {
-   "circle": [
-    "O",
-    "A"
-   ]
+   "seg": "DK"
   },
   "o2": {
    "ray": [
-    "F",
-    "O"
+    "L",
+    "E"
    ]
   },
-  "O": {
-   "pt": "O",
+  "D": {
+   "pt": "D",
    "at": [
-    0.51,
-    0.475
+    0.395,
+    0.555
    ],
    "facts": [
     [
      "=",
      [
-      "s:AO"
+      "s:AD"
      ],
      [
-      "s:CO"
+      "s:BD"
      ]
     ]
    ]
   },
-  "A": {
-   "pt": "A",
+  "K": {
+   "pt": "K",
    "at": [
-    0.3,
-    0.55
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.66,
-    0.895
+    0.725,
+    0.385
    ],
    "facts": [
     [
@@ -57,39 +47,87 @@
       "R"
      ],
      [
-      "a:AOF"
+      "a:ADK"
      ]
     ]
    ]
   },
-  "o3": {
-   "circle": [
-    "O",
-    "A"
+  "E": {
+   "pt": "E",
+   "at": [
+    0.595,
+    0.555
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:CE"
+     ]
+    ]
    ]
   },
-  "o4": {
-   "ray": [
-    "F",
-    "O"
+  "L": {
+   "pt": "L",
+   "at": [
+    0.925,
+    0.785
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEL"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.48,
+    0.72
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.31,
+    0.39
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.72,
-    0.4
+    0.71,
+    0.39
    ]
   },
   "d1": {
-   "seg": "AC"
+   "seg": "AB"
   },
   "d2": {
-   "seg": "FO"
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "EL"
   },
   "l1": [
    "line",
-   "AOC"
+   "ADB"
+  ],
+  "l2": [
+   "line",
+   "AEC"
   ]
  },
  "traces": [
@@ -102,140 +140,79 @@
      "inputs": [
       "given:o1",
       "given:o2",
-      "given:O",
-      "given:A",
-      "given:F",
-      "given:O"
+      "given:D",
+      "given:K",
+      "given:E",
+      "given:L"
      ],
      "result": {
-      "pt": "B",
+      "pt": "F",
       "at": [
-       0.585,
-       0.685
+       0.51,
+       0.495757576
       ],
       "on": [
        {
-        "circle": [
-         "O",
-         "A"
-        ]
+        "seg": "DK"
        },
        {
         "ray": [
-         "F",
-         "O"
+         "L",
+         "E"
         ]
        }
       ]
      },
-     "reason": "mark B where the circle meets OF, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "reason": "mark F where it meets EL, so that: FD stands on AB: the angles FDA and FDB together equal two right angles",
      "aux": {
       "for": "I.13",
-      "at": "s22"
+      "at": "s15"
      }
     },
     {
      "id": "s2",
-     "rule": "g.mark",
+     "rule": "g.join",
      "inputs": [
-      "given:o3",
-      "given:o4",
-      "given:O",
-      "given:A",
-      "given:F",
-      "given:O"
+      "step:s1",
+      "given:A"
      ],
      "result": {
-      "pt": "D",
-      "at": [
-       0.435,
-       0.265
-      ],
-      "on": [
-       {
-        "circle": [
-         "O",
-         "A"
-        ]
-       },
-       {
-        "ray": [
-         "F",
-         "O"
-        ]
-       }
-      ]
+      "seg": "AF"
      },
-     "reason": "mark D where the circle meets FO produced, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+     "reason": "join FA, so that: FD stands on AB: the angles FDA and FDB together equal two right angles"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "step:s2",
-      "given:O"
+      "step:s1",
+      "given:B"
      ],
      "result": {
-      "seg": "DO"
+      "seg": "BF"
      },
-     "reason": "join DO"
+     "reason": "join FB, so that: FD stands on AB: the angles FDA and FDB together equal two right angles"
     },
     {
      "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:A",
-      "step:s1"
-     ],
-     "result": {
-      "seg": "AB"
-     },
-     "reason": "join AB, so that: AO stands on the straight line BD: the angles AOB and AOD together equal two right angles"
-    },
-    {
-     "id": "s5",
      "rule": "g.join",
      "inputs": [
       "step:s1",
       "given:C"
      ],
      "result": {
-      "seg": "BC"
+      "seg": "CF"
      },
-     "reason": "join BC, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+     "reason": "join FC, so that: FE stands on AC: the angles FEA and FEC together equal two right angles"
     },
     {
-     "id": "s6",
-     "rule": "g.join",
-     "inputs": [
-      "given:C",
-      "step:s2"
-     ],
-     "result": {
-      "seg": "CD"
-     },
-     "reason": "join CD, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
-    },
-    {
-     "id": "s7",
-     "rule": "g.join",
-     "inputs": [
-      "step:s2",
-      "given:A"
-     ],
-     "result": {
-      "seg": "AD"
-     },
-     "reason": "join DA, so that: AO stands on the straight line BD: the angles AOB and AOD together equal two right angles"
-    },
-    {
-     "id": "s8",
+     "id": "s5",
      "rule": "I.13",
      "inputs": [
-      "given:C",
-      "given:O",
       "step:s1",
-      "step:s2"
+      "given:D",
+      "given:A",
+      "given:B"
      ],
      "result": [
       "=",
@@ -244,11 +221,11 @@
        "R"
       ],
       [
-       "a:BOC",
-       "a:COD"
+       "a:ADF",
+       "a:BDF"
       ]
      ],
-     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles, so that: BO, OC equal DO, OC and contain equal angles: BC equals DC"
+     "reason": "FD stands on AB: the angles FDA and FDB together equal two right angles, so that: AD, DF equal BD, DF and contain equal angles: so FA equals FB"
     }
    ]
   }

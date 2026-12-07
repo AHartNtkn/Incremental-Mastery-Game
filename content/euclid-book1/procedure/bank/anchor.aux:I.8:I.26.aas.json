@@ -62,6 +62,15 @@
     0.720398398
    ]
   },
+  "h4": [
+   "=",
+   [
+    "a:ACB"
+   ],
+   [
+    "a:ACR"
+   ]
+  ],
   "R": {
    "pt": "R",
    "at": [
@@ -69,7 +78,25 @@
     0.527806337
    ]
   },
-  "h4": [
+  "h5": [
+   "=",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:BDR"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:ARC"
+   ],
+   [
+    "a:BRD"
+   ]
+  ],
+  "h7": [
    "=",
    [
     "s:AC"
@@ -137,49 +164,9 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:C",
-      "given:A",
-      "given:R"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "a:ACR"
-      ]
-     ],
-     "reason": "R is on CB, so the angle ACB is the angle ACR"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:R"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:BDR"
-      ]
-     ],
-     "reason": "R is on DA, so the angle BDA is the angle BDR"
-    },
-    {
-     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "step:s2",
+      "given:h4",
       "step:s1"
      ],
      "result": [
@@ -194,11 +181,11 @@
      "reason": "so the angle ACR equals the angle BDA"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
-      "step:s3"
+      "step:s2",
+      "given:h5"
      ],
      "result": [
       "=",
@@ -212,33 +199,12 @@
      "reason": "and so equals the angle BDR"
     },
     {
-     "id": "s6",
-     "rule": "I.15",
-     "inputs": [
-      "given:A",
-      "given:D",
-      "given:C",
-      "given:B",
-      "given:R"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ARC"
-      ],
-      [
-       "a:BRD"
-      ]
-     ],
-     "reason": "AD and BC cut at R: the vertical angles ARC and BRD are equal, so that: the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal"
-    },
-    {
-     "id": "s7",
+     "id": "s4",
      "rule": "I.26.aas",
      "inputs": [
-      "step:s6",
-      "step:s5",
-      "given:h4",
+      "given:h6",
+      "step:s3",
+      "given:h7",
       "given:A",
       "given:R",
       "given:C",

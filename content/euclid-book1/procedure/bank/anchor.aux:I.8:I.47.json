@@ -73,6 +73,15 @@
     0.506770465
    ]
   },
+  "h4": [
+   "=",
+   [
+    "a:BGF"
+   ],
+   [
+    "a:CGF"
+   ]
+  ],
   "B": {
    "pt": "B",
    "at": [
@@ -187,29 +196,9 @@
     },
     {
      "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:G",
-      "given:F",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BGF"
-      ],
-      [
-       "a:CGF"
-      ]
-     ],
-     "reason": "B is on GC produced, so the angle CGF is the angle BGF"
-    },
-    {
-     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
+      "given:h4",
       "step:s2#1"
      ],
      "result": [
@@ -224,10 +213,10 @@
      "reason": "so the angle BGF is a right angle"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "I.47",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:B",
       "given:F",
       "given:G"

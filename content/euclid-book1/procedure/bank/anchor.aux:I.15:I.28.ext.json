@@ -51,6 +51,15 @@
     "a:BED"
    ]
   ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:EGL"
+   ]
+  ],
   "G": {
    "pt": "G",
    "at": [
@@ -76,15 +85,6 @@
     }
    ]
   },
-  "h2": [
-   "=",
-   [
-    "R"
-   ],
-   [
-    "a:FGL"
-   ]
-  ],
   "d1": {
    "seg": "BF"
   },
@@ -186,48 +186,10 @@
     },
     {
      "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:F",
-      "given:G",
-      "given:L",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:EGL"
-      ],
-      [
-       "a:FGL"
-      ]
-     ],
-     "reason": "E is on GF, so the angle EGL is the angle FGL"
-    },
-    {
-     "id": "s4",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s3",
-      "given:h2"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:EGL"
-      ]
-     ],
-     "reason": "which is a right angle"
-    },
-    {
-     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
       "step:s2",
-      "step:s4"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -241,10 +203,10 @@
      "reason": "the exterior angle FEH and the interior opposite angle EGL are both right, so they are equal"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "I.28.ext",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:E",
       "given:H",
       "given:G",

@@ -4,25 +4,25 @@
  "item": null,
  "anchor_of": "c.I10",
  "written_anchor": "aux:c.I10:c.I11",
- "taken_from": "square_on_diagonal",
+ "taken_from": "circle_about_a_triangle",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.3,
-    0.55
+    0.48,
+    0.72
    ]
   },
-  "C": {
-   "pt": "C",
+  "B": {
+   "pt": "B",
    "at": [
-    0.72,
-    0.4
+    0.31,
+    0.39
    ]
   },
   "d1": {
-   "seg": "AC"
+   "seg": "AB"
   }
  },
  "traces": [
@@ -34,27 +34,27 @@
      "rule": "c.I10",
      "inputs": [
       "given:A",
-      "given:C"
+      "given:B"
      ],
      "result": {
-      "pt": "O",
+      "pt": "D",
       "at": [
-       0.51,
-       0.475
+       0.395,
+       0.555
       ],
       "facts": [
        [
         "=",
         [
-         "s:AO"
+         "s:AD"
         ],
         [
-         "s:CO"
+         "s:BD"
         ]
        ]
       ]
      },
-     "reason": "bisect AC at O, so that: at O draw OF at right angles to AC",
+     "reason": "bisect AB at D, so that: at D draw DK at right angles to AB",
      "aux": {
       "for": "c.I11",
       "at": "s3"
@@ -66,13 +66,13 @@
      "inputs": [
       "step:s1",
       "given:A",
-      "given:C"
+      "given:B"
      ],
      "result": {
-      "pt": "F",
+      "pt": "K",
       "at": [
-       0.66,
-       0.895
+       0.725,
+       0.385
       ],
       "facts": [
        [
@@ -81,25 +81,24 @@
          "R"
         ],
         [
-         "a:AOF"
+         "a:ADK"
         ]
        ]
       ]
      },
-     "reason": "at O draw OF at right angles to AC, so that: FO stands on the straight line AC: the angles AOF and COF together equal two right angles",
-     "free": "either side of AC: the same argument"
+     "reason": "at D draw DK at right angles to AB, so that: FD stands on AB: the angles FDA and FDB together equal two right angles"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "step:s2",
-      "step:s1"
+      "step:s1",
+      "step:s2"
      ],
      "result": {
-      "seg": "FO"
+      "seg": "DK"
      },
-     "reason": "join FO"
+     "reason": "join DK"
     }
    ]
   }

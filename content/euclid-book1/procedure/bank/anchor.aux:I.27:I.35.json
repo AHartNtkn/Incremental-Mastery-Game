@@ -50,15 +50,68 @@
    "EF"
   ],
   "h3": [
-   "sq",
-   "ABCD"
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AB"
+   ]
   ],
+  "h4": [
+   "par",
+   "AB",
+   "EF"
+  ],
+  "h5": [
+   "pg",
+   "ABGH"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.637403792,
+    0.602119358
+   ],
+   "on": [
+    {
+     "seg": "EF"
+    },
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.237403792,
+    0.602119358
+   ],
+   "on": [
+    {
+     "ray": [
+      "E",
+      "F"
+     ]
+    },
+    {
+     "seg": "AD"
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
   "C": {
    "pt": "C",
    "at": [
     0.637403792,
     0.648940321
    ]
+  },
+  "d2": {
+   "seg": "BC"
   },
   "D": {
    "pt": "D",
@@ -67,47 +120,42 @@
     0.648940321
    ]
   },
-  "h4": [
-   "sq",
-   "ABCD"
-  ],
-  "o1": {
-   "seg": "EF"
-  },
-  "o2": {
+  "d3": {
    "seg": "AD"
   },
-  "o3": {
-   "seg": "EF"
-  },
-  "o4": {
-   "seg": "BC"
-  },
-  "h5": [
-   "par",
-   "AB",
-   "EF"
-  ],
-  "h6": [
-   "par",
-   "AB",
-   "EF"
-  ],
-  "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "CD"
-  },
-  "d3": {
+  "d4": {
    "seg": "BE"
   },
-  "d4": {
+  "d5": {
+   "seg": "EF"
+  },
+  "d6": {
    "seg": "AF"
   },
-  "d5": {
+  "d7": {
    "seg": "AE"
-  }
+  },
+  "d8": {
+   "seg": "EH"
+  },
+  "d9": {
+   "seg": "CD"
+  },
+  "d10": {
+   "seg": "GH"
+  },
+  "l1": [
+   "line",
+   "BGC"
+  ],
+  "l2": [
+   "line",
+   "AHD"
+  ],
+  "l3": [
+   "line",
+   "EGFH"
+  ]
  },
  "traces": [
   {
@@ -155,267 +203,20 @@
     },
     {
      "id": "s3",
-     "rule": "def.square",
-     "inputs": [
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BAD"
-      ]
-     ],
-     "reason": "ABCD is a square, so its angle DAB is a right angle"
-    },
-    {
-     "id": "s4",
-     "rule": "def.square",
-     "inputs": [
-      "given:h4"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABC"
-      ]
-     ],
-     "reason": "and its angle ABC is a right angle"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s3",
-      "step:s4"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:ABC",
-       "a:BAD"
-      ]
-     ],
-     "reason": "the angles DAB and ABC together make two right angles"
-    },
-    {
-     "id": "s6",
-     "rule": "I.28.int",
-     "inputs": [
-      "step:s5",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C",
-      "given:A",
-      "given:B"
-     ],
-     "result": [
-      "par",
-      "AD",
-      "BC"
-     ],
-     "reason": "AB falls on AD and BC making the interior angles on one side two right angles: AD is parallel to BC, so that: the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
-    },
-    {
-     "id": "s7",
-     "rule": "g.produce",
-     "inputs": [
-      "given:o1",
-      "given:E",
-      "given:F"
-     ],
-     "result": {
-      "ray": [
-       "E",
-       "F"
-      ]
-     },
-     "reason": "produce EF beyond F, towards AD, so that: the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
-    },
-    {
-     "id": "s8",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s7",
-      "given:o2",
-      "given:F",
-      "given:E",
-      "given:A",
-      "given:D"
-     ],
-     "result": {
-      "pt": "H",
-      "at": [
-       0.237403792,
-       0.602119358
-      ],
-      "on": [
-       {
-        "ray": [
-         "E",
-         "F"
-        ]
-       },
-       {
-        "seg": "AD"
-       }
-      ]
-     },
-     "reason": "mark H where it meets AD, so that: the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
-    },
-    {
-     "id": "s9",
-     "rule": "g.mark",
-     "inputs": [
-      "given:o3",
-      "given:o4",
-      "given:F",
-      "given:E",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "G",
-      "at": [
-       0.637403792,
-       0.602119358
-      ],
-      "on": [
-       {
-        "seg": "EF"
-       },
-       {
-        "seg": "BC"
-       }
-      ]
-     },
-     "reason": "mark G where it meets BC, so that: the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
-    },
-    {
-     "id": "s10",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "given:h5",
-      "given:F",
-      "given:E",
-      "step:s8"
-     ],
-     "result": [
-      "par",
-      "AB",
-      "FH"
-     ],
-     "reason": "H is on EF produced, so FH is parallel to AB"
-    },
-    {
-     "id": "s11",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s10",
-      "step:s8",
-      "given:F",
-      "step:s9"
-     ],
-     "result": [
-      "par",
-      "AB",
-      "GH"
-     ],
-     "reason": "G is on the same straight line, so HG is parallel to AB"
-    },
-    {
-     "id": "s12",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s6",
-      "given:A",
-      "given:D",
-      "step:s8"
-     ],
-     "result": [
-      "par",
-      "AH",
-      "BC"
-     ],
-     "reason": "H is on AD, so AH is parallel to BC"
-    },
-    {
-     "id": "s13",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s12",
-      "given:B",
-      "given:C",
-      "step:s9"
-     ],
-     "result": [
-      "par",
-      "AH",
-      "BG"
-     ],
-     "reason": "G is on BC, so BG is parallel to AH"
-    },
-    {
-     "id": "s14",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "step:s9",
-      "step:s8",
-      "step:s11",
-      "step:s13"
-     ],
-     "result": [
-      "pg",
-      "ABGH"
-     ],
-     "reason": "AB is parallel to HG and AH to BG: ABGH is a parallelogram"
-    },
-    {
-     "id": "s15",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AB"
-      ]
-     ],
-     "reason": "AB is the base of both parallelograms"
-    },
-    {
-     "id": "s16",
      "rule": "I.35",
      "inputs": [
-      "step:s15",
-      "given:h6",
+      "given:h3",
+      "given:h4",
       "step:s2",
-      "step:s14",
+      "given:h5",
       "given:A",
       "given:B",
       "given:E",
       "given:F",
       "given:A",
       "given:B",
-      "step:s9",
-      "step:s8"
+      "given:G",
+      "given:H"
      ],
      "result": [
       "=",
@@ -426,7 +227,7 @@
        "q:ABGH"
       ]
      ],
-     "reason": "the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal, so that: and ABGH equals the rhombus: so the square ABCD is greater than the rhombus ABEF"
+     "reason": "the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
     }
    ]
   }

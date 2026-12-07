@@ -28,6 +28,9 @@
     0.810052371
    ]
   },
+  "o1": {
+   "seg": "AG"
+  },
   "A": {
    "pt": "A",
    "at": [
@@ -149,22 +152,10 @@
     },
     {
      "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:A",
-      "given:G"
-     ],
-     "result": {
-      "seg": "AG"
-     },
-     "reason": "join AG"
-    },
-    {
-     "id": "s4",
      "rule": "g.mark",
      "inputs": [
       "step:s2",
-      "step:s3",
+      "given:o1",
       "given:D",
       "step:s1",
       "given:A",
@@ -188,13 +179,13 @@
      "reason": "mark H where it meets AG, so that: AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s1#0",
       "given:D",
       "step:s1",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "par",
@@ -204,15 +195,15 @@
      "reason": "H is on the parallel through D, so DH is parallel to BC"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s5",
       "step:s4",
+      "step:s3",
       "given:D",
       "given:C",
       "given:B",
-      "step:s4",
+      "step:s3",
       "given:G",
       "given:A"
      ],

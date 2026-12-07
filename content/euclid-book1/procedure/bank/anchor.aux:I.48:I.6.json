@@ -38,6 +38,16 @@
     0.696676295
    ]
   },
+  "h2": [
+   "=",
+   [
+    "a:BDC",
+    "a:CDF"
+   ],
+   [
+    "a:BDF"
+   ]
+  ],
   "C": {
    "pt": "C",
    "at": [
@@ -45,7 +55,7 @@
     0.506770465
    ]
   },
-  "h2": [
+  "h3": [
    "=",
    [
     "R"
@@ -62,17 +72,35 @@
     0.450963818
    ]
   },
-  "h3": [
-   "fit",
-   "BD",
-   "AB"
-  ],
-  "o1": {
-   "circle": [
-    "A",
-    "B"
+  "h4": [
+   "=",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:ADC",
+    "a:BDC"
    ]
-  },
+  ],
+  "h5": [
+   "=",
+   [
+    "a:ADC",
+    "a:CAD"
+   ],
+   [
+    "a:BCD"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:CBD"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -87,20 +115,26 @@
   },
   "d5": {
    "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "d6": {
+   "circle": [
     "F",
     "A"
    ]
   },
-  "d6": {
+  "d7": {
    "seg": "AF"
   },
-  "d7": {
+  "d8": {
    "seg": "CF"
   },
-  "d8": {
+  "d9": {
    "seg": "DF"
   },
-  "d9": {
+  "d10": {
    "seg": "BF"
   },
   "l1": [
@@ -118,7 +152,7 @@
    "line",
    "AGC"
   ],
-  "d10": {
+  "d11": {
    "seg": "FG"
   },
   "l3": [
@@ -156,31 +190,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:F",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BDC",
-       "a:CDF"
-      ],
-      [
-       "a:BDF"
-      ]
-     ],
-     "reason": "DC is within the angle FDB: it is the angles FDC, CDB together"
-    },
-    {
-     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -195,11 +208,11 @@
      "reason": "so the angles FDC, CDB together are a right angle"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "given:h2",
-      "step:s3"
+      "given:h3",
+      "step:s2"
      ],
      "result": [
       "=",
@@ -215,10 +228,10 @@
      "reason": "the angle FDC with the angle CAD, and with the angle CDB, makes a right angle"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -232,32 +245,11 @@
      "reason": "take away the angle FDC: the angle CAD equals the angle CDB"
     },
     {
-     "id": "s6",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:B",
-      "given:D",
-      "given:A",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:ADC",
-       "a:BDC"
-      ]
-     ],
-     "reason": "DC is within the angle BDA: it is the angles BDC, CDA together"
-    },
-    {
-     "id": "s7",
+     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "given:h4",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -272,32 +264,11 @@
      "reason": "the angle BDC equals the angle CAD: the angle BDA is the angles CAD, CDA"
     },
     {
-     "id": "s8",
-     "rule": "I.32.ext",
-     "inputs": [
-      "given:D",
-      "given:A",
-      "given:C",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADC",
-       "a:CAD"
-      ],
-      [
-       "a:BCD"
-      ]
-     ],
-     "reason": "AC of the triangle DAC is produced to B: the exterior angle DCB equals the angles CAD, CDA, so that: the angles at B and C of the triangle DBC are equal: DC equals DB"
-    },
-    {
-     "id": "s9",
+     "id": "s6",
      "rule": "ax.trans",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s5",
+      "given:h5"
      ],
      "result": [
       "=",
@@ -311,104 +282,11 @@
      "reason": "so the angle BDA equals the angle DCB"
     },
     {
-     "id": "s10",
-     "rule": "def.IV.7",
-     "inputs": [
-      "given:h3",
-      "given:D"
-     ],
-     "result": [
-      "on",
-      "D",
-      "AB"
-     ],
-     "reason": "BD is fitted into the circle with centre A, so its end D is on the circumference (IV Def. 7)"
-    },
-    {
-     "id": "s11",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o1",
-      "given:A",
-      "given:B",
-      "given:D",
-      "step:s10"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AD"
-      ]
-     ],
-     "reason": "D is on the circle with centre A through B: AD equals AB"
-    },
-    {
-     "id": "s12",
-     "rule": "I.5",
-     "inputs": [
-      "step:s11",
-      "given:A",
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABD"
-      ],
-      [
-       "a:ADB"
-      ]
-     ],
-     "reason": "AD equals AB: the angles ADB, ABD at the base are equal, so that: the angles at B and C of the triangle DBC are equal: DC equals DB"
-    },
-    {
-     "id": "s13",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:D",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABD"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "C is on BA, so the angle ABD is the angle CBD"
-    },
-    {
-     "id": "s14",
+     "id": "s7",
      "rule": "ax.trans",
      "inputs": [
-      "step:s13",
-      "step:s12"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "the angle CBD equals the angle ADB"
-    },
-    {
-     "id": "s15",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s14",
-      "step:s9"
+      "given:h6",
+      "step:s6"
      ],
      "result": [
       "=",
@@ -422,10 +300,10 @@
      "reason": "which equals the angle DCB: the angles CBD and BCD are equal"
     },
     {
-     "id": "s16",
+     "id": "s8",
      "rule": "I.6",
      "inputs": [
-      "step:s15",
+      "step:s7",
       "given:B",
       "given:C",
       "given:D"

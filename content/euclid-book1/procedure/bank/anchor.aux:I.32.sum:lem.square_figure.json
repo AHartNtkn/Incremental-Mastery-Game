@@ -7,18 +7,11 @@
  "taken_from": "square_midpoint_squares",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
+  "A": {
+   "pt": "A",
    "at": [
-    0.200991639,
-    0.608830143
-   ]
-  },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.404910891,
-    0.703919252
+    0.391169857,
+    0.200991639
    ]
   },
   "H": {
@@ -28,50 +21,6 @@
     0.404910891
    ]
   },
-  "h1": [
-   "=",
-   [
-    "R"
-   ],
-   [
-    "a:GDH"
-   ]
-  ],
-  "h2": [
-   "=",
-   [
-    "a:DGH"
-   ],
-   [
-    "a:DHG"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "a:DGH"
-   ],
-   [
-    "a:DHG"
-   ]
-  ],
-  "h4": [
-   "=",
-   [
-    "R"
-   ],
-   [
-    "a:AEH",
-    "a:AEH"
-   ]
-  ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.391169857,
-    0.200991639
-   ]
-  },
   "E": {
    "pt": "E",
    "at": [
@@ -79,7 +28,34 @@
     0.296080748
    ]
   },
-  "h5": [
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:EAH"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:AEH"
+   ],
+   [
+    "a:AHE"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:AEH"
+   ],
+   [
+    "a:AHE"
+   ]
+  ],
+  "h4": [
    "=",
    [
     "R"
@@ -103,54 +79,55 @@
     0.595089109
    ]
   },
+  "h5": [
+   "=",
+   [
+    "R",
+    "R"
+   ],
+   [
+    "a:AEH",
+    "a:BEF",
+    "a:FEH"
+   ]
+  ],
   "h6": [
    "=",
    [
     "R"
    ],
    [
-    "a:BFE",
-    "a:BFE"
+    "a:DHG",
+    "a:DHG"
    ]
   ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.200991639,
+    0.608830143
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.404910891,
+    0.703919252
+   ]
+  },
   "h7": [
    "=",
    [
-    "R"
-   ],
-   [
-    "a:CFG",
-    "a:CFG"
-   ]
-  ],
-  "C": {
-   "pt": "C",
-   "at": [
-    0.608830143,
-    0.799008361
-   ]
-  },
-  "h8": [
-   "=",
-   [
-    "R"
-   ],
-   [
-    "a:CGF",
-    "a:CGF"
-   ]
-  ],
-  "h9": [
-   "=",
-   [
+    "R",
     "R"
    ],
    [
     "a:AHE",
-    "a:AHE"
+    "a:DHG",
+    "a:EHG"
    ]
   ],
-  "h10": [
+  "h8": [
    "=",
    [
     "s:EF"
@@ -159,7 +136,7 @@
     "s:FG"
    ]
   ],
-  "h11": [
+  "h9": [
    "=",
    [
     "s:FG"
@@ -168,7 +145,7 @@
     "s:GH"
    ]
   ],
-  "h12": [
+  "h10": [
    "=",
    [
     "s:EH"
@@ -177,8 +154,33 @@
     "s:GH"
    ]
   ],
+  "h11": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:EFG"
+   ]
+  ],
+  "h12": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:FGH"
+   ]
+  ],
   "d1": {
    "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.608830143,
+    0.799008361
+   ]
   },
   "d2": {
    "seg": "BC"
@@ -255,9 +257,9 @@
      "id": "s1",
      "rule": "I.32.sum",
      "inputs": [
-      "given:D",
-      "given:G",
-      "given:H"
+      "given:A",
+      "given:H",
+      "given:E"
      ],
      "result": [
       "=",
@@ -266,12 +268,12 @@
        "R"
       ],
       [
-       "a:DGH",
-       "a:DHG",
-       "a:GDH"
+       "a:AEH",
+       "a:AHE",
+       "a:EAH"
       ]
      ],
-     "reason": "the three angles of the triangle DGH together equal two right angles, so that: the figure EFGH is the square on EF",
+     "reason": "the three angles of the triangle AHE together equal two right angles, so that: the figure EFGH is the square on EF",
      "aux": {
       "for": "lem.square_figure",
       "at": "s128"
@@ -292,11 +294,11 @@
       ],
       [
        "R",
-       "a:DGH",
-       "a:DHG"
+       "a:AEH",
+       "a:AHE"
       ]
      ],
-     "reason": "the angle at D is a right angle"
+     "reason": "the angle at A is a right angle"
     },
     {
      "id": "s3",
@@ -310,8 +312,8 @@
        "R"
       ],
       [
-       "a:DGH",
-       "a:DHG"
+       "a:AEH",
+       "a:AHE"
       ]
      ],
      "reason": "take one right angle from both: the angles at the base together equal one right angle"
@@ -329,11 +331,11 @@
        "R"
       ],
       [
-       "a:DGH",
-       "a:DGH"
+       "a:AHE",
+       "a:AHE"
       ]
      ],
-     "reason": "put the angle DGH for its equal DHG"
+     "reason": "put the angle AHE for its equal AEH"
     },
     {
      "id": "s5",
@@ -348,18 +350,18 @@
        "R"
       ],
       [
-       "a:DHG",
-       "a:DHG"
+       "a:AEH",
+       "a:AEH"
       ]
      ],
-     "reason": "put the angle DHG for its equal DGH"
+     "reason": "put the angle AEH for its equal AHE"
     },
     {
      "id": "s6",
      "rule": "ax.add",
      "inputs": [
-      "given:h4",
-      "given:h5"
+      "step:s5",
+      "given:h4"
      ],
      "result": [
       "=",
@@ -396,73 +398,9 @@
     },
     {
      "id": "s8",
-     "rule": "I.13",
-     "inputs": [
-      "given:H",
-      "given:E",
-      "given:A",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:AEH",
-       "a:BEH"
-      ]
-     ],
-     "reason": "HE stands on the straight line AB: the angles HEA and HEB together equal two right angles, so that: the figure EFGH is the square on EF"
-    },
-    {
-     "id": "s9",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:H",
-      "given:E",
-      "given:B",
-      "given:F"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BEF",
-       "a:FEH"
-      ],
-      [
-       "a:BEH"
-      ]
-     ],
-     "reason": "F lies inside the angle HEB, so that angle is made up of HEF and FEB"
-    },
-    {
-     "id": "s10",
      "rule": "ax.subst",
      "inputs": [
-      "step:s8",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:AEH",
-       "a:BEF",
-       "a:FEH"
-      ]
-     ],
-     "reason": "put the angles HEF and FEB for HEB"
-    },
-    {
-     "id": "s11",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s10",
+      "given:h5",
       "step:s7"
      ],
      "result": [
@@ -479,10 +417,10 @@
      "reason": "put one right angle for the angles AEH and BEF"
     },
     {
-     "id": "s12",
+     "id": "s9",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s11"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -496,293 +434,11 @@
      "reason": "take one right angle from both: the angle HEF is a right angle"
     },
     {
-     "id": "s13",
+     "id": "s10",
      "rule": "ax.add",
      "inputs": [
       "given:h6",
-      "given:h7"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BFE",
-       "a:BFE",
-       "a:CFG",
-       "a:CFG"
-      ]
-     ],
-     "reason": "add: the angles BFE and CFG, each taken twice, make two right angles"
-    },
-    {
-     "id": "s14",
-     "rule": "ax.halves",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BFE",
-       "a:CFG"
-      ]
-     ],
-     "reason": "so the angles BFE and CFG together make one right angle"
-    },
-    {
-     "id": "s15",
-     "rule": "I.13",
-     "inputs": [
-      "given:E",
-      "given:F",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BFE",
-       "a:CFE"
-      ]
-     ],
-     "reason": "EF stands on the straight line BC: the angles EFB and EFC together equal two right angles, so that: the figure EFGH is the square on EF"
-    },
-    {
-     "id": "s16",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:E",
-      "given:F",
-      "given:C",
-      "given:G"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CFE"
-      ],
-      [
-       "a:CFG",
-       "a:EFG"
-      ]
-     ],
-     "reason": "G lies inside the angle EFC, so that angle is made up of EFG and GFC"
-    },
-    {
-     "id": "s17",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s15",
-      "step:s16"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BFE",
-       "a:CFG",
-       "a:EFG"
-      ]
-     ],
-     "reason": "put the angles EFG and GFC for EFC"
-    },
-    {
-     "id": "s18",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s17",
-      "step:s14"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:EFG"
-      ]
-     ],
-     "reason": "put one right angle for the angles BFE and CFG"
-    },
-    {
-     "id": "s19",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:EFG"
-      ]
-     ],
-     "reason": "take one right angle from both: the angle EFG is a right angle"
-    },
-    {
-     "id": "s20",
-     "rule": "ax.add",
-     "inputs": [
-      "given:h8",
       "step:s4"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:CGF",
-       "a:CGF",
-       "a:DGH",
-       "a:DGH"
-      ]
-     ],
-     "reason": "add: the angles CGF and DGH, each taken twice, make two right angles"
-    },
-    {
-     "id": "s21",
-     "rule": "ax.halves",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:CGF",
-       "a:DGH"
-      ]
-     ],
-     "reason": "so the angles CGF and DGH together make one right angle"
-    },
-    {
-     "id": "s22",
-     "rule": "I.13",
-     "inputs": [
-      "given:F",
-      "given:G",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:CGF",
-       "a:DGF"
-      ]
-     ],
-     "reason": "FG stands on the straight line CD: the angles FGC and FGD together equal two right angles, so that: the figure EFGH is the square on EF"
-    },
-    {
-     "id": "s23",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:F",
-      "given:G",
-      "given:D",
-      "given:H"
-     ],
-     "result": [
-      "=",
-      [
-       "a:DGF"
-      ],
-      [
-       "a:DGH",
-       "a:FGH"
-      ]
-     ],
-     "reason": "H lies inside the angle FGD, so that angle is made up of FGH and HGD"
-    },
-    {
-     "id": "s24",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s22",
-      "step:s23"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:CGF",
-       "a:DGH",
-       "a:FGH"
-      ]
-     ],
-     "reason": "put the angles FGH and HGD for FGD"
-    },
-    {
-     "id": "s25",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s24",
-      "step:s21"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:FGH"
-      ]
-     ],
-     "reason": "put one right angle for the angles CGF and DGH"
-    },
-    {
-     "id": "s26",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s25"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:FGH"
-      ]
-     ],
-     "reason": "take one right angle from both: the angle FGH is a right angle"
-    },
-    {
-     "id": "s27",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s5",
-      "given:h9"
      ],
      "result": [
       "=",
@@ -800,10 +456,10 @@
      "reason": "add: the angles DHG and AHE, each taken twice, make two right angles"
     },
     {
-     "id": "s28",
+     "id": "s11",
      "rule": "ax.halves",
      "inputs": [
-      "step:s27"
+      "step:s10"
      ],
      "result": [
       "=",
@@ -818,75 +474,11 @@
      "reason": "so the angles DHG and AHE together make one right angle"
     },
     {
-     "id": "s29",
-     "rule": "I.13",
-     "inputs": [
-      "given:G",
-      "given:H",
-      "given:D",
-      "given:A"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:AHG",
-       "a:DHG"
-      ]
-     ],
-     "reason": "GH stands on the straight line DA: the angles GHD and GHA together equal two right angles, so that: the figure EFGH is the square on EF"
-    },
-    {
-     "id": "s30",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:G",
-      "given:H",
-      "given:A",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AHE",
-       "a:EHG"
-      ],
-      [
-       "a:AHG"
-      ]
-     ],
-     "reason": "E lies inside the angle GHA, so that angle is made up of GHE and EHA"
-    },
-    {
-     "id": "s31",
+     "id": "s12",
      "rule": "ax.subst",
      "inputs": [
-      "step:s29",
-      "step:s30"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:AHE",
-       "a:DHG",
-       "a:EHG"
-      ]
-     ],
-     "reason": "put the angles GHE and EHA for GHA"
-    },
-    {
-     "id": "s32",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s31",
-      "step:s28"
+      "given:h7",
+      "step:s11"
      ],
      "result": [
       "=",
@@ -902,10 +494,10 @@
      "reason": "put one right angle for the angles DHG and AHE"
     },
     {
-     "id": "s33",
+     "id": "s13",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s32"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -919,20 +511,20 @@
      "reason": "take one right angle from both: the angle GHE is a right angle"
     },
     {
-     "id": "s34",
+     "id": "s14",
      "rule": "def.square_from",
      "inputs": [
       "given:E",
       "given:F",
       "given:G",
       "given:H",
+      "given:h8",
+      "given:h9",
       "given:h10",
+      "step:s9",
       "given:h11",
       "given:h12",
-      "step:s12",
-      "step:s19",
-      "step:s26",
-      "step:s33"
+      "step:s13"
      ],
      "result": [
       "sq",
@@ -941,10 +533,10 @@
      "reason": "EFGH has its four sides equal and its four angles right angles: it is a square"
     },
     {
-     "id": "s35",
+     "id": "s15",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s34",
+      "step:s14",
       "given:E",
       "given:F"
      ],
@@ -957,7 +549,7 @@
        "q:EFGH"
       ]
      ],
-     "reason": "the figure EFGH is the square on EF, so that: add the square on FG"
+     "reason": "the figure EFGH is the square on EF"
     }
    ]
   }

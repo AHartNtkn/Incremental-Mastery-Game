@@ -69,6 +69,15 @@
     0.556644237
    ]
   },
+  "h2": [
+   "=",
+   [
+    "a:BAC"
+   ],
+   [
+    "a:BAL"
+   ]
+  ],
   "C": {
    "pt": "C",
    "at": [
@@ -76,6 +85,15 @@
     0.683527327
    ]
   },
+  "h3": [
+   "=",
+   [
+    "a:BAC"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
   "D": {
    "pt": "D",
    "at": [
@@ -83,13 +101,22 @@
     0.683527327
    ]
   },
-  "h2": [
+  "h4": [
    "=",
    [
-    "a:BAC"
+    "a:CAD"
    ],
    [
-    "a:CAD"
+    "a:CAG"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "a:CAG"
+   ],
+   [
+    "a:GAL"
    ]
   ],
   "d1": {
@@ -180,70 +207,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:A",
-      "given:B",
-      "given:L"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAC"
-      ],
-      [
-       "a:BAL"
-      ]
-     ],
-     "reason": "L is on AC: the angle BAL is the angle BAC"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:D",
-      "given:A",
-      "given:C",
-      "given:G"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CAD"
-      ],
-      [
-       "a:CAG"
-      ]
-     ],
-     "reason": "G is on AD: the angle DAC is the angle GAC"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:A",
-      "given:G",
-      "given:L"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CAG"
-      ],
-      [
-       "a:GAL"
-      ]
-     ],
-     "reason": "L is on AC: the angle GAC is the angle GAL"
-    },
-    {
-     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -257,11 +224,11 @@
      "reason": "so the angle ALG equals the angle BAC"
     },
     {
-     "id": "s6",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s5",
-      "given:h2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -275,11 +242,11 @@
      "reason": "which equals the angle DAC"
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "step:s6",
-      "step:s3"
+      "step:s3",
+      "given:h4"
      ],
      "result": [
       "=",
@@ -293,11 +260,11 @@
      "reason": "which is the angle GAC"
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "ax.trans",
      "inputs": [
-      "step:s7",
-      "step:s4"
+      "step:s4",
+      "given:h5"
      ],
      "result": [
       "=",
@@ -311,10 +278,10 @@
      "reason": "which is the angle GAL: the angles GLA and GAL are equal"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "I.6",
      "inputs": [
-      "step:s8",
+      "step:s5",
       "given:A",
       "given:G",
       "given:L"

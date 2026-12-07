@@ -70,18 +70,6 @@
     0.67219848
    ]
   },
-  "h3": [
-   "par",
-   "AB",
-   "HL"
-  ],
-  "H": {
-   "pt": "H",
-   "at": [
-    0.248690492,
-    0.481873844
-   ]
-  },
   "L": {
    "pt": "L",
    "at": [
@@ -89,21 +77,6 @@
     0.481873844
    ]
   },
-  "h4": [
-   "par",
-   "AB",
-   "CD"
-  ],
-  "h5": [
-   "par",
-   "AB",
-   "HL"
-  ],
-  "h6": [
-   "par",
-   "AD",
-   "EK"
-  ],
   "F": {
    "pt": "F",
    "at": [
@@ -119,9 +92,25 @@
     }
    ]
   },
-  "h7": [
+  "h3": [
+   "par",
+   "CD",
+   "HL"
+  ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.248690492,
+    0.481873844
+   ]
+  },
+  "h4": [
    "pg",
    "ABCD"
+  ],
+  "h5": [
+   "pg",
+   "AEKH"
   ],
   "d1": {
    "seg": "AB"
@@ -224,53 +213,13 @@
     },
     {
      "id": "s2",
-     "rule": "I.30",
-     "inputs": [
-      "given:h3",
-      "given:h4",
-      "given:A",
-      "given:B",
-      "given:H",
-      "given:L",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "par",
-      "CD",
-      "HL"
-     ],
-     "reason": "HL and DC are both parallel to AB, so they are parallel to one another, so that: AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:A",
-      "given:E",
-      "given:K",
-      "given:H",
-      "given:h5",
-      "given:h6",
-      "given:B",
-      "given:L",
-      "given:D"
-     ],
-     "result": [
-      "pg",
-      "AEKH"
-     ],
-     "reason": "AE is parallel to HK and AH to EK: AEKH is a parallelogram"
-    },
-    {
-     "id": "s4",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:K",
       "given:L",
       "given:C",
       "given:F",
-      "step:s2",
+      "given:h3",
       "step:s1",
       "given:D",
       "given:H",
@@ -284,12 +233,12 @@
      "reason": "KL is parallel to FC and KF to LC: KLCF is a parallelogram"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "I.43",
      "inputs": [
-      "given:h7",
-      "step:s3",
-      "step:s4",
+      "given:h4",
+      "given:h5",
+      "step:s2",
       "given:A",
       "given:B",
       "given:C",
@@ -309,7 +258,7 @@
        "q:DFKH"
       ]
      ],
-     "reason": "AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal, so that: put HKFD for its equal EBLK: ABLH is AEKH with HKFD"
+     "reason": "AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal"
     }
    ]
   }

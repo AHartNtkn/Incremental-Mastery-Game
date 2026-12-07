@@ -41,13 +41,6 @@
     0.683527327
    ]
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.700580198,
-    0.683527327
-   ]
-  },
   "h3": [
    "=",
    [
@@ -57,6 +50,22 @@
     "s:AD"
    ]
   ],
+  "h4": [
+   "=",
+   [
+    "s:AC"
+   ],
+   [
+    "s:AC"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.700580198,
+    0.683527327
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
@@ -236,28 +245,10 @@
     },
     {
      "id": "s4",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AC"
-      ],
-      [
-       "s:AC"
-      ]
-     ],
-     "reason": "AC is a side of both triangles ABC and ADC"
-    },
-    {
-     "id": "s5",
      "rule": "I.8",
      "inputs": [
       "given:h3",
-      "step:s4",
+      "given:h4",
       "step:s3",
       "given:B",
       "given:A",

@@ -4,69 +4,69 @@
  "item": null,
  "anchor_of": "I.26.aas",
  "written_anchor": "I.26.aas",
- "taken_from": "crossed_triangles_equal",
+ "taken_from": "isosceles_perpendiculars_bisect",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:ARC"
+    "a:BEC"
    ],
    [
-    "a:BRD"
+    "a:BFC"
    ]
   ],
   "h2": [
    "=",
    [
-    "a:ACR"
+    "a:BCE"
    ],
    [
-    "a:BDR"
+    "a:CBF"
    ]
   ],
   "h3": [
    "=",
    [
-    "s:AC"
+    "s:BC"
    ],
    [
-    "s:BD"
+    "s:BC"
    ]
   ],
-  "A": {
-   "pt": "A",
+  "B": {
+   "pt": "B",
    "at": [
-    0.289753449,
-    0.252674821
+    0.28377338,
+    0.286589478
    ]
   },
-  "R": {
-   "pt": "R",
+  "E": {
+   "pt": "E",
    "at": [
-    0.495096993,
-    0.527806337
+    0.654975318,
+    0.546507874
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.29415476,
-    0.659621535
+    0.776177256,
+    0.373413567
    ]
   },
-  "B": {
-   "pt": "B",
+  "F": {
+   "pt": "F",
    "at": [
-    0.782157326,
-    0.33949891
+    0.338464207,
+    0.490698425
    ]
   },
-  "D": {
-   "pt": "D",
+  "A": {
+   "pt": "A",
    "at": [
-    0.638837473,
-    0.720398398
+    0.436877889,
+    0.857983283
    ]
   },
   "d1": {
@@ -76,22 +76,40 @@
    "seg": "AC"
   },
   "d3": {
-   "seg": "BD"
+   "seg": "BC"
   },
   "d4": {
-   "seg": "AD"
+   "seg": "BE"
   },
   "d5": {
-   "seg": "BC"
+   "seg": "CF"
   },
   "l1": [
    "line",
-   "ARD"
+   "AEC"
   ],
   "l2": [
    "line",
-   "BRC"
-  ]
+   "AFB"
+  ],
+  "O": {
+   "pt": "O",
+   "at": [
+    0.509731949,
+    0.444807372
+   ]
+  },
+  "l3": [
+   "line",
+   "BOE"
+  ],
+  "l4": [
+   "line",
+   "COF"
+  ],
+  "d6": {
+   "seg": "AO"
+  }
  },
  "traces": [
   {
@@ -104,43 +122,43 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:A",
-      "given:R",
-      "given:C",
       "given:B",
-      "given:R",
-      "given:D"
+      "given:E",
+      "given:C",
+      "given:C",
+      "given:F",
+      "given:B"
      ],
      "result": [
       [
        "=",
        [
-        "s:AR"
+        "s:BE"
        ],
        [
-        "s:BR"
+        "s:CF"
        ]
       ],
       [
        "=",
        [
-        "s:CR"
+        "s:BF"
        ],
        [
-        "s:DR"
+        "s:CE"
        ]
       ],
       [
        "=",
        [
-        "a:CAR"
+        "a:BCF"
        ],
        [
-        "a:DBR"
+        "a:CBE"
        ]
       ]
      ],
-     "reason": "the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal"
+     "reason": "the triangles BEC and CFB have the right angles at E and F equal, the angles at C and B equal, and the side BC, opposite the right angles, common: so the remaining angles EBC and FCB are equal, so that: the angles OBC and OCB of the triangle OBC are equal, so the sides OB and OC opposite them are equal"
     }
    ]
   }

@@ -4,59 +4,36 @@
  "item": null,
  "anchor_of": "c.I46",
  "written_anchor": "c.I46",
- "taken_from": "square_diagonal_less_than_rectangle",
+ "taken_from": "rectangle_whole_and_part",
  "params": {},
  "givens": {
-  "E": {
-   "pt": "E",
+  "C": {
+   "pt": "C",
    "at": [
-    0.635714286,
-    0.511967462
+    0.54,
+    0.5
    ]
   },
-  "H": {
-   "pt": "H",
+  "B": {
+   "pt": "B",
    "at": [
-    0.635714286,
-    0.828195228
+    0.72,
+    0.5
    ]
   },
-  "D": {
-   "pt": "D",
+  "A": {
+   "pt": "A",
    "at": [
-    0.635714286,
-    0.311967462
+    0.24,
+    0.5
    ]
   },
   "d1": {
-   "seg": "DH"
+   "seg": "AB"
   },
   "l1": [
    "line",
-   "DEH"
-  ],
-  "M": {
-   "pt": "M",
-   "at": [
-    0.635714286,
-    0.711967462
-   ],
-   "on": [
-    {
-     "seg": "DH"
-    },
-    {
-     "seg": "FL"
-    }
-   ]
-  },
-  "l2": [
-   "line",
-   "DMH"
-  ],
-  "l3": [
-   "line",
-   "DEMH"
+   "ACB"
   ]
  },
  "traces": [
@@ -67,64 +44,64 @@
      "id": "s1",
      "rule": "c.I46",
      "inputs": [
-      "given:E",
-      "given:H"
+      "given:C",
+      "given:B"
      ],
      "result": {
       "points": {
-       "X": [
-        0.31948652,
-        0.828195228
+       "E": [
+        0.72,
+        0.68
        ],
-       "Y": [
-        0.31948652,
-        0.511967462
+       "D": [
+        0.54,
+        0.68
        ]
       },
       "facts": [
        [
         "sq",
-        "EHXY"
+        "BCDE"
        ]
       ]
      },
-     "reason": "on EH describe the square EHXY, the square equal to the rectangle (II.14), so that: EHX is right-angled at H: the square on EX equals the squares on EH, HX"
+     "reason": "on CB describe the square CBED, so that: CB falls on CD and BE making the interior angles on one side two right angles: CD is parallel to BE"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:E",
-      "step:s1#Y"
+      "given:B",
+      "step:s1#E"
      ],
      "result": {
-      "seg": "EY"
+      "seg": "BE"
      },
-     "reason": "join EY"
+     "reason": "join BE"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "step:s1#X",
-      "step:s1#Y"
+      "step:s1#D",
+      "step:s1#E"
      ],
      "result": {
-      "seg": "XY"
+      "seg": "DE"
      },
-     "reason": "join XY"
+     "reason": "join DE"
     },
     {
      "id": "s4",
      "rule": "g.join",
      "inputs": [
-      "given:H",
-      "step:s1#X"
+      "given:C",
+      "step:s1#D"
      ],
      "result": {
-      "seg": "HX"
+      "seg": "CD"
      },
-     "reason": "join HX"
+     "reason": "join CD"
     }
    ]
   }

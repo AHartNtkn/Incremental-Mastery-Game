@@ -44,8 +44,22 @@
    ]
   },
   "h1": [
-   "sq",
-   "ABCD"
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ABC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BAD"
+   ]
   ],
   "D": {
    "pt": "D",
@@ -54,10 +68,6 @@
     0.702789894
    ]
   },
-  "h2": [
-   "sq",
-   "ABCD"
-  ],
   "d1": {
    "seg": "AB"
   },
@@ -110,27 +120,10 @@
     },
     {
      "id": "s2",
-     "rule": "def.square",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABC"
-      ]
-     ],
-     "reason": "a square has all its angles right angles: ABC is right"
-    },
-    {
-     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h1"
      ],
      "result": [
       "=",
@@ -146,10 +139,10 @@
      "reason": "the angle ABC is a right angle"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s3"
+      "step:s2"
      ],
      "result": [
       "=",
@@ -163,28 +156,11 @@
      "reason": "take one right angle from both: the angle CBE is a right angle"
     },
     {
-     "id": "s5",
-     "rule": "def.square",
-     "inputs": [
-      "given:h2"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BAD"
-      ]
-     ],
-     "reason": "a square has all its angles right angles: DAB is right"
-    },
-    {
-     "id": "s6",
+     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "step:s4",
-      "step:s5"
+      "step:s3",
+      "given:h2"
      ],
      "result": [
       "=",
@@ -198,10 +174,10 @@
      "reason": "both are right angles: the exterior angle EBC equals the interior opposite angle BAD"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "I.28.ext",
      "inputs": [
-      "step:s6",
+      "step:s4",
       "given:B",
       "given:C",
       "given:A",

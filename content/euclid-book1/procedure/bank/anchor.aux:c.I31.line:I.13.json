@@ -28,6 +28,9 @@
     0.3
    ]
   },
+  "o1": {
+   "seg": "DK"
+  },
   "D": {
    "pt": "D",
    "at": [
@@ -42,6 +45,24 @@
      ],
      [
       "s:CD"
+     ]
+    ]
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.4,
+    0.95
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BDK"
      ]
     ]
    ]
@@ -94,46 +115,6 @@
     },
     {
      "id": "s2",
-     "rule": "c.I11",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "K",
-      "at": [
-       0.4,
-       0.95
-      ],
-      "facts": [
-       [
-        "=",
-        [
-         "R"
-        ],
-        [
-         "a:BDK"
-        ]
-       ]
-      ]
-     },
-     "reason": "at D draw DK at right angles to BC, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
-    },
-    {
-     "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:D",
-      "step:s2"
-     ],
-     "result": {
-      "seg": "DK"
-     },
-     "reason": "join DK"
-    },
-    {
-     "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -145,13 +126,13 @@
      "reason": "join AF"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
-      "step:s4",
-      "given:D",
+      "given:o1",
       "step:s2",
+      "given:D",
+      "given:K",
       "given:A",
       "step:s1"
      ],
@@ -173,11 +154,11 @@
      "reason": "mark E where it meets AF, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s5"
+      "step:s3"
      ],
      "result": {
       "seg": "BE"
@@ -185,11 +166,11 @@
      "reason": "join EB, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s5"
+      "step:s3"
      ],
      "result": {
       "seg": "CE"
@@ -197,10 +178,10 @@
      "reason": "join EC, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
     },
     {
-     "id": "s8",
+     "id": "s6",
      "rule": "I.13",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:D",
       "given:B",
       "given:C"

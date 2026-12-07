@@ -56,12 +56,11 @@
     1
    ]
   },
-  "o3": {
-   "seg": "MX"
-  },
-  "o4": {
-   "seg": "EH"
-  },
+  "h1": [
+   "par",
+   "AE",
+   "MX"
+  ],
   "E": {
    "pt": "E",
    "at": [
@@ -69,27 +68,7 @@
     0
    ]
   },
-  "H": {
-   "pt": "H",
-   "at": [
-    1,
-    1
-   ]
-  },
-  "h1": [
-   "pg",
-   "ADHE"
-  ],
   "h2": [
-   "pg",
-   "ADHE"
-  ],
-  "h3": [
-   "par",
-   "AE",
-   "MX"
-  ],
-  "h4": [
    "par",
    "AD",
    "BC"
@@ -108,20 +87,36 @@
     1
    ]
   },
-  "h5": [
-   "par",
-   "AE",
-   "MX"
-  ],
-  "h6": [
-   "par",
-   "AD",
-   "BC"
-  ],
-  "h7": [
+  "h3": [
    "pg",
    "ADHE"
   ],
+  "H": {
+   "pt": "H",
+   "at": [
+    1,
+    1
+   ]
+  },
+  "h4": [
+   "pg",
+   "CHPM"
+  ],
+  "P": {
+   "pt": "P",
+   "at": [
+    1.0,
+    0.4
+   ],
+   "on": [
+    {
+     "seg": "MX"
+    },
+    {
+     "seg": "EH"
+    }
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
@@ -204,7 +199,15 @@
   },
   "l9": [
    "line",
+   "MPX"
+  ],
+  "l10": [
+   "line",
    "BKMC"
+  ],
+  "l11": [
+   "line",
+   "EFPH"
   ]
  },
  "traces": [
@@ -264,63 +267,9 @@
     },
     {
      "id": "s3",
-     "rule": "g.mark",
-     "inputs": [
-      "given:o3",
-      "given:o4",
-      "given:M",
-      "given:X",
-      "given:E",
-      "given:H"
-     ],
-     "result": {
-      "pt": "P",
-      "at": [
-       1.0,
-       0.4
-      ],
-      "on": [
-       {
-        "seg": "MX"
-       },
-       {
-        "seg": "EH"
-       }
-      ]
-     },
-     "reason": "mark P where it meets EH, so that: MP and DH are both parallel to AE, so they are parallel to one another"
-    },
-    {
-     "id": "s4",
-     "rule": "def.parallelogram",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "par",
-      "AE",
-      "DH"
-     ],
-     "reason": "the opposite sides AE and DH of the parallelogram are parallel"
-    },
-    {
-     "id": "s5",
-     "rule": "def.parallelogram",
-     "inputs": [
-      "given:h2"
-     ],
-     "result": [
-      "par",
-      "AD",
-      "EH"
-     ],
-     "reason": "and AD and EH are parallel"
-    },
-    {
-     "id": "s6",
      "rule": "fig.par_on_line",
      "inputs": [
-      "given:h3",
+      "given:h1",
       "given:M",
       "given:X",
       "step:s2"
@@ -333,10 +282,10 @@
      "reason": "N is on the parallel through M, so MN is parallel to AE"
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "fig.par_on_line",
      "inputs": [
-      "given:h4",
+      "given:h2",
       "given:A",
       "given:D",
       "step:s2"
@@ -349,10 +298,10 @@
      "reason": "N is on AD, so AN is parallel to BC"
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s7",
+      "step:s4",
       "given:B",
       "given:C",
       "given:M"
@@ -365,15 +314,15 @@
      "reason": "M is on BC, so BM is parallel to AN"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "given:B",
       "given:M",
       "step:s2",
-      "step:s6",
-      "step:s8",
+      "step:s3",
+      "step:s5",
       "given:E"
      ],
      "result": [
@@ -383,94 +332,18 @@
      "reason": "AB is parallel to NM and AN to BM: ABMN is a parallelogram"
     },
     {
-     "id": "s10",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "given:h5",
-      "given:M",
-      "given:X",
-      "step:s3"
-     ],
-     "result": [
-      "par",
-      "AE",
-      "MP"
-     ],
-     "reason": "P is on the parallel through M, so MP is parallel to AE"
-    },
-    {
-     "id": "s11",
-     "rule": "I.30",
-     "inputs": [
-      "step:s10",
-      "step:s4",
-      "given:A",
-      "given:E",
-      "given:M",
-      "step:s3",
-      "given:D",
-      "given:H"
-     ],
-     "result": [
-      "par",
-      "DH",
-      "MP"
-     ],
-     "reason": "MP and DH are both parallel to AE, so they are parallel to one another, so that: ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal"
-    },
-    {
-     "id": "s12",
-     "rule": "I.30",
-     "inputs": [
-      "given:h6",
-      "step:s5",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C",
-      "given:E",
-      "given:H"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "EH"
-     ],
-     "reason": "BC and EH are both parallel to AD, so they are parallel to one another, so that: ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal"
-    },
-    {
-     "id": "s13",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:M",
-      "step:s3",
-      "given:H",
-      "given:C",
-      "step:s11",
-      "step:s12",
-      "given:D",
-      "given:B",
-      "given:E"
-     ],
-     "result": [
-      "pg",
-      "CHPM"
-     ],
-     "reason": "MP is parallel to CH and MC to PH: MPHC is a parallelogram"
-    },
-    {
-     "id": "s14",
+     "id": "s7",
      "rule": "I.43",
      "inputs": [
-      "given:h7",
-      "step:s9",
-      "step:s13",
+      "given:h3",
+      "step:s6",
+      "given:h4",
       "given:A",
       "given:E",
       "given:H",
       "given:D",
       "given:B",
-      "step:s3",
+      "given:P",
       "given:C",
       "step:s2",
       "given:M"
@@ -484,7 +357,7 @@
        "q:CDNM"
       ]
      ],
-     "reason": "ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal, so that: put NMCD for its equal BEPM: NMCD is greater than BEFK"
+     "reason": "ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal"
     }
    ]
   }

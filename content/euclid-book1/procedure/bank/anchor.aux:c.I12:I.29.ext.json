@@ -28,6 +28,9 @@
     0.810052371
    ]
   },
+  "o1": {
+   "seg": "DK"
+  },
   "D": {
    "pt": "D",
    "at": [
@@ -35,6 +38,25 @@
     0.381607969
    ]
   },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.113159597,
+    0.810052371
+   ],
+   "facts": [
+    [
+     "par",
+     "BC",
+     "DK"
+    ]
+   ]
+  },
+  "h1": [
+   "par",
+   "BC",
+   "DK"
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -116,42 +138,6 @@
     },
     {
      "id": "s2",
-     "rule": "c.I31.line",
-     "inputs": [
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "K",
-      "at": [
-       0.113159597,
-       0.810052371
-      ],
-      "facts": [
-       [
-        "par",
-        "BC",
-        "DK"
-       ]
-      ]
-     },
-     "reason": "through D draw a straight line parallel to BC, so that: AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB"
-    },
-    {
-     "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:D",
-      "step:s2"
-     ],
-     "result": {
-      "seg": "DK"
-     },
-     "reason": "join DK"
-    },
-    {
-     "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -163,13 +149,13 @@
      "reason": "join AG"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
-      "step:s4",
-      "given:D",
+      "given:o1",
       "step:s2",
+      "given:D",
+      "given:K",
       "given:A",
       "step:s1"
      ],
@@ -191,13 +177,13 @@
      "reason": "mark H where it meets AG, so that: AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s2#0",
+      "given:h1",
       "given:D",
-      "step:s2",
-      "step:s5"
+      "given:K",
+      "step:s3"
      ],
      "result": [
       "par",
@@ -207,15 +193,15 @@
      "reason": "H is on the parallel through D, so DH is parallel to BC"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s6",
-      "step:s5",
+      "step:s4",
+      "step:s3",
       "given:D",
       "given:C",
       "given:B",
-      "step:s5",
+      "step:s3",
       "step:s1",
       "given:A"
      ],

@@ -44,15 +44,11 @@
     0.363333333
    ]
   },
-  "o3": {
-   "ray": [
-    "H",
-    "B"
-   ]
-  },
-  "o4": {
-   "seg": "KL"
-  },
+  "h1": [
+   "par",
+   "AC",
+   "KL"
+  ],
   "K": {
    "pt": "K",
    "at": [
@@ -67,25 +63,38 @@
     0.03
    ]
   },
-  "h1": [
+  "N": {
+   "pt": "N",
+   "at": [
+    0.520000001,
+    0.03
+   ],
+   "on": [
+    {
+     "ray": [
+      "H",
+      "B"
+     ]
+    },
+    {
+     "seg": "KL"
+    }
+   ]
+  },
+  "h2": [
    "par",
-   "AB",
-   "DE"
+   "AL",
+   "BH"
   ],
-  "D": {
-   "pt": "D",
-   "at": [
-    0.235555556,
-    0.763333333
+  "h3": [
+   "=",
+   [
+    "s:AL"
+   ],
+   [
+    "s:AX"
    ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.035555556,
-    0.463333333
-   ]
-  },
+  ],
   "X": {
    "pt": "X",
    "at": [
@@ -104,34 +113,14 @@
     }
    ]
   },
-  "h2": [
-   "par",
-   "AL",
-   "BH"
-  ],
-  "h3": [
-   "par",
-   "AC",
-   "KL"
-  ],
   "h4": [
    "par",
    "AL",
    "BH"
   ],
   "h5": [
-   "=",
-   [
-    "s:AL"
-   ],
-   [
-    "s:BH"
-   ]
-  ],
-  "h6": [
-   "par",
-   "AL",
-   "BH"
+   "pg",
+   "ABHX"
   ],
   "d1": {
    "seg": "AB"
@@ -139,23 +128,37 @@
   "d2": {
    "seg": "BC"
   },
-  "d3": {
-   "seg": "BD"
+  "D": {
+   "pt": "D",
+   "at": [
+    0.235555556,
+    0.763333333
+   ]
   },
-  "d4": {
+  "E": {
+   "pt": "E",
+   "at": [
+    0.035555556,
+    0.463333333
+   ]
+  },
+  "d3": {
    "seg": "DE"
   },
-  "d5": {
+  "d4": {
    "seg": "AE"
   },
-  "d6": {
+  "d5": {
    "seg": "DH"
   },
-  "d7": {
+  "d6": {
    "seg": "BH"
   },
-  "d8": {
+  "d7": {
    "seg": "CK"
+  },
+  "d8": {
+   "seg": "KL"
   },
   "d9": {
    "seg": "AL"
@@ -200,6 +203,9 @@
    "line",
    "KCY"
   ],
+  "d12": {
+   "seg": "BD"
+  },
   "F": {
    "pt": "F",
    "at": [
@@ -214,13 +220,13 @@
     0.513333333
    ]
   },
-  "d12": {
+  "d13": {
    "seg": "FG"
   },
-  "d13": {
+  "d14": {
    "seg": "CG"
   },
-  "d14": {
+  "d15": {
    "seg": "FH"
   },
   "l5": [
@@ -231,14 +237,25 @@
    "line",
    "FYG"
   ],
-  "d15": {
+  "d16": {
    "seg": "BF"
+  },
+  "d17": {
+   "seg": "AX"
   },
   "l7": [
    "line",
-   "HDXE"
+   "HBN"
   ],
   "l8": [
+   "line",
+   "HDXE"
+  ],
+  "l9": [
+   "line",
+   "KNL"
+  ],
+  "l10": [
    "line",
    "HFYG"
   ]
@@ -286,6 +303,18 @@
      "id": "s2",
      "rule": "g.join",
      "inputs": [
+      "step:s1",
+      "given:N"
+     ],
+     "result": {
+      "seg": "MN"
+     },
+     "reason": "join MN"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
       "given:H",
       "step:s1"
      ],
@@ -295,118 +324,10 @@
      "reason": "join HM"
     },
     {
-     "id": "s3",
-     "rule": "g.mark",
-     "inputs": [
-      "given:o3",
-      "given:o4",
-      "given:H",
-      "given:B",
-      "given:L",
-      "given:K"
-     ],
-     "result": {
-      "pt": "N",
-      "at": [
-       0.520000001,
-       0.03
-      ],
-      "on": [
-       {
-        "ray": [
-         "H",
-         "B"
-        ]
-       },
-       {
-        "seg": "KL"
-       }
-      ]
-     },
-     "reason": "mark N where it meets LK, so that: the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal"
-    },
-    {
      "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "step:s1",
-      "step:s3"
-     ],
-     "result": {
-      "seg": "MN"
-     },
-     "reason": "join MN"
-    },
-    {
-     "id": "s5",
      "rule": "fig.par_on_line",
      "inputs": [
       "given:h1",
-      "given:D",
-      "given:E",
-      "given:H"
-     ],
-     "result": [
-      "par",
-      "AB",
-      "DH"
-     ],
-     "reason": "H is on ED produced, so DH is parallel to AB"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s5",
-      "given:H",
-      "given:D",
-      "given:X"
-     ],
-     "result": [
-      "par",
-      "AB",
-      "HX"
-     ],
-     "reason": "X is on the same straight line, so HX is parallel to AB"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "given:h2",
-      "given:A",
-      "given:L",
-      "given:X"
-     ],
-     "result": [
-      "par",
-      "AX",
-      "BH"
-     ],
-     "reason": "X is on LA produced, so AX is parallel to BH"
-    },
-    {
-     "id": "s8",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:H",
-      "given:X",
-      "step:s6",
-      "step:s7"
-     ],
-     "result": [
-      "pg",
-      "ABHX"
-     ],
-     "reason": "AB is parallel to HX and AX to BH: ABHX is a parallelogram"
-    },
-    {
-     "id": "s9",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "given:h3",
       "given:A",
       "given:C",
       "step:s1"
@@ -419,13 +340,13 @@
      "reason": "M is on AC, so AM is parallel to LK"
     },
     {
-     "id": "s10",
+     "id": "s5",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s9",
+      "step:s4",
       "given:L",
       "given:K",
-      "step:s3"
+      "given:N"
      ],
      "result": [
       "par",
@@ -435,10 +356,10 @@
      "reason": "N is on LK, so LN is parallel to AM"
     },
     {
-     "id": "s11",
+     "id": "s6",
      "rule": "fig.par_on_line",
      "inputs": [
-      "given:h4",
+      "given:h2",
       "given:H",
       "given:B",
       "step:s1"
@@ -451,13 +372,13 @@
      "reason": "M is on HB produced, so HM is parallel to AL"
     },
     {
-     "id": "s12",
+     "id": "s7",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s11",
+      "step:s6",
       "step:s1",
       "given:H",
-      "step:s3"
+      "given:N"
      ],
      "result": [
       "par",
@@ -467,15 +388,15 @@
      "reason": "N is on the same straight line, so MN is parallel to AL"
     },
     {
-     "id": "s13",
+     "id": "s8",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "step:s1",
-      "step:s3",
+      "given:N",
       "given:L",
-      "step:s10",
-      "step:s12"
+      "step:s5",
+      "step:s7"
      ],
      "result": [
       "pg",
@@ -484,102 +405,20 @@
      "reason": "AM is parallel to LN and AL to MN: AMNL is a parallelogram"
     },
     {
-     "id": "s14",
-     "rule": "I.34",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:AB"
-       ],
-       [
-        "s:HX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:AX"
-       ],
-       [
-        "s:BH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BAX"
-       ],
-       [
-        "a:BHX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:ABH"
-       ],
-       [
-        "a:AXH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABH"
-       ],
-       [
-        "t:AHX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABX"
-       ],
-       [
-        "t:BHX"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides of the parallelogram ABHX are equal: AX equals BH, so that: the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal"
-    },
-    {
-     "id": "s15",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s14#1",
-      "given:h5"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AL"
-      ],
-      [
-       "s:AX"
-      ]
-     ],
-     "reason": "and AL equals BH: so AX equals AL"
-    },
-    {
-     "id": "s16",
+     "id": "s9",
      "rule": "I.36",
      "inputs": [
-      "step:s15",
-      "given:h6",
+      "given:h3",
+      "given:h4",
+      "given:h5",
       "step:s8",
-      "step:s13",
       "given:X",
       "given:A",
       "given:B",
       "given:H",
       "given:A",
       "given:L",
-      "step:s3",
+      "given:N",
       "step:s1"
      ],
      "result": [
@@ -591,7 +430,7 @@
        "q:ALNM"
       ]
      ],
-     "reason": "the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal, so that: so the parallelogram ABDE equals AMNL"
+     "reason": "the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal"
     }
    ]
   }

@@ -60,11 +60,20 @@
     0.688
    ]
   },
-  "o3": {
-   "seg": "KP"
-  },
-  "o4": {
-   "seg": "CD"
+  "G": {
+   "pt": "G",
+   "at": [
+    0.412,
+    0.688
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
   },
   "C": {
    "pt": "C",
@@ -74,7 +83,7 @@
    ]
   },
   "d1": {
-   "seg": "BC"
+   "seg": "CD"
   },
   "d2": {
    "seg": "AD"
@@ -90,7 +99,18 @@
   },
   "d6": {
    "seg": "DP"
-  }
+  },
+  "d7": {
+   "seg": "BC"
+  },
+  "l1": [
+   "line",
+   "KGP"
+  ],
+  "l2": [
+   "line",
+   "CGD"
+  ]
  },
  "traces": [
   {
@@ -165,41 +185,13 @@
     },
     {
      "id": "s4",
-     "rule": "g.mark",
-     "inputs": [
-      "given:o3",
-      "given:o4",
-      "given:P",
-      "given:K",
-      "given:D",
-      "given:C"
-     ],
-     "result": {
-      "pt": "G",
-      "at": [
-       0.412,
-       0.688
-      ],
-      "on": [
-       {
-        "seg": "KP"
-       },
-       {
-        "seg": "CD"
-       }
-      ]
-     },
-     "reason": "mark G where it meets DC, so that: AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles"
-    },
-    {
-     "id": "s5",
      "rule": "I.29.int",
      "inputs": [
       "step:s3",
       "given:A",
       "given:D",
       "step:s2",
-      "step:s4",
+      "given:G",
       "given:A",
       "step:s2",
       "given:P"

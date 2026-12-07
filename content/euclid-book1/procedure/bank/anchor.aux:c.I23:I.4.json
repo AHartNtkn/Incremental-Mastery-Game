@@ -54,6 +54,18 @@
     }
    ]
   },
+  "o1": {
+   "circle": [
+    "A",
+    "P"
+   ]
+  },
+  "o2": {
+   "circle": [
+    "A",
+    "P"
+   ]
+  },
   "h1": [
    "=",
    [
@@ -277,24 +289,9 @@
     },
     {
      "id": "s4",
-     "rule": "g.circle",
-     "inputs": [
-      "given:A",
-      "given:P"
-     ],
-     "result": {
-      "circle": [
-       "A",
-       "P"
-      ]
-     },
-     "reason": "with centre A and radius AP describe a circle, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect"
-    },
-    {
-     "id": "s5",
      "rule": "g.mark",
      "inputs": [
-      "step:s4",
+      "given:o1",
       "step:s3",
       "given:A",
       "given:P",
@@ -325,13 +322,13 @@
      "reason": "mark R where it meets AW produced, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "def.circle",
      "inputs": [
-      "step:s4",
+      "given:o2",
       "given:A",
       "given:P",
-      "step:s5"
+      "step:s4"
      ],
      "result": [
       "=",
@@ -345,11 +342,11 @@
      "reason": "AR is drawn from the centre to the circle, so it equals AP"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "g.join",
      "inputs": [
       "given:F",
-      "step:s5"
+      "step:s4"
      ],
      "result": {
       "seg": "FR"
@@ -357,10 +354,10 @@
      "reason": "join FR, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "fig.same_angle",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:A",
       "given:F",
       "step:s1"
@@ -377,10 +374,10 @@
      "reason": "R is on AW produced, so the angle FAR is the angle FAW"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "ax.trans",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "step:s1#0"
      ],
      "result": [
@@ -395,18 +392,18 @@
      "reason": "so the angle FAR equals the angle BAP"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "I.4",
      "inputs": [
       "given:h1",
-      "step:s6",
-      "step:s9",
+      "step:s5",
+      "step:s8",
       "given:A",
       "given:B",
       "given:P",
       "given:A",
       "given:F",
-      "step:s5"
+      "step:s4"
      ],
      "result": [
       [

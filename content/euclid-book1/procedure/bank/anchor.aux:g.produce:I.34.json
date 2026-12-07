@@ -32,7 +32,10 @@
    ]
   },
   "o2": {
-   "seg": "DE"
+   "ray": [
+    "D",
+    "E"
+   ]
   },
   "D": {
    "pt": "D",
@@ -81,6 +84,9 @@
   "d3": {
    "seg": "AC"
   },
+  "d4": {
+   "seg": "DE"
+  },
   "l1": [
    "line",
    "ADB"
@@ -128,26 +134,10 @@
     },
     {
      "id": "s3",
-     "rule": "g.produce",
-     "inputs": [
-      "given:o2",
-      "given:D",
-      "given:E"
-     ],
-     "result": {
-      "ray": [
-       "D",
-       "E"
-      ]
-     },
-     "reason": "produce DE beyond E, so that: the opposite sides of the parallelogram DBCF are equal"
-    },
-    {
-     "id": "s4",
      "rule": "g.mark",
      "inputs": [
       "step:s1",
-      "step:s3",
+      "given:o2",
       "given:C",
       "given:K",
       "given:D",
@@ -177,16 +167,28 @@
      "reason": "mark F where it meets DE, so that: the opposite sides of the parallelogram DBCF are equal"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s4"
+      "step:s3"
      ],
      "result": {
       "seg": "BF"
      },
      "reason": "join BF"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "DF"
+     },
+     "reason": "join DF"
     },
     {
      "id": "s6",
@@ -195,7 +197,7 @@
       "given:h1",
       "given:C",
       "given:K",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "par",
@@ -211,7 +213,7 @@
       "given:h2",
       "given:D",
       "given:E",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "par",
@@ -227,7 +229,7 @@
       "given:D",
       "given:B",
       "given:C",
-      "step:s4",
+      "step:s3",
       "step:s6",
       "step:s7",
       "given:A"

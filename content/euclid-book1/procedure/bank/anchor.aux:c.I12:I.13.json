@@ -4,53 +4,47 @@
  "item": null,
  "anchor_of": "c.I12",
  "written_anchor": "aux:c.I12:I.13",
- "taken_from": "equal_chords_equally_distant",
+ "taken_from": "touching_circles_common_tangent",
  "params": {},
  "givens": {
-  "O": {
-   "pt": "O",
-   "at": [
-    0.362074331,
-    0.522986893
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.202326586,
-    0.464843469
+    0.2,
+    0.2
    ]
   },
-  "B": {
-   "pt": "B",
+  "T": {
+   "pt": "T",
    "at": [
-    0.393463965,
-    0.355909992
-   ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
+    0.45,
+    0.25
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.75,
+    0.75
+   ]
+  },
+  "V": {
+   "pt": "V",
+   "at": [
+    0.554398614,
+    0.304093997
    ]
   },
   "d1": {
-   "seg": "AB"
+   "seg": "UV"
   },
   "d2": {
-   "circle": [
-    "O",
-    "A"
-   ]
+   "seg": "AT"
   },
-  "d3": {
-   "seg": "AO"
-  },
-  "d4": {
-   "seg": "BO"
-  }
+  "l1": [
+   "line",
+   "UTV"
+  ]
  },
  "traces": [
   {
@@ -60,15 +54,15 @@
      "id": "s1",
      "rule": "c.I12",
      "inputs": [
-      "given:O",
       "given:A",
-      "given:B"
+      "given:T",
+      "given:U"
      ],
      "result": {
-      "pt": "E",
+      "pt": "Y",
       "at": [
-       0.297895275138,
-       0.410376730706
+       0.361764705882,
+       0.102941176471
       ],
       "facts": [
        [
@@ -77,54 +71,61 @@
          "R"
         ],
         [
-         "a:AEO"
+         "a:AYT"
         ]
        ]
       ]
      },
-     "reason": "from the centre O draw OE perpendicular to AB, so that: OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "reason": "from A draw AY perpendicular to UT produced, so that: AT stands on the straight line UY: the angles ATU, ATY together equal two right angles",
      "aux": {
       "for": "I.13",
-      "at": "s10"
+      "at": "s13/s2"
      }
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:O",
-      "step:s1"
+      "given:T",
+      "given:U"
      ],
      "result": {
-      "seg": "EO"
+      "seg": "TU"
      },
-     "reason": "join OE"
+     "reason": "join TU"
     },
     {
      "id": "s3",
-     "rule": "rec.ray",
+     "rule": "g.join",
      "inputs": [
-      "step:s1",
-      "given:A",
-      "given:B"
+      "given:T",
+      "step:s1"
      ],
-     "result": "opposite",
-     "reason": "B lies on the straight line EA: on the ray EA, or beyond E",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether B lies on the ray from E through A or on the ray opposite"
+     "result": {
+      "seg": "TY"
+     },
+     "reason": "join TY"
     },
     {
      "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AY"
+     },
+     "reason": "join AY"
+    },
+    {
+     "id": "s5",
      "rule": "I.13",
      "inputs": [
-      "given:O",
-      "step:s1",
       "given:A",
-      "given:B"
+      "given:T",
+      "given:U",
+      "step:s1"
      ],
      "result": [
       "=",
@@ -133,11 +134,11 @@
        "R"
       ],
       [
-       "a:AEO",
-       "a:BEO"
+       "a:ATU",
+       "a:ATY"
       ]
      ],
-     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles, so that: the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB"
+     "reason": "AT stands on the straight line UY: the angles ATU, ATY together equal two right angles, so that: the greater angle has the greater side opposite it: AT is greater than AY"
     }
    ]
   }

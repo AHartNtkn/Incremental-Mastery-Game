@@ -76,13 +76,22 @@
   "h2": [
    "=",
    [
+    "a:AGB"
+   ],
+   [
+    "a:BGH"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
     "R"
    ],
    [
     "a:AGB"
    ]
   ],
-  "h3": [
+  "h4": [
    "=",
    [
     "R"
@@ -98,18 +107,22 @@
     0.466180304
    ]
   },
-  "h4": [
-   "par",
-   "BC",
-   "DH"
-  ],
   "h5": [
    "=",
    [
-    "s:AC"
+    "a:ADH"
    ],
    [
-    "s:BC"
+    "a:DAE"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:AD"
    ]
   ],
   "d1": {
@@ -210,30 +223,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:G",
-      "given:B",
-      "given:H"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AGB"
-      ],
-      [
-       "a:BGH"
-      ]
-     ],
-     "reason": "H is on GA, so the angle HGB is the angle AGB"
-    },
-    {
-     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -247,11 +240,11 @@
      "reason": "so the angle AHD equals the angle AGB"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "given:h2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -265,11 +258,11 @@
      "reason": "the angle AGB is right, so the angle AHD is right"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "given:h3",
-      "step:s4"
+      "given:h4",
+      "step:s3"
      ],
      "result": [
       "=",
@@ -283,206 +276,12 @@
      "reason": "both are right angles, so the angles DEA and AHD are equal"
     },
     {
-     "id": "s6",
-     "rule": "I.29.ext",
-     "inputs": [
-      "given:h4",
-      "given:D",
-      "given:H",
-      "given:B",
-      "given:C",
-      "given:D",
-      "given:B",
-      "given:A"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "AB falls on the parallels DH and BC: the exterior angle ADH equals the interior opposite angle DBC, so that: the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "D is on BA, so the angle DBC is the angle ABC"
-    },
-    {
-     "id": "s8",
-     "rule": "I.5",
-     "inputs": [
-      "given:h5",
-      "given:A",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "CA equals CB, so the angles CAB and CBA at the base are equal, so that: the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH"
-    },
-    {
-     "id": "s9",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:A",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAC"
-      ],
-      [
-       "a:CAD"
-      ]
-     ],
-     "reason": "D is on AB, so the angle DAC is the angle BAC"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s6",
-      "step:s7"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ADH"
-      ]
-     ],
-     "reason": "so the angle ADH equals the angle ABC"
-    },
-    {
-     "id": "s11",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s10",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "and so equals the angle CAB"
-    },
-    {
-     "id": "s12",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s11",
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:CAD"
-      ]
-     ],
-     "reason": "and so equals the angle DAC"
-    },
-    {
-     "id": "s13",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:A",
-      "given:D",
-      "given:E"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CAD"
-      ],
-      [
-       "a:DAE"
-      ]
-     ],
-     "reason": "E is on AC, so the angle DAE is the angle DAC"
-    },
-    {
-     "id": "s14",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s12",
-      "step:s13"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:DAE"
-      ]
-     ],
-     "reason": "and so equals the angle DAE"
-    },
-    {
-     "id": "s15",
-     "rule": "ax.common",
-     "inputs": [
-      "given:A",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AD"
-      ],
-      [
-       "s:AD"
-      ]
-     ],
-     "reason": "AD is common to the triangles DEA and AHD"
-    },
-    {
-     "id": "s16",
+     "id": "s5",
      "rule": "I.26.aas",
      "inputs": [
-      "step:s5",
-      "step:s14",
-      "step:s15",
+      "step:s4",
+      "given:h5",
+      "given:h6",
       "given:D",
       "given:E",
       "given:A",
@@ -519,7 +318,7 @@
        ]
       ]
      ],
-     "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH, so that: put DE for its equal AH"
+     "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH"
     }
    ]
   }

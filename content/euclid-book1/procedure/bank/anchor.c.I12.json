@@ -4,46 +4,77 @@
  "item": null,
  "anchor_of": "c.I12",
  "written_anchor": "c.I12",
- "taken_from": "equal_chords_equally_distant",
+ "taken_from": "isosceles_perpendiculars_sum",
  "params": {},
  "givens": {
-  "O": {
-   "pt": "O",
-   "at": [
-    0.362074331,
-    0.522986893
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.202326586,
-    0.464843469
+    0.233159597,
+    0.381607969
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.393463965,
-    0.355909992
-   ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
+    0.833159597,
+    0.381607969
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.533159597,
+    0.810052371
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "circle": [
-    "O",
-    "A"
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.413159597,
+    0.381607969
    ]
+  },
+  "l1": [
+   "line",
+   "ADB"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.292377784,
+    0.466180304
+   ]
+  },
+  "l2": [
+   "line",
+   "AEC"
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.694983827,
+    0.578943419
+   ]
+  },
+  "l3": [
+   "line",
+   "BFC"
+  ],
+  "d4": {
+   "seg": "DE"
+  },
+  "d5": {
+   "seg": "DF"
   }
  },
  "traces": [
@@ -54,15 +85,15 @@
      "id": "s1",
      "rule": "c.I12",
      "inputs": [
-      "given:O",
       "given:A",
-      "given:B"
+      "given:B",
+      "given:C"
      ],
      "result": {
-      "pt": "E",
+      "pt": "G",
       "at": [
-       0.297895275138,
-       0.410376730706
+       0.635765639984,
+       0.663515755241
       ],
       "facts": [
        [
@@ -71,24 +102,25 @@
          "R"
         ],
         [
-         "a:AEO"
+         "a:AGB"
         ]
        ]
       ]
      },
-     "reason": "from the centre O draw OE perpendicular to AB, so that: OE stands on the straight line AB: the angles OEA and OEB together equal two right angles"
+     "reason": "from A let fall AG perpendicular to BC, so that: AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB",
+     "free": "either extremity of the base: from A to BC, or from B to AC"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "step:s1",
-      "given:O"
+      "given:A",
+      "step:s1"
      ],
      "result": {
-      "seg": "EO"
+      "seg": "AG"
      },
-     "reason": "join EO"
+     "reason": "join AG"
     }
    ]
   }

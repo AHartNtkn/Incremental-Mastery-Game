@@ -24,10 +24,10 @@
   "h1": [
    "=",
    [
-    "s:AD"
+    "s:AB"
    ],
    [
-    "s:BC"
+    "s:AD"
    ]
   ],
   "B": {
@@ -47,28 +47,10 @@
   "h2": [
    "=",
    [
-    "s:AB"
-   ],
-   [
-    "s:AD"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "s:AB"
+    "s:BC"
    ],
    [
     "s:CD"
-   ]
-  ],
-  "h4": [
-   "=",
-   [
-    "s:AB"
-   ],
-   [
-    "s:AD"
    ]
   ],
   "d1": {
@@ -159,42 +141,6 @@
     },
     {
      "id": "s2",
-     "rule": "ax.trans",
-     "inputs": [
-      "given:h1",
-      "given:h2"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:BC"
-      ]
-     ],
-     "reason": "BC equals AD, which equals AB"
-    },
-    {
-     "id": "s3",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s2",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BC"
-      ],
-      [
-       "s:CD"
-      ]
-     ],
-     "reason": "and AB equals CD: BC equals CD"
-    },
-    {
-     "id": "s4",
      "rule": "ax.common",
      "inputs": [
       "given:A",
@@ -212,12 +158,12 @@
      "reason": "AC is a side of both triangles ABC and ADC"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "I.8",
      "inputs": [
-      "given:h4",
-      "step:s4",
-      "step:s3",
+      "given:h1",
+      "step:s2",
+      "given:h2",
       "given:B",
       "given:A",
       "given:C",

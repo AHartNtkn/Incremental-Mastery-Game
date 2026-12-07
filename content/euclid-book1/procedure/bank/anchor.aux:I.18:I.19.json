@@ -37,6 +37,15 @@
     0.55
    ]
   },
+  "h2": [
+   ">",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:ACB"
+   ]
+  ],
   "D": {
    "pt": "D",
    "at": [
@@ -44,6 +53,15 @@
     0.715
    ]
   },
+  "h3": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:ABD"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -91,98 +109,9 @@
     },
     {
      "id": "s2",
-     "rule": "I.16",
-     "inputs": [
-      "given:A",
-      "given:C",
-      "given:D",
-      "given:B"
-     ],
-     "result": [
-      [
-       ">",
-       [
-        "a:ADB"
-       ],
-       [
-        "a:CAD"
-       ]
-      ],
-      [
-       ">",
-       [
-        "a:ADB"
-       ],
-       [
-        "a:ACD"
-       ]
-      ]
-     ],
-     "reason": "CD of the triangle ACD is produced to B, so the exterior angle ADB is greater than the interior opposite angle ACD, so that: in the triangle ABD the greater angle ADB has the greater side opposite it: AB is greater than AD"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:B",
-      "given:C",
-      "given:A",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "a:ACD"
-      ]
-     ],
-     "reason": "D is on CB, so the angle ACD is the angle ACB"
-    },
-    {
-     "id": "s4",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "given:A",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ABD"
-      ]
-     ],
-     "reason": "D is on BC, so the angle ABD is the angle ABC"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s2#1",
-      "step:s3"
-     ],
-     "result": [
-      ">",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:ACB"
-      ]
-     ],
-     "reason": "so the angle ADB is greater than the angle ACB"
-    },
-    {
-     "id": "s6",
      "rule": "ax.trans_unequal",
      "inputs": [
-      "step:s5",
+      "given:h2",
       "step:s1"
      ],
      "result": [
@@ -197,11 +126,11 @@
      "reason": "the angle ACB is greater than the angle ABC, so the angle ADB is greater than the angle ABC"
     },
     {
-     "id": "s7",
+     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
-      "step:s4"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       ">",
@@ -215,10 +144,10 @@
      "reason": "the angle ABC is the angle ABD: the angle ADB is greater than the angle ABD"
     },
     {
-     "id": "s8",
+     "id": "s4",
      "rule": "I.19",
      "inputs": [
-      "step:s7",
+      "step:s3",
       "given:A",
       "given:B",
       "given:D"

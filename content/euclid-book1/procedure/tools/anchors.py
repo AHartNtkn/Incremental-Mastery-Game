@@ -427,6 +427,18 @@ def _slice(bank, qid, st, givens, where, holds, drawn):
         anc.add(y)
         todo += [str(i).partition("#")[0][5:] for i in byid[y].get("inputs") or [] if str(i).startswith("step:")]
     k = next(n for n, x in enumerate(src) if x is st)
+    # the steps the choice reaches (note 147 §4: through its product, or a joined line's two ends); a step the
+    # purpose reads that the choice does not reach is no part of doing it, and its result is given
+    ends = set(st["result"]["seg"]) if st["rule"] == "g.join" and isinstance(st.get("result"), dict) \
+        and "seg" in st["result"] else set()
+    reached = {st["id"]}
+    for x in src[k + 1:]:
+        refs = {str(i).partition("#")[0][5:] for i in x.get("inputs") or [] if str(i).startswith("step:")}
+        vals = occ[id(x)] if id(x) in occ else []
+        pts = {v["pt"] for v in vals if P.is_point(v)}
+        if refs & reached or (ends and ends <= pts):
+            reached.add(x["id"])
+    anc = {y for y in anc if y in reached or y == at}
     ids = {st["id"]: "s1"}
     steps = [None]
     for x in src[k + 1:]:

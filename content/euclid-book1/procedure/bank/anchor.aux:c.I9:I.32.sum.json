@@ -28,23 +28,31 @@
     0.2
    ]
   },
-  "C": {
-   "pt": "C",
+  "o1": {
+   "seg": "BL"
+  },
+  "L": {
+   "pt": "L",
    "at": [
-    0.75,
-    0.75
+    0.502385619665,
+    0.490110741932
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:ABL"
+     ],
+     [
+      "a:CBL"
+     ]
+    ]
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
-  },
-  "d3": {
-   "seg": "CD"
-  },
-  "d4": {
    "seg": "AD"
   }
  },
@@ -86,34 +94,6 @@
     },
     {
      "id": "s2",
-     "rule": "c.I9",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "L",
-      "at": [
-       0.502385619665,
-       0.490110741932
-      ],
-      "facts": [
-       [
-        "=",
-        [
-         "a:ABL"
-        ],
-        [
-         "a:CBL"
-        ]
-       ]
-      ]
-     },
-     "reason": "bisect the angle ABC: BL is its bisector, so that: the three angles of the triangle AOB together equal two right angles"
-    },
-    {
-     "id": "s3",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -125,27 +105,15 @@
      "reason": "join AK"
     },
     {
-     "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:B",
-      "step:s2"
-     ],
-     "result": {
-      "seg": "BL"
-     },
-     "reason": "join BL"
-    },
-    {
-     "id": "s5",
+     "id": "s3",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
-      "step:s4",
+      "step:s2",
+      "given:o1",
       "given:A",
       "step:s1",
       "given:B",
-      "step:s2"
+      "given:L"
      ],
      "result": {
       "pt": "O",
@@ -165,10 +133,10 @@
      "reason": "mark O where the two bisectors meet, so that: the three angles of the triangle AOB together equal two right angles"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "I.32.sum",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:A",
       "given:B"
      ],
@@ -184,7 +152,7 @@
        "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOB together equal two right angles, so that: doubling: twice these three angles equal four right angles"
+     "reason": "the three angles of the triangle AOB together equal two right angles"
     }
    ]
   }

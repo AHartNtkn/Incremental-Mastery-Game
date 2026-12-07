@@ -46,16 +46,14 @@
    ]
   ],
   "h2": [
-   "fit",
-   "BD",
-   "AB"
-  ],
-  "o1": {
-   "circle": [
-    "A",
-    "B"
+   "=",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:CBD"
    ]
-  },
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -67,6 +65,12 @@
   },
   "d4": {
    "seg": "BD"
+  },
+  "d5": {
+   "circle": [
+    "A",
+    "B"
+   ]
   },
   "l1": [
    "line",
@@ -137,102 +141,9 @@
     },
     {
      "id": "s3",
-     "rule": "def.IV.7",
+     "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "given:D"
-     ],
-     "result": [
-      "on",
-      "D",
-      "AB"
-     ],
-     "reason": "BD is fitted into the circle with centre A, so its end D is on the circumference (IV Def. 7)"
-    },
-    {
-     "id": "s4",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o1",
-      "given:A",
-      "given:B",
-      "given:D",
-      "step:s3"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AD"
-      ]
-     ],
-     "reason": "D is on the circle with centre A through B: AD equals AB"
-    },
-    {
-     "id": "s5",
-     "rule": "I.5",
-     "inputs": [
-      "step:s4",
-      "given:A",
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABD"
-      ],
-      [
-       "a:ADB"
-      ]
-     ],
-     "reason": "AD equals AB: the angles ADB, ABD at the base are equal, so that: the angles at B and C of the triangle DBC are equal: DC equals DB"
-    },
-    {
-     "id": "s6",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:D",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABD"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "C is on BA, so the angle ABD is the angle CBD"
-    },
-    {
-     "id": "s7",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s6",
-      "step:s5"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:CBD"
-      ]
-     ],
-     "reason": "the angle CBD equals the angle ADB"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s7",
       "step:s2"
      ],
      "result": [
@@ -247,10 +158,10 @@
      "reason": "which equals the angle DCB: the angles CBD and BCD are equal"
     },
     {
-     "id": "s9",
+     "id": "s4",
      "rule": "I.6",
      "inputs": [
-      "step:s8",
+      "step:s3",
       "given:B",
       "given:C",
       "given:D"

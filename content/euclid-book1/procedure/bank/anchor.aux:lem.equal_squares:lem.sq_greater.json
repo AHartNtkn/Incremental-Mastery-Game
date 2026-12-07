@@ -10,10 +10,20 @@
   "h1": [
    "=",
    [
-    "S:CF"
+    "S:AE"
    ],
    [
-    "S:DF"
+    "S:BE"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AE",
+    "s:BE"
    ]
   ],
   "A": {
@@ -21,24 +31,6 @@
    "at": [
     0.233459835,
     0.401608201
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.411385937491,
-    0.334957605691
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:AEO"
-     ]
-    ]
    ]
   },
   "B": {
@@ -56,13 +48,20 @@
     }
    ]
   },
-  "h2": [
-   "=",
+  "E": {
+   "pt": "E",
+   "at": [
+    0.411385937491,
+    0.334957605691
+   ]
+  },
+  "h3": [
+   ">",
    [
-    "s:AE"
+    "s:AB"
    ],
    [
-    "s:BE"
+    "s:CD"
    ]
   ],
   "C": {
@@ -80,24 +79,6 @@
     }
    ]
   },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.604422566636,
-    0.671485776638
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:CFO"
-     ]
-    ]
-   ]
-  },
   "D": {
    "pt": "D",
    "at": [
@@ -113,15 +94,23 @@
     }
    ]
   },
-  "h3": [
-   ">",
-   [
-    "s:AB"
-   ],
+  "h4": [
+   "=",
    [
     "s:CD"
+   ],
+   [
+    "s:CF",
+    "s:CF"
    ]
   ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.604422566636,
+    0.671485776638
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
@@ -181,13 +170,13 @@
      "result": [
       "=",
       [
-       "s:CF"
+       "s:AE"
       ],
       [
-       "s:DF"
+       "s:BE"
       ]
      ],
-     "reason": "equal squares stand on equal straight lines: CF equals FD, so that: the greater straight line has the greater square: the square on AE is greater than the square on CF",
+     "reason": "equal squares stand on equal straight lines: AE equals EB, so that: the greater straight line has the greater square: the square on AE is greater than the square on CF",
      "aux": {
       "for": "lem.sq_greater",
       "at": "s42"
@@ -195,30 +184,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.seg_sum",
-     "inputs": [
-      "given:A",
-      "given:E",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AE",
-       "s:BE"
-      ]
-     ],
-     "reason": "E is on AB: AB is AE and EB together"
-    },
-    {
-     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "given:h2"
+      "given:h2",
+      "step:s1"
      ],
      "result": [
       "=",
@@ -233,50 +202,11 @@
      "reason": "EB equals AE: so AB is twice AE"
     },
     {
-     "id": "s4",
-     "rule": "fig.seg_sum",
-     "inputs": [
-      "given:C",
-      "given:F",
-      "given:D"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CD"
-      ],
-      [
-       "s:CF",
-       "s:DF"
-      ]
-     ],
-     "reason": "F is on CD: CD is CF and FD together"
-    },
-    {
-     "id": "s5",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s4",
-      "step:s1"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CD"
-      ],
-      [
-       "s:CF",
-       "s:CF"
-      ]
-     ],
-     "reason": "FD equals CF: so CD is twice CF"
-    },
-    {
-     "id": "s6",
+     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
       "given:h3",
-      "step:s3"
+      "step:s2"
      ],
      "result": [
       ">",
@@ -291,11 +221,11 @@
      "reason": "AB is greater than CD: so twice AE is greater than CD"
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "step:s3",
+      "given:h4"
      ],
      "result": [
       ">",
@@ -311,10 +241,10 @@
      "reason": "and CD is twice CF"
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "ax.halves_unequal",
      "inputs": [
-      "step:s7"
+      "step:s4"
      ],
      "result": [
       ">",
@@ -328,10 +258,10 @@
      "reason": "the halves of unequals are unequal in the same order: AE is greater than CF"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "lem.sq_greater",
      "inputs": [
-      "step:s8"
+      "step:s5"
      ],
      "result": [
       ">",

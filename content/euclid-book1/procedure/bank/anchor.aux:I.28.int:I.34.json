@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "I.28.int",
  "written_anchor": "aux:I.28.int:I.34",
- "taken_from": "rectangle_point_squares_oblong",
+ "taken_from": "isosceles_perpendiculars_sum",
  "params": {},
  "givens": {
   "h1": [
@@ -14,142 +14,145 @@
     "R"
    ],
    [
-    "a:ADC",
-    "a:BAD"
+    "a:AGF",
+    "a:DFG"
    ]
   ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.35394141,
+    0.466180305
+   ],
+   "on": [
+    {
+     "seg": "DK"
+    },
+    {
+     "seg": "AG"
+    }
+   ]
+  },
   "A": {
    "pt": "A",
    "at": [
-    0.247,
-    0.288
+    0.233159597,
+    0.381607969
    ]
   },
-  "B": {
-   "pt": "B",
+  "F": {
+   "pt": "F",
    "at": [
-    0.797,
-    0.288
+    0.694983827,
+    0.578943419
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.247,
-    0.688
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.797,
-    0.688
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.412,
-    0.288
-   ],
-   "on": [
-    {
-     "ray": [
-      "K",
-      "P"
-     ]
-    },
-    {
-     "seg": "AB"
-    }
+    0.413159597,
+    0.381607969
    ]
   },
   "G": {
    "pt": "G",
    "at": [
-    0.412,
-    0.688
+    0.635765639984,
+    0.663515755241
    ],
-   "on": [
-    {
-     "seg": "KP"
-    },
-    {
-     "seg": "CD"
-    }
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AGB"
+     ]
+    ]
    ]
   },
   "h2": [
    "par",
-   "AD",
-   "EP"
+   "BC",
+   "DH"
   ],
-  "P": {
-   "pt": "P",
+  "B": {
+   "pt": "B",
    "at": [
-    0.412,
-    0.548
+    0.833159597,
+    0.381607969
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.533159597,
+    0.810052371
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AC"
   },
   "d3": {
-   "seg": "CD"
+   "seg": "BC"
   },
   "d4": {
-   "seg": "AD"
-  },
-  "d5": {
-   "seg": "AP"
-  },
-  "d6": {
-   "seg": "BP"
-  },
-  "d7": {
-   "seg": "CP"
-  },
-  "d8": {
-   "seg": "DP"
+   "seg": "DF"
   },
   "K": {
    "pt": "K",
    "at": [
-    0.412,
-    0.948
+    0.113159597,
+    0.810052371
    ]
   },
-  "d9": {
-   "seg": "KP"
+  "d5": {
+   "seg": "DK"
   },
-  "d10": {
-   "seg": "EK"
+  "d6": {
+   "seg": "AG"
   },
   "l1": [
    "line",
-   "EPK"
+   "ADB"
   ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.292377784,
+    0.466180304
+   ]
+  },
   "l2": [
    "line",
-   "AEB"
+   "AEC"
   ],
   "l3": [
    "line",
-   "PGK"
+   "BFC"
   ],
   "l4": [
    "line",
-   "CGD"
+   "BGC"
   ],
-  "d11": {
-   "seg": "EP"
-  },
   "l5": [
    "line",
-   "KGPE"
+   "DHK"
+  ],
+  "l6": [
+   "line",
+   "AHG"
+  ],
+  "d7": {
+   "seg": "DE"
+  },
+  "l7": [
+   "line",
+   "BFGC"
   ]
  },
  "traces": [
@@ -161,67 +164,67 @@
      "rule": "I.28.int",
      "inputs": [
       "given:h1",
+      "given:H",
       "given:A",
-      "given:B",
+      "given:F",
       "given:D",
-      "given:C",
-      "given:A",
-      "given:D"
+      "given:G",
+      "given:F"
      ],
      "result": [
       "par",
-      "AB",
-      "CD"
+      "AH",
+      "DF"
      ],
-     "reason": "the interior angles BAD and ADC together equal two right angles: AB is parallel to DC, so that: its opposite sides are equal",
+     "reason": "so AG is parallel to FD, so that: the opposite sides of the parallelogram DHGF are equal",
      "aux": {
       "for": "I.34",
-      "at": "s36"
+      "at": "s33"
      }
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:D",
-      "given:E"
+      "given:F",
+      "given:H"
      ],
      "result": {
-      "seg": "DE"
+      "seg": "FH"
      },
-     "reason": "join DE"
+     "reason": "join FH"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:D",
       "given:G"
      ],
      "result": {
-      "seg": "AG"
+      "seg": "DG"
      },
-     "reason": "join AG"
+     "reason": "join DG"
     },
     {
      "id": "s4",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "given:A",
-      "given:E",
-      "given:G",
       "given:D",
-      "step:s1",
+      "given:H",
+      "given:G",
+      "given:F",
       "given:h2",
+      "step:s1",
       "given:B",
       "given:C",
-      "given:P"
+      "given:A"
      ],
      "result": [
       "pg",
-      "ADGE"
+      "DFGH"
      ],
-     "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
+     "reason": "DHGF has its opposite sides parallel, so it is a parallelogram"
     },
     {
      "id": "s5",
@@ -233,59 +236,59 @@
       [
        "=",
        [
-        "s:AD"
+        "s:DF"
        ],
        [
-        "s:EG"
+        "s:GH"
        ]
       ],
       [
        "=",
        [
-        "s:AE"
+        "s:DH"
        ],
        [
-        "s:DG"
+        "s:FG"
        ]
       ],
       [
        "=",
        [
-        "a:DAE"
+        "a:FDH"
        ],
        [
-        "a:DGE"
+        "a:FGH"
        ]
       ],
       [
        "=",
        [
-        "a:ADG"
+        "a:DFG"
        ],
        [
-        "a:AEG"
+        "a:DHG"
        ]
       ],
       [
        "=",
        [
-        "t:ADG"
+        "t:DFG"
        ],
        [
-        "t:AEG"
+        "t:DGH"
        ]
       ],
       [
        "=",
        [
-        "t:ADE"
+        "t:DFH"
        ],
        [
-        "t:DEG"
+        "t:FGH"
        ]
       ]
      ],
-     "reason": "its opposite sides are equal, so that: AE equals DG, so the squares on them are equal"
+     "reason": "the opposite sides of the parallelogram DHGF are equal"
     }
    ]
   }

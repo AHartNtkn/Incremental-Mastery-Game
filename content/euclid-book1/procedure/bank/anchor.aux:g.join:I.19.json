@@ -38,10 +38,10 @@
   "h1": [
    "=",
    [
-    "s:AC"
+    "a:ABC"
    ],
    [
-    "s:BC"
+    "a:BAC"
    ]
   ],
   "d1": {
@@ -103,30 +103,10 @@
     },
     {
      "id": "s3",
-     "rule": "I.5",
-     "inputs": [
-      "given:h1",
-      "given:A",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "CA equals CB, so the angles CAB and CBA are equal, so that: in the triangle ABQ the greater angle BAQ has the greater side QB opposite it: Q is nearer to A than to B"
-    },
-    {
-     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
       "step:s2",
-      "step:s3"
+      "given:h1"
      ],
      "result": [
       ">",
@@ -140,7 +120,7 @@
      "reason": "put the angle CBA for its equal BAC: the angle BAQ is greater than CBA"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -160,11 +140,11 @@
      "reason": "Q is on BC produced, so the angle CBA is the angle QBA"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s4",
-      "step:s5"
+      "step:s3",
+      "step:s4"
      ],
      "result": [
       ">",
@@ -178,10 +158,10 @@
      "reason": "so the angle BAQ is greater than the angle QBA"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "I.19",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "given:A",
       "given:B",
       "given:Q"

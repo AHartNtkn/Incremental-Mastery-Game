@@ -40,13 +40,16 @@
     0.25
    ]
   },
-  "P": {
-   "pt": "P",
-   "at": [
-    0.691511111,
-    0.660696902
+  "h2": [
+   "=",
+   [
+    "a:ACD"
+   ],
+   [
+    "a:ACQ",
+    "a:DCQ"
    ]
-  },
+  ],
   "Q": {
    "pt": "Q",
    "at": [
@@ -54,13 +57,30 @@
     0.410696902
    ]
   },
-  "h2": [
+  "h3": [
    "=",
    [
     "a:BAP"
    ],
    [
     "a:DCQ"
+   ]
+  ],
+  "P": {
+   "pt": "P",
+   "at": [
+    0.691511111,
+    0.660696902
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "a:BAC",
+    "a:BAP"
+   ],
+   [
+    "a:CAP"
    ]
   ],
   "d1": {
@@ -114,52 +134,10 @@
     },
     {
      "id": "s2",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:P",
-      "given:A",
-      "given:C",
-      "given:B"
-     ],
-     "result": [
-      "=",
-      [
-       "a:BAC",
-       "a:BAP"
-      ],
-      [
-       "a:CAP"
-      ]
-     ],
-     "reason": "AB lies inside the angle PAC, so that angle is made up of PAB and BAC"
-    },
-    {
-     "id": "s3",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:A",
-      "given:C",
-      "given:D",
-      "given:Q"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ACD"
-      ],
-      [
-       "a:ACQ",
-       "a:DCQ"
-      ]
-     ],
-     "reason": "CQ lies inside the angle ACD, so that angle is made up of ACQ and QCD"
-    },
-    {
-     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
       "step:s1",
-      "step:s3"
+      "given:h2"
      ],
      "result": [
       "=",
@@ -176,11 +154,11 @@
      "reason": "write the angle ACD as its two parts"
     },
     {
-     "id": "s5",
+     "id": "s3",
      "rule": "ax.subst",
      "inputs": [
-      "step:s4",
-      "given:h2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -197,11 +175,11 @@
      "reason": "put the angle BAP for its equal DCQ"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s5",
-      "step:s2"
+      "step:s3",
+      "given:h4"
      ],
      "result": [
       "=",
@@ -217,10 +195,10 @@
      "reason": "PAB and BAC together make the angle PAC"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "I.28.int",
      "inputs": [
-      "step:s6",
+      "step:s4",
       "given:A",
       "given:P",
       "given:C",
