@@ -61,7 +61,7 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     expect(mem.u.s).toBeCloseTo(sSuccess(10, 0.9, "hard"));
   });
   it("starts a passed lesson's new unit at Again when taught, at its first grade when the teaching was skipped (note 146)", () => {
-    const node = { id: "n", unit: "b", components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
+    const node = { id: "n", unit: "b", prereqs: [], components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
     let g = newGame("x", [node, { ...node, id: "m" }]);
     const d = latticeDay(nowMs(g));
     g = { ...g, mem: { a: { s: 10, last: d - 10, mastered: true } } };

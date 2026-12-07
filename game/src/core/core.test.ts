@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
+import { collect, economy, harvestRate, openBeforeHarvest, ripe, ripen, skillEconomy, skillPrice, TUNING } from "./economy";
 import { MAX_INTERVAL, nextInterval, recall, S0, sLapse, STABILITY_MIN, TARGET, W } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
-import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, unstarted, nowMs, pendingReviews, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perDayOf, unstarted, nowMs, pendingReviews, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -17,19 +17,25 @@ describe("memory", () => {
   });
 });
 
-describe("inspiration coming in", () => {
-  it("ripens over the window and never beyond what was funded", () => {
-    const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5);
-    expect(p.ripe).toBeCloseTo(50);
-    const q = ripen(p, 0.5, 30);
-    expect(q.ripe).toBeCloseTo(100);
-    expect(collect(q).store).toBeCloseTo(100);
-    expect(q.fields).toHaveLength(0);
+describe("harvests (design.md A3)", () => {
+  it("fill over one day at the building's rate, then wait to be collected", () => {
+    const p = ripen({ store: 0, harvests: {} }, { a: 10 }, 0.5);
+    expect(p.harvests.a.amount).toBeCloseTo(5);
+    expect(ripe(p)).toBe(0);
+    const q = ripen(p, { a: 10 }, 30);
+    // a building holds at most one harvest: a month away still brings one day's worth
+    expect(q.harvests.a.amount).toBeCloseTo(10 * TUNING.ripenDays);
+    expect(ripe(q)).toBeCloseTo(10);
+    const c = collect(q);
+    expect(c.store).toBeCloseTo(10);
+    expect(c.harvests.a).toEqual({ amount: 0, filled: 0 });
   });
-  it("has no capacity: a large harvest all comes in over the window", () => {
-    const p = ripen({ store: 500, ripe: 0, fields: [{ total: 1000, left: 1000, start: 0 }] }, 0, 30);
-    expect(p.ripe).toBeCloseTo(1000);
-    expect(p.fields).toHaveLength(0);
+  it("collect one building, or every full one", () => {
+    const p = ripen(ripen({ store: 0, harvests: {} }, { a: 1 }, 0.5), { a: 1, b: 2 }, 0.5);
+    expect(ripe(p)).toBeCloseTo(1);
+    expect(collect(p, "b")).toEqual(p);
+    expect(collect(p, "a").store).toBeCloseTo(1);
+    expect(collect(p, "a").harvests.b.amount).toBeCloseTo(1);
   });
 });
 
@@ -88,16 +94,24 @@ describe("a few days of play", () => {
         g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, nodes).g;
         built++;
       }
+      const before = g.purse.store + ripe(g.purse);
       g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+      // every built building brought at most one day's harvest at its rate
+      expect(g.purse.store + ripe(g.purse) - before).toBeLessThanOrEqual(perDayOf(g, nodes) * TUNING.ripenDays * (1 + 1e-12));
       g = { ...g, purse: collect(g.purse) };
-      // the capped harvest: what the town holds and has coming never exceeds the start plus what study and building funded
-      const funded = g.events.reduce((a, e) => a + (e.earned ?? 0), 0);
-      expect(g.purse.store + g.purse.ripe + unripe(g.purse)).toBeLessThanOrEqual(start + funded + 1e-6);
     }
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);
-    expect(rateOf(built, g.mem)).toBeGreaterThan(rateOf(0, {}));
-    expect(reward(g.mem)).toBeGreaterThan(reward({}));
+    expect(g.purse.store).toBeGreaterThan(0);
+  });
+  it("pays a harvest without a review: a building whose review is overdue still fills", () => {
+    let g: GameState = advance(newGame("stub", nodes), nodes, model);
+    const n = nodes.find((x) => x.prereqs.length === 0)!;
+    g = finishLesson(buy(g, n), n, { pass: true, units: { [n.unit]: true } }, nodes).g;
+    g = advance({ ...g, offsetMs: g.offsetMs + 10 * DAY_MS }, nodes, model);
+    expect(pendingReviews(g)).toContain(n.id);
+    // its first harvest: one building at a taught lesson's interval earns 1 ("The scale")
+    expect(ripe(g.purse)).toBeCloseTo(1, 9);
   }, 30000);
 });
 
@@ -160,13 +174,13 @@ describe("after a failed lesson, a blamed prerequisite (note 153 item 6)", () =>
   });
 });
 
-describe("skill economy (decision 2026-12-02)", () => {
+describe("skill economy (theory/160)", () => {
   it("keeps a paid skill paid when its lesson is closed unfinished", () => {
     const g0 = newGame("stub", nodes);
     const n = nodes.find((x) => x.prereqs.length === 0)!;
     const g1 = buy(g0, n);
     expect(g1.sites[n.id]).toBe("laid");
-    expect(g1.purse.store).toBeLessThan(g0.purse.store);
+    expect(g1.purse.store).toBe(g0.purse.store);
     // the lesson was closed: buying again charges nothing
     expect(canAfford(g1, n)).toBe(true);
     expect(buy(g1, n).purse.store).toBe(g1.purse.store);
@@ -177,20 +191,26 @@ describe("skill economy (decision 2026-12-02)", () => {
     const g2 = finishLesson(g1, n, { pass: false, units: { [n.unit]: false } }, nodes).g;
     expect(unstarted(g2)).toBeUndefined();
   });
-  it("meets its three rules on the stub course", () => {
+  it("charges nothing for the first skill", () => {
+    expect(skillPrice(0)).toBe(0);
+  });
+  it("meets theory/160 on the stub course", () => {
     const e = skillEconomy(nodes);
-    const m = Math.log1p(S0), L = Math.min(...nodes.map((n) => n.lessonMin));
-    const mM = Math.log1p(S_MASTERED), V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S_MASTERED, 1);
-    // the first lesson (after one purchase, at the first stability) earns 1
-    expect(e.s * e.q * m * L).toBeCloseTo(1, 12);
-    // the day after everything is mastered (every unit just mastered, at S_MASTERED, reviewed once per interval)
-    // harvests a billion
-    expect(e.s * e.q ** nodes.length * mM * V / 1e9).toBeCloseTo(1, 9);
-    // option B: the shortest lesson's credit buys exactly q next prices' worth (a = q)
-    expect((e.s * m * L) / e.P1).toBeCloseTo(e.q, 12);
-    // the fund buys six skills back to back, and not a seventh
-    const cost = (k: number) => Array.from({ length: k }, (_, i) => e.P1 * e.q ** i).reduce((a, b) => a + b, 0);
-    expect(e.fund / cost(6)).toBeGreaterThan(1 - 1e-12);
-    expect(e.fund).toBeLessThan(cost(7));
+    const N = nodes.length, m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
+    // the first lesson earns 1, and a day's harvest with everything just mastered is a billion
+    expect(e.s * e.q * m0).toBeCloseTo(1, 12);
+    expect((e.s * e.q ** N * N * mM) / 1e9).toBeCloseTo(1, 9);
+    expect(harvestRate(1, S0)).toBeCloseTo(1, 12);
+    // the worst player who keeps up affords the next skill from a day's harvest at every stage the fund does not
+    // cover, exactly at both ends
+    expect(e.R).toBe(Math.min(openBeforeHarvest(nodes), N - 1));
+    const rho = (n: number) => (e.s * e.q ** n * n * m0) / (e.P1 * e.r ** n);
+    for (let n = e.R; n < N; n++) expect(rho(n)).toBeGreaterThan(1 - 1e-9);
+    expect(rho(e.R)).toBeCloseTo(1, 9);
+    expect(rho(N - 1)).toBeCloseTo(1, 9);
+    // the fund buys every skill open before the first harvest
+    let cost = 0;
+    for (let n = 1; n < e.R; n++) cost += e.P1 * e.r ** n;
+    expect(e.fund).toBeCloseTo(cost, 9);
   });
 });

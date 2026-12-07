@@ -1940,6 +1940,8 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 **Supersedes.** The flat price (one mean lesson's minutes × the rate, posted at the day's start), the town-wide rate scale with its town-hall 1, the starting store of 48/25 buildings and the freed share of 2/25 (decision 2026-11-24 "Finishing a construction frees resources for the next", as to its size and existence).
 
+**Superseded 2026-12-07** by [theory/160](theory/160-daily-harvests-and-skill-prices.md): inspiration now comes from each building every day (design.md A3, accepted 12-07), so the per-minute rate, option B and the six-skill fund no longer apply. The first lesson earning 1 and the billion end point stay, as design.md's "The scale".
+
 ## 2026-12-02: Buying a skill starts its first lesson
 
 - Who: the project lead, 02:42 ("I think it makes sense that buying immediately starts the initial lesson tutorial").

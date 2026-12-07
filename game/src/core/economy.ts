@@ -1,42 +1,54 @@
-// The outer-loop economy (decisions.md 2026-11-24 entries; decision 2026-12-02 "Skill prices grow by one
-// multiplier, scaled from the first lesson to the end harvest"; design.md Part D item 2):
-// - Study funds inspiration: each credited task (passed lesson, any review) adds its standard minutes × the
-//   rate to the fields, and they come in over one town-wide window (~1 day).
-// - After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over the
-//   learned units of ln(1 + S) (what the player knows sets how fast it earns; failed reviews lower it).
-// - q, s, P₁ and the starting fund are computed from the course by skillEconomy. No share of a price is
-//   freed on a first attempt.
-// - Waiting never brings in more inspiration than the study that funded it, and the store has no capacity.
+// The inspiration economy (design.md A3, A4 and the economy philosophy; derived in docs/theory/160):
+// - Every built building fills its own harvest bar over one day at its rate, s·q^b·ln(1 + I), b the buildings
+//   built and I its skill's review interval in days (FSRS-6's scheduled interval). A full bar waits to be
+//   collected, and the next harvest starts filling when it is, so a building holds at most one harvest.
+// - The skill bought after n purchases costs P₁·r^n; the first is free.
+// - s and q come from "The scale" (the first lesson earns 1, the end point a day's harvest with everything
+//   just mastered); r and P₁ from A4 (the worst player who keeps up affords the next skill from each day's
+//   harvest, as tightly as possible); the starting fund from "The start" (every skill open before the first
+//   harvest). Nothing here is typed: skillEconomy computes it from the course when it loads.
 
 import type { Memory } from "./memory";
-import { END_HARVEST, FIRST_LESSON_EARNS, RAMP_SKILLS, S0, S_MASTERED, TUNING } from "./constants.generated";
+import { nextInterval } from "./memory";
+import { END_HARVEST, FIRST_LESSON_EARNS, S0, S_MASTERED, TUNING } from "./constants.generated";
 
 export { TUNING };
 
-/** The skill economy of one course: the multiplier q, the rate scale s, the first price P₁ and the starting fund. */
-export type SkillEconomy = { q: number; s: number; P1: number; fund: number };
+/** The skill economy of one course (theory/160): the rate scale s and income factor q, the price factor r and
+ *  first price P₁, the starting fund, and R, the skills open before the first harvest. */
+export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number };
 
-/** The decision's rules on the course: N skills, the shortest lesson L₋, the review minutes r_i.
- *  m is the reward ln(1 + S) at the stability a passed lesson gives, m_M at the stability of a skill just mastered. */
-export function skillEconomy(nodes: { lessonMin: number; reviewMin: number }[]): SkillEconomy {
+/** The skills open before any harvest has come in, the free first among them (theory/160 §5): from nothing
+ *  learned, every skill with no prerequisites whose problems' own prerequisites are met by skills learned so far. */
+export function openBeforeHarvest(nodes: { id: string; prereqs: string[]; opens?: string[][] }[]): number {
+  const learned = new Set<string>();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const n of nodes) {
+      if (learned.has(n.id) || n.prereqs.length) continue;
+      if (!n.opens?.length || n.opens.some((set) => set.every((p) => learned.has(p)))) { learned.add(n.id); grew = true; }
+    }
+  }
+  return learned.size;
+}
+
+/** theory/160 §§3–5 on the course. */
+export function skillEconomy(nodes: { id: string; prereqs: string[]; opens?: string[][] }[]): SkillEconomy {
   const N = nodes.length;
   if (N < 1 + 1) throw new Error("a skill economy needs at least two skills");
-  const m = Math.log1p(S0);
-  const L = Math.min(...nodes.map((n) => n.lessonMin));
-  // The day after everything is mastered: every skill just mastered and nothing more, so every unit at
-  // S_MASTERED (its taught lesson, then its first review rated Good; design.md "Philosophy: mastery learning",
-  // approved 12-07 00:30) and each reviewed once per interval, which is its stability but at least a day, since
-  // reviews are planned by the day. The 10-year cap is not mastery (the project lead 12-06 23:30).
-  const mM = Math.log1p(S_MASTERED);
-  const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S_MASTERED, 1);
-  // s·q·m·L₋ = FIRST_LESSON_EARNS and s·q^N·m_M·V = END_HARVEST.
-  const q = Math.pow((END_HARVEST * L * m) / (FIRST_LESSON_EARNS * mM * V), 1 / (N - 1));
-  const s = FIRST_LESSON_EARNS / (q * m * L);
-  // Option B: one lesson per ripening window always funded, a = s·m·L₋/P₁ = q (121 answer eq. 8, J = 1, f = 0).
-  const P1 = (s * m * L) / q;
-  // The fund buys the first RAMP_SKILLS skills back to back, and never less than eq. 9's least fund (q + 1)·P₁.
-  const ramp = (Math.pow(q, RAMP_SKILLS) - 1) / (q - 1);
-  return { q, s, P1, fund: P1 * Math.max(ramp, q + 1) };
+  const m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
+  // The scale: s·q·m₀ = FIRST_LESSON_EARNS and s·q^N·N·m_M = END_HARVEST.
+  const q = Math.pow((END_HARVEST * m0) / (FIRST_LESSON_EARNS * N * mM), 1 / (N - 1));
+  const s = FIRST_LESSON_EARNS / (q * m0);
+  // A4: ρ_n = s·q^n·n·m₀ / (P₁·r^n) equal to 1 at n = R and n = N − 1, the ends of the stages the fund does not
+  // cover; between them it is at most (n*/R)·e^(aR − 1), n* = 1/a.
+  const R = Math.max(1, Math.min(openBeforeHarvest(nodes), N - 1));
+  const r = R < N - 1 ? q * Math.pow((N - 1) / R, 1 / (N - 1 - R)) : q;
+  const P1 = (s * m0 * R * Math.pow(q, R)) / Math.pow(r, R);
+  // The start: the fund buys every other skill open before the first harvest.
+  let fund = 0;
+  for (let n = 1; n < R; n++) fund += P1 * Math.pow(r, n);
+  return { s, q, r, P1, fund, R };
 }
 
 let current: SkillEconomy | undefined;
@@ -51,41 +63,78 @@ export function economy(): SkillEconomy {
 
 /** The skills bought: every site laid out or built. */
 export const bought = (sites: Record<string, unknown>) => Object.keys(sites).length;
+/** The buildings built: every lesson passed. */
+export const builtCount = (sites: Record<string, unknown>) => Object.values(sites).filter((s) => s === "built").length;
 
-/** The next skill's price after n bought. */
-export const skillPrice = (n: number) => economy().P1 * Math.pow(economy().q, n);
+/** The next skill's price after n bought; the first is free ("The start"). */
+export const skillPrice = (n: number) => (n === 0 ? 0 : economy().P1 * Math.pow(economy().r, n));
 
-/** h: the mean over learned units of ln(1 + S); ln(1 + S₀) before any is learned. */
-export function reward(mem: Memory): number {
-  const s = Object.values(mem);
-  return s.length ? s.reduce((a, u) => a + Math.log1p(u.s), 0) / s.length : Math.log1p(S0);
+/** A building's inspiration per day with `b` buildings built, its skill's unit at stability `stab`. */
+export const harvestRate = (b: number, stab: number) => economy().s * Math.pow(economy().q, b) * Math.log1p(nextInterval(stab));
+
+/** Each built building's rate per day, by node id. */
+export function rates(nodes: { id: string; unit: string }[], sites: Record<string, unknown>, mem: Memory): Record<string, number> {
+  const b = builtCount(sites), out: Record<string, number> = {};
+  for (const n of nodes) if (sites[n.id] === "built" && mem[n.unit]) out[n.id] = harvestRate(b, mem[n.unit].s);
+  return out;
 }
 
-/** Inspiration per credited minute after n skills bought, on memory `mem`. */
-export const rateOf = (n: number, mem: Memory) => economy().s * Math.pow(economy().q, n) * reward(mem);
+/** The town's inspiration per day: every building's rate. */
+export const dailyRate = (r: Record<string, number>) => Object.values(r).reduce((a, x) => a + x, 0);
 
-export type Batch = { total: number; left: number; start: number };
-/** store: inspiration to spend. ripe: inspiration come in, waiting to be collected. fields: inspiration still coming in. */
-export type Purse = { store: number; ripe: number; fields: Batch[] };
+/** One building's harvest: what it holds, and how much of its day it has filled (0 to ripenDays). */
+export type Harvest = { amount: number; filled: number };
+/** store: inspiration to spend. harvests: each built building's harvest, by node id. */
+export type Purse = { store: number; harvests: Record<string, Harvest> };
 
+export const isRipe = (h: Harvest) => h.filled >= TUNING.ripenDays;
 
-/** Ripen the fields from t0 to t1 (days) into the ripe pile: each field comes in at total / ripenDays until
- *  it is used up. Exact. */
-export function ripen(p: Purse, t0: number, t1: number): Purse {
-  let ripe = p.ripe;
-  const fields = p.fields.map((b) => {
-    const from = Math.max(t0, b.start);
-    const got = t1 > from ? Math.min(b.left, (b.total / TUNING.ripenDays) * (t1 - from)) : 0;
-    ripe += got;
-    return { ...b, left: b.left - got };
-  });
-  return { store: p.store, ripe, fields: fields.filter((b) => b.left > 1e-9) };
+/** Fill every building's harvest for `dt` days at its rate: a building fills until its day is full and then
+ *  waits. A building not yet in the purse starts empty. Exact while the rates hold. */
+export function ripen(p: Purse, r: Record<string, number>, dt: number): Purse {
+  const harvests: Record<string, Harvest> = { ...p.harvests };
+  for (const [id, rate] of Object.entries(r)) {
+    const h = harvests[id] ?? { amount: 0, filled: 0 };
+    const add = Math.max(0, Math.min(dt, TUNING.ripenDays - h.filled));
+    harvests[id] = { amount: h.amount + rate * add, filled: h.filled + add };
+  }
+  return { ...p, harvests };
 }
 
-/** Collect the inspiration that has come in. */
-export const collect = (p: Purse): Purse => ({ ...p, store: p.store + p.ripe, ripe: 0 });
+/** Inspiration in full bars, waiting to be collected. */
+export const ripe = (p: Purse) => Object.values(p.harvests).reduce((a, h) => a + (isRipe(h) ? h.amount : 0), 0);
 
-/** Inspiration coming in per day right now. */
-export const ripeningPerDay = (p: Purse) => p.fields.reduce((a, b) => a + b.total / TUNING.ripenDays, 0);
+/** Collect every full bar (or only building `id`'s): its harvest goes to the store and its next one starts. */
+export function collect(p: Purse, id?: string): Purse {
+  let store = p.store;
+  const harvests: Record<string, Harvest> = { ...p.harvests };
+  for (const [k, h] of Object.entries(p.harvests)) {
+    if ((id !== undefined && k !== id) || !isRipe(h)) continue;
+    store += h.amount;
+    harvests[k] = { amount: 0, filled: 0 };
+  }
+  return { store, harvests };
+}
 
-export const unripe = (p: Purse) => p.fields.reduce((a, b) => a + b.left, 0);
+/** Days until the full bars, collected as they fill, cover `need` more than the store holds: 0 when they already
+ *  do, Infinity when every bar together won't. At today's rates. */
+export function daysUntil(p: Purse, r: Record<string, number>, need: number): number {
+  let have = ripe(p);
+  if (have >= need) return 0;
+  const coming = Object.entries(r).map(([id, rate]) => {
+    const h = p.harvests[id] ?? { amount: 0, filled: 0 };
+    return isRipe(h) ? undefined : { at: TUNING.ripenDays - h.filled, amount: h.amount + rate * (TUNING.ripenDays - h.filled) };
+  }).filter((x): x is { at: number; amount: number } => !!x).sort((a, b) => a.at - b.at);
+  for (const c of coming) {
+    have += c.amount;
+    if (have >= need) return c.at;
+  }
+  return Infinity;
+}
+
+/** The next bar to fill: days until it does (Infinity if none is filling). */
+export const nextRipe = (p: Purse, r: Record<string, number>) =>
+  Object.keys(r).reduce((a, id) => {
+    const h = p.harvests[id];
+    return h && isRipe(h) ? a : Math.min(a, TUNING.ripenDays - (h?.filled ?? 0));
+  }, Infinity);

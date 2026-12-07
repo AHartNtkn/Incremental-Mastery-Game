@@ -13,7 +13,7 @@
 import type { Flourish, Node, Sprite } from "../content/schema";
 import type { Town as TownLayout } from "../content/town";
 
-export type Bubble = { kind: "build" | "research" | "more"; label: string; dim?: boolean };
+export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string; dim?: boolean };
 
 export type PlotView = {
   node: Node;
@@ -23,6 +23,9 @@ export type PlotView = {
   fill: number;
   /** Under the bar: the icon of what comes when it fills, and the countdown. */
   barLabel?: string;
+  /** Harvest bar, 0..1, separate from the research bar (design.md A3), and its countdown. */
+  harvestFill?: number;
+  harvestLabel?: string;
   /** Size step from how far its research has gone. */
   growth: number;
   /** Its coin levels' flourishes, in order (note 85; README choice 14). */
@@ -108,6 +111,10 @@ export function Town(props: {
             ))}
             {p.state === "built" && p.buyable && !p.bubble && <text x={24} y={-14 - 3 * p.growth} textAnchor="middle" className="buyable">🪙</text>}
             {p.state === "built" && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}
+            {p.state === "built" && p.harvestFill !== undefined && (
+              <g transform="translate(-18,50)" className="bar"><rect width={36} height={4} rx={2} className="bar-bg" /><rect width={36 * p.harvestFill} height={4} rx={2} className="bar-harvest" /></g>
+            )}
+            {p.state === "built" && p.harvestLabel && <text y={66} textAnchor="middle" className="count">{p.harvestLabel}</text>}
             {p.bubble && <g transform={p.state === "built" ? `translate(0,${-26 - 3 * p.growth})` : undefined}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
           </g>
         );

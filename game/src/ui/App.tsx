@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize, resolveItem } from "../content/schema";
 import { Model } from "../core/planner";
-import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
+import { collect, daysUntil, isRipe, nextRipe, rates, ripe as ripeOf, setSkillEconomy, skillEconomy, TUNING } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, nowDays, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, buildReward, nowDays, perDayOf, settle, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -16,7 +16,7 @@ import { canBuy, canBuyMonument, coinsShown, setCoinSchedule, setPuzzles, type C
 import { gap } from "../core/puzzles";
 import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
 import { coinSchedule } from "../core/coin-schedule";
-import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
+import { countdown, dayBar, researchBar } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
 
@@ -34,7 +34,7 @@ function load(pkg: ContentPackage): GameState {
 }
 
 // One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
-const ICON = { research: "🔬", build: "🔨", day: "☀", incoming: "⏳" } as const;
+const ICON = { research: "🔬", build: "🔨", day: "☀", harvest: "🌾" } as const;
 
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
@@ -84,10 +84,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const h = setTimeout(() => setGain(null), 1800);
     return () => clearTimeout(h);
   }, [gain]);
-  // Task rewards inspire the town: they come in over the day.
-  const flash = (earned: number) => {
-    const parts = [earned >= 0.5 ? `${ICON.incoming} +${inspiration(earned)} over the day` : ""].filter(Boolean);
-    if (parts.length) setGain({ text: parts.join("  "), k: Date.now() });
+  // A task pays by raising what the buildings make each day.
+  const flash = (perDay: number) => {
+    if (perDay >= 0.5) setGain({ text: `${ICON.harvest} +${inspiration(perDay)} a day`, k: Date.now() });
   };
 
   const price = priceNow(g);
@@ -95,9 +94,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const choices = lessonChoices(g, nodes, model);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
-  const ripe = g.purse.ripe;
-  const forecast = inflowForecast(g.purse);
-  const perHour = ripeningPerDay(g.purse) / 24;
+  const ripe = ripeOf(g.purse);
+  const rateById = rates(nodes, g.sites, g.mem);
+  const perDay = perDayOf(g, nodes);
+  const nextHarvest = nextRipe(g.purse, rateById);
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
   // day per slice whenever the state the planner reads changes; the last answer stays up meanwhile.
@@ -119,20 +119,26 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let bubble: Bubble | undefined;
-    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.incoming} +${inspiration(reviewReward(g, n, nodes).inspiration)}` };
+    const harvest = g.purse.harvests[n.id];
+    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.harvest} +${inspiration(reviewReward(g, n, nodes).perDay)} a day` };
+    else if (site === "built" && harvest && isRipe(harvest)) bubble = { kind: "harvest", label: `${ICON.harvest} +${inspiration(harvest.amount)}` };
     else if (site !== "built" && choices.includes(n.id)) {
-      // The bubble is the whole offer: what it costs and what it pays. Tapping it builds.
-      // ⏳ marks inspiration that comes in over the day, not into the purse at once (principle 13).
-      const pays = `${ICON.incoming} +${inspiration(buildReward(g, n, nodes).inspiration)}`;
-      bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${inspiration(price)} → ${pays}`, dim: !canAfford(g, n) };
+      // The bubble is the whole offer: what it costs and how much more the town then makes each day. Tapping it builds.
+      const pays = `${ICON.harvest} +${inspiration(buildReward(g, n, nodes).perDay)} a day`;
+      bubble = site === "laid" || price === 0 ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${inspiration(price)} → ${pays}`, dim: !canAfford(g, n) };
     }
     if (!site && !bubble) return [];
     const m = g.mem[n.unit];
-    const next = site === "built" && !bubble ? nextResearch.get(n.id) : undefined;
+    const researching = bubble?.kind === "research";
+    const next = site === "built" && !researching ? nextResearch.get(n.id) : undefined;
     const bar = m && next !== undefined ? researchBar(g, m.last, next) : undefined;
+    // The harvest bar, apart from the research bar: it fills over a day and then waits to be collected.
+    const filled = harvest?.filled ?? 0, harvestLeft = (TUNING.ripenDays - filled) * DAY_MS;
     return [{
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
-      fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
+      fill: researching ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !researching && forecastDone ? `${ICON.research} –` : undefined,
+      harvestFill: site === "built" ? filled / TUNING.ripenDays : undefined,
+      harvestLabel: site === "built" && rateById[n.id] !== undefined ? (harvestLeft > 0 ? `${ICON.harvest} ${countdown(harvestLeft)}` : `${ICON.harvest} ready`) : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
       flourishes: flourishesOf(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
@@ -147,17 +153,23 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's research is chosen.` });
     if (id.startsWith("monument:")) return setMonument(id.slice(9));
     const n = byId.get(id)!;
-    if (g.sites[id] === "built") return setOpen({ id, kind: "research", first: false });
+    if (g.sites[id] === "built") {
+      if (reviews.includes(id)) return setOpen({ id, kind: "research", first: false });
+      const h = g.purse.harvests[id];
+      if (!h || !isRipe(h)) return;
+      setGain({ text: `+${inspiration(h.amount)}`, k: Date.now() });
+      return setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse, id) }; });
+    }
     const paid = unstarted(g);
     if (paid !== undefined && paid !== id)
       return setNote({ title: n.title, text: `First take the lesson you paid for: ${byId.get(paid)!.title}.` });
     if (!canAfford(g, n)) {
-      const wait = untilRipe(g.purse, price - g.purse.store);
+      const wait = daysUntil(g.purse, rateById, price - g.purse.store);
       return setNote({
         title: n.title,
-        text: wait === 0 ? "Collect the inspiration that has come in to pay for it."
-          : Number.isFinite(wait) ? `Enough comes in within ${countdown(wait)}. Then collect it.`
-          : `It needs ${inspiration(price - forecast.end)} more than is coming in. Research and building inspire more.`,
+        text: wait === 0 ? "Collect the harvests that are ready to pay for it."
+          : Number.isFinite(wait) ? `Enough is harvested within ${countdown(wait * DAY_MS)}. Then collect it.`
+          : `It needs ${inspiration(price - g.purse.store - ripe)} more than the next harvests bring. They come in every day, and research makes them bigger.`,
       });
     }
     const first = g.sites[id] !== "laid";
@@ -207,18 +219,15 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         <div className="purse" aria-live="polite">
           {inspiration(g.purse.store)}
           {ripe >= 0.5 && (
-            <button className="collect" onClick={() => { setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => ({ ...x, purse: collect(x.purse) })); }}>
+            <button className="collect" onClick={() => { setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse) }; }); }}>
               {`Collect +${inspiration(ripe)}`}
             </button>
           )}
         </div>
-        <div className="meter" title="Inspiration">
-          <b style={{ width: "100%" }} />
-          <i style={{ width: `${Math.min(100, (100 * (g.purse.store + ripe)) / Math.max(forecast.end, 1))}%` }} />
-        </div>
         <div className="rate">
-          {forecast.left > 0 ? `${ICON.incoming} +${inspiration(Math.max(1, perHour))} an hour, all in (${inspiration(forecast.end)}) in ${countdown(forecast.left)}`
-            : "Nothing coming in. Building and research inspire more."}
+          {built.length === 0 ? "Each skill you learn becomes a building that makes inspiration every day."
+            : Number.isFinite(nextHarvest) ? `${ICON.harvest} +${inspiration(perDay)} a day. Next harvest in ${countdown(nextHarvest * DAY_MS)}`
+            : `${ICON.harvest} +${inspiration(perDay)} a day. Collect your harvests to start the next ones.`}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
@@ -274,11 +283,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
             if (open.kind === "build" && !Array.isArray(out)) {
               const res = finishLesson(g, card, out, nodes);
               setG((x) => finishLesson(x, card, out, nodes).g);
-              flash(res.earned);
+              flash(res.perDay);
             } else {
               const res = finishReview(g, card, out, nodes);
               setG((x) => finishReview(x, card, out, nodes).g);
-              if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
+              if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.perDay);
             }
           }}
           onClose={() => setOpen(null)}
