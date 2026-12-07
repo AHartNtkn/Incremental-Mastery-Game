@@ -48,7 +48,7 @@ no code refuses yet are listed in
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 
-**Made for this skill.** Each problem exercises the skill's one new thing on top of the skills it contains, and needs nothing beyond them. Problems examined to find skills are never posed.
+**Made for this skill.** Each problem has its own set of prerequisite skills: the skill's own, plus any others the problem's writer chose to use. A problem is posed only once the player has learned all of them, and it exercises what the skill adds to that set, nothing more. A skill's problems don't all have to use the same interface. Problems examined to find skills are never posed.
 
 **It must take the skill to pass.** Guessing and random moves must not reach a passing answer. Repeating the worked example's moves must not pass a problem either, unless repeating those moves on new values is exactly what the skill is. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
 

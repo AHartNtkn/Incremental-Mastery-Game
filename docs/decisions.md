@@ -2301,3 +2301,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: blame and credit are stated by what the interface records per skill's piece; a faster player earns more per minute by a factor derived from other constraints; the wall's length is worked out by a well-defined method, not picked; P's "fail on its own" and "held" are spelled out; copying the worked example is stated plainly; a problem repeats only when its answer is unlikely to be remembered, and the duplicate bullet is gone; the interfaces' "Separately" and "its own structure" are fixed. On 24, his ruling: a skill's problems may use different interfaces, and a problem may need prerequisites beyond the skill's own, posed only once those are met; each problem exercises what the skill adds to its own prerequisite set. This is an option for problem writers, not a requirement. The locked sentence for 24 waits on his approval of new wording.
 - Why: plain wording, and his ruling on 24 replaces our 12-03 reading that every problem needs nothing beyond the skill's own prerequisites.
 - Supersedes: those sentences as approved 12-03. Note 129's pool size of 32, read from "while the player could still remember it" over a 64-year window and the 10-year cap, now has to be rederived from "unlikely to remember its answer".
+
+## 2026-12-07: P's locked "Made for this skill" states each problem's own prerequisites
+
+- Who: the project lead approved the wording, 12-07 00:19 UTC ("24 is correct"), after his ruling of 00:16.
+- What: the sentence "Each problem exercises the skill's one new thing on top of the skills it contains, and needs nothing beyond them" is replaced by each problem having its own prerequisite set, posed once all are learned, exercising what the skill adds to it; a skill's problems need not share one interface.
+- Supersedes: that sentence as approved 12-03.

@@ -638,6 +638,10 @@ it*):
 >
 > The rest of batch 4 look fine.
 
+**2026-12-07 00:19 UTC**, same thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVGqKWnyJjchEEbyGQ2hGr3V`). *Answering (ours):* the new wording for item 24 (each problem's own prerequisite set).
+
+> 24 is correct, though I suspect this one paragraph has information that should be elsewhere?
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is
