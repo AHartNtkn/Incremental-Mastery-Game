@@ -123,7 +123,7 @@ only.
 the 60 propositions, taught constructions and lemmas, so |V_aux| = 65 (a
 reading chooses nothing: a production reads the positions it needs off the
 figure, note 147 §4). The traces
-use 49 (2026-12-07). C2 cannot stop the screen yet.
+use 59 (2026-12-07). C2 cannot stop the screen, so it runs part by part (C6, C7).
 
 **C6. How an untraced item's keys are found, and the bound.** A sketch S
 that lists productions bounds the item's where-to-apply keys by
@@ -147,22 +147,13 @@ any other.
 
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
 `screen.py` reports it). Every one of the 6,441 sketched in-D parts is
-screened for where-to-apply keys. The bound clears 6,192 of them, 49 are
-sketched at the grain of their choices in `choices.tsv`, and 200 still hold
-aux:I.37 (22 parts) or aux:c.I42 (178), whose first witnesses failed.
+screened for where-to-apply keys. The bound clears 6,392 of them, and the
+other 49 are sketched at the grain of their choices in `choices.tsv`. No
+part holds a key the traces lack.
 
-- **Keys found.** The witnesses find 8 keys that no trace had, each
-  confirmed by a full trace: aux:I.19, I.20, I.24, I.32.cor1, I.39, I.41,
-  c.I22 and c.I45.
-- **Witnesses that failed.** The sketched witnesses of aux:I.37 and
-  aux:c.I42 had shorter routes without them: I.38 alone gives the equal
-  triangles I.39 takes, and c.I45 takes a figure of four or more corners in
-  one step, so nothing is cut down to a triangle first. c.I42 can still
-  choose where its figure is a triangle and its rectangle is then worked
-  on (a square equal to a given triangle), on a route as short as c.I44's.
-  Sketches often write c.I45 where the figure is a triangle, which c.I45
-  does not take, so the bound reads a sketch's c.I45 as c.I42 too (six
-  such sketches are corrected; the rest are covered by that reading).
+- **Keys found.** The witnesses found 10 keys that no trace had, and each
+  is now in the split, from a full trace: aux:I.19, I.20, I.24, I.32.cor1,
+  I.37, I.39, I.41, c.I22, c.I42 and c.I45.
 - **Choosing rules shown not to be keys.** I.7, I.14, I.21, I.25 and I.35
   are none. Every part whose bound held one of them is sketched, and in each
   the step concludes, sits inside a reductio, or is not on the shortest
@@ -173,10 +164,16 @@ aux:I.37 (22 parts) or aux:c.I42 (178), whose first witnesses failed.
 - **Readings choose nothing**, since a production reads the positions it
   needs off the figure.
 - **First reads corrected.** Nine first reads were wrong, and each is
-  corrected in `choices.tsv` with its reason. In four of them, the
-  proposition's conclusion was not an input of the step it was read as
-  feeding, or it sat inside a reductio. In four, a full trace found a shorter
-  route without the step. In one, no step cites the line I.14 proves.
+  corrected in `choices.tsv` with its reason. In four, the proposition's
+  conclusion was not an input of the step it was read as feeding, or it
+  sat inside a reductio. In four, a full route found a shorter way without
+  the step (among them the first witnesses of aux:I.37, where I.38 alone
+  gives what I.39 takes, and of aux:c.I42, where c.I45 takes the whole
+  figure). In one, no step cites the line I.14 proves.
+- **c.I45 on a triangle.** c.I45 takes four or more corners, and sketches
+  often wrote it where the figure is a triangle, where c.I42 is the card.
+  The bound reads a sketch's c.I45 as c.I42 too; six such sketches are
+  corrected, and the rest are covered by that reading.
 
 The bound reads a sketch's key as every reading of its production (`c.I3`
 for I.3 on a ray or on a line, which takes the greater line as an input).
@@ -185,8 +182,7 @@ that can take what it concludes, read from `productions.DECL`. The common
 notions combine only like magnitudes, so a restatement keeps a statement's
 magnitude, and an inequality stays an inequality outside a reductio.
 
-Left for where-to-apply keys: the 67 parts of C9, and witnesses or
-sketches for the 200 parts that hold aux:I.37 or aux:c.I42.
+Left for where-to-apply keys: the 67 parts of C9.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
@@ -231,12 +227,12 @@ those steps prove it outside at less cost. So a segment, an angle in a
 segment, a sector, a circle about or in a figure, and the line I.14 proves
 have no rival, and their cards no pick.
 
-On Book I (101 traced pick keys) the bound clears 2,872 of the 6,441
-sketched parts. The other 3,569 hold one or more of 8 keys no trace has:
+On Book I (103 traced pick keys) the bound clears 3,721 of the 6,441
+sketched parts. The other 2,720 hold one or more of 7 keys no trace has
+(pick:any:c.I46 is now traced):
 
 | key | parts | rival |
 |---|---|---|
-| pick:any:c.I46 | 1,459 | def.square_from, which needs three side equalities and four right angles of one quadrilateral accessible; 46 of these sketches read a square (def.square), one proves one (def.square_from) |
 | pick:=:a:I.26.asa | 1,426 | the angle cards (I.4, I.5, I.8, I.13, I.15, I.29, I.32, ...) and the common notions |
 | pick:any:ax.absurd | 1,368 | I.7 |
 | pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it) |
@@ -252,4 +248,4 @@ argument that its rival never binds where the card is on a shortest route.
 I.26.asa's angle and I.21's angle are concluded in many solutions where an
 angle rival applies, so witnesses are sought first for those.
 
-Left for picks: the 8 keys above.
+Left for picks: the 7 keys above.
