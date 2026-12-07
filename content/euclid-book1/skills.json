@@ -362,9 +362,9 @@
    "weight": 1.0
   },
   "Da851e6d4a9bd": {
-   "in_scope": false,
+   "in_scope": true,
    "kind": "domain",
-   "weight": 0.0
+   "weight": 1.0
   },
   "Dabd82474518e": {
    "in_scope": true,
@@ -1559,6 +1559,18 @@
    "params": {},
    "requested": null,
    "rule": "c.I44",
+   "weight": 0.0
+  },
+  "anchor.aux:c.I45": {
+   "about": "c.I45 made for c.I3, with the steps between, on given premises (note 147 §4)",
+   "checker": "aux",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "c.I45",
    "weight": 0.0
   },
   "anchor.aux:c.I46": {
@@ -3385,6 +3397,18 @@
    "rule": "c.I44",
    "weight": 0.0
   },
+  "anchor.pick:any:c.I46": {
+   "about": "one application of c.I46 on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "c.I46",
+   "weight": 0.0
+  },
   "anchor.pick:any:c.I9": {
    "about": "one application of c.I9 on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -4010,6 +4034,9 @@
   ],
   "Da7bb8042d47d": [
    "91eae57a872ddd8a87cac97f310c3f73e49087aa78ad64707996e7aaab52810d"
+  ],
+  "Da851e6d4a9bd": [
+   "b57084d004a08c0bfd0ecb5af5fecf7fc6c77ace4d26d9902a249c5089e6730a"
   ],
   "Dabd82474518e": [
    "2ee1587cdad04475c19cc2276ea1a56b9a5162cf512e2f4cb351c4f67c40b9af"
@@ -4948,6 +4975,7 @@
   "aux:c.I10": {
    "aux": {
     "for": [
+     "I.13",
      "I.20",
      "I.29.alt",
      "I.38",
@@ -5062,6 +5090,7 @@
      "I.13",
      "I.15",
      "I.29.ext",
+     "c.I10",
      "c.I31.line"
     ],
     "skill": "choosing where to apply c.I3 (which points, lines or premises it takes, or where its object is made) so that the step it is made for can be applied after it; each problem poses the step with what it is for and the readings between them, the inputs of c.I3 left for the player to choose, and the problems range over the steps listed under for (note 147 §4; note 151 §4)",
@@ -5131,6 +5160,22 @@
      "for": "I.41"
     },
     "rule": "c.I44"
+   }
+  },
+  "aux:c.I45": {
+   "aux": {
+    "for": [
+     "c.I3"
+    ],
+    "skill": "choosing where to apply c.I45 (which points, lines or premises it takes, or where its object is made) so that the step it is made for can be applied after it; each problem poses the step with what it is for and the readings between them, the inputs of c.I45 left for the player to choose, and the problems range over the steps listed under for (note 147 §4; note 151 §4)",
+    "step": "c.I45"
+   },
+   "step": {
+    "aux": {
+     "at": "s9",
+     "for": "c.I3"
+    },
+    "rule": "c.I45"
    }
   },
   "aux:c.I46": {
@@ -5203,6 +5248,7 @@
      "I.24",
      "I.25",
      "I.28.ext",
+     "I.28.int",
      "I.29.alt",
      "I.29.ext",
      "I.29.int",
@@ -7463,8 +7509,12 @@
   },
   "pick:any:ax.subtract": {
    "menu": [
+    "I.13",
+    "I.15",
     "I.32.cor1",
+    "I.32.ext",
     "I.32.sum",
+    "I.34",
     "I.37",
     "I.38",
     "I.41",
@@ -7495,6 +7545,7 @@
     "fig.ang_sum",
     "fig.area_split",
     "fig.area_split_tri",
+    "fig.same_angle",
     "fig.seg_sum",
     "lem.sq_of_equal"
    ],
@@ -7891,6 +7942,7 @@
   },
   "pick:any:c.I3": {
    "menu": [
+    "I.34",
     "ax.add",
     "ax.common",
     "ax.doubles",
@@ -7984,6 +8036,20 @@
    },
    "step": {
     "rule": "c.I44"
+   }
+  },
+  "pick:any:c.I46": {
+   "menu": [
+    "c.I46",
+    "def.square_from"
+   ],
+   "outcomes": {
+    "applies": "c.I46, on some binding, concludes the statement of the needed statement's kind that is needed; the player commits c.I46 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
+    "does_not_apply": "c.I46 has a binding concluding a statement of the needed statement's kind, but none concluding the one needed; the player commits that c.I46 is not the card (the production pick.not, its step carrying pick.card = c.I46)"
+   },
+   "step": {
+    "rule": "c.I46"
    }
   },
   "pick:any:c.I9": {

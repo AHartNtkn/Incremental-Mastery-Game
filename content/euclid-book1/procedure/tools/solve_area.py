@@ -55,10 +55,10 @@ def square_is_pg(t, h, nm, R, pars=False):
     s1, s2, s3 = r(d, a, b), r(a, b, c), r(b, c, d)
     s4 = t.step("ax.add", [s1, s2], f"the angles {d}{a}{b} and {a}{b}{c} together make two right angles",
                 result=eq(["R", "R"], [ang(a, b, c), ang(b, a, d)]))
-    p1 = t.step("I.28.int", [s4, R[a], R[d], R[b], R[c], R[a], R[b]],
+    p1 = t.step("I.28", [s4, R[a], R[d], R[b], R[c], R[a], R[b]],
                 f"{a}{b} falls on {a}{d} and {b}{c} making the interior angles on one side two right angles: {a}{d} is parallel to {b}{c}")
     s6 = t.step("ax.add", [s2, s3], f"the angles {a}{b}{c} and {b}{c}{d} together make two right angles", side=["R", "R"])
-    p2 = t.step("I.28.int", [s6, R[b], R[a], R[c], R[d], R[b], R[c]],
+    p2 = t.step("I.28", [s6, R[b], R[a], R[c], R[d], R[b], R[c]],
                 f"{b}{c} falls on {b}{a} and {c}{d} making the interior angles on one side two right angles: {a}{b} is parallel to {d}{c}")
     pg = t.step("def.parallelogram_from", [R[a], R[b], R[c], R[d], p2, p1],
                 f"both pairs of opposite sides of {nm} are parallel, so it is a parallelogram")
@@ -539,7 +539,7 @@ def twice_as_far(params):
     rN = t.step("ax.trans", [t.step("ax.trans", [d1, d2], "so the angle QNS is the angle ANP"), pick(N, eq([ang("P", "N", "A")], ["R"]))],
                 "which is a right angle")
     e = t.step("ax.trans", [rS, rN], "the exterior angle ASR and the interior opposite angle SNQ are both right, so they are equal")
-    pRS = t.step("I.28.ext", [e, S, Rr, N, Q, S, N, A],
+    pRS = t.step("I.28", [e, S, Rr, N, Q, S, N, A],
                  "AN falls on SR and NQ making the exterior angle ASR equal to the interior opposite angle SNQ: SR is parallel to NQ")
     pg = t.step("def.parallelogram_from", [Rr, S, N, Q, pRQ, pRS], "RQ is parallel to SN and RS to QN: RSNQ is a parallelogram")
     o = t.step("I.34", [pg], "the opposite sides of the parallelogram RSNQ are equal")

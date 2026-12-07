@@ -1,0 +1,181 @@
+{
+ "id": "anchor.pick:any:c.I46",
+ "family": "anchor.pick:any:c.I46",
+ "item": null,
+ "anchor_of": "c.I46",
+ "written_anchor": "pick:any:c.I46",
+ "taken_from": "square_equal_to_figure",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.7,
+    0.3
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.7,
+    0.571569512
+   ],
+   "on": [
+    {
+     "circle": [
+      "G",
+      "F"
+     ]
+    },
+    {
+     "ray": [
+      "X",
+      "B"
+     ]
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.7,
+    0.115625
+   ]
+  },
+  "d1": {
+   "seg": "BX"
+  },
+  "d2": {
+   "seg": "NX"
+  },
+  "l1": [
+   "line",
+   "XBH"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.7,
+    0.484375
+   ],
+   "on": [
+    {
+     "ray": [
+      "X",
+      "B"
+     ]
+    },
+    {
+     "seg": "FL"
+    }
+   ]
+  },
+  "l2": [
+   "line",
+   "XBM"
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.7,
+    0.5921875
+   ],
+   "on": [
+    {
+     "ray": [
+      "X",
+      "B"
+     ]
+    },
+    {
+     "seg": "EL"
+    }
+   ]
+  },
+  "l3": [
+   "line",
+   "XBN"
+  ],
+  "l4": [
+   "line",
+   "NHMBX"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I46",
+     "inputs": [
+      "given:B",
+      "given:H"
+     ],
+     "result": {
+      "points": {
+       "T": [
+        0.428430488,
+        0.571569512
+       ],
+       "U": [
+        0.428430488,
+        0.3
+       ]
+      },
+      "facts": [
+       [
+        "sq",
+        "BHTU"
+       ]
+      ]
+     },
+     "reason": "on BH describe the square BHTU, so that: the figure BHTU is the square on BH",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "c.I46",
+       "def.square_from"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s1#U"
+     ],
+     "result": {
+      "seg": "BU"
+     },
+     "reason": "join BU"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1#T",
+      "step:s1#U"
+     ],
+     "result": {
+      "seg": "TU"
+     },
+     "reason": "join TU"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:H",
+      "step:s1#T"
+     ],
+     "result": {
+      "seg": "HT"
+     },
+     "reason": "join HT"
+    }
+   ]
+  }
+ ]
+}

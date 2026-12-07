@@ -145,10 +145,17 @@ through a point the slice makes is left out, so the figure never gives that poin
 the purpose step's statement, which can name a point the player has yet to make; the problem side poses
 such a point by what it is, never by a letter that is not yet on the figure. Its other atoms are earlier
 ones, so `construct.anchor_order` places it once they are placed. `dag.py` takes a written anchor as
-the gate of its atom (P §7.3 step 4).
+the gate of its atom (P §7.3 step 4): the item its edges are read from, never a problem posed to a
+player (design A5).
 
-**Edges.** The step it is for, and the readings in that minimal slice, come before it; so does the
-step's own rule where it is not base.
+**Edges.** Since the key no longer names what the choice is for (note 151 §4), one skill's uses serve
+different steps, and it comes after only what every use involves (P, locked): the skills common to the
+slices of all its clean occurrences, its own rule among them where that is not base. What the posed
+slice holds beyond them (the step it is for, readings only that use makes) is that problem's own
+prerequisite set, posed once the player has it (design A5), never an edge: `tools/anchors.py` records it
+on the written anchor as `beyond`, and `dag.py` leaves it out of the node's edges and counts it as held
+when it checks the gate is doable. Choosing where to join two points thus has no prerequisite, and its
+lesson opens once the player holds a step one of its problems serves.
 
 **Guessing.** Any pair of points can be joined, and any line produced, so the options are far more than
 twenty. Random play is held well within 0.05 (note 136), and the problem side measures this on each

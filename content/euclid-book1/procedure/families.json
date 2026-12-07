@@ -1537,7 +1537,27 @@
    "angle_A_deg greater than angle_C_deg (the item's datum) and the quadrilateral convex: the angles at A, B, C together less than 360 degrees less the margin, D where the sides from A and C meet",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
   ],
-  "bounds": [],
+  "bounds": [
+   {
+    "param_ratio": [
+     "angle_A_deg",
+     "angle_C_deg"
+    ],
+    "range": [
+     1,
+     null
+    ]
+   },
+   {
+    "differ": [
+     "a:DAB",
+     "a:BCD"
+    ]
+   },
+   {
+    "convex": "ABCD"
+   }
+  ],
   "fixed": {},
   "checker": "family",
   "method": null,
@@ -1968,7 +1988,15 @@
    "named": [
     "ABCD"
    ]
-  }
+  },
+  "bounds": [
+   {
+    "differ": [
+     "A|BD",
+     "OA"
+    ]
+   }
+  ]
  },
  {
   "id": "trapezium_diagonal_triangles",
@@ -6844,7 +6872,14 @@
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
-  "bounds": [],
+  "bounds": [
+   {
+    "within": [
+     "O",
+     "ABC"
+    ]
+   }
+  ],
   "fixed": {},
   "checker": "family",
   "method": null,
@@ -7868,7 +7903,18 @@
    "XY less than the diameter AB (equal to it, the diameter itself is the answer)",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
   ],
-  "bounds": [],
+  "bounds": [
+   {
+    "param_ratio": [
+     "XY",
+     "OA"
+    ],
+    "range": [
+     0,
+     2
+    ]
+   }
+  ],
   "fixed": {},
   "checker": "family",
   "method": null,
@@ -9574,7 +9620,19 @@
   "reading": "twice as far: the perpendicular on AB is the perpendicular on AC taken twice (screen reading conventions, small whole-number ratios read as multiples)",
   "figure": {
    "named": []
-  }
+  },
+  "bounds": [
+   {
+    "param_ratio": [
+     "AC",
+     "AB"
+    ],
+    "range": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "two_triangles_half_parallelogram",

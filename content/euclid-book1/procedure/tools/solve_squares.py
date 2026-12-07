@@ -343,7 +343,7 @@ def _perp_right_par(t, ap, X, foot):
     w = t.step("fig.same_angle", [B, O, E, foot], f"{n_} is on {o_}{b_}, so the angle {n_}{o_}{e_} is the angle {b_}{o_}{e_}")
     w = t.step("ax.trans", [w, ap["rB"]], "which is a right angle")
     e = t.step("ax.trans", [rB, w], f"the exterior angle {b_}{n_}{x_} and the interior opposite angle {n_}{o_}{e_} are both right, so they are equal")
-    p = t.step("I.28.ext", [e, foot, X, O, E, foot, O, B],
+    p = t.step("I.28", [e, foot, X, O, E, foot, O, B],
                f"{a_}{b_} falls on {n_}{x_} and {o_}{e_} making the exterior angle {b_}{n_}{x_} equal to the interior opposite angle {n_}{o_}{e_}: {n_}{x_} is parallel to {o_}{e_}")
     return rA, rB, p
 
@@ -436,7 +436,7 @@ def square_diagonal_less_than_rectangle(params):
     w = t.step("fig.same_angle", [F, G, ap["E"], Ee], "E is on GF, so the angle EGL is the angle FGL")
     w = t.step("ax.trans", [w, ap["rB"]], "which is a right angle")
     e = t.step("ax.trans", [rF, w], "the exterior angle FEH and the interior opposite angle EGL are both right, so they are equal")
-    pEH = t.step("I.28.ext", [e, Ee, H, G, ap["E"], Ee, G, F],
+    pEH = t.step("I.28", [e, Ee, H, G, ap["E"], Ee, G, F],
                  "BF falls on EH and GL making the exterior angle FEH equal to the interior opposite angle EGL: EH is parallel to GL")
     ii9 = _ii9_foot(t, ap, Ee, {"F": "M", "G": "N", "V": "P"}, through=(H, pEH, (D, H)))
     # the rectangle's diagonal

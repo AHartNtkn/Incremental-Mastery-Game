@@ -347,9 +347,17 @@ available, they should dominate the other options" (11-26 18:58).
   the problems whose prerequisites the player has learned, and the
   planner prices each day's groups on the problems posable as the town
   stands. Ours, with the reason: the worked example and the group it is
-  posed in need nothing beyond the skill's own prerequisites, and a
-  posing's size at the lesson is held to the guess bound over those
-  problems alone, since that is all the lesson can pose.
+  posed in are drawn from the problems the player can do when the lesson
+  starts, and a posing's size at the lesson is held to the guess bound
+  over those problems alone, since that is all the lesson can pose. For
+  most skills these are the problems that need nothing beyond the
+  skill's own prerequisites. A choice whose every use serves some other
+  step, a different one from use to use (where to join two points,
+  what to suppose), has no problem without such a step, yet none of
+  those steps is one every use involves, so none is its prerequisite
+  (P, locked: an edge only where doing B always involves doing A); its
+  lesson opens once the player holds a step one of its problems serves
+  ([note 147](theory/147-combination-skills.md) §4, Edges).
   It is an option for whoever writes the problems, not a requirement; no problem examined to find skills is ever posed, and no posed
   problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 16: the
   posings of the densest never-failing schedule within the time a problem

@@ -1,0 +1,223 @@
+{
+ "id": "anchor.aux:c.I45",
+ "family": "anchor.aux:c.I45",
+ "item": null,
+ "anchor_of": "c.I45",
+ "written_anchor": "aux:c.I45",
+ "taken_from": "square_equal_to_figure",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.3
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.7,
+    0.3
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.3,
+    0.7
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BAK"
+     ]
+    ]
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.75,
+    0.5
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.45
+   ]
+  },
+  "o1": {
+   "ray": [
+    "A",
+    "B"
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AK"
+  },
+  "l1": [
+   "line",
+   "ADK"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I45",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:K",
+      "given:A",
+      "given:B",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "points": {
+       "X": [
+        0.7,
+        0.115625
+       ],
+       "Y": [
+        0.3,
+        0.115625
+       ]
+      },
+      "facts": [
+       [
+        "pg",
+        "ABXY"
+       ],
+       [
+        "=",
+        [
+         "q:ABCD"
+        ],
+        [
+         "q:ABXY"
+        ]
+       ],
+       [
+        "=",
+        [
+         "a:ABX"
+        ],
+        [
+         "a:BAK"
+        ]
+       ]
+      ]
+     },
+     "reason": "to the straight line AB apply, in the right angle KAB, the parallelogram ABXY equal to the figure ABCD, so that: from AB produced cut off BF equal to BX",
+     "aux": {
+      "for": "c.I3",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s1#X"
+     ],
+     "result": {
+      "seg": "BX"
+     },
+     "reason": "join BX"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1#X",
+      "step:s1#Y"
+     ],
+     "result": {
+      "seg": "XY"
+     },
+     "reason": "join XY"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1#Y",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AY"
+     },
+     "reason": "join YA"
+    },
+    {
+     "id": "s5",
+     "rule": "c.I3",
+     "inputs": [
+      "given:o1",
+      "given:A",
+      "given:B",
+      "given:B",
+      "step:s1#X"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.884375,
+       0.3
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BF"
+        ],
+        [
+         "s:BX"
+        ]
+       ]
+      ]
+     },
+     "reason": "from AB produced cut off BF equal to BX, so that: bisect AF at G"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s5"
+     ],
+     "result": {
+      "seg": "BF"
+     },
+     "reason": "join BF"
+    }
+   ]
+  }
+ ]
+}

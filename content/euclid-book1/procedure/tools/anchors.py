@@ -518,7 +518,7 @@ def main():
         # fewest other skills: what lies between the choice and what it is for differs from one occurrence to
         # the next, and the skill comes after only what doing it always involves (P, locked: "A comes before
         # B when doing B always involves doing A").
-        built, first, best = None, None, None
+        built, first, best, always = None, None, None, None
         for k, o in cands:
             try:
                 built = build(bank, atom, t, o, k)
@@ -528,13 +528,22 @@ def main():
             if not _findings(built[0]):
                 if not (t.startswith("aux:") or t == "suppose"):
                     break
-                n = len(construct.step_types(built[0]["traces"][0]["steps"], P))
-                if best is None or n < best[0]:
-                    best = (n, built)
+                types = set(construct.step_types(built[0]["traces"][0]["steps"], P))
+                always = types if always is None else always & types
+                if best is None or len(types) < best[0]:
+                    best = (len(types), built)
         else:
             built = best[1] if best else first
         if built is None:
             return None
+        if always is not None and built is (best and best[1]):
+            # The skill comes after only what every use of it involves (P, locked). The slice posed carries the
+            # skills of its own purpose; those no other use shares are this problem's own prerequisites beyond
+            # the skill's (design A5: a problem may need more than its skill, posed once the player has them),
+            # never edges.
+            beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - always)
+            if beyond:
+                built[0]["beyond"] = beyond
         fams.append(built[1])
         return built[0]
 

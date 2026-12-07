@@ -119,7 +119,7 @@ def square_rhombus(params):
     rB = t.step("def.square", [t.g("h1")], "and its angle ABC is a right angle", result=eq([ang("A", "B", "C")], ["R"]))
     s2 = t.step("ax.add", [rA, rB], "the angles DAB and ABC together make two right angles",
                 result=eq(["R", "R"], [ang("A", "B", "C"), ang("B", "A", "D")]))
-    pAD = t.step("I.28.int", [s2, A, D, B, C, A, B],
+    pAD = t.step("I.28", [s2, A, D, B, C, A, B],
                  "AB falls on AD and BC making the interior angles on one side two right angles: AD is parallel to BC")
     # FE meets AD and BC: the parallelogram ABGH between the same parallels
     H = line_meet(t, F, Ee, A, D, "H")

@@ -326,6 +326,14 @@ class Checker:
         files = sorted((self.proc / "bank").glob("*.json")) if (self.proc / "bank").exists() else []
         if not files:
             self.fail("Trace: procedure/bank/ has no problems (P step 2 reads the sampled bank)")
+        stated = self.proc / "domain" / "statements.json"
+        if stated.exists():
+            # a sampled problem the sample stage gave a family is traced before anything is built on the bank:
+            # a bank behind its statements certifies a bag that misses that problem's steps
+            have = {json.loads(f.read_text()).get("id", f.stem) for f in files}
+            for x in json.loads(stated.read_text()):
+                if x.get("family") and x["id"] not in have:
+                    self.fail(f"Trace: sampled problem {x['id']} has a family but no stored worked solution; run the trace stage")
         for f in files:
             q = json.loads(f.read_text())
             qid = q.get("id", f.stem)

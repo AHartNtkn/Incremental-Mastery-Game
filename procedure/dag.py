@@ -21,7 +21,9 @@ The construction, by note 67's clauses:
   C4 a route calls node u when the route of one of u's problems (its gate's or any other of its families'),
      base steps removed, embeds in it;
   C5 u -> v iff u is called on every route of some gate item of v (only then: a step on some routes is
-     not an edge); cycles are refused; the
+     not an edge), except a gate's own prerequisites beyond its skill's (its problem's `beyond`: the skills a
+     choice's posed slice holds that some other use of the choice does not), which are posed, not edges;
+     cycles are refused; the
      published prereqs are the transitive reduction;
   C6 components: the union over gate items of the units on every route;
   C7 at most one new unit on the witness route (a reproduction: C3-C4 make it hold);
@@ -277,7 +279,8 @@ def traced_problems(trace_dir):
     for f in sorted(pathlib.Path(trace_dir).glob("*.json")):
         q = json.loads(f.read_text())
         items[q["id"]] = {"family": q["family"], "methods": [method_of(q, t) for t in q["traces"]],
-                          **({"anchor": q["written_anchor"]} if q.get("written_anchor") else {})}
+                          **({"anchor": q["written_anchor"]} if q.get("written_anchor") else {}),
+                          **({"beyond": q["beyond"]} if q.get("beyond") else {})}
     return {"items": items}
 
 
@@ -494,6 +497,9 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
 
     written_atoms = {aof[it["anchor"]] for it in items.values() if it.get("anchor") in aof}
 
+    def beyond_of(n):
+        return {aof[t] for i in n["items"] for t in items[i].get("beyond", ()) if t in aof}
+
     def attempt(choice):
         """(dag pieces, {family: reason}) for one realization per family."""
         nodes, bad = {}, {}
@@ -557,7 +563,10 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                 per = [{u for u, prs in prov.items() if u != v and any(emb(key, p, i, k) for key, p in prs)}
                        for k in range(len(routes[i]))]
                 ps |= set.intersection(*per)
-            pred[v] = ps
+            # a gate's own prerequisites beyond its skill's (a choice posed with one of the steps it can serve,
+            # which no other use shares) are not edges: the skill comes after only what every use involves
+            # (P, locked; design A5)
+            pred[v] = ps - beyond_of(n)
         # A sampled family whose gate and a step node's written anchor each execute the other's whole contract
         # is that step done on a problem of the domain: the step node is the skill, and the family is not a
         # node (note 147 C5: a node is defined by the problem written for its step; ruling 10)
@@ -588,6 +597,9 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         for v in topo:
             n = nodes[v]
             M = set().union(*[K[u] for u in closure[v]]) if closure[v] else set()
+            # the gate is posed once the player also holds its own extra prerequisites (and what they contain)
+            for b in beyond_of(n):
+                M |= K.get(b, {b}) | set().union(*[K[u] for u in closure.get(b, ())])
             if n["generated"]:
                 new[v] = {n["unit"]}
                 continue

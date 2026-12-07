@@ -823,13 +823,13 @@ def square_about_a_circle(params):
         if a not in par:
             s1 = t.step("ax.add", [rt[(a, c)], rO[c]], f"the angles {c}{a}O and {a}O{b} are right angles: together they make two right angles",
                         result=eq([ang(c, a, "O"), ang(a, "O", b)], ["R", "R"]))
-            par[a] = t.step("I.28.int", [s1, R_[prv[c]], R_[c], R_[opp[b]], R_[b], R_[a], O],
+            par[a] = t.step("I.28", [s1, R_[prv[c]], R_[c], R_[opp[b]], R_[b], R_[a], O],
                             f"O{a} falls on {prv[c]}{c} and {opp[b]}{b} making the interior angles on one side two right angles: {a}{c} is parallel to O{b}")
         p1 = par[a]
         if b not in par:
             s2 = t.step("ax.add", [rt[(b, c)], rO[c]], f"the angles {c}{b}O and {b}O{a} are right angles: together they make two right angles",
                         result=eq([ang(c, b, "O"), ang(b, "O", a)], ["R", "R"]))
-            par[b] = t.step("I.28.int", [s2, R_[nxt[c]], R_[c], R_[opp[a]], R_[a], R_[b], O],
+            par[b] = t.step("I.28", [s2, R_[nxt[c]], R_[c], R_[opp[a]], R_[a], R_[b], O],
                             f"O{b} falls on {nxt[c]}{c} and {opp[a]}{a} making the interior angles on one side two right angles: {b}{c} is parallel to O{a}")
         p2 = par[b]
         vals = [R_[a].value, O.value, R_[b].value, R_[c].value, p1.value, p2.value]

@@ -562,10 +562,11 @@ def stated_bounds(givens, family):
     - {"length": L, "range": [lo, hi]}: a length;
     - {"ratio": [L1, L2], "range": [lo, hi]}: the ratio L1/L2;
     - {"angles": poly, "range": [lo, hi]}: every angle of the figure;
+    - {"within": [P, poly]}: a point within a convex figure;
     - {"convex": poly}, {"simple": poly}, {"round": V, "range": [lo, hi]}:
       a figure with no re-entrant angle, one whose sides do not cross, the
       angles between the lines from V taken in turn;
-    - {"differ": [X, Y]}: two angles the statement makes unequal, by
+    - {"differ": [X, Y]}: two angles, or two lengths, the statement makes unequal, by
       note 61 F4: their difference within the margin is the excluded
       relation, and the box leaves it out.
     A length is two point names ("AB", their distance) or a point and a
@@ -633,6 +634,14 @@ def stated_bounds(givens, family):
             ok = (all(x > 0 for x in t_) or all(x < 0 for x in t_)) and abs(abs(whole) - 360) < 1e-6
             out.append((ok, f"{poly} is not a figure without re-entrant angles", None))
             continue
+        if "within" in b:
+            q_, poly = b["within"]
+            n = len(poly)
+            # on the same side of each side as the rest of the convex figure; on a side is a collapse
+            inside = all(cross(sub(m[poly[(i + 1) % n]], m[poly[i]]), sub(m[q_], m[poly[i]])) *
+                         cross(sub(m[poly[(i + 1) % n]], m[poly[i]]), sub(m[poly[(i + 2) % n]], m[poly[i]])) > 0 for i in range(n))
+            out.append((inside, f"{q_} is not within {poly}", None))
+            continue
         if "simple" in b:
             poly = corners(b["simple"])
             n = len(poly)
@@ -659,6 +668,13 @@ def stated_bounds(givens, family):
             errs = [FLOAT + turn[i] + turn[(i + 1) % len(arms)] for i in range(len(arms))]
             out.append((all(lo - e <= g_ <= hi + e for g_, e in zip(gaps, errs)), f"an angle between lines in turn round {v} outside [{lo}, {hi}]",
                         (min(gaps), max(gaps))))
+            continue
+        if "differ" in b and not any(x == "R" or x.startswith("a:") for x in b["differ"]):
+            # two lengths the statement makes unequal: the excluded relation is their equality, and its measure
+            # is the move that makes it, read at the figure's scale as a bend is (note 64 J1; note 65 K2)
+            gap = abs(length(b["differ"][0]) - length(b["differ"][1]))
+            d = math.degrees(math.asin(min(1.0, gap / figure_scale(givens))))
+            out.append((not within_margin(d), f"{b['differ'][0]} and {b['differ'][1]} {d:.3f}° apart, within the margin of equal", d))
             continue
         if "differ" in b:
             d = abs(angle(b["differ"][0]) - angle(b["differ"][1]))
@@ -2409,7 +2425,7 @@ reg("I.26.asa", "infer", arity=9, run=lambda v: _I26(v, "asa"))
 reg("I.26.aas", "infer", arity=9, run=lambda v: _I26(v, "aas"))
 # a statement whose cases are separate skills: the step names the statement, and the case its inputs
 # satisfy is the production applied (tools/trace.py)
-CASES = {"I.26": ("I.26.asa", "I.26.aas")}
+CASES = {"I.26": ("I.26.asa", "I.26.aas"), "I.28": ("I.28.int", "I.28.ext")}
 reg("I.27", "infer", arity=7, run=_I27)
 reg("I.28.int", "infer", arity=7, run=_I28_int)
 reg("I.29.alt", "infer", arity=None, extras=7, run=_I29)
@@ -2739,10 +2755,16 @@ def _side(v):
     return "opposite"
 
 
+# Reading where points already drawn lie in the drawn figure is base (P, locked: no player the subject is
+# meant for could plausibly fail it): the figure shows it, and the box keeps every such reading at least
+# the margin from its boundary (note 64 J1, J6). Where a line not yet drawn will fall or meet (rec.meets,
+# rec.foot, rec.sector) is not shown by the figure, so it is a skill. Which reading a step needs is what
+# that step's premises are, the step's own skill (note 151 §4).
+READ_DRAWN = "reading where drawn points lie in the drawn figure, which the figure shows with every reading at least the margin from its boundary"
 reg("rec.between", "recognize", arity=4, run=_between,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
+    base=READ_DRAWN)
 reg("rec.side", "recognize", arity=4, run=_side,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
+    base=READ_DRAWN)
 
 
 def _inside(v):
@@ -2761,7 +2783,7 @@ def _inside(v):
 
 
 reg("rec.inside", "recognize", arity=4, run=_inside,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
+    base=READ_DRAWN)
 
 
 def _ray(v):
@@ -2776,7 +2798,7 @@ def _ray(v):
 
 
 reg("rec.ray", "recognize", arity=3, run=_ray,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
+    base=READ_DRAWN)
 
 
 def _place_on(at, a, b, A, B, at_a=None, at_b=None, measured=False):

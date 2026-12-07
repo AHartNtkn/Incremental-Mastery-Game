@@ -1100,9 +1100,9 @@ def square_parallel(params):
             s1, s2, s3 = r("D", "A", "B"), r("A", "B", "C"), r("B", "C", "D")
             s4 = t.step("ax.add", [s1, s2], "so the angles DAB and ABC together make two right angles",
                         result=eq(["R", "R"], [ang("A", "B", "C"), ang("B", "A", "D")]))
-            s5 = t.step("I.28.int", [s4, A, D, B, C, A, B], "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC")
+            s5 = t.step("I.28", [s4, A, D, B, C, A, B], "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC")
             s6 = t.step("ax.add", [s2, s3], "the angles ABC and BCD together make two right angles", side=["R", "R"])
-            s7 = t.step("I.28.int", [s6, B, A, C, D, B, C], "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC")
+            s7 = t.step("I.28", [s6, B, A, C, D, B, C], "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC")
             t.step("g.state", [s7, s5], "both pairs of opposite sides are parallel")
         elif method == "exterior_angle":
             pars = []
@@ -1114,7 +1114,7 @@ def square_parallel(params):
                 u2 = t.step("ax.subst", [u1, r(X, Y, Z)], f"the angle {X}{Y}{Z} is a right angle", out=ang(X, Y, Z))
                 rN = t.step("ax.cancel", [u2], f"take one right angle from both: the angle {Z}{Y}{N} is a right angle")
                 e = t.step("ax.trans", [rN, r(W, X, Y)], f"both are right angles: the exterior angle {N}{Y}{Z} equals the interior opposite angle {Y}{X}{W}")
-                pars.append(t.step("I.28.ext", [e, R[Y], R[Z], R[X], R[W], R[Y], R[X], Np],
+                pars.append(t.step("I.28", [e, R[Y], R[Z], R[X], R[W], R[Y], R[X], Np],
                                    f"{X}{Y} produced makes the exterior angle {N}{Y}{Z} equal to the interior opposite angle {Y}{X}{W}: {Y}{Z} is parallel to {X}{W}"))
             t.step("g.state", [pars[1], pars[0]], "both pairs of opposite sides are parallel")
         else:
@@ -1488,7 +1488,7 @@ def isosceles_perps(params):
         u4 = t.step("fig.same_angle", [A, C, B, Ee], "E is on CA, so the angle ECB is the angle ACB")
         rECB = t.step("ax.trans", [u4, t.g("h4")], "so the angle ECB is a right angle")
         u6 = t.step("ax.add", [rDEC, rECB], "the interior angles DEC and ECB together make two right angles", side=["R", "R"])
-        pDH = t.step("I.28.int", [u6, Ee, D, C, B, Ee, C], "so DE is parallel to BC")
+        pDH = t.step("I.28", [u6, Ee, D, C, B, Ee, C], "so DE is parallel to BC")
     Hn = H.value["pt"]
     # DE equals AH (I.26)
     if Hn == "H":
@@ -1520,7 +1520,7 @@ def isosceles_perps(params):
     z6 = t.step("ax.subst", [z5, t.g("h3")], f"the angle D{Fn}B is a right angle", out=ang("D", Fn, "B"))
     rDFG = t.step("ax.cancel", [z6], f"take one right angle from both: the angle D{Fn}{Gn} is a right angle")
     z8 = t.step("ax.add", [rAGF, rDFG], f"the interior angles A{Gn}{Fn} and {Gn}{Fn}D together make two right angles", side=["R", "R"])
-    pAH_FD = t.step("I.28.int", [z8, H, A, F, D, G, F], f"so A{Gn} is parallel to {Fn}D")
+    pAH_FD = t.step("I.28", [z8, H, A, F, D, G, F], f"so A{Gn} is parallel to {Fn}D")
     pg = t.step("def.parallelogram_from", [D, H, G, F, pDH, pAH_FD, B, C, A], f"D{Hn}{Gn}{Fn} has its opposite sides parallel, so it is a parallelogram")
     k2 = t.step("I.34", [pg], f"the opposite sides of the parallelogram D{Hn}{Gn}{Fn} are equal")
     eHG_DF = pick(k2, eq([seg(Gn, Hn)], [seg("D", Fn)]))
@@ -1631,7 +1631,7 @@ class RectParts:
         x = t.step("ax.add", [self.right_at(a), self.right_at(b)], f"the angles at {a} and {b} together make two right angles",
                    side=["R", "R"])
         oa, ob = l1[1], l2[1]
-        self.pars[key] = t.step("I.28.int", [x, R[a], R[oa], R[b], R[ob], R[a], R[b]],
+        self.pars[key] = t.step("I.28", [x, R[a], R[oa], R[b], R[ob], R[a], R[b]],
                                 f"the interior angles {oa}{a}{b} and {a}{b}{ob} together equal two right angles: {a}{oa} is parallel to {b}{ob}")
         return self.pars[key]
 
@@ -1924,7 +1924,7 @@ def parallels_inclinations(params):
         s11 = t.step("I.13", [Q, C, A, Ee], f"{c_}{q_} stands on the straight line {a_}E: the angles {q_}{c_}{a_} and {q_}{c_}E together equal two right angles")
         s6 = t.step("ax.subst", [s11, s10], f"put the angle {c_}{a_}{p_} for its equal E{c_}{q_}", out=ang("E", c_, q_))
         how = "joining_line_inside"
-    t.step("I.28.int", [s6, A, Pp, C, Q, A, C],
+    t.step("I.28", [s6, A, Pp, C, Q, A, C],
            f"the interior angles {p_}{a_}{c_} and {a_}{c_}{q_} on the same side of {a_}{c_} together equal two right angles: {a_}{p_} is parallel to {c_}{q_}")
     t.case = f"C {where.value}; {how}"
     return g, [("joining_line", t)]
@@ -2073,9 +2073,9 @@ def _square_midpoints(g, method):
     rC = t.step("def.square", [sqr], "BCD is right", result=eq([ang("B", "C", "D")], ["R"]))
     x = t.step("ax.add", [rA, rB], "so the angles DAB and ABC together make two right angles",
                result=eq(["R", "R"], [ang("A", "B", "C"), ang("B", "A", "D")]))
-    pAD_BC = t.step("I.28.int", [x, A, D, B, C, A, B], "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC")
+    pAD_BC = t.step("I.28", [x, A, D, B, C, A, B], "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC")
     x = t.step("ax.add", [rB, rC], "the angles ABC and BCD together make two right angles", side=["R", "R"])
-    pAB_CD = t.step("I.28.int", [x, B, A, C, D, B, C], "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC")
+    pAB_CD = t.step("I.28", [x, B, A, C, D, B, C], "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC")
     jEG = t.step("g.join", [Ee, G], "join EG")
     jHF = t.step("g.join", [H, F], "join HF")
     k1 = t.step("I.33", [eAE_DG, pAB_CD, A, Ee, D, G, B, C], "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel")

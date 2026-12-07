@@ -224,12 +224,12 @@ def opposite_angles_equal_parallelogram(params):
     a = t.step("ax.subst", [s, h1], "put the angle DAB for its equal BCD", out=ang("B", "C", "D"))
     a = t.step("ax.subst", [a, h2], "put the angle ABC for its equal CDA", out=ang("C", "D", "A"))
     a = t.step("ax.halves", [a], "halving: the angles DAB and ABC together equal two right angles")
-    pAD = t.step("I.28.int", [a, A, D, B, C, A, B],
+    pAD = t.step("I.28", [a, A, D, B, C, A, B],
                  "AB falls on AD and BC making the interior angles on one side together two right angles: AD is parallel to BC")
     b = t.step("ax.subst", [s, h1], "put the angle BCD for its equal DAB", out=ang("D", "A", "B"))
     b = t.step("ax.subst", [b, h2], "put the angle ABC for its equal CDA", out=ang("C", "D", "A"))
     b = t.step("ax.halves", [b], "halving: the angles ABC and BCD together equal two right angles")
-    pAB = t.step("I.28.int", [b, B, A, C, D, B, C],
+    pAB = t.step("I.28", [b, B, A, C, D, B, C],
                  "BC falls on AB and DC making the interior angles on one side together two right angles: AB is parallel to DC")
     t.step("def.parallelogram_from", [A, B, C, D, pAB, pAD], "both pairs of opposite sides of ABCD are parallel: it is a parallelogram")
     return g, [("angle_sum", t)]
@@ -430,7 +430,7 @@ def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
     a1 = t.step("ax.trans", [a1, rG], f"so the angle {B}{G}{nQ} is a right angle")
     s = t.step("ax.add", [rH, a1], f"the angles {G}{B}{H.value['pt']} and {B}{G}{nQ} together make two right angles",
                result=eq([ang(H.value["pt"], B, G), ang(B, G, nQ)], ["R", "R"]))
-    pbH = t.step("I.28.int", [s, b, H, g, Q, b, g],
+    pbH = t.step("I.28", [s, b, H, g, Q, b, g],
                  f"{B}{G} falls on {B}{H.value['pt']} and {G}{nQ} making the interior angles on one side two right angles: {B}{H.value['pt']} is parallel to {G}{nQ}")
     # read on the line from V, the drawn point beyond b, whose meetings lie well beyond b (H can fall
     # close to them, so a meeting is not read against H)
@@ -645,7 +645,7 @@ def square_equal_to_figure(params):
         # YA produced beyond A runs along AK, drawn already: the parallel at A is AK itself
         s3 = t.step("ax.add", [rA, rABH], "the angles KAB and ABH together make two right angles",
                     result=eq([ang("K", "A", "B"), ang("A", "B", "H")], ["R", "R"]))
-        return K, t.step("I.28.int", [s3, A, K, B, R["H"], A, B],
+        return K, t.step("I.28", [s3, A, K, B, R["H"], A, B],
                          "AB falls on AK and BH making the interior angles on one side two right angles: AK is parallel to BH")
     H, e = ii14(t, R, A, B, X, Y, pick(r, ["pg", P.fig_name("pg", "ABXY")]), rX, perpA)
     e = t.step("ax.trans", [e, pick(r, eq([P.quad(*"ABXY")], [P.quad(*"ABCD")]))], "which equals the figure ABCD: the square on BH equals the figure")

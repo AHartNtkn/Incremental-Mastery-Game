@@ -1,6 +1,6 @@
 # 151. Which input choices are skills, and how they are keyed
 
-**Status:** Claude's research (2026-12-07); settled, built for grade 4. Written first as an ask and withdrawn the same day: its Q1 asked whether a rule class captures "the same move of the method, as a careful teacher would call it", which is a definition we owe, not a mathematical problem (the project lead asked, 01:01, what the formal problem was), and its Q2 is computable here once that definition is fixed. Governs: the where-steps (aux units) of a subject whose operations are not base: which step occurrences carry one and what its key is (note 147 §4 for grade 4). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** Claude's research (2026-12-07); settled, built for grade 4 and Book I. Written first as an ask and withdrawn the same day: its Q1 asked whether a rule class captures "the same move of the method, as a careful teacher would call it", which is a definition we owe, not a mathematical problem (the project lead asked, 01:01, what the formal problem was), and its Q2 is computable here once that definition is fixed. Governs: the where-steps (aux units) of a subject whose operations are not base: which step occurrences carry one and what its key is (note 147 §4 for grade 4). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 ## 0. The problem in one paragraph
 
@@ -16,7 +16,7 @@ A learning game teaches a subject as a set of skills. Each skill is one kind of 
 
 **Learner model.** A learner who holds a production's skill applies it correctly to any inputs placed in front of them. A learner who holds a binding skill selects, at every occurrence that skill covers, the inputs the method selects. Nothing else is assumed.
 
-**Binding occurrences.** A step occurrence has a binding choice when not all of its inputs are givens taken whole (those the problem's statement hands over). A *choose* step's inputs are included. Occurrences whose inputs are all whole givens have none.
+**Binding occurrences.** A step occurrence has a binding choice when not all of its inputs are givens taken whole (those the problem's statement hands over). A *choose* step's inputs are included. An occurrence whose inputs are whole givens has a binding choice too when the givens hold more objects than the step takes (a figure's points, of which a proposition is applied to some): which of them is the choice. Only an occurrence whose inputs are all the givens, each taken whole, has none.
 
 ## 2. Requirements
 
@@ -69,4 +69,4 @@ So the key is `aux:<operation>:<method>:<positions>`, the operation as the text 
 
 ## 6. Status
 
-The rule is settled here and built for grade 4 (2026-12-07); Book I re-keys in its own thread.
+The rule is settled here and built for grade 4 and Book I (2026-12-07).
