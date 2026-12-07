@@ -27,3 +27,15 @@ Whether the wall is a fixed time or scales with the player's own time is exactly
 
 1. Read the genre's treatment of walls (Pecorella's articles and talk; Gamasutra/Game Developer postmortems) for a defined criterion, and the timing and discounting literature for whether "unreasonable" has a relative or an absolute form.
 2. If one method follows from the project lead's goals, apply it and compute the count. If the choice between a fixed and a relative wall is left open, that choice is a goal and goes to him. If a well-defined problem remains (for example the wall that maximizes a stated objective under a stated model of when players give up), write it as an ask.
+
+## 5. A second length: what a "session" is (Z3)
+
+Z3 asks that a monument cost "more than a basic upgrade" and that "the player should be able to get one per gameplay session, if they desire. But it should be a meaningful cost" (11-27 01:09). No constraint says what a session is.
+
+**His words.** He does not measure play in minutes: "My understanding is that there was a way to set it up so the session length doesn't matter" (11-27 01:26, re-sent 11-30 00:25); "I have no clue how you would relate a play time in minutes to the metrics that actually matter" (12-02 00:56, I12). What he does describe is returning: a cap "encourages players to return" (11-24 17:35), and "7 days is kind of pessimistic about how often a player will return, assuming they're actually consistently playing the game" (11-27 00:12, C9). So a session, in his usage, is one return to the game, whatever its length in minutes.
+
+**The literature.** Game analytics count a session as one continuous stretch of play between opening the game and leaving it, and report sessions per day and their length (GameAnalytics' and Unity's standard metrics). That matches "one return". Idle games are built around several short returns a day, but this game's schedule is in whole days: FSRS-6 schedules reviews by day, and what a return can do changes at most once a day.
+
+**Proposed reading.** A session is one return to the game. The most often a consistent player needs to return is once a day, when that day's reviews fall due. So "one monument per session, if they desire" means: **a monument costs more than any upgrade open when it opens, and no more than the coins one day of income brings at that time**, for every player in the class. A player who returns less often can buy several when it returns. This reading takes no minutes and no reference player.
+
+**What it changes.** The monument's price is fixed by the income at its opening, which the course and the memory model give (note 138 §0). If he meant a session as something else, for example a weekly visit, monuments would cost up to seven times as much.
