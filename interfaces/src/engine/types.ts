@@ -224,15 +224,9 @@ export interface Item<S> {
   at?(seed: number): Item<S>;
   /** How many stored instances `at` poses before it repeats (seeds 1..stored); G4 replays that many. */
   stored?: number;
-  /** The stored problems at these seeds posed side by side as one item (`together`), seed 0 the bank
-   *  problem: the members the game draws for a posing (theory/136; game/src/core/problems.ts scoredSeeds).
-   *  Where the whole set does not compile, the longest leading part that does: `seeds` says which. */
-  group?(seeds: number[]): { item: Item<S>; seeds: number[] };
   /** How the game draws the family's stored problems for a posing, and what a player without the skill
    *  passes on them (engine/skillfree.ts; theory/136). */
   draw?: Draw;
-  /** The seeds of the problems the item poses at seed 0 (the worked example's group; [0] for one problem). */
-  members?: number[];
   /** The problem at a seed posed alone, seed 0 the bank problem even where the item is a group (G4). */
   one?(seed: number): Item<S>;
   /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the

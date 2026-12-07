@@ -16,20 +16,19 @@
 // game's module, which makes every item from items.json with engine/skill.ts.
 //
 // Per skill it computes, and never takes from a stored solution:
-//   - the draw (engine/skillfree.ts): each problem's answer class, and g1, the most one problem passes to random
-//     play: the rate at which guessing beats the asked step's component (the types stage's g, over every place
-//     the skill's problems use the step) times, for a step whose skill is choosing what to use, the share of
-//     picks of the page's values that are the asked ones;
-//   - the worked example's group: the fewest of the skill's problems posed side by side that a player without
-//     the skill passes at most MAX_GUESS of the time (design.md, "How rarely guessing can pass"), the worked
-//     example first and then one problem of each next answer class.
-// A skill whose problems cannot meet that bound, or that has no problems, is listed, not hidden.
+//   - the draw (engine/skillfree.ts): each problem's answer class, and g, what one problem passes to random
+//     play: every act it asks guessed at its component's rate (the types stage's g), or, for a step whose skill
+//     is choosing what to use, the share of picks of the page's values that are the asked ones;
+//   - whether a player without the skill passes a posing, which is one problem, at most MAX_GUESS of the time
+//     (design.md, "How rarely guessing can pass"; engine/skillfree.ts posingRate).
+// A skill whose problems don't meet that bound, or that has no problems, is listed, not hidden: the fix is in
+// the problems (P, "The problem writer is free").
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { MAX_GUESS } from "../../game/src/core/constants.generated";
-import { atLesson, freshSize, freshWorst, within, wholeRate, wholeRepeat, type Draw } from "../src/engine/skillfree";
+import { atLesson, posingRate, type Draw } from "../src/engine/skillfree";
 import type { Component, SkillProblem, SkillRecord } from "../src/engine/skill";
 import type { TraceStep } from "../src/engine/types";
 import { indexSource } from "./index_source";
@@ -50,13 +49,9 @@ const TYPES = join(PROC, "translation_types.json");
 if (!existsSync(TYPES)) refuse("no components (procedure/translation_types.json): run the types stage first");
 type TypeRow = { template: string | null; g?: number; options?: unknown[] };
 type Law = { pick: { binds: string; order?: string; state: string }; drop: null | { on: string; among: string } };
-const types = JSON.parse(readFileSync(TYPES, "utf8")) as { conventions: { laws: Record<string, Law>; field_templates: Record<string, { parse: string; places?: string[] }>; canvas?: { board_positions?: [number, number] } }; types: Record<string, TypeRow> };
+const types = JSON.parse(readFileSync(TYPES, "utf8")) as { conventions: { laws: Record<string, Law>; field_templates: Record<string, { parse: string; places?: string[]; signs?: string[] }>; canvas?: { board_positions?: [number, number] } }; types: Record<string, TypeRow> };
 const conv = types.conventions;
 const NAMES = existsSync(join(PROC, "..", "names.json")) ? (JSON.parse(readFileSync(join(PROC, "..", "names.json"), "utf8")) as { types?: Record<string, string> }).types ?? {} : {};
-// the step types whose productions declare a finite domain: their problems are the whole domain, posed whole
-const FINITE = new Set<string>(JSON.parse(execFileSync("python3", ["-c",
-  "import json,sys; sys.path.insert(0, sys.argv[1]); import productions as P; print(json.dumps(sorted(k for k, p in P.PRODUCTIONS.items() if 'domain' in p)))", PROC], { encoding: "utf8" })));
-
 type Solved = { node: string; seeds: { seed: number; givens: Record<string, unknown>; traces: { method: string; answer: string; steps: TraceStep[] }[]; needs?: string[]; posed?: { requested?: string } }[]; uncovered?: string[]; short?: number };
 type Seed = Solved["seeds"][number];
 const SOLVED = join(PROC, "solved");
@@ -95,7 +90,7 @@ for (const [r, m] of optionsOf) components[r].options = [...m.values()].sort((a,
 
 const findings: string[] = [];
 const items: Record<string, SkillRecord> = {};
-const report: Record<string, { problems: number; group: number; guess: number; met: boolean }> = {};
+const report: Record<string, { problems: number; guess: number; met: boolean }> = {};
 for (const f of solved) {
   if (!f.seeds.length) { findings.push(`${f.node}: no problems`); continue; }
   const missing = [...new Set(f.seeds.flatMap((x) => x.traces[0].steps.map((s) => s.rule)))].filter((r) => !components[r]);
@@ -114,11 +109,12 @@ for (const f of solved) {
   const where = f.node.startsWith("aux:");
   const keys: string[] = [];
   const classes = asked.map((st) => { const k = canon(where ? [...st.inputs].sort() : st.result); const i = keys.indexOf(k); return i >= 0 ? i : keys.push(k) - 1; });
-  // random play on one problem: the asked step's component guessed; for a where-step, the pick alone (the
-  // operation on what was picked is held)
-  const g1 = Math.max(...asked.map((st, k) => {
-    const g = types.types[st.rule]?.g ?? 1;
-    if (!where) return g;
+  // random play on one problem: every act it asks guessed, each at its component's rate (a copy step not asked
+  // is no act, engine/skill.ts pose); for a where-step, the pick alone (the operation on what was picked is held)
+  const g = asked.map((st, k) => {
+    if (!where) return problems[k].steps.filter((x) => components[x.rule] && !(components[x.rule].base && x !== st))
+      .reduce((p, x) => p * (types.types[x.rule]?.g ?? 1), 1);
+    const gs = types.types[st.rule]?.g ?? 1;
     const page = Object.values(problems[k].givens).flatMap((v) => (Array.isArray(v) ? [v, ...v] : [v])).map(canon);
     const want = st.inputs.map((i) => {
       const m = /^(given|step):([^#]+)(?:#(\d+))?$/.exec(i);
@@ -126,46 +122,31 @@ for (const f of solved) {
       const v = m[1] === "given" ? problems[k].givens[m[2]] : problems[k].steps.find((s) => s.id === m[2])?.result;
       return canon(m[3] === undefined ? v : (v as unknown[])[Number(m[3])]);
     });
-    if (want.some((w) => w === undefined || !page.includes(w))) return g;     // the inputs are made on the way: no pick counted
+    if (want.some((w) => w === undefined || !page.includes(w))) return gs;     // the inputs are made on the way: no pick counted
     // a random ordered pick of as many carriers as the step takes holds the asked values with this chance
     return want.reduce((p, w) => p * page.filter((v) => v === w).length / page.length, 1);
-  }));
+  });
   const needs = Object.fromEntries(problems.flatMap((q, k) => (q.needs?.length ? [[k, q.needs]] : [])));
-  // a step with a declared finite domain is posed whole: one problem asks every input, each as many times as
-  // keeps guessing one input's answers at or below the bound (theory/145 §3); a choice of what to use is not:
-  // its skill is the pick, whatever the operation's domain
-  const whole = !where && asked.every((st) => FINITE.has(st.rule));
-  const repeat = whole ? wholeRepeat(g1, MAX_GUESS) : undefined;
   // where the asked step gives one answer on every problem of the skill and no case of the skill is left
   // unshown, holding that answer is holding the skill, so an answer sheet is no skill-free strategy (theory/135)
   const sheet = keys.length > 1 || !!f.uncovered?.length;
-  const draw: Draw = { classes, accepts: keys.map((_, c) => [c]), g1, sheet, ...(whole ? { whole: true, repeat } : {}), ...(Object.keys(needs).length ? { needs } : {}) };
-  // the worked example's group, from the problems the lesson can open on
-  const open = atLesson(draw);
-  const posable = problems.map((_, k) => k).filter(open);
-  let n = whole ? posable.length : freshSize(within(draw, open), MAX_GUESS);
-  const met = n !== undefined && (!whole || (Number.isFinite(repeat) && wholeRate(within(draw, open)) <= MAX_GUESS));
-  n ??= posable.length;
-  const members: number[] = [0];
-  const ks = [...new Set(posable.map((k) => classes[k]))];
-  // a whole posing: every posable problem, each `repeat` times, the worked example first, then round after round
-  if (whole && Number.isFinite(repeat)) for (let r = 0; r < repeat!; r++) members.push(...posable.filter((k) => r > 0 || k !== 0));
-  else for (let i = 1; members.length < Math.min(n, posable.length) && i < 10 * posable.length; i++) {
-    const c = ks[(ks.indexOf(classes[0]) + i) % ks.length];
-    const k = posable.find((x) => classes[x] === c && !members.includes(x)) ?? posable.find((x) => !members.includes(x));
-    if (k !== undefined) members.push(k);
-  }
+  const draw: Draw = { classes, accepts: keys.map((_, c) => [c]), g, sheet, ...(Object.keys(needs).length ? { needs } : {}) };
+  // a posing is one problem: what a player without the skill passes, posed from the problems open at the
+  // lesson or from all of them, at its worst
+  const guess = Math.max(posingRate(draw, atLesson(draw)), posingRate(draw, () => true));
+  const met = guess <= MAX_GUESS;
   const prompt = f.seeds[0].posed?.requested ?? dag.nodes.find((x) => x.id === f.node)?.title ?? f.node;
   const palette = [...new Set(problems.flatMap((q) => q.steps.map((s) => s.rule)).filter((r) => components[r]))].sort();
-  items[f.node] = { node: f.node, prompt, problems, palette, draw, members };
-  const guess = whole ? (Number.isFinite(repeat) ? wholeRate(within(draw, open)) : 1) : guessOf(draw, open, members.length);
-  report[f.node] = { problems: problems.length, group: members.length, guess, met };
-  if (!met) findings.push(`${f.node}: no group of its ${posable.length} problems posable at the lesson keeps guessing at or below ${MAX_GUESS} (it stays at ${guess.toPrecision(3)})`);
+  items[f.node] = { node: f.node, prompt, problems, palette, draw };
+  report[f.node] = { problems: problems.length, guess, met };
+  if (!met) {
+    const over = g.flatMap((x, k) => (x > MAX_GUESS ? [k] : []));
+    findings.push(`${f.node}: a player without the skill passes a posing ${guess.toPrecision(3)} of the time, above ${MAX_GUESS}` +
+      (over.length ? ` (problems ${over.join(", ")} can be guessed alone)` : " (one answer passes too many of its problems)"));
+  }
 }
 for (const n of dag.nodes) if ((ONLY === undefined || n.id === ONLY) && !items[n.id] && !findings.some((x) => x.startsWith(`${n.id}:`))) findings.push(`${n.id}: no problems`);
 
-/** What a player without the skill passes on a fresh group of n of the problems posable at the lesson. */
-function guessOf(d: Draw, open: (s: number) => boolean, n: number): number { return freshWorst(within(d, open), n); }
 
 // the instrument the renderer draws (src/render/ItemView.tsx): each used template's law, each field's parse and
 // tiles, the number board's detents (every board position: nothing on it depends on an answer), the chart's
@@ -182,7 +163,8 @@ const tilesFor = (t: string): string[] => {
   }
   return [...out].sort();
 };
-const fields = Object.fromEntries(used.filter((t) => conv.field_templates[t]?.parse).map((t) => [t, { parse: conv.field_templates[t].parse, tiles: tilesFor(t) }]));
+// a field with a declared vocabulary of signs (the relation-field's) offers all of them, whatever the results use
+const fields = Object.fromEntries(used.filter((t) => conv.field_templates[t]?.parse).map((t) => [t, { parse: conv.field_templates[t].parse, tiles: tilesFor(t), ...(conv.field_templates[t].signs ? { signs: conv.field_templates[t].signs } : {}) }]));
 const [lo, hi] = conv.canvas?.board_positions ?? [0, -1];
 const boards = Object.fromEntries(Object.entries(components).filter(([, c]) => conv.laws[c.template]?.drop?.among === "board").map(([r]) => [r, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)]));
 const names = Object.fromEntries(Object.keys(components).flatMap((r) => (NAMES[r] ? [[r, NAMES[r].charAt(0).toUpperCase() + NAMES[r].slice(1)]] : [])));

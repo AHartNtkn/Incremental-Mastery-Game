@@ -8,8 +8,6 @@ import { bought, collect, economy, rateOf, ripen, setSkillEconomy, skillEconomy,
 import { Model, SimState, frontier, nextDueDays, planDay } from "./planner";
 import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
 import { LESSON_AGREEING_SCORED } from "./constants.generated";
-import { groupSize } from "./problems";
-import { posable, type Draw } from "../../../interfaces/src/engine/skillfree";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -117,48 +115,11 @@ export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 export const learnedIn = (g: GameState) => (skill: string) => g.sites[skill] === "built";
 
 /** Bring the state up to the current time: ripen the fields and, on a new day, post prices and plan. */
-/** How each item's stored problems are drawn (the content's `draw`, theory/136) and how many it poses at its
- *  standard minutes (`n`, its worked example's group), for the scored groups a day's
- *  tasks need (note 129 §3); absent where the content is not at hand (the tests' stub). */
-export type DrawOf = (item: string) => { draw: Draw; n: number } | undefined;
-
-/** The model with each day's minutes (note 129 §3): a task whose scored problems the player may still recall
- *  is posed as a group of stored problems, each member past the item's own n (its standard minutes' group) a
- *  1/n share of a scored item's time, so a review costs (m − n)/n more items and a lesson as much more for each
- *  of its LESSON_AGREEING_SCORED scored items, m the group the problems' recall needs on that day (groupSize at the day's start, the memories as they stand now; later
- *  meetings in a rollout are not tracked). The problems drawn from are those posable as the town stands now:
- *  one with prerequisites of its own counts once all of them are learned (engine/skillfree.ts posable), and
- *  skills learned later in a rollout are not tracked either. Today's plan prices today's groups; each later rollout day prices
- *  that day's, so a retry left to fade costs less (planner.ts continuation). The standard model is unchanged. */
-export function withGroups(g: GameState, nodes: Node[], model: Model, drawOf?: DrawOf): Model {
-  if (!drawOf) return model;
-  const std = model.standard ?? model;
-  const items = nodes.map((n) => [n.gateItems[0], n.reviewItems[0]] as const);
-  const sized = items.map(([gi, ri]) => [gi && drawOf(gi), ri && drawOf(ri)] as const);
-  if (!items.some(([gi, ri]) => (gi && g.problems[gi]) || (ri && g.problems[ri]))) return model;
-  const days = new Map<number, Model>();
-  const learned = learnedIn(g);
-  const view = (lessonMin: number[], reviewMin: number[]): Model =>
-    Object.assign(Object.create(Object.getPrototypeOf(std)) as Model, std, { lessonMin, reviewMin, standard: std, dayModel });
-  const dayModel = (t: number): Model => {
-    const d = Math.floor(t);
-    if (!days.has(d)) {
-      // t is the planner's town day (townState); the problems' memories are kept in game days
-      const extra = (k: number, j: 0 | 1) => { const it = items[k][j]; const z = sized[k][j]; return it && z ? Math.max(0, groupSize(z.draw, g.problems[it], d + g.founded, posable(z.draw, learned)) - z.n) / z.n : 0; };
-      const lessonMin = nodes.map((_, i) => std.lessonMin[i] + extra(i, 0) * LESSON_AGREEING_SCORED * std.reviewMin[i]);
-      const reviewMin = nodes.map((_, i) => std.reviewMin[i] * (1 + extra(i, 1)));
-      days.set(d, view(lessonMin, reviewMin));
-    }
-    return days.get(d)!;
-  };
-  return view(std.lessonMin, std.reviewMin);
-}
-
-export function advance(g: GameState, nodes: Node[], model: Model, drawOf?: DrawOf): GameState {
+export function advance(g: GameState, nodes: Node[], model: Model): GameState {
   const t = nowDays(g);
   g = { ...g, purse: ripen(g.purse, g.tick, t), tick: t, coins: accrue(g.coins, g.mem, nodes, nowLattice(g)) };
   const key = dayKey(nowMs(g));
-  if (g.day?.key !== key) g = startDay(g, nodes, withGroups(g, nodes, model, drawOf), key);
+  if (g.day?.key !== key) g = startDay(g, nodes, model, key);
   return g;
 }
 

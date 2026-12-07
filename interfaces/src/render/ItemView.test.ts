@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boxesOf, fieldResponse, fieldValue, orderedPick } from "./ItemView";
+import { boxesOf, fieldResponse, fieldValue, orderedPick, relationResponse } from "./ItemView";
 
 describe("a typed response in the move language", () => {
   it("writes numbers as numbers and anything else as JSON text", () => {
@@ -20,6 +20,11 @@ describe("field editors follow the record's parse", () => {
     expect(fieldResponse("[n, unit]", ["7", "tenths"])).toBe('[7,"tenths"]');
     expect(fieldResponse("decimal string", ["0.25"])).toBe('"0.25"');
     expect(fieldResponse("integer", ["72"])).toBe("72");
+  });
+  it("writes a relation as its sign, if one is chosen, then its quantities", () => {
+    expect(relationResponse({ sign: "×", qs: ["3", "14"] })).toBe('["×",3,14]');
+    expect(relationResponse({ sign: "√", qs: ["25"] })).toBe('["√",25]');
+    expect(relationResponse({ sign: "", qs: ["5", "24", "5", "24"] })).toBe("[5,24,5,24]");
   });
 });
 

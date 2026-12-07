@@ -30,9 +30,8 @@ import { lessonVerdict, mergeOutcomes, voteOf } from "../core/lesson";
 import type { Outcome } from "../core/game";
 import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 import type { Exposure, UnitMem } from "../core/memory";
-import { pickSeed, scoredSeeds as scoredDraw } from "../core/problems";
+import { pickSeed } from "../core/problems";
 import type { Item } from "../../../interfaces/src/engine/types";
-import { MAX_GUESS } from "../core/constants.generated";
 import { posable } from "../../../interfaces/src/engine/skillfree";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
@@ -74,13 +73,11 @@ export function Card(props: {
   // item and each review, today or on a later day. "Show me how" walks the problem just missed, on purpose.
   // Items with no stored instances keep a random seed. Each problem met is recorded with how it was met: the
   // worked example as shown ("again"), an answered one by its outcome, one left unanswered as shown.
-  // A posing is the item run (a group of stored problems compiled side by side, or the item at one seed) and
-  // the stored problems it poses, each recorded as met (note 129 §3, theory/136). The worked example is the
-  // item's own group (seed 0); every other posing is drawn by scoredSeeds: each member's answer class at
-  // random, then that class's least-recalled problem, until a player without the skill passes the posing
-  // with at most MAX_GUESS (practice is drawn the same way, so it poses what the scored items pose). A
-  // posing is drawn from the memories as they stand plus the card's earlier posings, held as met now, so
-  // drawing is free of side effects and no posing in this card picks a problem another one shows.
+  // A posing is one stored problem, exactly as it was made and looked at (P, "A finite set we have seen"; "one
+  // problem, one result"), recorded as met (note 129 §3). The worked example is seed 0; every other posing is
+  // pickSeed's: an unmet problem first, then the least recalled. A posing is drawn from the memories as they
+  // stand plus the card's earlier posings, held as met now, so drawing is free of side effects and no posing
+  // in this card picks a problem another one shows.
   type Posing = { id: string; item: Item<any>; seed: number; seeds: number[] };
   const pose = (id: string, before: (Posing | undefined)[], walk = false): Posing => {
     const it = resolveItem(pkg, id)?.item as Item<any> | undefined;
@@ -88,14 +85,9 @@ export function Card(props: {
     for (const q of before) if (q?.id === id) for (const s of q.seeds) met[s] = { s: Number.MAX_VALUE, last: props.now };
     if (!it?.at) { const s = seed(); return { id, item: it!, seed: s, seeds: [] }; }
     const open = it.draw ? posable(it.draw, props.learned) : () => true;
-    // the worked example's own group where the player can be posed it; otherwise (a choice whose problems each
-    // serve some other step, design.md A5) a posing drawn from the problems the player can be posed, walked
-    if (walk && (it.members ?? [0]).every(open)) return { id, item: it, seed: 0, seeds: it.members ?? [0] };
-    if (it.draw && it.group) {
-      const drawn = scoredDraw(it.draw, met, props.now, MAX_GUESS, open);
-      const g = drawn.length > 1 ? it.group(drawn) : undefined;
-      return g && g.seeds.length > 1 ? { id, item: g.item, seed: 0, seeds: g.seeds } : { id, item: it, seed: drawn[0], seeds: drawn.slice(0, 1) };
-    }
+    // the worked example where the player can be posed it; otherwise (a choice whose problems each serve some
+    // other step, design.md A5) a problem the player can be posed, walked
+    if (walk && open(0)) return { id, item: it, seed: 0, seeds: [0] };
     const s = pickSeed(it.stored, met, props.now, open);
     return { id, item: it, seed: s, seeds: [s] };
   };
@@ -141,8 +133,8 @@ export function Card(props: {
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
   const dot: Stage = stage === "fix" ? "try" : stage;
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
-  // a compiled item is drawn by the interfaces' renderer; anything else keeps its own view. Compiled
-  // items are told by their display, not their id: a grouped item's id is its members' ids (compile.ts together)
+  // a packaged item is drawn by the interfaces' renderer; anything else keeps its own view. Packaged items are
+  // told by their display, not their id
   const instrument = (it: { display?: unknown }) => (it.display ? pkg.instrument : undefined);
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";
 

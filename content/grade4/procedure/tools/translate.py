@@ -69,7 +69,10 @@ CONVENTIONS = {
         "count-unit-field": {"language": f"a count of at most {DIGITS} digits and the unit word tenths or hundredths", "parse": "[n, unit]"},
         "pair-field": {"language": f"two whole numbers of at most {DIGITS} digits", "parse": "[a, b]"},
         "equation-field": {"language": "numbers, one letter and the signs + − × ÷ =", "parse": "equation string"},
-        "relation-field": {"language": "one relation word of the relation vocabulary and its quantities in role boxes", "parse": "the role list"},
+        # the relation vocabulary: the signs of the operations a relation's unknown is found by (productions.py
+        # INVERSE), every one on every relation-field, whichever the skill's own problems use
+        "relation-field": {"language": "one relation word of the relation vocabulary and its quantities in role boxes", "parse": "the role list",
+                           "signs": list(P.INVERSE.values())},
         "answer-field": {"language": f"one box per part of the answer, each holding a number of at most {DIGITS} digits, a fraction, a decimal, a word of the item's vocabulary or an equation", "parse": "the list of parts"},
         "word-field": {"language": "one word or phrase of the type's vocabulary", "parse": "string"},
     },

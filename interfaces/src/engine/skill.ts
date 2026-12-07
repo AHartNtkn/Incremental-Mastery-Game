@@ -49,8 +49,6 @@ export type SkillRecord = {
    *  taken as it is, needs no act: a carrier is picked directly). */
   palette: string[];
   draw: Draw;
-  /** The worked example's group: the seeds posed together when the lesson opens. */
-  members: number[];
 };
 
 /** What the subject's kit says about carriers: the published carrier a given or a product sits on, and the
@@ -326,10 +324,9 @@ export class SkillBook {
   }
 }
 
-/** A skill's item as the game poses it: the worked example's group at seed 0, any one problem at its seed,
- *  and any group the game draws (game/src/core/problems.ts scoredSeeds). */
+/** A skill's item as the game poses it: one stored problem at its seed, the worked example at seed 0. */
 export function skillItem(book: SkillBook, r: SkillRecord): Item<SState> {
-  const base = book.item(r, r.members);
+  const base = book.item(r, [0]);
   const one = (seed: number) => {
     if (!r.problems[seed]) throw new Error(`${r.node} has no problem ${seed} (it has ${r.problems.length})`);
     return book.item(r, [seed]);
@@ -338,9 +335,7 @@ export function skillItem(book: SkillBook, r: SkillRecord): Item<SState> {
     ...base,
     at: (seed: number) => (seed === 0 ? base : one(seed)),
     stored: r.problems.length - 1,
-    group: (seeds: number[]) => ({ item: book.item(r, seeds), seeds }),
     draw: r.draw,
-    members: r.members,
     one,
   };
 }

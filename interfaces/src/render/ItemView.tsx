@@ -47,7 +47,7 @@ export type Law = { pick: { binds: "ports" | "one"; order?: "ordered"; state: st
 /** `boards`: each number-board type's detents, its certified results R_T (note 78 rule 5); `fields`:
  *  each field template's parse; `places`: the chart's place labels, lowest place first (note 79 §3),
  *  all from the record's conventions. */
-export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string; tiles?: string[] }>; places?: string[]; names?: Record<string, string> };
+export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string; tiles?: string[]; signs?: string[] }>; places?: string[]; names?: Record<string, string> };
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A carrier's value as the move language writes it: canonical JSON. A whole given's display value
@@ -294,6 +294,8 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   );
   const isPart = (c: Carrier) => /#\d+$/.test(c.id);
   const givens = display.filter((c) => c.origin.startsWith("given:") && !isPart(c) && !FIGURE.has(c.template));
+  // the signs of the relation vocabulary, by which a product is known to be a relation
+  const relSigns = new Set(Object.values(instrument.fields ?? {}).flatMap((f) => f.signs ?? []));
   /** A given or product laid out with its parts: each member a step reads is its own carrier, in place. */
   const laidOut = (g: Carrier) => {
     const parts = display.filter((c) => c.id.startsWith(`${g.id}#`));
@@ -301,6 +303,14 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     let whole: unknown;
     try { whole = JSON.parse(String(g.value)); } catch { whole = g.value; }
     const members: unknown[] = Array.isArray(whole) ? whole : String(whole).split("");
+    // a relation (a sign of the relation vocabulary, then its quantities) is written as it reads: the unknown is
+    // the sign applied to the quantities, each quantity its own carrier
+    if (Array.isArray(whole) && relSigns.has(members[0] as string)) {
+      const sign = String(members[0]);
+      const qs = members.slice(1).map((v, i) => { const c = parts.find((x) => x.id === `${g.id}#${i + 1}`); return c ? carrier(c) : <span key={i} className="static">{face(g.template, v)}</span>; });
+      return <div key={g.id} className="parts relation" aria-label="relation"><span className="unknown">? =</span>
+        {sign === ROOT_SIGN ? <><span className="sign">{sign}</span>{qs}</> : qs.flatMap((q, i) => (i ? [<span key={`s${i}`} className="sign">{sign}</span>, q] : [q]))}</div>;
+    }
     return <div key={g.id} className="parts">{members.map((v, i) => {
       const c = parts.find((x) => x.id === `${g.id}#${i}`);
       return c ? carrier(c) : <span key={i} className="static">{face(g.template, v)}</span>;
@@ -346,9 +356,25 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       const per = law.pick.binds === "ports" && kinds.length > 1 ? kinds : [undefined];
       return per.map((k) => {
         const at = k === undefined ? t : `${t}:${k}`;
+        const name = k === undefined ? undefined : instrument.names?.[k];
+        if (parse === ROLE_LIST) {
+          // a relation: its sign chosen from the relation vocabulary, its quantities in boxes built from digits
+          const built = parseRelation(boxText[at]);
+          const go = () => {
+            if (built.qs.some((q) => q === "")) return setNote("Fill every box, or take the empty one away.");
+            tryCommit(act(t, picked, relationResponse(built), undefined, k), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
+          };
+          return (
+            <div key={at} className={`field f-${t}`} data-template={t} data-kind={k} role="group" aria-label={name ?? "relation"}>
+              {name && <div className="caption">{name}</div>}
+              <RelationEditor signs={instrument.fields?.[t]?.signs ?? []} value={built} disabled={disabled}
+                onChange={(v) => setBoxes({ ...boxText, [at]: JSON.stringify(v) })}
+                enter={<button type="button" className="enter" onClick={go} disabled={disabled}>Enter</button>} />
+            </div>
+          );
+        }
         const val = (i: number) => boxText[`${at}#${i}`] ?? "";
         const go = () => tryCommit(act(t, picked, fieldResponse(parse, boxes.map((_, i) => val(i))), undefined, k), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
-        const name = k === undefined ? undefined : instrument.names?.[k];
         return (
           <div key={at} className={`field f-${t}`} data-template={t} data-kind={k} role="group" aria-label={name}>
             {name && <div className="caption">{name}</div>}
@@ -743,4 +769,57 @@ export function fieldValue(text: string): string {
   const t = text.trim();
   if (/^-?\d+$/.test(t)) return canon(Number(t));
   try { return canon(JSON.parse(t)); } catch { return canon(t); }
+}
+
+const ROLE_LIST = "the role list";
+const ROOT_SIGN = "√";
+/** A relation as its editor holds it: the sign chosen (none yet: ""), each quantity's digits, the box being built. */
+export type Relation = { sign: string; qs: string[]; at: number };
+const NEW_RELATION: Relation = { sign: "", qs: ["", ""], at: 0 };
+function parseRelation(v: string | undefined): Relation {
+  if (!v) return NEW_RELATION;
+  try { return JSON.parse(v) as Relation; } catch { return NEW_RELATION; }
+}
+/** A relation in the move language: its sign, if one is chosen, then its quantities as numbers. */
+export function relationResponse(r: Pick<Relation, "sign" | "qs">): string {
+  return canon([...(r.sign ? [r.sign] : []), ...r.qs.map((q) => Number(q))]);
+}
+const MAX_QUANTITIES = 8;
+/** The relation editor (the relation-field's language: one relation word and its quantities in role boxes):
+ *  the signs of the relation vocabulary, every one offered whatever the problem; the relation as it reads,
+ *  "? =" then the quantities with the sign between them (before the one quantity for a root); a box is
+ *  chosen by clicking it and built from the digit keys below; a box can be added or taken away. */
+function RelationEditor({ signs, value, onChange, disabled, enter }: { signs: string[]; value: Relation; onChange: (v: Relation) => void; disabled?: boolean; enter: ReactElement }) {
+  const { sign, qs, at } = value;
+  const set = (p: Partial<Relation>) => onChange({ ...value, ...p });
+  const edit = (f: (q: string) => string) => set({ qs: qs.map((q, i) => (i === at ? f(q) : q)) });
+  const box = (q: string, i: number) => (
+    <button key={`q${i}`} type="button" className={`qbox${i === at ? " on" : ""}${q ? "" : " empty"}`} aria-label={`quantity ${i + 1}: ${q || "empty"}`}
+      onClick={() => set({ at: i })} disabled={disabled}>{q ? Number(q).toLocaleString("en-US") : ""}</button>
+  );
+  // between two boxes: the sign chosen, or before a sign is chosen an empty place for it
+  const between = (i: number) => (sign === ROOT_SIGN ? <span key={`s${i}`} className="comma">,</span>
+    : sign ? <span key={`s${i}`} className="sign">{sign}</span> : <span key={`s${i}`} className="sign-slot" aria-label="no sign yet" />);
+  return (
+    <div className="relation-editor">
+      <div className="signs" role="group" aria-label="operation">
+        {signs.map((x) => <button key={x} type="button" className={`sign-key${sign === x ? " on" : ""}`} aria-pressed={sign === x}
+          onClick={() => set({ sign: sign === x ? "" : x })} disabled={disabled}>{x}</button>)}
+      </div>
+      <div className="expr" aria-label="relation">
+        <span className="unknown">? =</span>
+        {sign === ROOT_SIGN && <span className="sign">{sign}</span>}
+        {qs.flatMap((q, i) => (i ? [between(i), box(q, i)] : [box(q, i)]))}
+        <span className="count">
+          <button type="button" aria-label="add a box" onClick={() => set({ qs: [...qs, ""], at: qs.length })} disabled={disabled || qs.length >= MAX_QUANTITIES}>+ box</button>
+          <button type="button" aria-label="take this box away" onClick={() => set({ qs: qs.filter((_, i) => i !== at), at: Math.max(0, Math.min(at, qs.length - 2)) })} disabled={disabled || qs.length <= 1}>− box</button>
+        </span>
+      </div>
+      <div className="pad" role="group" aria-label="digits">
+        {DIGITS.map((d) => <button key={d} type="button" className="tile" onClick={() => edit((q) => (q.length < PLACES ? (q === "0" ? d : q + d) : q))} disabled={disabled}>{d}</button>)}
+        <button type="button" className="tile" aria-label="take back the last digit" onClick={() => edit((q) => q.slice(0, -1))} disabled={disabled}>⌫</button>
+        {enter}
+      </div>
+    </div>
+  );
 }

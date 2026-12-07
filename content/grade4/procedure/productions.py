@@ -287,7 +287,7 @@ PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "p
            # "k times as many as a": a comparison of two quantities, not groups (one quantity is a multiple of the
            # other), so its own recognition, though it finds its unknown by the same operation (LOG item 45)
            "times_as_many": "product"}
-INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷", "square": "√"}
+INVERSE = {"sum": "+", "part": "−", "product": "×", "factor": "÷", "square": "√"}
 
 def _missing_mul(k, total):
     """`k × ? = total` is a recalled fact (the bounds of div.fact), other than × 1 or a number by itself, which

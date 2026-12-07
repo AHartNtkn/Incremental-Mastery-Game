@@ -58,11 +58,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     })));
   }, [pkg, town]); // eslint-disable-line react-hooks/exhaustive-deps
   const model = useMemo(() => new Model(nodes), [nodes]);
-  // each item's stored problems, for the scored groups a day's tasks need (note 129 §3; game.ts withGroups)
-  const drawOf = useMemo(() => (id: string) => { const it = resolveItem(pkg, id)?.item; return it?.draw ? { draw: it.draw, n: it.members?.length ?? 1 } : undefined; }, [pkg]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
-  const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model, drawOf));
+  const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model));
   const [open, setOpen] = useState<Open>(null);
   const [peek, setPeek] = useState<{ id: string; x: number; y: number } | null>(null);
   const [gain, setGain] = useState<{ text: string; k: number } | null>(null);
@@ -71,7 +69,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [playing, setPlaying] = useState<string | null>(null);
 
   useEffect(() => {
-    const h = setInterval(() => setG((x) => advance(x, nodes, model, drawOf)), 1000);
+    const h = setInterval(() => setG((x) => advance(x, nodes, model)), 1000);
     return () => clearInterval(h);
   }, [nodes, model]);
   useEffect(() => {
@@ -287,7 +285,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         />
       )}
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
-      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model, drawOf))}>⏩</button>
+      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
       {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} />}
     </main>
   );

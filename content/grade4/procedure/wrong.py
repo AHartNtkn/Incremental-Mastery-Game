@@ -13,8 +13,8 @@ What is listed, and why (our rule):
     however plausible.
   - A method that gives the same answer whatever the problem (always "carry", always "<") is guessing,
     not a method this file lists: no single problem of a decision can defeat both constant answers, so
-    such guessing is held off where a problem is posed (several problems of different answers together,
-    theory/136) and by the guess-rate gate (G14), not here.
+    such guessing is held off by the bound on what a player without the skill passes a posing
+    (engine/skillfree.ts posingRate, which the packager checks for every problem), not here.
   - A wrong method is listed under every skill whose problems it can pass. Most bugs of a column procedure
     are wrong ways of doing the whole procedure (a child who never carries is doing column addition
     wrongly, and passes every addition with no carry), so they are listed under the procedure, where a
@@ -24,6 +24,10 @@ Sources:
   [BB78]  J. S. Brown and R. R. Burton (1978), Diagnostic models for procedural bugs in basic
           mathematical skills. Cognitive Science 2, 155-192.
   [V90]   K. VanLehn (1990), Mind Bugs: The Origins of Procedural Misconceptions. MIT Press.
+  [HMM95] M. Hegarty, R. E. Mayer and C. A. Monk (1995), Comprehension of arithmetic word problems: a
+          comparison of successful and unsuccessful problem solvers. Journal of Educational Psychology 87,
+          18-32. Unsuccessful solvers translate directly: they take the numbers in the statement and the
+          operation its keyword suggests, without building a model of the situation.
   [F92]   K. C. Fuson (1992), Research on whole number addition and subtraction. In D. Grouws (ed.),
           Handbook of Research on Mathematics Teaching and Learning, 243-275.
 """
@@ -49,7 +53,24 @@ def whole_column_sums(xs):
     return int("".join(str(c) for c in reversed(_columns(xs))))
 
 
+def _story_numbers(v):
+    """The numbers written in a story's clauses, in the order they appear."""
+    import re
+    text = " ".join(x["text"] for x in v if isinstance(x, dict) and "text" in x)
+    return [int(m.replace(",", "")) for m in re.findall(r"\d[\d,]*", text)], text.lower()
+
+
+def keyword_times(v):
+    """Direct translation [HMM95]: "times" in the statement means multiply the numbers it shows."""
+    nums, text = _story_numbers(v)
+    return ["×", *nums] if "times" in text and nums else None
+
+
 WRONG = {
+    "rel.times_as_many": [
+        {"name": "multiplying the numbers shown because the statement says \"times\"", "source": "[HMM95]",
+         "answer": keyword_times},
+    ],
     "add.fact": [
         {"name": "counting on from the first number, counted with it", "source": "[F92]",
          "answer": lambda v: v[0] + v[1] - 1},

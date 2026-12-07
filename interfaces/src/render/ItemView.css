@@ -148,3 +148,25 @@
 .concluded .carrier { justify-self: start; }
 .concluded .reason { padding-left: 18px; border-left: 2px solid var(--faint); }
 .concluded .reason .carrier { font-size: 15px; color: var(--muted); }
+
+/* the relation editor (ItemView.tsx RelationEditor) and a relation written: its sign keys, the relation as it
+   reads with its quantity boxes, the digit keys; a relation made is the quantities with the sign between */
+.f-relation-field { display: block; justify-self: start; padding: 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--well); }
+.relation-editor { display: grid; gap: 12px; }
+.relation-editor .signs { display: flex; gap: 6px; }
+.relation-editor .sign-key { min-width: 52px; min-height: 52px; font-size: 26px; border-radius: 8px; border: 1px solid var(--chip-edge); background: var(--chip-x); cursor: pointer; }
+.relation-editor .sign-key.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.relation-editor .expr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 60px; padding: 6px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--grid); }
+.relation-editor .qbox { min-width: 72px; min-height: 48px; padding: 4px 10px; font-size: 24px; font-variant-numeric: tabular-nums; border-radius: 6px; border: 2px dashed var(--faint); background: var(--canvas); cursor: pointer; }
+.relation-editor .qbox:not(.empty) { border-style: solid; border-color: var(--chip-edge); }
+.relation-editor .qbox.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.relation-editor .count { margin-left: auto; display: flex; gap: 4px; }
+.relation-editor .count button { min-height: 36px; padding: 2px 10px; font-size: 14px; border-radius: 6px; border: 1px solid var(--grid); background: var(--panel); color: var(--muted); cursor: pointer; }
+.relation-editor .pad { display: flex; flex-wrap: wrap; gap: 4px; }
+.relation .sign, .relation-editor .sign, .relation .unknown, .relation-editor .unknown { font-size: 24px; padding: 0 2px; }
+.relation .unknown, .relation-editor .unknown { color: var(--muted); }
+.relation-editor .comma { font-size: 24px; color: var(--muted); }
+.parts.relation { gap: 8px; }
+.relation-editor .sign-slot { width: 26px; height: 26px; border: 2px dashed var(--faint); border-radius: 6px; }
+.relation-editor .pad .enter { margin-left: 16px; }
+.field .enter { min-width: 88px; min-height: 52px; border-radius: 8px; border: 1px solid var(--chip-edge); background: var(--panel); cursor: pointer; }
