@@ -1615,9 +1615,17 @@ def _area_split_quad(v):
 
 def _par_on_line(v):
     """E on the straight line PK, which is parallel to AB: PE is parallel to AB
-    (the same straight line). Inputs: the parallel PK to AB, then P, K, E."""
+    (the same straight line). Inputs: the parallel PK to AB, then P, K, E, and,
+    where a proposition proved that P, K, E are on one straight line (I.14),
+    that fact (a step reads a proved line only by citing it, as I.13 cites a
+    supposed one)."""
     f = one_fact(v[0])
     p, k, e = v[1:4]
+    if len(v) == 5:
+        assert one_fact(v[4]) is not None and one_fact(v[4])[0] == "line" and \
+            {x["pt"] for x in (p, k, e)} <= set(one_fact(v[4])[1]), "not the straight line through P, K, E"
+    else:
+        assert len(v) == 4
     P_, K, E_ = names(v[1:4])
     assert f[0] == "par" and "".join(sorted(P_ + K)) in (f[1], f[2])
     other = f[2] if "".join(sorted(P_ + K)) == f[1] else f[1]
@@ -1625,7 +1633,7 @@ def _par_on_line(v):
     return par(P_ + E_, other)
 
 
-reg("fig.par_on_line", "recognize", arity=4, run=_par_on_line)
+reg("fig.par_on_line", "recognize", arity=None, run=_par_on_line)
 reg("fig.seg_sum", "recognize", arity=3, run=_seg_sum)
 reg("fig.ang_sum", "recognize", arity=4, run=_ang_sum)
 reg("fig.same_angle", "recognize", arity=4, run=_same_angle)
@@ -4480,7 +4488,7 @@ F, PT, OB = "fact", "pt", "obj"
 PAR, PG = "fact:par", "fact:pg"
 _P3, _P4, _P5, _P6, _P7 = [PT] * 3, [PT] * 4, [PT] * 5, [PT] * 6, [PT] * 7
 DECL = {
-    "fig.par_on_line": ([[PAR] + _P3], {"par"}),
+    "fig.par_on_line": ([[PAR] + _P3, [PAR] + _P3 + ["fact:line"]], {"par"}),
     "fig.seg_sum": ([_P3], {"=:s"}),
     "fig.ang_sum": ([_P4], {"=:a"}),
     "fig.same_angle": ([_P4], {"=:a"}),

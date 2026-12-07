@@ -128,10 +128,20 @@ class Trace:
             k = prod["extras"]
             inputs = list(inputs[:k]) + [self.points[n] for n in P.extra_names([i.value for i in inputs[:k]], k)]
         vals = [i.value for i in inputs]
+        # a straight line a proposition proves (I.14) is known to a step that
+        # cites it as an input, and to no other: the step reads it, so it
+        # depends on it (note 61 F2)
+        known = self.lines
+        cited = [set(f[1]) for v in vals for f in (P.facts_of(v) if P.is_fact(v) or isinstance(v, list) else [])
+                 if P.is_fact(f) and f[0] == "line"]
+        if cited:
+            known = [set(L) for L in self.lines]
+            for L in cited:
+                P.add_line(known, L)
         # the readings the production makes are held to the margin (note 62
         # G2); a supposition's figure is not drawn to scale (note 51)
         P.READING.update(scale=self.scale, log=None if self.scope else [],
-                         known=None if self.scope else (dict(self.coords), self.lines),
+                         known=None if self.scope else (dict(self.coords), known),
                          relations=self.relations, pars=list(self.pars))
         try:
             result = self._run(rule, prod, vals, result, out, side)
@@ -200,8 +210,10 @@ class Trace:
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)
         self.pars += P.pars_of(result)
+        proved = [set(f[1]) for f in P.facts_of(result) if P.is_fact(f) and f[0] == "line"]
         for L in P.step_lines(rule, vals, result):
-            P.add_line(self.lines, L)
+            if L not in proved:
+                P.add_line(self.lines, L)
         ref = Ref(f"step:{sid}", result)
         if P.is_point(result):
             self.points.setdefault(result["pt"], ref)
