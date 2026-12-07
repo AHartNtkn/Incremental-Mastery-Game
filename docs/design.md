@@ -213,44 +213,6 @@ available, they should dominate the other options" (11-26 18:58).
   Always." What problems a skill has, and what form they take, is part of
   that skill's own definition (12-03 13:10). Every rule, gate and tool
   applies the same way to every skill.
-- **Sources say what content a skill contains, and nothing else.**
-  The project lead, 12-02 16:38: "It goes directly against the philosophy o
-  building a mastery learning DAG to even care about specific sources in
-  the first place. Sources can inform what content a topic contains.
-  That's it. Fixating on a specific source is completely antithetical, and
-  the standards for appropriateness must come from the skill judgement
-  criteria. If those have a flaw, articulate the flaw. Don't incorporate
-  outside standards." (his reply to a 16:30 report that a thread had
-  used published grade 4 standards). The same holds
-  for order: "We should not recapitulate subject matter based on history
-  and how it's historically been taught ... you're turning happenstance
-  into a law of nature when the entire point of mathematically
-  investigating these things is to explicitly not do that" (11-24 20:39),
-  and for names: "the by far most common failure mode is to essentially
-  recapitulate existing descriptions from textbooks and using those as
-  skill nodes" (11-24 20:43). Nor does a source's tagging decide what is in a
-  subject's domain: asked "May grade 4 problems still come from state
-  exams, filtered by their standards tags?", the project lead chose "Exams as
-  content only" (12-02 16:54): exam problems still say what a skill
-  contains, and their standards tags do not filter which items are in. So a subject's scope is the
-  subject his goal names, sampled whole by the instruments built for it;
-  where an instrument covers more, an item is in when its worked solution
-  uses only the target's content (note 39 S3, rewritten 12-02; note 50
-  H1). For the grade 4 demo the project lead kept the part
-  already built ("Keep the current part", 12-02 16:58): its scope is his
-  goal, not the tags that first picked it (`content/grade4/procedure/domain/README.md`).
-- **An item is in a subject's domain when the subject alone solves it.**
-  Asked "Which later-book exam problems count as Book I problems?",
-  the project lead chose "Any solvable with Book I alone" (12-02 18:24 UTC) over
-  "Only those in Book I's own terms"; the card said of his choice: "Most
-  problems from the next three books come in, since Book I can in
-  principle prove them." So an item of a wider instrument is in when it
-  has a worked solution every step of which applies the subject's own
-  definitions, postulates, axioms and results, or the definition of a
-  notion the item's statement uses; any property of such a notion that
-  the solution needs is proved inside it from the subject. A notion
-  defined only in another part of the text does not by itself put an item
-  out; an item is out when no such solution exists (note 134 C4).
 - **Where problem sets are few, we write our own.** The project lead, 12-02 19:52:
   "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." So a subject without enough problem sets gets an authored set
   aimed at full coverage, with our own worked solutions, and P derives its

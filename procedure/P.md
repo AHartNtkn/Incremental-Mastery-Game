@@ -55,6 +55,10 @@ and traces), `check.py --stage translate` and `interfaces/src/engine/`
 **Memory can't stand in for skill.** The set is large enough that when a problem comes back, the player is unlikely to remember its answer. A set that's too small is reported short.
 
 
+## What a DAG covers
+
+**What a DAG covers.** A DAG is built to cover a subject, such as fourth-grade math or Book I of Euclid. What belongs to a subject isn't sharply defined, and no rule settles it. The best guide is material described as being about that subject, especially problems for it shown with their full solutions. Most of the skills those solutions use should be fairly clear. Whoever builds the DAG has to make an honest effort to be thorough, including every skill the subject really involves and leaving out what isn't relevant to it.
+
 ## 7. Identifying the skills, and their grain
 
 Revised 2026-11-24 after the project lead's follow-ups. Before anything can be
