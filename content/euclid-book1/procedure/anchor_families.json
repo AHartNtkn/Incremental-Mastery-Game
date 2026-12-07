@@ -8793,9 +8793,9 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.I.36",
+  "id": "anchor.aux:I.33",
   "kind": "anchor",
-  "rule": "I.36",
+  "rule": "I.33",
   "givens": [
    "A",
    "B",
@@ -8804,14 +8804,9 @@
    "E",
    "F",
    "G",
-   "K",
-   "L",
-   "M",
-   "N",
-   "Y",
+   "H",
    "d1",
    "d10",
-   "d11",
    "d2",
    "d3",
    "d4",
@@ -8823,30 +8818,50 @@
    "h1",
    "h2",
    "h3",
-   "h4",
    "l1",
-   "l10",
-   "l11",
-   "l12",
-   "l13",
    "l2",
    "l3",
-   "l4",
-   "l5",
-   "l6",
-   "l7",
-   "l8",
-   "l9"
+   "l4"
   ],
-  "about": "one application of I.36 on given premises (P step 4 anchor, outside the support of D)",
+  "about": "I.33 made for I.30, with the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": [
+   "par",
+   "BC",
+   "EG"
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
+ },
+ {
+  "id": "anchor.lem.square_figure",
+  "kind": "anchor",
+  "rule": "lem.square_figure",
+  "givens": [
+   "H",
+   "L",
+   "M",
+   "N",
+   "U",
+   "d1",
+   "d2",
+   "h1",
+   "l1",
+   "l2",
+   "l3",
+   "l4"
+  ],
+  "about": "one application of lem.square_figure on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    "=",
    [
-    "q:BEFK"
+    "S:HL"
    ],
    [
-    "q:BKLN"
+    "q:HKPL"
    ]
   ],
   "params": {},
@@ -8855,60 +8870,24 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.pick:any:I.36",
+  "id": "anchor.pick:any:lem.square_figure",
   "kind": "anchor",
-  "rule": "I.36",
+  "rule": "lem.square_figure",
   "givens": [
-   "A",
    "B",
-   "C",
-   "D",
-   "E",
-   "F",
    "G",
-   "K",
-   "L",
-   "M",
-   "N",
-   "Y",
    "d1",
-   "d10",
-   "d11",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "d9",
-   "h1",
-   "h2",
-   "h3",
-   "h4",
-   "l1",
-   "l10",
-   "l11",
-   "l12",
-   "l13",
-   "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6",
-   "l7",
-   "l8",
-   "l9"
+   "h1"
   ],
-  "about": "one application of I.36 on given premises (P step 4 anchor, outside the support of D)",
+  "about": "one application of lem.square_figure on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    "=",
    [
-    "q:BEFK"
+    "S:BG"
    ],
    [
-    "q:BKLN"
+    "q:BGPQ"
    ]
   ],
   "params": {},
@@ -9062,120 +9041,6 @@
   "goal": [
    "line",
    "AKH"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.ax.common_figure",
-  "kind": "anchor",
-  "rule": "ax.common_figure",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "F",
-   "G",
-   "K",
-   "L",
-   "M",
-   "N",
-   "Y",
-   "d1",
-   "d10",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "d9",
-   "l1",
-   "l10",
-   "l11",
-   "l12",
-   "l13",
-   "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6",
-   "l7",
-   "l8",
-   "l9"
-  ],
-  "about": "one application of ax.common_figure on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "q:ABKG"
-   ],
-   [
-    "q:ABKG"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:ax.common_figure",
-  "kind": "anchor",
-  "rule": "ax.common_figure",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "F",
-   "G",
-   "K",
-   "L",
-   "M",
-   "N",
-   "Y",
-   "d1",
-   "d10",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "d9",
-   "l1",
-   "l10",
-   "l11",
-   "l12",
-   "l13",
-   "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6",
-   "l7",
-   "l8",
-   "l9"
-  ],
-  "about": "one application of ax.common_figure on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "q:ABKG"
-   ],
-   [
-    "q:ABKG"
-   ]
   ],
   "params": {},
   "constraints": [],
@@ -9424,109 +9289,6 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.aux:I.33",
-  "kind": "anchor",
-  "rule": "I.33",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "F",
-   "G",
-   "H",
-   "d1",
-   "d10",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "d9",
-   "h1",
-   "h2",
-   "h3",
-   "l1",
-   "l2",
-   "l3",
-   "l4"
-  ],
-  "about": "I.33 made for I.30, with the steps between, on given premises (note 147 §4)",
-  "requested": null,
-  "goal": [
-   "par",
-   "BC",
-   "EG"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "aux"
- },
- {
-  "id": "anchor.lem.square_figure",
-  "kind": "anchor",
-  "rule": "lem.square_figure",
-  "givens": [
-   "H",
-   "L",
-   "M",
-   "N",
-   "U",
-   "d1",
-   "d2",
-   "h1",
-   "l1",
-   "l2",
-   "l3",
-   "l4"
-  ],
-  "about": "one application of lem.square_figure on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "S:HL"
-   ],
-   [
-    "q:HKPL"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:lem.square_figure",
-  "kind": "anchor",
-  "rule": "lem.square_figure",
-  "givens": [
-   "B",
-   "G",
-   "d1",
-   "h1"
-  ],
-  "about": "one application of lem.square_figure on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "S:BG"
-   ],
-   [
-    "q:BGPQ"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
   "id": "anchor.c.I44",
   "kind": "anchor",
   "rule": "c.I44",
@@ -9679,6 +9441,244 @@
   "constraints": [],
   "fixed": {},
   "checker": "aux"
+ },
+ {
+  "id": "anchor.I.36",
+  "kind": "anchor",
+  "rule": "I.36",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K",
+   "L",
+   "M",
+   "N",
+   "Y",
+   "d1",
+   "d10",
+   "d11",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "l1",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of I.36 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "q:BEFK"
+   ],
+   [
+    "q:BKLN"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:I.36",
+  "kind": "anchor",
+  "rule": "I.36",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K",
+   "L",
+   "M",
+   "N",
+   "Y",
+   "d1",
+   "d10",
+   "d11",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "l1",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of I.36 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "q:BEFK"
+   ],
+   [
+    "q:BKLN"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.ax.common_figure",
+  "kind": "anchor",
+  "rule": "ax.common_figure",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K",
+   "L",
+   "M",
+   "N",
+   "Y",
+   "d1",
+   "d10",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "l1",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of ax.common_figure on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "q:ABKG"
+   ],
+   [
+    "q:ABKG"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:ax.common_figure",
+  "kind": "anchor",
+  "rule": "ax.common_figure",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K",
+   "L",
+   "M",
+   "N",
+   "Y",
+   "d1",
+   "d10",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "l1",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of ax.common_figure on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "q:ABKG"
+   ],
+   [
+    "q:ABKG"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
  },
  {
   "id": "anchor.I.47",

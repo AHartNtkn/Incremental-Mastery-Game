@@ -174,56 +174,56 @@ def pappus(params):
     pCK = t.step("def.parallelogram", [t.g("h3")], "and AL and CK are parallel", result=P.par("AL", "CK"))
     eCK = t.step("I.34", [t.g("h3")], "the opposite sides of a parallelogram are equal: AL equals CK")
     eCK = pick(eCK, eq([seg("A", "L")], [seg("C", "K")]))
-    # where the straight lines meet
-    X = line_meet(t, L, A, Ee, D, "X")
-    Y = line_meet(t, K, C, G, F, "Y")
+    # where HB produced meets AC and LK
     M = line_meet(t, H, B, A, C, "M")
     N = line_meet(t, H, B, L, K, "N")
-    # the parallelogram ABHX, equal to ABDE (I.35)
-    p1 = t.step("fig.par_on_line", [pDE, D, Ee, H], "H is on ED produced, so DH is parallel to AB")
-    pXH = t.step("fig.par_on_line", [p1, H, D, X], "X is on the same straight line, so HX is parallel to AB")
-    pAX = t.step("fig.par_on_line", [t.g("h4"), A, L, X], "X is on LA produced, so AX is parallel to BH")
-    q1 = t.step("def.parallelogram_from", [A, B, H, X, pXH, pAX], "AB is parallel to HX and AX to BH: ABHX is a parallelogram")
-    c1 = t.step("ax.common", [A, B], "AB is the base of both parallelograms ABDE and ABHX")
-    e1 = t.step("I.35", i36(t, [c1, pDE, t.g("h1"), q1, A, B, D, Ee, A, B, H, X]),
-                "the parallelograms ABDE and ABHX are on the same base AB and between the same parallels AB and EH: they are equal")
-    # the parallelogram AMNL, equal to ABHX (I.36)
+    # ABDE is double the triangle ABH (I.41), and ABH is half the parallelogram ALBH (I.34)
+    d1 = t.step("I.41", [pDE, t.g("h1"), A, B, D, Ee, H],
+                "the parallelogram ABDE and the triangle ABH are on the same base AB and between the same parallels AB and EH: the parallelogram is double of the triangle")
+    t.step("g.join", [A, H], "join AH")
+    t.step("g.join", [L, B], "join LB")
+    j = t.step("I.33", [t.g("h5"), t.g("h4"), A, L, H, B], "AL and HB are equal and parallel, so AH and LB, which join their ends, are equal and parallel")
+    q1 = t.step("def.parallelogram_from", [A, L, B, H, pick(j, P.par("AH", "LB")), t.g("h4")], "AL is parallel to BH and LB to AH: ALBH is a parallelogram")
+    k1 = t.step("I.34", [q1], "the diameter AB bisects the parallelogram ALBH: the triangles ABH and ABL are equal")
+    k1 = pick(k1, eq([P.tri("A", "B", "H")], [P.tri("A", "B", "L")]))
+    # AMNL is double the triangle ABL
     p2 = t.step("fig.par_on_line", [pKL, A, C, M], "M is on AC, so AM is parallel to LK")
     pLN = t.step("fig.par_on_line", [p2, L, K, N], "N is on LK, so LN is parallel to AM")
     p3 = t.step("fig.par_on_line", [t.g("h4"), H, B, M], "M is on HB produced, so HM is parallel to AL")
     pMN = t.step("fig.par_on_line", [p3, M, H, N], "N is on the same straight line, so MN is parallel to AL")
     q2 = t.step("def.parallelogram_from", [A, M, N, L, pLN, pMN], "AM is parallel to LN and AL to MN: AMNL is a parallelogram")
-    e2 = t.step("I.34", [q1], "the opposite sides of the parallelogram ABHX are equal: AX equals BH")
-    e2 = t.step("ax.trans", [pick(e2, eq([seg("A", "X")], [seg("B", "H")])), t.g("h5")], "and AL equals BH: so AX equals AL")
-    e3 = t.step("I.36", i36(t, [e2, t.g("h4"), q1, q2, X, A, B, H, A, L, N, M]),
-                "the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal")
-    r1 = t.step("ax.trans", [e1, e3], "so the parallelogram ABDE equals AMNL")
-    # the parallelogram CBHY, equal to BFGC (I.35)
-    p4 = t.step("fig.par_on_line", [pFG, G, F, H], "H is on GF produced, so GH is parallel to BC")
-    pYH = t.step("fig.par_on_line", [p4, H, G, Y], "Y is on the same straight line, so HY is parallel to BC")
+    d4 = t.step("I.41", [pMN, q2, L, A, M, N, B],
+                "the parallelogram AMNL and the triangle LAB are on the same base LA and between the same parallels AL and MN: the parallelogram is double of the triangle")
+    r1 = t.step("ax.subst", [d1, k1], "put the triangle ABL for one of the triangles ABH", out=P.tri("A", "B", "H"))
+    r1 = t.step("ax.subst", [r1, k1], "and for the other: ABDE is double the triangle ABL", out=P.tri("A", "B", "H"))
+    r1 = t.step("ax.trans", [r1, d4], "as AMNL is: so the parallelogram ABDE equals AMNL")
+    # BFGC is double the triangle CBH (I.41), and CBH is half the parallelogram CKBH (I.34)
+    d5 = t.step("I.41", [pFG, t.g("h2"), C, B, F, G, H],
+                "the parallelogram BFGC and the triangle CBH are on the same base BC and between the same parallels BC and GH: the parallelogram is double of the triangle")
     pCB = t.step("I.30", i30(t, pCK, t.g("h4")), "CK and BH are both parallel to AL, so they are parallel to one another")
-    pCY = t.step("fig.par_on_line", [pCB, C, K, Y], "Y is on KC produced, so CY is parallel to BH")
-    q3 = t.step("def.parallelogram_from", [C, B, H, Y, pYH, pCY], "BC is parallel to HY and CY to BH: CBHY is a parallelogram")
-    c2 = t.step("ax.common", [B, C], "BC is the base of both parallelograms BFGC and CBHY")
-    e4 = t.step("I.35", i36(t, [c2, pFG, t.g("h2"), q3, B, C, G, F, B, C, Y, H]),
-                "the parallelograms BFGC and CBHY are on the same base BC and between the same parallels BC and GH: they are equal")
-    # the parallelogram MCKN, equal to CBHY (I.36)
+    e5 = t.step("ax.trans", [eCK, t.g("h5")], "CK and BH both equal AL: so CK equals BH")
+    t.step("g.join", [C, H], "join CH")
+    t.step("g.join", [K, B], "join KB")
+    j2 = t.step("I.33", [e5, pCB, C, K, H, B], "CK and HB are equal and parallel, so CH and KB, which join their ends, are equal and parallel")
+    q3 = t.step("def.parallelogram_from", [C, K, B, H, pick(j2, P.par("CH", "KB")), pCB], "CK is parallel to BH and KB to CH: CKBH is a parallelogram")
+    k2 = t.step("I.34", [q3], "the diameter CB bisects the parallelogram CKBH: the triangles CBH and CBK are equal")
+    k2 = pick(k2, eq([P.tri("C", "B", "H")], [P.tri("C", "B", "K")]))
+    # MCKN is double the triangle KCB
     p5 = t.step("fig.par_on_line", [pKL, C, A, M], "M is on CA, so CM is parallel to KL")
     pKN = t.step("fig.par_on_line", [p5, K, L, N], "N is on KL, so KN is parallel to CM")
     pNK = t.step("I.30", i30(t, pMN, pCK), "MN and CK are both parallel to AL, so they are parallel to one another")
     q4 = t.step("def.parallelogram_from", [M, C, K, N, pKN, pNK], "MC is parallel to NK and MN to CK: MCKN is a parallelogram")
-    e5 = t.step("I.34", [q3], "the opposite sides of the parallelogram CBHY are equal: CY equals BH")
-    e5 = t.step("ax.trans", [pick(e5, eq([seg("C", "Y")], [seg("B", "H")])), t.g("h5")], "and BH equals AL: so CY equals AL")
-    e5 = t.step("ax.trans", [e5, eCK], "and AL equals CK: so CY equals CK")
-    e6 = t.step("I.36", i36(t, [e5, pCB, q3, q4, Y, C, B, H, C, K, N, M]),
-                "the parallelograms CBHY and MCKN are on the equal bases YC and CK, in one straight line, and between the same parallels YK and HN: they are equal")
-    r2 = t.step("ax.trans", [e4, e6], "so the parallelogram BFGC equals MCKN")
+    d8 = t.step("I.41", [pNK, q4, K, C, M, N, B],
+                "the parallelogram MCKN and the triangle KCB are on the same base KC and between the same parallels CK and MN: the parallelogram is double of the triangle")
+    r2 = t.step("ax.subst", [d5, k2], "put the triangle CBK for one of the triangles CBH", out=P.tri("C", "B", "H"))
+    r2 = t.step("ax.subst", [r2, k2], "and for the other: BFGC is double the triangle CBK", out=P.tri("C", "B", "H"))
+    r2 = t.step("ax.trans", [r2, d8], "as MCKN is: so the parallelogram BFGC equals MCKN")
     # together
     s = t.step("ax.add", [r1, r2], "add the equals: ABDE and BFGC together equal AMNL and MCKN together",
                result=eq([P.quad(*"ABDE"), P.quad(*"BFGC")], [P.quad(*"AMNL"), P.quad(*"MCKN")]))
     w = t.step("fig.area_split", [A, C, K, L, M, N], "MN cuts the parallelogram ACKL into AMNL and MCKN")
     t.step("ax.trans", [w, s], "so the parallelogram ACKL equals the parallelograms ABDE and BFGC together")
-    return g, [("same_and_equal_bases", t)]
+    return g, [("halves_of_parallelograms", t)]
 
 
 # ---------------------------------------------------------------- quadrilateral_half_the_triangle

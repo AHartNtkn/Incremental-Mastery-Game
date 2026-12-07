@@ -166,7 +166,7 @@
  },
  "traces": [
   {
-   "method": "same_and_equal_bases",
+   "method": "halves_of_parallelograms",
    "steps": [
     {
      "id": "s1",
@@ -317,10 +317,10 @@
        ]
       ]
      ],
-     "reason": "the opposite sides of a parallelogram are equal: AL equals CK, so that: the parallelograms CBHY and MCKN are on the equal bases YC and CK, in one straight line, and between the same parallels YK and HN: they are equal",
+     "reason": "the opposite sides of a parallelogram are equal: AL equals CK, so that: CK and HB are equal and parallel, so CH and KB, which join their ends, are equal and parallel",
      "aux": {
-      "for": "I.36",
-      "at": "s46"
+      "for": "I.33",
+      "at": "s31"
      },
      "pick": {
       "goal": "=:s",
@@ -339,190 +339,6 @@
     },
     {
      "id": "s6",
-     "rule": "rec.meets",
-     "inputs": [
-      "given:L",
-      "given:A",
-      "given:E",
-      "given:D"
-     ],
-     "result": "beyond A, between E and D",
-     "reason": "the straight line LA meets ED beyond A, between E and D",
-     "kind": "decision",
-     "options": [
-      "between L and A, between E and D",
-      "between L and A, beyond D",
-      "between L and A, beyond E",
-      "between L and A, at E",
-      "between L and A, at D",
-      "beyond A, between E and D",
-      "beyond A, beyond D",
-      "beyond A, beyond E",
-      "beyond A, at E",
-      "beyond A, at D",
-      "beyond L, between E and D",
-      "beyond L, beyond D",
-      "beyond L, beyond E",
-      "beyond L, at E",
-      "beyond L, at D",
-      "at L, between E and D",
-      "at L, beyond D",
-      "at L, beyond E",
-      "at A, between E and D",
-      "at A, beyond D",
-      "at A, beyond E"
-     ],
-     "feature": "where the straight line LA meets the straight line ED: between L and A, beyond A, beyond L or at either, and between E and D, beyond either end or at either"
-    },
-    {
-     "id": "s7",
-     "rule": "g.produce",
-     "inputs": [
-      "given:sLA",
-      "given:L",
-      "given:A"
-     ],
-     "result": {
-      "ray": [
-       "L",
-       "A"
-      ]
-     },
-     "reason": "produce LA beyond A, towards ED, so that: the parallelograms ABDE and ABHX are on the same base AB and between the same parallels AB and EH: they are equal",
-     "aux": {
-      "for": "I.35",
-      "at": "s22"
-     }
-    },
-    {
-     "id": "s8",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s7",
-      "given:sDE",
-      "given:L",
-      "given:A",
-      "given:E",
-      "given:D"
-     ],
-     "result": {
-      "pt": "X",
-      "at": [
-       0.191111112,
-       0.696666667
-      ],
-      "on": [
-       {
-        "ray": [
-         "L",
-         "A"
-        ]
-       },
-       {
-        "seg": "DE"
-       }
-      ]
-     },
-     "reason": "mark X where it meets ED, so that: the parallelograms ABDE and ABHX are on the same base AB and between the same parallels AB and EH: they are equal",
-     "aux": {
-      "for": "I.35",
-      "at": "s22"
-     }
-    },
-    {
-     "id": "s9",
-     "rule": "rec.meets",
-     "inputs": [
-      "given:K",
-      "given:C",
-      "given:G",
-      "given:F"
-     ],
-     "result": "beyond C, between G and F",
-     "reason": "the straight line KC meets GF beyond C, between G and F",
-     "kind": "decision",
-     "options": [
-      "between K and C, between G and F",
-      "between K and C, beyond F",
-      "between K and C, beyond G",
-      "between K and C, at G",
-      "between K and C, at F",
-      "beyond C, between G and F",
-      "beyond C, beyond F",
-      "beyond C, beyond G",
-      "beyond C, at G",
-      "beyond C, at F",
-      "beyond K, between G and F",
-      "beyond K, beyond F",
-      "beyond K, beyond G",
-      "beyond K, at G",
-      "beyond K, at F",
-      "at K, between G and F",
-      "at K, beyond F",
-      "at K, beyond G",
-      "at C, between G and F",
-      "at C, beyond F",
-      "at C, beyond G"
-     ],
-     "feature": "where the straight line KC meets the straight line GF: between K and C, beyond C, beyond K or at either, and between G and F, beyond either end or at either"
-    },
-    {
-     "id": "s10",
-     "rule": "g.produce",
-     "inputs": [
-      "given:sCK",
-      "given:K",
-      "given:C"
-     ],
-     "result": {
-      "ray": [
-       "K",
-       "C"
-      ]
-     },
-     "reason": "produce KC beyond C, towards GF, so that: the parallelograms BFGC and CBHY are on the same base BC and between the same parallels BC and GH: they are equal",
-     "aux": {
-      "for": "I.35",
-      "at": "s38"
-     }
-    },
-    {
-     "id": "s11",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s10",
-      "given:sFG",
-      "given:K",
-      "given:C",
-      "given:G",
-      "given:F"
-     ],
-     "result": {
-      "pt": "Y",
-      "at": [
-       0.791111112,
-       0.696666666
-      ],
-      "on": [
-       {
-        "ray": [
-         "K",
-         "C"
-        ]
-       },
-       {
-        "seg": "FG"
-       }
-      ]
-     },
-     "reason": "mark Y where it meets GF, so that: the parallelograms BFGC and CBHY are on the same base BC and between the same parallels BC and GH: they are equal",
-     "aux": {
-      "for": "I.35",
-      "at": "s38"
-     }
-    },
-    {
-     "id": "s12",
      "rule": "rec.meets",
      "inputs": [
       "given:H",
@@ -559,7 +375,7 @@
      "feature": "where the straight line HB meets the straight line AC: between H and B, beyond B, beyond H or at either, and between A and C, beyond either end or at either"
     },
     {
-     "id": "s13",
+     "id": "s7",
      "rule": "g.produce",
      "inputs": [
       "given:sHB",
@@ -572,17 +388,17 @@
        "B"
       ]
      },
-     "reason": "produce HB beyond B, towards AC, so that: the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal",
+     "reason": "produce HB beyond B, towards AC, so that: the parallelogram AMNL and the triangle LAB are on the same base LA and between the same parallels AL and MN: the parallelogram is double of the triangle",
      "aux": {
-      "for": "I.36",
-      "at": "s30"
+      "for": "I.41",
+      "at": "s22"
      }
     },
     {
-     "id": "s14",
+     "id": "s8",
      "rule": "g.mark",
      "inputs": [
-      "step:s13",
+      "step:s7",
       "given:sCA",
       "given:H",
       "given:B",
@@ -607,14 +423,14 @@
        }
       ]
      },
-     "reason": "mark M where it meets AC, so that: the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal",
+     "reason": "mark M where it meets AC, so that: the parallelogram AMNL and the triangle LAB are on the same base LA and between the same parallels AL and MN: the parallelogram is double of the triangle",
      "aux": {
-      "for": "I.36",
-      "at": "s30"
+      "for": "I.41",
+      "at": "s22"
      }
     },
     {
-     "id": "s15",
+     "id": "s9",
      "rule": "rec.meets",
      "inputs": [
       "given:H",
@@ -651,10 +467,10 @@
      "feature": "where the straight line HB meets the straight line LK: between H and B, beyond B, beyond H or at either, and between L and K, beyond either end or at either"
     },
     {
-     "id": "s16",
+     "id": "s10",
      "rule": "g.mark",
      "inputs": [
-      "step:s13",
+      "step:s7",
       "given:sKL",
       "given:H",
       "given:B",
@@ -679,81 +495,111 @@
        }
       ]
      },
-     "reason": "mark N where it meets LK, so that: the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal",
+     "reason": "mark N where it meets LK, so that: the parallelogram AMNL and the triangle LAB are on the same base LA and between the same parallels AL and MN: the parallelogram is double of the triangle",
      "aux": {
-      "for": "I.36",
-      "at": "s30"
+      "for": "I.41",
+      "at": "s22"
      }
     },
     {
-     "id": "s17",
-     "rule": "fig.par_on_line",
+     "id": "s11",
+     "rule": "I.41",
      "inputs": [
       "step:s1",
+      "given:h1",
+      "given:A",
+      "given:B",
       "given:D",
       "given:E",
       "given:H"
      ],
      "result": [
-      "par",
-      "AB",
-      "DH"
+      "=",
+      [
+       "q:ABDE"
+      ],
+      [
+       "t:ABH",
+       "t:ABH"
+      ]
      ],
-     "reason": "H is on ED produced, so DH is parallel to AB",
+     "reason": "the parallelogram ABDE and the triangle ABH are on the same base AB and between the same parallels AB and EH: the parallelogram is double of the triangle",
      "pick": {
       "goal": "any",
       "menu": [
-       "I.30",
-       "I.33",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
+       "I.41",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
       ]
      }
     },
     {
-     "id": "s18",
-     "rule": "fig.par_on_line",
+     "id": "s12",
+     "rule": "g.join",
      "inputs": [
-      "step:s17",
-      "given:H",
-      "given:D",
-      "step:s8"
+      "given:A",
+      "given:H"
      ],
-     "result": [
-      "par",
-      "AB",
-      "HX"
-     ],
-     "reason": "X is on the same straight line, so HX is parallel to AB",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "I.33",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
+     "result": {
+      "seg": "AH"
+     },
+     "reason": "join AH, so that: AL and HB are equal and parallel, so AH and LB, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s14"
      }
     },
     {
-     "id": "s19",
-     "rule": "fig.par_on_line",
+     "id": "s13",
+     "rule": "g.join",
      "inputs": [
+      "given:L",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BL"
+     },
+     "reason": "join LB, so that: AL and HB are equal and parallel, so AH and LB, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s14"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "I.33",
+     "inputs": [
+      "given:h5",
       "given:h4",
       "given:A",
       "given:L",
-      "step:s8"
+      "given:H",
+      "given:B"
      ],
      "result": [
-      "par",
-      "AX",
-      "BH"
+      [
+       "=",
+       [
+        "s:AH"
+       ],
+       [
+        "s:BL"
+       ]
+      ],
+      [
+       "par",
+       "AH",
+       "BL"
+      ]
      ],
-     "reason": "X is on LA produced, so AX is parallel to BH",
+     "reason": "AL and HB are equal and parallel, so AH and LB, which join their ends, are equal and parallel, so that: the diameter AB bisects the parallelogram ALBH: the triangles ABH and ABL are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s16"
+     },
      "pick": {
-      "goal": "any",
+      "goal": "par",
       "menu": [
        "I.30",
        "I.33",
@@ -764,21 +610,21 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s15",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
+      "given:L",
       "given:B",
       "given:H",
-      "step:s8",
-      "step:s18",
-      "step:s19"
+      "step:s14#1",
+      "given:h4"
      ],
      "result": [
       "pg",
-      "ABHX"
+      "AHBL"
      ],
-     "reason": "AB is parallel to HX and AX to BH: ABHX is a parallelogram",
+     "reason": "AL is parallel to BH and LB to AH: ALBH is a parallelogram",
      "pick": {
       "goal": "any",
       "menu": [
@@ -790,86 +636,90 @@
      }
     },
     {
-     "id": "s21",
-     "rule": "ax.common",
+     "id": "s16",
+     "rule": "I.34",
      "inputs": [
-      "given:A",
-      "given:B"
+      "step:s15"
      ],
      "result": [
-      "=",
       [
-       "s:AB"
+       "=",
+       [
+        "s:AH"
+       ],
+       [
+        "s:BL"
+       ]
       ],
       [
-       "s:AB"
+       "=",
+       [
+        "s:AL"
+       ],
+       [
+        "s:BH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:HAL"
+       ],
+       [
+        "a:HBL"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AHB"
+       ],
+       [
+        "a:ALB"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABH"
+       ],
+       [
+        "t:ABL"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:AHL"
+       ],
+       [
+        "t:BHL"
+       ]
       ]
      ],
-     "reason": "AB is the base of both parallelograms ABDE and ABHX",
+     "reason": "the diameter AB bisects the parallelogram ALBH: the triangles ABH and ABL are equal",
      "pick": {
-      "goal": "any",
+      "goal": "=:t",
       "menu": [
-       "I.33",
        "I.34",
+       "I.37",
        "I.4",
        "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "fig.seg_sum"
-      ]
-     }
-    },
-    {
-     "id": "s22",
-     "rule": "I.35",
-     "inputs": [
-      "step:s21",
-      "step:s1",
-      "given:h1",
-      "step:s20",
-      "given:A",
-      "given:B",
-      "given:D",
-      "given:E",
-      "given:A",
-      "given:B",
-      "given:H",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABDE"
-      ],
-      [
-       "q:ABHX"
-      ]
-     ],
-     "reason": "the parallelograms ABDE and ABHX are on the same base AB and between the same parallels AB and EH: they are equal",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
        "ax.common_figure",
-       "c.I45",
-       "fig.area_split"
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
       ]
      }
     },
     {
-     "id": "s23",
+     "id": "s17",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s3",
       "given:A",
       "given:C",
-      "step:s14"
+      "step:s8"
      ],
      "result": [
       "par",
@@ -889,13 +739,13 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s18",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s23",
+      "step:s17",
       "given:L",
       "given:K",
-      "step:s16"
+      "step:s10"
      ],
      "result": [
       "par",
@@ -915,13 +765,13 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s19",
      "rule": "fig.par_on_line",
      "inputs": [
       "given:h4",
       "given:H",
       "given:B",
-      "step:s14"
+      "step:s8"
      ],
      "result": [
       "par",
@@ -941,13 +791,13 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s20",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s25",
-      "step:s14",
+      "step:s19",
+      "step:s8",
       "given:H",
-      "step:s16"
+      "step:s10"
      ],
      "result": [
       "par",
@@ -967,15 +817,15 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s21",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
-      "step:s14",
-      "step:s16",
+      "step:s8",
+      "step:s10",
       "given:L",
-      "step:s24",
-      "step:s26"
+      "step:s18",
+      "step:s20"
      ],
      "result": [
       "pg",
@@ -993,74 +843,221 @@
      }
     },
     {
-     "id": "s28",
-     "rule": "I.34",
+     "id": "s22",
+     "rule": "I.41",
      "inputs": [
-      "step:s20"
+      "step:s20",
+      "step:s21",
+      "given:L",
+      "given:A",
+      "step:s8",
+      "step:s10",
+      "given:B"
      ],
      "result": [
+      "=",
       [
-       "=",
-       [
-        "s:AB"
-       ],
-       [
-        "s:HX"
-       ]
+       "q:ALNM"
       ],
       [
-       "=",
-       [
-        "s:AX"
-       ],
-       [
-        "s:BH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BAX"
-       ],
-       [
-        "a:BHX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:ABH"
-       ],
-       [
-        "a:AXH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABH"
-       ],
-       [
-        "t:AHX"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABX"
-       ],
-       [
-        "t:BHX"
-       ]
+       "t:ABL",
+       "t:ABL"
       ]
      ],
-     "reason": "the opposite sides of the parallelogram ABHX are equal: AX equals BH, so that: the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal",
+     "reason": "the parallelogram AMNL and the triangle LAB are on the same base LA and between the same parallels AL and MN: the parallelogram is double of the triangle",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s16#4"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABDE"
+      ],
+      [
+       "t:ABH",
+       "t:ABL"
+      ]
+     ],
+     "reason": "put the triangle ABL for one of the triangles ABH",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s23",
+      "step:s16#4"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABDE"
+      ],
+      [
+       "t:ABL",
+       "t:ABL"
+      ]
+     ],
+     "reason": "and for the other: ABDE is double the triangle ABL",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s24",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABDE"
+      ],
+      [
+       "q:ALNM"
+      ]
+     ],
+     "reason": "as AMNL is: so the parallelogram ABDE equals AMNL",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.common_figure",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "I.41",
+     "inputs": [
+      "step:s2",
+      "given:h2",
+      "given:C",
+      "given:B",
+      "given:F",
+      "given:G",
+      "given:H"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCGF"
+      ],
+      [
+       "t:BCH",
+       "t:BCH"
+      ]
+     ],
+     "reason": "the parallelogram BFGC and the triangle CBH are on the same base BC and between the same parallels BC and GH: the parallelogram is double of the triangle",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "I.30",
+     "inputs": [
+      "step:s4",
+      "given:h4",
+      "given:A",
+      "given:L",
+      "given:C",
+      "given:K",
+      "given:B",
+      "given:H"
+     ],
+     "result": [
+      "par",
+      "BH",
+      "CK"
+     ],
+     "reason": "CK and BH are both parallel to AL, so they are parallel to one another, so that: CK and HB are equal and parallel, so CH and KB, which join their ends, are equal and parallel",
      "aux": {
-      "for": "I.36",
-      "at": "s30"
+      "for": "I.33",
+      "at": "s31"
      },
      "pick": {
-      "goal": "=:s",
+      "goal": "any",
+      "menu": [
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5#1",
+      "given:h5"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BH"
+      ],
+      [
+       "s:CK"
+      ]
+     ],
+     "reason": "CK and BH both equal AL: so CK equals BH",
+     "pick": {
+      "goal": "any",
       "menu": [
        "I.33",
        "I.34",
@@ -1080,240 +1077,95 @@
     },
     {
      "id": "s29",
-     "rule": "ax.trans",
+     "rule": "g.join",
      "inputs": [
-      "step:s28#1",
-      "given:h5"
+      "given:C",
+      "given:H"
      ],
-     "result": [
-      "=",
-      [
-       "s:AL"
-      ],
-      [
-       "s:AX"
-      ]
-     ],
-     "reason": "and AL equals BH: so AX equals AL",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "fig.seg_sum"
-      ]
+     "result": {
+      "seg": "CH"
+     },
+     "reason": "join CH, so that: CK and HB are equal and parallel, so CH and KB, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s31"
      }
     },
     {
      "id": "s30",
-     "rule": "I.36",
+     "rule": "g.join",
      "inputs": [
-      "step:s29",
-      "given:h4",
-      "step:s20",
-      "step:s27",
-      "step:s8",
-      "given:A",
-      "given:B",
-      "given:H",
-      "given:A",
-      "given:L",
-      "step:s16",
-      "step:s14"
+      "given:K",
+      "given:B"
      ],
-     "result": [
-      "=",
-      [
-       "q:ABHX"
-      ],
-      [
-       "q:ALNM"
-      ]
-     ],
-     "reason": "the parallelograms ABHX and AMNL are on the equal bases XA and AL, in one straight line, and between the same parallels XL and HN: they are equal",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "c.I45",
-       "fig.area_split"
-      ]
+     "result": {
+      "seg": "BK"
+     },
+     "reason": "join KB, so that: CK and HB are equal and parallel, so CH and KB, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s31"
      }
     },
     {
      "id": "s31",
-     "rule": "ax.trans",
+     "rule": "I.33",
      "inputs": [
-      "step:s22",
-      "step:s30"
+      "step:s28",
+      "step:s27",
+      "given:C",
+      "given:K",
+      "given:H",
+      "given:B"
      ],
      "result": [
-      "=",
       [
-       "q:ABDE"
+       "=",
+       [
+        "s:BK"
+       ],
+       [
+        "s:CH"
+       ]
       ],
       [
-       "q:ALNM"
+       "par",
+       "BK",
+       "CH"
       ]
      ],
-     "reason": "so the parallelogram ABDE equals AMNL",
+     "reason": "CK and HB are equal and parallel, so CH and KB, which join their ends, are equal and parallel, so that: the diameter CB bisects the parallelogram CKBH: the triangles CBH and CBK are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s33"
+     },
      "pick": {
-      "goal": "any",
+      "goal": "par",
       "menu": [
-       "I.35",
-       "I.36",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
       ]
      }
     },
     {
      "id": "s32",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s2",
-      "given:G",
-      "given:F",
-      "given:H"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "GH"
-     ],
-     "reason": "H is on GF produced, so GH is parallel to BC",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "I.33",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s33",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s32",
-      "given:H",
-      "given:G",
-      "step:s11"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "HY"
-     ],
-     "reason": "Y is on the same straight line, so HY is parallel to BC",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "I.33",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s34",
-     "rule": "I.30",
-     "inputs": [
-      "step:s4",
-      "given:h4",
-      "given:A",
-      "given:L",
-      "given:C",
-      "given:K",
-      "given:B",
-      "given:H"
-     ],
-     "result": [
-      "par",
-      "BH",
-      "CK"
-     ],
-     "reason": "CK and BH are both parallel to AL, so they are parallel to one another, so that: the parallelograms BFGC and CBHY are on the same base BC and between the same parallels BC and GH: they are equal",
-     "aux": {
-      "for": "I.35",
-      "at": "s38"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "I.33",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s35",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s34",
-      "given:C",
-      "given:K",
-      "step:s11"
-     ],
-     "result": [
-      "par",
-      "BH",
-      "CY"
-     ],
-     "reason": "Y is on KC produced, so CY is parallel to BH",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "I.33",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:C",
+      "given:K",
       "given:B",
       "given:H",
-      "step:s11",
-      "step:s33",
-      "step:s35"
+      "step:s31#1",
+      "step:s27"
      ],
      "result": [
       "pg",
-      "BCYH"
+      "BHCK"
      ],
-     "reason": "BC is parallel to HY and CY to BH: CBHY is a parallelogram",
+     "reason": "CK is parallel to BH and KB to CH: CKBH is a parallelogram",
      "pick": {
       "goal": "any",
       "menu": [
@@ -1325,91 +1177,92 @@
      }
     },
     {
-     "id": "s37",
-     "rule": "ax.common",
+     "id": "s33",
+     "rule": "I.34",
      "inputs": [
-      "given:B",
-      "given:C"
+      "step:s32"
      ],
      "result": [
-      "=",
       [
-       "s:BC"
+       "=",
+       [
+        "s:BH"
+       ],
+       [
+        "s:CK"
+       ]
       ],
       [
-       "s:BC"
+       "=",
+       [
+        "s:BK"
+       ],
+       [
+        "s:CH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:HBK"
+       ],
+       [
+        "a:HCK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BHC"
+       ],
+       [
+        "a:BKC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCH"
+       ],
+       [
+        "t:BCK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BHK"
+       ],
+       [
+        "t:CHK"
+       ]
       ]
      ],
-     "reason": "BC is the base of both parallelograms BFGC and CBHY",
+     "reason": "the diameter CB bisects the parallelogram CKBH: the triangles CBH and CBK are equal",
      "pick": {
-      "goal": "any",
+      "goal": "=:t",
       "menu": [
-       "I.33",
        "I.34",
+       "I.37",
        "I.4",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "fig.seg_sum"
-      ]
-     }
-    },
-    {
-     "id": "s38",
-     "rule": "I.35",
-     "inputs": [
-      "step:s37",
-      "step:s2",
-      "given:h2",
-      "step:s36",
-      "given:B",
-      "given:C",
-      "given:G",
-      "given:F",
-      "given:B",
-      "given:C",
-      "step:s11",
-      "given:H"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BCGF"
-      ],
-      [
-       "q:BCYH"
-      ]
-     ],
-     "reason": "the parallelograms BFGC and CBHY are on the same base BC and between the same parallels BC and GH: they are equal",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
        "ax.subst",
        "ax.trans",
-       "c.I45",
-       "fig.area_split"
+       "fig.area_split",
+       "fig.area_split_tri"
       ]
      }
     },
     {
-     "id": "s39",
+     "id": "s34",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s3",
       "given:C",
       "given:A",
-      "step:s14"
+      "step:s8"
      ],
      "result": [
       "par",
@@ -1429,13 +1282,13 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s35",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s39",
+      "step:s34",
       "given:K",
       "given:L",
-      "step:s16"
+      "step:s10"
      ],
      "result": [
       "par",
@@ -1455,15 +1308,15 @@
      }
     },
     {
-     "id": "s41",
+     "id": "s36",
      "rule": "I.30",
      "inputs": [
-      "step:s26",
+      "step:s20",
       "step:s4",
       "given:A",
       "given:L",
-      "step:s14",
-      "step:s16",
+      "step:s8",
+      "step:s10",
       "given:C",
       "given:K"
      ],
@@ -1472,10 +1325,10 @@
       "CK",
       "MN"
      ],
-     "reason": "MN and CK are both parallel to AL, so they are parallel to one another, so that: the parallelograms CBHY and MCKN are on the equal bases YC and CK, in one straight line, and between the same parallels YK and HN: they are equal",
+     "reason": "MN and CK are both parallel to AL, so they are parallel to one another, so that: the parallelogram MCKN and the triangle KCB are on the same base KC and between the same parallels CK and MN: the parallelogram is double of the triangle",
      "aux": {
-      "for": "I.36",
-      "at": "s46"
+      "for": "I.41",
+      "at": "s38"
      },
      "pick": {
       "goal": "any",
@@ -1489,15 +1342,15 @@
      }
     },
     {
-     "id": "s42",
+     "id": "s37",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "step:s14",
+      "step:s8",
       "given:C",
       "given:K",
-      "step:s16",
-      "step:s40",
-      "step:s41"
+      "step:s10",
+      "step:s35",
+      "step:s36"
      ],
      "result": [
       "pg",
@@ -1515,211 +1368,112 @@
      }
     },
     {
-     "id": "s43",
-     "rule": "I.34",
+     "id": "s38",
+     "rule": "I.41",
      "inputs": [
-      "step:s36"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:BC"
-       ],
-       [
-        "s:HY"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:BH"
-       ],
-       [
-        "s:CY"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:CBH"
-       ],
-       [
-        "a:CYH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BCY"
-       ],
-       [
-        "a:BHY"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BCY"
-       ],
-       [
-        "t:BHY"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BCH"
-       ],
-       [
-        "t:CHY"
-       ]
-      ]
-     ],
-     "reason": "the opposite sides of the parallelogram CBHY are equal: CY equals BH, so that: the parallelograms CBHY and MCKN are on the equal bases YC and CK, in one straight line, and between the same parallels YK and HN: they are equal",
-     "aux": {
-      "for": "I.36",
-      "at": "s46"
-     },
-     "pick": {
-      "goal": "=:s",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "fig.seg_sum"
-      ]
-     }
-    },
-    {
-     "id": "s44",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s43#1",
-      "given:h5"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AL"
-      ],
-      [
-       "s:CY"
-      ]
-     ],
-     "reason": "and BH equals AL: so CY equals AL",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "fig.seg_sum"
-      ]
-     }
-    },
-    {
-     "id": "s45",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s44",
-      "step:s5#1"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CK"
-      ],
-      [
-       "s:CY"
-      ]
-     ],
-     "reason": "and AL equals CK: so CY equals CK",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "fig.seg_sum"
-      ]
-     }
-    },
-    {
-     "id": "s46",
-     "rule": "I.36",
-     "inputs": [
-      "step:s45",
-      "step:s34",
       "step:s36",
-      "step:s42",
-      "step:s11",
-      "given:C",
-      "given:B",
-      "given:H",
-      "given:C",
+      "step:s37",
       "given:K",
-      "step:s16",
-      "step:s14"
+      "given:C",
+      "step:s8",
+      "step:s10",
+      "given:B"
      ],
      "result": [
       "=",
-      [
-       "q:BCYH"
-      ],
       [
        "q:CKNM"
+      ],
+      [
+       "t:BCK",
+       "t:BCK"
       ]
      ],
-     "reason": "the parallelograms CBHY and MCKN are on the equal bases YC and CK, in one straight line, and between the same parallels YK and HN: they are equal",
+     "reason": "the parallelogram MCKN and the triangle KCB are on the same base KC and between the same parallels CK and MN: the parallelogram is double of the triangle",
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
-       "I.36",
+       "I.41",
        "ax.add",
-       "ax.common_figure",
        "ax.doubles",
        "ax.subst",
        "ax.trans",
-       "c.I45",
+       "c.I42",
+       "c.I44",
        "fig.area_split"
       ]
      }
     },
     {
-     "id": "s47",
+     "id": "s39",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s26",
+      "step:s33#4"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCGF"
+      ],
+      [
+       "t:BCH",
+       "t:BCK"
+      ]
+     ],
+     "reason": "put the triangle CBK for one of the triangles CBH",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s39",
+      "step:s33#4"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCGF"
+      ],
+      [
+       "t:BCK",
+       "t:BCK"
+      ]
+     ],
+     "reason": "and for the other: BFGC is double the triangle CBK",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s41",
      "rule": "ax.trans",
      "inputs": [
-      "step:s38",
-      "step:s46"
+      "step:s40",
+      "step:s38"
      ],
      "result": [
       "=",
@@ -1730,12 +1484,10 @@
        "q:CKNM"
       ]
      ],
-     "reason": "so the parallelogram BFGC equals MCKN",
+     "reason": "as MCKN is: so the parallelogram BFGC equals MCKN",
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
-       "I.36",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
@@ -1747,11 +1499,11 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s42",
      "rule": "ax.add",
      "inputs": [
-      "step:s31",
-      "step:s47"
+      "step:s25",
+      "step:s41"
      ],
      "result": [
       "=",
@@ -1768,8 +1520,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
-       "I.36",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
@@ -1781,15 +1531,15 @@
      }
     },
     {
-     "id": "s49",
+     "id": "s43",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
       "given:C",
       "given:K",
       "given:L",
-      "step:s14",
-      "step:s16"
+      "step:s8",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -1805,8 +1555,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
-       "I.36",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
@@ -1819,11 +1567,11 @@
      }
     },
     {
-     "id": "s50",
+     "id": "s44",
      "rule": "ax.trans",
      "inputs": [
-      "step:s49",
-      "step:s48"
+      "step:s43",
+      "step:s42"
      ],
      "result": [
       "=",
@@ -1839,8 +1587,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
-       "I.36",
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
