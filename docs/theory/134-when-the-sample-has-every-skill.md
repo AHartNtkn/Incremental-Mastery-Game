@@ -1,6 +1,6 @@
 # 134. When the sample has found every skill
 
-**Status:** research (Claude, 2026-12-02); in progress. Governs: How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution; pick and where-to-apply keys are screened by a bound from the production sketch and, where it does not clear, a sketch at the grain of the item's choices (§4). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-02); in progress. Governs: How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution; where-to-apply keys are screened by a bound from the production sketch and, where it does not clear, a sketch at the grain of the item's choices; pick keys by a bound on cards and possible rivals, and witnesses where it does not clear (§4). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Procedure P makes a skill of every unit that a traced
 problem of the domain D executes (§7.3, §7.13). When D's support is a
@@ -147,12 +147,22 @@ any other.
 
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
 `screen.py` reports it). Every one of the 6,441 sketched in-D parts is
-screened for where-to-apply keys. The bound clears 6,392 of them, and the
-other 49 are sketched at the grain of their choices in `choices.tsv`.
+screened for where-to-apply keys. The bound clears 6,192 of them, 49 are
+sketched at the grain of their choices in `choices.tsv`, and 200 still hold
+aux:I.37 (22 parts) or aux:c.I42 (178), whose first witnesses failed.
 
-- **Keys found.** The witnesses find 10 keys that no trace had: aux:I.19,
-  I.20, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and c.I45. Full
-  traces have confirmed eight of them (all but aux:I.37 and c.I42).
+- **Keys found.** The witnesses find 8 keys that no trace had, each
+  confirmed by a full trace: aux:I.19, I.20, I.24, I.32.cor1, I.39, I.41,
+  c.I22 and c.I45.
+- **Witnesses that failed.** The sketched witnesses of aux:I.37 and
+  aux:c.I42 had shorter routes without them: I.38 alone gives the equal
+  triangles I.39 takes, and c.I45 takes a figure of four or more corners in
+  one step, so nothing is cut down to a triangle first. c.I42 can still
+  choose where its figure is a triangle and its rectangle is then worked
+  on (a square equal to a given triangle), on a route as short as c.I44's.
+  Sketches often write c.I45 where the figure is a triangle, which c.I45
+  does not take, so the bound reads a sketch's c.I45 as c.I42 too (six
+  such sketches are corrected; the rest are covered by that reading).
 - **Choosing rules shown not to be keys.** I.7, I.14, I.21, I.25 and I.35
   are none. Every part whose bound held one of them is sketched, and in each
   the step concludes, sits inside a reductio, or is not on the shortest
@@ -162,10 +172,10 @@ other 49 are sketched at the grain of their choices in `choices.tsv`.
   to prove.
 - **Readings choose nothing**, since a production reads the positions it
   needs off the figure.
-- **First reads corrected.** Seven first reads were wrong, and each is
+- **First reads corrected.** Nine first reads were wrong, and each is
   corrected in `choices.tsv` with its reason. In four of them, the
   proposition's conclusion was not an input of the step it was read as
-  feeding, or it sat inside a reductio. In two, a full trace found a shorter
+  feeding, or it sat inside a reductio. In four, a full trace found a shorter
   route without the step. In one, no step cites the line I.14 proves.
 
 The bound reads a sketch's key as every reading of its production (`c.I3`
@@ -175,8 +185,8 @@ that can take what it concludes, read from `productions.DECL`. The common
 notions combine only like magnitudes, so a restatement keeps a statement's
 magnitude, and an inequality stays an inequality outside a reductio.
 
-Left for where-to-apply keys: the 67 parts of C9, and the traces of the
-two unconfirmed witnesses.
+Left for where-to-apply keys: the 67 parts of C9, and witnesses or
+sketches for the 200 parts that hold aux:I.37 or aux:c.I42.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
@@ -204,31 +214,39 @@ first non-base step it reaches, and 75 of the 300 traced where-to-apply
 keys are such pairs; note 147 §4 says such a step has none, since its
 instance is the goal's and its pick tests it. The screen follows the rule.
 
-**C10. Picks are not yet screened, and a production sketch barely bounds
-them.** On every stored trace a pick's card is the step's own rule (no
-trace records a rejected card as a pick), so a pick key is
-`pick:<goal>:<rule>`, where the goal is the set of kinds of the step's
-conclusions that later steps use (`tools/menus.py`). The rule is in S, but
-the goal is not: it can be any nonempty set of the kinds the rule
-concludes. For the common notions, whose conclusions `productions.DECL`
-leaves undeclared, it can be any relation on any magnitude, and the
-magnitudes include sums (of squares and rectangles, and so on). On Book I
-(2026-12-07, 106 traced problems) there are 178 pick keys over 95 rules.
-54 of them occur in one problem only, so Good–Turing expects about 0.5 new
-keys per problem traced, and Chao2 gives at least 230. The common notions
-hold 84 of the 178 keys: ax.subst alone has 17 goals, one for each
-magnitude and sum it was cited for.
+**C10. Picks.** A pick key is `pick:any:<card>` where one application of
+the card concludes statements of one kind, or the card is a construction,
+and otherwise `pick:<kind>:<card>` for each kind of its conclusion a later
+step uses (note 149 R1, `construct.pick_keys`). So the key is fixed by the
+card and, for the five cards that conclude several kinds at once (I.4,
+I.21, I.26, I.33, I.34, read off every stored run), by the kind. A step
+has a pick only when its menu holds a rival: another production of the
+family's palette that can conclude a statement of a kind its goal has.
+`screen.py` bounds a part's pick keys from its production sketch by every
+key of every card the sketch applies, keeping a key only when some kind it
+concludes has a possible rival anywhere in Book I. The rivals are read from
+the productions: a declared production rivals the kinds it declares; the
+common notions conclude only equalities and inequalities (their code); ax.not_not
+concludes the fact inside a denied denial, so any kind but the impossible,
+and only after a reductio; a reading (rec.*) is a figure-case decision,
+whose choice is its options and not a menu, and is on no palette. Kinds no
+other production concludes (a segment, an angle in a segment, a sector, a
+circle about or in a figure, a figure in a figure, the line I.14 proves)
+have a rival only through ax.not_not, so only in a sketch with a reductio.
 
-So the bound does not clear parts. Take B(S) to be every subset of a
-rule's declared conclusions, and every relation on lines, angles or areas
-for an undeclared one. It clears 242 of the 6,441 sketched parts, even with
-a goal's magnitudes read only as lines, angles or areas. Screening picks at
-the current grain would mean a goal sketch of nearly every in-D part. Two
-inputs would decide how far that shrinks:
-1. Declared conclusion kinds for the common notions.
-2. An answer to whether a pick's goal carries the sum a magnitude is made
-   of. This is the question note 151 §4 answered for where-to-apply keys:
-   whether one card cited for a sum of squares and for a single square is
-   one skill.
-Until then the screen is complete for production and where-to-apply keys
-only.
+On Book I (101 traced pick keys) the bound clears 2,872 of the 6,441
+sketched parts. The other 3,569 hold one or more of 14 keys no trace has:
+pick:any:c.I46 (1,459 parts, rival def.square_from), pick:=:a:I.26.asa
+(1,426), pick:any:ax.absurd (1,368, rival I.7), pick:any:def.III.3 (324,
+rival def.III.2), pick:any:def.III.8 (319), pick:any:c.I45 (171),
+pick:any:def.III.6 (129), pick:any:def.IV.4 (47), pick:>:a:I.21 (43),
+pick:any:def.IV.5 (42), pick:any:I.14 (25), pick:any:def.II.2 (4),
+pick:any:def.III.10 (4) and pick:any:I.7 (3). Whether each occurs depends
+on whether a rival has a binding on the figure at the step, which a
+production sketch does not record. Each key is settled by a traced witness
+(the menus are computed on the trace) or by an argument that its rival
+never binds where the card is on a shortest route. I.26.asa's angle and
+I.21's angle are concluded in many solutions where an angle rival
+(I.4, I.5, I.8, I.16, ...) applies, so witnesses are sought first for those.
+
+Left for picks: the 14 keys above.

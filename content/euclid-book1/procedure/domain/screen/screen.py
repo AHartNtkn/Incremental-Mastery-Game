@@ -132,6 +132,9 @@ def bound(keys, P):
     # c.I3.on), since a sketch does not say which reading its trace will use
     keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
             or [k]]
+    # c.I45 takes four or more corners; a sketch does not say whether its figure has three, where c.I42 is
+    # the card, so a sketch's c.I45 also stands for c.I42
+    keys += ["c.I42"] if "c.I45" in keys else []
     pl = {k for k in keys if P.PURPOSEFUL(k)}
     out = {f"aux:{g}" for g in GESTURES}
     for c in pl - NEVER_REACHED:
@@ -143,6 +146,78 @@ def bound(keys, P):
         elif any(_takes(t, k, P) for t in pl for k in kinds):
             out.add(f"aux:{c}")
     return out
+
+
+def several_kinds(P):
+    """The cards one application of which concludes statements of several kinds (I.4: a side, two
+    angles and the triangle), read off every stored run of them; a card with several declared kinds
+    and no stored run counts as both (it may conclude one kind or several)."""
+    sys.path.insert(0, str(HERE.parent.parent / "tools"))
+    from menus import kinds_of  # noqa: E402
+    runs = {}
+
+    def walk(steps):
+        for s in steps:
+            yield s
+            yield from walk(s.get("expansion") or [])
+    for f in glob.glob(str(HERE.parent.parent / "bank" / "*.json")):
+        b = json.loads(Path(f).read_text())
+        for q in (b if isinstance(b, list) else [b]):
+            for t in q.get("traces") or []:
+                for s in walk(t.get("steps") or []):
+                    if s.get("rule") in P.PRODUCTIONS and "result" in s:
+                        runs.setdefault(s["rule"], set()).add(len(kinds_of(s["result"])) > 1)
+    return {r: runs.get(r, {True, False}) for r, v in P.PRODUCTIONS.items()
+        if v.get("concludes") and len(v["concludes"]) > 1 and v["role"] != "execute"}
+
+
+def pick_bound(keys, P, several):
+    """note 134 C10: every pick key a solution applying these productions could have (note 149 R1,
+    construct.pick_keys). A taught step (an inference, a reading of a recognized figure, or a construction)
+    whose menu holds a rival gets one: pick:any:<card> where the application concludes one kind or the
+    card is a construction, else pick:<kind>:<card> for each kind of its conclusion a later step uses.
+    The bound leaves out only which steps have a rival, so it holds every key a trace can have."""
+    keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
+            or [k]]
+    out = set()
+    reductio = "suppose" in keys
+    for k in keys:
+        # a reading (rec.*) is a figure-case decision, its choice its options, not a menu (tools/menus.py;
+        # every stored reading is one)
+        if (k in P.BASE or k not in P.PRODUCTIONS or k.startswith("rec.")
+                or P.PRODUCTIONS[k]["role"] not in ("infer", "recognize", "execute")):
+            continue
+        kinds = P.PRODUCTIONS[k].get("concludes")
+        sev = several.get(k, {False})
+        # a menu has a rival only for a production concluding a statement of a kind the step's goal has; the
+        # smallest goal is one kind, so a key needs some kind with a rival (a kind-free card: every kind)
+        if False in sev and (kinds is None or any(_rival(g, k, reductio, P) for g in kinds)):
+            out.add(f"pick:any:{k}")
+        if True in sev:
+            out |= {f"pick:{g}:{k}" for g in kinds if _rival(g, k, reductio, P)}
+    return out
+
+
+# productions whose conclusion kinds are not declared, and what they can conclude, from their code: the
+# common notions an equality or an inequality (P.RELATION names which, where it is one); ax.not_not the fact
+# inside a denied denial, so any kind but the impossible, and only once a reductio has denied its supposition; a reading
+# (rec.*) a placement of a point, which is no fact, so never a rival to a step that concludes one
+def _rival(kind, card, reductio, P):
+    for o, w in P.PRODUCTIONS.items():
+        if o == card or o in P.BASE or w["role"] not in ("infer", "recognize", "execute") or o.startswith("rec."):
+            continue
+        oc = w.get("concludes")
+        if o == "ax.not_not":
+            # a reductio supposes the denial of a statement, never of the impossible
+            if reductio and kind != "absurd":
+                return True
+        elif oc is None:
+            rel = P.RELATION.get(o)
+            if kind.startswith(("=:", ">:")) and (rel is None or kind.startswith(rel + ":")):
+                return True
+        elif kind in oc:
+            return True
+    return False
 
 
 def choices():
@@ -213,6 +288,22 @@ def main():
         print(f"  {k}: {len(w)} ({', '.join(w[:4])})")
     print("keys no trace or sketch has found yet, with the rows whose bound holds them:")
     for k, n in sorted(waiting.items()):
+        print(f"  {k}: {n}")
+    # pick keys (note 134 C10)
+    several = several_kinds(P)
+    pcleared = 0
+    pwaiting = Counter()
+    for r in d:
+        if not sketch_keys(r):
+            continue
+        b = pick_bound(sketch_keys(r), P, several) - have
+        if not b:
+            pcleared += 1
+        for k in b:
+            pwaiting[k] += 1
+    print(f"pick keys: {len([r for r in d if sketch_keys(r)])} sketched D rows, {pcleared} cleared by the bound; "
+          f"{len(pwaiting)} keys no trace has, with the rows whose bound holds them:")
+    for k, n in sorted(pwaiting.items(), key=lambda x: -x[1]):
         print(f"  {k}: {n}")
     return 1 if bad or unknown else 0
 
