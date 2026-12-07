@@ -26,7 +26,7 @@
 
 **Learning always comes first.** When a lesson or review is available, nothing coins can buy is worth more to the player than doing it.
 
-**Performance pays.** Inspiration builds up at each skill until its next review, so a good review, which pushes the next one further off, produces more, and a failed review produces less. A faster player earns more per minute of study, by a factor worked out from the game's other constraints.
+**Performance pays.** A building's daily harvest grows with how well its skill is known. So a good review, which pushes the next review further off, makes that building pay more every day after, and a failed review makes it pay less. A faster player earns better ratings, so their buildings pay more, by a factor worked out from the game's other constraints.
 
 **Waiting is never the best strategy.** Each purchase makes every later purchase more expensive by the same factor, so coins saved up without playing buy little, and a player who stops studying falls behind. Anything can eventually be bought just by waiting, but only after a wait no reasonable player would sit through. How long that is gets worked out by a well-defined method, not picked. That wait is the only barrier: nothing is ever locked outright.
 
@@ -36,7 +36,7 @@
 
 **Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
 
-**The start.** The first lesson is free, and the player starts with enough inspiration to keep buying skills until their first reviews come due. From then on, the usual rule in A4 applies.
+**The start.** The first lesson is free, and the player starts with enough inspiration to keep buying skills until their first harvests come in. From then on, the usual rule in A4 applies.
 
 **The scale.** Each subject has an end point: a round, easy-to-read number for one day's harvest once every skill is mastered. It's chosen for that subject with its number of skills in mind, so that every new skill still adds a noticeable amount and the numbers never grow absurdly large. For grade 4 and Book I it's a billion. The first lesson earns 1, and every price and rate in between is worked out to fit that range. The end point is a judgment call, and it can be adjusted subject by subject.
 
@@ -80,6 +80,8 @@
 **Where inspiration comes from.** Every skill you've learned is a building, and each building produces inspiration on its own, every day, whether or not you play. It fills the building's harvest bar over one day. When the bar is full, the harvest waits for you to collect it, and the next one starts filling once you do, so a building never holds more than one harvest. How big each harvest is depends on how well you know that building's skill: the longer until its next review, the bigger the harvest. A good review makes it bigger and a failed review makes it smaller. You never have to do a review to collect a harvest. The exact amounts are worked out from the economy's rules, not picked by hand. The harvest bar is separate from the bar that shows when the building's next review comes up.
 
 **Reviews grow income.** The better you know a skill, the more inspiration its building makes per day. Each good review raises that rate, and a failed review lowers it.
+
+**How big a harvest is.** A building's harvest is proportional to ln(1 + the number of days until its skill's next review). So it keeps growing as a skill is known better, but ever more slowly. A skill next due in a month pays about five times as much per harvest as one due tomorrow.
 
 ### A4. Buying skills
 

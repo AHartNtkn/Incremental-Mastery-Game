@@ -42,17 +42,6 @@ on FSRS-6 gives `POOL_PROBLEMS` = 16 (note 129 §3). *Agreed* (the locked
 player is unlikely to remember its answer"; "unlikely" read as less
 likely than not.
 
-## Inspiration (the learning currency)
-
-**I2. Constraint. A building's rate is proportional to ln(1 + I),** I the
-days until its next review as FSRS-6 schedules it (K3). *Agreed.* "the
-amount you get per harvest should be explicitly tied to the amount of
-time until the next review. So that the longer the time, the more you
-harvest" (11-24 17:39); log(1 + I) was his pick on a decision card (11-24
-18:37); I is the interval the game actually schedules: "Yes? I don't know
-what the alternative interpretation would be" (12-06 23:21). The code
-still uses ln(1 + S) (design.md Part D item 8).
-
 ## Coins
 
 Two quantities the coin items use: **T_end**, the day a player's last
