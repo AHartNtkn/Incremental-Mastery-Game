@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -30,6 +30,15 @@
     },
     {
      "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 3,
+     "reason": "rounding to the nearest 1,000: the thousands place"
+    },
+    {
+     "id": "s3",
      "rule": "rnd.decide_down",
      "inputs": [
       "step:s1#2"
@@ -44,7 +53,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.digit_up",
      "inputs": [
       "step:s1#3"
@@ -52,11 +61,11 @@
      "result": 3,
      "reason": "one more in the thousands: 2 becomes 3",
      "after": [
-      "step:s2"
+      "step:s3"
      ]
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s1#0"
@@ -65,7 +74,7 @@
      "reason": "0 in the ones"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s1#1"
@@ -74,7 +83,7 @@
      "reason": "0 in the tens"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s1#2"
@@ -83,7 +92,7 @@
      "reason": "0 in the hundreds"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "copy",
      "inputs": [
       "step:s1#4"
@@ -92,7 +101,7 @@
      "reason": "the ten-thousands stay 4"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "copy",
      "inputs": [
       "step:s1#5"
@@ -101,24 +110,24 @@
      "reason": "the hundred-thousands stay 1"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "pv.compose",
      "inputs": [
+      "step:s9",
       "step:s8",
+      "step:s4",
       "step:s7",
-      "step:s3",
       "step:s6",
-      "step:s5",
-      "step:s4"
+      "step:s5"
      ],
      "result": 143000,
      "reason": "read the rounded number off the chart: 143000"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "test.equal",
      "inputs": [
-      "step:s9",
+      "step:s10",
       "given:target"
      ],
      "result": true,
@@ -128,7 +137,7 @@
   },
   {
    "method": "taught: rounding 142,839 by find the halfway number",
-   "answer": "step:s34",
+   "answer": "step:s35",
    "steps": [
     {
      "id": "s1",
@@ -148,74 +157,101 @@
     },
     {
      "id": "s2",
-     "rule": "pv.zero_out",
+     "rule": "pv.place_of_unit",
      "inputs": [
-      "step:s1#0"
+      "given:unit"
      ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
+     "result": 3,
+     "reason": "rounding to the nearest 1,000: the thousands place"
     },
     {
      "id": "s3",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#1"
+      "step:s1#0"
      ],
      "result": 0,
-     "reason": "the multiple below: 0 in the tens"
+     "reason": "the multiple below: 0 in the ones",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s4",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#2"
+      "step:s1#1"
      ],
      "result": 0,
-     "reason": "the multiple below: 0 in the hundreds"
+     "reason": "the multiple below: 0 in the tens",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s5",
-     "rule": "copy",
+     "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#3"
+      "step:s1#2"
      ],
-     "result": 2,
-     "reason": "the multiple below: the thousands stay 2"
+     "result": 0,
+     "reason": "the multiple below: 0 in the hundreds",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s6",
      "rule": "copy",
      "inputs": [
-      "step:s1#4"
+      "step:s1#3"
      ],
-     "result": 4,
-     "reason": "the multiple below: the ten-thousands stay 4"
+     "result": 2,
+     "reason": "the multiple below: the thousands stay 2",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s7",
      "rule": "copy",
      "inputs": [
-      "step:s1#5"
+      "step:s1#4"
      ],
-     "result": 1,
-     "reason": "the multiple below: the hundred-thousands stay 1"
+     "result": 4,
+     "reason": "the multiple below: the ten-thousands stay 4",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": 1,
+     "reason": "the multiple below: the hundred-thousands stay 1",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s9",
      "rule": "pv.compose",
      "inputs": [
+      "step:s8",
       "step:s7",
       "step:s6",
       "step:s5",
       "step:s4",
-      "step:s3",
-      "step:s2"
+      "step:s3"
      ],
      "result": 142000,
      "reason": "read the multiple below off the chart: 142000"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "pv.half_unit",
      "inputs": [
       "given:unit"
@@ -224,17 +260,17 @@
      "reason": "half of 1,000 is 500"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "pv.combine",
      "inputs": [
-      "step:s8",
-      "step:s9"
+      "step:s9",
+      "step:s10"
      ],
      "result": 142500,
      "reason": "no two of them share a place: write each digit in its place, 142,500"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.count_places",
      "inputs": [
       "step:s1"
@@ -243,10 +279,10 @@
      "reason": "count the places of the number: 6"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s11"
      ],
      "result": [
       0,
@@ -259,29 +295,29 @@
      "reason": "write the halfway number, 142,500, in the place-value chart, one digit per place"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s12"
+      "step:s13"
      ],
      "result": 6,
      "reason": "count the places of the halfway number: 6"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s11",
-      "step:s13"
+      "step:s12",
+      "step:s14"
      ],
      "result": "=",
      "reason": "6 places and 6 places"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s14"
+      "step:s15"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -293,23 +329,23 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#5",
-      "step:s12#5"
+      "step:s13#5"
      ],
      "result": "=",
      "reason": "compare the hundred-thousands: 1 and 1",
      "after": [
-      "step:s15"
+      "step:s16"
      ]
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s16"
+      "step:s17"
      ],
      "result": "compare the next place",
      "reason": "the hundred-thousands are equal: go to the next place",
@@ -321,23 +357,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#4",
-      "step:s12#4"
+      "step:s13#4"
      ],
      "result": "=",
      "reason": "compare the ten-thousands: 4 and 4",
      "after": [
-      "step:s17"
+      "step:s18"
      ]
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s18"
+      "step:s19"
      ],
      "result": "compare the next place",
      "reason": "the ten-thousands are equal: go to the next place",
@@ -349,23 +385,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#3",
-      "step:s12#3"
+      "step:s13#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 2 and 2",
      "after": [
-      "step:s19"
+      "step:s20"
      ]
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s20"
+      "step:s21"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -377,23 +413,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#2",
-      "step:s12#2"
+      "step:s13#2"
      ],
      "result": ">",
      "reason": "compare the hundreds: 8 and 5",
      "after": [
-      "step:s21"
+      "step:s22"
      ]
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s22"
+      "step:s23"
      ],
      "result": "settled",
      "reason": "the hundreds differ, so that settles it",
@@ -405,10 +441,10 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "rnd.decide_down_half",
      "inputs": [
-      "step:s22"
+      "step:s23"
      ],
      "result": "round up",
      "reason": "142,839 is past the halfway number 142,500: round up",
@@ -419,11 +455,11 @@
      ],
      "feature": "the number is at or past the halfway number",
      "after": [
-      "step:s23"
+      "step:s24"
      ]
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "pv.split",
      "inputs": [
       "given:unit"
@@ -436,54 +472,54 @@
      ],
      "reason": "write one more unit, 1,000, in the place-value chart, one digit per place",
      "after": [
-      "step:s24"
+      "step:s25"
      ]
-    },
-    {
-     "id": "s26",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s2",
-      "step:s25#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s27",
      "rule": "pv.all_zero",
      "inputs": [
       "step:s3",
-      "step:s25#1"
+      "step:s26#0"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s28",
      "rule": "pv.all_zero",
      "inputs": [
       "step:s4",
-      "step:s25#2"
+      "step:s26#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s5",
+      "step:s26#2"
      ],
      "result": 0,
      "reason": "every digit in the hundreds is 0: write 0"
     },
     {
-     "id": "s29",
+     "id": "s30",
      "rule": "add.fact",
      "inputs": [
-      "step:s5",
-      "step:s25#3"
+      "step:s6",
+      "step:s26#3"
      ],
      "result": 3,
      "reason": "add the thousands digits: 2 + 1"
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s29"
+      "step:s30"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the thousands",
@@ -495,45 +531,45 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s31",
-     "rule": "copy",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 4,
-     "reason": "nothing else in the ten-thousands: bring the 4 down",
-     "after": [
-      "step:s30"
-     ]
-    },
-    {
      "id": "s32",
      "rule": "copy",
      "inputs": [
       "step:s7"
      ],
+     "result": 4,
+     "reason": "nothing else in the ten-thousands: bring the 4 down",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "copy",
+     "inputs": [
+      "step:s8"
+     ],
      "result": 1,
      "reason": "nothing else in the hundred-thousands: bring the 1 down"
     },
     {
-     "id": "s33",
+     "id": "s34",
      "rule": "pv.compose",
      "inputs": [
+      "step:s33",
       "step:s32",
-      "step:s31",
+      "step:s30",
       "step:s29",
       "step:s28",
-      "step:s27",
-      "step:s26"
+      "step:s27"
      ],
      "result": 143000,
      "reason": "read the sum off the chart: 143000"
     },
     {
-     "id": "s34",
+     "id": "s35",
      "rule": "test.equal",
      "inputs": [
-      "step:s33",
+      "step:s34",
       "given:target"
      ],
      "result": true,

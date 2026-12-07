@@ -1,0 +1,27 @@
+{
+ "id": "anchor-pv.place_of_unit",
+ "family": "step:pv.place_of_unit",
+ "numbers": "written (the inputs of MCAS-2019-16 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": 1,
+     "reason": "rounding to the nearest 10: the tens place"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.place_of_unit"
+}

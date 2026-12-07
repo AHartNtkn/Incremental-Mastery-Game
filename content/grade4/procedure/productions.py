@@ -329,6 +329,49 @@ def _relation(sit):
 QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perimeter": "qty.groups_total",
                 "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
                 "geo.rect_sides": "geo.rect_sides_from"}
+def canonical(rule, v):
+    """The one step type for a step whose inputs and result another type also covers (P §7.3 "Ingredients":
+    one schema, one type). The solver names a step by what it is doing; where two names would take the same
+    inputs to the same result, the case belongs to the type that is about that case: a number times 1 is
+    `mul.one`, a number less itself `sub.self`, a number shared into itself `div.self` and by 1 `div.one`, a
+    whole share that fits exactly is the fact `div.fact` (`div.qdigit` is the largest that fits, with some
+    left), 0s added to or taken from a number `pv.bring_down` / `pv.all_zero`, a number divided by ten
+    `pv.div10`, a two-digit number plus a digit `add.digit_on` (or `pv.combine` when their places differ),
+    and one function on one kind of premise under two names takes the broader name. A relation read from two
+    quantities rather than a clause is QTY_RELATION's."""
+    if rule in QTY_RELATION and v and not _part(v[0]):
+        return QTY_RELATION[rule]
+    # one function on one kind of premise under two names: the broader name is the type
+    rule = {"pv.tens": "pv.tens_count", "pv.tenths_of": "pv.div10", "sub.lend": "cnt.prev"}.get(rule, rule)
+    if rule == "pv.term_tens" and len(v) == 1:
+        return "pv.times10"         # a count of tens as a number is that count times ten
+    if rule == "add.fact" and _int(*v) and v[0] >= 10 and v[1] >= 1:
+        rule = "add.digit_on"
+    if rule == "add.digit_on" and _int(*v) and _disjoint(v):
+        return "pv.combine"
+    if rule in ("div.fact", "pv.units_in", "pv.place_ratio") and _int(*v) and len(v) == 2 and v[1] == 10 \
+            and PRODUCTIONS["pv.div10"]["in_bounds"](v):
+        return "pv.div10"
+    if rule == "pv.div10" and len(v) == 1:
+        return "pv.tens_count"      # the tens in a number, whether or not its ones are 0
+    if rule == "pv.place_ratio" and _pow10(v[0]) and _pow10(v[1]):
+        return "pv.units_in"
+    if rule == "div.fact" and _int(*v) and v[1] >= 1 and PRODUCTIONS["pv.place_ratio"]["in_bounds"](v):
+        return "pv.place_ratio"
+    if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
+        rule = "div.fact"
+    if rule == "mul.fact" and _int(*v) and v[1] == 1:
+        return "mul.one"
+    if rule == "div.fact" and _int(*v) and v[1] == 1:
+        return "div.one"
+    if rule in ("div.fact",) and _int(*v) and v[0] == v[1] >= 1:
+        return "div.self"
+    if rule == "sub.fact" and _int(*v) and v[0] == v[1] >= 1:
+        return "sub.self"
+    if rule in ("add.fact", "sub.fact") and _int(*v) and v[1] == 0 or rule == "add.fact" and _int(*v) and v[0] == 0:
+        return "pv.all_zero" if v[0] == v[1] == 0 else "pv.bring_down"
+    return rule
+
 PATTERN_OF_QTY = {"qty.groups_total": "product", "qty.share": "factor", "qty.how_many": "factor"}
 
 def _rect_sides(v, r):
@@ -358,16 +401,19 @@ PRODUCTIONS = {
     # ---- place value
     "pv.split": dict(role="execute", arity=1, run=lambda v: _split(v[0]),
                      in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999),
+    # digits written side by side, the highest place first, read as one number (a count of the lowest place's
+    # unit: 3 hundreds left and 6 tens are 36 tens); a 0 in front reads as nothing
     "pv.compose": dict(role="execute", arity=None, run=lambda v: int("".join(str(d) for d in v)),
-                       in_bounds=lambda v: 1 <= len(v) <= 7 and _digit(*v) and (len(v) == 1 or v[0] != 0)),
-    "pv.count_units": dict(role="execute", arity=None, run=lambda v: int("".join(str(d) for d in v)),
-                           in_bounds=lambda v: 1 <= len(v) <= 3 and _digit(*v)),
+                       in_bounds=lambda v: 1 <= len(v) <= 7 and _digit(*v)),
     "pv.term_tens": _term(1), "pv.term_hundreds": _term(2), "pv.term_thousands": _term(3),
     "pv.term_ten_thousands": _term(4), "pv.term_hundred_thousands": _term(5),
     "pv.decide_term": _decision(lambda v: "write a term" if v[0] else "no term", "write a term", 1, lambda v: _digit(v[0])),
     "pv.decide_no_term": _decision(lambda v: "write a term" if v[0] else "no term", "no term", 1, lambda v: _digit(v[0])),
     "pv.empty_zero": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: v[0] in (1, 10, 100, 1000, 10000, 100000)),
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
+    # the place a unit names, counted from the ones (1,000 names the thousands, place 3): where rounding to that
+    # unit applies, which places become 0 and which stay (P §7.15 item 6: choosing where to apply is a step)
+    "pv.place_of_unit": dict(role="recognize", arity=1, run=lambda v: _zeros(v[0]), in_bounds=lambda v: _pow10(v[0]) and v[0] >= 10),
     "pv.digit_up": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _digit(v[0])),
     # how a numerator over 10 is written over 100 (inputs: the numerator and the two denominators): find the
     # scale and multiply, or each tenth is ten hundredths (review 16 M-3)
@@ -390,7 +436,8 @@ PRODUCTIONS = {
                        in_bounds=lambda v: len(v) >= 2 and _int(*v) and all(x >= 0 for x in v) and sum(v) <= 9_999_999 and _disjoint(v)),
     # a column whose digits are all 0, with nothing carried in: 0 (inputs: its digits)
     # a digit with only 0s with it in its column is written unchanged (inputs: the digit, then the 0s)
-    "pv.bring_down": dict(role="infer", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] != 0 and all(x == 0 for x in v[1:])),
+    # a number with only 0s added to it or taken from it is itself (a digit in a column, or any number)
+    "pv.bring_down": dict(role="infer", arity=None, run=lambda v: sum(v), in_bounds=lambda v: len(v) >= 2 and _int(*v) and sum(1 for x in v if x != 0) == 1),
     "pv.all_zero": dict(role="infer", arity=None, run=lambda v: 0, in_bounds=lambda v: len(v) >= 2 and all(x == 0 for x in v)),
     # a level one interval up a scale is one interval's worth (inputs: the level count, 1, and the interval's worth)
     "scale.one_interval": dict(role="infer", arity=2, run=lambda v: v[1], in_bounds=lambda v: v[0] == 1 and _int(v[1])),
@@ -405,7 +452,6 @@ PRODUCTIONS = {
     # the value of a digit in place k (inputs: the digit, its place found by pv.place_of)
     "pv.count_places": dict(role="recognize", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 7),
     "pv.ones": dict(role="execute", arity=1, run=lambda v: v[0] % 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
-    "pv.tens": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
     "pv.add_ten": dict(role="execute", arity=1, run=lambda v: v[0] + 10, in_bounds=lambda v: _digit(v[0])),
 
     # ---- comparing
@@ -463,9 +509,9 @@ PRODUCTIONS = {
     # ---- facts (recalled in one step)
     # a digit added on to a sum past the facts, inside a column or a short list (25 + 7)
     "add.digit_on": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and 10 <= v[0] <= 99 and 1 <= v[1] <= 9 and v[0] + v[1] <= 99),
-    "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and min(v) >= 0 and min(v) <= 9 and max(v) <= 18 and sum(v) <= 19),
+    "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and min(v) >= 1 and v[0] <= 9 and min(v) <= 9 and max(v) <= 18 and sum(v) <= 19),
     # a subtraction fact is an addition fact read backwards: a − b where b + (a − b) is an addition fact
-    "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and v[1] <= v[0] and _add_fact(v[1], v[0] - v[1])),
+    "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and 1 <= v[1] < v[0] and _add_fact(v[1], v[0] - v[1])),
     # a number take away itself leaves nothing
     "sub.self": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 1),
     # 1 group of a number is the number (inputs: the number, 1)
@@ -473,11 +519,11 @@ PRODUCTIONS = {
     "div.self": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 1),
     "mul.one": dict(role="infer", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[1] == 1),
     # whether a place of a factor takes part in the partial products
-    "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v)),
+    "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v) and v[1] != 1),
     "div.fact": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
-                     in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1] and v[0] % v[1] == 0),
+                     in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
-                       in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1]),
+                       in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1] and v[0] % v[1] != 0),
     # divisibility by the ones digit: input the ones digit
     "test.even": dict(role="infer", arity=1, run=lambda v: v[0] % 2 == 0, in_bounds=lambda v: _digit(v[0])),
     "test.ends_0_or_5": dict(role="infer", arity=1, run=lambda v: v[0] in (0, 5), in_bounds=lambda v: _digit(v[0])),
@@ -497,7 +543,6 @@ PRODUCTIONS = {
     "sub.decide_no_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "no regroup", 2, lambda v: _digit(*v)),
     "sub.decide_look_further": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "look further left", 1, lambda v: _digit(v[0])),
     "sub.decide_lend_here": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "take one here", 1, lambda v: _digit(v[0])),
-    "sub.lend": dict(role="execute", arity=1, run=lambda v: v[0] - 1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 10),
     "div.decide_divide": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "divide", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
     "div.decide_zero": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "zero in this place", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
 
@@ -621,7 +666,7 @@ PRODUCTIONS = {
                      in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2 and v[1] in ("inner scale", "outer scale")),
     "ang.count_degrees": dict(role="recognize", arity=1, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 360),
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
-    # the named figures, from what the figure is drawn with (NYSTP-2025-36 offers these five names)
+    # the named figures, from what the figure is drawn with: point, line, line segment, ray, angle
     "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
                            in_bounds=lambda v: isinstance(v[0], dict) and _figure_name(v[0]) is not None),
     # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
@@ -631,7 +676,6 @@ PRODUCTIONS = {
     # a rectangle whose length and width are equal is a square (inputs: its length and width; LOG item 79)
     "geo.is_square": dict(role="recognize", arity=2, run=lambda v: "square", in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     # ten hundredths make a tenth (tenths as hundredths in reverse; LOG item 78): a count of hundredths, a multiple of ten, as tenths
-    "pv.tenths_of": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and v[0] % 10 == 0 and 0 < v[0] <= 990),
 
     # ---- number names
     "name.periods": dict(role="execute", arity=1, run=lambda v: _periods(v[0]), in_bounds=lambda v: isinstance(v[0], str)),
@@ -641,8 +685,8 @@ PRODUCTIONS = {
     "fac.one": dict(role="execute", arity=1, run=lambda v: [1, v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
     # a pair of factors recalled as a times fact (both at most 10)
     # prime when the factors written are only 1 and the number (input: the factors written, smallest first)
-    "fac.is_prime": dict(role="infer", arity=None, run=lambda v: len(v) == 2 and v[0] == 1,
-                         in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] == 1),
+    "fac.is_prime": dict(role="infer", arity=None, run=lambda v: len(v) == 2 and v[0] == 1 and v[1] > 1,
+                         in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] == 1 and v == sorted(set(v))),
     # the route to a different rectangle (inputs: the area and the sides shown)
     "rect.meth_one": dict(role="choose", arity=3, picks="1 by the area", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0], check=lambda v, r: r == "1 by the area"),
     "rect.meth_recall": dict(role="choose", arity=3, picks="recall a times fact", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0],
@@ -1017,7 +1061,6 @@ for _rule, (_carrier, _arity) in {
 for _rule in ("pv.digit_up", "pv.zero_out", "test.even", "rnd.decide_down", "pv.add_ten"):
     PRODUCTIONS[_rule]["domain"] = [[d] for d in range(10) if PRODUCTIONS[_rule]["in_bounds"]([d])]
 #   the digit lent from: a place's digit, or the 10 a place holds after it was lent to
-PRODUCTIONS["sub.lend"]["domain"] = [[d] for d in range(1, 11)]
 #   the hundred-thousands term is written for the digit in that place, and only a digit that is not zero
 #   (a zero writes no term); a count of ten or more is a million or more, written as a millions term
 PRODUCTIONS["pv.term_hundred_thousands"]["domain"] = [[d] for d in range(1, 10)]
@@ -1201,7 +1244,6 @@ PORTS = {
     'pv.combine': [["number*"]],
     'pv.compose': [["number*"]],
     'pv.count_places': [["numbers"]],
-    'pv.count_units': [["number*"]],
     'pv.decide_no_term': [["number"]],
     'pv.decide_term': [["number"]],
     'pv.digit_up': [["number"]],
@@ -1212,13 +1254,12 @@ PORTS = {
     'pv.place_of': [["numbers", "number"]],
     'pv.place_ratio': [["number", "number"]],
     'pv.split': [["number"]],
-    'pv.tens': [["number"]],
     'pv.tens_count': [["number"]],
-    'pv.tenths_of': [["number"]],
     'pv.term_hundred_thousands': [["number*"]],
+    'pv.term_tens': [["number*"]],
+    'pv.place_of_unit': [["number"]],
     'pv.term_hundreds': [["number*"]],
     'pv.term_ten_thousands': [["number*"]],
-    'pv.term_tens': [["number*"]],
     'pv.term_thousands': [["number*"]],
     'pv.times10': [["number"]],
     'pv.times_pow10': [["number", "number"]],
@@ -1258,7 +1299,6 @@ PORTS = {
     'sub.decide_no_regroup': [["number", "number"]],
     'sub.decide_regroup': [["number", "number"]],
     'sub.fact': [["number", "number"]],
-    'sub.lend': [["number"]],
     'sub.self': [["number", "number"]],
     'test.divides': [["number", "number"]],
     'test.ends_0': [["number"]],

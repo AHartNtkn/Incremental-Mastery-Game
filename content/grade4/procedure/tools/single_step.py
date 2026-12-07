@@ -15,6 +15,16 @@ def _j(x):
     return json.dumps(x, ensure_ascii=False)
 
 SAY = {
+    "add.digit_on": lambda v, r: f"{v[0]} and {v[1]} more: count on from {v[0]} to {r}",
+    "ang.read": lambda v, r: f"read the {v[1]} where the other ray crosses it: {r}",
+    "dec.read_model": lambda v, r: f"{v[0][1]} of the {v[0][0]} equal parts are shaded: {r[0]} {'tenths' if r[1] == 10 else 'hundredths'}",
+    "eq.write_product": lambda v, r: f"{v[0]} groups of {v[1]} make {v[2]}: {r}",
+    "eq.write_total": lambda v, r: f"{v[0]} groups of {v[1]}, and the total {v[2]} is unknown: {r}",
+    "frac.whole_as": lambda v, r: f"one whole cut into {v[0]} equal parts is {r} of those parts: {r}/{v[0]}",
+    "line.count_on": lambda v, r: f"count {v[0]} ticks on, each worth one: {r}",
+    "logic.and": lambda v, r: f"both must hold: {'they do' if r else 'they do not both hold'}",
+    "unit.area": lambda v, r: f"the sides are in {v[0]['unit']}: the area is in {r}",
+    "unit.perimeter": lambda v, r: f"the sides are in {v[0]['unit']}: the distance around is in {r}",
     "qty.groups_total": lambda v, r: f"{v[0]} of a size {v[1]}: the total is {v[0]} groups of {v[1]}",
     "qty.share": lambda v, r: f"{v[0]} cut into {v[1]} equal parts: one part times {v[1]} makes {v[0]}",
     "qty.how_many": lambda v, r: f"{v[0]} in parts of {v[1]}: the number of parts times {v[1]} makes {v[0]}",
@@ -97,7 +107,6 @@ SAY = {
     "pv.decide_term": lambda v, r: f"the digit is {v[0]}, not 0: write its value",
     "pv.decide_no_term": lambda v, r: "the digit is 0: no term",
     "pv.ones": lambda v, r: f"the ones digit of {v[0]} stays: {r}",
-    "pv.tens": lambda v, r: f"the tens of {v[0]} are carried: {r}",
     "pv.place_of": lambda v, r: f"find the {v[1]} in the chart: it is in place {r} (0 is the ones)",
     "pv.split": lambda v, r: f"write {v[0]:,} in the place-value chart, one digit per place",
     "rnd.decide_down": lambda v, r: f"the digit to the right is {v[0]}, less than 5: round down",
@@ -106,7 +115,6 @@ SAY = {
     "sub.decide_look_further": lambda v, r: "the next place holds 0: look further left",
     "sub.decide_regroup": lambda v, r: f"{v[0]} is less than {v[1]}: regroup",
     "sub.decide_no_regroup": lambda v, r: f"{v[0]} is at least {v[1]}: no regroup",
-    "sub.lend": lambda v, r: f"take one from {v[0]}: {r}",
     "test.is_less": lambda v, r: f"the relation is {v[0]}: {'less' if r else 'not less'}",
     "test.is_greater": lambda v, r: f"the relation is {v[0]}: {'greater' if r else 'not greater'}",
     "test.is_equal": lambda v, r: f"the relation is {v[0]}: {'equal' if r else 'not equal'}",

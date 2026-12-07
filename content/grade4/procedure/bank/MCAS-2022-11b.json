@@ -103,7 +103,7 @@
     },
     {
      "id": "s8",
-     "rule": "pv.term_tens",
+     "rule": "pv.times10",
      "inputs": [
       "step:s7"
      ],
@@ -193,7 +193,7 @@
     },
     {
      "id": "s16",
-     "rule": "pv.tens",
+     "rule": "pv.tens_count",
      "inputs": [
       "step:s13"
      ],
@@ -257,7 +257,7 @@
     },
     {
      "id": "s22",
-     "rule": "pv.term_tens",
+     "rule": "pv.times10",
      "inputs": [
       "step:s21"
      ],
@@ -941,7 +941,12 @@
       108,
       120
      ],
-     "reason": "least to greatest, in inches"
+     "reason": "least to greatest, in inches",
+     "after": [
+      "step:s41",
+      "step:s50",
+      "step:s71"
+     ]
     }
    ]
   }

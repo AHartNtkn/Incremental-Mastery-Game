@@ -329,7 +329,8 @@ def insert_all(t, xs, compare, say):
         # response and carries no evidence (LOG items 26, 81)
         if seen:
             # the result is the gap: its place in the row from the start (review 23 M-1)
-            t.step("ord.place", [x, *placed, *seen], f"place {say(x)} {where}: gap {i} of the row from its start")
+            pl = t.step("ord.place", [x, *placed, *seen], f"place {say(x)} {where}: gap {i} of the row from its start")
+            t.__dict__.setdefault("row_steps", []).append(pl.ref)
         placed.insert(i, x)
     return placed
 
@@ -606,11 +607,13 @@ class FracCompareTest:
         return ans(t, [t.step("test.relation", [rel, t.g("op")], f"the statement says {t.givens['op']}; the fractions say {rel.value}")])
 
 
-@family("frac_compare_half", ["a_n", "a_d", "c_n", "c_d"], "the relation between two fractions, found by comparing each with 1/2", "frac_relation")
+# the relation between two fractions. A source asking for a method ("by comparing each with 1/2") decides
+# nothing (P, "Sources are evidence"): the item judges the end state, so every method is written and the skill
+# bag keeps the one the problems need (procedure/dag.py choose_methods, note 144)
+@family("frac_compare_half", ["a_n", "a_d", "c_n", "c_d"], "the relation between two fractions", "frac_relation")
 class FracCompareHalf:
     def solve(t):
-        rels = [against_half(t, t.g("a_n"), t.g("a_d"), "the first fraction"), against_half(t, t.g("c_n"), t.g("c_d"), "the second fraction")]
-        return ans(t, [t.step("frac.via_benchmark", rels, "one is above one half and the other below, so that settles it")])
+        return ans(t, [frac_rel(t)])
 
 
 @family("between_test", ["lo", "mid", "hi"], "whether the middle mixed number is between the other two (each [whole, numerator, denominator])", "between_test")
@@ -685,9 +688,8 @@ class FracFromWhole:
 @family("frac_sum_test", ["nums", "d", "t_n"], "whether the sum of nums/d equals t_n/d", "sum_test")
 class FracSumTest:
     def solve(t):
-        """Counted in parts, both sides. Taking a whole term as 1 first (LOG item 63) is refused here: the
-        target is a fraction counted in parts, so a whole would be turned back into parts before the test
-        and the route saves nothing (review 21 L-3; LOG item 80)."""
+        """Counted in parts, both sides: each term and the target as a count of parts of the same size,
+        the counts added, then compared."""
         s = add_many(t, unit_counts(t, items(t, "nums"), t.g("d")), "the parts")
         tgt = t.step("frac.unit_count", [t.g("t_n"), t.g("d")], f"{t.givens['t_n']}/{t.givens['d']} is {t.givens['t_n']} parts of size 1/{t.givens['d']}")
         return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {t.givens['t_n']} parts")])
@@ -1413,9 +1415,9 @@ class LargerPerimeter:
 class OtherRectangle:
     @staticmethod
     def solve(t, route="one", k=1):
-        """Any other pair of sides whose product is A (LOG item 39). Three taught routes: 1 by A (1 is
-        a factor of every number); a times fact with product A, recalled; or a chosen side k, with A ÷ k
-        found by dividing. Each is checked to be a different rectangle."""
+        """Any other pair of sides whose product is A, checked to be a different rectangle: 1 by A, a
+        times fact with product A, or a chosen side k with A ÷ k found by dividing, whichever the skill
+        bag keeps."""
         A, l = t.g("A"), t.g("l")
         w = quotient(t, A, l, "the area")
         # which route: a decision keyed by the option picked (§7.15 item 13; review 5 S-1). 1 by the area always
@@ -1688,7 +1690,7 @@ class MulThenAdd:
                                Pt("How many dollars does it spend in all?", A("join", [n * p1, n * p2]))]}
 
     def solve(t):
-        """Two taught methods (LOG item 52): multiply each and add, or add the prices and multiply once."""
+        """Multiply each and add, or add the prices and multiply once, whichever the skill bag keeps."""
         st = t.g("story")
         ms = ["multiply each, then add", "add the prices, then multiply once"]
         m = t.pick("mul_then_add", ms, "the total cost")

@@ -4,14 +4,16 @@ writes them for a 4th grader (note 15 §7.3: "the solver can be a program").
 A `Trace` records each step with its inputs (references), the one
 registered production it applies, its result (computed by running the
 production, so a step can never state a result its rule does not give)
-and its reason in the learner's terms. The methods below are the methods
-taught in grade 4 for each kind of problem; a family's solution composes
-them. Multiplication and division use the grade 4 place-value strategies
-(partial products, partial quotients), addition and
-subtraction the column methods. Every choice a method makes on
-the way is a decision step with its options and the feature that settles
-it (§7.16 rule 10). Revised after the first trace review
-(the first trace review).
+and its reason in the learner's terms. The methods below are the ones this
+solver writes for each kind of problem; a family's solution composes them.
+Where several apply, each is written (`Trace.pick`, `solve_all`) and the
+skill bag keeps the ones the problems need (procedure/dag.py
+`choose_methods`, note 144); no source's grade level or wording selects a
+method. Multiplication is by partial products, division place by place,
+addition and subtraction by columns. A method this solver does not write
+cannot be chosen, so the set written bounds the bag (note 144 §4). Every
+choice a method makes on the way is a decision step with its options and
+the feature that settles it (§7.16 rule 10).
 """
 import re
 import importlib.util, pathlib
@@ -97,8 +99,7 @@ class Trace:
 
     def step(self, rule, inputs, reason, decision=None, result=None):
         vals = [i.value for i in inputs]
-        if rule in P.QTY_RELATION and not P._part(vals[0]):
-            rule = P.QTY_RELATION[rule]      # read from quantities, not a clause: its own step type
+        rule = P.canonical(rule, vals)      # the one step type for these inputs (P §7.3 "Ingredients")
         prod = P.PRODUCTIONS[rule]
         if "in_bounds" in prod and not prod["in_bounds"](vals):
             raise ValueError(f"{rule} out of bounds on {vals}")
@@ -139,6 +140,11 @@ def ans(t, refs, reason="write the answer"):
         t.answer = [refs[0].ref]
         return refs[0]
     r = t.step("ans.state", refs, reason)
+    # a row built by placing (insert_all) is read off as it stands: the answer follows the placements
+    # that built it, so they are wired to it (review 2026-12-06, finding 5)
+    rows = t.__dict__.pop("row_steps", [])
+    if rows:
+        t.steps[-1]["after"] = list(dict.fromkeys(t.steps[-1].get("after", []) + rows))
     t.answer = [r.ref]
     return r
 
@@ -547,9 +553,9 @@ def divide(t, a, b, what="the number being divided", need_q=True):
             part = D[k]
         elif left.value == 0:
             # nothing left from the place above: that 0 licenses taking this place's digit as it is (LOG items 57, 77)
-            part = t.step("pv.count_units", [left, D[k]], f"nothing left over, so the {PLACE[k]} are just the {D[k].value} {PLACE[k]}")
+            part = t.step("pv.compose", [left, D[k]], f"nothing left over, so the {PLACE[k]} are just the {D[k].value} {PLACE[k]}")
         else:
-            part = t.step("pv.count_units", [left, D[k]], f"{left.value} {PLACE[k + 1]} left and {D[k].value} {PLACE[k]} make {left.value}{D[k].value} {PLACE[k]}")
+            part = t.step("pv.compose", [left, D[k]], f"{left.value} {PLACE[k + 1]} left and {D[k].value} {PLACE[k]} make {left.value}{D[k].value} {PLACE[k]}")
             if left.value <= 9:
                 t.charts[part.ref] = [D[k], left]     # its digits are on the page already
         if part.value < b.value:
@@ -712,12 +718,15 @@ def round_half(t, n, unit, what):
     """The multiple below (the places after the rounding place made 0), the halfway number (that and half a
     unit), the number against it, then the multiple below or the one above."""
     N = chart(t, n, what)
-    k = len(str(unit.value)) - 1
+    place = t.step("pv.place_of_unit", [unit], f"rounding to the nearest {unit.value:,}: the {PLACE[len(str(unit.value)) - 1]} place")
+    k = place.value
     digits = list(N)
     for i in range(k):
         digits[i] = t.step("pv.zero_out", [N[i]], f"the multiple below: 0 in the {PLACE[i]}")
+        t.steps[-1]["after"] = t.steps[-1].get("after", []) + [place.ref]
     for i in range(k, len(digits)):
         digits[i] = t.step("copy", [digits[i]], f"the multiple below: the {PLACE[i]} stay {digits[i].value}")
+        t.steps[-1]["after"] = t.steps[-1].get("after", []) + [place.ref]
     low = as_number(t, digits, "the multiple below")
     half = t.step("pv.half_unit", [unit], f"half of {unit.value:,} is {unit.value // 2:,}")
     mid = add_any(t, low, half, "the multiple below", "half the unit")
@@ -734,7 +743,8 @@ def round_digit(t, n, unit, what="the number"):
     """Round n to the place of unit: decide from the next digit to the right, change the rounding digit
     (carrying a 10 on), zeros in the places after it."""
     N = chart(t, n, what)
-    k = len(str(unit.value)) - 1
+    place = t.step("pv.place_of_unit", [unit], f"rounding to the nearest {unit.value:,}: the {PLACE[len(str(unit.value)) - 1]} place")
+    k = place.value
     d = N[k - 1]
     digits = list(N)
     opts = (["round up", "round down"], "the digit to the right of the rounding place is 5 or more")

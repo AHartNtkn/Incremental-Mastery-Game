@@ -112,7 +112,7 @@ Find the fractions shown by two models of the same size and shape. Givens: model
 Find whether a_n/a_d op c_n/c_d is true. Givens: a_n, a_d, op, c_n, c_d. Checker: `frac_relation_test`. Items: MCAS-2018-4, MCAS-2018-12b, MCAS-2021-20, MCAS-2022-27, MCAS-2022-35, MCAS-2023-4c, NYSTP-2023-32, MCAS-2024-31, MCAS-2025-1, NYSTP-2024-33, NYSTP-2026-5, NYSTP-2026-16.
 
 ## frac_compare_half
-Find the relation between two fractions, found by comparing each with 1/2. Givens: a_n, a_d, c_n, c_d. Checker: `frac_relation`. Items: NYSTP-2025-39.
+Find the relation between two fractions. Givens: a_n, a_d, c_n, c_d. Checker: `frac_relation`. Items: NYSTP-2025-39.
 
 ## between_test
 Find whether the middle mixed number is between the other two (each [whole, numerator, denominator]). Givens: lo, mid, hi. Checker: `between_test`. Items: MCAS-2025-36.

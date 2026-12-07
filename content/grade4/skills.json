@@ -723,7 +723,7 @@
    ],
    "in_scope": true,
    "method": null,
-   "requested": "the relation between two fractions, found by comparing each with 1/2",
+   "requested": "the relation between two fractions",
    "weight": 1.0
   },
   "frac_compare_model": {
@@ -821,7 +821,7 @@
     "t_n"
    ],
    "in_scope": true,
-   "method": "Counted in parts, both sides. Taking a whole term as 1 first (LOG item 63) is refused here: the\ntarget is a fraction counted in parts, so a whole would be turned back into parts before the test\nand the route saves nothing (review 21 L-3; LOG item 80).",
+   "method": "Counted in parts, both sides: each term and the target as a count of parts of the same size,\nthe counts added, then compared.",
    "requested": "whether the sum of nums/d equals t_n/d",
    "weight": 3.25
   },
@@ -1138,7 +1138,7 @@
     "story"
    ],
    "in_scope": true,
-   "method": "Two taught methods (LOG item 52): multiply each and add, or add the prices and multiply once.",
+   "method": "Multiply each and add, or add the prices and multiply once, whichever the skill bag keeps.",
    "requested": "the total cost: n items at p1 each and n at p2 each",
    "weight": 2.5
   },
@@ -1271,7 +1271,7 @@
     "l"
    ],
    "in_scope": true,
-   "method": "Any other pair of sides whose product is A (LOG item 39). Three taught routes: 1 by A (1 is\na factor of every number); a times fact with product A, recalled; or a chosen side k, with A ÷ k\nfound by dividing. Each is checked to be a different rectangle.",
+   "method": "Any other pair of sides whose product is A, checked to be a different rectangle: 1 by A, a\ntimes fact with product A, or a chosen side k with A ÷ k found by dividing, whichever the skill\nbag keeps.",
    "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
    "weight": 0.3333
   },
@@ -2058,20 +2058,6 @@
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
-  "step:frac.via_benchmark": {
-   "checker": "step:frac.via_benchmark",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
-   "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.via_benchmark",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
-  },
   "step:frac.whole_as": {
    "checker": "step:frac.whole_as",
    "fixed": {},
@@ -2195,20 +2181,6 @@
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
-  "step:mix.decide_no_trade": {
-   "checker": "step:mix.decide_no_trade",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
-   "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mix.decide_no_trade",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
-  },
   "step:mix.decide_wholes_differ": {
    "checker": "step:mix.decide_wholes_differ",
    "fixed": {},
@@ -2219,19 +2191,6 @@
    "method": null,
    "params": {},
    "requested": "the result of one step of mix.decide_wholes_differ",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
-  },
-  "step:mul.double": {
-   "checker": "step:mul.double",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
-   "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mul.double",
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
@@ -2363,8 +2322,7 @@
    "fixed": {},
    "givens": [
     "in0",
-    "in1",
-    "in2"
+    "in1"
    ],
    "in_scope": false,
    "method": null,
@@ -2383,20 +2341,6 @@
    "method": null,
    "params": {},
    "requested": "the result of one step of pv.count_places",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
-  },
-  "step:pv.count_units": {
-   "checker": "step:pv.count_units",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
-   "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.count_units",
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
@@ -2467,6 +2411,19 @@
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
+  "step:pv.place_of_unit": {
+   "checker": "step:pv.place_of_unit",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.place_of_unit",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
   "step:pv.place_ratio": {
    "checker": "step:pv.place_ratio",
    "fixed": {},
@@ -2494,8 +2451,8 @@
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
-  "step:pv.tens": {
-   "checker": "step:pv.tens",
+  "step:pv.tens_count": {
+   "checker": "step:pv.tens_count",
    "fixed": {},
    "givens": [
     "in0"
@@ -2503,7 +2460,7 @@
    "in_scope": false,
    "method": null,
    "params": {},
-   "requested": "the result of one step of pv.tens",
+   "requested": "the result of one step of pv.tens_count",
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
@@ -2551,7 +2508,8 @@
    "checker": "step:pv.term_tens",
    "fixed": {},
    "givens": [
-    "in0"
+    "in0",
+    "in1"
    ],
    "in_scope": false,
    "method": null,
@@ -2943,19 +2901,6 @@
    "method": null,
    "params": {},
    "requested": "the result of one step of sub.fact",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
-  },
-  "step:sub.lend": {
-   "checker": "step:sub.lend",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
-   "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of sub.lend",
    "weight": 0.0,
    "written": "anchor written where missing (P step 4)"
   },
@@ -4174,6 +4119,19 @@
    }
   },
   "cnt.prev": {
+   "source_family": "div_exact",
+   "source_key": {
+    "instance": [
+     3,
+     "cnt.prev",
+     0
+    ],
+    "trace": [
+     3,
+     "cnt.prev",
+     0
+    ]
+   },
    "step": {
     "rule": "cnt.prev"
    }
@@ -4324,11 +4282,6 @@
     "rule": "frac.unit_count"
    }
   },
-  "frac.via_benchmark": {
-   "step": {
-    "rule": "frac.via_benchmark"
-   }
-  },
   "frac.whole_as": {
    "step": {
     "rule": "frac.whole_as"
@@ -4386,17 +4339,6 @@
     "rule": "mix.decide_keep"
    }
   },
-  "mix.decide_no_trade": {
-   "step": {
-    "feature": "the first fraction's parts are fewer than the second's",
-    "kind": "decision",
-    "options": [
-     "trade a whole",
-     "subtract as is"
-    ],
-    "rule": "mix.decide_no_trade"
-   }
-  },
   "mix.decide_wholes_differ": {
    "step": {
     "feature": "the wholes are equal",
@@ -4406,11 +4348,6 @@
      "compare the fractions"
     ],
     "rule": "mix.decide_wholes_differ"
-   }
-  },
-  "mul.double": {
-   "step": {
-    "rule": "mul.double"
    }
   },
   "mul.fact": {
@@ -4507,11 +4444,6 @@
     "rule": "pv.count_places"
    }
   },
-  "pv.count_units": {
-   "step": {
-    "rule": "pv.count_units"
-   }
-  },
   "pv.decide_no_term": {
    "step": {
     "feature": "the digit in this place is not 0",
@@ -4534,15 +4466,15 @@
    }
   },
   "pv.ones": {
-   "source_family": "mul_1digit",
+   "source_family": "add_sub_story",
    "source_key": {
     "instance": [
-     3,
+     0,
      "pv.ones",
      0
     ],
     "trace": [
-     3,
+     0,
      "pv.ones",
      0
     ]
@@ -4556,6 +4488,11 @@
     "rule": "pv.place_of"
    }
   },
+  "pv.place_of_unit": {
+   "step": {
+    "rule": "pv.place_of_unit"
+   }
+  },
   "pv.place_ratio": {
    "step": {
     "rule": "pv.place_ratio"
@@ -4566,22 +4503,22 @@
     "rule": "pv.split"
    }
   },
-  "pv.tens": {
+  "pv.tens_count": {
    "source_family": "add_sub_story",
    "source_key": {
     "instance": [
-     1,
-     "pv.tens",
+     0,
+     "pv.tens_count",
      0
     ],
     "trace": [
-     1,
-     "pv.tens",
+     0,
+     "pv.tens_count",
      0
     ]
    },
    "step": {
-    "rule": "pv.tens"
+    "rule": "pv.tens_count"
    }
   },
   "pv.term_hundred_thousands": {
@@ -4792,24 +4729,6 @@
   "sub.fact": {
    "step": {
     "rule": "sub.fact"
-   }
-  },
-  "sub.lend": {
-   "source_family": "div_exact",
-   "source_key": {
-    "instance": [
-     3,
-     "sub.lend",
-     0
-    ],
-    "trace": [
-     3,
-     "sub.lend",
-     0
-    ]
-   },
-   "step": {
-    "rule": "sub.lend"
    }
   },
   "sub.self": {

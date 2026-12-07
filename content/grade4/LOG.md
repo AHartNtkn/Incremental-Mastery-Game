@@ -1334,8 +1334,8 @@ failed the translation on one high finding and three medium ones.
       the stated method could not be checked at the end state. Each
       method of a problem is its own skill, and the bag keeps the methods
       that let every problem be solved with the fewest units, then steps
-      (`dag.py` `choose_methods`, note 144); 19 units only other methods
-      use are not skills.
+      (`dag.py` `choose_methods`, note 144); units only other methods
+      use are not skills (dag.json's notes list them).
     - *A relation read from quantities is its own step type.* `rel.*` and
       `geo.rect_sides` read a clause; the same names were also used for
       two numbers already found (units converted, a part of a turn, a
@@ -1354,7 +1354,31 @@ failed the translation on one high finding and three medium ones.
       rebuilt.
     - *Calls by contract.* `dag.py` now finds a composite skill inside
       another from any of its problems' worked solutions, not its gate's
-      alone; 11 composite prerequisites were missing. The `@gate` realization of mixed_sum_test with no whole
+      alone; 11 composite prerequisites were missing.
+    - *One step type per function on one kind of premise* (second
+      review). `productions.canonical` names each step: a number times 1
+      is `mul.one`, less itself `sub.self`, shared into itself or by 1
+      `div.self` / `div.one`, an exact share `div.fact` (`div.qdigit`
+      keeps the cases with some left), 0s added or taken
+      `pv.bring_down` / `pv.all_zero`, a teen or more plus a digit
+      `add.digit_on` (or `pv.combine` when the places differ), ÷ 10
+      `pv.div10`; `pv.count_units` is `pv.compose`, `pv.tens` is
+      `pv.tens_count`, `pv.tenths_of` is `pv.div10`, `sub.lend` is
+      `cnt.prev`. The fact productions' bounds exclude those cases.
+    - *Answers read off the row.* An order built by placing is wired to
+      the placements that built it (`ans.state` waits on each
+      `ord.place`).
+    - *Where rounding applies is a step* (`pv.place_of_unit`: the place a
+      unit names), P §7.15 item 6.
+    - *No method from a source's wording.* frac_compare_half's source
+      asks for "comparing each with 1/2"; its problems are written with
+      every comparison method, and the bag keeps one.
+    - `fac.is_prime` no longer calls 1 prime; anchors of
+      `add.digit_on`, `ang.read`, `dec.read_model`, `eq.write_*`,
+      `frac.whole_as`, `line.count_on`, `logic.and` and `unit.*` give
+      reasons in the learner's terms; three family method texts no longer
+      point at LOG items or name dropped routes; every node has a
+      distinct title. The `@gate` realization of mixed_sum_test with no whole
       is removed: it was frac_sum_test.
     - *What crosses to the problem side.* A written anchor's family no
       longer carries `theta` (the bank's input tuples) in `families.json`.

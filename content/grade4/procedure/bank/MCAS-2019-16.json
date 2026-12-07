@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -29,6 +29,15 @@
     },
     {
      "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 1,
+     "reason": "rounding to the nearest 10: the tens place"
+    },
+    {
+     "id": "s3",
      "rule": "rnd.decide_down",
      "inputs": [
       "step:s1#0"
@@ -43,7 +52,7 @@
      "feature": "the digit to the right of the rounding place is 5 or more"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s1#0"
@@ -51,11 +60,11 @@
      "result": 0,
      "reason": "0 in the ones",
      "after": [
-      "step:s2"
+      "step:s3"
      ]
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "copy",
      "inputs": [
       "step:s1#1"
@@ -64,7 +73,7 @@
      "reason": "the tens stay 7"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "copy",
      "inputs": [
       "step:s1#2"
@@ -73,7 +82,7 @@
      "reason": "the hundreds stay 9"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "copy",
      "inputs": [
       "step:s1#3"
@@ -82,7 +91,7 @@
      "reason": "the thousands stay 2"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "copy",
      "inputs": [
       "step:s1#4"
@@ -91,23 +100,23 @@
      "reason": "the ten-thousands stay 3"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.compose",
      "inputs": [
+      "step:s8",
       "step:s7",
       "step:s6",
       "step:s5",
-      "step:s4",
-      "step:s3"
+      "step:s4"
      ],
      "result": 32970,
      "reason": "read the rounded number off the chart: 32970"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "test.equal",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "given:target"
      ],
      "result": true,
@@ -117,7 +126,7 @@
   },
   {
    "method": "taught: rounding 32,974 by find the halfway number",
-   "answer": "step:s25",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -136,64 +145,88 @@
     },
     {
      "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 1,
+     "reason": "rounding to the nearest 10: the tens place"
+    },
+    {
+     "id": "s3",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s1#0"
      ],
      "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s3",
-     "rule": "copy",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": 7,
-     "reason": "the multiple below: the tens stay 7"
+     "reason": "the multiple below: 0 in the ones",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s4",
      "rule": "copy",
      "inputs": [
-      "step:s1#2"
+      "step:s1#1"
      ],
-     "result": 9,
-     "reason": "the multiple below: the hundreds stay 9"
+     "result": 7,
+     "reason": "the multiple below: the tens stay 7",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s5",
      "rule": "copy",
      "inputs": [
-      "step:s1#3"
+      "step:s1#2"
      ],
-     "result": 2,
-     "reason": "the multiple below: the thousands stay 2"
+     "result": 9,
+     "reason": "the multiple below: the hundreds stay 9",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s6",
      "rule": "copy",
      "inputs": [
-      "step:s1#4"
+      "step:s1#3"
      ],
-     "result": 3,
-     "reason": "the multiple below: the ten-thousands stay 3"
+     "result": 2,
+     "reason": "the multiple below: the thousands stay 2",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the ten-thousands stay 3",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s8",
      "rule": "pv.compose",
      "inputs": [
+      "step:s7",
       "step:s6",
       "step:s5",
       "step:s4",
-      "step:s3",
-      "step:s2"
+      "step:s3"
      ],
      "result": 32970,
      "reason": "read the multiple below off the chart: 32970"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.half_unit",
      "inputs": [
       "given:unit"
@@ -202,17 +235,17 @@
      "reason": "half of 10 is 5"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "pv.combine",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s8",
+      "step:s9"
      ],
      "result": 32975,
      "reason": "no two of them share a place: write each digit in its place, 32,975"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "pv.count_places",
      "inputs": [
       "step:s1"
@@ -221,10 +254,10 @@
      "reason": "count the places of the number: 5"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": [
       5,
@@ -236,29 +269,29 @@
      "reason": "write the halfway number, 32,975, in the place-value chart, one digit per place"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": 5,
      "reason": "count the places of the halfway number: 5"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s12"
+      "step:s11",
+      "step:s13"
      ],
      "result": "=",
      "reason": "5 places and 5 places"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -270,23 +303,23 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#4",
-      "step:s11#4"
+      "step:s12#4"
      ],
      "result": "=",
      "reason": "compare the ten-thousands: 3 and 3",
      "after": [
-      "step:s14"
+      "step:s15"
      ]
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s15"
+      "step:s16"
      ],
      "result": "compare the next place",
      "reason": "the ten-thousands are equal: go to the next place",
@@ -298,23 +331,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#3",
-      "step:s11#3"
+      "step:s12#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 2 and 2",
      "after": [
-      "step:s16"
+      "step:s17"
      ]
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s17"
+      "step:s18"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -326,23 +359,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#2",
-      "step:s11#2"
+      "step:s12#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 9 and 9",
      "after": [
-      "step:s18"
+      "step:s19"
      ]
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s19"
+      "step:s20"
      ],
      "result": "compare the next place",
      "reason": "the hundreds are equal: go to the next place",
@@ -354,23 +387,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#1",
-      "step:s11#1"
+      "step:s12#1"
      ],
      "result": "=",
      "reason": "compare the tens: 7 and 7",
      "after": [
-      "step:s20"
+      "step:s21"
      ]
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s21"
+      "step:s22"
      ],
      "result": "compare the next place",
      "reason": "the tens are equal: go to the next place",
@@ -382,23 +415,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "cmp.digits",
      "inputs": [
       "step:s1#0",
-      "step:s11#0"
+      "step:s12#0"
      ],
      "result": "<",
      "reason": "compare the ones: 4 and 5",
      "after": [
-      "step:s22"
+      "step:s23"
      ]
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "rnd.decide_down_half",
      "inputs": [
-      "step:s23"
+      "step:s24"
      ],
      "result": "round down",
      "reason": "32,974 is below the halfway number 32,975: round down to 32,970",
@@ -410,16 +443,16 @@
      "feature": "the number is at or past the halfway number"
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "test.equal",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:target"
      ],
      "result": true,
      "reason": "it rounds to 32,970; the statement says 32,970",
      "after": [
-      "step:s24"
+      "step:s25"
      ]
     }
    ]

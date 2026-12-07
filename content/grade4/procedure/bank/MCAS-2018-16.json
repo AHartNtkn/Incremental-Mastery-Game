@@ -43,7 +43,7 @@
     },
     {
      "id": "s3",
-     "rule": "pv.count_units",
+     "rule": "pv.compose",
      "inputs": [
       "step:s1#3",
       "step:s1#2"
@@ -141,7 +141,7 @@
     },
     {
      "id": "s10",
-     "rule": "sub.lend",
+     "rule": "cnt.prev",
      "inputs": [
       "step:s1#3"
      ],
@@ -201,7 +201,7 @@
     },
     {
      "id": "s15",
-     "rule": "pv.count_units",
+     "rule": "pv.compose",
      "inputs": [
       "step:s12",
       "step:s1#1"
@@ -296,7 +296,7 @@
     },
     {
      "id": "s22",
-     "rule": "sub.lend",
+     "rule": "cnt.prev",
      "inputs": [
       "step:s12"
      ],
@@ -356,7 +356,7 @@
     },
     {
      "id": "s27",
-     "rule": "pv.count_units",
+     "rule": "pv.compose",
      "inputs": [
       "step:s24",
       "step:s1#0"
@@ -382,7 +382,7 @@
     },
     {
      "id": "s29",
-     "rule": "div.qdigit",
+     "rule": "div.fact",
      "inputs": [
       "step:s27",
       "given:b"

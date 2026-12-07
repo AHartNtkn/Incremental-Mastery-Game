@@ -48,14 +48,17 @@ compares by numerators still passes. The lesson teaches the kept method.
 
 ## 3. Grade 4
 
-19 units belong only to methods no problem needs once the others are held: `cnt.choose`,
-`cnt.decide_keep`, `div.one`, `fac.pick_side`, `fac.recall_pair`, `frac.decide_num_same`,
-`frac.via_gap`, `frac.via_numerators`, `geo.is_square`, `ord.by_digit`, `ord.by_places`,
-`ord.decide_next_place`, `ord.next`, `pv.digit_up`, `pv.tens_count`, `pv.tenths_of`,
-`pv.times10`, `rel.same_count`, `rnd.decide_down`. dag.json lists them in its notes; no
-node has `anyOf`.
+`content/grade4/dag.json` lists in its notes the units that belong only to methods no problem
+needs once the others are held (among them comparing fractions by numerators, ordering by
+lining up, rounding by the next digit, and the ones-digit divisibility tests); no node has
+`anyOf`.
 
 ## 4. Open
+
+The choice runs over the methods the solver writes. A method nobody wrote cannot be chosen, so
+the bag is the fewest units among the written methods, not among all correct ones. Missing a
+method never leaves a skill out (every problem keeps a method that solves it); it can only leave
+the bag larger than it need be.
 
 The exact objective is the learner's total time to the goal (lessons, reviews and solving), which
 the units-then-steps order approximates. Grade 4 needs no comparison between the two counts: the
