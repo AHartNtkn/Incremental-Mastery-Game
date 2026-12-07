@@ -875,16 +875,28 @@ def run(subject):
                 f"pick and where-to-apply keys (unscreened_parts; note 134 C9), so the bag is screened over the other "
                 f"{len(sc.get('parts') or []) - unscreened} only")
         # the productions no item uses are not skills; they are reported, not dropped from the signature
-        # (note 134 §3 step 5). Choices (plan, pick.not) are not production keys.
+        # (note 134 §3 step 5). That holds only for a production the sketches could name: one added to the
+        # signature after the screen was written is unscreened, not unused (note 134 §3 step 0), and keeps the
+        # bag incomplete. The screen records the productions it was written against ("signature").
+        # Choices (plan, pick.not) are not production keys.
         used = {k for part in sc.get("parts") or [] for k in part.get("sketch") or []}
-        unused = sorted(k for k, d in prods.items()
-                        if d.get("role") != "choose" and not d.get("base") and k not in units
-                        and k not in used and not any(k in cs and c in used for c, cs in cases.items()))
+        seen = set(sc.get("signature") or [])
+        idle = sorted(k for k, d in prods.items()
+                      if d.get("role") != "choose" and not d.get("base") and k not in units
+                      and k not in used and not any(k in cs and c in used for c, cs in cases.items()))
+        unused = [k for k in idle if k in seen]
+        newer = [k for k in idle if k not in seen]
         dag["unused_productions"] = unused
+        dag["unscreened_productions"] = newer
+        if newer:
+            dag["complete"] = False
+            dag.setdefault("notes", []).append(
+                f"not complete: {len(newer)} productions are neither units nor named by any sketch, and the screen was "
+                f"not written against them (unscreened_productions; screen.json \"signature\"; note 134 §3 step 0)")
         if unused:
             dag.setdefault("notes", []).append(
-                f"{len(unused)} productions of the signature are applied by no trace and no sketch, so they are not "
-                f"skills (unused_productions; note 134 §3 step 5)")
+                f"{len(unused)} productions of the signature are applied by no trace and no sketch written against them, "
+                f"so they are not skills (unused_productions; note 134 §3 step 5)")
     defined = {n["id"]: n.pop("defined_by") for n in dag["nodes"]}
     (proc / "defined_by.json").write_text(json.dumps(defined, indent=1, sort_keys=True) + "\n")
     out = subject / "dag.json"
