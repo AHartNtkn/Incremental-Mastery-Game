@@ -71,6 +71,9 @@ and the closure it finished is every valid derivation under the mask. It is not,
   the points a parallel is written with, and runs each production under the figure's readings) and the
   subject's hook gives no `apply` that does the same;
 - a production in the mask checks a result it does not compute and declares no results (§1 item 2).
+- a production in the mask is one the subject's hook names as giving only some of its results: `FREE`, a
+  step that takes a place from a continuum (Book I's point taken anywhere, and constructions whose place the
+  method chooses), and `CHOICES`, a choice its `apply` gives nothing for.
 
 A node is certified when every one of its gate items is; generated gates have no problem and stay provisional
 (P §7.15 item 7). A search that stops at its limit is not a failure and certifies nothing (P §7.15 item 12;

@@ -85,6 +85,17 @@ class Search(unittest.TestCase):
                               {"id": "F", "checker": "is7"}, {"copy", "ans", "add"}, {"add"})
         self.assertEqual(r["status"], "unsearched")
 
+    def test_free_productions_in_the_hook_do_not_certify(self):
+        hook = types.SimpleNamespace(FREE={"inc"})
+        lib = routes.Library(P, BANK, hook)
+        r = routes.separation(lib, P, hook, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "is7"},
+                              {"copy", "ans", "add", "dbl"}, {"add"})
+        self.assertEqual(r["status"], "separated")         # inc not in the mask: certifies
+        hook.FREE = {"dbl"}
+        r = routes.separation(lib, P, hook, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "is7"},
+                              {"copy", "ans", "add", "dbl"}, {"add"})
+        self.assertEqual(r["status"], "unsearched")
+
     def test_cells_are_read_once(self):
         cl = routes.Closure(self.lib, {"g": [[1, 2], 3]}, {"copy"})
         self.assertIn(routes._key([1, 2]), cl.keys)

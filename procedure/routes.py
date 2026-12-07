@@ -36,7 +36,9 @@ carriers, and it fills the answer boxes the problem has: as many inputs as the s
 A subject whose step builder completes a step beyond its inputs (Book I supplies a triangle's vertices and a
 construction's new points) supplies `tools/routes_hook.py` with `apply(rule, vals, page) -> [results]`; a
 subject whose checkers judge a trace's steps rather than its end state supplies `end_state(family, problem)
--> judge(givens, params, result) or None` there. Without them the search refuses to certify (`separation`):
+-> judge(givens, params, result) or None` there; the hook names in `FREE` the productions that take a place
+from a continuum and in `CHOICES` those apply gives nothing for, and a mask allowing one certifies nothing.
+Without them the search refuses to certify (`separation`):
 a closure that cannot apply every production it allows, or an end state judged by the steps, is not a
 search over every valid derivation (decision 2026-12-01 "Items are playgrounds": an attempt is judged by
 its end state).
@@ -439,6 +441,12 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT):
     if lib.completes & set(allowed) and (lib.hook is None or not hasattr(lib.hook, "apply")):
         why = (f"the step builder completes {sorted(lib.completes & set(allowed))} beyond their inputs and the "
                f"subject's tools/routes_hook.py gives no apply")
+    # productions the hook's apply cannot give every result of: steps that take a place from a continuum
+    # (`FREE`) and choices it returns nothing for (`CHOICES`); with one in the mask the closure is not every
+    # valid derivation
+    partial = sorted((set(getattr(hook, "FREE", ())) | set(getattr(hook, "CHOICES", ()))) & (set(allowed) - set(made_by)))
+    if partial and not why:
+        why = f"the subject's hook cannot give every result of {partial} (FREE, CHOICES), which the mask allows"
     # a production that checks a result it does not compute, with no declared results, is tried only with the
     # stored results (the seeds): its other results are not in the closure, so a finished closure is not every
     # valid derivation
