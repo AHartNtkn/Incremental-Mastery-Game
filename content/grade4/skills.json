@@ -191,11 +191,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D17fa696901e5": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D18135a58dce0": {
    "in_scope": false,
    "kind": "domain",
@@ -506,11 +501,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D3d398724b4c8": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D3df67c613349": {
    "in_scope": false,
    "kind": "domain",
@@ -535,11 +525,6 @@
    "in_scope": true,
    "kind": "domain",
    "weight": 1.0
-  },
-  "D40645b8d3ab1": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
   },
   "D4085427da0f7": {
    "in_scope": false,
@@ -841,11 +826,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D6fa45afee9b1": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D703d0e8d5f42": {
    "in_scope": false,
    "kind": "domain",
@@ -1022,6 +1002,11 @@
    "weight": 5.0
   },
   "D7f4db219f1ea": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "D806c811cf030": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -1387,11 +1372,6 @@
    "weight": 0.0
   },
   "Da8cbc91c6b16": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "Da93bdb6990fb": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -2032,11 +2012,6 @@
    "weight": 0.0
   },
   "Df2b20e8996c2": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "Df355bb0becbe": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -3022,15 +2997,6 @@
     "rule": "cnt.shaded"
    }
   },
-  "aux:columns:[db] if db is not None else [],top[k]": {
-   "step": {
-    "aux": {
-     "key": "columns:[db] if db is not None else [],top[k]",
-     "op": "pv.all_zero"
-    },
-    "rule": "pv.all_zero"
-   }
-  },
   "aux:columns:a": {
    "step": {
     "aux": {
@@ -3058,13 +3024,13 @@
     "rule": "add.fact"
    }
   },
-  "aux:columns:cell,ds[:i] + ds[i + 1:]": {
+  "aux:columns:cell,others": {
    "step": {
     "aux": {
-     "key": "columns:cell,ds[:i] + ds[i + 1:]",
-     "op": "pv.all_zero"
+     "key": "columns:cell,others",
+     "op": "pv.bring_down"
     },
-    "rule": "pv.all_zero"
+    "rule": "pv.bring_down"
    }
   },
   "aux:columns:d,s_": {
@@ -3107,9 +3073,15 @@
    "step": {
     "aux": {
      "key": "columns:top[j]",
-     "op": "cnt.prev"
+     "op": "sub.decide_lend_here"
     },
-    "rule": "cnt.prev"
+    "feature": "the next place holds 0",
+    "kind": "decision",
+    "options": [
+     "look further left",
+     "take one here"
+    ],
+    "rule": "sub.decide_lend_here"
    }
   },
   "aux:columns:top[k]": {
@@ -3125,9 +3097,16 @@
    "step": {
     "aux": {
      "key": "common_scale:a_d,c_d",
-     "op": "mul.fact"
+     "op": "frac.decide_same"
     },
-    "rule": "mul.fact"
+    "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+    "kind": "decision",
+    "options": [
+     "already the same",
+     "scale one fraction",
+     "use the product of the denominators"
+    ],
+    "rule": "frac.decide_same"
    }
   },
   "aux:common_scale:a_d,c_n": {
@@ -3252,9 +3231,9 @@
    "step": {
     "aux": {
      "key": "divide:a",
-     "op": "pv.tens_count"
+     "op": "pv.split"
     },
-    "rule": "pv.tens_count"
+    "rule": "pv.split"
    }
   },
   "aux:divide:a,used": {
@@ -3565,24 +3544,6 @@
     "rule": "name.read"
    }
   },
-  "aux:partial_products:a": {
-   "step": {
-    "aux": {
-     "key": "partial_products:a",
-     "op": "pv.split"
-    },
-    "rule": "pv.split"
-   }
-  },
-  "aux:partial_products:b": {
-   "step": {
-    "aux": {
-     "key": "partial_products:b",
-     "op": "pv.split"
-    },
-    "rule": "pv.split"
-   }
-  },
   "aux:partial_products:da": {
    "step": {
     "aux": {
@@ -3599,15 +3560,6 @@
      "op": "mul.fact"
     },
     "rule": "mul.fact"
-   }
-  },
-  "aux:partial_products:db": {
-   "step": {
-    "aux": {
-     "key": "partial_products:db",
-     "op": "pv.term"
-    },
-    "rule": "pv.term"
    }
   },
   "aux:partial_products:p,u": {
@@ -3634,14 +3586,6 @@
      "op": "pv.combine"
     },
     "rule": "pv.combine"
-   }
-  },
-  "aux:pv.compose": {
-   "step": {
-    "aux": {
-     "op": "pv.compose"
-    },
-    "rule": "pv.compose"
    }
   },
   "aux:pv.half_unit": {

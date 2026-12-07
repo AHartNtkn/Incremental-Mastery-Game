@@ -81,7 +81,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -97,7 +97,7 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -215,7 +215,7 @@
      "reason": "nothing else in the thousands: bring the 3 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -784,6 +784,7 @@
      "reason": "read the number off the chart: 3985",
      "aux": [
       {
+       "key": "any:row",
        "op": "pv.compose"
       }
      ]

@@ -14,13 +14,18 @@ P = teacher.P
 def _j(x):
     return json.dumps(x, ensure_ascii=False)
 
+
+def _amount(x):
+    """A value as the learner reads it: a fraction placed as (numerator, denominator) is n/d."""
+    return f"{x[0]}/{x[1]}" if isinstance(x, (list, tuple)) and len(x) == 2 else str(x)
+
 SAY = {
     "add.digit_on": lambda v, r: f"{v[0]} and {v[1]} more: count on from {v[0]} to {r}",
     "ang.read": lambda v, r: f"read the {v[1]} where the other ray crosses it: {r}",
     "dec.read_model": lambda v, r: f"{v[0][1]} of the {v[0][0]} equal parts are shaded: {r[0]} {'tenths' if r[1] == 10 else 'hundredths'}",
     "eq.write_product": lambda v, r: f"{v[0]} groups of {v[1]} make {v[2]}: {r}",
     "eq.write_total": lambda v, r: f"{v[0]} groups of {v[1]}, and the total {v[2]} is unknown: {r}",
-    "frac.whole_as": lambda v, r: f"one whole cut into {v[0]} equal parts is {r} of those parts: {r}/{v[0]}",
+    "frac.whole_as": lambda v, r: f"one whole cut into {v[0]} equal parts is all {v[0]} of them: {v[0]}/{v[0]}",
     "logic.and": lambda v, r: f"both must hold: {'they do' if r else 'they do not both hold'}",
     "unit.area": lambda v, r: f"the sides are in {v[0]['unit']}: the area is in {r}",
     "unit.perimeter": lambda v, r: f"the sides are in {v[0]['unit']}: the distance around is in {r}",
@@ -60,11 +65,20 @@ SAY = {
                                           if max(v[0], v[2]) % min(v[0], v[2]) == 0 else
                                           f"{v[0]} and {v[2]} parts can be made the same, {v[0]} × {v[2]} each, so compare the sizes of the parts"),
     "ord.next": lambda v, r: f"{v[0]} comes next of those left, by the rankings ({', '.join(str(x) for x in v[1:])})",
-    "ord.place": lambda v, r: f"place {v[0]} in gap {r} of the row from its start, where the comparisons put it",
+    "ord.place": lambda v, r: f"place {_amount(v[0])} where the comparisons put it: {'at the start of the row' if r == 0 else f'after the first {r}'}",
     "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
     "frac.decide_same": lambda v, r: f"both are in {teacher.parts_name(v[0])}: the parts are already the same size",
     "cmp.decide_take": lambda v, r: "the new one is closer than the best so far: take it" if v[0] == "<" else "the new one is no closer: keep the one you have",
     "fac.decide_go_on": lambda v, r: "it does not divide with nothing left: no pair, go on",
+    "fac.decide_pair": lambda v, r: "it divides with nothing left: write the pair",
+    "cmp.decide_next_place": lambda v, r: "these digits are equal: compare the next place",
+    "cmp.decide_settled": lambda v, r: f"these digits differ ({v[0]}): that settles it",
+    "cnt.decide_keep": lambda v, r: "the number is above the lower bound and below the upper one: keep it",
+    "cnt.decide_try_again": lambda v, r: "the number is not inside both bounds: try another",
+    "rnd.decide_down_half": lambda v, r: "the number is below the halfway number: round down",
+    "rnd.decide_up_half": lambda v, r: f"the number is {'at' if v[0] == '=' else 'past'} the halfway number: round up",
+    "cnt.next": lambda v, r: f"one more than {v[0]}: {r}",
+    "cnt.shaded": lambda v, r: f"count the shaded parts: {r}",
     "rnd.meth_digit": lambda v, r: f"round {v[0]:,} to the nearest {v[1]:,} by the next digit to the right",
     "rnd.meth_halfway": lambda v, r: f"round {v[0]:,} to the nearest {v[1]:,} by the halfway number between the multiples",
     "pv.place_ratio": lambda v, r: f"{v[0]:,} is {r:,} times {v[1]:,}: the same digit, {len(str(r)) - 1} {'place' if r == 10 else 'places'} further left",
@@ -103,7 +117,7 @@ SAY = {
     "pv.decide_term": lambda v, r: f"the digit is {v[0]}, not 0: write its value",
     "pv.decide_no_term": lambda v, r: "the digit is 0: no term",
     "pv.ones": lambda v, r: f"the ones digit of {v[0]} stays: {r}",
-    "pv.place_of": lambda v, r: f"find the {v[1]} in the chart: it is in place {r} (0 is the ones)",
+    "pv.place_of": lambda v, r: f"find the {v[1]} in the chart: it is in the {teacher.PLACE[r]} place",
     "pv.split": lambda v, r: f"write {v[0]:,} in the place-value chart, one digit per place",
     "rnd.decide_down": lambda v, r: f"the digit to the right is {v[0]}, less than 5: round down",
     "rnd.decide_up": lambda v, r: f"the digit to the right is {v[0]}, 5 or more: round up",

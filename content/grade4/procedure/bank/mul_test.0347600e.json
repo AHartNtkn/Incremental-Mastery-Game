@@ -34,10 +34,6 @@
         "out": "step:s15",
         "span": 15
        }
-      },
-      {
-       "key": "partial_products:a",
-       "op": "pv.split"
       }
      ]
     },
@@ -184,7 +180,7 @@
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -234,7 +230,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -249,7 +245,7 @@
      "reason": "nothing else in the thousands: bring the 1 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

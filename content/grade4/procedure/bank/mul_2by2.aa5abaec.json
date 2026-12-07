@@ -20,13 +20,7 @@
       8,
       5
      ],
-     "reason": "write the first factor, 58, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "key": "partial_products:a",
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the first factor, 58, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -38,13 +32,7 @@
       3,
       4
      ],
-     "reason": "write the second factor, 43, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "key": "partial_products:b",
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the second factor, 43, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -97,7 +85,7 @@
      "reason": "4 tens is 40",
      "aux": [
       {
-       "key": "partial_products:db",
+       "key": "partial_products:da",
        "op": "pv.term"
       }
      ]
@@ -291,7 +279,7 @@
      "reason": "4 and only 0s in the ones: bring the 4 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -390,7 +378,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

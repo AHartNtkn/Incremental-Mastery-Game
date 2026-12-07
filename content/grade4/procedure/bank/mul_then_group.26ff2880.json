@@ -78,13 +78,7 @@
       2,
       1
      ],
-     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "key": "partial_products:b",
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -137,7 +131,7 @@
      "reason": "1 ten is 10",
      "aux": [
       {
-       "key": "partial_products:db",
+       "key": "partial_products:da",
        "op": "pv.term"
       }
      ]
@@ -327,7 +321,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -376,7 +370,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

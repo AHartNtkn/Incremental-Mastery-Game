@@ -1,34 +1,45 @@
 {
  "id": "anchor-aux-common_scale-a_d-c_d-af454a",
  "family": "step:aux:common_scale:a_d,c_d",
- "numbers": "sampled (the work of between_test.10f3e212 before step s4)",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s14)",
  "params": {
   "inputs": [
-   "given:lo#2",
-   "given:mid#2"
+   "given:f3#1",
+   "given:f1#1"
   ],
-  "rule": "mul.fact"
+  "rule": "frac.decide_same"
  },
  "givens": {
-  "lo": [
-   2,
-   1,
-   4
-  ],
-  "mid": [
-   2,
+  "f1": [
    2,
    3
   ],
-  "hi": [
+  "f2": [
    3,
-   1,
+   8
+  ],
+  "f3": [
+   5,
    6
   ],
-  "stated": "<",
-  "s1": "=",
-  "s2": "compare the fractions",
-  "s3": "use the product of the denominators"
+  "s1": "use the product of the denominators",
+  "s2": 24,
+  "s3": 9,
+  "s4": 16,
+  "s5": [
+   9
+  ],
+  "s6": 1,
+  "s7": [
+   6,
+   1
+  ],
+  "s8": 2,
+  "s9": "<",
+  "s10": "more places wins",
+  "s11": "<",
+  "s12": "go lower",
+  "s13": 0
  },
  "traces": [
   {
@@ -37,17 +48,24 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "mul.fact",
+     "rule": "frac.decide_same",
      "inputs": [
-      "given:lo#2",
-      "given:mid#2"
+      "given:f3#1",
+      "given:f1#1"
      ],
-     "result": 12,
-     "reason": "multiply the first denominator by the second denominator: 4 × 3",
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
        "key": "common_scale:a_d,c_d",
-       "op": "mul.fact"
+       "op": "frac.decide_same"
       }
      ]
     }

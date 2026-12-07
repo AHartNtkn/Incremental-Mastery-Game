@@ -29,13 +29,13 @@
   "cnt.parts": "count the parts",
   "cnt.prev": "one fewer",
   "cnt.shaded": "count the shaded parts",
-  "dec.in_units": "tenths in the end",
+  "dec.in_units": "a decimal counted in tenths or hundredths",
   "dec.read": "read a decimal",
   "dec.read_model": "read a decimal model",
   "dec.write": "write a decimal",
   "dist.decide_from_candidate": "which way to subtract",
   "div.decide_divide": "divide or zero here",
-  "div.fact": "divide",
+  "div.fact": "divide within the facts",
   "div.qdigit": "digit of the quotient",
   "div.self": "a number divided by itself",
   "eq.write_difference": "equation with a difference",
@@ -125,7 +125,7 @@
   "sub.decide_lend_here": "take one here or further",
   "sub.decide_no_regroup": "regroup or not",
   "sub.fact": "subtract within the facts",
-  "sub.self": "a number take itself",
+  "sub.self": "a number take away itself",
   "test.divides": "in the times table",
   "test.ends_0_or_5": "ends in 0 or 5",
   "test.equal": "the same number",
@@ -147,8 +147,6 @@
   "columns": {
    "title": "adding or subtracting in columns",
    "choices": {
-    "[db] if db is not None else [],top[k]": "the top digit of this column, with nothing taken from it",
-    "cell,ds[:i] + ds[i + 1:]": "the one digit in this column that is not 0",
     "carry,s_": "this column's sum and the number carried into it",
     "d,s_": "this column's sum so far and its next digit",
     "top[j]": "the nearest place to the left that is not 0, to take one from",
@@ -157,7 +155,8 @@
     "a": "the number written on top",
     "b": "the number taken away, written below",
     "db,top[k]": "this column's top and bottom digits",
-    "s_": "this column's sum, to keep its ones and carry its tens"
+    "s_": "this column's sum, to keep its ones and carry its tens",
+    "cell,others": "what stands alone in this column, brought down"
    }
   },
   "any": {
@@ -184,7 +183,7 @@
    "title": "dividing place by place",
    "choices": {
     "D[k],left": "what was left from the place above and this place's digit",
-    "a": "the number divided, by ten",
+    "a": "the number divided, split into its places",
     "a,used": "the number divided and what the groups use up",
     "part,used": "this place's units and what the groups use up",
     "b,q": "this place's digit of the quotient and the divisor",
@@ -194,11 +193,8 @@
   "partial_products": {
    "title": "multiplying by partial products",
    "choices": {
-    "a": "the factor written on top",
-    "b": "the other factor",
     "da,db": "a digit of each factor",
-    "da": "a digit of the factor on top, for its value",
-    "db": "a digit of the other factor, for its value",
+    "da": "a digit of either factor, for its value",
     "p,u": "the product of the two digits and the place it lands in",
     "va,vb": "the values of the two digits"
    }

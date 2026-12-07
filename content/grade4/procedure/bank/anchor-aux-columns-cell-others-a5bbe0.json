@@ -1,0 +1,57 @@
+{
+ "id": "anchor-aux-columns-cell-others-a5bbe0",
+ "family": "step:aux:columns:cell,others",
+ "numbers": "sampled (the work of add_multi.4cabe23c before step s5)",
+ "params": {
+  "inputs": [
+   "given:s1#2",
+   "given:s2#2"
+  ],
+  "rule": "pv.bring_down"
+ },
+ "givens": {
+  "a": 169201,
+  "b": 1000,
+  "s1": [
+   1,
+   0,
+   2,
+   9,
+   6,
+   1
+  ],
+  "s2": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "s3": 1,
+  "s4": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "given:s1#2",
+      "given:s2#2"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the hundreds: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:columns:cell,others"
+}

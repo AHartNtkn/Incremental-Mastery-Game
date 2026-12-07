@@ -14,8 +14,9 @@ addition and subtraction by columns. A method this solver does not write
 cannot be chosen, so the set written bounds the bag (note 144 §4). A
 choice between options that the values settle is a decision step with its
 options and the feature that settles it (§7.16 rule 10). Which values a
-step takes, where the method fixes them, is recorded on the step as its
-place in the method's layout, and is a where-step (note 151 §4).
+step takes, where the learner could take others, is recorded on the step
+as the choice the method's text makes there (`Trace._binding`), and is a
+where-step (note 151 §4).
 """
 import ast
 import copy
@@ -218,6 +219,8 @@ class Trace:
             return None
         if self.steps and all(r.partition("#")[0] == f"step:{self.steps[-1]['id']}" for r in refs):
             return None
+        if row:
+            return {"key": "any:row", "op": op}     # a row read is one choice wherever it is made
         if not self.stack:
             if all(self._given_whole(r) for r in refs) and set(refs) == {f"given:{g}" for g in self.givens}:
                 return None
@@ -333,7 +336,17 @@ def ans(t, refs, reason="write the answer"):
 
 
 def _n(v):
+    """A quantity in words: a number, or a mixed amount placed as (wholes, parts)."""
+    if isinstance(v, (list, tuple)) and len(v) == 2:
+        w = f"{_n(v[0])} whole{'' if v[0] == 1 else 's'}"
+        p = f"{_n(v[1])} part{'' if v[1] == 1 else 's'}"
+        return f"{w} and {p}" if v[0] and v[1] else w if v[0] else p
     return f"{v:,}" if isinstance(v, int) else str(v)
+
+
+def _amounts(v):
+    """The quantities a relation placed: mixed amounts placed flat, as wholes then parts, are read in pairs."""
+    return [v[k:k + 2] for k in range(0, len(v), 2)] if len(v) == 4 and all(isinstance(x, int) for x in v) else v
 
 
 # how a learner reads each situation as a relation (rel.*), in words; v: the known quantities as placed
@@ -349,7 +362,7 @@ REL_WHY = {
     "area_side": lambda v: f"a rectangle covers {_n(v[0])} square units and one side is {_n(v[1])}: that side times the other makes the area, so the other side is the missing factor",
     "square_area": lambda v: f"a square covers {_n(v[0])} square units: its side times itself makes {_n(v[0])}",
     "add_to_make": lambda v: f"what is added to {_n(v[1])} to make {_n(v[0])} is the missing part",
-    "equation_addend": lambda v: f"the equation: {_n(v[1])} and the unknown make {_n(v[0])}, so the unknown is the missing part",
+    "equation_addend": lambda v: f"the equation: {_n(_amounts(v)[1])} and the unknown make {_n(_amounts(v)[0])}, so the unknown is the missing part",
     "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
     "times_as_many": lambda v: f"one quantity is {_n(v[0])} times as many as {_n(v[1])}: it is the product of the two",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
@@ -439,7 +452,7 @@ def as_number(t, cells, what):
 
 def place(k):
     """Place k (counted from the ones), as the column heading the learner reads: an input (`place:k`). It goes
-    with the column the step takes, so it is no choice of its own (`Trace._handed`)."""
+    with the column the step takes, so it is no choice of its own (`Trace._binding`)."""
     return Ref(f"place:{k}", k)
 
 
@@ -523,7 +536,8 @@ def column_add_many(t, nums, names, read=None):
                 added = True
         if carry is not None:
             if s_ is None:      # only 0s here: what was carried is the digit
-                out.append(_bring_down(t, carry, place, ds))
+                cell, others = carry, ds      # the one thing in the column, as below: the same text, one choice
+                out.append(_bring_down(t, cell, place, others))
                 carry = None
                 continue
             s_ = _plus(t, s_, carry, f"and the {carry.value} carried into the {place}: {s_.value} + {carry.value}")
@@ -531,7 +545,8 @@ def column_add_many(t, nums, names, read=None):
         if not added:
             cell = s_ or ds[0]
             i = next(j for j, d in enumerate(ds) if d is cell)      # one occurrence: a row added to itself keeps its twin (review 15 L-1)
-            out.append(_bring_down(t, cell, place, ds[:i] + ds[i + 1:]))
+            others = ds[:i] + ds[i + 1:]
+            out.append(_bring_down(t, cell, place, others))
             carry = None
             continue
         if s_.value >= 10:
@@ -566,7 +581,8 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
             if db is None and k == len(top) - 1 and k > 0 and top[k].value == 0:
                 out.append(top[k])      # a 0 left at the front is not written (review 6 L-6)
                 continue
-            out.append(_bring_down(t, top[k], place, [db] if db is not None else []))
+            cell, others = top[k], [db] if db is not None else []     # the text of column_add_many's: one choice
+            out.append(_bring_down(t, cell, place, others))
             continue
         if top[k].value < db.value:
             t.step("sub.decide_no_regroup", [top[k], db], f"{top[k].value} is less than {db.value}, so take a ten from the next place", opts)
@@ -710,7 +726,7 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     return partial_products(t, a, b, wa, wb)
 
 
-@taught
+@taught(swap={"a": "b", "wa": "wb", "A": "B", "da": "db", "va": "vb", "pa": "pb", "ka": "kb"})
 def partial_products(t, a, b, wa, wb):
     """a × b by partial products, a the factor with more digits (written on top)."""
     A = chart(t, a, wa)

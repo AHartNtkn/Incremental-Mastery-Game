@@ -3,18 +3,21 @@
     python3 content/grade4/procedure/tools/split_anchor.py   (after build.py)
 
 Split. Σ_D is the set of non-base step types on the stored traces. Every
-step type here is an execution, an inference, a recognition or a decision
-keyed by its goal and the option picked; each has a single-step problem in
-𝒬 that contains it and no other step type (its own single-step gate, §7.15
-items 9–10), so no two step types are inseparable and every atom is one
-step type. No merge is made, so no stopping certificate is needed.
+step type here is an execution, an inference, a recognition, a decision
+keyed by its goal and the option picked, or a where-step (the choice of a
+step's inputs in a method, note 151 §4). Each has a problem in 𝒬 that
+separates it (§7.15 items 9–10): a one-step type's holds it and no other
+step type; a where-step's holds the choice and the one step it is made
+for, every earlier result on the page. So no two step types are
+inseparable and every atom is one step type. No merge is made, so no
+stopping certificate is needed.
 
 Anchor. Order the atoms so that each has an anchor: a bank problem whose
 atoms are that atom plus earlier ones. Sampled problems are used first: in
 each round, every atom that some sampled problem isolates on top of the
 atoms already ordered is placed (in order of first use on the traces). When
 no sampled problem isolates a new atom, an anchor is written where it is
-missing (§7.3 step 4): the single-step problem of one atom, chosen from the
+missing (§7.3 step 4): the problem of one atom, chosen from the
 sampled problem with the fewest atoms not yet ordered (ties: the bank's
 order), and among its new atoms the one used first on its trace. The
 written anchors are bank problems of the family `step:<production>`, with
@@ -50,21 +53,29 @@ def main():
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
         if rule.startswith("aux:"):
-            # the occurrence that poses the choice best: one that does the operation the choice is for in its own
-            # form (`op`: a fact, where the values gave the call one), and one the method's text reached after
-            # making the same choice before (a later column, the next number tried), so the work on the page holds
-            # wrong inputs to take; the first such in the bank's order
+            # the occurrence that poses the choice best: one whose operation (`op`) is the one this choice is made
+            # for most often on the traces, so the skill is taught where it is mostly used; then one that does that
+            # operation in its own form (a fact, where the values gave the call one); then one the method's text
+            # reached after making the same choice before (a later column, the next number tried), so the work on
+            # the page holds wrong inputs to take; the first such in the bank's order
             occ = [(b, t["method"], s, k) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
                    for k, s in enumerate(t["steps"]) if rule in construct.aux_keys(s)]
             assert occ, (atom, row, rule)
 
+            def op_of(s):
+                ax = next(a for a in s["aux"] if construct.aux_keys({"rule": s["rule"], "aux": a}) == [rule])
+                return ax.get("op") or s["rule"]
+            uses = {}
+            for _, _, s, _ in occ:
+                uses[op_of(s)] = uses.get(op_of(s), 0) + 1
+
             def score(o):
                 b, m, s, k = o
-                ax = next(a for a in s["aux"] if construct.aux_keys({"rule": s["rule"], "aux": a}) == [rule])
+                op = op_of(s)
                 steps = next(t for t in b["traces"] if t["method"] == m)["steps"]
                 again = any(rule in construct.aux_keys(x) for x in steps[:k])
-                return (s["rule"] != (ax.get("op") or s["rule"]), not again)
+                return (-uses[op], s["rule"] != op, not again)
             q_, m_, st, _ = min(occ, key=score)
             a = where_step(q_, m_, st, rule)
         else:

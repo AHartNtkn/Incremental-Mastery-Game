@@ -21,13 +21,7 @@
       3,
       4
      ],
-     "reason": "write the first factor, 432, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "key": "partial_products:a",
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the first factor, 432, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -172,7 +166,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -255,7 +249,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

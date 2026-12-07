@@ -620,7 +620,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -636,7 +636,7 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -652,7 +652,7 @@
      "reason": "every digit in the hundreds is 0: write 0",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -701,7 +701,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

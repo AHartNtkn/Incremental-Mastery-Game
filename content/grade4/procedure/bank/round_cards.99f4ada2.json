@@ -80,7 +80,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -198,7 +198,7 @@
      "reason": "nothing else in the hundreds: bring the 6 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -213,7 +213,7 @@
      "reason": "nothing else in the thousands: bring the 9 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -614,6 +614,7 @@
      ],
      "aux": [
       {
+       "key": "any:row",
        "op": "pv.compose"
       }
      ]
@@ -687,7 +688,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -805,7 +806,7 @@
      "reason": "nothing else in the hundreds: bring the 6 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -820,7 +821,7 @@
      "reason": "nothing else in the thousands: bring the 9 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -1221,6 +1222,7 @@
      ],
      "aux": [
       {
+       "key": "any:row",
        "op": "pv.compose"
       }
      ]

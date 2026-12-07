@@ -1,21 +1,34 @@
 {
  "id": "anchor-aux-frac_compare-a_n-c_n-00f8e5",
  "family": "step:aux:frac_compare:a_n,c_n",
- "numbers": "sampled (the work of equiv_test.65c100b9 before step s2)",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s8)",
  "params": {
   "inputs": [
-   "given:a_n",
-   "given:c_n"
+   "given:f3#0",
+   "given:f1#0"
   ],
-  "rule": "mul.fact"
+  "rule": "frac.decide_num_same"
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 10,
-  "c_n": 3,
-  "c_d": 6,
-  "stated": "=",
-  "s1": "use the product of the numerators"
+  "f1": [
+   2,
+   3
+  ],
+  "f2": [
+   3,
+   8
+  ],
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the numerators",
+  "s2": 6,
+  "s3": 16,
+  "s4": 9,
+  "s5": "<",
+  "s6": "go lower",
+  "s7": 0
  },
  "traces": [
   {
@@ -24,17 +37,24 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "mul.fact",
+     "rule": "frac.decide_num_same",
      "inputs": [
-      "given:a_n",
-      "given:c_n"
+      "given:f3#0",
+      "given:f1#0"
      ],
-     "result": 15,
-     "reason": "multiply the numerator by the other numerator: 5 × 3",
+     "result": "use the product of the numerators",
+     "reason": "neither 5 nor 2 is a multiple of the other: use 5 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
        "key": "frac_compare:a_n,c_n",
-       "op": "mul.fact"
+       "op": "frac.decide_num_same"
       }
      ]
     }

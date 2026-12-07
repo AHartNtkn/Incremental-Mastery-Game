@@ -1,12 +1,12 @@
 {
  "id": "anchor-aux-columns-top-j-a04993",
  "family": "step:aux:columns:top[j]",
- "numbers": "sampled (the work of add_missing.4dc1d9a5 before step s6)",
+ "numbers": "sampled (the work of add_missing.4dc1d9a5 before step s10)",
  "params": {
   "inputs": [
-   "given:s2#1"
+   "given:s2#2"
   ],
-  "rule": "cnt.prev"
+  "rule": "sub.decide_lend_here"
  },
  "givens": {
   "a": 476,
@@ -42,7 +42,11 @@
    4
   ],
   "s4": "regroup",
-  "s5": "take one here"
+  "s5": "take one here",
+  "s6": 0,
+  "s7": 15,
+  "s8": 9,
+  "s9": "regroup"
  },
  "traces": [
   {
@@ -51,16 +55,22 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "cnt.prev",
+     "rule": "sub.decide_lend_here",
      "inputs": [
-      "given:s2#1"
+      "given:s2#2"
      ],
-     "result": 0,
-     "reason": "take one from the tens: 1 becomes 0",
+     "result": "take one here",
+     "reason": "the hundreds hold 2: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
      "aux": [
       {
        "key": "columns:top[j]",
-       "op": "cnt.prev"
+       "op": "sub.decide_lend_here"
       }
      ]
     }

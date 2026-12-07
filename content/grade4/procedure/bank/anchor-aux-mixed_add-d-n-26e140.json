@@ -1,24 +1,23 @@
 {
  "id": "anchor-aux-mixed_add-d-n-26e140",
  "family": "step:aux:mixed_add:d,n",
- "numbers": "sampled (the work of mixed_add.4459b3d1 before step s5)",
+ "numbers": "sampled (the work of mixed_add.9d048ab4 before step s4)",
  "params": {
   "inputs": [
    "given:s3",
    "given:d"
   ],
-  "rule": "sub.fact"
+  "rule": "mix.decide_keep"
  },
  "givens": {
-  "w1": 3,
-  "n1": 4,
-  "w2": 2,
-  "n2": 3,
-  "d": 6,
+  "w1": 4,
+  "n1": 1,
+  "w2": 5,
+  "n2": 2,
+  "d": 8,
   "s1": "already the same",
-  "s2": 5,
-  "s3": 7,
-  "s4": "make a whole"
+  "s2": 9,
+  "s3": 3
  },
  "traces": [
   {
@@ -27,17 +26,23 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "sub.fact",
+     "rule": "mix.decide_keep",
      "inputs": [
       "given:s3",
       "given:d"
      ],
-     "result": 1,
-     "reason": "take one whole's parts from the parts: 7 − 6",
+     "result": "keep the fraction",
+     "reason": "3 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
      "aux": [
       {
        "key": "mixed_add:d,n",
-       "op": "sub.fact"
+       "op": "mix.decide_keep"
       }
      ]
     }

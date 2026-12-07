@@ -35,10 +35,6 @@
         "out": "step:s19",
         "span": 19
        }
-      },
-      {
-       "key": "partial_products:a",
-       "op": "pv.split"
       }
      ]
     },
@@ -233,7 +229,7 @@
      "reason": "8 and only 0s in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -283,7 +279,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -298,7 +294,7 @@
      "reason": "nothing else in the thousands: bring the 2 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -313,7 +309,7 @@
      "reason": "nothing else in the ten-thousands: bring the 1 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

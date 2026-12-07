@@ -149,7 +149,9 @@ def build(subject):
                 axs = st.get("aux")
                 axs = [axs] if isinstance(axs, dict) else axs or []
                 ax = next(a for a in axs if construct.aux_keys({"rule": st["rule"], "aux": a}) == [q["written_anchor"]])
-                steps[q["written_anchor"]]["step"]["aux"] = {k: v for k, v in ax.items() if k in ("key", "op")}
+                # a choice with no op of its own is made for its step's rule (construct._aux_one reads it so)
+                steps[q["written_anchor"]]["step"]["aux"] = {**{k: v for k, v in ax.items() if k == "key"},
+                                                             "op": ax.get("op") or st["rule"]}
         else:
             sampled.setdefault(opaque(q.get("family")), set()).add(digest(q.get("givens") or {}))
     return {"schema": "skill-definitions/1", "subject": subject.resolve().name,

@@ -95,12 +95,17 @@ reference; nothing here is a rule beyond this subject.
 ## Split and anchor (P steps 3 and 4)
 
 24. **Atoms.** Every non-base step type is its own atom: each is an
-    execution, inference, recognition or a decision keyed by its option,
-    and each has a single-step problem that separates it (§7.15 items
-    9–10, 13), so nothing is merged and no stopping certificate is needed.
-25. **Anchors written where missing** (§7.3 step 4) are single-step
-    problems `anchor-<rule>` with the inputs that step had on the first
-    trace that needed it. They carry no weight in D.
+    execution, inference, recognition, a decision keyed by its option, or
+    a where-step (the choice of a step's inputs, item 90). Each has a
+    problem that separates it (§7.15 items 9–10, 13): a one-step skill's
+    holds that step alone, and a where-step's holds the choice and the
+    one step it is made for, every earlier result on the page. Nothing is
+    merged and no stopping certificate is needed.
+25. **Anchors written where missing** (§7.3 step 4): `anchor-<rule>`
+    poses one step with the inputs it had on the first trace that needed
+    it; `anchor-aux-…` poses a where-step on the work it came from, the
+    earlier steps done (item 92 says which occurrence). They carry no
+    weight in D.
 
 ## Trace rework after review 2 (P step 2)
 
@@ -1202,11 +1207,11 @@ failed the translation on one high finding and three medium ones.
       `sub.fact`. An equation for a missing factor or part is one step in
       either form (`eq.write_quotient`, `eq.write_difference` accept both).
     - *No stated-method gates.* The 28 `@stated` realizations are removed:
-      the stated method could not be checked at the end state. Each
-      method of a problem is its own skill, and the bag keeps the methods
-      that let every problem be solved with the fewest units, then steps
-      (`dag.py` `choose_methods`, note 144); units only other methods
-      use are not skills (dag.json's notes list them).
+      the stated method could not be checked at the end state. The bag
+      keeps the methods that let every problem be solved with the fewest
+      units, then steps (`dag.py` `choose_methods`, note 144); units only
+      other methods use are not skills (dag.json's notes list them). No
+      method is a skill (ruling 10; item 92).
     - *A relation read from quantities is its own step type.* `rel.*` and
       `geo.rect_sides` read a clause; the same names were also used for
       two numbers already found (units converted, a part of a turn, a
@@ -1223,9 +1228,6 @@ failed the translation on one high finding and three medium ones.
       the rest uniquely; `check.py` checks the published DAG only at the
       translate stage, since the units stage runs before the DAG is
       rebuilt.
-    - *Calls by contract.* `dag.py` now finds a composite skill inside
-      another from any of its problems' worked solutions, not its gate's
-      alone; 11 composite prerequisites were missing.
     - *One step type per function on one kind of premise* (second
       review). `productions.canonical` names each step: a number times 1
       is `mul.one`, less itself `sub.self`, shared into itself or by 1
@@ -1258,9 +1260,9 @@ failed the translation on one high finding and three medium ones.
     inputs is a skill of its own (ruling 10: the step a combination needs
     beyond its parts). The solution writer records it on every step whose
     inputs are not all whole givens: inside a taught method (`@taught` in
-    `tools/teacher.py`) keyed by the method and the inputs' positions in
-    its layout, read off the method's text; outside every method by the
-    operation as the text's call names it. Each is anchored by the step
+    `tools/teacher.py`) keyed by the method and its inputs as the
+    method's text writes them; outside every method by the operation the
+    choice is for (item 92 has the rules). Each is anchored by the step
     on the sampled work it came from, the earlier steps done (item 92
     gives the counts).
 
@@ -1316,7 +1318,7 @@ failed the translation on one high finding and three medium ones.
     - *`test.is_*` beside `test.relation`.* One step: item 92.
     - *No edges, all nodes provisional.* The where-steps are note 151's.
 
-92. **The fourth to ninth independent reviews of the bag** (2026-12-07).
+92. **The fourth to tenth independent reviews of the bag** (2026-12-07).
     What was done with each finding:
     - *Where-steps split by the values, by the code, or by the
       operation.* A choice a taught method makes is keyed by the method
@@ -1351,9 +1353,11 @@ failed the translation on one high finding and three medium ones.
       passes, note 140). Inputs that are some of the givens, each whole
       (the cross product of two fractions' terms), are a choice (note 151
       §1; ninth review). A where-step's anchor is an occurrence that does
-      the operation the choice is for in its own form, and one the method
-      reached after making the same choice before (a later column), so
-      wrong inputs are on the page; `skills.json` defines it by its key and
+      the operation the choice is made for most often on the traces
+      (tenth review: `divide:a` was anchored on a minority use), then one
+      that does it in its own form, then one the method reached after
+      making the same choice before (a later column), so wrong inputs are
+      on the page; `skills.json` defines it by its key and
       the operation its anchor does (ninth review: the definitions had
       dropped it). Each choice has words in `names.json`, and its title is
       made from them (ninth review: titles called a column's sum "a
@@ -1423,9 +1427,24 @@ failed the translation on one high finding and three medium ones.
       the domain, and a combination is a skill only for the step it
       needs beyond its parts (ruling 10); in a taught method that is the
       choice of inputs, which the where-steps are.
-    The bag, on 364 problems: 243 skills (119 one-step, 124 where-steps,
-    72 of them `aux:<operation>`) and 122 edges, each where-step after
-    the operation its anchor does. Two unit sets of 243 tie on units;
+    - *Tenth review.* A row read as one number outside every method was
+      keyed by its operation; it is `any:row` wherever it is read. The
+      two column methods brought a lone digit down by different text;
+      they now make one call, one choice. Partial products took the
+      factors in a fixed order; its names are an exchange (`swap`), so a
+      digit of either factor is one choice. Kept, with reasons: a
+      family's choices are pooled by operation (a family is no taught
+      method; what varies between families is the relation the story
+      names, which the `rel.*` recognitions are); a key depends on how
+      the givens are laid out (note 151 §1: the layout is the problem's,
+      and a choice is of what the page shows); the methods taught are the
+      solver's (its text is the stated method, note 144 §4). Anchor
+      reasons read mixed amounts as wholes and parts, and nine more
+      one-step anchors give their reason in the learner's terms;
+      `div.fact`, `sub.self` and `dec.in_units` are retitled.
+    The bag, on 364 problems: 238 skills (119 one-step, 119 where-steps,
+    71 of them `aux:<operation>`) and 117 edges, each where-step after
+    the operation its anchor does. Two unit sets of 238 tie on units;
     steps pick one (5,561 steps over the bank against 5,570; note 144
     §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is

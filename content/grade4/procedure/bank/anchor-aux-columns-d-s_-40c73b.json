@@ -1,51 +1,34 @@
 {
  "id": "anchor-aux-columns-d-s_-40c73b",
  "family": "step:aux:columns:d,s_",
- "numbers": "sampled (the work of angle_missing.9ee85497 before step s6)",
+ "numbers": "sampled (the work of add_multi.39d643bd before step s7)",
  "params": {
   "inputs": [
-   "given:s2#1",
-   "given:s3#1"
+   "given:s1#1",
+   "given:s2#1"
   ],
   "rule": "add.fact"
  },
  "givens": {
-  "whole": 167,
-  "known": [
-   47,
-   41
-  ],
-  "story": [
-   {
-    "text": "A 167° angle is split into parts, and the known parts measure 47° and 41°. How many degrees is the part that is left?",
-    "asks": [
-     {
-      "situation": "missing_part",
-      "q": [
-       167,
-       47,
-       41
-      ]
-     }
-    ]
-   }
-  ],
+  "a": 68713,
+  "b": 4529,
   "s1": [
-   "−",
-   167,
-   47,
-   41
+   3,
+   1,
+   7,
+   8,
+   6
   ],
   "s2": [
-   7,
+   9,
+   2,
+   5,
    4
   ],
-  "s3": [
-   1,
-   4
-  ],
-  "s4": 8,
-  "s5": "no carry"
+  "s3": 12,
+  "s4": "carry",
+  "s5": 2,
+  "s6": 1
  },
  "traces": [
   {
@@ -56,11 +39,11 @@
      "id": "s1",
      "rule": "add.fact",
      "inputs": [
-      "given:s2#1",
-      "given:s3#1"
+      "given:s1#1",
+      "given:s2#1"
      ],
-     "result": 8,
-     "reason": "add the tens digits: 4 + 4",
+     "result": 3,
+     "reason": "add the tens digits: 1 + 2",
      "aux": [
       {
        "key": "columns:d,s_",

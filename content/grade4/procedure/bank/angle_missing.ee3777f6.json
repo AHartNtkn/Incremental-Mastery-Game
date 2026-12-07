@@ -90,7 +90,7 @@
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -221,7 +221,7 @@
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -346,7 +346,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -443,7 +443,7 @@
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": [
       {
-       "key": "columns:[db] if db is not None else [],top[k]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]

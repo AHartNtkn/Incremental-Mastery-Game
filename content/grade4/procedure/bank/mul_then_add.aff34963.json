@@ -172,7 +172,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -391,7 +391,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
      ]
@@ -504,7 +504,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -553,7 +553,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]
@@ -633,10 +633,6 @@
         "out": "step:s24",
         "span": 22
        }
-      },
-      {
-       "key": "partial_products:a",
-       "op": "pv.split"
       }
      ]
     },
@@ -650,13 +646,7 @@
       3,
       1
      ],
-     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place",
-     "aux": [
-      {
-       "key": "partial_products:b",
-       "op": "pv.split"
-      }
-     ]
+     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -709,7 +699,7 @@
      "reason": "1 ten is 10",
      "aux": [
       {
-       "key": "partial_products:db",
+       "key": "partial_products:da",
        "op": "pv.term"
       }
      ]
@@ -900,7 +890,7 @@
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
      ]
@@ -965,7 +955,7 @@
      ],
      "aux": [
       {
-       "key": "columns:cell,ds[:i] + ds[i + 1:]",
+       "key": "columns:cell,others",
        "op": "copy"
       }
      ]

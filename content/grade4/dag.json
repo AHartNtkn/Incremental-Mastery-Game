@@ -119,10 +119,6 @@
    "title": "count the shaded parts: choosing the inputs",
    "role": "where"
   },
-  "aux:columns:[db] if db is not None else [],top[k]": {
-   "title": "adding or subtracting in columns: the top digit of this column, with nothing taken from it",
-   "role": "where"
-  },
   "aux:columns:a": {
    "title": "adding or subtracting in columns: the number written on top",
    "role": "where"
@@ -135,8 +131,8 @@
    "title": "adding or subtracting in columns: this column's sum and the number carried into it",
    "role": "where"
   },
-  "aux:columns:cell,ds[:i] + ds[i + 1:]": {
-   "title": "adding or subtracting in columns: the one digit in this column that is not 0",
+  "aux:columns:cell,others": {
+   "title": "adding or subtracting in columns: what stands alone in this column, brought down",
    "role": "where"
   },
   "aux:columns:d,s_": {
@@ -196,7 +192,7 @@
    "role": "where"
   },
   "aux:dec.in_units": {
-   "title": "tenths in the end: choosing the inputs",
+   "title": "a decimal counted in tenths or hundredths: choosing the inputs",
    "role": "where"
   },
   "aux:dec.read": {
@@ -220,7 +216,7 @@
    "role": "where"
   },
   "aux:divide:a": {
-   "title": "dividing place by place: the number divided, by ten",
+   "title": "dividing place by place: the number divided, split into its places",
    "role": "where"
   },
   "aux:divide:a,used": {
@@ -355,24 +351,12 @@
    "title": "read the number: choosing the inputs",
    "role": "where"
   },
-  "aux:partial_products:a": {
-   "title": "multiplying by partial products: the factor written on top",
-   "role": "where"
-  },
-  "aux:partial_products:b": {
-   "title": "multiplying by partial products: the other factor",
-   "role": "where"
-  },
   "aux:partial_products:da": {
-   "title": "multiplying by partial products: a digit of the factor on top, for its value",
+   "title": "multiplying by partial products: a digit of either factor, for its value",
    "role": "where"
   },
   "aux:partial_products:da,db": {
    "title": "multiplying by partial products: a digit of each factor",
-   "role": "where"
-  },
-  "aux:partial_products:db": {
-   "title": "multiplying by partial products: a digit of the other factor, for its value",
    "role": "where"
   },
   "aux:partial_products:p,u": {
@@ -385,10 +369,6 @@
   },
   "aux:pv.combine": {
    "title": "put the digits together: choosing the inputs",
-   "role": "where"
-  },
-  "aux:pv.compose": {
-   "title": "read digits as one number: choosing the inputs",
    "role": "where"
   },
   "aux:pv.half_unit": {
@@ -608,7 +588,7 @@
    "role": "execute"
   },
   "dec.in_units": {
-   "title": "tenths in the end",
+   "title": "a decimal counted in tenths or hundredths",
    "role": "execute"
   },
   "dec.read": {
@@ -632,7 +612,7 @@
    "role": "choose"
   },
   "div.fact": {
-   "title": "divide",
+   "title": "divide within the facts",
    "role": "execute"
   },
   "div.qdigit": {
@@ -944,7 +924,7 @@
    "role": "execute"
   },
   "sub.self": {
-   "title": "a number take itself",
+   "title": "a number take away itself",
    "role": "infer"
   },
   "test.divides": {
@@ -1305,7 +1285,7 @@
   },
   {
    "id": "sub.self",
-   "title": "A number take itself",
+   "title": "A number take away itself",
    "newUnit": "sub.self",
    "composite": false,
    "prereqs": [],
@@ -1626,8 +1606,22 @@
    ]
   },
   {
+   "id": "frac.decide_same",
+   "title": "Same-size parts or scale",
+   "newUnit": "frac.decide_same",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "frac.decide_same"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.decide_same"
+   ]
+  },
+  {
    "id": "div.fact",
-   "title": "Divide",
+   "title": "Divide within the facts",
    "newUnit": "div.fact",
    "composite": false,
    "prereqs": [],
@@ -1655,7 +1649,7 @@
   },
   {
    "id": "dec.in_units",
-   "title": "Tenths in the end",
+   "title": "A decimal counted in tenths or hundredths",
    "newUnit": "dec.in_units",
    "composite": false,
    "prereqs": [],
@@ -1875,20 +1869,6 @@
    "status": "provisional",
    "families": [
     "step:frac.cmp_like"
-   ]
-  },
-  {
-   "id": "frac.decide_same",
-   "title": "Same-size parts or scale",
-   "newUnit": "frac.decide_same",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.decide_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.decide_same"
    ]
   },
   {
@@ -2778,23 +2758,6 @@
    ]
   },
   {
-   "id": "aux:columns:top[j]",
-   "title": "Adding or subtracting in columns: the nearest place to the left that is not 0, to take one from",
-   "newUnit": "aux:columns:top[j]",
-   "composite": false,
-   "prereqs": [
-    "cnt.prev"
-   ],
-   "components": [
-    "aux:columns:top[j]",
-    "cnt.prev"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:top[j]"
-   ]
-  },
-  {
    "id": "aux:columns:top[i]",
    "title": "Adding or subtracting in columns: a 0 passed on the way, which becomes ten",
    "newUnit": "aux:columns:top[i]",
@@ -2863,23 +2826,6 @@
    ]
   },
   {
-   "id": "aux:pv.compose",
-   "title": "Read digits as one number: choosing the inputs",
-   "newUnit": "aux:pv.compose",
-   "composite": false,
-   "prereqs": [
-    "pv.compose"
-   ],
-   "components": [
-    "aux:pv.compose",
-    "pv.compose"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.compose"
-   ]
-  },
-  {
    "id": "aux:columns:a",
    "title": "Adding or subtracting in columns: the number written on top",
    "newUnit": "aux:columns:a",
@@ -2914,37 +2860,20 @@
    ]
   },
   {
-   "id": "aux:partial_products:a",
-   "title": "Multiplying by partial products: the factor written on top",
-   "newUnit": "aux:partial_products:a",
+   "id": "aux:divide:a",
+   "title": "Dividing place by place: the number divided, split into its places",
+   "newUnit": "aux:divide:a",
    "composite": false,
    "prereqs": [
     "pv.split"
    ],
    "components": [
-    "aux:partial_products:a",
+    "aux:divide:a",
     "pv.split"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:partial_products:a"
-   ]
-  },
-  {
-   "id": "aux:partial_products:b",
-   "title": "Multiplying by partial products: the other factor",
-   "newUnit": "aux:partial_products:b",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:partial_products:b",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:partial_products:b"
+    "step:aux:divide:a"
    ]
   },
   {
@@ -2979,6 +2908,23 @@
    "status": "provisional",
    "families": [
     "step:aux:round_digit:n"
+   ]
+  },
+  {
+   "id": "aux:columns:top[j]",
+   "title": "Adding or subtracting in columns: the nearest place to the left that is not 0, to take one from",
+   "newUnit": "aux:columns:top[j]",
+   "composite": false,
+   "prereqs": [
+    "sub.decide_lend_here"
+   ],
+   "components": [
+    "aux:columns:top[j]",
+    "sub.decide_lend_here"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:top[j]"
    ]
   },
   {
@@ -3067,37 +3013,20 @@
    ]
   },
   {
-   "id": "aux:columns:[db] if db is not None else [],top[k]",
-   "title": "Adding or subtracting in columns: the top digit of this column, with nothing taken from it",
-   "newUnit": "aux:columns:[db] if db is not None else [],top[k]",
+   "id": "aux:columns:cell,others",
+   "title": "Adding or subtracting in columns: what stands alone in this column, brought down",
+   "newUnit": "aux:columns:cell,others",
    "composite": false,
    "prereqs": [
-    "pv.all_zero"
+    "pv.bring_down"
    ],
    "components": [
-    "aux:columns:[db] if db is not None else [],top[k]",
-    "pv.all_zero"
+    "aux:columns:cell,others",
+    "pv.bring_down"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:columns:[db] if db is not None else [],top[k]"
-   ]
-  },
-  {
-   "id": "aux:columns:cell,ds[:i] + ds[i + 1:]",
-   "title": "Adding or subtracting in columns: the one digit in this column that is not 0",
-   "newUnit": "aux:columns:cell,ds[:i] + ds[i + 1:]",
-   "composite": false,
-   "prereqs": [
-    "pv.all_zero"
-   ],
-   "components": [
-    "aux:columns:cell,ds[:i] + ds[i + 1:]",
-    "pv.all_zero"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:cell,ds[:i] + ds[i + 1:]"
+    "step:aux:columns:cell,others"
    ]
   },
   {
@@ -3115,23 +3044,6 @@
    "status": "provisional",
    "families": [
     "step:aux:columns:s_"
-   ]
-  },
-  {
-   "id": "aux:divide:a",
-   "title": "Dividing place by place: the number divided, by ten",
-   "newUnit": "aux:divide:a",
-   "composite": false,
-   "prereqs": [
-    "pv.tens_count"
-   ],
-   "components": [
-    "aux:divide:a",
-    "pv.tens_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:divide:a"
    ]
   },
   {
@@ -3183,23 +3095,6 @@
    "status": "provisional",
    "families": [
     "step:aux:rel.take_away"
-   ]
-  },
-  {
-   "id": "aux:common_scale:a_d,c_d",
-   "title": "Putting two fractions over one denominator: the two denominators",
-   "newUnit": "aux:common_scale:a_d,c_d",
-   "composite": false,
-   "prereqs": [
-    "mul.fact"
-   ],
-   "components": [
-    "aux:common_scale:a_d,c_d",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:common_scale:a_d,c_d"
    ]
   },
   {
@@ -3764,6 +3659,40 @@
    ]
   },
   {
+   "id": "aux:common_scale:a_d,c_d",
+   "title": "Putting two fractions over one denominator: the two denominators",
+   "newUnit": "aux:common_scale:a_d,c_d",
+   "composite": false,
+   "prereqs": [
+    "frac.decide_same"
+   ],
+   "components": [
+    "aux:common_scale:a_d,c_d",
+    "frac.decide_same"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:common_scale:a_d,c_d"
+   ]
+  },
+  {
+   "id": "aux:frac.decide_same",
+   "title": "Same-size parts or scale: choosing the inputs",
+   "newUnit": "aux:frac.decide_same",
+   "composite": false,
+   "prereqs": [
+    "frac.decide_same"
+   ],
+   "components": [
+    "aux:frac.decide_same",
+    "frac.decide_same"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:frac.decide_same"
+   ]
+  },
+  {
    "id": "aux:common_scale:big,small",
    "title": "Putting two fractions over one denominator: the larger denominator and the smaller one",
    "newUnit": "aux:common_scale:big,small",
@@ -3816,7 +3745,7 @@
   },
   {
    "id": "aux:dec.in_units",
-   "title": "Tenths in the end: choosing the inputs",
+   "title": "A decimal counted in tenths or hundredths: choosing the inputs",
    "newUnit": "aux:dec.in_units",
    "composite": false,
    "prereqs": [
@@ -4138,23 +4067,6 @@
    ]
   },
   {
-   "id": "aux:frac.decide_same",
-   "title": "Same-size parts or scale: choosing the inputs",
-   "newUnit": "aux:frac.decide_same",
-   "composite": false,
-   "prereqs": [
-    "frac.decide_same"
-   ],
-   "components": [
-    "aux:frac.decide_same",
-    "frac.decide_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:frac.decide_same"
-   ]
-  },
-  {
    "id": "aux:frac.of_parts",
    "title": "Parts make a fraction: choosing the inputs",
    "newUnit": "aux:frac.of_parts",
@@ -4343,7 +4255,7 @@
   },
   {
    "id": "aux:partial_products:da",
-   "title": "Multiplying by partial products: a digit of the factor on top, for its value",
+   "title": "Multiplying by partial products: a digit of either factor, for its value",
    "newUnit": "aux:partial_products:da",
    "composite": false,
    "prereqs": [
@@ -4356,23 +4268,6 @@
    "status": "provisional",
    "families": [
     "step:aux:partial_products:da"
-   ]
-  },
-  {
-   "id": "aux:partial_products:db",
-   "title": "Multiplying by partial products: a digit of the other factor, for its value",
-   "newUnit": "aux:partial_products:db",
-   "composite": false,
-   "prereqs": [
-    "pv.term"
-   ],
-   "components": [
-    "aux:partial_products:db",
-    "pv.term"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:partial_products:db"
    ]
   },
   {
