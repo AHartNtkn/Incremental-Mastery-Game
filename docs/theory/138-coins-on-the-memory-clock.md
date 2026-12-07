@@ -10,7 +10,7 @@ Every coin value starts from the project lead's constraints in [`docs/constraint
 
 | Value | Constraints | Memory model enters? | Status |
 |---|---|---|---|
-| A building's income, its form | C1 (real time, never paid per lesson or review), C2 (learning caps and amplifies), C11 (passed reviews raise the rate for good, poor ones lower it) | Yes: the rate follows the skill's review record | Form open: which function of the review record (ask 126) |
+| A building's income, its form | C1 (real time, never paid per lesson or review), C2 (learning caps and amplifies), C11 (a passed review raises the building's own rate, and poor reviews can undo it; 12-07 03:00) | Yes: the rate follows the skill's review record | Form open: which function of the review record (ask 126) |
 | Levels per building: 12 | C3 | No | Settled |
 | Level gates | C2 (upgrades bottom out until learning or reviewing passes a threshold) | Yes | Open with the income form |
 | Level factor k | C7 (in the limit, levels weigh as much as puzzles: k¹¹ = F_max) | No | Follows from F_max |
@@ -86,7 +86,7 @@ Walls (a) and (b) depend only on the total C, so the split of C across purchases
 ## 7. What stays open
 
 1. **The wall's length** ([note 148](148-unreasonable-wait.md)); with it, how many puzzles and how long buying runs past the last lesson. §5(i) is ruled out: reviews are to raise a building's rate permanently (12-06 23:57).
-2. **Players who return every 2 to 7 days.** A weekly returner reviews late, so a rule paying by stability pays it for longer: §5(i)'s first-interval rule pays a skill for 7 days instead of 4, unless it stops paying once the skill falls due. Ask 126.
+2. **How often players return.** A player who plays only once a week is not a design case (the project lead, 12-07 03:00: "A player that plays only once a week should not seriously be considered"), so ask 126's weekly-returner question is dropped; the coin rules are derived for players who return daily, and the spread across a few days between returns is checked once the income form is fixed.
 3. **The split and monument prices** (§6): ask 126.
 4. **F_max**, between the "best upgrade" floor (11-26 22:10) and the walls.
 5. **The memory model and the course.** The numbers here are on FSRS-6 (decision 2026-12-06) and the 273-skill DAG's 2,845 lesson minutes; the DAG on main is being rebuilt and has no lesson minutes yet. §3's bound does not depend on the memory model; §4's and §5's numbers do, and the script recomputes them from the game's constants.
