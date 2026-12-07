@@ -87,20 +87,6 @@ general rules are recorded here.
    2026-11-24), so the requirement order that fixes the DAG is the
    whole-problem composition order. Formats with supplied work shape
    lessons only and never remove an edge.
-2. **Choose the one common DAG by expected cost.** A design is the common
-   DAG plus one anchor per atom (every other atom of the anchor must precede
-   it). For a finite menu of designs and a prior over worlds (true gates,
-   transfer, learner process), compute expected study minutes L(d, w) per
-   design and take the Bayes minimizer (or the minimax-regret one). Stage
-   minutes at success s with cap l per sitting are I + d₀/s + D₀(1−u)/u,
-   u = 1 − (1−s)^l. A per-edge rule, include e iff (1−p_e)·d_e ≤ p_e·f_e
-   (d_e the cost of a spurious edge, f_e of a missing gate), is exact only
-   when losses add; with path delays evaluate whole graphs, because the
-   decision can reverse at the same marginals. Choose anchors in the same
-   enumeration. An experiment is worth running iff it lowers the Bayes risk
-   of the design choice by more than its cost; revisions over cohorts
-   follow the corresponding dynamic program. Never fill the order from the
-   source's presentation order.
 3. **Type steps by a declared key, not by unrestricted generalization.** A
    step instance's key is (role: execute, infer, recognize, choose or
    manage proof scope; typed conclusion predicate; multiset of typed premise
@@ -256,21 +242,6 @@ rules, each applied by the builder alone:
 [Note 27](../docs/theory/archive/27-gates-generators-ties-ask.md) asked what §7.10 left
 open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answers. The rules:
 
-1. **Price every ordered pair.** Every ordered pair of distinct learnable
-   atoms is a possible gate; data flow may order the search for evidence
-   but never screens a pair out. With a declared lesson law, a pair can be
-   dropped only if toggling its factor changes no lesson success at any
-   admissible anchor and state. Choose the DAG by enumerating feasible
-   designs (acyclic, anchors feasible, coverage, evidence, width) and
-   minimizing the declared loss; that is exact. When acyclicity is the only
-   coupling and weights add, w_uv = p f − (1−p) d (Bayes) or f − d (worst
-   case), the best DAG is the subset recursion
-   D(S) = max_{v∈S} [D(S∖v) + Σ_{u∈S∖v} max(0, w_uv)]. Anchors can reverse
-   the best direction, so choose them in the same search.
-2. **Self-pricing edges need no iteration.** Charge each false edge its
-   delay in the design being priced, d_e(x, w), and minimize that loss
-   jointly. The full candidate graph K wins iff J(K) ≤ J(H) for every
-   feasible H.
 3. **Families, members and plans.** Registry entries get family ids and
    member references (F, m); selecting a family, a member, and both at once
    are distinct output constructors. Count decisions by the choice sites
@@ -278,10 +249,6 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
    a registered composite production (typed ports, ordered production
    references, wiring, guards, scopes); choosing it is one decision, and its
    key is its canonical definition.
-4. **Tool dates and the DAG are chosen together.** Enumerate (graph,
-   anchors, unlock dates) jointly and evaluate each on its own reachable
-   states. Alternating the two optimizations reaches only a coordinatewise
-   optimum, which can be arbitrarily bad.
 5. **Realizing a derivation as an item needs a concrete domain.** Declare
    the configurations, a replay test and the deployed checker; run the
    breadth-first queue on each candidate realization; accept one whose
@@ -325,34 +292,6 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
 [note 31](../docs/theory/archive/31-scale-delays-decisions-answer.md) and
 [note 32](../docs/theory/archive/32-rigid-realization-answer.md) answer. The rules:
 
-1. **Choosing the DAG is NP-complete in general; use exact blocks or a
-   certified search.** Exact choice with anchors and a width cap is
-   NP-complete (feedback arc set), even with additive weights. Split atoms
-   into blocks with no allowed cross-block arcs or anchor requirements and
-   a cost that is a sum of block costs (a global clock or a frontier-wide
-   charge couples blocks), then combine block tables by width. Otherwise
-   branch and bound over arcs and anchors, keep a priced incumbent U and a
-   lower bound L, and report the gap U − L at any interruption. With
-   additive weights only, the better of an order and its reversal earns at
-   least half the optimal gain.
-2. **Reference play law and its closed form.** Each block is a review
-   allowance r_v (one minute if the base has a reviewable activity) plus
-   the anchor's lesson minutes ℓ_v, m_v = r_v + ℓ_v; the player takes the
-   available lesson of highest declared priority (equal by default, ties by
-   atom id). With λ the price of a minute in which a uniformly chosen
-   unfinished lesson is blocked, D(G) = Σ_t m_{v_t} B_t / k_t and
-   C = Σ m_v + λD. With a common omission price f (= p·f₀ under a common
-   prior), base-only anchors and no binding cap, sort lessons by
-   increasing m; at position t with k lessons left, make that lesson a
-   prerequisite of every later one while f > λ m_(t) / k, then open the
-   rest together. Flat is optimal iff f ≤ λ m_(1) / n; a total order iff
-   f ≥ λ m_(n−1) / 2; between them the optimum is a chain prefix then an
-   antichain. With equal durations and width cap K the gain is
-   Σ_k max{(k−1)c_k, (k−K)₊ c_k}, c_k = f − λm/k. If every acyclic truth
-   order is admitted, worst omission loss is constant and flat wins. With
-   anchors or other constraints, compare designs by closure size q through
-   A_q(λ). Report ties under a declared tie rule; at equal durations in the
-   total-order regime every permutation ties.
 3. **Decisions come from the learner's context.** At each action site
    compute the menu: in-palette productions whose output matches the goal,
    with type-correct accessible bindings, grouped by the options the
