@@ -1,6 +1,6 @@
 # 161. Coin prices without a reference player
 
-**Status:** open (Claude, 2026-12-07). Governs: the coin schedule (`game/src/core/coin-schedule.ts`,
+**Status:** open (Claude, 2026-12-07); §4 shows Q has no solution under the accepted paragraphs as they stand. Governs: the coin schedule (`game/src/core/coin-schedule.ts`,
 `coins.ts`). Until it is settled no course has coin prices and the game offers only free workshop openings.
 
 **Why it is open.** The coin numbers were computed by notes 85, 88 and 90 on a reference player: the fastest
@@ -61,3 +61,43 @@ depend on is learning (buildings and memory). A first step is to compute, on the
 FSRS-6, the coins each pace earns by its mastery day under the amplifier income, to see how far apart the
 paces are. That is a calculation we can do here; the existence question in Q may need the outside
 researchers.
+
+## 4. How far apart the paces are (grade 4, FSRS-6)
+
+**Set-up.** The planner's own model (`planner.ts`: FSRS-6, frontier, sampled outcomes, practice at the end of
+the day) on grade 4's 285 skills, with the standard minutes (`STUB_LESSON_MIN + STUB_MIN_PER_UNIT·units`,
+`STUB_REVIEW_MIN + …`, since grade 4's DAG gives none). Each day the player does that day's due reviews in plan
+order while its minutes last, then, only if every due review fitted, frontier lessons while they last. Mastery
+day: every unit learned and mastered. Coin income per day is the amplifier sum X = Σ over learned skills of
+ln(1 + S)·min(1, R/0.9) at the start of the day (one level everywhere, F = 1, so it is the income's shape
+before any purchase). Five seeds per pace.
+
+| minutes a day | mastery day | Σ X to mastery (coin-days) | X at mastery |
+|---|---|---|---|
+| 15 | 549 | 4.08·10⁵ | 1509 |
+| 30 | 244 | 1.66·10⁵ | 1352 |
+| 60 | 115 | 7.24·10⁴ | 1205 |
+| 120 | 73 | 4.86·10⁴ | 1119 |
+| 180 | 59 | 3.97·10⁴ | 1075 |
+
+**Result.** Between 15 minutes and three hours the mastery day differs 9.3-fold and the coins earned by it
+10.3-fold. Income tied to memory does not narrow the gap: it widens it slightly, since a slow player's skills
+reach longer intervals while it waits for its next lesson, and the final rate X is about the same for every
+pace (1075 to 1509). Levels bought earlier compound the slow player's lead further.
+
+**Consequence for Q.** Let C_v be what pace v earns by its mastery day under prices that depend only on
+(U, ℓ), and Π the sum of all prices.
+- If Π ≈ C_fast, (i) holds for the fast player. A slow player missing one of P puzzles earns at least
+  (1 − 1/P)·C_slow ≈ 9·C_fast ≫ Π by its mastery, so only the gates hold it, and they hold it equally with
+  or without the puzzle: (ii) fails for it.
+- If Π ≈ C_slow, a fast player has a tenth of Π at its mastery and earns about 1075·F_max a day after it,
+  so it finishes hundreds of days after a 59-day course: (i) fails for it.
+- No intermediate Π serves both, and gates only delay purchases, never add coins, so they cannot repair (ii).
+
+So Q has no solution while coin income is a function of calendar time and the town's memory state and prices
+depend only on (U, ℓ). Satisfying (i) and (ii) at every pace needs the coins earned by mastery to be about
+the same at every pace, which needs one of: income whose total over the course does not grow with the
+course's length in days (for example a rate that scales with the player's own learning pace), prices that
+grow with the player's elapsed time, or (i) and (ii) holding only for the fastest pace served. Which of these
+the game takes is a choice among the accepted paragraphs ("Two currencies, two jobs", A8 "What coins buy",
+"Play time doesn't matter").
