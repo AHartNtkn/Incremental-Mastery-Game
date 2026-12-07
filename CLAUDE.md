@@ -61,6 +61,8 @@
 
 **Fix the thing that fails.** When something fails a requirement, the fix is looked for first in the thing the requirement is about, redesigned as freely as accepted text allows. The form the code gives it today is no limit on that redesign. Only after that has been tried and shown not to work, with the reason written down, may a fix change anything else, such as how things are scored or what the skills are.
 
+**One thing at a time.** Every piece of the game's content is made on its own: each problem for a skill, each building, each upgrade and each piece of art. Whoever makes a piece has that one piece as their whole job, and nothing is made in batches. When a job covers many pieces, it is split so that each piece goes to its own agent, one at a time. Tools and the shared component library help, but they never stand in for the attention each piece gets. Each piece takes as long as it takes, and ends with the last step for everything: look at the whole of it, and fix anything you aren't proud of.
+
 **Process has to earn its place.** Every check, review or required step has a cost each time it's used. We add one only for a failure that has actually happened, and only if it would have caught that failure at a cost well below what the failure cost. Process that can't show this is removed.
 
 **Build, don't type.** Anything a rule determines is produced by the code that implements the rule, never written by hand.
