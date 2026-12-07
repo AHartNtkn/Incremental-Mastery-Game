@@ -227,25 +227,33 @@ those steps prove it outside at less cost. So a segment, an angle in a
 segment, a sector, a circle about or in a figure, and the line I.14 proves
 have no rival, and their cards no pick.
 
-On Book I (103 traced pick keys) the bound clears 3,721 of the 6,441
-sketched parts. The other 2,720 hold one or more of 7 keys no trace has
-(pick:any:c.I46 is now traced):
+One key is shown absent by argument. def.II.2 concludes a gnomon equal to
+its parts, and that is the only statement of its kind a solution has. A
+common notion concludes only about magnitudes its input facts already
+name, and no fact names a gnomon before def.II.2 reads it; every sketch
+holding the card has one gnomon, read once. So pick:any:def.II.2 never
+has a rival (`screen.py` ABSENT).
 
-| key | parts | rival |
-|---|---|---|
-| pick:=:a:I.26.asa | 1,426 | the angle cards (I.4, I.5, I.8, I.13, I.15, I.29, I.32, ...) and the common notions |
-| pick:any:ax.absurd | 1,368 | I.7 |
-| pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it) |
-| pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes |
-| pick:>:a:I.21 | 43 | I.16, I.18, I.25 and the common notions of inequality |
-| pick:any:def.II.2 | 4 | the common notions (a gnomon equal to a gnomon) |
-| pick:any:I.7 | 3 | ax.absurd |
+On Book I (103 traced pick keys) the bound clears 3,725 of the 6,441
+sketched parts. The other 2,716 hold one or more of 6 keys no trace in the
+split has:
+
+| key | parts | rival | state |
+|---|---|---|---|
+| pick:=:a:I.26.asa | 1,426 | the angle cards (I.4, I.5, I.8, I.13, I.15, I.29, I.32, ...) and the common notions | witnessed: a trace of two crossed pairs of equal bars holds it |
+| pick:any:ax.absurd | 1,368 | I.7 | open |
+| pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it), for the kind not:in | open |
+| pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes | open |
+| pick:>:a:I.21 | 43 | I.16, I.18, I.25 and the common notions of inequality | open |
+| pick:any:I.7 | 3 | ax.absurd | two of the three parts are traced and their I.7 steps have no rival; one left |
 
 Whether each occurs depends on whether a rival has a binding on the figure
 at the step, which a production sketch does not record. Each key is
 settled by a traced witness (the menus are computed on the trace) or by an
 argument that its rival never binds where the card is on a shortest route.
-I.26.asa's angle and I.21's angle are concluded in many solutions where an
-angle rival applies, so witnesses are sought first for those.
+For ax.absurd and I.7, each the other's only rival: if both bind at one
+step, the reductio could have closed at the earlier of the two moments
+they became possible, so on a shortest route they bind together only when
+one step's result completes both, a contradiction and I.7's figure.
 
-Left for picks: the 7 keys above.
+Left for picks: the 5 open keys above.

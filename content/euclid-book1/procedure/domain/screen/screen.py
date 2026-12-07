@@ -202,6 +202,13 @@ def pick_bound(keys, P, several):
 # common notions an equality or an inequality (P.RELATION names which, where it is one); ax.not_not the fact
 # inside a denied denial, so only a kind a shortest solution can prove by reductio (_proved_by_reductio); a reading
 # (rec.*) a placement of a point, which is no fact, so never a rival to a step that concludes one
+# Pick keys shown absent by argument (note 134 C10). def.II.2 concludes a gnomon equal to its parts, the only
+# statement of its kind (=:nq) a solution has: a common notion concludes only about magnitudes its input
+# facts already name, and no fact names a gnomon before def.II.2 reads it, so at a solution's one reading of
+# its one gnomon (every sketch holding the card has one gnomon) nothing else can conclude that kind.
+ABSENT = {"pick:any:def.II.2"}
+
+
 def _proved_by_reductio(kind, P):
     """Can a shortest solution prove a statement of this kind by reductio, leaving a denied denial for
     ax.not_not? Only if some step other than ax.absurd can use the supposed denial: otherwise the reductio
@@ -309,7 +316,7 @@ def main():
     for r in d:
         if not sketch_keys(r):
             continue
-        b = pick_bound(sketch_keys(r), P, several) - have
+        b = pick_bound(sketch_keys(r), P, several) - have - ABSENT
         if not b:
             pcleared += 1
         for k in b:
