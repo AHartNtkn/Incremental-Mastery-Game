@@ -57,38 +57,6 @@
 
 ## 7. Identifying the skills, and their grain
 
-Revised 2026-11-24 after the project lead's follow-ups. Before anything can be
-organized into a graph, someone has to decide *what the skills are*, and how
-finely to cut them. This is where AI breakdowns fail most often. The section
-is built the way a mathematical answer should be: a positive procedure, and
-theorems that the failure modes cannot occur when it is followed. §7.1 lists
-the failures the theorems must exclude, from documented cases. §7.2 fixes
-what is given. §7.3 is the procedure. §7.4 states what it guarantees, and
-under which hypotheses; every failure ends up either impossible or a
-violation of a named, testable hypothesis. §7.5 is how the hypotheses are
-tested with learner data. §7.6 gives the two grains, §7.7 runs the
-documented cases through the procedure, §7.8 records how the follow-up
-results (notes 18 and 20) turn its remaining choices into rules, and §7.9
-adds the rules from the first trial run (notes 21 and 22), and §7.10 the
-rules for setting its inputs (notes 24 and 26), §7.11 the rules for
-gates, generators and ties (notes 27 and 28), and §7.12 the rules for
-pricing the DAG, reading decisions, forcing when givens are coupled, and
-free readings (notes 29–32), §7.13 fixes the edges by containment in
-execution, §7.14 says how gates are chosen and what they certify
-(notes 33–35), §7.15 adds the rules from the first independent review,
-§7.16 puts the worked solution first (reviewed in note 40), and §7.17
-resolves three conflicts between earlier and later rules.
-
-**Scope (decision 2026-11-25).** The DAG is fixed up front from content
-analysis and never formed or revised from learner data. Wherever this
-section uses a gate probability, a transfer kernel, a learning law or
-"data" (§7.5, the priors of §7.10 item 1, the worlds of §§7.11–7.12), it
-enters only as a fixed declared convention or as evaluation after release;
-none of it changes an edge. The edges are fixed by containment in
-execution (§7.13); the pricing rules decide only what containment leaves
-open. For the lesson availability check and the review price of feasible
-choices, see [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md).
-
 ### 7.9 Rules from the first trial run
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 2 (choosing the DAG by expected cost) and 4 (move budgets that force a derived move) are withdrawn. Edges are containment in the worked solution (§7.13), which leaves nothing to price, and no item carries a move or time cap: nobody asked for one and no failure called for it.
