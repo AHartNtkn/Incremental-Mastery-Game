@@ -97,6 +97,8 @@
 
 **How speed is rated.** Each problem has an expected time, predicted from its intended solution by adding up standard times for each move it takes. A correct answer is rated Easy, Good or Hard by how its time compares with that prediction. The cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time.
 
+**Where Good ends.** The line between Good and Hard is set so that a skilled player who makes no mistakes is rated Hard at most 1 time in 100. Undoing a move never gives time back.
+
 **How rarely guessing can pass.** A player who doesn't have a skill should pass a scored test of it at most 1 time in 10, whatever they try: guessing, random moves, copying the worked example, or a common wrong method.
 
 ### A8. Coins

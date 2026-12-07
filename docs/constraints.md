@@ -34,25 +34,6 @@ design.md Part B as having no derivation, and is provisional in the code.
 
 ## Lessons, grading and reviews
 
-**L1. Constraint. A lesson or review item is rated by its time t against
-par, the time its intended solution should take, computed from the
-solution trace by one standard procedure.** Undo does not give time
-back. Easy is t ≤ r·par, with one multiple r for every problem; on a log
-scale Medium's upper edge is as far past Easy's as Easy's is past par
-(t ≤ r²·par); Hard is past that. *Agreed*; one r for every problem and par
-by a standard procedure are his reading, 12-07 03:00 ("2. B, though there
-should be a standard procedure for calculating par from a specified
-solution trace so this is meaningful"). Par is the Keystroke-Level Model's prediction of the
-intended solution, and a skilled, error-free run is rated Easy with
-probability 0.9 (his choice of goal, 12-07 03:07), which with the KLM's
-published variability gives r ≈ 1.50 (note 155). "the speed and the efficiency with which a
-player does a particular lesson should be used to calculate how well they
-did, mapping onto analogs of, easy, medium, and hard Anki ratings ... If
-they get within a small multiple of that, or better, it's considered easy
-... the usage of undo ... wouldn't undo the amount of time that's taken"
-(12-01 19:07); the log-scale spacing: "yes, I can accept that" (12-06
-23:21).
-
 **L10. Constraint. When a stored problem is posed again, the model's
 recall of that problem's answer is below 1/2** (`REMEMBER_BOUND`), which
 on FSRS-6 gives `POOL_PROBLEMS` = 16 (note 129 §3). *Agreed* (the locked
