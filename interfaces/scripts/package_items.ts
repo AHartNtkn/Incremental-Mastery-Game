@@ -88,6 +88,32 @@ for (const [r, m] of optionsOf) {
 if (components.copy) components.copy.base = true;
 for (const [r, m] of optionsOf) components[r].options = [...m.values()].sort((a, b) => canon(a).localeCompare(canon(b)));
 
+/** What guessing passes one act at most. A relation (the relation field: an operation and its quantities) is
+ *  guessed by taking the operation the skill's problems use most (an answer sheet) and quantities among the
+ *  numbers the page shows, in any order where the operation doesn't care about order (+ and ×): the share of
+ *  the skill's problems with that operation over the ways of choosing the quantities. Any other act at its
+ *  component's rate, random play on the template (the types stage's g). */
+function actRate(x: TraceStep, q: SkillProblem, skill: TraceStep[]): number {
+  const base = types.types[x.rule]?.g ?? 1;
+  if (components[x.rule]?.template !== "relation-field" || !Array.isArray(x.result)) return base;
+  const [op, ...qs] = x.result as unknown[];
+  const ops = skill.filter((y) => y.rule === x.rule && Array.isArray(y.result)).map((y) => canon((y.result as unknown[])[0]));
+  const share = ops.filter((o) => o === canon(op)).length / Math.max(1, ops.length);
+  const texts = Object.values(q.givens).flatMap((v) => (Array.isArray(v) ? v : [v]));
+  const shown = new Set<number>();
+  for (const v of texts) {
+    if (typeof v === "number") shown.add(v);
+    else if (v && typeof v === "object" && typeof (v as { text?: unknown }).text === "string")
+      for (const m of (v as { text: string }).text.matchAll(/\d[\d,]*/g)) shown.add(Number(m[0].replace(/,/g, "")));
+  }
+  const n = shown.size, k = qs.length;
+  if (!qs.every((v) => typeof v === "number" && shown.has(v)) || n < k) return base;   // a quantity not shown: typed, so random play
+  let ways = 1;
+  for (let i = 0; i < k; i++) ways *= n - i;
+  if (op === "+" || op === "×") for (let i = 2; i <= k; i++) ways /= i;
+  return Math.min(1, share / ways);
+}
+
 const findings: string[] = [];
 const items: Record<string, SkillRecord> = {};
 const report: Record<string, { problems: number; guess: number; met: boolean }> = {};
@@ -113,7 +139,7 @@ for (const f of solved) {
   // is no act, engine/skill.ts pose); for a where-step, the pick alone (the operation on what was picked is held)
   const g = asked.map((st, k) => {
     if (!where) return problems[k].steps.filter((x) => components[x.rule] && !(components[x.rule].base && x !== st))
-      .reduce((p, x) => p * (types.types[x.rule]?.g ?? 1), 1);
+      .reduce((p, x) => p * actRate(x, problems[k], asked), 1);
     const gs = types.types[st.rule]?.g ?? 1;
     const page = Object.values(problems[k].givens).flatMap((v) => (Array.isArray(v) ? [v, ...v] : [v])).map(canon);
     const want = st.inputs.map((i) => {
