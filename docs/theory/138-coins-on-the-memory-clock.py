@@ -2,8 +2,8 @@
 
     python3 docs/theory/138-coins-on-the-memory-clock.py
 
-The content ends when the last lesson passes (a skill is mastered when its lesson passes; decision 2026-12-06
-"Mastered means passed"). A player whose lessons are spread evenly over T days ends at day T. Each building
+The content ends when the last lesson passes (the last skill's first good rating, the project lead 12-07 00:30, about a
+day after the last lesson on FSRS-6). A player whose lessons are spread evenly over T days ends at day T. Each building
 produces g(S)·min(1, R/0.9) a day, S the stability after its skill's last review and R its recall now; the
 player returns every `delta` days and reviews each skill at the first return at or after it falls due. Every
 puzzle at its best multiplies all income by F; missing one of P equal bonuses multiplies it by 1 − δ_p,
@@ -19,9 +19,18 @@ import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-# The memory model (game/src/core memory): recall R = (S/(S + c·a))^½, a passed review's new stability.
-C = 19 / 81
-S0, SMAX = 3.7145, 3650.0
+# The memory model, read from the game's generated constants (FSRS-6; game/src/core/memory.ts):
+# recall R = (S/(S + FACT·a))^(−DECAY); a passed review at recall R sets S to
+# min(S_MAX, S·(1 + e^w8·(11 − DIFF)·S^(−w9)·(e^(w10·(1 − R)) − 1))); a passed lesson leaves S0.
+def _constants():
+    import re
+    src = (ROOT / "game/src/core/constants.generated.ts").read_text()
+    num = lambda name: float(re.search(rf"export const {name} = ([-0-9.e]+);", src).group(1))
+    W = [float(x) for x in re.search(r"export const W = \[([^\]]*)\];", src).group(1).split(",")]
+    return W, num("DECAY"), num("FACT"), num("DIFF"), num("S0"), num("S_MAX")
+
+
+W, DECAY, C, DIFF, S0, SMAX = _constants()
 # Grade 4's standard lesson minutes on the 273-skill DAG (the DAG now on main has no lesson minutes yet).
 LESSON_MINUTES = 2845
 # His playtime examples (11-24 16:51, 12-01 20:18): 15 minutes, an hour, and "or more" (three hours) a day.
@@ -31,11 +40,11 @@ HORIZON = 4000.0                 # days searched past the end; a wall beyond it 
 
 
 def recall(S, a):
-    return (S / (S + C * a)) ** 0.5
+    return (S / (S + C * a)) ** (-DECAY)
 
 
 def review(S, R):
-    return min(SMAX, S * (1 + math.exp(1.6474) * 6 * S ** (-0.1367) * (math.exp(1.0461 * (1 - R)) - 1)))
+    return min(SMAX, S * (1 + math.exp(W[8]) * (11 - DIFF) * S ** (-W[9]) * (math.exp(W[10] * (1 - R)) - 1)))
 
 
 def ladder(delta=1):
