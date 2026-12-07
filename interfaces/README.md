@@ -2,9 +2,9 @@
 
 ## Philosophy: interfaces
 
-> **Locked.** Approved by the project lead on 2026-12-03; the library paragraphs on 2026-12-06. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; the library paragraphs on 2026-12-06; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**The interfaces.** Separately, every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
+**The interfaces.** Every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
 
 - *Problems are hands-on tasks, not answers.* There's no text box. A problem is a small playground: any valid route counts, a wrong move costs only time, undo is free, and the stored solution is a guide, never the only accepted route.
 
@@ -16,7 +16,7 @@
 
 **Components work on any values.** A component carries out its skill on whatever values the problem and the player give it, judged by the skill's own rule, never by a stored solution. That is what lets one component pose fresh problems, accept every valid route, and sit inside another skill or a puzzle.
 
-**The library is its own structure.** The skill graph and the component library are separate, linked skill by skill. A subject isn't finished until every one of its skills has its component in the library.
+**The library is kept apart from the skill graph.** Each skill in the graph points to its component in the library. A subject isn't finished until every one of its skills has its component in the library.
 
 **Hands, not reading.** Every step is a move on the screen, and the state of the pieces shows what happened. Text explains only what the pieces can't.
 

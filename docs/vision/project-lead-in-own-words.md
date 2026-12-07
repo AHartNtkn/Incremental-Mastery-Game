@@ -630,6 +630,14 @@ it*):
 
 > Batch 3 is fine.
 
+**2026-12-07 00:16 UTC**, thread "Rewrite unclear philosophy sections plainly" (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVPgv566rPsjBMYK2wzJfpUw`). *Answering (ours):* "Approved" answers new wordings 6, 14, 15 and 29; the rest answers batch 4 (items 22–28 for P and interfaces), item 24 being "Each problem uses what this skill adds to the skills it contains, and nothing beyond them."
+
+> Approved. I'll look at batch 4 next.
+>
+> To clarify 24, it *should* be possible for there to exist different problems with different dragging interface constructions for the *same skill*. Further, some of those example problems can use prerequisites that aren't required for the skill itself; in such a case, the problems are locked until those additional prerequisites are met. This is a *design option* for problem creators. It is explicitly NOT a constraint that each skill uses the same interface for all example problems (though there will generally be a component associated specifically with the skill; how that's used in the problems can vary). In any case, there's a set of prerequisites for each problem (this may be larger than the set for the skill itself), and the skill exercises what the skill ads to that set, nothing more.
+>
+> The rest of batch 4 look fine.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is

@@ -121,6 +121,9 @@ done.
     Each skill's own definition determines what its problems are and what
     form they take; every rule, gate and tool applies the same way to every
     skill, whatever its structure (the project lead, 12-03 13:10, 13:17, 13:18; A6).
+    A skill's problems may use different interfaces, and a problem may
+    need prerequisites beyond its skill's, posed only once they are met;
+    it exercises what the skill adds to them (12-07 00:16; A5).
 8. **The puzzle count follows from the course, not from how many pass.**
     "The number of puzzles should be set by the total number of skills"
     (12-06 23:09); "as many puzzles as can be made distinct and good, always

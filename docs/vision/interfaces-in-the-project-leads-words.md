@@ -222,6 +222,19 @@ count.
 > the skill doesn't itself have, and these enter the pool of possible
 > problems when its prerequisites are met. (2026-11-24 19:55)
 
+> it *should* be possible for there to exist different problems with
+> different dragging interface constructions for the *same skill*.
+> Further, some of those example problems can use prerequisites that
+> aren't required for the skill itself; in such a case, the problems are
+> locked until those additional prerequisites are met. This is a *design
+> option* for problem creators. It is explicitly NOT a constraint that
+> each skill uses the same interface for all example problems (though
+> there will generally be a component associated specifically with the
+> skill; how that's used in the problems can vary). In any case, there's a
+> set of prerequisites for each problem (this may be larger than the set
+> for the skill itself), and the skill exercises what the skill ads to
+> that set, nothing more. (2026-12-07 00:16)
+
 ## 8. Puzzles are built from the same components
 
 > I think it probably would make sense to complete the full mastery DAG so

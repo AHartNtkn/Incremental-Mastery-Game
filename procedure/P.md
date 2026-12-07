@@ -2,11 +2,11 @@
 
 ## Philosophy: how skills are found
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**What the search must produce.** Every skill a learner must master to reach the subject's goal, each one something a learner can fail on its own, with nothing left out and nothing taken as already known. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
+**What the search must produce.** Every skill a learner must master to reach the subject's goal, each one something a learner can get wrong while doing everything else in the problem right, with nothing left out and nothing taken as already known. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
-**Find skills by solving problems.** Take a set of problems covering the whole subject and solve each one step by step, as a careful learner would, writing out and checking every step. Use existing problem sets where they exist and cover the subject, and write our own where they're thin or missing. Every step is a candidate skill. A step is its own skill when some problem needs it while everything else in that problem is already held. Two steps are one skill only when no problem could ever need one without the other.
+**Find skills by solving problems.** Take a set of problems covering the whole subject and solve each one step by step, as a careful learner would, writing out and checking every step. Use existing problem sets where they exist and cover the subject, and write our own where they're thin or missing. Every step is a candidate skill. A step is its own skill when some problem needs it at a point where the learner has already learned everything else that problem uses. Two steps are one skill only when no problem could ever need one without the other.
 
 **Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Most skills have no name and no problem of their own in any source: they are the steps, choices and combinations that named problems silently bundle. So a correct breakdown comes out far finer than any table of contents, and a breakdown about the size of one has missed most of the skills.
 
@@ -44,19 +44,18 @@ no code refuses yet are listed in
 
 ## Philosophy: a skill's problems
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 
 **Made for this skill.** Each problem exercises the skill's one new thing on top of the skills it contains, and needs nothing beyond them. Problems examined to find skills are never posed.
 
-**It must take the skill to pass.** Guessing, random moves, and copying the worked example (unless what's copied is the skill itself) must not reach a passing answer. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
+**It must take the skill to pass.** Guessing and random moves must not reach a passing answer. Repeating the worked example's moves must not pass a problem either, unless repeating those moves on new values is exactly what the skill is. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
 
 **It covers the whole skill.** Across the set, every case the skill includes appears, so passing them means being able to do all of it.
 
-**Memory can't stand in for skill.** The set is large enough that no problem comes back while the player could still remember it. A set that's too small is reported short.
+**Memory can't stand in for skill.** The set is large enough that when a problem comes back, the player is unlikely to remember its answer. A set that's too small is reported short.
 
-- *Every problem is written for its skill*, and there are enough of them that none is repeated while the player could still remember it.
 
 ## 7. Identifying the skills, and their grain
 

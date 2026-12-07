@@ -4,11 +4,11 @@
 
 > **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**What it is.** To master a skill, the learner has to do every kind of problem in it correctly and without help. The standard is set in advance and is the same for every learner. Learners take different amounts of time to reach it, but the standard is the same for all of them. Nothing is taught on top of something not yet mastered. A learner's frontier is the skills they haven't learned yet whose prerequisite skills they have all mastered. New lessons come only from there. A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews. Each lesson adds exactly one new skill on top of skills already mastered.
+**What it is.** To master a skill, the learner has to do every kind of problem in it correctly and without help. The standard is set in advance. Learners take different amounts of time to reach it, but the standard is the same for all of them. Nothing is taught on top of something not yet mastered. A learner's frontier is the skills they haven't learned yet whose prerequisite skills they have all mastered. New lessons come only from there. A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews. Each lesson adds exactly one new skill on top of skills already mastered.
 
 **How this game adapts mastery learning:**
 - *Speed counts.* An attempt passes or fails on whether the player reaches a correct end. How well it went is rated by how long it took compared with the time the intended solution should take, like Anki's easy, medium and hard. So correct but slow work is recorded as weak.
-- *Blame and credit are per step.* A slow or wrong step counts against the skill it exercises, and a correct one credits it, wherever it happened, using what the interface recorded.
+- *Blame and credit go to the right skill.* A problem is worked with the pieces of several skills, and the game records how long the player spent on each skill's piece and which piece gave a wrong result. A slow or wrong step counts against the skill it belongs to, and a quick, correct one counts for it, even inside a problem for another skill.
 - *The game estimates how well the player remembers each skill*, and uses those estimates to choose each day's reviews.
 - *Lessons have limits.* A retry gives a new problem, not the same one. After a set number of failed tries the lesson ends, and the player has to wait before taking it again. A failed lesson earns no inspiration.
 
@@ -32,11 +32,11 @@
 
 **Learning always comes first.** When a lesson or review is available, nothing coins can buy is worth more to the player than doing it.
 
-**Performance pays, honestly.** A skill reviewed well produces more inspiration, because its next review is further away. A failed review produces less. A player who works faster and more accurately earns more, by a real margin.
+**Performance pays.** Inspiration builds up at each skill until its next review, so a good review, which pushes the next one further off, produces more, and a failed review produces less. A faster player earns more per minute of study, by a factor worked out from the game's other constraints.
 
-**Waiting is never the best strategy.** Prices grow exponentially with everything already bought, so income saved up by idling buys little, and the opportunity cost of not studying is large. Anything can eventually be bought by waiting long enough, but only after an unreasonably long wait. A wall is a long wait, never a lock.
+**Waiting is never the best strategy.** Each purchase makes every later purchase more expensive by the same factor, so coins saved up without playing buy little, and a player who stops studying falls behind. Anything can eventually be bought just by waiting, but only after a wait no reasonable player would sit through. How long that is gets worked out by a well-defined method, not picked. That wait is the only barrier: nothing is ever locked outright.
 
-**Everything pays, and it all lands together.** Every skill and every puzzle adds to income, so a player who skips even one can't buy everything without an unreasonable wait. Prices are set so that a player who does everything finishes buying at about the time they have mastered every skill and have decent scores on every puzzle.
+**Everything pays, and it all lands together.** Every skill and every puzzle adds to income, so a player who skips even one can't buy everything without a wait like that. Prices are set so that a player who does everything finishes buying at about the time they have mastered every skill and have decent scores on every puzzle.
 
 **Play time doesn't matter.** These rules hold whether a player studies 15 minutes a day or several hours.
 
@@ -326,7 +326,13 @@ available, they should dominate the other options" (11-26 18:58).
   day's minutes ([note 136](theory/136-skill-free-pass-of-a-group.md)). Pools are stored and
   gated; nothing is generated during play ("Why are you generating
   problems on the fly?", 14:25). A pool's problems are our own, written for the
-  skill; no problem examined to find skills is ever posed, and no posed
+  skill. A skill's problems need not share one interface, and a problem
+  may need prerequisites beyond its skill's own; it is posed only once
+  the player has them, and it exercises what the skill adds to that set,
+  nothing more: "there's a set of prerequisites for each problem (this
+  may be larger than the set for the skill itself), and the skill
+  exercises what the skill ads to that set, nothing more" (12-07 00:16).
+  It is an option for whoever writes the problems, not a requirement; no problem examined to find skills is ever posed, and no posed
   problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 32: the
   posings of the densest never-failing schedule within the time a problem
   solved Easy stays above the bound, which keeps every first repeat under
