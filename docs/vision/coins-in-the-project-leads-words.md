@@ -311,6 +311,12 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > Chose "Yes, one day's income".
 
+**2026-12-07 02:49 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVGUzam9E1Ug4hkDaKsTua5m`).
+
+> "a days income" was a gut estimate, not a constraint.
+
+*Note (ours):* a number in his words is a constraint only when he says so; otherwise it is an example, and the value comes from a defined method.
+
 ### 9. Pace: how long a player plays a day does not matter
 
 He has answered this repeatedly. Do not ask it again.
