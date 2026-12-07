@@ -570,7 +570,20 @@
       "step:s9#0"
      ],
      "result": 2,
-     "reason": "add the length and the same again: 1 + 1"
+     "reason": "add the length and the same again: 1 + 1",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9#0",
+         "step:s9#0"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -605,7 +618,13 @@
       "step:s11#0"
      ],
      "result": 12,
-     "reason": "add the ones digits: 6 + 6"
+     "reason": "add the ones digits: 6 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -903,7 +922,13 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3"
+     "reason": "add the ones digits: 3 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -1001,7 +1026,20 @@
       "step:s13#0"
      ],
      "result": 37,
-     "reason": "add the width and the length: 36 + 1"
+     "reason": "add the width and the length: 36 + 1",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s13#0",
+         "step:s13#1"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s15",
@@ -1023,7 +1061,13 @@
       "step:s15#0"
      ],
      "result": 14,
-     "reason": "add the ones digits: 7 + 7"
+     "reason": "add the ones digits: 7 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -1343,7 +1387,20 @@
       "step:s11#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6"
+     "reason": "multiply the sides by the side: 4 × 6",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s11#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -1576,7 +1633,20 @@
       "step:s11#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6"
+     "reason": "multiply the sides by the side: 4 × 6",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s11#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -1737,7 +1807,13 @@
       "step:s7#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3"
+     "reason": "add the ones digits: 3 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -1853,7 +1929,20 @@
       "step:s15#2"
      ],
      "result": 24,
-     "reason": "multiply the sides by the side: 4 × 6"
+     "reason": "multiply the sides by the side: 4 × 6",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s15#2"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -2958,7 +3047,20 @@
       "step:s22#0"
      ],
      "result": 4,
-     "reason": "add the length and the same again: 2 + 2"
+     "reason": "add the length and the same again: 2 + 2",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s22#0",
+         "step:s22#0"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s24",
@@ -2993,7 +3095,13 @@
       "step:s24#0"
      ],
      "result": 16,
-     "reason": "add the ones digits: 8 + 8"
+     "reason": "add the ones digits: 8 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -3543,7 +3651,13 @@
       "step:s20#0"
      ],
      "result": 6,
-     "reason": "add the ones digits: 3 + 3"
+     "reason": "add the ones digits: 3 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -3641,7 +3755,20 @@
       "step:s26#0"
      ],
      "result": 20,
-     "reason": "add the width and the length: 18 + 2"
+     "reason": "add the width and the length: 18 + 2",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s26#0",
+         "step:s26#1"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s28",

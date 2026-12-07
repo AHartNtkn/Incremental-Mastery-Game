@@ -50,7 +50,24 @@
       6,
       3
      ],
-     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s12",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -200,19 +217,13 @@
     },
     {
      "id": "s11",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s10",
       "step:s2#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s12",

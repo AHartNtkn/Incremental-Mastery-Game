@@ -45,7 +45,20 @@
       "step:s1#2"
      ],
      "result": 7,
-     "reason": "35 ÷ 5: 5 × 7 = 35"
+     "reason": "35 ÷ 5: 5 × 7 = 35",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

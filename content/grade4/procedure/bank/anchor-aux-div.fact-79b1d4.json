@@ -1,22 +1,51 @@
 {
  "id": "anchor-aux-div.fact-79b1d4",
  "family": "step:aux:div.fact",
- "numbers": "sampled (the work of equiv_numerator_model.a057173e before step s2)",
+ "numbers": "sampled (the work of dec_plot.3945a21a before step s12)",
  "params": {
   "inputs": [
-   "given:s1",
-   "given:a_d"
+   "given:s11#1",
+   "given:s11#2"
   ],
   "rule": "div.fact"
  },
  "givens": {
-  "a_n": 3,
-  "a_d": 4,
-  "model": [
-   12,
-   0
+  "x": "0.25",
+  "start": "0.20",
+  "end": "0.30",
+  "line": {
+   "intervals": 2
+  },
+  "s1": [
+   25,
+   100
   ],
-  "s1": 12
+  "s2": [
+   20,
+   100
+  ],
+  "s3": [
+   30,
+   100
+  ],
+  "s4": [
+   0,
+   3
+  ],
+  "s5": [
+   0,
+   2
+  ],
+  "s6": 0,
+  "s7": "no regroup",
+  "s8": 1,
+  "s9": 10,
+  "s10": 2,
+  "s11": [
+   "÷",
+   10,
+   2
+  ]
  },
  "traces": [
   {
@@ -27,11 +56,11 @@
      "id": "s1",
      "rule": "div.fact",
      "inputs": [
-      "given:s1",
-      "given:a_d"
+      "given:s11#1",
+      "given:s11#2"
      ],
-     "result": 3,
-     "reason": "12 ÷ 4: 4 × 3 = 12",
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
      "aux": [
       {
        "op": "div.fact"

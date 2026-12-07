@@ -45,7 +45,20 @@
       "step:s1#2"
      ],
      "result": 4,
-     "reason": "24 ÷ 6: 6 × 4 = 24"
+     "reason": "24 ÷ 6: 6 × 4 = 24",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

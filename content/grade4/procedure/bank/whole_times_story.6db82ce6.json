@@ -47,7 +47,20 @@
       "step:s1#2"
      ],
      "result": 24,
-     "reason": "multiply the number of pieces by the parts in each: 8 × 3"
+     "reason": "multiply the number of pieces by the parts in each: 8 × 3",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",

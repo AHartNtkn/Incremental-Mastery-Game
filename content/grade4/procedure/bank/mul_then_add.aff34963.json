@@ -77,7 +77,20 @@
       5,
       1
      ],
-     "reason": "write the number bought, 15, in the place-value chart, one digit per place"
+     "reason": "write the number bought, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s14",
+        "span": 13
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -296,7 +309,20 @@
       5,
       1
      ],
-     "reason": "write the number bought, 15, in the place-value chart, one digit per place"
+     "reason": "write the number bought, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s15#2"
+        ],
+        "out": "step:s25",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -473,7 +499,20 @@
       3,
       1
      ],
-     "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place"
+     "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s26#1",
+         "step:s26#2"
+        ],
+        "out": "step:s33",
+        "span": 7
+       }
+      }
+     ]
     },
     {
      "id": "s28",
@@ -603,7 +642,20 @@
       "step:s1#2"
      ],
      "result": 13,
-     "reason": "add the price of a pen and the price of a notebook: 9 + 4"
+     "reason": "add the price of a pen and the price of a notebook: 9 + 4",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",

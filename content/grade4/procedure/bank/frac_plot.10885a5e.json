@@ -49,7 +49,20 @@
       "step:s2#2"
      ],
      "result": 2,
-     "reason": "6 ÷ 3: 3 × 2 = 6"
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -78,7 +91,20 @@
       "step:s4#2"
      ],
      "result": 10,
-     "reason": "multiply the parts by the ticks in each part: 5 × 2"
+     "reason": "multiply the parts by the ticks in each part: 5 × 2",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s4#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

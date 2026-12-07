@@ -1,6 +1,7 @@
 {
  "id": "W-factors_story-test.ends_0_or_5",
  "family": "factors_story",
+ "extends": true,
  "numbers": "written for its family to extend the bank (no generator is built yet): it shows test.ends_0_or_5, which no sampled problem does",
  "params": {},
  "givens": {
@@ -52,7 +53,13 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -116,7 +123,13 @@
       "step:s5#0"
      ],
      "result": true,
-     "reason": "the ones digit is 0: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 0: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -1791,19 +1804,13 @@
     },
     {
      "id": "s85",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s84",
       "step:s78"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s86",
@@ -2124,7 +2131,13 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -2188,7 +2201,13 @@
       "step:s5#0"
      ],
      "result": true,
-     "reason": "the ones digit is 0: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 0: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -3853,19 +3872,13 @@
     },
     {
      "id": "s85",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s84",
       "step:s78"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s86",
@@ -4186,7 +4199,13 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -5921,19 +5940,13 @@
     },
     {
      "id": "s85",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s84",
       "step:s78"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s86",
@@ -6254,7 +6267,13 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -7979,19 +7998,13 @@
     },
     {
      "id": "s85",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s84",
       "step:s78"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s86",

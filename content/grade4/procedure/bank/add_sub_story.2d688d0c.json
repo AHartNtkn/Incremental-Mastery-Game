@@ -474,7 +474,24 @@
       0,
       8
      ],
-     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place"
+     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s26#1",
+         "step:s26#2"
+        ],
+        "out": "step:s42",
+        "span": 16
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s28",

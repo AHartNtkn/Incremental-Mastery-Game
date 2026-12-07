@@ -49,7 +49,24 @@
       1,
       5
      ],
-     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place"
+     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s26",
+        "span": 25
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",

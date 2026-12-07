@@ -1,28 +1,27 @@
 {
  "id": "anchor-aux-expanded-N-k-2e00df",
  "family": "step:aux:expanded:N[k]",
- "numbers": "sampled (the work of expanded.1ee617ae before step s7)",
+ "numbers": "sampled (the work of expanded.1c84b6d5 before step s6)",
  "params": {
   "inputs": [
-   "given:s1#2",
-   "place:2"
+   "given:s1#3"
   ],
-  "rule": "pv.term"
+  "rule": "pv.decide_no_term"
  },
  "givens": {
-  "n": 58306,
+  "n": 210634,
   "s1": [
+   4,
+   3,
    6,
    0,
-   3,
-   8,
-   5
+   1,
+   2
   ],
   "s2": "write a term",
-  "s3": 50000,
+  "s3": 200000,
   "s4": "write a term",
-  "s5": 8000,
-  "s6": "write a term"
+  "s5": 10000
  },
  "traces": [
   {
@@ -31,17 +30,22 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.term",
+     "rule": "pv.decide_no_term",
      "inputs": [
-      "given:s1#2",
-      "place:2"
+      "given:s1#3"
      ],
-     "result": 300,
-     "reason": "3 hundreds is 300",
+     "result": "no term",
+     "reason": "0 thousands: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
      "aux": [
       {
        "key": "expanded:N[k]",
-       "op": "pv.term"
+       "op": "pv.decide_no_term"
       }
      ]
     }

@@ -64,7 +64,20 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5"
+     "reason": "multiply the length by the width: 9 × 5",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -201,7 +214,20 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5"
+     "reason": "multiply the length by the width: 9 × 5",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -445,7 +471,20 @@
       "step:s1#2"
      ],
      "result": 45,
-     "reason": "multiply the length by the width: 9 × 5"
+     "reason": "multiply the length by the width: 9 × 5",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -532,7 +571,13 @@
       "step:s6#0"
      ],
      "result": 8,
-     "reason": "add the ones digits: 4 + 4"
+     "reason": "add the ones digits: 4 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",

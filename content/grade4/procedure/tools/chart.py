@@ -26,7 +26,7 @@ import json
 
 READS = "pv.compose"
 SPLIT = "pv.split"
-FIXED_ROW = {"pv.tens": "carry", "pv.add_ten": "regroup", "sub.lend": "regroup"}
+FIXED_ROW = {"pv.tens_count": "carry", "pv.add_ten": "regroup", "cnt.prev": "regroup"}
 
 
 def _ints(x):
@@ -53,7 +53,7 @@ def columns(steps):
                 places.add(col.get(sid))
         if len(places) == 1 and None not in places:
             c = places.pop()
-            col[s["id"]] = c + 1 if s["rule"] == "pv.tens" else c
+            col[s["id"]] = c + 1 if s["rule"] == "pv.tens_count" else c
     return col
 
 

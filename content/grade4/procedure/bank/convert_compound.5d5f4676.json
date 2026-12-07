@@ -65,7 +65,20 @@
       0,
       6
      ],
-     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s5",
+        "span": 3
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -131,7 +144,20 @@
       4,
       2
      ],
-     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place"
+     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s6#2"
+        ],
+        "out": "step:s13",
+        "span": 7
+       }
+      }
+     ]
     },
     {
      "id": "s8",

@@ -50,7 +50,13 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -114,7 +120,13 @@
       "step:s5#0"
      ],
      "result": true,
-     "reason": "the ones digit is 4: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 4: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -748,7 +760,13 @@
       "step:s2#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s4",

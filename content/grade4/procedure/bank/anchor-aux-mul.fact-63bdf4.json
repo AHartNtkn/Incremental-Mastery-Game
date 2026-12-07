@@ -1,23 +1,99 @@
 {
  "id": "anchor-aux-mul.fact-63bdf4",
  "family": "step:aux:mul.fact",
- "numbers": "sampled (the work of equiv_numerator_model.a057173e before step s3)",
+ "numbers": "sampled (the work of larger_perimeter.43f0e847 before step s16)",
  "params": {
   "inputs": [
-   "given:a_n",
-   "given:s2"
+   "given:s15#1",
+   "given:s15#2"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "a_n": 3,
-  "a_d": 4,
-  "model": [
-   12,
-   0
+  "A1": 32,
+  "s1": [
+   "÷",
+   32,
+   4
   ],
-  "s1": 12,
-  "s2": 3
+  "A2": 25,
+  "story": [
+   {
+    "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 25 square units.",
+    "asks": [
+     {
+      "situation": "area_side",
+      "q": [
+       32,
+       4
+      ]
+     },
+     {
+      "situation": "square_area",
+      "q": [
+       25
+      ]
+     }
+    ]
+   },
+   {
+    "text": "What is the perimeter of each shape, and which perimeter is greater?",
+    "asks": [
+     {
+      "situation": "perimeter",
+      "q": [
+       4,
+       8,
+       4,
+       8
+      ]
+     },
+     {
+      "situation": "square_perimeter",
+      "q": [
+       4,
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "shape": "square",
+  "s2": 8,
+  "s3": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "s4": [
+   "+",
+   4,
+   8,
+   4,
+   8
+  ],
+  "s5": 12,
+  "s6": [
+   2,
+   1
+  ],
+  "s7": 4,
+  "s8": "no carry",
+  "s9": 2,
+  "s10": "no carry",
+  "s11": 24,
+  "s12": [
+   "√",
+   25
+  ],
+  "s13": 5,
+  "s14": 4,
+  "s15": [
+   "×",
+   4,
+   5
+  ]
  },
  "traces": [
   {
@@ -28,11 +104,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_n",
-      "given:s2"
+      "given:s15#1",
+      "given:s15#2"
      ],
-     "result": 9,
-     "reason": "multiply the numerator by the parts in each part: 3 × 3",
+     "result": 20,
+     "reason": "multiply the sides by the side: 4 × 5",
      "aux": [
       {
        "op": "mul.fact"

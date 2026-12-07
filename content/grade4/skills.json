@@ -356,6 +356,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "D29058d16882e": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "D291bee4c28c4": {
    "in_scope": true,
    "kind": "domain",
@@ -760,6 +765,11 @@
    "in_scope": true,
    "kind": "domain",
    "weight": 2.0833
+  },
+  "D6a5cc35f185e": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "D6ad50688082d": {
    "in_scope": false,
@@ -3146,9 +3156,15 @@
    "step": {
     "aux": {
      "key": "expanded:N[k]",
-     "op": "pv.term"
+     "op": "pv.decide_no_term"
     },
-    "rule": "pv.term"
+    "feature": "the digit in this place is not 0",
+    "kind": "decision",
+    "options": [
+     "write a term",
+     "no term"
+    ],
+    "rule": "pv.decide_no_term"
    }
   },
   "aux:fac.is_prime": {
@@ -3328,6 +3344,14 @@
      "op": "mul.fact"
     },
     "rule": "mul.fact"
+   }
+  },
+  "aux:mul.square_fact": {
+   "step": {
+    "aux": {
+     "op": "mul.square_fact"
+    },
+    "rule": "mul.square_fact"
    }
   },
   "aux:name.periods": {
@@ -3827,6 +3851,11 @@
   "div.self": {
    "step": {
     "rule": "div.self"
+   }
+  },
+  "div.zero": {
+   "step": {
+    "rule": "div.zero"
    }
   },
   "eq.write_difference": {

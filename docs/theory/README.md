@@ -71,7 +71,7 @@ Next free number: **157**.
 | [147](147-combination-skills.md) | Claude's research | Rule (the project lead 12-07 00:18; P §7.13 item 1, §7.15 item 1) | Which composite nodes a bag teaches; what a composite skill's definition is; P §7.3 steps 5-6, §7.13 item 1, §7.15 item 1 |
 | [149](149-rival-rule-choice.md) | Claude's research | Resolution, built (P §7.15 item 13) | The problems a pick unit (P §7.15 item 13, note 54 C2) must contain; its handoff in skills.json |
 | [151](151-binding-skills.md) | Claude's research | Settled; built for grade 4 | The where-steps (aux units) of a subject whose operations are not base: which step occurrences carry one and what its key is (note 147 §4 for grade 4) |
-| [156](156-edges-from-uses.md) | Claude's research | In progress | procedure/dag.py edges read off uses (C5); P §7.13 item 2 |
+| [156](156-edges-from-uses.md) | Rule (Claude) | Settled for grade 4 by its domain screen (§4) | procedure/dag.py edges read off uses (C5); P §7.13 item 2 |
 
 ## Interfaces
 

@@ -67,7 +67,24 @@
       8,
       4
      ],
-     "reason": "write the apples picked, 486, in the place-value chart, one digit per place"
+     "reason": "write the apples picked, 486, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s12",
+        "span": 11
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -296,7 +313,13 @@
       9,
       3
      ],
-     "reason": "write the apples left, 391, in the place-value chart, one digit per place"
+     "reason": "write the apples left, 391, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s15",

@@ -52,7 +52,24 @@
       0,
       2
      ],
-     "reason": "write the label, 200, in the place-value chart, one digit per place"
+     "reason": "write the label, 200, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s12",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -202,19 +219,13 @@
     },
     {
      "id": "s11",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s10",
       "step:s2#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s12",
@@ -270,7 +281,20 @@
       0,
       5
      ],
-     "reason": "write the amount in each, 50, in the place-value chart, one digit per place"
+     "reason": "write the amount in each, 50, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14#1",
+         "step:s14#2"
+        ],
+        "out": "step:s17",
+        "span": 3
+       }
+      }
+     ]
     },
     {
      "id": "s16",

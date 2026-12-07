@@ -49,7 +49,24 @@
       7,
       8
      ],
-     "reason": "write the whole, 87, in the place-value chart, one digit per place"
+     "reason": "write the whole, 87, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s8",
+        "span": 7
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s3",

@@ -1325,7 +1325,7 @@ failed the translation on one high finding and three medium ones.
       the bank's methods only, and a method the solver does not write
       could remove one.
 
-92. **The fourth to eleventh independent reviews of the bag** (2026-12-07).
+92. **The fourth to thirteenth independent reviews of the bag** (2026-12-07).
     What was done with each finding:
     - *Where-steps split by the values, by the code, or by the
       operation.* A choice a taught method makes is keyed by the method
@@ -1395,10 +1395,9 @@ failed the translation on one high finding and three medium ones.
       instance.
     - *Every where-step has only its operation as a prerequisite* (eighth
       review). Replaced (eleventh and twelfth reviews): a choice a taught
-      method's text fixes comes after what every execution of that call
-      reads, back to the givens; other skills keep the edges their
-      anchors give, since their inputs can come from anywhere in the
-      subject (note 156 states what is open).
+      method's text fixes, like every other skill, comes after what every
+      use of it on the domain's problems reads, back to the givens (note
+      156 §4: every in-scope problem is traced, so that is "always").
     - *A containment cycle.* Multiplying tens by ones is the task of
       multiplying by one digit (`checkers.SAME_TASK`).
     - *Assumed structure.* `card.put`'s place is counted from the ones,
@@ -1459,34 +1458,48 @@ failed the translation on one high finding and three medium ones.
       depended on how a skill is presented (depth 1, against the locked
       "independent of how any skill is presented" and P §7.9 item 1 as
       §7.13 restricts it). `procedure/dag.py` now also reads them off
-      every use of a choice a taught method's text fixes: it comes after
-      the units of the steps whose products that use reads, followed back
-      to the givens, and of the decisions it follows, wherever every use
-      does (P §7.13 item 2). Twelfth review: read so for every skill, the
-      bank's few uses made co-occurrence an edge, so other skills are not
-      (note 156). A choice no learner can get wrong is not
+      every use of a skill on the domain's problems: it comes after the
+      units of the steps whose products that use reads, followed back to
+      the givens, and of the decisions it follows, wherever every use does
+      (P §7.13 item 2). The twelfth review found edges from one family's
+      uses; the domain screen (note 156 §4) shows every in-scope problem
+      is traced, so those uses are all there are, and the problems
+      written to extend the bank (`extends`) and to pose a skill are left
+      out. A choice no learner can get wrong is not
       written: every way to take its inputs from the page that the
       operation applies to gives the method's result (`tools/build.py`
       `no_rival`; the one picture on the page, a digit that becomes 0
       whichever is taken, the terms of a number in any order). A chart of
       a number is that number, so counting the places of one of two
       numbers compared is no choice however the chart came to be written.
-      A where-step's checker refuses inputs its operation does not apply
-      to (`productions.where_ok`). "Take one from" covers the places
+      Which ways to take the inputs count as wrong is judged as the end
+      state judges them: inputs the operation applies to that give
+      another result (`productions.where_ok`); a where-step's checker
+      compares the result. "Take one from" covers the places
       looked at on the way. *Twelfth review:* reading the ones digit to
       test 2, 5 or 10 is a taught method (`by_ones_digit`), so which digit
       is read is a choice (the method is not taught: another method of
       each problem needs fewer units); a where-step's anchor is, among the
       occurrences above, the one where the fewest other ways to take the
       inputs pass its checker (`split_anchor.passing`); either factor 1 is
-      `mul.one`. Kept: a result-judged choice still passes some wrong
+      `mul.one`. *Thirteenth review:* a part of the result just written is
+      chosen among its parts, so it is a where-step (the ones digit of a
+      chart just written, one period of a number); `eq.write_*` accept
+      the factors or addends in either order (`accepts`); × 0 and 0 ÷ k
+      are their laws' own types (`mul.zero`, `div.zero`); a number ÷ 10
+      with no 10 shown is `pv.tens_count`, and a power of ten in a smaller
+      one is `pv.units_in` whichever name the text wrote; `chart.py` reads
+      the current names; three titles. Kept: `pv.times_pow10` (a count
+      times a place value a step found) beside `pv.term` (a count in the
+      place it is written under): the place is a number in one and a
+      heading in the other. A result-judged choice still passes some wrong
       inputs that give the same result (a comparison has three results);
       grouping problems until a guess passes at most MAX_GUESS is the
       problem side's (design A5), and the anchor is not posed. Titles of an operation's choice say "what to use";
       nine anchors' reasons now say what they show.
-    The bag, on 364 problems: 221 skills (119 one-step, 102 where-steps,
-    58 of them `aux:<operation>`) and 158 edges, 2 deep. Two unit sets
-    of 221 tie on units; steps pick one (5,561 steps over the bank
+    The bag, on 364 problems: 223 skills (120 one-step, 103 where-steps,
+    59 of them `aux:<operation>`) and 236 edges, 6 deep. Two unit sets
+    of 223 tie on units; steps pick one (5,561 steps over the bank
     against 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is
     named generally, "multiply", from `names.json` `ops`).

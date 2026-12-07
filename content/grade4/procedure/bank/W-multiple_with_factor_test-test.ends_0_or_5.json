@@ -1,6 +1,7 @@
 {
  "id": "W-multiple_with_factor_test-test.ends_0_or_5",
  "family": "multiple_with_factor_test",
+ "extends": true,
  "numbers": "written for its family to extend the bank (no generator is built yet): it shows test.ends_0_or_5, which no sampled problem does",
  "params": {},
  "givens": {
@@ -72,7 +73,13 @@
       "step:s2#0"
      ],
      "result": false,
-     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5"
+     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0_or_5"
+      }
+     ]
     },
     {
      "id": "s4",

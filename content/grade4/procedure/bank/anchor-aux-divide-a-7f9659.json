@@ -1,18 +1,36 @@
 {
  "id": "anchor-aux-divide-a-7f9659",
  "family": "step:aux:divide:a",
- "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s3)",
+ "numbers": "sampled (the work of hours_fraction.04abe5e1 before step s7)",
  "params": {
   "inputs": [
-   "given:A"
+   "given:s6#1"
   ],
   "rule": "pv.split"
  },
  "givens": {
-  "A": 36,
-  "l": 4,
-  "s1": 9,
-  "s2": 2
+  "w": 2,
+  "n": 3,
+  "d": 4,
+  "to": "min",
+  "from": "h",
+  "s1": 60,
+  "s2": [
+   "×",
+   2,
+   60
+  ],
+  "s3": [
+   0,
+   6
+  ],
+  "s4": 12,
+  "s5": 120,
+  "s6": [
+   "÷",
+   60,
+   4
+  ]
  },
  "traces": [
   {
@@ -23,13 +41,13 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:A"
+      "given:s6#1"
      ],
      "result": [
-      6,
-      3
+      0,
+      6
      ],
-     "reason": "write the area, 36, in the place-value chart, one digit per place",
+     "reason": "write the minutes in an hour, 60, in the place-value chart, one digit per place",
      "aux": [
       {
        "key": "divide:a",

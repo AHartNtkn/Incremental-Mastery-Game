@@ -1,64 +1,97 @@
 {
  "id": "anchor-aux-columns-a-759173",
  "family": "step:aux:columns:a",
- "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s14)",
+ "numbers": "sampled (the work of add_sub_story.2d688d0c before step s27)",
  "params": {
   "inputs": [
-   "given:s1#1"
+   "given:s26#1"
   ],
   "rule": "pv.split"
  },
  "givens": {
-  "goal": 750,
-  "done1": 252,
-  "done2": 155,
-  "cands": [
-   250,
-   300,
-   350,
-   400
+  "nums": [
+   3618,
+   2475,
+   1907
   ],
+  "used": 4290,
   "story": [
    {
-    "text": "A puzzle has 750 pieces. 252 pieces are put in on the first day and 155 on the second. Which is closest to the number of pieces still to put in: 250, 300, 350 or 400?",
+    "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
     "asks": [
      {
-      "situation": "missing_part",
+      "situation": "join",
       "q": [
-       750,
-       252,
-       155
+       3618,
+       2475,
+       1907
+      ]
+     }
+    ]
+   },
+   {
+    "text": "They give away 4,290 books. How many books do they have left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       8000,
+       4290
       ]
      }
     ]
    }
   ],
   "s1": [
-   "−",
-   750,
-   252,
-   155
+   "+",
+   3618,
+   2475,
+   1907
   ],
   "s2": [
-   2,
-   5,
-   2
+   8,
+   1,
+   6,
+   3
   ],
   "s3": [
    5,
-   5,
+   7,
+   4,
+   2
+  ],
+  "s4": [
+   7,
+   0,
+   9,
    1
   ],
-  "s4": 7,
-  "s5": "no carry",
-  "s6": 10,
+  "s5": 13,
+  "s6": 20,
   "s7": "carry",
   "s8": 0,
-  "s9": 1,
-  "s10": 3,
-  "s11": 4,
-  "s12": "no carry",
-  "s13": 407
+  "s9": 2,
+  "s10": 8,
+  "s11": 10,
+  "s12": "carry",
+  "s13": 0,
+  "s14": 1,
+  "s15": 10,
+  "s16": 19,
+  "s17": 20,
+  "s18": "carry",
+  "s19": 0,
+  "s20": 2,
+  "s21": 5,
+  "s22": 6,
+  "s23": 8,
+  "s24": "no carry",
+  "s25": 8000,
+  "s26": [
+   "−",
+   8000,
+   4290
+  ]
  },
  "traces": [
   {
@@ -69,14 +102,15 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s1#1"
+      "given:s26#1"
      ],
      "result": [
       0,
-      5,
-      7
+      0,
+      0,
+      8
      ],
-     "reason": "write the whole, 750, in the place-value chart, one digit per place",
+     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place",
      "aux": [
       {
        "key": "columns:a",

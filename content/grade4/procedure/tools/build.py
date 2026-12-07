@@ -276,7 +276,7 @@ def main():
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
         ts = list(catalog.FAMILIES[fid].solve_all(g))
-        written.append(({"id": e["id"], "family": fid, "numbers": f"written for its family to extend the bank (no generator is built yet): it shows {e['type']}, which no sampled problem does",
+        written.append(({"id": e["id"], "family": fid, "extends": True, "numbers": f"written for its family to extend the bank (no generator is built yet): it shows {e['type']}, which no sampled problem does",
                          "params": e.get("params", {}), "givens": g, "_type": e["type"]}, ts))
     dropped = free_choices(written)
     print(f"where-steps whose every order passes, not written (note 140): {free_order(written)}")

@@ -4,7 +4,7 @@
 
 Split. Σ_D is the set of non-base step types on the stored traces. Every
 step type here is an execution, an inference, a recognition, a decision
-keyed by its goal and the option picked, or a where-step (the choice of a
+(one type per decision, the option picked its result), or a where-step (the choice of a
 step's inputs in a method, note 151 §4). Each has a problem in 𝒬 that
 separates it (§7.15 items 9–10): a one-step type's holds it and no other
 step type; a where-step's holds the choice and the one step it is made

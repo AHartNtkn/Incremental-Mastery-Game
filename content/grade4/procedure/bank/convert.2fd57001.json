@@ -48,7 +48,20 @@
       "step:s2#2"
      ],
      "result": 15,
-     "reason": "multiply the number of big units by the small units in one: 5 × 3"
+     "reason": "multiply the number of big units by the small units in one: 5 × 3",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

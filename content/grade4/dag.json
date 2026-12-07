@@ -16,7 +16,7 @@
    "role": "execute"
   },
   "add.fact": {
-   "title": "add a digit",
+   "title": "add within the facts",
    "role": "execute"
   },
   "ang.decide_inner": {
@@ -80,7 +80,7 @@
    "role": "where"
   },
   "aux:cnt.items": {
-   "title": "count the shapes: what to use",
+   "title": "count the things shown: what to use",
    "role": "where"
   },
   "aux:cnt.next": {
@@ -96,7 +96,7 @@
    "role": "where"
   },
   "aux:columns:b": {
-   "title": "adding or subtracting in columns: the number taken away, written below",
+   "title": "adding or subtracting in columns: the number written below",
    "role": "where"
   },
   "aux:columns:carry,s_": {
@@ -303,6 +303,10 @@
    "title": "multiply: what to use",
    "role": "where"
   },
+  "aux:mul.square_fact": {
+   "title": "which number times itself makes it: what to use",
+   "role": "where"
+  },
   "aux:name.periods": {
    "title": "split a number name: what to use",
    "role": "where"
@@ -496,7 +500,7 @@
    "role": "execute"
   },
   "cnt.items": {
-   "title": "count the shapes",
+   "title": "count the things shown",
    "role": "execute"
   },
   "cnt.level": {
@@ -553,6 +557,10 @@
   },
   "div.self": {
    "title": "a number divided by itself",
+   "role": "infer"
+  },
+  "div.zero": {
+   "title": "0 shared out",
    "role": "infer"
   },
   "eq.write_difference": {
@@ -894,36 +902,8 @@
  },
  "nodes": [
   {
-   "id": "add.decide_carry",
-   "title": "Carry or not",
-   "newUnit": "add.decide_carry",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "add.decide_carry"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:add.decide_carry"
-   ]
-  },
-  {
-   "id": "add.digit_on",
-   "title": "Add a digit on",
-   "newUnit": "add.digit_on",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "add.digit_on"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:add.digit_on"
-   ]
-  },
-  {
    "id": "add.fact",
-   "title": "Add a digit",
+   "title": "Add within the facts",
    "newUnit": "add.fact",
    "composite": false,
    "prereqs": [],
@@ -933,48 +913,6 @@
    "status": "provisional",
    "families": [
     "step:add.fact"
-   ]
-  },
-  {
-   "id": "cnt.prev",
-   "title": "One fewer",
-   "newUnit": "cnt.prev",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cnt.prev"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cnt.prev"
-   ]
-  },
-  {
-   "id": "pv.add_ten",
-   "title": "Add the ten",
-   "newUnit": "pv.add_ten",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.add_ten"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.add_ten"
-   ]
-  },
-  {
-   "id": "pv.compose",
-   "title": "Read digits as one number",
-   "newUnit": "pv.compose",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.compose"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.compose"
    ]
   },
   {
@@ -992,6 +930,34 @@
    ]
   },
   {
+   "id": "add.digit_on",
+   "title": "Add a digit on",
+   "newUnit": "add.digit_on",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "add.digit_on"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:add.digit_on"
+   ]
+  },
+  {
+   "id": "cnt.prev",
+   "title": "One fewer",
+   "newUnit": "cnt.prev",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "cnt.prev"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:cnt.prev"
+   ]
+  },
+  {
    "id": "rel.equation_addend",
    "title": "Unknown in an equation",
    "newUnit": "rel.equation_addend",
@@ -1003,34 +969,6 @@
    "status": "provisional",
    "families": [
     "step:rel.equation_addend"
-   ]
-  },
-  {
-   "id": "sub.decide_lend_here",
-   "title": "Take one here or further",
-   "newUnit": "sub.decide_lend_here",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "sub.decide_lend_here"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:sub.decide_lend_here"
-   ]
-  },
-  {
-   "id": "sub.decide_no_regroup",
-   "title": "Regroup or not",
-   "newUnit": "sub.decide_no_regroup",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "sub.decide_no_regroup"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:sub.decide_no_regroup"
    ]
   },
   {
@@ -1048,20 +986,6 @@
    ]
   },
   {
-   "id": "pv.all_zero",
-   "title": "All zeros in a place",
-   "newUnit": "pv.all_zero",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.all_zero"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.all_zero"
-   ]
-  },
-  {
    "id": "pv.bring_down",
    "title": "Bring a digit down",
    "newUnit": "pv.bring_down",
@@ -1073,34 +997,6 @@
    "status": "provisional",
    "families": [
     "step:pv.bring_down"
-   ]
-  },
-  {
-   "id": "pv.ones",
-   "title": "Keep the ones",
-   "newUnit": "pv.ones",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.ones"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.ones"
-   ]
-  },
-  {
-   "id": "pv.tens_count",
-   "title": "How many tens",
-   "newUnit": "pv.tens_count",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.tens_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.tens_count"
    ]
   },
   {
@@ -1202,20 +1098,6 @@
    ]
   },
   {
-   "id": "rem.decide_drop",
-   "title": "What is left over",
-   "newUnit": "rem.decide_drop",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rem.decide_drop"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rem.decide_drop"
-   ]
-  },
-  {
    "id": "sub.self",
    "title": "A number take away itself",
    "newUnit": "sub.self",
@@ -1272,20 +1154,6 @@
    ]
   },
   {
-   "id": "ang.read",
-   "title": "Read the protractor",
-   "newUnit": "ang.read",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ang.read"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ang.read"
-   ]
-  },
-  {
    "id": "ang.straight",
    "title": "Degrees in a straight angle",
    "newUnit": "ang.straight",
@@ -1297,20 +1165,6 @@
    "status": "provisional",
    "families": [
     "step:ang.straight"
-   ]
-  },
-  {
-   "id": "eq.write_difference",
-   "title": "Equation with a difference",
-   "newUnit": "eq.write_difference",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "eq.write_difference"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:eq.write_difference"
    ]
   },
   {
@@ -1356,31 +1210,31 @@
    ]
   },
   {
-   "id": "rel.perimeter",
-   "title": "Distance around",
-   "newUnit": "rel.perimeter",
+   "id": "cmp.digits",
+   "title": "Compare two digits",
+   "newUnit": "cmp.digits",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.perimeter"
+    "cmp.digits"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.perimeter"
+    "step:cmp.digits"
    ]
   },
   {
-   "id": "card.decide_binds",
-   "title": "Does the limit still hold",
-   "newUnit": "card.decide_binds",
+   "id": "pv.half_unit",
+   "title": "Half of a place",
+   "newUnit": "pv.half_unit",
    "composite": false,
    "prereqs": [],
    "components": [
-    "card.decide_binds"
+    "pv.half_unit"
    ],
    "status": "provisional",
    "families": [
-    "step:card.decide_binds"
+    "step:pv.half_unit"
    ]
   },
   {
@@ -1398,20 +1252,6 @@
    ]
   },
   {
-   "id": "card.put",
-   "title": "Place a card",
-   "newUnit": "card.put",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.put"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:card.put"
-   ]
-  },
-  {
    "id": "card.smallest_left",
    "title": "Smallest card left",
    "newUnit": "card.smallest_left",
@@ -1426,36 +1266,8 @@
    ]
   },
   {
-   "id": "cmp.decide_keep",
-   "title": "Keep or take",
-   "newUnit": "cmp.decide_keep",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.decide_keep"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cmp.decide_keep"
-   ]
-  },
-  {
-   "id": "cmp.digits",
-   "title": "Compare two digits",
-   "newUnit": "cmp.digits",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.digits"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cmp.digits"
-   ]
-  },
-  {
    "id": "cnt.items",
-   "title": "Count the shapes",
+   "title": "Count the things shown",
    "newUnit": "cnt.items",
    "composite": false,
    "prereqs": [],
@@ -1479,6 +1291,20 @@
    "status": "provisional",
    "families": [
     "step:cnt.next"
+   ]
+  },
+  {
+   "id": "dec.read_model",
+   "title": "Read a decimal model",
+   "newUnit": "dec.read_model",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "dec.read_model"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:dec.read_model"
    ]
   },
   {
@@ -1510,62 +1336,6 @@
    ]
   },
   {
-   "id": "frac.decide_scale_first",
-   "title": "Which fraction to rewrite",
-   "newUnit": "frac.decide_scale_first",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.decide_scale_first"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.decide_scale_first"
-   ]
-  },
-  {
-   "id": "cmp.decide_more_places",
-   "title": "More places or line up",
-   "newUnit": "cmp.decide_more_places",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.decide_more_places"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cmp.decide_more_places"
-   ]
-  },
-  {
-   "id": "pv.count_places",
-   "title": "Count the places",
-   "newUnit": "pv.count_places",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.count_places"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.count_places"
-   ]
-  },
-  {
-   "id": "dec.in_units",
-   "title": "A decimal counted in tenths or hundredths",
-   "newUnit": "dec.in_units",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "dec.in_units"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:dec.in_units"
-   ]
-  },
-  {
    "id": "dec.read",
    "title": "Read a decimal",
    "newUnit": "dec.read",
@@ -1594,59 +1364,31 @@
    ]
   },
   {
-   "id": "dist.decide_from_candidate",
-   "title": "Which way to subtract",
-   "newUnit": "dist.decide_from_candidate",
+   "id": "mul.one",
+   "title": "Times one",
+   "newUnit": "mul.one",
    "composite": false,
    "prereqs": [],
    "components": [
-    "dist.decide_from_candidate"
+    "mul.one"
    ],
    "status": "provisional",
    "families": [
-    "step:dist.decide_from_candidate"
+    "step:mul.one"
    ]
   },
   {
-   "id": "div.decide_divide",
-   "title": "Divide or zero here",
-   "newUnit": "div.decide_divide",
+   "id": "rel.equal_groups_total",
+   "title": "Total of equal groups",
+   "newUnit": "rel.equal_groups_total",
    "composite": false,
    "prereqs": [],
    "components": [
-    "div.decide_divide"
+    "rel.equal_groups_total"
    ],
    "status": "provisional",
    "families": [
-    "step:div.decide_divide"
-   ]
-  },
-  {
-   "id": "eq.write_frac_sum",
-   "title": "Write a fraction sum",
-   "newUnit": "eq.write_frac_sum",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "eq.write_frac_sum"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:eq.write_frac_sum"
-   ]
-  },
-  {
-   "id": "eq.write_product",
-   "title": "Equation with a product",
-   "newUnit": "eq.write_product",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "eq.write_product"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:eq.write_product"
+    "step:rel.equal_groups_total"
    ]
   },
   {
@@ -1664,62 +1406,6 @@
    ]
   },
   {
-   "id": "eq.write_total",
-   "title": "An equation for a total",
-   "newUnit": "eq.write_total",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "eq.write_total"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:eq.write_total"
-   ]
-  },
-  {
-   "id": "pv.decide_no_term",
-   "title": "A term or none",
-   "newUnit": "pv.decide_no_term",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.decide_no_term"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.decide_no_term"
-   ]
-  },
-  {
-   "id": "pv.term",
-   "title": "Value of a digit in its place",
-   "newUnit": "pv.term",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term"
-   ]
-  },
-  {
-   "id": "fac.is_prime",
-   "title": "Prime from the factors written",
-   "newUnit": "fac.is_prime",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.is_prime"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:fac.is_prime"
-   ]
-  },
-  {
    "id": "fac.one",
    "title": "1 is a factor",
    "newUnit": "fac.one",
@@ -1734,20 +1420,6 @@
    ]
   },
   {
-   "id": "fac.decide_stop",
-   "title": "Try or stop",
-   "newUnit": "fac.decide_stop",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.decide_stop"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:fac.decide_stop"
-   ]
-  },
-  {
    "id": "test.divides",
    "title": "In the times table",
    "newUnit": "test.divides",
@@ -1759,20 +1431,6 @@
    "status": "provisional",
    "families": [
     "step:test.divides"
-   ]
-  },
-  {
-   "id": "frac.cmp_like",
-   "title": "Same-size parts",
-   "newUnit": "frac.cmp_like",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.cmp_like"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.cmp_like"
    ]
   },
   {
@@ -1832,34 +1490,6 @@
    ]
   },
   {
-   "id": "ord.place",
-   "title": "Place in order",
-   "newUnit": "ord.place",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ord.place"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ord.place"
-   ]
-  },
-  {
-   "id": "cmp.decide_next_place",
-   "title": "Next place or settled",
-   "newUnit": "cmp.decide_next_place",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.decide_next_place"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:cmp.decide_next_place"
-   ]
-  },
-  {
    "id": "logic.and",
    "title": "Both true",
    "newUnit": "logic.and",
@@ -1874,17 +1504,17 @@
    ]
   },
   {
-   "id": "logic.and_not",
-   "title": "One but not the other",
-   "newUnit": "logic.and_not",
+   "id": "rel.square_area",
+   "title": "Side of a square from its area",
+   "newUnit": "rel.square_area",
    "composite": false,
    "prereqs": [],
    "components": [
-    "logic.and_not"
+    "rel.square_area"
    ],
    "status": "provisional",
    "families": [
-    "step:logic.and_not"
+    "step:rel.square_area"
    ]
   },
   {
@@ -1902,20 +1532,6 @@
    ]
   },
   {
-   "id": "name.read",
-   "title": "Read the number",
-   "newUnit": "name.read",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "name.read"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:name.read"
-   ]
-  },
-  {
    "id": "pv.times_pow10",
    "title": "Times ten, a hundred or a thousand",
    "newUnit": "pv.times_pow10",
@@ -1927,48 +1543,6 @@
    "status": "provisional",
    "families": [
     "step:pv.times_pow10"
-   ]
-  },
-  {
-   "id": "pv.unit_product",
-   "title": "The place of a product",
-   "newUnit": "pv.unit_product",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.unit_product"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.unit_product"
-   ]
-  },
-  {
-   "id": "pv.half_unit",
-   "title": "Half of a place",
-   "newUnit": "pv.half_unit",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.half_unit"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.half_unit"
-   ]
-  },
-  {
-   "id": "pv.place_of",
-   "title": "Find a digit's place",
-   "newUnit": "pv.place_of",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.place_of"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.place_of"
    ]
   },
   {
@@ -2028,20 +1602,6 @@
    ]
   },
   {
-   "id": "rel.equal_groups_total",
-   "title": "Total of equal groups",
-   "newUnit": "rel.equal_groups_total",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.equal_groups_total"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rel.equal_groups_total"
-   ]
-  },
-  {
    "id": "rel.share_equally",
    "title": "Share equally",
    "newUnit": "rel.share_equally",
@@ -2056,31 +1616,17 @@
    ]
   },
   {
-   "id": "rel.square_area",
-   "title": "Side of a square from its area",
-   "newUnit": "rel.square_area",
+   "id": "geo.side_count",
+   "title": "Number of sides",
+   "newUnit": "geo.side_count",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.square_area"
+    "geo.side_count"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.square_area"
-   ]
-  },
-  {
-   "id": "rel.square_perimeter",
-   "title": "Distance around a square",
-   "newUnit": "rel.square_perimeter",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.square_perimeter"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rel.square_perimeter"
+    "step:geo.side_count"
    ]
   },
   {
@@ -2098,20 +1644,6 @@
    ]
   },
   {
-   "id": "rnd.decide_down",
-   "title": "Round up or down",
-   "newUnit": "rnd.decide_down",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rnd.decide_down"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rnd.decide_down"
-   ]
-  },
-  {
    "id": "test.equal",
    "title": "The same number",
    "newUnit": "test.equal",
@@ -2126,20 +1658,6 @@
    ]
   },
   {
-   "id": "test.relation",
-   "title": "Check the stated relation",
-   "newUnit": "test.relation",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.relation"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:test.relation"
-   ]
-  },
-  {
    "id": "unit.factor",
    "title": "Small units in one big unit",
    "newUnit": "unit.factor",
@@ -2151,62 +1669,6 @@
    "status": "provisional",
    "families": [
     "step:unit.factor"
-   ]
-  },
-  {
-   "id": "mix.decide_wholes_differ",
-   "title": "Wholes or fractions",
-   "newUnit": "mix.decide_wholes_differ",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "mix.decide_wholes_differ"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:mix.decide_wholes_differ"
-   ]
-  },
-  {
-   "id": "mul.one",
-   "title": "Times one",
-   "newUnit": "mul.one",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "mul.one"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:mul.one"
-   ]
-  },
-  {
-   "id": "card.decide_fits_high",
-   "title": "Not too big",
-   "newUnit": "card.decide_fits_high",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_fits_high"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:card.decide_fits_high"
-   ]
-  },
-  {
-   "id": "card.decide_fits_low",
-   "title": "Not too small",
-   "newUnit": "card.decide_fits_low",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_fits_low"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:card.decide_fits_low"
    ]
   },
   {
@@ -2280,31 +1742,17 @@
    ]
   },
   {
-   "id": "dec.read_model",
-   "title": "Read a decimal model",
-   "newUnit": "dec.read_model",
+   "id": "pv.units_in",
+   "title": "How many in one",
+   "newUnit": "pv.units_in",
    "composite": false,
    "prereqs": [],
    "components": [
-    "dec.read_model"
+    "pv.units_in"
    ],
    "status": "provisional",
    "families": [
-    "step:dec.read_model"
-   ]
-  },
-  {
-   "id": "pv.div10",
-   "title": "Divide by ten",
-   "newUnit": "pv.div10",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.div10"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.div10"
+    "step:pv.units_in"
    ]
   },
   {
@@ -2350,62 +1798,6 @@
    ]
   },
   {
-   "id": "pv.zero_out",
-   "title": "Write a zero",
-   "newUnit": "pv.zero_out",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.zero_out"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.zero_out"
-   ]
-  },
-  {
-   "id": "name.thousand",
-   "title": "Read a number of thousands",
-   "newUnit": "name.thousand",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "name.thousand"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:name.thousand"
-   ]
-  },
-  {
-   "id": "fac.decide_go_on",
-   "title": "A pair or go on",
-   "newUnit": "fac.decide_go_on",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.decide_go_on"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:fac.decide_go_on"
-   ]
-  },
-  {
-   "id": "test.zero",
-   "title": "Nothing left",
-   "newUnit": "test.zero",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.zero"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:test.zero"
-   ]
-  },
-  {
    "id": "rel.arrays",
    "title": "Rows times columns",
    "newUnit": "rel.arrays",
@@ -2420,20 +1812,6 @@
    ]
   },
   {
-   "id": "frac.as_whole",
-   "title": "A fraction as a whole",
-   "newUnit": "frac.as_whole",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.as_whole"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.as_whole"
-   ]
-  },
-  {
    "id": "geo.name_figure",
    "title": "Name the figure",
    "newUnit": "geo.name_figure",
@@ -2445,34 +1823,6 @@
    "status": "provisional",
    "families": [
     "step:geo.name_figure"
-   ]
-  },
-  {
-   "id": "geo.side_count",
-   "title": "Number of sides",
-   "newUnit": "geo.side_count",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "geo.side_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:geo.side_count"
-   ]
-  },
-  {
-   "id": "mul.square_fact",
-   "title": "Which number times itself makes it",
-   "newUnit": "mul.square_fact",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "mul.square_fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:mul.square_fact"
    ]
   },
   {
@@ -2504,20 +1854,6 @@
    ]
   },
   {
-   "id": "pv.units_in",
-   "title": "How many in one",
-   "newUnit": "pv.units_in",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.units_in"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.units_in"
-   ]
-  },
-  {
    "id": "unit.area",
    "title": "Unit of area",
    "newUnit": "unit.area",
@@ -2543,34 +1879,6 @@
    "status": "provisional",
    "families": [
     "step:unit.perimeter"
-   ]
-  },
-  {
-   "id": "rel.add_to_make",
-   "title": "What makes the whole",
-   "newUnit": "rel.add_to_make",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.add_to_make"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rel.add_to_make"
-   ]
-  },
-  {
-   "id": "rel.square_side",
-   "title": "Side from a square's perimeter",
-   "newUnit": "rel.square_side",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.square_side"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rel.square_side"
    ]
   },
   {
@@ -2608,38 +1916,20 @@
    ]
   },
   {
-   "id": "aux:cnt.prev",
-   "title": "One fewer: what to use",
-   "newUnit": "aux:cnt.prev",
+   "id": "add.decide_carry",
+   "title": "Carry or not",
+   "newUnit": "add.decide_carry",
    "composite": false,
    "prereqs": [
-    "cnt.prev"
-   ],
-   "components": [
-    "aux:cnt.prev",
-    "cnt.prev"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:cnt.prev"
-   ]
-  },
-  {
-   "id": "aux:any:row",
-   "title": "Any method that writes a row of digits: the row it wrote, read as one number",
-   "newUnit": "aux:any:row",
-   "composite": false,
-   "prereqs": [
-    "pv.compose",
+    "add.fact",
     "pv.split"
    ],
    "components": [
-    "aux:any:row",
-    "pv.compose"
+    "add.decide_carry"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:any:row"
+    "step:add.decide_carry"
    ]
   },
   {
@@ -2661,7 +1951,7 @@
   },
   {
    "id": "aux:columns:b",
-   "title": "Adding or subtracting in columns: the number taken away, written below",
+   "title": "Adding or subtracting in columns: the number written below",
    "newUnit": "aux:columns:b",
    "composite": false,
    "prereqs": [
@@ -2692,42 +1982,6 @@
    "status": "provisional",
    "families": [
     "step:aux:columns:d,s_"
-   ]
-  },
-  {
-   "id": "aux:columns:top[i]",
-   "title": "Adding or subtracting in columns: a 0 passed on the way, which becomes ten",
-   "newUnit": "aux:columns:top[i]",
-   "composite": false,
-   "prereqs": [
-    "pv.add_ten",
-    "pv.split"
-   ],
-   "components": [
-    "aux:columns:top[i]",
-    "pv.add_ten"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:top[i]"
-   ]
-  },
-  {
-   "id": "aux:columns:top[k]",
-   "title": "Adding or subtracting in columns: this column's top digit, which the ten joins",
-   "newUnit": "aux:columns:top[k]",
-   "composite": false,
-   "prereqs": [
-    "pv.add_ten",
-    "pv.split"
-   ],
-   "components": [
-    "aux:columns:top[k]",
-    "pv.add_ten"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:top[k]"
    ]
   },
   {
@@ -2798,41 +2052,195 @@
    ]
   },
   {
-   "id": "aux:columns:db,top[k]",
-   "title": "Adding or subtracting in columns: this column's top and bottom digits",
-   "newUnit": "aux:columns:db,top[k]",
+   "id": "div.decide_divide",
+   "title": "Divide or zero here",
+   "newUnit": "div.decide_divide",
    "composite": false,
    "prereqs": [
-    "pv.split",
-    "sub.decide_no_regroup"
+    "pv.split"
    ],
    "components": [
-    "aux:columns:db,top[k]",
-    "sub.decide_no_regroup"
+    "div.decide_divide"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:columns:db,top[k]"
+    "step:div.decide_divide"
    ]
   },
   {
-   "id": "aux:columns:top[j]",
-   "title": "Adding or subtracting in columns: a place to the left of this column, to look at or take one from",
-   "newUnit": "aux:columns:top[j]",
+   "id": "pv.add_ten",
+   "title": "Add the ten",
+   "newUnit": "pv.add_ten",
    "composite": false,
    "prereqs": [
-    "cnt.prev",
-    "pv.split",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup"
+    "pv.split"
    ],
    "components": [
-    "aux:columns:top[j]",
-    "cnt.prev"
+    "pv.add_ten"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:columns:top[j]"
+    "step:pv.add_ten"
+   ]
+  },
+  {
+   "id": "pv.all_zero",
+   "title": "All zeros in a place",
+   "newUnit": "pv.all_zero",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.all_zero"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.all_zero"
+   ]
+  },
+  {
+   "id": "pv.compose",
+   "title": "Read digits as one number",
+   "newUnit": "pv.compose",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.compose"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.compose"
+   ]
+  },
+  {
+   "id": "pv.count_places",
+   "title": "Count the places",
+   "newUnit": "pv.count_places",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.count_places"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.count_places"
+   ]
+  },
+  {
+   "id": "pv.decide_no_term",
+   "title": "A term or none",
+   "newUnit": "pv.decide_no_term",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.decide_no_term"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.decide_no_term"
+   ]
+  },
+  {
+   "id": "pv.place_of",
+   "title": "Find a digit's place",
+   "newUnit": "pv.place_of",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.place_of"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.place_of"
+   ]
+  },
+  {
+   "id": "pv.tens_count",
+   "title": "How many tens",
+   "newUnit": "pv.tens_count",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.tens_count"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.tens_count"
+   ]
+  },
+  {
+   "id": "pv.term",
+   "title": "Value of a digit in its place",
+   "newUnit": "pv.term",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.term"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.term"
+   ]
+  },
+  {
+   "id": "pv.zero_out",
+   "title": "Write a zero",
+   "newUnit": "pv.zero_out",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "pv.zero_out"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.zero_out"
+   ]
+  },
+  {
+   "id": "rnd.decide_down",
+   "title": "Round up or down",
+   "newUnit": "rnd.decide_down",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "rnd.decide_down"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rnd.decide_down"
+   ]
+  },
+  {
+   "id": "sub.decide_no_regroup",
+   "title": "Regroup or not",
+   "newUnit": "sub.decide_no_regroup",
+   "composite": false,
+   "prereqs": [
+    "pv.split"
+   ],
+   "components": [
+    "sub.decide_no_regroup"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:sub.decide_no_regroup"
    ]
   },
   {
@@ -2885,44 +2293,6 @@
    "status": "provisional",
    "families": [
     "step:aux:columns:cell,others"
-   ]
-  },
-  {
-   "id": "aux:columns:carry,s_",
-   "title": "Adding or subtracting in columns: this column's sum and the number carried into it",
-   "newUnit": "aux:columns:carry,s_",
-   "composite": false,
-   "prereqs": [
-    "add.fact",
-    "pv.split",
-    "pv.tens_count"
-   ],
-   "components": [
-    "add.fact",
-    "aux:columns:carry,s_"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:carry,s_"
-   ]
-  },
-  {
-   "id": "aux:columns:s_",
-   "title": "Adding or subtracting in columns: this column's sum, to keep its ones and carry its tens",
-   "newUnit": "aux:columns:s_",
-   "composite": false,
-   "prereqs": [
-    "add.fact",
-    "pv.split",
-    "pv.tens_count"
-   ],
-   "components": [
-    "aux:columns:s_",
-    "pv.tens_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:s_"
    ]
   },
   {
@@ -3063,37 +2433,53 @@
    ]
   },
   {
-   "id": "aux:rem.decide_drop",
-   "title": "What is left over: what to use",
-   "newUnit": "aux:rem.decide_drop",
+   "id": "rem.decide_drop",
+   "title": "What is left over",
+   "newUnit": "rem.decide_drop",
    "composite": false,
    "prereqs": [
-    "rem.decide_drop"
+    "mul.fact",
+    "pv.split",
+    "rel.how_many_groups"
    ],
    "components": [
-    "aux:rem.decide_drop",
     "rem.decide_drop"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:rem.decide_drop"
+    "step:rem.decide_drop"
    ]
   },
   {
-   "id": "aux:eq.write_difference",
-   "title": "Equation with a difference: what to use",
-   "newUnit": "aux:eq.write_difference",
+   "id": "ang.read",
+   "title": "Read the protractor",
+   "newUnit": "ang.read",
    "composite": false,
    "prereqs": [
-    "eq.write_difference"
+    "ang.decide_inner"
    ],
    "components": [
-    "aux:eq.write_difference",
+    "ang.read"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:ang.read"
+   ]
+  },
+  {
+   "id": "eq.write_difference",
+   "title": "Equation with a difference",
+   "newUnit": "eq.write_difference",
+   "composite": false,
+   "prereqs": [
+    "rel.missing_part"
+   ],
+   "components": [
     "eq.write_difference"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:eq.write_difference"
+    "step:eq.write_difference"
    ]
   },
   {
@@ -3114,6 +2500,22 @@
    ]
   },
   {
+   "id": "rel.perimeter",
+   "title": "Distance around",
+   "newUnit": "rel.perimeter",
+   "composite": false,
+   "prereqs": [
+    "geo.rect_sides"
+   ],
+   "components": [
+    "rel.perimeter"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rel.perimeter"
+   ]
+  },
+  {
    "id": "aux:rel.area",
    "title": "Area: what to use",
    "newUnit": "aux:rel.area",
@@ -3128,108 +2530,6 @@
    "status": "provisional",
    "families": [
     "step:aux:rel.area"
-   ]
-  },
-  {
-   "id": "aux:rel.perimeter",
-   "title": "Distance around: what to use",
-   "newUnit": "aux:rel.perimeter",
-   "composite": false,
-   "prereqs": [
-    "rel.perimeter"
-   ],
-   "components": [
-    "aux:rel.perimeter",
-    "rel.perimeter"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:rel.perimeter"
-   ]
-  },
-  {
-   "id": "aux:card.decide_binds",
-   "title": "Does the limit still hold: what to use",
-   "newUnit": "aux:card.decide_binds",
-   "composite": false,
-   "prereqs": [
-    "card.decide_binds"
-   ],
-   "components": [
-    "aux:card.decide_binds",
-    "card.decide_binds"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:card.decide_binds"
-   ]
-  },
-  {
-   "id": "aux:card.largest_left",
-   "title": "Largest card left: what to use",
-   "newUnit": "aux:card.largest_left",
-   "composite": false,
-   "prereqs": [
-    "card.largest_left"
-   ],
-   "components": [
-    "aux:card.largest_left",
-    "card.largest_left"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:card.largest_left"
-   ]
-  },
-  {
-   "id": "aux:card.put",
-   "title": "Place a card: what to use",
-   "newUnit": "aux:card.put",
-   "composite": false,
-   "prereqs": [
-    "card.put"
-   ],
-   "components": [
-    "aux:card.put",
-    "card.put"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:card.put"
-   ]
-  },
-  {
-   "id": "aux:card.smallest_left",
-   "title": "Smallest card left: what to use",
-   "newUnit": "aux:card.smallest_left",
-   "composite": false,
-   "prereqs": [
-    "card.smallest_left"
-   ],
-   "components": [
-    "aux:card.smallest_left",
-    "card.smallest_left"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:card.smallest_left"
-   ]
-  },
-  {
-   "id": "aux:cmp.decide_keep",
-   "title": "Keep or take: what to use",
-   "newUnit": "aux:cmp.decide_keep",
-   "composite": false,
-   "prereqs": [
-    "cmp.decide_keep"
-   ],
-   "components": [
-    "aux:cmp.decide_keep",
-    "cmp.decide_keep"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:cmp.decide_keep"
    ]
   },
   {
@@ -3284,8 +2584,141 @@
    ]
   },
   {
+   "id": "card.decide_binds",
+   "title": "Does the limit still hold",
+   "newUnit": "card.decide_binds",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits",
+    "pv.split"
+   ],
+   "components": [
+    "card.decide_binds"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:card.decide_binds"
+   ]
+  },
+  {
+   "id": "card.decide_fits_low",
+   "title": "Not too small",
+   "newUnit": "card.decide_fits_low",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits",
+    "pv.split"
+   ],
+   "components": [
+    "card.decide_fits_low"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:card.decide_fits_low"
+   ]
+  },
+  {
+   "id": "frac.cmp_like",
+   "title": "Same-size parts",
+   "newUnit": "frac.cmp_like",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits"
+   ],
+   "components": [
+    "frac.cmp_like"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.cmp_like"
+   ]
+  },
+  {
+   "id": "mix.decide_wholes_differ",
+   "title": "Wholes or fractions",
+   "newUnit": "mix.decide_wholes_differ",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits"
+   ],
+   "components": [
+    "mix.decide_wholes_differ"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:mix.decide_wholes_differ"
+   ]
+  },
+  {
+   "id": "test.relation",
+   "title": "Check the stated relation",
+   "newUnit": "test.relation",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits"
+   ],
+   "components": [
+    "test.relation"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:test.relation"
+   ]
+  },
+  {
+   "id": "aux:pv.half_unit",
+   "title": "Half of a place: what to use",
+   "newUnit": "aux:pv.half_unit",
+   "composite": false,
+   "prereqs": [
+    "pv.half_unit"
+   ],
+   "components": [
+    "aux:pv.half_unit",
+    "pv.half_unit"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.half_unit"
+   ]
+  },
+  {
+   "id": "aux:card.largest_left",
+   "title": "Largest card left: what to use",
+   "newUnit": "aux:card.largest_left",
+   "composite": false,
+   "prereqs": [
+    "card.largest_left"
+   ],
+   "components": [
+    "aux:card.largest_left",
+    "card.largest_left"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:card.largest_left"
+   ]
+  },
+  {
+   "id": "aux:card.smallest_left",
+   "title": "Smallest card left: what to use",
+   "newUnit": "aux:card.smallest_left",
+   "composite": false,
+   "prereqs": [
+    "card.smallest_left"
+   ],
+   "components": [
+    "aux:card.smallest_left",
+    "card.smallest_left"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:card.smallest_left"
+   ]
+  },
+  {
    "id": "aux:cnt.items",
-   "title": "Count the shapes: what to use",
+   "title": "Count the things shown: what to use",
    "newUnit": "aux:cnt.items",
    "composite": false,
    "prereqs": [
@@ -3315,6 +2748,24 @@
    "status": "provisional",
    "families": [
     "step:aux:cnt.next"
+   ]
+  },
+  {
+   "id": "aux:cnt.prev",
+   "title": "One fewer: what to use",
+   "newUnit": "aux:cnt.prev",
+   "composite": false,
+   "prereqs": [
+    "cnt.prev",
+    "dec.read_model"
+   ],
+   "components": [
+    "aux:cnt.prev",
+    "cnt.prev"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:cnt.prev"
    ]
   },
   {
@@ -3352,6 +2803,40 @@
    ]
   },
   {
+   "id": "eq.write_frac_sum",
+   "title": "Write a fraction sum",
+   "newUnit": "eq.write_frac_sum",
+   "composite": false,
+   "prereqs": [
+    "add.fact",
+    "frac.decide_same",
+    "rel.join"
+   ],
+   "components": [
+    "eq.write_frac_sum"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:eq.write_frac_sum"
+   ]
+  },
+  {
+   "id": "frac.decide_scale_first",
+   "title": "Which fraction to rewrite",
+   "newUnit": "frac.decide_scale_first",
+   "composite": false,
+   "prereqs": [
+    "frac.decide_same"
+   ],
+   "components": [
+    "frac.decide_scale_first"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.decide_scale_first"
+   ]
+  },
+  {
    "id": "aux:div.fact",
    "title": "Divide (an exact quotient): what to use",
    "newUnit": "aux:div.fact",
@@ -3366,81 +2851,6 @@
    "status": "provisional",
    "families": [
     "step:aux:div.fact"
-   ]
-  },
-  {
-   "id": "aux:common_scale:big,small",
-   "title": "Putting two fractions over one denominator: the larger denominator and the smaller one",
-   "newUnit": "aux:common_scale:big,small",
-   "composite": false,
-   "prereqs": [
-    "div.fact",
-    "frac.decide_same",
-    "frac.decide_scale_first"
-   ],
-   "components": [
-    "aux:common_scale:big,small",
-    "div.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:common_scale:big,small"
-   ]
-  },
-  {
-   "id": "aux:compare_big:A[k],B[k]",
-   "title": "Comparing two numbers by their places: the two digits in the place being compared",
-   "newUnit": "aux:compare_big:A[k],B[k]",
-   "composite": false,
-   "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.digits",
-    "pv.count_places",
-    "pv.split"
-   ],
-   "components": [
-    "aux:compare_big:A[k],B[k]",
-    "cmp.digits"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:compare_big:A[k],B[k]"
-   ]
-  },
-  {
-   "id": "aux:compare_big:na,nb",
-   "title": "Comparing two numbers by their places: the two counts of places",
-   "newUnit": "aux:compare_big:na,nb",
-   "composite": false,
-   "prereqs": [
-    "cmp.digits",
-    "pv.count_places",
-    "pv.split"
-   ],
-   "components": [
-    "aux:compare_big:na,nb",
-    "cmp.digits"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:compare_big:na,nb"
-   ]
-  },
-  {
-   "id": "aux:dec.in_units",
-   "title": "A decimal counted in tenths or hundredths: what to use",
-   "newUnit": "aux:dec.in_units",
-   "composite": false,
-   "prereqs": [
-    "dec.in_units"
-   ],
-   "components": [
-    "aux:dec.in_units",
-    "dec.in_units"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:dec.in_units"
    ]
   },
   {
@@ -3461,6 +2871,22 @@
    ]
   },
   {
+   "id": "dec.in_units",
+   "title": "A decimal counted in tenths or hundredths",
+   "newUnit": "dec.in_units",
+   "composite": false,
+   "prereqs": [
+    "dec.read"
+   ],
+   "components": [
+    "dec.in_units"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:dec.in_units"
+   ]
+  },
+  {
    "id": "aux:dec.write",
    "title": "Write a decimal: what to use",
    "newUnit": "aux:dec.write",
@@ -3478,110 +2904,36 @@
    ]
   },
   {
-   "id": "aux:dist.decide_from_candidate",
-   "title": "Which way to subtract: what to use",
-   "newUnit": "aux:dist.decide_from_candidate",
+   "id": "aux:rel.equal_groups_total",
+   "title": "Total of equal groups: what to use",
+   "newUnit": "aux:rel.equal_groups_total",
    "composite": false,
    "prereqs": [
-    "dist.decide_from_candidate"
+    "rel.equal_groups_total"
    ],
    "components": [
-    "aux:dist.decide_from_candidate",
-    "dist.decide_from_candidate"
+    "aux:rel.equal_groups_total",
+    "rel.equal_groups_total"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:dist.decide_from_candidate"
+    "step:aux:rel.equal_groups_total"
    ]
   },
   {
-   "id": "aux:divide:D[k],left",
-   "title": "Dividing place by place: what was left from the place above and this place's digit",
-   "newUnit": "aux:divide:D[k],left",
+   "id": "eq.write_total",
+   "title": "An equation for a total",
+   "newUnit": "eq.write_total",
    "composite": false,
    "prereqs": [
-    "div.decide_divide",
-    "pv.compose",
-    "pv.split"
+    "rel.equal_groups_total"
    ],
    "components": [
-    "aux:divide:D[k],left",
-    "pv.compose"
+    "eq.write_total"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:divide:D[k],left"
-   ]
-  },
-  {
-   "id": "aux:divide:b,part",
-   "title": "Dividing place by place: this place's units and the divisor",
-   "newUnit": "aux:divide:b,part",
-   "composite": false,
-   "prereqs": [
-    "div.decide_divide",
-    "pv.split"
-   ],
-   "components": [
-    "aux:divide:b,part",
-    "div.decide_divide"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:divide:b,part"
-   ]
-  },
-  {
-   "id": "aux:divide:part,used",
-   "title": "Dividing place by place: this place's units and what the groups use up",
-   "newUnit": "aux:divide:part,used",
-   "composite": false,
-   "prereqs": [
-    "div.decide_divide",
-    "pv.split",
-    "sub.fact"
-   ],
-   "components": [
-    "aux:divide:part,used",
-    "sub.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:divide:part,used"
-   ]
-  },
-  {
-   "id": "aux:eq.write_frac_sum",
-   "title": "Write a fraction sum: what to use",
-   "newUnit": "aux:eq.write_frac_sum",
-   "composite": false,
-   "prereqs": [
-    "eq.write_frac_sum"
-   ],
-   "components": [
-    "aux:eq.write_frac_sum",
-    "eq.write_frac_sum"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:eq.write_frac_sum"
-   ]
-  },
-  {
-   "id": "aux:eq.write_product",
-   "title": "Equation with a product: what to use",
-   "newUnit": "aux:eq.write_product",
-   "composite": false,
-   "prereqs": [
-    "eq.write_product"
-   ],
-   "components": [
-    "aux:eq.write_product",
-    "eq.write_product"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:eq.write_product"
+    "step:eq.write_total"
    ]
   },
   {
@@ -3599,94 +2951,6 @@
    "status": "provisional",
    "families": [
     "step:aux:eq.write_quotient"
-   ]
-  },
-  {
-   "id": "aux:eq.write_total",
-   "title": "An equation for a total: what to use",
-   "newUnit": "aux:eq.write_total",
-   "composite": false,
-   "prereqs": [
-    "eq.write_total"
-   ],
-   "components": [
-    "aux:eq.write_total",
-    "eq.write_total"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:eq.write_total"
-   ]
-  },
-  {
-   "id": "aux:expanded:N[k]",
-   "title": "Writing a number in expanded form: this place's digit",
-   "newUnit": "aux:expanded:N[k]",
-   "composite": false,
-   "prereqs": [
-    "pv.decide_no_term",
-    "pv.split",
-    "pv.term"
-   ],
-   "components": [
-    "aux:expanded:N[k]",
-    "pv.term"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:expanded:N[k]"
-   ]
-  },
-  {
-   "id": "aux:partial_products:da",
-   "title": "Multiplying by partial products: a digit of either factor, for its value",
-   "newUnit": "aux:partial_products:da",
-   "composite": false,
-   "prereqs": [
-    "pv.split",
-    "pv.term"
-   ],
-   "components": [
-    "aux:partial_products:da",
-    "pv.term"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:partial_products:da"
-   ]
-  },
-  {
-   "id": "aux:pv.term",
-   "title": "Value of a digit in its place: what to use",
-   "newUnit": "aux:pv.term",
-   "composite": false,
-   "prereqs": [
-    "pv.term"
-   ],
-   "components": [
-    "aux:pv.term",
-    "pv.term"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.term"
-   ]
-  },
-  {
-   "id": "aux:fac.is_prime",
-   "title": "Prime from the factors written: what to use",
-   "newUnit": "aux:fac.is_prime",
-   "composite": false,
-   "prereqs": [
-    "fac.is_prime"
-   ],
-   "components": [
-    "aux:fac.is_prime",
-    "fac.is_prime"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:fac.is_prime"
    ]
   },
   {
@@ -3725,42 +2989,20 @@
    ]
   },
   {
-   "id": "aux:factor_pairs:K,mate",
-   "title": "Finding factor pairs: the next number to try and the last partner found",
-   "newUnit": "aux:factor_pairs:K,mate",
+   "id": "fac.decide_stop",
+   "title": "Try or stop",
+   "newUnit": "fac.decide_stop",
    "composite": false,
    "prereqs": [
     "cnt.next",
-    "fac.decide_stop",
     "fac.one"
    ],
    "components": [
-    "aux:factor_pairs:K,mate",
     "fac.decide_stop"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:factor_pairs:K,mate"
-   ]
-  },
-  {
-   "id": "aux:factor_pairs:K,n",
-   "title": "Finding factor pairs: the number and the number tried",
-   "newUnit": "aux:factor_pairs:K,n",
-   "composite": false,
-   "prereqs": [
-    "cnt.next",
-    "fac.decide_stop",
-    "fac.one",
-    "test.divides"
-   ],
-   "components": [
-    "aux:factor_pairs:K,n",
-    "test.divides"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:factor_pairs:K,n"
+    "step:fac.decide_stop"
    ]
   },
   {
@@ -3781,42 +3023,19 @@
    ]
   },
   {
-   "id": "aux:frac.cmp_like",
-   "title": "Same-size parts: what to use",
-   "newUnit": "aux:frac.cmp_like",
+   "id": "logic.and_not",
+   "title": "One but not the other",
+   "newUnit": "logic.and_not",
    "composite": false,
    "prereqs": [
-    "frac.cmp_like"
+    "test.divides"
    ],
    "components": [
-    "aux:frac.cmp_like",
-    "frac.cmp_like"
+    "logic.and_not"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:frac.cmp_like"
-   ]
-  },
-  {
-   "id": "aux:insert_all:placed[i - 1],x",
-   "title": "Ordering by inserting: the new number and the one just below its spot",
-   "newUnit": "aux:insert_all:placed[i - 1],x",
-   "composite": false,
-   "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.digits",
-    "dec.read",
-    "frac.cmp_like",
-    "pv.count_places",
-    "pv.split"
-   ],
-   "components": [
-    "aux:insert_all:placed[i - 1],x",
-    "frac.cmp_like"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:insert_all:placed[i - 1],x"
+    "step:logic.and_not"
    ]
   },
   {
@@ -3927,6 +3146,22 @@
    ]
   },
   {
+   "id": "rel.add_to_make",
+   "title": "What makes the whole",
+   "newUnit": "rel.add_to_make",
+   "composite": false,
+   "prereqs": [
+    "frac.whole_as"
+   ],
+   "components": [
+    "rel.add_to_make"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rel.add_to_make"
+   ]
+  },
+  {
    "id": "aux:geo.rect_sides_from",
    "title": "Sides from a length and a width: what to use",
    "newUnit": "aux:geo.rect_sides_from",
@@ -3944,43 +3179,19 @@
    ]
   },
   {
-   "id": "aux:insert_all:*placed,*seen,x",
-   "title": "Ordering by inserting: the new number, the row so far and the comparisons that place it",
-   "newUnit": "aux:insert_all:*placed,*seen,x",
+   "id": "ord.place",
+   "title": "Place in order",
+   "newUnit": "ord.place",
    "composite": false,
    "prereqs": [
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "components": [
-    "aux:insert_all:*placed,*seen,x",
-    "ord.place"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:insert_all:*placed,*seen,x"
-   ]
-  },
-  {
-   "id": "aux:insert_all:rel",
-   "title": "Ordering by inserting: the last comparison",
-   "newUnit": "aux:insert_all:rel",
-   "composite": false,
-   "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "ins.decide_here",
-    "pv.count_places",
-    "pv.split"
-   ],
-   "components": [
-    "aux:insert_all:rel",
     "ins.decide_here"
    ],
+   "components": [
+    "ord.place"
+   ],
    "status": "provisional",
    "families": [
-    "step:aux:insert_all:rel"
+    "step:ord.place"
    ]
   },
   {
@@ -4001,20 +3212,36 @@
    ]
   },
   {
-   "id": "aux:logic.and_not",
-   "title": "One but not the other: what to use",
-   "newUnit": "aux:logic.and_not",
+   "id": "aux:rel.square_area",
+   "title": "Side of a square from its area: what to use",
+   "newUnit": "aux:rel.square_area",
    "composite": false,
    "prereqs": [
-    "logic.and_not"
+    "rel.square_area"
    ],
    "components": [
-    "aux:logic.and_not",
-    "logic.and_not"
+    "aux:rel.square_area",
+    "rel.square_area"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:logic.and_not"
+    "step:aux:rel.square_area"
+   ]
+  },
+  {
+   "id": "mul.square_fact",
+   "title": "Which number times itself makes it",
+   "newUnit": "mul.square_fact",
+   "composite": false,
+   "prereqs": [
+    "rel.square_area"
+   ],
+   "components": [
+    "mul.square_fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:mul.square_fact"
    ]
   },
   {
@@ -4035,74 +3262,19 @@
    ]
   },
   {
-   "id": "aux:name.read",
-   "title": "Read the number: what to use",
-   "newUnit": "aux:name.read",
+   "id": "name.read",
+   "title": "Read the number",
+   "newUnit": "name.read",
    "composite": false,
    "prereqs": [
+    "name.periods"
+   ],
+   "components": [
     "name.read"
    ],
-   "components": [
-    "aux:name.read",
-    "name.read"
-   ],
    "status": "provisional",
    "families": [
-    "step:aux:name.read"
-   ]
-  },
-  {
-   "id": "aux:partial_products:p,u",
-   "title": "Multiplying by partial products: the product of the two digits and the place it lands in",
-   "newUnit": "aux:partial_products:p,u",
-   "composite": false,
-   "prereqs": [
-    "pv.split",
-    "pv.term",
-    "pv.times_pow10",
-    "pv.unit_product"
-   ],
-   "components": [
-    "aux:partial_products:p,u",
-    "pv.times_pow10"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:partial_products:p,u"
-   ]
-  },
-  {
-   "id": "aux:pv.half_unit",
-   "title": "Half of a place: what to use",
-   "newUnit": "aux:pv.half_unit",
-   "composite": false,
-   "prereqs": [
-    "pv.half_unit"
-   ],
-   "components": [
-    "aux:pv.half_unit",
-    "pv.half_unit"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.half_unit"
-   ]
-  },
-  {
-   "id": "aux:pv.place_of",
-   "title": "Find a digit's place: what to use",
-   "newUnit": "aux:pv.place_of",
-   "composite": false,
-   "prereqs": [
-    "pv.place_of"
-   ],
-   "components": [
-    "aux:pv.place_of",
-    "pv.place_of"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.place_of"
+    "step:name.read"
    ]
   },
   {
@@ -4174,71 +3346,19 @@
    ]
   },
   {
-   "id": "aux:rel.equal_groups_total",
-   "title": "Total of equal groups: what to use",
-   "newUnit": "aux:rel.equal_groups_total",
+   "id": "rel.square_side",
+   "title": "Side from a square's perimeter",
+   "newUnit": "rel.square_side",
    "composite": false,
    "prereqs": [
-    "rel.equal_groups_total"
+    "geo.side_count"
    ],
    "components": [
-    "aux:rel.equal_groups_total",
-    "rel.equal_groups_total"
+    "rel.square_side"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:rel.equal_groups_total"
-   ]
-  },
-  {
-   "id": "aux:rel.share_equally",
-   "title": "Share equally: what to use",
-   "newUnit": "aux:rel.share_equally",
-   "composite": false,
-   "prereqs": [
-    "rel.share_equally"
-   ],
-   "components": [
-    "aux:rel.share_equally",
-    "rel.share_equally"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:rel.share_equally"
-   ]
-  },
-  {
-   "id": "aux:rel.square_area",
-   "title": "Side of a square from its area: what to use",
-   "newUnit": "aux:rel.square_area",
-   "composite": false,
-   "prereqs": [
-    "rel.square_area"
-   ],
-   "components": [
-    "aux:rel.square_area",
-    "rel.square_area"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:rel.square_area"
-   ]
-  },
-  {
-   "id": "aux:rel.square_perimeter",
-   "title": "Distance around a square: what to use",
-   "newUnit": "aux:rel.square_perimeter",
-   "composite": false,
-   "prereqs": [
-    "rel.square_perimeter"
-   ],
-   "components": [
-    "aux:rel.square_perimeter",
-    "rel.square_perimeter"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:rel.square_perimeter"
+    "step:rel.square_side"
    ]
   },
   {
@@ -4259,12 +3379,433 @@
    ]
   },
   {
+   "id": "aux:test.equal",
+   "title": "The same number: what to use",
+   "newUnit": "aux:test.equal",
+   "composite": false,
+   "prereqs": [
+    "test.equal"
+   ],
+   "components": [
+    "aux:test.equal",
+    "test.equal"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:test.equal"
+   ]
+  },
+  {
+   "id": "aux:unit.factor",
+   "title": "Small units in one big unit: what to use",
+   "newUnit": "aux:unit.factor",
+   "composite": false,
+   "prereqs": [
+    "unit.factor"
+   ],
+   "components": [
+    "aux:unit.factor",
+    "unit.factor"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:unit.factor"
+   ]
+  },
+  {
+   "id": "frac.as_whole",
+   "title": "A fraction as a whole",
+   "newUnit": "frac.as_whole",
+   "composite": false,
+   "prereqs": [
+    "cnt.parts",
+    "cnt.shaded"
+   ],
+   "components": [
+    "frac.as_whole"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.as_whole"
+   ]
+  },
+  {
+   "id": "pv.ones",
+   "title": "Keep the ones",
+   "newUnit": "pv.ones",
+   "composite": false,
+   "prereqs": [
+    "add.decide_carry"
+   ],
+   "components": [
+    "pv.ones"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.ones"
+   ]
+  },
+  {
+   "id": "aux:divide:b,part",
+   "title": "Dividing place by place: this place's units and the divisor",
+   "newUnit": "aux:divide:b,part",
+   "composite": false,
+   "prereqs": [
+    "div.decide_divide"
+   ],
+   "components": [
+    "aux:divide:b,part",
+    "div.decide_divide"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:divide:b,part"
+   ]
+  },
+  {
+   "id": "aux:divide:part,used",
+   "title": "Dividing place by place: this place's units and what the groups use up",
+   "newUnit": "aux:divide:part,used",
+   "composite": false,
+   "prereqs": [
+    "div.decide_divide",
+    "sub.fact"
+   ],
+   "components": [
+    "aux:divide:part,used",
+    "sub.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:divide:part,used"
+   ]
+  },
+  {
+   "id": "aux:columns:top[i]",
+   "title": "Adding or subtracting in columns: a 0 passed on the way, which becomes ten",
+   "newUnit": "aux:columns:top[i]",
+   "composite": false,
+   "prereqs": [
+    "pv.add_ten"
+   ],
+   "components": [
+    "aux:columns:top[i]",
+    "pv.add_ten"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:top[i]"
+   ]
+  },
+  {
+   "id": "aux:columns:top[k]",
+   "title": "Adding or subtracting in columns: this column's top digit, which the ten joins",
+   "newUnit": "aux:columns:top[k]",
+   "composite": false,
+   "prereqs": [
+    "pv.add_ten"
+   ],
+   "components": [
+    "aux:columns:top[k]",
+    "pv.add_ten"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:top[k]"
+   ]
+  },
+  {
+   "id": "cmp.decide_keep",
+   "title": "Keep or take",
+   "newUnit": "cmp.decide_keep",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits",
+    "pv.add_ten",
+    "sub.fact"
+   ],
+   "components": [
+    "cmp.decide_keep"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:cmp.decide_keep"
+   ]
+  },
+  {
+   "id": "aux:any:row",
+   "title": "Any method that writes a row of digits: the row it wrote, read as one number",
+   "newUnit": "aux:any:row",
+   "composite": false,
+   "prereqs": [
+    "pv.compose"
+   ],
+   "components": [
+    "aux:any:row",
+    "pv.compose"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:any:row"
+   ]
+  },
+  {
+   "id": "aux:divide:D[k],left",
+   "title": "Dividing place by place: what was left from the place above and this place's digit",
+   "newUnit": "aux:divide:D[k],left",
+   "composite": false,
+   "prereqs": [
+    "div.decide_divide",
+    "pv.compose"
+   ],
+   "components": [
+    "aux:divide:D[k],left",
+    "pv.compose"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:divide:D[k],left"
+   ]
+  },
+  {
+   "id": "div.zero",
+   "title": "0 shared out",
+   "newUnit": "div.zero",
+   "composite": false,
+   "prereqs": [
+    "div.decide_divide",
+    "div.fact",
+    "mul.fact",
+    "pv.compose",
+    "sub.self"
+   ],
+   "components": [
+    "div.zero"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:div.zero"
+   ]
+  },
+  {
+   "id": "test.zero",
+   "title": "Nothing left",
+   "newUnit": "test.zero",
+   "composite": false,
+   "prereqs": [
+    "div.decide_divide",
+    "pv.compose"
+   ],
+   "components": [
+    "test.zero"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:test.zero"
+   ]
+  },
+  {
+   "id": "aux:compare_big:na,nb",
+   "title": "Comparing two numbers by their places: the two counts of places",
+   "newUnit": "aux:compare_big:na,nb",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits",
+    "pv.count_places"
+   ],
+   "components": [
+    "aux:compare_big:na,nb",
+    "cmp.digits"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:compare_big:na,nb"
+   ]
+  },
+  {
+   "id": "cmp.decide_more_places",
+   "title": "More places or line up",
+   "newUnit": "cmp.decide_more_places",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits",
+    "pv.count_places"
+   ],
+   "components": [
+    "cmp.decide_more_places"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:cmp.decide_more_places"
+   ]
+  },
+  {
+   "id": "aux:expanded:N[k]",
+   "title": "Writing a number in expanded form: this place's digit",
+   "newUnit": "aux:expanded:N[k]",
+   "composite": false,
+   "prereqs": [
+    "pv.decide_no_term"
+   ],
+   "components": [
+    "aux:expanded:N[k]",
+    "pv.decide_no_term"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:expanded:N[k]"
+   ]
+  },
+  {
+   "id": "aux:pv.place_of",
+   "title": "Find a digit's place: what to use",
+   "newUnit": "aux:pv.place_of",
+   "composite": false,
+   "prereqs": [
+    "pv.place_of"
+   ],
+   "components": [
+    "aux:pv.place_of",
+    "pv.place_of"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.place_of"
+   ]
+  },
+  {
+   "id": "aux:columns:carry,s_",
+   "title": "Adding or subtracting in columns: this column's sum and the number carried into it",
+   "newUnit": "aux:columns:carry,s_",
+   "composite": false,
+   "prereqs": [
+    "add.fact",
+    "pv.tens_count"
+   ],
+   "components": [
+    "add.fact",
+    "aux:columns:carry,s_"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:carry,s_"
+   ]
+  },
+  {
+   "id": "aux:columns:s_",
+   "title": "Adding or subtracting in columns: this column's sum, to keep its ones and carry its tens",
+   "newUnit": "aux:columns:s_",
+   "composite": false,
+   "prereqs": [
+    "add.fact",
+    "pv.tens_count"
+   ],
+   "components": [
+    "aux:columns:s_",
+    "pv.tens_count"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:s_"
+   ]
+  },
+  {
+   "id": "aux:partial_products:da",
+   "title": "Multiplying by partial products: a digit of either factor, for its value",
+   "newUnit": "aux:partial_products:da",
+   "composite": false,
+   "prereqs": [
+    "pv.term"
+   ],
+   "components": [
+    "aux:partial_products:da",
+    "pv.term"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:partial_products:da"
+   ]
+  },
+  {
+   "id": "aux:pv.term",
+   "title": "Value of a digit in its place: what to use",
+   "newUnit": "aux:pv.term",
+   "composite": false,
+   "prereqs": [
+    "pv.place_of",
+    "pv.term"
+   ],
+   "components": [
+    "aux:pv.term",
+    "pv.term"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.term"
+   ]
+  },
+  {
+   "id": "aux:rel.share_equally",
+   "title": "Share equally: what to use",
+   "newUnit": "aux:rel.share_equally",
+   "composite": false,
+   "prereqs": [
+    "mul.fact",
+    "mul.one",
+    "pv.term",
+    "rel.equal_groups_total",
+    "rel.share_equally"
+   ],
+   "components": [
+    "aux:rel.share_equally",
+    "rel.share_equally"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:rel.share_equally"
+   ]
+  },
+  {
+   "id": "eq.write_product",
+   "title": "Equation with a product",
+   "newUnit": "eq.write_product",
+   "composite": false,
+   "prereqs": [
+    "mul.fact",
+    "mul.one",
+    "pv.term",
+    "rel.equal_groups_total"
+   ],
+   "components": [
+    "eq.write_product"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:eq.write_product"
+   ]
+  },
+  {
+   "id": "pv.unit_product",
+   "title": "The place of a product",
+   "newUnit": "pv.unit_product",
+   "composite": false,
+   "prereqs": [
+    "pv.term"
+   ],
+   "components": [
+    "pv.unit_product"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.unit_product"
+   ]
+  },
+  {
    "id": "aux:round_digit:d",
    "title": "Rounding by the next digit: the digit just after the rounding place",
    "newUnit": "aux:round_digit:d",
    "composite": false,
    "prereqs": [
-    "pv.split",
     "rnd.decide_down"
    ],
    "components": [
@@ -4283,7 +3824,6 @@
    "composite": false,
    "prereqs": [
     "cnt.next",
-    "pv.split",
     "rnd.decide_down"
    ],
    "components": [
@@ -4296,20 +3836,183 @@
    ]
   },
   {
-   "id": "aux:test.equal",
-   "title": "The same number: what to use",
-   "newUnit": "aux:test.equal",
+   "id": "aux:columns:db,top[k]",
+   "title": "Adding or subtracting in columns: this column's top and bottom digits",
+   "newUnit": "aux:columns:db,top[k]",
    "composite": false,
    "prereqs": [
-    "test.equal"
+    "sub.decide_no_regroup"
    ],
    "components": [
-    "aux:test.equal",
-    "test.equal"
+    "aux:columns:db,top[k]",
+    "sub.decide_no_regroup"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:test.equal"
+    "step:aux:columns:db,top[k]"
+   ]
+  },
+  {
+   "id": "pv.div10",
+   "title": "Divide by ten",
+   "newUnit": "pv.div10",
+   "composite": false,
+   "prereqs": [
+    "frac.decide_same",
+    "pv.compose",
+    "pv.units_in",
+    "rel.equation_addend",
+    "sub.decide_no_regroup",
+    "sub.self"
+   ],
+   "components": [
+    "pv.div10"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.div10"
+   ]
+  },
+  {
+   "id": "sub.decide_lend_here",
+   "title": "Take one here or further",
+   "newUnit": "sub.decide_lend_here",
+   "composite": false,
+   "prereqs": [
+    "sub.decide_no_regroup"
+   ],
+   "components": [
+    "sub.decide_lend_here"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:sub.decide_lend_here"
+   ]
+  },
+  {
+   "id": "aux:rem.decide_drop",
+   "title": "What is left over: what to use",
+   "newUnit": "aux:rem.decide_drop",
+   "composite": false,
+   "prereqs": [
+    "rem.decide_drop"
+   ],
+   "components": [
+    "aux:rem.decide_drop",
+    "rem.decide_drop"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:rem.decide_drop"
+   ]
+  },
+  {
+   "id": "aux:eq.write_difference",
+   "title": "Equation with a difference: what to use",
+   "newUnit": "aux:eq.write_difference",
+   "composite": false,
+   "prereqs": [
+    "eq.write_difference"
+   ],
+   "components": [
+    "aux:eq.write_difference",
+    "eq.write_difference"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:eq.write_difference"
+   ]
+  },
+  {
+   "id": "aux:rel.perimeter",
+   "title": "Distance around: what to use",
+   "newUnit": "aux:rel.perimeter",
+   "composite": false,
+   "prereqs": [
+    "rel.perimeter"
+   ],
+   "components": [
+    "aux:rel.perimeter",
+    "rel.perimeter"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:rel.perimeter"
+   ]
+  },
+  {
+   "id": "aux:card.decide_binds",
+   "title": "Does the limit still hold: what to use",
+   "newUnit": "aux:card.decide_binds",
+   "composite": false,
+   "prereqs": [
+    "card.decide_binds",
+    "pv.half_unit"
+   ],
+   "components": [
+    "aux:card.decide_binds",
+    "card.decide_binds"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:card.decide_binds"
+   ]
+  },
+  {
+   "id": "card.decide_fits_high",
+   "title": "Not too big",
+   "newUnit": "card.decide_fits_high",
+   "composite": false,
+   "prereqs": [
+    "card.decide_fits_low",
+    "cnt.prev",
+    "pv.combine",
+    "pv.half_unit"
+   ],
+   "components": [
+    "card.decide_fits_high"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:card.decide_fits_high"
+   ]
+  },
+  {
+   "id": "card.put",
+   "title": "Place a card",
+   "newUnit": "card.put",
+   "composite": false,
+   "prereqs": [
+    "card.decide_fits_low",
+    "cnt.prev",
+    "pv.combine",
+    "pv.half_unit"
+   ],
+   "components": [
+    "card.put"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:card.put"
+   ]
+  },
+  {
+   "id": "aux:frac.cmp_like",
+   "title": "Same-size parts: what to use",
+   "newUnit": "aux:frac.cmp_like",
+   "composite": false,
+   "prereqs": [
+    "dec.read",
+    "frac.cmp_like",
+    "pv.split"
+   ],
+   "components": [
+    "aux:frac.cmp_like",
+    "frac.cmp_like"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:frac.cmp_like"
    ]
   },
   {
@@ -4330,20 +4033,484 @@
    ]
   },
   {
-   "id": "aux:unit.factor",
-   "title": "Small units in one big unit: what to use",
-   "newUnit": "aux:unit.factor",
+   "id": "aux:eq.write_frac_sum",
+   "title": "Write a fraction sum: what to use",
+   "newUnit": "aux:eq.write_frac_sum",
    "composite": false,
    "prereqs": [
-    "unit.factor"
+    "eq.write_frac_sum"
    ],
    "components": [
-    "aux:unit.factor",
-    "unit.factor"
+    "aux:eq.write_frac_sum",
+    "eq.write_frac_sum"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:unit.factor"
+    "step:aux:eq.write_frac_sum"
+   ]
+  },
+  {
+   "id": "aux:common_scale:big,small",
+   "title": "Putting two fractions over one denominator: the larger denominator and the smaller one",
+   "newUnit": "aux:common_scale:big,small",
+   "composite": false,
+   "prereqs": [
+    "div.fact",
+    "frac.decide_scale_first"
+   ],
+   "components": [
+    "aux:common_scale:big,small",
+    "div.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:common_scale:big,small"
+   ]
+  },
+  {
+   "id": "aux:dec.in_units",
+   "title": "A decimal counted in tenths or hundredths: what to use",
+   "newUnit": "aux:dec.in_units",
+   "composite": false,
+   "prereqs": [
+    "dec.in_units"
+   ],
+   "components": [
+    "aux:dec.in_units",
+    "dec.in_units"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:dec.in_units"
+   ]
+  },
+  {
+   "id": "aux:eq.write_total",
+   "title": "An equation for a total: what to use",
+   "newUnit": "aux:eq.write_total",
+   "composite": false,
+   "prereqs": [
+    "eq.write_total"
+   ],
+   "components": [
+    "aux:eq.write_total",
+    "eq.write_total"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:eq.write_total"
+   ]
+  },
+  {
+   "id": "aux:factor_pairs:K,mate",
+   "title": "Finding factor pairs: the next number to try and the last partner found",
+   "newUnit": "aux:factor_pairs:K,mate",
+   "composite": false,
+   "prereqs": [
+    "fac.decide_stop"
+   ],
+   "components": [
+    "aux:factor_pairs:K,mate",
+    "fac.decide_stop"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:factor_pairs:K,mate"
+   ]
+  },
+  {
+   "id": "aux:factor_pairs:K,n",
+   "title": "Finding factor pairs: the number and the number tried",
+   "newUnit": "aux:factor_pairs:K,n",
+   "composite": false,
+   "prereqs": [
+    "fac.decide_stop",
+    "test.divides"
+   ],
+   "components": [
+    "aux:factor_pairs:K,n",
+    "test.divides"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:factor_pairs:K,n"
+   ]
+  },
+  {
+   "id": "fac.decide_go_on",
+   "title": "A pair or go on",
+   "newUnit": "fac.decide_go_on",
+   "composite": false,
+   "prereqs": [
+    "fac.decide_stop"
+   ],
+   "components": [
+    "fac.decide_go_on"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:fac.decide_go_on"
+   ]
+  },
+  {
+   "id": "aux:logic.and_not",
+   "title": "One but not the other: what to use",
+   "newUnit": "aux:logic.and_not",
+   "composite": false,
+   "prereqs": [
+    "logic.and_not"
+   ],
+   "components": [
+    "aux:logic.and_not",
+    "logic.and_not"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:logic.and_not"
+   ]
+  },
+  {
+   "id": "aux:insert_all:*placed,*seen,x",
+   "title": "Ordering by inserting: the new number, the row so far and the comparisons that place it",
+   "newUnit": "aux:insert_all:*placed,*seen,x",
+   "composite": false,
+   "prereqs": [
+    "ord.place"
+   ],
+   "components": [
+    "aux:insert_all:*placed,*seen,x",
+    "ord.place"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:insert_all:*placed,*seen,x"
+   ]
+  },
+  {
+   "id": "aux:mul.square_fact",
+   "title": "Which number times itself makes it: what to use",
+   "newUnit": "aux:mul.square_fact",
+   "composite": false,
+   "prereqs": [
+    "mul.square_fact"
+   ],
+   "components": [
+    "aux:mul.square_fact",
+    "mul.square_fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:mul.square_fact"
+   ]
+  },
+  {
+   "id": "rel.square_perimeter",
+   "title": "Distance around a square",
+   "newUnit": "rel.square_perimeter",
+   "composite": false,
+   "prereqs": [
+    "geo.side_count",
+    "mul.square_fact"
+   ],
+   "components": [
+    "rel.square_perimeter"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rel.square_perimeter"
+   ]
+  },
+  {
+   "id": "aux:name.read",
+   "title": "Read the number: what to use",
+   "newUnit": "aux:name.read",
+   "composite": false,
+   "prereqs": [
+    "name.read"
+   ],
+   "components": [
+    "aux:name.read",
+    "name.read"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:name.read"
+   ]
+  },
+  {
+   "id": "name.thousand",
+   "title": "Read a number of thousands",
+   "newUnit": "name.thousand",
+   "composite": false,
+   "prereqs": [
+    "name.read"
+   ],
+   "components": [
+    "name.thousand"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:name.thousand"
+   ]
+  },
+  {
+   "id": "aux:compare_big:A[k],B[k]",
+   "title": "Comparing two numbers by their places: the two digits in the place being compared",
+   "newUnit": "aux:compare_big:A[k],B[k]",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_more_places"
+   ],
+   "components": [
+    "aux:compare_big:A[k],B[k]",
+    "cmp.digits"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:compare_big:A[k],B[k]"
+   ]
+  },
+  {
+   "id": "aux:insert_all:placed[i - 1],x",
+   "title": "Ordering by inserting: the new number and the one just below its spot",
+   "newUnit": "aux:insert_all:placed[i - 1],x",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_more_places",
+    "dec.read",
+    "frac.cmp_like"
+   ],
+   "components": [
+    "aux:insert_all:placed[i - 1],x",
+    "frac.cmp_like"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:insert_all:placed[i - 1],x"
+   ]
+  },
+  {
+   "id": "cmp.decide_next_place",
+   "title": "Next place or settled",
+   "newUnit": "cmp.decide_next_place",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_more_places"
+   ],
+   "components": [
+    "cmp.decide_next_place"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:cmp.decide_next_place"
+   ]
+  },
+  {
+   "id": "aux:eq.write_product",
+   "title": "Equation with a product: what to use",
+   "newUnit": "aux:eq.write_product",
+   "composite": false,
+   "prereqs": [
+    "eq.write_product"
+   ],
+   "components": [
+    "aux:eq.write_product",
+    "eq.write_product"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:eq.write_product"
+   ]
+  },
+  {
+   "id": "aux:partial_products:p,u",
+   "title": "Multiplying by partial products: the product of the two digits and the place it lands in",
+   "newUnit": "aux:partial_products:p,u",
+   "composite": false,
+   "prereqs": [
+    "pv.times_pow10",
+    "pv.unit_product"
+   ],
+   "components": [
+    "aux:partial_products:p,u",
+    "pv.times_pow10"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:partial_products:p,u"
+   ]
+  },
+  {
+   "id": "aux:columns:top[j]",
+   "title": "Adding or subtracting in columns: a place to the left of this column, to look at or take one from",
+   "newUnit": "aux:columns:top[j]",
+   "composite": false,
+   "prereqs": [
+    "cnt.prev",
+    "sub.decide_lend_here"
+   ],
+   "components": [
+    "aux:columns:top[j]",
+    "cnt.prev"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:top[j]"
+   ]
+  },
+  {
+   "id": "aux:card.put",
+   "title": "Place a card: what to use",
+   "newUnit": "aux:card.put",
+   "composite": false,
+   "prereqs": [
+    "card.put"
+   ],
+   "components": [
+    "aux:card.put",
+    "card.put"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:card.put"
+   ]
+  },
+  {
+   "id": "fac.is_prime",
+   "title": "Prime from the factors written",
+   "newUnit": "fac.is_prime",
+   "composite": false,
+   "prereqs": [
+    "fac.decide_go_on"
+   ],
+   "components": [
+    "fac.is_prime"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:fac.is_prime"
+   ]
+  },
+  {
+   "id": "aux:rel.square_perimeter",
+   "title": "Distance around a square: what to use",
+   "newUnit": "aux:rel.square_perimeter",
+   "composite": false,
+   "prereqs": [
+    "rel.square_perimeter"
+   ],
+   "components": [
+    "aux:rel.square_perimeter",
+    "rel.square_perimeter"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:rel.square_perimeter"
+   ]
+  },
+  {
+   "id": "aux:insert_all:rel",
+   "title": "Ordering by inserting: the last comparison",
+   "newUnit": "aux:insert_all:rel",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_next_place",
+    "ins.decide_here"
+   ],
+   "components": [
+    "aux:insert_all:rel",
+    "ins.decide_here"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:insert_all:rel"
+   ]
+  },
+  {
+   "id": "dist.decide_from_candidate",
+   "title": "Which way to subtract",
+   "newUnit": "dist.decide_from_candidate",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_next_place"
+   ],
+   "components": [
+    "dist.decide_from_candidate"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:dist.decide_from_candidate"
+   ]
+  },
+  {
+   "id": "aux:fac.is_prime",
+   "title": "Prime from the factors written: what to use",
+   "newUnit": "aux:fac.is_prime",
+   "composite": false,
+   "prereqs": [
+    "div.fact",
+    "div.qdigit",
+    "fac.is_prime",
+    "mul.fact",
+    "mul.one",
+    "pv.bring_down",
+    "sub.fact",
+    "sub.self",
+    "test.zero"
+   ],
+   "components": [
+    "aux:fac.is_prime",
+    "fac.is_prime"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:fac.is_prime"
+   ]
+  },
+  {
+   "id": "aux:cmp.decide_keep",
+   "title": "Keep or take: what to use",
+   "newUnit": "aux:cmp.decide_keep",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_keep",
+    "cnt.prev",
+    "dist.decide_from_candidate",
+    "pv.bring_down",
+    "pv.compose",
+    "rel.missing_part",
+    "sub.decide_lend_here"
+   ],
+   "components": [
+    "aux:cmp.decide_keep",
+    "cmp.decide_keep"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:cmp.decide_keep"
+   ]
+  },
+  {
+   "id": "aux:dist.decide_from_candidate",
+   "title": "Which way to subtract: what to use",
+   "newUnit": "aux:dist.decide_from_candidate",
+   "composite": false,
+   "prereqs": [
+    "cmp.decide_keep",
+    "cnt.prev",
+    "dist.decide_from_candidate",
+    "pv.bring_down",
+    "pv.compose",
+    "rel.missing_part",
+    "sub.decide_lend_here"
+   ],
+   "components": [
+    "aux:dist.decide_from_candidate",
+    "dist.decide_from_candidate"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:dist.decide_from_candidate"
    ]
   }
  ],

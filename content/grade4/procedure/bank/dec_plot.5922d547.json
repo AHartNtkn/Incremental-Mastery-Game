@@ -87,6 +87,10 @@
         "out": "step:s9",
         "span": 6
        }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
       }
      ]
     },
@@ -219,7 +223,20 @@
       "step:s11#2"
      ],
      "result": 2,
-     "reason": "10 ÷ 5: 5 × 2 = 10"
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s11#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -342,7 +359,20 @@
       "step:s17#2"
      ],
      "result": 2,
-     "reason": "4 ÷ 2: 2 × 2 = 4"
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s17#1",
+         "step:s17#2"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

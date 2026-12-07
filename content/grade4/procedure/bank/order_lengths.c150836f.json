@@ -64,7 +64,20 @@
       "step:s2#2"
      ],
      "result": 9,
-     "reason": "multiply the number of big units by the small units in one: 3 × 3"
+     "reason": "multiply the number of big units by the small units in one: 3 × 3",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -110,7 +123,20 @@
       2,
       1
      ],
-     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s5#2"
+        ],
+        "out": "step:s18",
+        "span": 13
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -329,7 +355,20 @@
       2,
       1
      ],
-     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s19#1",
+         "step:s19#2"
+        ],
+        "out": "step:s29",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s21",

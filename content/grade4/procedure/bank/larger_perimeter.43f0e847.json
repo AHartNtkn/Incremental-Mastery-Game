@@ -79,7 +79,20 @@
       "step:s1#2"
      ],
      "result": 8,
-     "reason": "32 ÷ 4: 4 × 8 = 32"
+     "reason": "32 ÷ 4: 4 × 8 = 32",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -190,7 +203,12 @@
       "step:s8#1"
      ],
      "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
+     "reason": "which number times itself is 25? 5 × 5 = 25",
+     "aux": [
+      {
+       "op": "mul.square_fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -230,7 +248,20 @@
       "step:s11#2"
      ],
      "result": 20,
-     "reason": "multiply the sides by the side: 4 × 5"
+     "reason": "multiply the sides by the side: 4 × 5",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s11#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -423,7 +454,20 @@
       "step:s1#2"
      ],
      "result": 8,
-     "reason": "32 ÷ 4: 4 × 8 = 32"
+     "reason": "32 ÷ 4: 4 × 8 = 32",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -561,7 +605,12 @@
       "step:s8#1"
      ],
      "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
+     "reason": "which number times itself is 25? 5 × 5 = 25",
+     "aux": [
+      {
+       "op": "mul.square_fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -601,7 +650,20 @@
       "step:s11#2"
      ],
      "result": 20,
-     "reason": "multiply the sides by the side: 4 × 5"
+     "reason": "multiply the sides by the side: 4 × 5",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s11#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -794,7 +856,20 @@
       "step:s1#2"
      ],
      "result": 8,
-     "reason": "32 ÷ 4: 4 × 8 = 32"
+     "reason": "32 ÷ 4: 4 × 8 = 32",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -882,7 +957,13 @@
       "step:s6#0"
      ],
      "result": 4,
-     "reason": "add the ones digits: 2 + 2"
+     "reason": "add the ones digits: 2 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -976,7 +1057,12 @@
       "step:s12#1"
      ],
      "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
+     "reason": "which number times itself is 25? 5 × 5 = 25",
+     "aux": [
+      {
+       "op": "mul.square_fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -1016,7 +1102,20 @@
       "step:s15#2"
      ],
      "result": 20,
-     "reason": "multiply the sides by the side: 4 × 5"
+     "reason": "multiply the sides by the side: 4 × 5",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s15#2"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s17",

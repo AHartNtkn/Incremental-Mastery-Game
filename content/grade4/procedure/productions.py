@@ -352,6 +352,14 @@ def canonical(rule, v):
         return "pv.combine"
     if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
         rule = "div.fact"
+    if rule == "pv.div10" and len(v) == 1:
+        rule = "pv.tens_count"  # with no 10 shown, a number ÷ 10 is how many tens it has (thirteenth review)
+    if rule in ("pv.place_ratio", "pv.div10") and len(v) == 2 and _int(*v) and _pow10(v[0]) and _pow10(v[1]) and v[0] > v[1]:
+        return "pv.units_in"    # a power of ten in a smaller one: the overlap is the narrower type's
+    if rule == "mul.fact" and _int(*v) and 0 in v[:2]:
+        return "mul.zero"       # a law's special premise, as × 1 is (thirteenth review)
+    if rule == "div.fact" and _int(*v) and v[0] == 0 and v[1] >= 1:
+        return "div.zero"
     if rule == "mul.fact" and _int(*v) and 1 in v[:2]:
         return "mul.one"        # either factor 1 (twelfth review: 1 × 5 was a fact, 5 × 1 not)
     if rule == "div.fact" and _int(*v) and v[1] == 1:
@@ -421,7 +429,7 @@ PRODUCTIONS = {
     # dividing by ten (inputs: the number, and the 10 it is divided by where that is a value shown; review 11 L-1)
     "pv.div10": dict(role="execute", arity=None, run=lambda v: v[0] // 10, in_bounds=lambda v: len(v) in (1, 2) and _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[0] % 10 == 0 and (len(v) == 1 or v[1] == 10)),
     # how many tens a number has (all its digits above the ones): 46 has 4 tens
-    "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99_999),
+    "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 9_999_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
                            in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999 and _pow10(v[1])),
     # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
@@ -513,9 +521,13 @@ PRODUCTIONS = {
     "div.self": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 1),
     "mul.one": dict(role="infer", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _int(*v) and 1 in v and 0 <= v[0] * v[1] <= 9_999_999),
     # whether a place of a factor takes part in the partial products
-    "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v) and 1 not in v),
+    "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v) and 1 not in v and 0 not in v),
+    # any number times 0, or 0 times a number, is 0
+    "mul.zero": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and 0 in v and max(v) <= 9_999_999),
+    # 0 shared into any number of groups leaves 0 in each
+    "div.zero": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and v[0] == 0 and v[1] >= 1),
     "div.fact": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
-                     in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 9 and 0 <= v[0] <= 9 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
+                     in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 9 and 1 <= v[0] <= 9 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                        in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1] and v[0] % v[1] != 0),
     # divisibility by the ones digit: input the ones digit
@@ -711,13 +723,15 @@ PRODUCTIONS = {
     # factor or part, the letter). Any correct form is the step: `total ÷ k = x` and `k × x = total` take the
     # same inputs to an equation of the same relation, so they are one schema (P §7.3 "Ingredients"; LOG item 89)
     "eq.write_quotient": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                              check=lambda v, r: r in (f"{v[0]} ÷ {v[1]} = {v[2]}", f"{v[1]} × {v[2]} = {v[0]}")),
+                              check=lambda v, r: r in (f"{v[0]} ÷ {v[1]} = {v[2]}", f"{v[1]} × {v[2]} = {v[0]}", f"{v[2]} × {v[1]} = {v[0]}")),
     "eq.write_difference": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                                check=lambda v, r: r in (f"{v[0]} − {v[1]} = {v[2]}", f"{v[1]} + {v[2]} = {v[0]}")),
+                                check=lambda v, r: r in (f"{v[0]} − {v[1]} = {v[2]}", f"{v[1]} + {v[2]} = {v[0]}", f"{v[2]} + {v[1]} = {v[0]}")),
     # … or a product with its value found: `a × b = p`
     # … or a product with a letter for its value: `a × b = n` (inputs: a, b, the letter)
-    "eq.write_total": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str)),
-    "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2]),
+    "eq.write_total": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
+                           accepts=lambda v, r: r in (f"{v[0]} × {v[1]} = {v[2]}", f"{v[1]} × {v[0]} = {v[2]}")),
+    "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2],
+                             accepts=lambda v, r: r in (f"{v[0]} × {v[1]} = {v[2]}", f"{v[1]} × {v[0]} = {v[2]}")),
     # a sum of fractions with its value: `a/d + b/d = s/d` (inputs: a, b, s, d)
     "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
@@ -822,10 +836,17 @@ CHECKERS = {}
 
 
 # ---- single-step problems (anchors written where missing, P step 4): the result of one production on given inputs
+def gives(prod, vals, r):
+    """Is r a correct response of the production on vals: any form it `accepts` (the factors or addends in
+    either order, thirteenth review), else its run's result, else its check."""
+    if "accepts" in prod:
+        return bool(prod["accepts"](vals, r))
+    return prod["run"](vals) == r if "run" in prod else bool(prod["check"](vals, r))
+
+
 def _one_step(prod):
     def chk(g, p, r):
-        vals = [g[f"in{i}"] for i in range(len(g))]
-        return prod["run"](vals) == r if "run" in prod else prod["check"](vals, r)
+        return gives(prod, [g[f"in{i}"] for i in range(len(g))], r)
     return chk
 
 for _k, _v in PRODUCTIONS.items():
@@ -881,14 +902,14 @@ def where_ok(rule, vals, r):
     with vals inside that form's bounds? A choice of inputs the operation does not apply to is wrong, whatever
     a formula would return on them (eleventh review)."""
     if rule in OPERATIONS:          # an operation in whatever form the values give it
-        applies, gives = OPERATIONS[rule]
-        return len(vals) == 2 and applies(vals) and gives(vals) == r
+        applies, result = OPERATIONS[rule]
+        return len(vals) == 2 and applies(vals) and result(vals) == r
     try:
         rule = canonical(rule, vals)
         prod = PRODUCTIONS.get(rule)
         if prod is None or ("in_bounds" in prod and not prod["in_bounds"](vals)):
             return False
-        return prod["run"](vals) == r if "run" in prod else bool(prod["check"](vals, r))
+        return gives(prod, vals, r)
     except Exception:       # inputs the operation cannot read
         return False
 
@@ -1128,6 +1149,8 @@ PORTS = {
     'mul.double': [["number"]],
     'mul.fact': [["number", "number"]],
     'mul.one': [["number", "number"]],
+    'mul.zero': [["number", "number"]],
+    'div.zero': [["number", "number"]],
     'mul.square_fact': [["number"]],
     'name.periods': [["word"]],
     'name.read': [["word"]],

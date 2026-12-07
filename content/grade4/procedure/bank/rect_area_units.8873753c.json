@@ -47,7 +47,20 @@
       "step:s1#2"
      ],
      "result": 27,
-     "reason": "multiply the length by the width: 9 × 3"
+     "reason": "multiply the length by the width: 9 × 3",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",

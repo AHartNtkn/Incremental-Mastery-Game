@@ -209,7 +209,8 @@ class Trace:
     def _binding(self, op, inputs, row=False):
         """The choice of these inputs for `op` (note 151 §1, §4), or None where nothing is chosen:
           - a column's place (`place:k`, the heading the learner reads) goes with the column and is not chosen;
-          - inputs that are all the result of the step just written continue it: there is nothing else to take;
+          - inputs that are all the whole result of the step just written continue it: there is nothing else to
+            take (a part of a result with parts is chosen among its parts; thirteenth review);
           - outside every method: inputs that are all the givens, each taken whole (note 151 §1), else the choice
             is keyed by the operation alone (§4 (b));
           - inside a method: inputs that are its own parameters (or members of one it is given as a list), where
@@ -223,8 +224,8 @@ class Trace:
         refs = [shown.get(r, r) for r in raw]
         if not refs:
             return None
-        if self.steps and all(r.partition("#")[0] == f"step:{self.steps[-1]['id']}" for r in raw):
-            return None
+        if self.steps and all(r == f"step:{self.steps[-1]['id']}" for r in raw):
+            return None         # the whole result just written: nothing else to take (a part of it is a choice)
         if row:
             return {"key": "any:row", "op": op}     # a row read is one choice wherever it is made
         if not self.stack:

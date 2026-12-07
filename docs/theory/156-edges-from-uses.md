@@ -1,6 +1,6 @@
 # 156. Which edges does a skill have when its gate supplies earlier work?
 
-**Status:** research (Claude, 2026-12-07); in progress. Governs: procedure/dag.py edges read off uses (C5); P §7.13 item 2. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** rule (Claude, 2026-12-07), carried into P §7.13 item 2 and built in `procedure/dag.py` (`involves`, every unit): §4 settles it for grade 4, whose every in-scope problem is traced, so the bank's uses are all of D's. Governs: procedure/dag.py edges read off uses (C5); P §7.13 item 2. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** P (locked) says A comes before B "when doing B always involves doing A", and
 that the graph is "independent of how any skill is presented". Every grade 4 skill is posed by a
@@ -36,17 +36,17 @@ exact once every path through the method's text to that call is executed in the 
 reading of the text's dataflow would make it exact by construction.
 
 (b) **Every other unit** (one-step skills, choices keyed by their operation). Its inputs can be any
-value of their sort that some problem of D states or computes, so for most B some use reads only
-givens and Inv is empty: E holds no edge into B beyond, for a choice, the operation it is made on.
-This is what the graph keeps now. On grade 4, D contains no such use for most choices and for about
-half the other one-step skills (§4).
+value of their sort that some problem of D states or computes, so where some use in D reads only
+givens, Inv is empty and no edge enters it beyond, for a choice, the operation it is made on. Where no
+use does, E is the intersection over its uses in D, which the bank gives exactly once every problem of
+D is traced (§4). The graph reads E so for every unit (`procedure/dag.py` `involves`), leaving out the
+problems written to pose a skill or to extend the bank.
 
-## 3. Open
+## 3. What stays open
 
-Is there a use of each one-step skill in D whose inputs are all stated (so no edge enters it), and if
-not, how is Inv computed from the methods' text instead of the bank? The answer decides whether
-one-step skills like the carry decision come after the operation that produces their input. Grade 4's
-first part is answered by §4; the second part, and what E should be when the answer is no, stay open.
+A subject whose domain is only sampled, not screened whole, reads a superset of E off its bank; it
+screens its domain before it publishes edges read this way. A static reading of the methods' text
+would give (a)'s edges without the screen; it is not built.
 
 ## 4. Grade 4: every admitted item screened (2026-12-07)
 

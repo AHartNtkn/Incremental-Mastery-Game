@@ -1206,14 +1206,15 @@ The rule:
    certifies only what all routes share (§7.11 item 8). A gate written
    to pose one step, with the work before it supplied (a single step on
    given inputs, a choice on a page whose earlier results are given), is
-   a lesson format (item 4) and hides those edges, so for a choice a
-   taught method's text fixes the edges are also read off its uses on
-   the domain's problems: a → b when a's unit is involved in every use of
-   b, a use involving the units of the steps whose products it reads,
-   followed back to the givens, and of the decisions it follows. Any
-   other unit's uses range over the subject, and which edges it has
-   when its gate supplies work is open
-   ([note 156](../docs/theory/156-edges-from-uses.md)). Publish the transitive reduction. Containment cannot create a cycle unless the
+   a lesson format (item 4) and hides those edges, so the edges are also
+   read off the domain's problems: a → b when a's unit is involved in
+   every use of b on them, a use involving the units of the steps whose
+   products it reads, followed back to the givens, and of the decisions
+   it follows (a choice also involves the step it is made on). The
+   problems written to pose a skill or to extend the bank are not
+   uses. This is "always" exactly only when every problem of the
+   domain is traced, so a subject screens its whole domain first
+   ([note 156](../docs/theory/156-edges-from-uses.md) §4). Publish the transitive reduction. Containment cannot create a cycle unless the
    bank has a circular call, which is a construction error.
 3. **Nothing else adds an edge.** Pairs that containment leaves unordered
    stay unordered; the player chooses among them on the frontier. The

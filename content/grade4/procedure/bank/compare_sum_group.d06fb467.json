@@ -76,7 +76,20 @@
       "step:s1#2"
      ],
      "result": 24,
-     "reason": "multiply the times as many by Ana's pretzels: 3 × 8"
+     "reason": "multiply the times as many by Ana's pretzels: 3 × 8",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -107,7 +120,20 @@
       "step:s3#1"
      ],
      "result": 32,
-     "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8"
+     "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",

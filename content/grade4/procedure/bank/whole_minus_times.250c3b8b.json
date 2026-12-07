@@ -65,7 +65,20 @@
       "step:s1#2"
      ],
      "result": 9,
-     "reason": "9 × 1 is 9"
+     "reason": "9 × 1 is 9",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -136,7 +149,20 @@
       "step:s5#2"
      ],
      "result": 7,
-     "reason": "take the parts used from the parts the cook had: 16 − 9"
+     "reason": "take the parts used from the parts the cook had: 16 − 9",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s5#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",

@@ -64,7 +64,20 @@
       "step:s1#2"
      ],
      "result": 80,
-     "reason": "8 × 10: each digit moves 1 place up"
+     "reason": "8 × 10: each digit moves 1 place up",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -96,7 +109,13 @@
       0,
       8
      ],
-     "reason": "write the plants, 80, in the place-value chart, one digit per place"
+     "reason": "write the plants, 80, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s5",

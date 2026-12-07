@@ -65,7 +65,20 @@
       5,
       1
      ],
-     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place"
+     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s14",
+        "span": 13
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -280,7 +293,24 @@
       2,
       1
      ],
-     "reason": "write the pencils, 120, in the place-value chart, one digit per place"
+     "reason": "write the pencils, 120, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s15#2"
+        ],
+        "out": "step:s25",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -430,19 +460,13 @@
     },
     {
      "id": "s24",
-     "rule": "div.fact",
+     "rule": "div.zero",
      "inputs": [
       "step:s23",
       "step:s15#2"
      ],
      "result": 0,
-     "reason": "so 0 in the ones of the quotient",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ]
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s25",

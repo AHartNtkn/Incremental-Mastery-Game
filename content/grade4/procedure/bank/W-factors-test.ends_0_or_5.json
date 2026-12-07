@@ -1,6 +1,7 @@
 {
  "id": "W-factors-test.ends_0_or_5",
  "family": "factors",
+ "extends": true,
  "numbers": "written for its family to extend the bank (no generator is built yet): it shows test.ends_0_or_5, which no sampled problem does",
  "params": {},
  "givens": {
@@ -30,7 +31,13 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -94,7 +101,13 @@
       "step:s4#0"
      ],
      "result": false,
-     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -2011,7 +2024,13 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -2075,7 +2094,13 @@
       "step:s4#0"
      ],
      "result": false,
-     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even"
+     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -4280,7 +4305,13 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -6555,7 +6586,13 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "the next number to try: 2"
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s3",

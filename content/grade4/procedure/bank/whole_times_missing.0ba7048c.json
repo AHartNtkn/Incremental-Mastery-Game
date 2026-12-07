@@ -87,7 +87,20 @@
       "step:s3#2"
      ],
      "result": 5,
-     "reason": "15 ÷ 3: 3 × 5 = 15"
+     "reason": "15 ÷ 3: 3 × 5 = 15",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

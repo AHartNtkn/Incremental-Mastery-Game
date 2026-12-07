@@ -13,7 +13,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.div10",
+     "rule": "pv.units_in",
      "inputs": [
       "given:to_unit",
       "given:from_unit"
@@ -61,7 +61,20 @@
       "step:s2#2"
      ],
      "result": 1,
-     "reason": "10 ÷ 10 is 1"
+     "reason": "10 ÷ 10 is 1",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

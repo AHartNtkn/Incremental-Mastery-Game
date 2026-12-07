@@ -48,7 +48,20 @@
       "step:s2#2"
      ],
      "result": 3000,
-     "reason": "3 × 1,000: each digit moves 3 places up"
+     "reason": "3 × 1,000: each digit moves 3 places up",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

@@ -149,8 +149,8 @@ the gate of its atom (P §7.3 step 4): the item its edges are read from, never a
 player (design A5).
 
 **Edges.** A choice comes after what every use of it involves (P §7.13 item 2): the operation it is
-made on and, for a choice a taught method's text fixes, the units of the steps whose products it
-reads, followed back to the givens, wherever every use reads them (note 156). Since the key no longer names what the choice is for (note 151 §4), the rule's
+made on and the units of the steps whose products it reads, followed back to the givens, wherever
+every use on the domain's problems reads them (note 156). Since the key no longer names what the choice is for (note 151 §4), the rule's
 argument is the step it serves, which ranges over the subject: what one use holds beyond the
 operation varies with the step it serves, so it is no edge unless every use on the domain's problems
 holds it too, and the bank's uses can only remove such an edge, never add one the subject lacks. What the posed slice holds beyond the operation
