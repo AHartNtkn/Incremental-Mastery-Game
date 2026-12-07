@@ -1,13 +1,14 @@
 # 129. How many distinct problems a skill poses over its life
 
-**Status:** resolution (Claude, 2026-12-02; §3's count corrected
-2026-12-03). §3 applies the game's memory model to each problem shown
-(the project lead, 13:01: "What is the objective, well-defined mathematical
-problem whose solution would tell you the result"; 14:27–14:28 on
-forgetting), which is the locked criterion ("A skill's problems": "no
-problem comes back while the player could still remember it"): 32 stored
-problems keep every first repeat under the guess bound for every player
-who never fails a review, built as POOL_PROBLEMS
+**Status:** resolution (Claude, 2026-12-02; §3's count rederived
+2026-12-07 on FSRS-6 and the locked wording approved that day). §3
+applies the game's memory model to each problem shown (the project lead,
+13:01: "What is the objective, well-defined mathematical problem whose
+solution would tell you the result"; 14:27–14:28 on forgetting), which is
+the locked criterion ("A skill's problems": "when a problem comes back,
+the player is unlikely to remember its answer"): 16 stored problems keep
+every first repeat below recall one half for every player who never
+fails a review, built as POOL_PROBLEMS
 (`game/tools/constants.py` `posings_within_recall`). §2's count, which
 never repeats a problem to S_MAX on one path, is not that criterion and
 sets nothing. Open: later repeats, reviews timed before the target
@@ -65,35 +66,32 @@ example, if the last time a player saw a problem was a month ago, it's
 highly unlikely that they remember that problem"; 14:28: "We're
 literally modeling forgetting curves"). A repeat is harmful when the
 player could pass it by recalling that problem rather than by doing the
-skill. The game already models recall: the component FSRS-4.5 curve
-R(S, t) = (1 + FACT·t/S)^DECAY (`memory.ts`), FACT = 19/81, DECAY = −0.5.
-It is applied to each problem a player has been shown as a memory of its
-own.
+skill. The game already models recall with FSRS-6 (`memory.ts`), and
+the same model is applied to each problem a player has been shown as a
+memory of its own.
 
 **The model of one problem.** A problem's first exposure sets its
-stability by FSRS-4.5's first-rating rule, the rating being the outcome
-of that posing: a problem the player solved gets the grade the game
-already gives it by time against par (Hard w₁ = 1.4003, Good w₂ = 3.7145,
-Easy w₃ = 13.8206 days); a problem whose solution was shown to them
-(worked example, correction) gets Again, w₀ = 0.4872, the rating FSRS
-gives an item whose answer was shown because it was not produced. Each
-later exposure updates it as any FSRS review (`sSuccess`, `sLapse`).
+stability by FSRS-6's first-rating rule (decision 2026-12-06 "The memory
+model is FSRS-6"), the rating being the outcome of that posing: a problem
+the player solved gets the grade the game already gives it by time
+against par (Hard w₁ = 1.2931, Good w₂ = 2.3065, Easy w₃ = 8.2956 days); a
+problem whose solution was shown to them (worked example, correction)
+gets Again, w₀ = 0.212. Each later exposure updates it as any FSRS review
+(`sSuccess`, `sLapse`). The curve is R(S, t) = (1 + FACT·t/S)^DECAY with
+DECAY = −0.1542 and FACT = 0.9^(1/DECAY) − 1 ≈ 0.9803.
 
-**The bound.** Note 42's verdict is certified for a vote a player without
-the skill passes with probability g ≤ CHANNEL_ERROR = 0.10, whatever
-that player does; recall of a problem shown before is one way, mixed per
-member with random play (P §7.18 rule 9, G14) and answers chosen without
-the skill (note 131), and the posing holds the mix to MAX_GUESS = 0.05
-([note 136](136-skill-free-pass-of-a-group.md)). A problem alone meets it
-by recall when R(S_p, t) ≤ 0.05, that is, when it was last seen at least
+**The bound.** The locked criterion (P, "A skill's problems", plain
+wording approved 12-07): "when a problem comes back, the player is
+unlikely to remember its answer". Unlikely is less likely than not, so a
+problem may come back once the model's recall of it is below one half
+(`REMEMBER_BOUND` = 1/2), that is, when it was last seen at least
 
-  t* = (MAX_GUESS^(1/DECAY) − 1)·S_p/FACT = 1701·S_p days
+  t* = (2^(−1/DECAY) − 1)·S_p/FACT ≈ 89.4·S_p days
 
-ago: 829 days for a problem shown (Again), 2,382 for one solved Hard,
-6,318 Good, 23,509 Easy. (At a month, the model's recall is 0.25, 0.41,
-0.59 and 0.81: higher than "highly unlikely", because FSRS-4.5's weights
-were fitted to items people study on purpose; it is the model the game
-plans with, so it is the one applied.)
+ago: 19 days for a problem shown (Again), 117 for one solved Hard, 208
+Good, 750 Easy. (The earlier criterion, "while the player could still
+remember it", was read as recall below the guess bound 0.05, which on
+FSRS-6's flat tail needs 2.3 × 10⁹ days.)
 
 **Rotation.** Among a pool's problems the game poses the one with the
 lowest recall now, an unseen problem first (recall 0). With equal
@@ -110,23 +108,34 @@ in rotation, a problem's next posing comes at least N posings after its
 last, so the pool needs N problems where N is the most posings any
 never-failing schedule makes within t* of a problem's first exposure.
 Two things are each at their worst independently. A problem's t* is
-largest when it was solved Easy: 23,509 days. The posings are densest on
-the all-Hard path of §2, with the lesson's 7 on day 0: a player can solve
-one lesson problem fast and later reviews slowly, so the two combine.
-That schedule makes
+largest when it was solved Easy: 750 days. The posings are densest on
+the all-Hard path (a new skill's lesson leaves w₀ = 0.212 days, every
+review a Hard success at the target recall, no sooner than the next day,
+since reviews are planned by the day), with the lesson's 7 on day 0: a
+player can solve one lesson problem fast and later reviews slowly, so the
+two combine. That schedule makes
 
 | t* of the problem | posings within it |
 |---|---|
-| 829 days (shown) | 20 |
-| 2,382 days (solved Hard) | 23 |
-| 6,318 days (solved Good) | 26 |
-| 23,509 days (solved Easy) | 32 |
+| 19 days (shown) | 11 |
+| 117 days (solved Hard) | 13 |
+| 208 days (solved Good) | 14 |
+| 750 days (solved Easy) | 16 |
 
-so N = 32 (`posings_within_recall`; POOL_PROBLEMS = 32). A later window
-holds fewer posings, since the intervals only grow. The count first
-written here, 23, paired each path with its own grade's t* and missed
-the mixed case; 30 was §2's count and fell short of it. Nothing is generated during play: every problem posed is a
-stored problem that went through the gates.
+so N = 16 (`posings_within_recall`; POOL_PROBLEMS = 16). The stability cap
+changes nothing here: every stability on the path stays far below it. A
+later window holds fewer posings, since the intervals only grow. Nothing
+is generated during play: every problem posed is a stored problem that
+went through the gates.
+
+**Problems with extra prerequisites.** A problem may need prerequisites
+beyond its skill's own, and is posed only once they are met (the project
+lead, 12-07 00:16). A player need never learn those, so for that player
+only the problems needing nothing beyond the skill's own prerequisites are
+ever posed. The N above is therefore a floor on those problems alone;
+problems with extra prerequisites add variety but do not count toward it.
+The problem tools do not yet accept extra prerequisites; when they do,
+their "short of POOL_PROBLEMS" count must be over the others only.
 
 **Players who fail (partly open).** A failed review leaves the unit's
 stability low, so the next review comes within days; a failed lesson
@@ -135,7 +144,7 @@ neither: a failed review is a lapse (`sLapse`) and the planner reviews
 again; a failed lesson is retried or its prerequisites researched, by the
 planner's objective (note 42 Q3, decision 2026-12-01 "Prerequisite
 remediation is decided by the planner's objective"). No stored pool keeps
-such a player under the bound, since t* is years.
+such a player under the bound, since t* runs from 19 days to two years.
 
 The existing remedy for a scored problem that is passed without the skill
 too often is P §7.18 rule 9's: pose n problems together, a pass needing
@@ -160,10 +169,13 @@ Pool size had nothing to do with it. `Card.tsx` records each member as
 met by its own seed. Nothing new is drawn: every member is a stored, gated problem
 (`group.test.ts` compiles six stored problems of every one of the 264
 families and replays them to a pass). A group can hold at most the
-pool's POOL_PROBLEMS problems, whose recalls' product meets the bound while their
-mean recall is at most 0.905; the worst path above (a lesson retried
-the next day, problems solved Good) has 0.89, and an answer sheet's share
-adds to it (note 136).
+pool's POOL_PROBLEMS = 16 problems, whose recalls' product is sure to meet
+the bound only while their mean recall is at most 0.05^(1/16) ≈ 0.829.
+A problem solved Good the day before has recall 0.947 on FSRS-6 (Hard
+0.917), so a player who has met the whole pool within the last few days,
+which only failing can bring about, cannot be held to the bound by
+grouping alone; an answer sheet's share adds to it (note 136). That case
+is the open part above.
 
 **A group does not compound the error of a player who holds the skill.**
 Note 42's certificate is stated for its shared-availability channel: on

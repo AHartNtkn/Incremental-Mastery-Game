@@ -45,6 +45,9 @@ export const END_HARVEST = 1000000000;
 /** sourced: the project lead 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const RAMP_SKILLS = 6;
 
+/** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/P.md. */
+export const REMEMBER_BOUND = 0.5;
+
 /** provisional: PROVISIONAL (game/README.md choice 15). Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1), declared by Claude when note 42 was applied; no goal of the project lead's fixes it. To be derived from the scheduler's objective (design.md Part D item 7). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
 export const LESSON_COST_RATIO = [9, 1];
 
@@ -138,8 +141,8 @@ export const MAX_SCORED = 3;
 /** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED, MAX_GUESS). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above MAX_GUESS recall. From W, DIFF, S_MAX, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, MAX_GUESS. */
-export const POOL_PROBLEMS = 634566;
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall. From W, DIFF, S_MAX, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND. */
+export const POOL_PROBLEMS = 16;
 
 export const TUNING = {
   /** sourced: Ripening window, about a day: the project lead accepted one town-wide window of about a day ('I'll accept your recommendation', 11-24 17:39; design.md A3). Source: docs/design.md. */

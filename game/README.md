@@ -317,4 +317,4 @@ These fill gaps no decision covers yet. None is settled design.
     declared when note 42 was applied) and the guess bound `MAX_GUESS` =
     0.05 (P §7.18 rule 9, "provisionally"). Everything computed from them
     is marked provisional with them: p* = 0.9, the most scored items, the
-    count of wrong answers before a lesson waits, and `POOL_PROBLEMS`.
+    count of wrong answers before a lesson waits.

@@ -195,7 +195,7 @@ export function contextCounts<S>(sp: MoveSpec<S>, s: S, m: Move): { m: number; a
 }
 
 /** Provisional bound on an item's guess rate (P §7.18 rule 9; no source fixes the number yet). Declared
- * once in game/constants.inputs.json, where POOL_PROBLEMS is computed from it too. */
+ * once in game/constants.inputs.json. */
 export { MAX_GUESS };
 
 /** G14: a bound on the chance that uniform random responses reach a passing end state (see the header). */

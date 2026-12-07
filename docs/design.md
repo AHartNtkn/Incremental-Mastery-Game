@@ -339,10 +339,12 @@ available, they should dominate the other options" (11-26 18:58).
   may be larger than the set for the skill itself), and the skill
   exercises what the skill ads to that set, nothing more" (12-07 00:16).
   It is an option for whoever writes the problems, not a requirement; no problem examined to find skills is ever posed, and no posed
-  problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 32: the
+  problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 16: the
   posings of the densest never-failing schedule within the time a problem
-  solved Easy stays above the bound, which keeps every first repeat under
-  the bound for any player who never fails a review
+  solved Easy stays at recall one half or above, which keeps every first
+  repeat for a player who never fails a review at a point where the player
+  is unlikely to remember its answer. Problems with extra prerequisites
+  do not count toward the 16, since a player may never meet them
   ([note 129](theory/129-problems-a-skill-poses.md) §3).
 
 ### A6. Mastery, grading and scheduling
@@ -882,8 +884,7 @@ computed from it)
   wrong answers below. Part D item 7.
 - The guess bound `MAX_GUESS` = 0.05 (P §7.18 rule 9 says "provisionally";
   no source fixes it). From it come gate G14, G4's copy and group tests,
-  each posing's group size (note 136), `POOL_PROBLEMS` (note 129 §3; below)
-  and the puzzles' M3 threshold. Part D item 7.
+  each posing's group size (note 136) and the puzzles' M3 threshold. Part D item 7.
 - The scheduler's objective (note 46: gain first, then bias, every skill
   worth 1). Agreed by the project lead 12-06 23:21 ([`constraints.md`](constraints.md)
   K3); no longer a gap.
@@ -903,16 +904,7 @@ computed from it)
   The cap is not what mastery means (the project lead 12-06 23:30) and no
   longer sets prices. The planner's proofs need some finite cap (note 09;
   note 49's continuation trains every unit to it), but leave its value
-  free. On FSRS-6 it changes `POOL_PROBLEMS` enormously (below), so it is
-  set, with the guess bound, by Part D item 7.
-- `POOL_PROBLEMS` is 634,566 on FSRS-6. The criterion "no problem comes
-  back while the player could still remember it" at the provisional guess
-  bound 0.05 needs a window of 2.3 × 10⁹ days on FSRS-6's flat curve (a
-  problem solved Easy stays above 5% recall that long), and the cap decides
-  how many reviews fit in it (2,353 at a cap of 10⁶ days, 88 with none).
-  The number is meaningless until Part D item 7 derives the guess bound,
-  and the problem-writing tools' "short of POOL_PROBLEMS" reports should
-  be ignored until then.
+  free. It does not affect `POOL_PROBLEMS` (note 129 §3).
 - The reference path (`game/reference-path`, note 90) did not finish in
   15 minutes on FSRS-6 (it was stopped), so its stored output and the coin
   schedule computed from it are still FSRS-4.5's. A new skill now comes
@@ -1049,22 +1041,23 @@ above, it says so)
 6. **What the pools hold.** Pools are stored, chosen and gated, and
    repeats are priced by each problem's recall (A5). The count is derived
    from the game's own forgetting model applied to each problem, the
-   locked criterion that no problem comes back while the player could
-   still remember it, not from "10 or so", which was a suggestion. A
-   problem solved Easy stays above recall MAX_GUESS = 0.05 for 23,509 days;
-   the densest schedule of a player who never fails (the longest lesson's
-   7 problems, then every review rated Hard at the target recall) poses 32
-   problems in that time, so POOL_PROBLEMS = 32
+   locked criterion that when a problem comes back the player is unlikely
+   (less likely than not, `REMEMBER_BOUND` = 1/2) to remember its answer,
+   not from "10 or so", which was a suggestion. On FSRS-6 a problem
+   solved Easy stays at recall one half or above for 750 days; the
+   densest schedule of a player who never fails (the longest lesson's 7
+   problems, then every review rated Hard at the target recall) poses 16
+   problems in that time, so POOL_PROBLEMS = 16
    ([note 129](theory/129-problems-a-skill-poses.md) §3, built;
    `game/tools/constants.py` `posings_within_recall`). Open: later
    repeats, reviews the planner times early or poses as several items,
    and players who fail, who are covered by grouping scored repeats (A5).
    A pool with fewer
    problems is reported short until problems are written for it (A7).
-   The 32 inherits item 7's open bound: MAX_GUESS is provisional.
+   Problems with extra prerequisites do not count toward it.
 7. **The pass rule's tolerance and the guess bound.** One undetermined
-   quantity sits under the lesson pass rule, every guess and copy gate,
-   each posing's group size and the pool size: how likely a player without
+   quantity sits under the lesson pass rule, every guess and copy gate and
+   each posing's group size: how likely a player without
    the skill may be to pass. Today it is two unrelated numbers, the
    declared cost ratio 9 : 1 (p* = 0.9) and MAX_GUESS = 0.05. The problem:
    on the game's memory model and note 46's objective, a released unit that
@@ -1073,8 +1066,7 @@ above, it says so)
    costs ΔV_F (one more lesson's minutes at the day's marginal value).
    Derive p* = ΔV_P / (ΔV_P + ΔV_F), then the largest per-item pass rate
    g of a player without the skill for which note 42's certificate still
-   holds at p*. That g replaces MAX_GUESS everywhere, including the recall
-   below which a repeated problem stops counting as remembered (item 6).
+   holds at p*. That g replaces MAX_GUESS everywhere.
    He agreed this is to be derived (constraints.md K3, K4, 12-06 23:21).
 8. **What "time until the next review" means for the harvest.** A3's rate
    is g(I) with I each building's time until its next review; the code
