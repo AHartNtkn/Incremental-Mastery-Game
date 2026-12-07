@@ -124,5 +124,5 @@ fourteenth review objected to stays: a skill whose every use in the subject come
 comes after what that family always does first (dividing by ten after the fraction steps of the one
 family that divides by ten). Over the subject as covered, that is what "always" says.
 
-`procedure/dag.py` builds it (`involves`; the anchor's extra units in `extra`, checked by C8) for a subject that declares its domain traced (`DOMAIN_TRACED` in its productions.py, from a screen like §4); a subject whose bank is a sample keeps only its gates' own edges, a subset of E, until its domain is traced (Book I, 112 of 6,508 in-scope parts). On
+`procedure/dag.py` builds it (`involves`; the anchor's extra units in `extra`, checked by C8) for a subject that declares its domain traced (`DOMAIN_TRACED` in its productions.py, from a screen like §4); a subject whose bank is a sample keeps only its gates' own edges, a subset of E, until its domain is traced (Book I: its domain screen's in-scope parts are not all traced, and dag.json says so). On
 grade 4: 238 edges, 9 deep, 80 skills with no prerequisite.

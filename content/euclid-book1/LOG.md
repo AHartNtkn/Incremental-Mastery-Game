@@ -36,8 +36,10 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    compared by `ax.coincide.arc`, Common Notions 4 and 5 applied by superposition as I.4's proof applies
    them.
 
-Open: the pick keys the screen bounds and no trace or argument has settled (note 134 C10 lists them
-and the part that would witness each), and six solvers that fail near their boxes' edges
+Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage
+writes into dag.json (`open_keys`, with `complete` false while any remain): five picks note 134 C10
+discusses, and five where-steps (I.7, I.18, I.24, I.25, I.43) whose every traced use has only the one
+binding where it is made, so no trace yet shows the choice (note 147 §4); and six solvers that fail near their boxes' edges
 (`tools/sweep.py`, n = 20): equilateral_parallelogram_greatest, parallelogram_inner_triangle_less,
 parallelogram_rectangle_base_altitude, rhombus_greatest_given_diagonals,
 squares_sum_constant_circle and two_triangles_half_parallelogram. In each, a point the method must

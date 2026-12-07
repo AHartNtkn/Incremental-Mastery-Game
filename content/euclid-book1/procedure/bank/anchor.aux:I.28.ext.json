@@ -10,31 +10,17 @@
   "h1": [
    "=",
    [
-    "a:BAD"
+    "a:ABC"
    ],
    [
-    "a:CBE"
+    "a:DCF"
    ]
   ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.789613983,
-    0.297210106
-   ]
-  },
   "C": {
    "pt": "C",
    "at": [
     0.702789894,
     0.789613983
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.297210106,
-    0.210386017
    ]
   },
   "D": {
@@ -44,25 +30,39 @@
     0.702789894
    ]
   },
-  "E": {
-   "pt": "E",
+  "B": {
+   "pt": "B",
    "at": [
-    1.28201786,
-    0.384034195
+    0.789613983,
+    0.297210106
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.297210106,
+    0.210386017
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.615965805,
+    1.28201786
    ],
    "on": [
     {
      "ray": [
-      "A",
-      "B"
+      "B",
+      "C"
      ]
     }
    ]
   },
   "h2": [
    "par",
-   "AB",
-   "CD"
+   "AD",
+   "BC"
   ],
   "d1": {
    "seg": "AB"
@@ -80,14 +80,33 @@
    "seg": "AE"
   },
   "d6": {
-   "seg": "BC"
+   "seg": "BF"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    1.28201786,
+    0.384034195
+   ],
+   "on": [
+    {
+     "ray": [
+      "A",
+      "B"
+     ]
+    }
+   ]
   },
   "l1": [
    "line",
    "ABE"
   ],
+  "l2": [
+   "line",
+   "BCF"
+  ],
   "d7": {
-   "seg": "BE"
+   "seg": "CF"
   }
  },
  "traces": [
@@ -99,31 +118,31 @@
      "rule": "I.28.ext",
      "inputs": [
       "given:h1",
-      "given:B",
       "given:C",
-      "given:A",
       "given:D",
       "given:B",
       "given:A",
-      "given:E"
+      "given:C",
+      "given:B",
+      "given:F"
      ],
      "result": [
       "par",
-      "AD",
-      "BC"
+      "AB",
+      "CD"
      ],
-     "reason": "AB produced makes the exterior angle EBC equal to the interior opposite angle BAD: BC is parallel to AD, so that: both pairs of opposite sides are parallel",
+     "reason": "BC produced makes the exterior angle FCD equal to the interior opposite angle CBA: CD is parallel to BA, so that: both pairs of opposite sides are parallel",
      "aux": {
       "for": "goal",
-      "at": "s19"
+      "at": "s2"
      }
     },
     {
      "id": "s2",
      "rule": "g.state",
      "inputs": [
-      "given:h2",
-      "step:s1"
+      "step:s1",
+      "given:h2"
      ],
      "result": [
       [

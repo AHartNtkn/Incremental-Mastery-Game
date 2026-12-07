@@ -40,6 +40,15 @@
   "h2": [
    "=",
    [
+    "s:AC"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
     "a:BAC"
    ],
    [
@@ -60,7 +69,7 @@
     0.209679168
    ]
   },
-  "h3": [
+  "h4": [
    "=",
    [
     "a:ACB"
@@ -83,7 +92,7 @@
     0.872148642
    ]
   },
-  "h4": [
+  "h5": [
    "=",
    [
     "a:DAK"
@@ -106,7 +115,7 @@
     0.359178358
    ]
   },
-  "h5": [
+  "h6": [
    "=",
    [
     "a:DAK"
@@ -115,7 +124,7 @@
     "a:EBF"
    ]
   ],
-  "h6": [
+  "h7": [
    "=",
    [
     "a:ACG"
@@ -124,7 +133,7 @@
     "a:CAD"
    ]
   ],
-  "h7": [
+  "h8": [
    "=",
    [
     "a:BAK"
@@ -133,7 +142,7 @@
     "a:CAD"
    ]
   ],
-  "h8": [
+  "h9": [
    "=",
    [
     "a:ABF"
@@ -142,7 +151,7 @@
     "a:BAK"
    ]
   ],
-  "h9": [
+  "h10": [
    "=",
    [
     "a:ABF"
@@ -151,7 +160,7 @@
     "a:CBE"
    ]
   ],
-  "h10": [
+  "h11": [
    "=",
    [
     "a:BCH"
@@ -249,14 +258,14 @@
      "reason": "BA equals BC, so the angles BAC and BCA at the base are equal, so that: so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal",
      "aux": {
       "for": "goal",
-      "at": "s17"
+      "at": "s5"
      }
     },
     {
      "id": "s2",
      "rule": "ax.trans",
      "inputs": [
-      "given:h2",
+      "given:h3",
       "step:s1"
      ],
      "result": [
@@ -275,7 +284,7 @@
      "rule": "ax.trans",
      "inputs": [
       "step:s2",
-      "given:h3"
+      "given:h4"
      ],
      "result": [
       "=",
@@ -292,7 +301,7 @@
      "id": "s4",
      "rule": "ax.trans",
      "inputs": [
-      "given:h4",
+      "given:h5",
       "step:s3"
      ],
      "result": [
@@ -310,13 +319,13 @@
      "id": "s5",
      "rule": "g.state",
      "inputs": [
-      "given:h5",
-      "step:s4",
       "given:h6",
+      "step:s4",
       "given:h7",
       "given:h8",
       "given:h9",
-      "given:h10"
+      "given:h10",
+      "given:h11"
      ],
      "result": [
       [

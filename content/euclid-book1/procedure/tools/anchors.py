@@ -133,12 +133,28 @@ def _findings(q):
     return c.errors
 
 
-def build(bank, atom, t, o, qid):
+def build(bank, atom, t, o, qid, extra=()):
     """A written anchor's problem and family: the step of occurrence `o` (as
     `occurrences` yields it) of problem `qid` of `bank`, posed alone on its
-    own figure (module doc). tools/instances.py builds an anchor's other
-    stored problems by it too."""
+    own figure (module doc). `extra`: statements the source held at the step,
+    given beside its premises so that a rival card has a binding (a pick's
+    gate, `_gate`). tools/instances.py builds an anchor's other stored
+    problems by it too."""
     st, vals, fig, drawn = o
+    inner = None
+    if t.startswith("aux:") and (st.get("aux") or {}).get("for") == "suppose":
+        # a choice made for the supposition it refutes is posed with the supposition, taken whole with its
+        # scope (note 147 §4): the supposition's premises are given, and only the choice keeps its field
+        trace = next(tr["steps"] for tr in bank[qid]["traces"] if _holds(tr["steps"], st))
+        _, scope = _container(trace, st)
+        if len(scope) != 1:
+            raise ValueError("a choice inside a supposition within a supposition")
+        S = next(x for x in trace if x["id"] == scope[0])
+        k0 = trace.index(S)
+        vals = _values(S, bank[qid]["givens"], {x["id"]: x for x in trace[:k0]})
+        drawn = [v for v in bank[qid]["givens"].values() if _is_drawn(v)] + \
+            [x["result"] for x in trace[:k0] if _is_drawn(x.get("result"))]
+        inner, st, fig = st, S, None
     made = {}
 
     def made_points(sts):
@@ -164,15 +180,40 @@ def build(bank, atom, t, o, qid):
             name = f"h{nf}"
         givens[name] = v
         refs.append(f"given:{name}")
-    for v in vals:
-        for k in sorted(points_in(v)):
+    for v in extra:
+        nf += 1
+        givens[f"h{nf}"] = v
+    for v in list(vals) + list(extra):
+        # a statement given beside the premises brings the points it speaks of
+        spoken = set(re.findall(r"[A-Z]", json.dumps(v))) if isinstance(v, list) and any(v is e for e in extra) else set()
+        for k in sorted(points_in(v) | spoken):
             if k not in givens and k in where:
                 givens[k] = where[k]
     # an auxiliary construction is posed with what it is for (note 147 §4); the figure is the one the step it
     # is for was taken in
     tail = []
-    if t.startswith("aux:"):
+    if t.startswith("aux:") and inner is None:
         tail, drawn = _slice(bank, qid, st, givens, where, holds, drawn)
+    # a point the step's own reason speaks of is on the figure (§7.16 rule 1)
+    said = " ".join((x.get("reason") or "").split(", so that: ")[0] for x in [st] + tail)
+    makes = {p_["pt"] for x in [st] + tail for p_ in P.result_points(x.get("result"))}
+
+    def made_in(sts):
+        for x in sts:
+            makes.update(p_["pt"] for p_ in P.result_points(x.get("result")))
+            made_in(x.get("expansion") or [])
+    made_in([st] + tail)
+    # (a magnitude a given statement names is on the problem already, and an anchor of statements alone has
+    # no figure to put a point on)
+    stated = set(re.findall(r"[A-Z]", json.dumps([v for v in givens.values() if isinstance(v, list)])))
+    figure = any(P.is_point(v) for v in givens.values())
+    for w in re.findall(r"\b[A-Z]+\b", said) if figure else []:
+        if set(w) <= set(where) | set(givens) and not set(w) <= stated:
+            for k in w:
+                at = tuple(where[k]["at"])
+                if k not in givens and k not in makes and not any(
+                        P.same_place(at, tuple(v["at"])) for v in givens.values() if P.is_point(v)):
+                    givens[k] = where[k]
     # the straight lines and circles drawn on those points when the step
     # was made, so that what the step speaks of is on the figure (§7.16
     # rule 1)
@@ -271,13 +312,18 @@ def build(bank, atom, t, o, qid):
     step = {"id": "s1", "rule": st["rule"], "inputs": refs, **{k: st[k] for k in ("result", "reason") if k in st}}
     for k in ("kind", "options", "feature", "pick", "free", "aux"):
         if k in st:
-            step[k] = st[k]
+            step[k] = copy.deepcopy(st[k])
     if st.get("kind") == "suppose":
         # a supposition is posed whole: what it supposes, its figure and its argument (note 51)
         for k in ("supposed", "figure"):
             if k in st:
                 step[k] = copy.deepcopy(st[k])
         step["expansion"] = _bring_in(st["expansion"], bank[qid]["givens"], givens)
+        if inner is not None:
+            # only the choice keeps its field (its id is its source id: the scope is copied whole)
+            aux = copy.deepcopy(inner["aux"])
+            _plain(step["expansion"])
+            next(z for z in step["expansion"] if z["id"] == inner["id"])["aux"] = aux
     if not t.startswith("pick:"):
         step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
     elif isinstance(step.get("pick"), dict):
@@ -332,9 +378,11 @@ def build(bank, atom, t, o, qid):
     problem = {"id": aid, "family": aid, "item": None, "anchor_of": st["rule"], "written_anchor": atom,
                     "taken_from": qid, "params": {}, "givens": givens,
                     "traces": [{"method": "one_step", "steps": steps}]}
-    fam = {"id": aid, "kind": "anchor", "rule": st["rule"], "givens": sorted(givens),
-           "about": (f"{st['rule']} made for {st['aux']['for']}, with the steps between, on given premises (note 147 §4)"
-                     if t.startswith("aux:") else
+    _own_text(steps, givens)
+    fam = {"id": aid, "kind": "anchor", "rule": (inner or st)["rule"], "givens": sorted(givens),
+           **({"rival_givens": [k for k, v in givens.items() if any(v is e for e in extra)]} if extra else {}),
+           "about": (f"{(inner or st)['rule']} with what it is made for, and the steps between, on given premises "
+                     f"(note 147 §4)" if t.startswith("aux:") else
                      f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)"),
            # the player's goal is the step's result as the trace stores it, phrased by the kit's goal()
            # (note 15 §7.18 rule 1); a decision's result is its answer, so its goal is what it decides
@@ -344,6 +392,157 @@ def build(bank, atom, t, o, qid):
            "params": {}, "constraints": [], "fixed": {},
            "checker": "aux" if t.startswith("aux:") else "suppose" if t == "suppose" else "anchor"}
     return problem, fam
+
+
+def _holds(sts, st):
+    return any(x is st or _holds(x.get("expansion") or [], st) for x in sts)
+
+
+def _own_text(steps, givens):
+    """An anchor's reasons say only what its own steps do: the purpose a source step's reason carried (the
+    step of the source it was made for) is cut, and `_gate` writes the anchor's own; a note on a free choice
+    stays only where every point it names is on the anchor's figure (P §7.16 rules 1, 2)."""
+    names = {k for k, v in givens.items() if P.is_point(v)}
+    for z in steps:
+        for r in P.result_points(z.get("result")):
+            names.add(r["pt"])
+
+    def walk(sts):
+        for z in sts:
+            yield z
+            yield from walk(z.get("expansion") or [])
+    every = list(walk(steps))
+    for z in every:
+        names |= set((z.get("figure") or {}).keys()) if isinstance(z.get("figure"), dict) else set()
+    for z in every:
+        if isinstance(z.get("reason"), str):
+            z["reason"] = z["reason"].split(", so that: ")[0]
+        if "free" in z and not all(set(w) <= names for w in re.findall(r"\b[A-Z]+\b", z["free"])):
+            z.pop("free")
+
+
+def _walk_all(sts):
+    for z in sts:
+        yield z
+        yield from _walk_all(z.get("expansion") or [])
+
+
+def _path(sts, target, pre=()):
+    for z in sts:
+        if z is target:
+            return pre + (z["id"],)
+        got = _path(z.get("expansion") or [], target, pre + (z["id"],))
+        if got:
+            return got
+    return None
+
+
+def _at_path(sts, path):
+    z = next(x for x in sts if x["id"] == path[0])
+    return z if len(path) == 1 else _at_path(z.get("expansion") or [], path[1:])
+
+
+def _source_facts(bank, qid, st):
+    """The statements true on the source's figure when step st is made: its givens' and those its top-level
+    steps concluded before st, or before the supposition st lies in (a supposition's statements are not true
+    on the figure). Where points lie is the figure, not a statement, and is left out."""
+    import menus
+    trace = next(tr["steps"] for tr in bank[qid]["traces"] if _holds(tr["steps"], st))
+    top = next(x for x in trace if x is st or _holds(x.get("expansion") or [], st))
+    out = []
+    for v in bank[qid]["givens"].values():
+        out += [f for f in P.facts_of(v) or [] if f[0] not in P.POSITIONAL_FACTS]
+    for x in trace[:trace.index(top)]:
+        if x.get("kind") != "suppose":
+            out += [f for f in P.facts_of(x.get("result")) or [] if f[0] not in P.POSITIONAL_FACTS]
+    seen, res = set(), []
+    for f in out:
+        if json.dumps(f) not in seen:
+            seen.add(json.dumps(f))
+            res.append(f)
+    return res
+
+
+def _pick_menu(q, t):
+    """The anchored pick's menu computed on the anchor itself: the card and each of the library's rivals for
+    the key (definitions_hook.rivals) that has a binding there concluding a statement of the needed kind.
+    None when no rival has one."""
+    import menus
+    import definitions_hook
+    steps = q["traces"][0]["steps"]
+    target = next(z for z in _walk_all(steps) if "pick" in z)
+    goal = t[len("pick:"):].rsplit(":", 1)[0]
+    kinds = P.kinds_of(target["result"]) if goal == "any" else frozenset(goal.split("+"))
+    # what is accessible on the anchor is a part of what was at the source step, and a binding only needs
+    # more as it reads more, so only a rival on the source's menu can bind here
+    src_menu = set((target.get("pick") or {}).get("menu") or [])
+    cards = [c for c in definitions_hook.rivals(t) if c in src_menu]
+    found, unsettled = menus.bindings_at(steps, q["givens"], target, cards, frozenset(kinds))
+    if not found:
+        return None, target
+    pk = {"goal": goal, "menu": sorted({target["rule"]} | set(found))}
+    if unsettled:
+        pk["complete"] = False
+    return pk, target
+
+
+def _tiers(q, bank, qid, st):
+    """The statements to give beside an anchor's premises, tried in turn: none; those the source held at the
+    step on points the anchor already has; all the source held there (`_source_facts`)."""
+    src = _source_facts(bank, qid, st)
+    given = [json.dumps(v) for v in q["givens"].values()]
+    have = {k for k, v in q["givens"].items() if P.is_point(v)}
+    fresh = [f for f in src if json.dumps(f) not in given and json.dumps([f]) not in given]
+    near = [f for f in fresh if set(re.findall(r"[A-Z]", json.dumps(f))) <= have]
+    return [()] + ([tuple(near)] if near else []) + ([tuple(fresh)] if len(fresh) > len(near) else [])
+
+
+def _aux_made(q, t):
+    """None when the anchor's where-step chooses on the anchor itself, else why not: its purpose recomputed
+    there (tools/purposes.py) still makes it a choice, and it has a binding there other than the solution's
+    (a search that cannot settle this does not refuse). Writes the recomputed purpose and reason."""
+    import purposes
+    steps = q["traces"][0]["steps"]
+    target = next(z for z in _walk_all(steps) if construct.aux_key(z) == t)
+    path = _path(steps, target)
+    c = copy.deepcopy(q)
+    purposes.annotate(c)
+    mine = _at_path(c["traces"][0]["steps"], path)
+    if construct.aux_key(mine) != t:
+        return "the step makes no choice on the anchor"
+    target["aux"], target["reason"] = mine["aux"], mine["reason"]
+    if purposes._forced(steps, q["givens"], target):
+        return "the step has one possible binding on the anchor"
+    return None
+
+
+def _gate(built, t, bank, atom, o, qid):
+    """A written anchor certifies its unit only where the choice is made on the anchor itself (P §7.15 items 7,
+    13; note 147 §4): a pick's menu, recomputed on the anchor, holds a rival, and a where-to-apply step, its
+    purpose recomputed on the anchor, still chooses, with a binding there other than the one the solution
+    takes. Where the premises alone leave no rival or no other binding, the anchor is posed with the
+    statements the source held at the step (`_tiers`), the wrong bindings among them. Raises ValueError
+    otherwise, so that another occurrence is taken."""
+    if not (t.startswith("pick:") or t.startswith("aux:")):
+        return built
+    q, fam = built
+    why = None
+    for extra in _tiers(q, bank, qid, o[0]):
+        if extra:
+            q, fam = build(bank, atom, t, o, qid, extra)
+            if _findings(q):
+                continue
+        if t.startswith("pick:"):
+            pk, target = _pick_menu(q, t)
+            if pk is not None:
+                target["pick"] = pk
+                return q, fam
+            why = "no rival card has a binding on the anchor"
+        else:
+            why = _aux_made(q, t)
+            if why is None:
+                return q, fam
+    raise ValueError(f"{t}: {why}")
 
 
 def _values(x, givens, byid):
@@ -516,7 +715,15 @@ def main():
     rws = construct.rows([bank[k] for k in sorted(bank)], P)
     spl = construct.split(rws, P)
 
+    cache = {}
+
     def write(atom, row, t):
+        # the problem written for an atom is a function of the atom alone (below), so each is built once
+        if (atom, t) not in cache:
+            cache[(atom, t)] = _write(atom, row, t)
+        return cache[(atom, t)]
+
+    def _write(atom, row, t):
         if t == "suppose":
             # supposing the contrary is posed with the argument it opens: each supposition made at the top of
             # a stored solution, its premises given (note 51); the one holding the fewest other skills is taken
@@ -538,9 +745,9 @@ def main():
         built, first, best, always = None, None, None, None  # always: a choice posed from several uses
         for k, o in cands:
             try:
-                built = build(bank, atom, t, o, k)
+                built = _gate(build(bank, atom, t, o, k), t, bank, atom, o, k)
             except ValueError:
-                continue        # an occurrence that cannot be posed alone (a construction inside a scope)
+                continue        # an occurrence that cannot be posed alone, or whose choice its anchor does not make
             first = first or built
             if not _findings(built[0]):
                 if not (t.startswith("aux:") or t == "suppose"):

@@ -18,10 +18,13 @@ The unit is `aux:<construction>` (construct.aux_key): one rule, whose argument i
 makes every such choice (note 151 §4), so the purpose goes into the reason and the anchor, not the key. A base gesture that reaches no such step
 gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field. A
 proposition-level step that reaches no later one is for the goal of its scope (the trace's last step, or
-the supposition it refutes), unless the goal is its result or restates that result alone (note 147 §4).
+the supposition it refutes), unless the goal is its result or restates that result alone: every later step
+that reads it reads nothing else but where points lie, neither a concluded statement nor a hypothesis
+(note 147 §4).
 A join that draws a straight line the taught construction making one of its ends
 states (the perpendicular it drops, the parallel it draws, a side of the square it describes) carries
-that construction out and is no choice either.
+that construction out and is no choice either; nor is a step that has, where it is made, no binding but
+the one taken (`_forced`).
 Nothing here is typed by hand: rerun the trace stage.
 """
 import pathlib
@@ -111,8 +114,8 @@ def purpose(nodes, n, givens=None):
     if base or first is not None:
         return first
     # a proposition-level step no later one reaches: its instance is fixed only where its result is the
-    # goal, or the goal restates that result alone (each later step reaching it reads nothing else that
-    # a step concluded). Otherwise the goal names the end of a chain whose middle the step chooses (the
+    # goal, or the goal restates that result alone (each later step reaching it reads nothing else but where
+    # points lie: no concluded statement and no hypothesis). Otherwise the goal names the end of a chain whose middle the step chooses (the
     # magnitude a transitivity passes through, the instance that contradicts a supposition), and the step
     # is for the goal of its scope: the supposition it refutes, or the trace's last step
     if len(ck) > 1:
@@ -124,10 +127,22 @@ def purpose(nodes, n, givens=None):
     chain = {ck}
     for key, t, keys, pts in nodes[n + 1:]:
         if len(key) == 1 and keys & chain:
-            if keys - chain:
+            if keys - chain or _reads_given_fact(t, givens or {}):
                 return "goal", last
             chain.add(key)
     return None
+
+
+def _reads_given_fact(t, givens):
+    """Whether step t reads a given statement other than where points lie: a hypothesis is combined with the
+    step's result as much as a concluded statement is, and the instance it needs is no more fixed by the goal."""
+    for i in t.get("inputs") or []:
+        r = str(i).partition("#")[0]
+        if r.startswith("given:"):
+            fs = P.facts_of(givens.get(r[6:]))
+            if fs and any(f[0] not in P.POSITIONAL_FACTS for f in fs):
+                return True
+    return False
 
 
 def _facts(r):
@@ -206,6 +221,29 @@ def _draws_its_figure(c, byid):  # byid: the results of the steps of c's own sco
     return False
 
 
+def _canon(r):
+    """A result as what it brings about, whatever binding named it: its statements, its points' places and the
+    objects it draws (a straight line by its two ends, either way)."""
+    import json
+    fs = sorted(json.dumps(P.norm(f)) for f in P.facts_of(r) or [])
+    pts = sorted(tuple(round(c, 9) for c in p["at"]) for p in P.result_points(r))
+    obj = None
+    if isinstance(r, dict) and not P.is_point(r):
+        obj = json.dumps({k: ("".join(sorted(v)) if k == "seg" else v) for k, v in r.items() if k in ("seg", "ray", "circle")},
+                         sort_keys=True)
+    return json.dumps([fs, pts, obj])
+
+
+def _forced(steps, givens, s):
+    """Whether step s has, where it is made, no binding but the one taken: then nothing is chosen there (a
+    choice needs another option; note 147 §4). A search that cannot settle it (a production the search
+    cannot run, or its budget spent) leaves the choice standing."""
+    import menus
+    ref = _canon(s.get("result"))
+    found, unsettled = menus.bindings_at(steps, givens, s, [s["rule"]], lambda r: _canon(r) != ref)
+    return not found and not unsettled
+
+
 def annotate(q):
     """Give every auxiliary construction of q's traces its `aux` field and its reason's purpose."""
     for tr in q["traces"]:
@@ -217,7 +255,7 @@ def annotate(q):
             got = purpose(nodes, n, q["givens"])
             s.pop("aux", None)
             byid = {k[-1]: v for k, v in bykey.items() if k[:-1] == key[:-1]}
-            if got is None or _draws_its_figure(s, byid):
+            if got is None or _draws_its_figure(s, byid) or _forced(tr["steps"], q["givens"], s):
                 continue
             rule, at = got
             # the step it is for, by its path of ids ("s6/s2": step s2 of the scope s6)

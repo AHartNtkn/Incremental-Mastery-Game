@@ -2069,6 +2069,7 @@ def line_fact(c, b, d):
 POSITIONAL_FACTS = {"line"}
 
 
+
 def _I13(v):
     """I.13: AB standing on CD at B (C, B, D in one straight line): the angles
     ABC, ABD together equal two right angles. A fifth input, the fact that C,
@@ -5190,7 +5191,11 @@ def _anchor_check(g, params, r, family=None, steps=None):
     st = taught[0]
     if not all(str(i).split("#")[0].startswith("given:") for i in st["inputs"]):
         return False
-    used = {str(i).split("#")[0][len("given:"):] for i in st["inputs"]}
+    # a pick's anchor may also give statements its source held at the step, on which a rival card binds
+    # (anchors._gate); they are the family's rival_givens
+    if family.get("rival_givens") and not st.get("pick"):
+        return False
+    used = {str(i).split("#")[0][len("given:"):] for i in st["inputs"]} | set(family.get("rival_givens") or [])
     # a stated straight line is where the figure's points lie, not a premise
     # (note 61 F2): it need not be an input
     facts = {k for k, v in g.items() if (is_fact(v) and v[0] not in POSITIONAL_FACTS)
@@ -5200,13 +5205,27 @@ def _anchor_check(g, params, r, family=None, steps=None):
     return facts <= used and after is not None and all(x.get("rule") in BASE for x in after)
 
 
+def _all_steps(sts):
+    for x in sts:
+        yield x
+        yield from _all_steps(x.get("expansion") or [])
+
+
 def _aux_check(g, params, r, family=None, steps=None):
     """Note 147 §4: an auxiliary construction's anchor poses the construction with what it is for. Its first
     step is the construction, carrying `aux`; its last non-base step applies the rule it is for (itself, or
-    within the supposition it takes whole), or ends the scope whose goal it is for, and states the family's goal; every given fact is an input of some step; no step but the first carries `aux`."""
+    within the supposition it takes whole), or ends the scope whose goal it is for, and states the family's goal; every given fact is an input of some step; no step but the first carries `aux`. A choice made for the
+    supposition it refutes is posed inside that supposition, taken whole as the first step."""
     if family is None or not steps:
         return False
     first = steps[0]
+    if first.get("kind") == "suppose":
+        # a choice made for the supposition it refutes is posed with the supposition taken whole: the choice
+        # is the one step of its scope that carries `aux`
+        inner = [x for x in first.get("expansion") or [] if isinstance(x.get("aux"), dict)]
+        if len(inner) != 1 or inner[0]["aux"].get("for") != "suppose":
+            return False
+        first = inner[0]
     if first.get("rule") != family["rule"] or not isinstance(first.get("aux"), dict):
         return False
     taught = [x for x in steps if x.get("rule") not in BASE]
@@ -5220,7 +5239,9 @@ def _aux_check(g, params, r, family=None, steps=None):
         return False
     if any(isinstance(x.get("aux"), dict) for x in steps[1:]):
         return False
-    used = {str(i).split("#")[0][len("given:"):] for x in steps for i in x.get("inputs") or [] if str(i).startswith("given:")}
+    # the source's statements given so that the choice has wrong bindings (anchors._gate) need not be read
+    used = {str(i).split("#")[0][len("given:"):] for x in _all_steps(steps) for i in x.get("inputs") or []
+            if str(i).startswith("given:")} | set(family.get("rival_givens") or [])
     facts = {k for k, v in g.items() if (is_fact(v) and v[0] not in POSITIONAL_FACTS)
              or (isinstance(v, list) and v and is_fact(v[0]))}
     return facts <= used

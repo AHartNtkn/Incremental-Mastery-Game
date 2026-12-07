@@ -742,8 +742,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         notes.append(f"methods not taught (another method of every problem that uses them needs fewer units; note 144): "
                      f"{', '.join(sorted(dropped))}")
     if dead:
-        # A family none of whose realizations can ship is left out, and the DAG ships without it, saying why
-        # (decision 2026-12-01 "Process has to earn its place": a playable DAG now beats none).
+        # A family none of whose realizations can ship refuses the build, saying why for each.
         raise DagError([f"family {F}: {tried[F][-1]}" for F in sorted(dead)])
     nodes, gen, pred, topo, closure, K, new = pieces
     # C2: a combination is a skill only when it needs something new (the project lead, 12-07 00:18; note 147).
@@ -825,6 +824,29 @@ def run(subject):
     dag = build(rec, json.loads((proc / "split.json").read_text()), P, name, eq, names)
     # dag.json is read by the problem side and the game (procedure/tasks.md §3): it names no sampled problem.
     # Which bank problems define each node is a skill-side record of its own.
+    # The bag is complete only when every key the subject's domain screen bounds is a unit of the split or
+    # shown absent (note 134 §3; the screen as the skill side may read it, procedure/tasks.md rows 1-2). The
+    # keys still open are written here, so completeness never rests on a reader of the note.
+    screen = proc / "domain" / "screen.json"
+    if screen.exists():
+        sc = json.loads(screen.read_text())
+        units = set(json.loads((proc / "split.json").read_text())["atoms"])
+        absent = {k for ks in (sc.get("absent") or {}).values() for k in ks}
+        open_ = {}
+        for part in sc.get("parts") or []:
+            for k in set(part.get("pick") or []) | set(part.get("aux") or []):
+                if k not in units and k not in absent:
+                    open_[k] = open_.get(k, 0) + 1
+        dag["complete"] = not open_
+        dag["open_keys"] = {k: {"parts": n} for k, n in sorted(open_.items())}
+        if open_:
+            dag.setdefault("notes", []).append(
+                f"not complete: {len(open_)} keys the domain screen bounds are neither units nor shown absent "
+                f"(open_keys, with the parts holding each; note 134 §3)")
+    if not getattr(P, "DOMAIN_TRACED", False):
+        dag.setdefault("notes", []).append(
+            "edges: the gates' own only, a subset of the edges, since the domain is not traced whole "
+            "(P §7.13 item 2; note 156 §4, §5)")
     defined = {n["id"]: n.pop("defined_by") for n in dag["nodes"]}
     (proc / "defined_by.json").write_text(json.dumps(defined, indent=1, sort_keys=True) + "\n")
     out = subject / "dag.json"

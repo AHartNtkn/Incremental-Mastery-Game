@@ -451,6 +451,71 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
     return n_inc
 
 
+def bindings_at(steps, givens, target, cards, goal):
+    """On a stored solution, which of `cards` have a binding at step `target` (the step dict itself) whose
+    result meets `goal`: a set of conclusion kinds, or a test of the result. The state is what is
+    accessible there, read as `menus_for_trace` reads it; a search that runs out of its budget or meets a
+    production it cannot run counts as no binding found, and is listed apart. Returns (found, unsettled)."""
+    flat = list(walk(steps, givens))
+    old = dict(P.READING)
+    try:
+        P.READING.update(scale=P.figure_scale(givens), log=None, known=None)
+        m = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+        lines = P.given_lines(givens)
+        acc = {}
+        for st, vals, scope in flat:
+            a = acc.get(scope)
+            if a is None:
+                a = acc[scope] = {"pt": {}, "obj": [], "fact": []}
+                src = givens.items() if scope == 0 else list(CTX[scope][0].items()) + [(None, v) for v in CTX[scope][1]]
+                for _, v in src:
+                    t = value_type(v)
+                    if t == "pt":
+                        a["pt"][v["pt"]] = {k: v[k] for k in ("pt", "at")}
+                    elif t == "obj":
+                        a["obj"].append(v)
+                    a["fact"].extend(f for f in P.facts_of(v) if f not in a["fact"])
+            if st is target:
+                P.READING.update(log=None, known=(dict(m), lines) if scope == 0 else None)
+                found, unsettled = [], []
+                for card in cards:
+                    if "ports" not in P.PRODUCTIONS[card]:
+                        unsettled.append(card)
+                        continue
+                    left, verdict = LIMIT, False
+                    try:
+                        for sig in signatures(card, len(a["pt"])):
+                            ok, ran = search(card, sig, a, goal, left)
+                            left -= ran
+                            if ok:
+                                verdict = True
+                                break
+                            if ok is None or left <= 0:
+                                verdict = None
+                                break
+                    except (Unsearchable, Faulted):
+                        verdict = None
+                    if verdict:
+                        found.append(card)
+                    elif verdict is None:
+                        unsettled.append(card)
+                return found, unsettled
+            r = st["result"]
+            if scope == 0 and st.get("kind") != "suppose":
+                for p_ in P.result_points(r):
+                    m[p_["pt"]] = tuple(p_["at"])
+                for L in P.step_lines(st["rule"], [x for x in (vals or []) if x is not None], r):
+                    P.add_line(lines, L)
+            for p_ in P.result_points(r):
+                a["pt"][p_["pt"]] = {k: p_[k] for k in ("pt", "at")}
+            if not P.result_points(r) and value_type(r) == "obj":
+                a["obj"].append(r)
+            a["fact"].extend(f for f in P.facts_of(r) if f not in a["fact"])
+        raise ValueError("the step is not on the solution")
+    finally:
+        P.READING.update(old)
+
+
 def palette_of(fam):
     mask = set(fam["palette"]["mask"])
     return {r for r, p in P.PRODUCTIONS.items() if r not in P.BASE and r not in mask

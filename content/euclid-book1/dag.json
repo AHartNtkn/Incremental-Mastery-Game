@@ -191,10 +191,6 @@
    "title": "I.17: what to use",
    "role": "where"
   },
-  "aux:I.18": {
-   "title": "I.18: what to use",
-   "role": "where"
-  },
   "aux:I.19": {
    "title": "I.19: what to use",
    "role": "where"
@@ -205,14 +201,6 @@
   },
   "aux:I.21": {
    "title": "I.21: what to use",
-   "role": "where"
-  },
-  "aux:I.24": {
-   "title": "I.24: what to use",
-   "role": "where"
-  },
-  "aux:I.25": {
-   "title": "I.25: what to use",
    "role": "where"
   },
   "aux:I.26.aas": {
@@ -299,10 +287,6 @@
    "title": "I.41: what to use",
    "role": "where"
   },
-  "aux:I.43": {
-   "title": "I.43: what to use",
-   "role": "where"
-  },
   "aux:I.47": {
    "title": "I.47: what to use",
    "role": "where"
@@ -321,10 +305,6 @@
   },
   "aux:I.6": {
    "title": "I.6: what to use",
-   "role": "where"
-  },
-  "aux:I.7": {
-   "title": "I.7: what to use",
    "role": "where"
   },
   "aux:I.8": {
@@ -2531,7 +2511,6 @@
    "composite": false,
    "prereqs": [],
    "components": [
-    "aux:lem.sq_of_equal",
     "ax.absurd",
     "lem.sq_of_equal",
     "suppose"
@@ -2817,7 +2796,8 @@
    ],
    "components": [
     "I.13",
-    "aux:I.13"
+    "aux:I.13",
+    "ax.subst"
    ],
    "status": "provisional",
    "families": [
@@ -2949,24 +2929,6 @@
    ]
   },
   {
-   "id": "aux:I.18",
-   "title": "I.18: what to use",
-   "newUnit": "aux:I.18",
-   "composite": false,
-   "prereqs": [
-    "I.18"
-   ],
-   "components": [
-    "I.18",
-    "aux:I.18",
-    "ax.absurd"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:I.18"
-   ]
-  },
-  {
    "id": "pick:any:I.18",
    "title": "pick:any:I.18",
    "newUnit": "pick:any:I.18",
@@ -2994,7 +2956,7 @@
    "components": [
     "I.19",
     "aux:I.19",
-    "c.I3.on"
+    "ax.subst"
    ],
    "status": "provisional",
    "families": [
@@ -3090,25 +3052,6 @@
    ]
   },
   {
-   "id": "aux:I.24",
-   "title": "I.24: what to use",
-   "newUnit": "aux:I.24",
-   "composite": false,
-   "prereqs": [
-    "I.24"
-   ],
-   "components": [
-    "I.18",
-    "I.24",
-    "aux:I.24",
-    "ax.subst"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:I.24"
-   ]
-  },
-  {
    "id": "pick:any:I.24",
    "title": "pick:any:I.24",
    "newUnit": "pick:any:I.24",
@@ -3123,24 +3066,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:I.24"
-   ]
-  },
-  {
-   "id": "aux:I.25",
-   "title": "I.25: what to use",
-   "newUnit": "aux:I.25",
-   "composite": false,
-   "prereqs": [
-    "I.25"
-   ],
-   "components": [
-    "I.25",
-    "aux:I.25",
-    "ax.trans_unequal"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:I.25"
    ]
   },
   {
@@ -3171,7 +3096,7 @@
    "components": [
     "I.26.aas",
     "aux:I.26.aas",
-    "ax.subst"
+    "ax.trans"
    ],
    "status": "provisional",
    "families": [
@@ -3555,7 +3480,8 @@
    "components": [
     "I.32.sum",
     "aux:I.32.sum",
-    "ax.halves_unequal",
+    "ax.add",
+    "ax.cancel",
     "ax.subst"
    ],
    "status": "provisional",
@@ -3641,9 +3567,9 @@
     "I.34"
    ],
    "components": [
-    "I.26.asa",
     "I.34",
-    "aux:I.34"
+    "aux:I.34",
+    "lem.sq_of_equal"
    ],
    "status": "provisional",
    "families": [
@@ -3746,8 +3672,8 @@
    ],
    "components": [
     "I.36",
+    "I.48",
     "aux:I.36",
-    "ax.add_unequal",
     "ax.subst"
    ],
    "status": "provisional",
@@ -4017,25 +3943,6 @@
    ]
   },
   {
-   "id": "aux:I.43",
-   "title": "I.43: what to use",
-   "newUnit": "aux:I.43",
-   "composite": false,
-   "prereqs": [
-    "I.43"
-   ],
-   "components": [
-    "I.43",
-    "aux:I.43",
-    "ax.absurd",
-    "ax.subst"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:I.43"
-   ]
-  },
-  {
    "id": "pick:any:I.43",
    "title": "pick:any:I.43",
    "newUnit": "pick:any:I.43",
@@ -4228,23 +4135,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:I.6"
-   ]
-  },
-  {
-   "id": "aux:I.7",
-   "title": "I.7: what to use",
-   "newUnit": "aux:I.7",
-   "composite": false,
-   "prereqs": [
-    "I.7"
-   ],
-   "components": [
-    "I.7",
-    "aux:I.7"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:I.7"
    ]
   },
   {
@@ -4600,11 +4490,11 @@
     "c.I23"
    ],
    "components": [
+    "I.4",
     "aux:c.I23",
     "ax.trans",
     "c.I23",
-    "def.III.6",
-    "def.III.8",
+    "def.circle",
     "fig.same_angle"
    ],
    "status": "provisional",
@@ -4937,7 +4827,8 @@
    ],
    "components": [
     "aux:lem.sq_of_equal",
-    "ax.absurd",
+    "ax.subtract",
+    "lem.equal_squares",
     "lem.sq_of_equal"
    ],
    "status": "provisional",
@@ -5594,6 +5485,41 @@
   }
  ],
  "notes": [
-  "111 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
- ]
+  "111 families add no unit over the skills they call: problems of the domain, not skills (note 147)",
+  "not complete: 10 keys the domain screen bounds are neither units nor shown absent (open_keys, with the parts holding each; note 134 \u00a73)",
+  "edges: the gates' own only, a subset of the edges, since the domain is not traced whole (P \u00a77.13 item 2; note 156 \u00a74, \u00a75)"
+ ],
+ "complete": false,
+ "open_keys": {
+  "aux:I.18": {
+   "parts": 13
+  },
+  "aux:I.24": {
+   "parts": 13
+  },
+  "aux:I.25": {
+   "parts": 7
+  },
+  "aux:I.43": {
+   "parts": 1456
+  },
+  "aux:I.7": {
+   "parts": 2
+  },
+  "pick:>:a:I.21": {
+   "parts": 43
+  },
+  "pick:any:I.7": {
+   "parts": 3
+  },
+  "pick:any:ax.absurd": {
+   "parts": 1368
+  },
+  "pick:any:c.I45": {
+   "parts": 171
+  },
+  "pick:any:def.III.3": {
+   "parts": 324
+  }
+ }
 }

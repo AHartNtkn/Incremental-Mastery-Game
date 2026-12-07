@@ -10,19 +10,19 @@
   "h1": [
    "=",
    [
-    "t:BEF"
+    "t:ADF"
    ],
    [
-    "t:CEF"
+    "t:CDF"
    ]
   ],
   "h2": [
    "=",
    [
-    "t:BEF"
+    "t:ADF"
    ],
    [
-    "t:CEF"
+    "t:CDF"
    ]
   ],
   "F": {
@@ -32,18 +32,18 @@
     0.525
    ]
   },
-  "E": {
-   "pt": "E",
+  "D": {
+   "pt": "D",
    "at": [
-    0.6,
-    0.575
+    0.5,
+    0.25
    ]
   },
-  "B": {
-   "pt": "B",
+  "A": {
+   "pt": "A",
    "at": [
-    0.1,
-    0.2
+    0.3,
+    0.85
    ]
   },
   "C": {
@@ -53,25 +53,102 @@
     0.3
    ]
   },
-  "D": {
-   "pt": "D",
+  "h3": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:CE"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "s:AF"
+   ],
+   [
+    "s:BF"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "t:AEF"
+   ],
+   [
+    "t:BEF"
+   ]
+  ],
+  "h7": [
+   "=",
+   [
+    "t:AEF"
+   ],
+   [
+    "t:CEF"
+   ]
+  ],
+  "h8": [
+   "=",
+   [
+    "t:BEF"
+   ],
+   [
+    "t:CEF"
+   ]
+  ],
+  "h9": [
+   "par",
+   "BC",
+   "EF"
+  ],
+  "h10": [
+   "=",
+   [
+    "t:ADF"
+   ],
+   [
+    "t:BDF"
+   ]
+  ],
+  "h11": [
+   "=",
+   [
+    "t:BDF"
+   ],
+   [
+    "t:CDF"
+   ]
+  ],
+  "B": {
+   "pt": "B",
    "at": [
-    0.5,
-    0.25
+    0.1,
+    0.2
    ]
   },
-  "h3": [
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6,
+    0.575
+   ]
+  },
+  "h12": [
    "par",
    "AB",
    "DE"
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.3,
-    0.85
-   ]
-  },
   "d1": {
    "seg": "AB"
   },
@@ -123,41 +200,41 @@
       "given:h1",
       "given:h2",
       "given:F",
-      "given:E",
+      "given:D",
       "given:F",
-      "given:E",
-      "given:B",
+      "given:D",
+      "given:A",
       "given:C"
      ],
      "result": [
       "par",
-      "BC",
-      "EF"
+      "AC",
+      "DF"
      ],
-     "reason": "the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC, so that: the opposite angles of the parallelogram BDEF are equal",
+     "reason": "the equal triangles FAD and FCD stand on the same base FD on the same side of it, so they are between the same parallels: FD is parallel to AC, so that: the opposite angles of the parallelogram AFDE are equal",
      "aux": {
       "for": "I.34",
-      "at": "s35"
+      "at": "s3"
      }
     },
     {
      "id": "s2",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "given:B",
+      "given:A",
+      "given:F",
       "given:D",
       "given:E",
-      "given:F",
+      "given:h12",
       "step:s1",
-      "given:h3",
-      "given:C",
-      "given:A"
+      "given:B",
+      "given:C"
      ],
      "result": [
       "pg",
-      "BDEF"
+      "AEDF"
      ],
-     "reason": "BDEF has its opposite sides parallel, so it is a parallelogram"
+     "reason": "AFDE has its opposite sides parallel, so it is a parallelogram"
     },
     {
      "id": "s3",
@@ -169,16 +246,16 @@
       [
        "=",
        [
-        "s:BD"
+        "s:AE"
        ],
        [
-        "s:EF"
+        "s:DF"
        ]
       ],
       [
        "=",
        [
-        "s:BF"
+        "s:AF"
        ],
        [
         "s:DE"
@@ -187,41 +264,41 @@
       [
        "=",
        [
-        "a:DBF"
+        "a:EAF"
        ],
        [
-        "a:DEF"
+        "a:EDF"
        ]
       ],
       [
        "=",
        [
-        "a:BDE"
+        "a:AED"
        ],
        [
-        "a:BFE"
+        "a:AFD"
        ]
       ],
       [
        "=",
        [
-        "t:BDE"
+        "t:ADE"
        ],
        [
-        "t:BEF"
+        "t:ADF"
        ]
       ],
       [
        "=",
        [
-        "t:BDF"
+        "t:AEF"
        ],
        [
         "t:DEF"
        ]
       ]
      ],
-     "reason": "the opposite angles of the parallelogram BDEF are equal, so that: the triangle DEF is equiangular to the triangle ABC"
+     "reason": "the opposite angles of the parallelogram AFDE are equal"
     }
    ]
   }

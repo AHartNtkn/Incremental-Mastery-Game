@@ -73,14 +73,10 @@ definition, so no sampled problem's statement crosses to the problem side.
 
 ## 3. What this leaves for each subject
 
-- **Book I's integrative steps are not on its traces.** P §7.15 item 6: "Choosing where to apply an
+- **Book I's integrative steps are on its traces.** P §7.15 item 6: "Choosing where to apply an
   operation is a separate step"; the base productions' own declarations say the same of joining,
-  producing, describing a circle and taking a point. On the 100 sampled traces (3,413 steps), 384
-  base constructions are made, and none records why that line or point and not another. The only
-  choices recorded are which rule to cite (picks), how the figure falls (recognitions) and 14
-  suppositions. Choosing the auxiliary construction is the planning step of a rider: the step §7.1's
-  "decompose" case describes. Recording it is a trace rewrite under §7.16 rules 1 and 10, and its key
-  is worked out in §4.
+  producing, describing a circle and taking a point. `tools/purposes.py` records each one on the
+  stored solutions as `aux`, keyed as §4 works out.
 - **Grade 4** applies C1 and C2 the same way; whether any of its composites carries an integrative
   step is read from its traces.
 
@@ -111,14 +107,17 @@ proposition, a taught construction or a lemma.
 produces, where it describes a circle, which point it takes, which meeting it marks (the base
 declarations say "which ... is a separate step"). A proposition, taught construction or lemma
 chooses its binding: which triangles, which angle, which line it is applied to, and so which instance
-of its statement it brings about. Its pick unit (note 149) tests that it is the card for a statement
+of its statement it brings about. A step chooses only where it has a choice: where it is made, the
+step has a binding other than the one taken (on what the figure and the statements in hand offer it
+there). A step whose binding is the only one there chooses nothing, whatever it is for. A proposition's pick unit (note 149) tests that it is the card for a statement
 already known to be needed; it does not test choosing, before that statement is in hand, the instance
 a later step will need, and that is the step a learner holding every rule and every pick still lacks
 in a rider (the "deciding how they fit" of the project lead's card). So it is a where-to-apply unit too,
 keyed as the key paragraph below says. A proposition-level step has none only where its instance is
 the goal's: its result is the goal, or the goal restates that result alone (every later step that
-reads it reads nothing else a step concluded). One whose result reaches the goal only by being
-combined with other results (the middle magnitude of a transitivity), or that refutes a supposition
+reads it reads nothing else but where points lie). One whose result reaches the goal only by being
+combined with other statements, concluded or given (the middle magnitude of a transitivity, which a
+hypothesis fixes as much as a concluded step does), or that refutes a supposition
 (the instance that contradicts it), chooses an instance the goal does not name, and is for the goal
 of its scope: the trace's last step, or the supposition. A restatement (definition, axiom, reading, recognition) chooses nothing of its own: its
 instance is fixed by the statement it is wanted for, and its pick tests that.
