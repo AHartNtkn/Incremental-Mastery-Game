@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -35,52 +35,22 @@
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
       "given:nums#0",
-      "given:d"
+      "given:nums#1"
      ],
-     "result": 4,
-     "reason": "4/8 is 4 parts of size 1/8",
+     "result": 7,
+     "reason": "add the first of the parts and the second of the parts: 4 + 3",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:nums#1",
-      "given:d"
-     ],
-     "result": 3,
-     "reason": "3/8 is 3 parts of size 1/8"
-    },
-    {
-     "id": "s4",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:t_n",
-      "given:d"
-     ],
-     "result": 7,
-     "reason": "7/8 is 7 parts of size 1/8"
-    },
-    {
-     "id": "s5",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s2",
-      "step:s3"
-     ],
-     "result": 7,
-     "reason": "4 + 3"
-    },
-    {
-     "id": "s6",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s5",
+      "step:s2",
       "given:d"
      ],
      "result": "keep the fraction",
@@ -93,7 +63,7 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "test.equal",
      "inputs": [
       "given:wholes",
@@ -102,25 +72,25 @@
      "result": true,
      "reason": "1 whole and 1 whole",
      "after": [
-      "step:s6"
+      "step:s3"
      ]
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "test.equal",
      "inputs": [
-      "step:s5",
-      "step:s4"
+      "step:s2",
+      "given:t_n"
      ],
      "result": true,
      "reason": "7 parts over and 7 parts over"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "logic.and",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s4",
+      "step:s5"
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match"
@@ -129,7 +99,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s9",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -150,82 +120,55 @@
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
+     "rule": "frac.whole_as",
      "inputs": [
-      "given:nums#0",
       "given:d"
      ],
-     "result": 4,
-     "reason": "4/8 is 4 parts of size 1/8",
+     "result": [
+      8,
+      8
+     ],
+     "reason": "a whole is 8/8",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
-      "given:nums#1",
-      "given:d"
+      "step:s2#0",
+      "given:nums#0"
      ],
-     "result": 3,
-     "reason": "3/8 is 3 parts of size 1/8"
+     "result": 12,
+     "reason": "add the next of the parts: 8 + 4"
     },
     {
      "id": "s4",
-     "rule": "frac.unit_count",
+     "rule": "add.digit_on",
      "inputs": [
-      "given:t_n",
-      "given:d"
+      "step:s3",
+      "given:nums#1"
      ],
-     "result": 7,
-     "reason": "7/8 is 7 parts of size 1/8"
+     "result": 15,
+     "reason": "add the next of the parts: 12 + 3"
     },
     {
      "id": "s5",
-     "rule": "frac.whole_as",
+     "rule": "add.fact",
      "inputs": [
-      "given:d"
+      "step:s2#0",
+      "given:t_n"
      ],
-     "result": 8,
-     "reason": "a whole is 8/8"
+     "result": 15,
+     "reason": "add the parts in the wholes and the extra parts: 8 + 7"
     },
     {
      "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s2"
-     ],
-     "result": 12,
-     "reason": "8 + 4"
-    },
-    {
-     "id": "s7",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s6",
-      "step:s3"
-     ],
-     "result": 15,
-     "reason": "12 + 3"
-    },
-    {
-     "id": "s8",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s4"
-     ],
-     "result": 15,
-     "reason": "8 + 7"
-    },
-    {
-     "id": "s9",
      "rule": "test.equal",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s4",
+      "step:s5"
      ],
      "result": true,
      "reason": "15 parts and 15 parts"

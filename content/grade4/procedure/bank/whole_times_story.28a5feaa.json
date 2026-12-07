@@ -23,46 +23,37 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:a_n",
-      "given:a_d"
-     ],
-     "result": 1,
-     "reason": "1/4 is 1 part of size 1/4"
-    },
-    {
-     "id": "s2",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#0",
-      "step:s1"
+      "given:a_n"
      ],
      "result": [
+      "×",
       7,
       1
      ],
      "reason": "equal groups, 7 and 1, and the total is wanted: it is the product of the two (7 × 1/4)"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.one",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#1",
+      "step:s1#2"
      ],
      "result": 7,
      "reason": "7 × 1 is 7"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:a_d"
      ],
      "result": [

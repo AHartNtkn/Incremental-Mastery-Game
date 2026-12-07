@@ -4,7 +4,8 @@
  "build": "procedure/dag.py (note 15 \u00a7\u00a77.13-7.15; note 67 \u00a73)",
  "base": [
   "ans.state",
-  "copy"
+  "copy",
+  "frac.of_parts"
  ],
  "units": {
   "add.decide_carry": {
@@ -18,10 +19,6 @@
   "add.fact": {
    "title": "add two digits",
    "role": "execute"
-  },
-  "ang.count_degrees": {
-   "title": "count one-degree angles",
-   "role": "recognize"
   },
   "ang.decide_inner": {
    "title": "which protractor scale",
@@ -203,14 +200,6 @@
    "title": "same-size parts or scale",
    "role": "choose"
   },
-  "frac.of_parts": {
-   "title": "parts make a fraction",
-   "role": "infer"
-  },
-  "frac.unit_count": {
-   "title": "count the parts of a size",
-   "role": "recognize"
-  },
   "frac.whole_as": {
    "title": "a whole in parts",
    "role": "execute"
@@ -234,10 +223,6 @@
   "ins.decide_here": {
    "title": "place it or go lower",
    "role": "choose"
-  },
-  "line.count_on": {
-   "title": "count the ticks",
-   "role": "execute"
   },
   "logic.and": {
    "title": "both true",
@@ -454,10 +439,6 @@
   "rnd.decide_down_half": {
    "title": "past halfway or not",
    "role": "choose"
-  },
-  "scale.one_interval": {
-   "title": "one interval's worth",
-   "role": "infer"
   },
   "sub.decide_lend_here": {
    "title": "take one here or further",
@@ -742,7 +723,7 @@
    ],
    "status": "provisional",
    "families": [
-    "from_expanded"
+    "step:pv.combine"
    ]
   },
   {
@@ -844,20 +825,6 @@
    ]
   },
   {
-   "id": "ang.count_degrees",
-   "title": "Counting degrees",
-   "newUnit": "ang.count_degrees",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ang.count_degrees"
-   ],
-   "status": "provisional",
-   "families": [
-    "count_degrees"
-   ]
-  },
-  {
    "id": "ang.decide_inner",
    "title": "Which protractor scale",
    "newUnit": "ang.decide_inner",
@@ -882,12 +849,12 @@
    ],
    "status": "provisional",
    "families": [
-    "circle_degrees"
+    "step:ang.full_turn"
    ]
   },
   {
    "id": "ang.is_straight",
-   "title": "Straight angle?",
+   "title": "Is it a straight angle",
    "newUnit": "ang.is_straight",
    "composite": false,
    "prereqs": [],
@@ -896,7 +863,7 @@
    ],
    "status": "provisional",
    "families": [
-    "straight_test"
+    "step:ang.is_straight"
    ]
   },
   {
@@ -1320,20 +1287,6 @@
    ]
   },
   {
-   "id": "frac.of_parts",
-   "title": "Parts make a fraction",
-   "newUnit": "frac.of_parts",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.of_parts"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.of_parts"
-   ]
-  },
-  {
    "id": "cmp.decide_keep",
    "title": "Keep or take",
    "newUnit": "cmp.decide_keep",
@@ -1517,7 +1470,7 @@
   },
   {
    "id": "dec.write",
-   "title": "Fractions as decimals",
+   "title": "Write a decimal",
    "newUnit": "dec.write",
    "composite": false,
    "prereqs": [],
@@ -1526,7 +1479,7 @@
    ],
    "status": "provisional",
    "families": [
-    "decimal_write"
+    "step:dec.write"
    ]
   },
   {
@@ -1583,20 +1536,6 @@
    "status": "provisional",
    "families": [
     "step:div.self"
-   ]
-  },
-  {
-   "id": "line.count_on",
-   "title": "Count the ticks",
-   "newUnit": "line.count_on",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "line.count_on"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:line.count_on"
    ]
   },
   {
@@ -1951,7 +1890,7 @@
   },
   {
    "id": "test.divides",
-   "title": "Checking a factor",
+   "title": "In the times table",
    "newUnit": "test.divides",
    "composite": false,
    "prereqs": [],
@@ -1960,7 +1899,7 @@
    ],
    "status": "provisional",
    "families": [
-    "factor_test"
+    "step:test.divides"
    ]
   },
   {
@@ -2006,20 +1945,6 @@
    ]
   },
   {
-   "id": "frac.unit_count",
-   "title": "Count the parts of a size",
-   "newUnit": "frac.unit_count",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.unit_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:frac.unit_count"
-   ]
-  },
-  {
    "id": "frac.whole_as",
    "title": "A whole in parts",
    "newUnit": "frac.whole_as",
@@ -2035,7 +1960,7 @@
   },
   {
    "id": "geo.name_angle",
-   "title": "Naming figures",
+   "title": "Name the figure",
    "newUnit": "geo.name_angle",
    "composite": false,
    "prereqs": [],
@@ -2044,7 +1969,7 @@
    ],
    "status": "provisional",
    "families": [
-    "name_figure"
+    "step:geo.name_angle"
    ]
   },
   {
@@ -2217,7 +2142,7 @@
   },
   {
    "id": "pv.units_in",
-   "title": "Regrouping place values",
+   "title": "How many in one",
    "newUnit": "pv.units_in",
    "composite": false,
    "prereqs": [],
@@ -2226,7 +2151,7 @@
    ],
    "status": "provisional",
    "families": [
-    "regroup_units"
+    "step:pv.units_in"
    ]
   },
   {
@@ -2298,24 +2223,11 @@
    "families": [
     "step:rel.square_side"
    ]
-  },
-  {
-   "id": "scale.one_interval",
-   "title": "One interval's worth",
-   "newUnit": "scale.one_interval",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "scale.one_interval"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:scale.one_interval"
-   ]
   }
  ],
  "notes": [
-  "methods not taught (another method of every problem that uses them needs fewer units; note 144): cnt.choose, cnt.decide_keep, div.one, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.digit_up, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down, test.ends_0_or_5, test.even",
-  "116 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
+  "1 families are readings only, with no step to teach: problems of the domain, not skills (count_degrees)",
+  "methods not taught (another method of every problem that uses them needs fewer units; note 144): cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.digit_up, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down, test.ends_0_or_5, test.even",
+  "114 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }

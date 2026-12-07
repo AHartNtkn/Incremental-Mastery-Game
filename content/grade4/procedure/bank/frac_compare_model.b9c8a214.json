@@ -109,110 +109,6 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s9",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cnt.parts",
-     "inputs": [
-      "given:models#0"
-     ],
-     "result": 3,
-     "reason": "count the equal parts of the first model"
-    },
-    {
-     "id": "s2",
-     "rule": "cnt.shaded",
-     "inputs": [
-      "given:models#0"
-     ],
-     "result": 1,
-     "reason": "count the shaded parts of the first model"
-    },
-    {
-     "id": "s3",
-     "rule": "cnt.parts",
-     "inputs": [
-      "given:models#1"
-     ],
-     "result": 6,
-     "reason": "count the equal parts of the second model"
-    },
-    {
-     "id": "s4",
-     "rule": "cnt.shaded",
-     "inputs": [
-      "given:models#1"
-     ],
-     "result": 4,
-     "reason": "count the shaded parts of the second model"
-    },
-    {
-     "id": "s5",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "step:s2",
-      "step:s4"
-     ],
-     "result": "scale one fraction",
-     "reason": "4 is a multiple of 1: scale the fraction with fewer parts",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
-    },
-    {
-     "id": "s6",
-     "rule": "div.one",
-     "inputs": [
-      "step:s4",
-      "step:s2"
-     ],
-     "result": 4,
-     "reason": "4 ÷ 1 is 4",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s6",
-      "step:s2"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s1",
-      "step:s6"
-     ],
-     "result": 12,
-     "reason": "3 × 4"
-    },
-    {
-     "id": "s9",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s7",
-      "step:s8",
-      "step:s4",
-      "step:s3"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: twelfths are smaller than sixths, so 4/12 is less than 4/6"
-    }
-   ]
-  },
-  {
    "method": "taught: comparing by compare what each is short of a whole",
    "answer": "step:s8",
    "steps": [
@@ -260,7 +156,7 @@
       "step:s2"
      ],
      "result": 2,
-     "reason": "3 − 1"
+     "reason": "take the first fraction's parts from the parts in a whole: 3 − 1"
     },
     {
      "id": "s6",
@@ -270,7 +166,7 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "6 − 4"
+     "reason": "take the second fraction's parts from the parts in a whole: 6 − 4"
     },
     {
      "id": "s7",

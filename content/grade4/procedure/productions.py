@@ -173,10 +173,10 @@ def _ranks(v):
 _HALF = {"<": -1, "=": 0, ">": 1}
 
 def _half_settles(an, ad, cn, cd):
-    """One half settles the comparison, and each numerator can be doubled as a fact (mul.double's bound).
-    A count past 12 is not doubled from memory, so the benchmark route is not offered there: the common
+    """One half settles the comparison, and each numerator can be doubled as a fact (mul.double's bound: a
+    fact's operand is a digit, as mul.fact's are). Past that the benchmark route is not offered: the common
     denominator, which always works, compares them (LOG item 82)."""
-    if max(an, cn) > 12:
+    if not PRODUCTIONS["mul.double"]["in_bounds"]([an]) or not PRODUCTIONS["mul.double"]["in_bounds"]([cn]):
         return False
     a, c = _rel(2 * an, ad), _rel(2 * cn, cd)
     return a != c or a == "="
@@ -257,10 +257,12 @@ def _numerators_apply(an, ad, cn, cd):
     if not (an >= 1 and cn >= 1 and ad != cd):   # parts already the same size: scaling numerators shortens nothing (review 14 M-2)
         return False
     # one numerator a multiple of the other: the scale is found by dividing by the smaller, so it must be a
-    # divisor the learner divides by (one digit, or 10); past that the common denominator compares them
-    # (LOG item 83). Neither a multiple: both are scaled by multiplying, which has no such limit.
+    # divisor some division step takes (a division fact's divisor, or 10 for pv.div10); past that the common
+    # denominator compares them (LOG item 83). Neither a multiple: both are scaled by multiplying, which has no
+    # such limit.
     if an != cn and (an % cn == 0 or cn % an == 0):
-        return min(an, cn) <= 10
+        lo, hi = min(an, cn), max(an, cn)
+        return PRODUCTIONS["div.fact"]["in_bounds"]([hi, lo]) or lo == 10
     return True
 
 def _rel(a, b):
@@ -304,12 +306,17 @@ def _part(x):
     return isinstance(x, dict) and isinstance(x.get("asks"), list) and isinstance(x.get("text"), str)
 
 def _matches(ask, sit, r):
-    """The known quantities of the relation, as the recognition writes them: a product's factors and a
-    sum's parts in any order; a factor's product then the known factor; a part's whole then the known parts."""
-    if ask["situation"] != sit or not isinstance(r, list):
+    """The relation as the recognition writes it: the operation that finds its unknown (INVERSE of its
+    pattern), then its known quantities: a product's factors and a sum's parts in any order; a factor's
+    product then the known factor; a part's whole then the known parts. The operation is what the reading
+    adds; the quantities alone would be the clause's numbers copied out."""
+    if ask["situation"] != sit or not isinstance(r, list) or not r:
         return False
     pat = PATTERN[sit]
     q = ask["q"]
+    if r[0] != INVERSE[pat]:
+        return False
+    r = r[1:]
     return sorted(r) == sorted(q) if pat in ("product", "sum") else r == list(q)
 
 def _relation(sit):
@@ -317,7 +324,7 @@ def _relation(sit):
     places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause, the earlier
     clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
     def check(v, r):
-        return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r or x == r for x in v[1:])
+        return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r[1:] or x == r[1:] for x in v[1:])
     return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=check)
 
 # A relation read from quantities already found, not from a clause (a part of a full turn, a tick's worth,
@@ -325,7 +332,8 @@ def _relation(sit):
 # a step type of its own (P §7.3 "Ingredients": one schema, one type), and the clause-reading rel.* is not
 # held by a learner who holds it, nor the reverse. Three schemas, by where the unknown sits: so many of a
 # size (the total unknown), a whole cut into so many equal parts (the size unknown), a whole in parts of a
-# size (the count unknown). The result places the two quantities; which schema is read is the step.
+# size (the count unknown). The result is the operation that finds the unknown, then the two quantities in
+# the order it takes them; which schema is read is the step.
 QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perimeter": "qty.groups_total",
                 "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
                 "geo.rect_sides": "geo.rect_sides_from"}
@@ -431,8 +439,6 @@ PRODUCTIONS = {
     # a number with only 0s added to it or taken from it is itself (a digit in a column, or any number)
     "pv.bring_down": dict(role="infer", arity=None, run=lambda v: sum(v), in_bounds=lambda v: len(v) >= 2 and _int(*v) and sum(1 for x in v if x != 0) == 1),
     "pv.all_zero": dict(role="infer", arity=None, run=lambda v: 0, in_bounds=lambda v: len(v) >= 2 and all(x == 0 for x in v)),
-    # a level one interval up a scale is one interval's worth (inputs: the level count, 1, and the interval's worth)
-    "scale.one_interval": dict(role="infer", arity=2, run=lambda v: v[1], in_bounds=lambda v: v[0] == 1 and _int(v[1])),
     "pv.half_unit": dict(role="execute", arity=1, run=lambda v: v[0] // 2, in_bounds=lambda v: _pow10(v[0])),
     "pv.units_in": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                         in_bounds=lambda v: _pow10(v[0]) and _pow10(v[1]) and v[0] > v[1]),
@@ -513,7 +519,7 @@ PRODUCTIONS = {
     # whether a place of a factor takes part in the partial products
     "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v) and v[1] != 1),
     "div.fact": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
-                     in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
+                     in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 9 and 0 <= v[0] <= 9 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                        in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1] and v[0] % v[1] != 0),
     # divisibility by the ones digit: input the ones digit
@@ -521,8 +527,8 @@ PRODUCTIONS = {
     "test.ends_0_or_5": dict(role="infer", arity=1, run=lambda v: v[0] in (0, 5), in_bounds=lambda v: _digit(v[0])),
     "test.ends_0": dict(role="infer", arity=1, run=lambda v: v[0] == 0, in_bounds=lambda v: _digit(v[0])),
     "test.divides": dict(role="infer", arity=2, run=lambda v: v[0] % v[1] == 0,
-                         in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1]),
-    "mul.double": dict(role="execute", arity=1, run=lambda v: 2 * v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 12),
+                         in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] <= 9 * v[1]),   # n among k's multiplication facts (digits, as mul.fact)
+    "mul.double": dict(role="execute", arity=1, run=lambda v: 2 * v[0], in_bounds=lambda v: _digit(v[0])),
 
     # ---- counting on and back by one
     "cnt.next": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_998),
@@ -563,7 +569,8 @@ PRODUCTIONS = {
     "frac.decide_same": _decision(lambda v: _scale(v), "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_scale_one": _decision(lambda v: _scale(v), "scale one fraction", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_scale_both": _decision(lambda v: _scale(v), "use the product of the denominators", 2, lambda v: _int(*v) and min(v) >= 1),
-    "frac.whole_as": dict(role="execute", arity=1, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
+    # one whole cut into d equal parts is d/d (the result is the fraction, not the d it is read from)
+    "frac.whole_as": dict(role="execute", arity=1, run=lambda v: [v[0], v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
     "mix.decide_trade": _decision(lambda v: "trade a whole" if v[0] < v[1] else "subtract as is", "trade a whole", 2, lambda v: _int(*v)),
     "mix.decide_no_trade": _decision(lambda v: "trade a whole" if v[0] < v[1] else "subtract as is", "subtract as is", 2, lambda v: _int(*v)),
     "mix.decide_make_whole": _decision(lambda v: "make a whole" if v[0] >= v[1] else "keep the fraction", "make a whole", 2, lambda v: _int(*v) and v[1] >= 1),
@@ -640,8 +647,6 @@ PRODUCTIONS = {
     "cnt.true": dict(role="execute", arity=None, run=lambda v: sum(1 for x in v if x is True), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
     "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
     "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20 and 0 <= v[0].get("level", -1) <= v[0]["intervals"]),
-    # count ticks on (inputs: how many, and, where it is one unit, the tick's worth it rests on)
-    "line.count_on": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: 1 <= len(v) <= 2 and _int(v[0]) and 0 <= v[0] <= 40 and (len(v) == 1 or v[1] == 1)),
     "line.tick_unit": dict(role="execute", arity=3, run=lambda v: (100 // (_dec_h(v[1]) - _dec_h(v[0]))) * v[2] if _dec_h(v[1]) > _dec_h(v[0]) else None,
                            in_bounds=lambda v: isinstance(v[0], str) and isinstance(v[1], str) and _int(v[2]) and _dec_h(v[1]) - _dec_h(v[0]) in (10, 100)),
 
@@ -656,7 +661,6 @@ PRODUCTIONS = {
     "ang.decide_outer": _decision(lambda v: "inner scale" if v[0] == "right" else "outer scale", "outer scale", 1, lambda v: v[0] in ("right", "left")),
     "ang.read": dict(role="execute", arity=2, run=lambda v: v[0][0] if v[1] == "inner scale" else v[0][1],
                      in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2 and v[1] in ("inner scale", "outer scale")),
-    "ang.count_degrees": dict(role="recognize", arity=1, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 360),
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
     # the named figures, from what the figure is drawn with: point, line, line segment, ray, angle
     "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
@@ -721,10 +725,10 @@ PRODUCTIONS = {
     # a sum of fractions with its value: `a/d + b/d = s/d` (inputs: a, b, s, d)
     "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
-    # a fraction read as a count of unit parts: n/d is n parts of size 1/d (review 11 S-1)
-    "frac.unit_count": dict(role="recognize", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
     # a count of parts of size 1/d named as a fraction: the parts keep their size (inputs: the count, d)
-    "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
+    "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2,
+                          base="writing a count of parts over the size of the parts it counts, both already found: the "
+                               "fraction's notation, which no learner holding the count and the size can get wrong"),
     # whether two fractions' numerators are the same, or one fraction must be scaled to make them so
     # (inputs: the two numerators; review 11 S-2)
     "frac.decide_num_same": _decision(_num_scale, "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
@@ -789,7 +793,8 @@ PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lam
 PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
                                           run=lambda v: [v[0], v[1], v[0], v[1]])
 for _q in PATTERN_OF_QTY:
-    PRODUCTIONS[_q] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1, check=lambda v, r: r == list(v))
+    PRODUCTIONS[_q] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
+                           check=lambda v, r, _q=_q: r == [INVERSE[PATTERN_OF_QTY[_q]], *v])
 # equal rows of a number with none left over (input: the clause): the number of rows and the number in each
 # row are a factor pair of it, so the row sizes are its factors (review 12 M-2)
 PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
@@ -809,7 +814,7 @@ def _isqrt(n):
     return round(n ** 0.5)
 
 def _mixed(n, d):
-    """n/d as a mixed number with the same parts (grade 4 does not require lowest terms); a fraction below 1
+    """n/d as a mixed number with the same parts (no step of the method changes the size of the parts); a fraction below 1
     stays a fraction, and whole parts with nothing over are a whole number (review 3 M4). The fraction of a
     mixed number is its own value [n, d], named by `frac.of_parts` (review 12 M-1)."""
     if n >= d and n % d == 0:
@@ -1058,7 +1063,7 @@ for _rule in ("pv.digit_up", "pv.zero_out", "test.even", "rnd.decide_down", "pv.
 #   (a zero writes no term); a count of ten or more is a million or more, written as a millions term
 PRODUCTIONS["pv.term_hundred_thousands"]["domain"] = [[d] for d in range(1, 10)]
 #   a double recalled as a fact: a count of at most 12 (a larger one is not doubled from memory, LOG item 82)
-PRODUCTIONS["mul.double"]["domain"] = [[n] for n in range(13)]
+PRODUCTIONS["mul.double"]["domain"] = [[n] for n in range(10)]
 #   a square fact recalled: the squares of the times table, 1 × 1 to 10 × 10
 PRODUCTIONS["mul.square_fact"]["domain"] = [[n * n] for n in range(1, 11)]
 #   where each fraction falls against one half, a sign each
@@ -1102,7 +1107,6 @@ PORTS = {
     'add.decide_no_carry': [["number"]],
     'add.digit_on': [["number", "number"]],
     'add.fact': [["number", "number"]],
-    'ang.count_degrees': [["number"]],
     'ang.decide_inner': [["word"]],
     'ang.decide_outer': [["word"]],
     'ang.full_turn': [["word"]],
@@ -1185,7 +1189,6 @@ PORTS = {
     'frac.meth_one': [["number", "number", "number", "number"]],
     'frac.meth_tenths': [["number", "number", "number"]],
     'frac.of_parts': [["number", "number"]],
-    'frac.unit_count': [["number", "number"]],
     'frac.via_benchmark': [["word", "word"]],
     'frac.via_gap': [["word"]],
     'frac.via_numerators': [["number", "number", "number", "number"]],
@@ -1196,7 +1199,6 @@ PORTS = {
     'geo.side_count': [["word"]],
     'ins.decide_here': [["word"]],
     'ins.decide_lower': [["word"]],
-    'line.count_on': [["number*"]],
     'line.tick_unit': [["decimal", "decimal", "number"]],
     'logic.and': [["truth", "truth"]],
     'logic.and_not': [["truth", "truth"]],
@@ -1287,7 +1289,6 @@ PORTS = {
     'rnd.decide_up_half': [["word"]],
     'rnd.meth_digit': [["number", "number"]],
     'rnd.meth_halfway': [["number", "number"]],
-    'scale.one_interval': [["number", "number"]],
     'sub.decide_lend_here': [["number"]],
     'sub.decide_look_further': [["number"]],
     'sub.decide_no_regroup': [["number", "number"]],
@@ -1317,10 +1318,5 @@ for _k, _sigs in PORTS.items():
 # ---- registry equivalences (note 35 L1: aliases only under declared registry equivalences), read by
 # tools/translate.py --record into translation.json (same_task, why) and by procedure/dag.py. Kept here,
 # in a kernel file, so that a declaration needs a decision (review dag-builder-review-3 R3-1).
-SAME_TASK = {
-    "equiv_denominator": ("equiv_numerator",
-                          "a/b = c/? is a/b = ?/D read the other way: every method of each finds the factor between the "
-                          "known pair (by dividing, or by recalling the missing factor) and multiplies the other term, "
-                          "with the same step types in the same wiring, so every route of each executes the other's "
-                          "whole contract (the containment cycle dag.py reports)"),
-}
+# None declared: under ruling 10 no family is a node, so no containment cycle between families calls for one.
+SAME_TASK = {}

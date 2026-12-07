@@ -23,46 +23,37 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:a_n",
-      "given:a_d"
-     ],
-     "result": 3,
-     "reason": "3/4 is 3 parts of size 1/4"
-    },
-    {
-     "id": "s2",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#0",
-      "step:s1"
+      "given:a_n"
      ],
      "result": [
+      "×",
       5,
       3
      ],
      "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/4)"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#1",
+      "step:s1#2"
      ],
      "result": 15,
-     "reason": "5 × 3"
+     "reason": "multiply the number of pieces by the parts in each: 5 × 3"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:a_d"
      ],
      "result": "make a whole",
@@ -75,43 +66,43 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:a_d"
      ],
      "result": 3,
      "reason": "how many 4s fit in 15? 3",
      "after": [
-      "step:s4"
+      "step:s3"
      ]
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:a_d"
      ],
      "result": 12,
      "reason": "3 groups of 4 use up 12"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3",
-      "step:s6"
+      "step:s2",
+      "step:s5"
      ],
      "result": 3,
-     "reason": "15 − 12"
+     "reason": "take what is used from what there is: 15 − 12"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "given:a_d"
      ],
      "result": [
@@ -121,11 +112,11 @@
      "reason": "the 3 parts over, of size 1/4, are 3/4"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
-      "step:s5",
-      "step:s8"
+      "step:s4",
+      "step:s7"
      ],
      "result": [
       3,

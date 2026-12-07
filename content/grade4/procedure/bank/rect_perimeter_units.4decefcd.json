@@ -50,6 +50,7 @@
       "step:s1"
      ],
      "result": [
+      "+",
       12,
       7,
       12,
@@ -61,7 +62,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s2#1"
      ],
      "result": [
       2,
@@ -73,7 +74,7 @@
      "id": "s4",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": [
       7
@@ -84,7 +85,7 @@
      "id": "s5",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#2"
+      "step:s2#3"
      ],
      "result": [
       2,
@@ -96,7 +97,7 @@
      "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#3"
+      "step:s2#4"
      ],
      "result": [
       7
@@ -267,6 +268,7 @@
       "step:s1"
      ],
      "result": [
+      "+",
       12,
       7,
       12,
@@ -278,7 +280,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s2#1"
      ],
      "result": [
       2,
@@ -356,11 +358,11 @@
      "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#1",
-      "step:s2#1"
+      "step:s2#2",
+      "step:s2#2"
      ],
      "result": 14,
-     "reason": "7 + 7"
+     "reason": "add the width and the same again: 7 + 7"
     },
     {
      "id": "s10",
@@ -490,6 +492,7 @@
       "step:s1"
      ],
      "result": [
+      "+",
       12,
       7,
       12,
@@ -501,11 +504,11 @@
      "id": "s3",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": 19,
-     "reason": "12 + 7"
+     "reason": "add the length and the width: 12 + 7"
     },
     {
      "id": "s4",

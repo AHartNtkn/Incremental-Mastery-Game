@@ -117,7 +117,9 @@ reference; nothing here is a rule beyond this subject.
     answers (`round_cards` with "any", `other_rectangle`), each answer has
     its own trace, named by the answer.~~ *Superseded for `other_rectangle` by item 39, and for ranges and `round_cards` by item 41.*
 22. **frac_plot.10885a5e** is generated with two ticks per third (n = 5, d = 3),
-    so the equivalence the item asks for is on the trace.
+    so its trace places 5/3 by sharing one whole's ticks among its three
+    parts first (two ticks per third), the route that problems with one
+    tick per part never take.
 23. **No wholes.** A mixed-number answer with 0 wholes is written as the
     fraction alone.
 
@@ -412,7 +414,9 @@ severe findings and three medium ones.
     fills two answer boxes and then submits the three answers as one
     record; `mul_area_model`'s model shows how the factors split, and
     its parts are the partial products the trace computes; a common
-    denominator need not be the least.
+    denominator need not be the least: any common denominator gives the
+    same comparison or sum, an attempt is judged by its end state, and
+    finding the least would add a step no problem needs.
 
 ## Trace rework after review 7 (P step 2)
 
@@ -562,9 +566,10 @@ three severe and three medium findings.
     reads each as 1 whole (`frac.as_whole`; mixed_sum_test.d17f4ccb). **Reason for
     refusing to add a square's four sides** (item 60): the square's sides
     are one length four times, so their sum is 4 × side by the meaning of
-    multiplication as equal groups, which gives the square's
-    perimeter by its formula; the rectangle, whose sides differ, keeps the
-    adding route. **Kept:** a one-place quotient below ten groups stays one
+    multiplication as equal groups; the rectangle, whose sides differ,
+    keeps the adding route. Adding the four sides is still a valid route a
+    player may take (any valid derivation passes); which written method
+    the bag keeps is note 144's choice. **Kept:** a one-place quotient below ten groups stays one
     `div.qdigit` (review 6 L-5); the order of trying cards for "any" is
     free (item 35), so a card tried is not a step; ~~the different
     perimeter of another rectangle with the same area is not traced
@@ -670,8 +675,9 @@ Review: `reviews/trace-review-12.md`.
 Review: `reviews/trace-review-13.md`.
 
 70. **Taught routes added, one key per recognition** (review 13 S-1, M-3,
-    M-4). *Common numerators*: creating common numerators needs no multiple
-    condition, so where neither numerator
+    M-4). *Common numerators*: equal counts of parts are ordered by the size of
+    the parts, so comparing by common numerators is a valid method whenever
+    both numerators are at least 1, and it needs no multiple condition, so where neither numerator
     is a multiple of the other, each fraction is scaled by the other's
     numerator (`frac.decide_num_scale_both`, the rival of "already the
     same" and "scale one fraction"); the part-size route is offered
@@ -683,8 +689,8 @@ Review: `reviews/trace-review-13.md`.
     from the bank (note 15 §7.8 table: two contexts of one step, settled
     by transfer), and over-splitting is harmless for the units (Theorem
     2a), so the finer grain is kept; in the ones the digit is its value
-    (item 69). *Rounding*: the halfway number between the two multiples
-    is a taught method, so `round_to` offers it beside the next-digit rule
+    (item 69). *Rounding*: comparing the number with the halfway number between the two
+    multiples decides the rounding, so it is a valid method, so `round_to` offers it beside the next-digit rule
     (`rnd.meth_digit`, `rnd.meth_halfway`): the multiple below, half a
     unit added, the number compared with that (`compare_big`), then up
     (`rnd.decide_up_half`, adding one unit) or down
@@ -840,7 +846,8 @@ Review: `reviews/trace-review-17.md`.
     as one fact family (1.OA.4, 2.OA.2), so the learner's recall is the
     same either way.~~ (withdrawn by item 77.) The product of the denominators stays a taught
     common denominator where neither is a multiple of the other (L-5;
-    item 53): equivalence does not ask for the least.
+    item 53): any common denominator gives an equal fraction, so the least
+    is not required.
 
 ## Trace rework after review 18 (P step 2)
 
@@ -1366,3 +1373,50 @@ failed the translation on one high finding and three medium ones.
     put a guess in the bag. The question is note 151; until it is
     answered the bag teaches the step skills only, and this gap is the
     one known open item.
+
+91. **The third independent review of the bag** (2026-12-07). Nine findings;
+    what was done with each:
+    - *Steps passable by copying an input.* A step whose result is one of
+      its inputs, or its inputs in order, is a reading (P §7.16 rule 9):
+      a numerator read as a count of parts (`frac.unit_count`), counting
+      ticks on to a count already found (`line.count_on`), one interval up
+      a scale (`scale.one_interval`) and an angle's degrees read from its
+      count of one-degree angles (`ang.count_degrees`) are no longer steps;
+      their consumers take the value shown. Writing a count of parts over
+      their size (`frac.of_parts`) is base, since both are already found.
+      A whole as parts (`frac.whole_as`) gives the fraction d/d, not the
+      d it is read from. A relation step (`rel.*`, and one read from two
+      quantities, `qty.*`) gives the operation that finds its unknown
+      before its quantities, since the quantities alone are the numbers
+      copied out (`productions._matches`).
+    - *Types re-typed by value bounds.* `productions.canonical` reads off
+      values only a law's special premise and whether an addend is one
+      digit; every other step keeps the move its writer named. "Each
+      tenth is ten hundredths" and "ten hundredths make a tenth" are
+      their own types (`pv.tenths_as_hundredths`,
+      `pv.hundredths_as_tenths`, item 78); a count of tens as a number is
+      `pv.term_tens`; `pv.times10` is gone.
+    - *Nodes titled from families and anchored by sampled problems.* Every
+      atom's anchor is a problem written for its step alone
+      (`construct.anchor_order`, note 147 C5), and a node is titled by its
+      step's name.
+    - *A declared family equivalence with a false reason.* Removed:
+      under ruling 10 no family is a node.
+    - *A sampled trace's chart crossing as a step's layout.* Grade 4 has
+      no definitions hook; a step posed alone is laid out from its own
+      inputs (note 79 §2.1).
+    - *Typed bounds.* A division fact and a factor check are the inverse
+      of the multiplication facts, whose factors are digits (divisor and
+      quotient at most 9); a double is a fact when its number is a digit;
+      dividing by ten has the subject's number range; the solution writer
+      takes each fact's bounds from the production
+      (`teacher.quotient`, `partner`, `divides`). A mixed number keeps
+      its parts because no step of the method changes their size.
+    - *Reasons that state only the arithmetic.* Facts in the shared
+      helpers say what they combine (`add_any`, `sub_any`, `sub_many`,
+      `add_many`, `multiply` and its partial products).
+    - *`test.is_*` beside `test.relation`.* Kept: their keys differ (P
+      §7.9 rule 3): one premise, a relation, against a relation and a
+      stated symbol; and each `test.is_*` has its own conclusion
+      predicate.
+    - *No edges, all nodes provisional.* The where-steps are note 151's.

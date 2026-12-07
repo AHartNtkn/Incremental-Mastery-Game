@@ -669,7 +669,7 @@ class FracFromWholeStory:
 
     def solve(t):
         d = t.givens["d"]
-        whole = t.step("frac.whole_as", [t.g("d")], f"1 pound is {d}/{d}")
+        whole = t.step("frac.whole_as", [t.g("d")], f"1 pound is {d}/{d}")[0]
         us = unit_counts(t, items(t, "nums"), t.g("d"))
         o, xs = setup(t, t.g("story")[0], extra=[whole, *us], show=f"1 = {d}/{d}")
         left = missing_part_of(t, xs[0], xs[1:], "the parts used")
@@ -679,7 +679,7 @@ class FracFromWholeStory:
 @family("frac_from_whole", ["nums", "d"], "what is left of one whole after taking away nums/d", "from_whole")
 class FracFromWhole:
     def solve(t):
-        left = t.step("frac.whole_as", [t.g("d")], f"one whole is {t.givens['d']}/{t.givens['d']}")
+        left = t.step("frac.whole_as", [t.g("d")], f"one whole is {t.givens['d']}/{t.givens['d']}")[0]
         ks = unit_counts(t, items(t, "nums"), t.g("d"))
         left = missing_part_of(t, left, ks, "the parts taken away") if len(ks) > 1 else sub_any(t, left, ks[0], "the parts left", "the parts taken away")
         return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} {'part' if left.value == 1 else 'parts'} of size 1/{t.givens['d']} {'is' if left.value == 1 else 'are'} left: {left.value}/{t.givens['d']}")])
@@ -691,7 +691,7 @@ class FracSumTest:
         """Counted in parts, both sides: each term and the target as a count of parts of the same size,
         the counts added, then compared."""
         s = add_many(t, unit_counts(t, items(t, "nums"), t.g("d")), "the parts")
-        tgt = t.step("frac.unit_count", [t.g("t_n"), t.g("d")], f"{t.givens['t_n']}/{t.givens['d']} is {t.givens['t_n']} parts of size 1/{t.givens['d']}")
+        tgt = t.g("t_n")      # the target's numerator is its count of parts of size 1/d, as displayed
         return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {t.givens['t_n']} parts")])
 
 
@@ -708,8 +708,8 @@ class MixedAddSub:
         st = t.g("story")
         _, xs = setup(t, st[0], why=f"{G['w1']} {G['n1']}/{G['d']} cups and {G['w2']} {G['n2']}/{G['d']} cups more are put together: the flour the baker has is their sum")
         r = t.step("rel.take_away", [st[1], st[0]], f"{G['w3']} {G['n3']}/{G['d']} cups used are taken away from the flour the baker has: what is left is the rest",
-                   result=[G["w3"], G["n3"]])
-        g = [*xs, r[0], r[1]]
+                   result=["−", G["w3"], G["n3"]])
+        g = [*xs, r[1], r[2]]
         m = mix_method(t, [*g, d])
         g[1], g[3], g[5] = unit_counts(t, [g[1], g[3], g[5]], d)
         if m == MIX_METHODS[0]:
@@ -781,8 +781,8 @@ class ToWhole:
 
     def solve(t):
         d = t.g("d")
-        w = t.step("frac.whole_as", [d], f"1 whole is {d.value}/{d.value}")
-        u = t.step("frac.unit_count", [t.g("n"), d], f"{t.givens['n']}/{d.value} is {t.givens['n']} parts of size 1/{d.value}")
+        w = t.step("frac.whole_as", [d], f"1 whole is {d.value}/{d.value}")[0]
+        u = t.g("n")      # the numerator is the count of parts of size 1/d, as displayed
         o, xs = setup(t, t.g("story")[0], extra=[w, u], show=f"1 = {d.value}/{d.value}")
         n = unknown(t, o.value, xs, lambda a, b: sub_any(t, a, b, "the parts in a whole", "the parts given"))
         return ans(t, [of_parts(t, n, d)])
@@ -869,7 +869,7 @@ class WholeTimesTest:
 class MoreThanOne:
     def solve(t):
         n = times_count(t, t.g("k"), unit_counts(t, [t.g("a_n")], t.g("a_d"))[0])
-        one = t.step("frac.whole_as", [t.g("a_d")], f"one whole is {t.givens['a_d']}/{t.givens['a_d']}")
+        one = t.step("frac.whole_as", [t.g("a_d")], f"one whole is {t.givens['a_d']}/{t.givens['a_d']}")[0]
         rel = compare(t, n, one, f"{n.value} parts against the {one.value} parts in one whole")
         return ans(t, [t.step("test.is_greater", [rel], "more parts than one whole holds means more than 1")])
 
@@ -1116,8 +1116,8 @@ class DecPlot:
         # a tick worth one unit: the count in that unit is the count of ticks, with nothing to divide (review 4 L-b)
         n = off if tick.value == 1 else rel_div(t, "how_many_groups", off, tick, f"{off.value} {unit} in ticks of {tick.value}: {tick.value} times the number of ticks makes {off.value}",
                                                f"the {unit} from the start")
-        return ans(t, [t.step("line.count_on", [n] + ([tick] if tick.value == 1 else []), f"each tick is one of the {unit}: count {n.value} ticks on from {t.givens['start']}"
-                              if tick.value == 1 else f"count {n.value} ticks on from {t.givens['start']}")])
+        # the point is n ticks on: the count found is the answer (counting ticks on is a reading, P §7.16 rule 9)
+        return ans(t, [n], f"the point is {n.value} ticks on from {t.givens['start']}")
 
 
 @family("frac_plot", ["n", "d", "line"], "the tick (counting from 0, with the line's ticks per whole) where n/d lies", "plot_tick")
@@ -1125,11 +1125,11 @@ class FracPlot:
     def solve(t):
         k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals from 0 to 1")
         if k.value == t.givens["d"]:
-            return ans(t, [t.step("line.count_on", [t.g("n")], f"each tick is 1/{t.givens['d']}: count {t.givens['n']} ticks from 0")])
+            return ans(t, [t.g("n")], f"each tick is 1/{t.givens['d']}: the point is {t.givens['n']} ticks from 0")
         d = t.givens["d"]
         per = rel_div(t, "share_equally", k, t.g("d"), f"the {k.value} ticks of one whole shared among its {d} parts of 1/{d}", "the ticks in one whole")
         c = rel_mul(t, t.g("n"), per, f"{t.givens['n']} parts of 1/{d}, each {per.value} ticks", "the parts", "the ticks in each part")
-        return ans(t, [t.step("line.count_on", [c], f"each 1/{t.givens['d']} is {per.value} ticks: count {c.value} ticks from 0")])
+        return ans(t, [c], f"each 1/{t.givens['d']} is {per.value} ticks: the point is {c.value} ticks from 0")
 
 
 @family("dec_between", ["x", "y"], "a decimal between x and y", "dec_between")
@@ -1210,7 +1210,7 @@ def unit_times(t, q, k):
     """q of the large unit is q groups of the factor (review 13 S-2)."""
     _, xs = read_rel(t, "equal_groups_total", [q, k], f"{q.value} of the large unit is {q.value} groups of {k.value:,} of the small unit")
     if k.value in (10, 100, 1000):
-        return t.step("pv.times_pow10", xs, f"{q.value} × {k.value:,}")
+        return t.step("pv.times_pow10", xs, f"{q.value} groups of {k.value:,}: {q.value} × {k.value:,}, each digit moves {len(str(k.value)) - 1} place{'s' if k.value > 10 else ''} up")
     return multiply(t, xs[0], xs[1], "the number of big units", "the small units in one")
 
 
@@ -1621,7 +1621,7 @@ class CircleDegrees:
 @family("count_degrees", ["n"], "the measure of an angle that turns through n one-degree angles", "count_degrees")
 class CountDegrees:
     def solve(t):
-        return ans(t, [t.step("ang.count_degrees", [t.g("n")], "each one-degree angle adds one degree")])
+        return ans(t, [t.g("n")], "each one-degree angle adds one degree")
 
 
 @family("straight_test", ["figure"], "whether the angle between two rays (their directions in degrees) is a straight angle", "straight_test")
@@ -1676,8 +1676,8 @@ class EquationsMulDiv:
         e1 = t.step("eq.write_product", [xs[0], xs[1], p], "write the first equation, with the number of cards found")
         L, eqs = t.g("letter"), []
         rel = t.step("rel.share_equally", [t.g("story")[1], t.g("story")[0], p],
-                     REL_WHY["share_equally"]([p.value, t.givens["c"]]), result=[p.value, t.givens["c"]])
-        e2 = factor_equation(t, rel, [rel[0], rel[1]], L, "each friend's cards")
+                     REL_WHY["share_equally"]([p.value, t.givens["c"]]), result=["÷", p.value, t.givens["c"]])
+        e2 = factor_equation(t, rel, [rel[1], rel[2]], L, "each friend's cards")
         return ans(t, [e1, e2], "the two equations")
 
 
@@ -1856,7 +1856,7 @@ class WordsCompareTest:
 @family("expanded_words_test", ["coefs", "units", "words"], "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`", "expanded_words_test")
 class ExpandedWordsTest:
     def solve(t):
-        vals = [times_one(t, c, u) if u.value == 1 else t.step("pv.times_pow10", [c, u], f"{c.value} × {u.value:,} = {c.value * u.value:,}")
+        vals = [times_one(t, c, u) if u.value == 1 else t.step("pv.times_pow10", [c, u], f"{c.value} of the {u.value:,}s: {c.value} × {u.value:,} = {c.value * u.value:,}, each digit moved {len(str(u.value)) - 1} place{'s' if u.value > 10 else ''} up")
                 for c, u in zip(items(t, "coefs"), items(t, "units"))]
         a = add_many(t, vals, "the terms")
         b = from_words(t, t.g("words"))
@@ -1871,7 +1871,7 @@ class ScaleRead:
         per = rel_div(t, "share_equally", t.g("label"), k, f"{L:,} cut into {k.value} equal intervals: one interval times {k.value} makes {L:,}", "the label")
         lv = t.step("cnt.level", [t.g("scale")], "count the intervals up to the level")
         if lv.value == 1:      # one interval up: the level is one interval's worth (a count of 1 is not multiplied)
-            return ans(t, [t.step("scale.one_interval", [lv, per], f"the level is 1 interval up: one interval's worth, {per.value:,}")])
+            return ans(t, [per], f"the level is 1 interval up: one interval's worth, {per.value:,}")
         return ans(t, [rel_mul(t, lv, per, f"{lv.value} intervals of {per.value:,} each", "the intervals", "the amount in each")])
 
 
@@ -2115,7 +2115,7 @@ class MixedAddStory:
         g = t.givens
         st = t.g("story")[0]
         t.step("rel.join", [st], REL_WHY["join"]([f"{g['w1']} {g['n1']}/{g['d']}", f"{g['n2']}/{g['d']}" if g["w2"] == 0 else f"{g['w2']} {g['n2']}/{g['d']}"]),
-               result=[[g["w1"], g["n1"]], [g["w2"], g["n2"]]])
+               result=["+", [g["w1"], g["n1"]], [g["w2"], g["n2"]]])
         return _mixed_add_solve(t, [t.g(k) for k in ("w1", "n1", "w2", "n2")], t.g("d"))
 
 

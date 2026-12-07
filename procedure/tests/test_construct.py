@@ -47,15 +47,16 @@ class Split(unittest.TestCase):
 
 
 class Anchors(unittest.TestCase):
-    def test_sampled_first_then_written_where_missing(self):
+    def test_sampled_rows_place_but_written_problems_anchor(self):
+        # note 147 C5: a sampled row that isolates an atom places it; the anchor is the problem written for its step
         rows = {"q1/m": ["x"], "q2/m": ["x", "y", "c1"]}
         aof = {s: s for s in ["x", "y", "c1"]}
         asked = []
         an = construct.anchor_order(rows, aof, lambda a, row, t: asked.append((a, row)) or {"id": f"anchor-{a}", "traces": [{"steps": [{"rule": t}]}]}, P)
         self.assertEqual(an["order"][0], "x")
-        self.assertEqual(an["anchors"]["x"], "q1")
-        self.assertEqual(asked, [("y", "q2/m")])      # one written; then q2 isolates c1
-        self.assertEqual(an["anchors"]["c1"], "q2")
+        self.assertEqual(an["anchors"]["x"], "anchor-x")
+        self.assertEqual(asked, [("x", "q1/m"), ("y", "q2/m"), ("c1", "q2/m")])   # q2 isolates c1 once y is placed
+        self.assertEqual(an["anchors"]["c1"], "anchor-c1")
         # every atom's anchor has only earlier atoms besides it
         pos = {a: i for i, a in enumerate(an["order"])}
         for a, q in an["anchors"].items():
@@ -122,7 +123,7 @@ class Decisions(unittest.TestCase):
 
     def test_sampled_row_anchors_when_its_support_separates(self):
         an, asked = self.anchors(_dec(), [12, 3], support=lambda a, row, placed: ["carry", "no carry"])
-        self.assertEqual((an["anchors"], asked), ({"d": "q0"}, []))
+        self.assertEqual((an["anchors"], asked), ({"d": "anchor-d"}, ["d"]))
         an, asked = self.anchors(_dec(), [12, 3], support=lambda a, row, placed: ["carry"])
         self.assertEqual(asked, ["d"])
 

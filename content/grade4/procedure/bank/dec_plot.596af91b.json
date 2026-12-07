@@ -140,6 +140,7 @@
       "step:s10"
      ],
      "result": [
+      "÷",
       10,
       10
      ],
@@ -149,8 +150,8 @@
      "id": "s12",
      "rule": "div.self",
      "inputs": [
-      "step:s11#0",
-      "step:s11#1"
+      "step:s11#1",
+      "step:s11#2"
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1"
@@ -208,13 +209,12 @@
     },
     {
      "id": "s17",
-     "rule": "line.count_on",
+     "rule": "ans.state",
      "inputs": [
-      "step:s14",
-      "step:s12"
+      "step:s14"
      ],
      "result": 3,
-     "reason": "each tick is one of the hundredths: count 3 ticks on from 0.80"
+     "reason": "the point is 3 ticks on from 0.80"
     }
    ]
   }

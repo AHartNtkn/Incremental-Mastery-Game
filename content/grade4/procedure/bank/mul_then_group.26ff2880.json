@@ -45,6 +45,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       11,
       12
      ],
@@ -54,7 +55,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": [
       1,
@@ -66,7 +67,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": [
       2,
@@ -287,6 +288,7 @@
       "step:s22"
      ],
      "result": [
+      "÷",
       132,
       9
      ],
@@ -296,7 +298,7 @@
      "id": "s24",
      "rule": "pv.split",
      "inputs": [
-      "step:s23#0"
+      "step:s23#1"
      ],
      "result": [
       2,
@@ -310,7 +312,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s24#2",
-      "step:s23#1"
+      "step:s23#2"
      ],
      "result": "zero in this place",
      "reason": "1 hundred is less than 9: no group of 9 hundreds",
@@ -339,7 +341,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s26",
-      "step:s23#1"
+      "step:s23#2"
      ],
      "result": "divide",
      "reason": "13 tens is at least 9: make groups of 9",
@@ -355,7 +357,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s26",
-      "step:s23#1"
+      "step:s23#2"
      ],
      "result": 1,
      "reason": "how many 9s fit in 13 tens? 1, so 1 in the tens of the quotient",
@@ -367,7 +369,7 @@
      "id": "s29",
      "rule": "mul.one",
      "inputs": [
-      "step:s23#1",
+      "step:s23#2",
       "step:s28"
      ],
      "result": 9,
@@ -381,7 +383,7 @@
       "step:s29"
      ],
      "result": 4,
-     "reason": "13 − 9"
+     "reason": "take the tens used from the tens there are: 13 − 9"
     },
     {
      "id": "s31",
@@ -398,7 +400,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s31",
-      "step:s23#1"
+      "step:s23#2"
      ],
      "result": "divide",
      "reason": "42 ones is at least 9: make groups of 9",
@@ -414,7 +416,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s31",
-      "step:s23#1"
+      "step:s23#2"
      ],
      "result": 4,
      "reason": "how many 9s fit in 42 ones? 4, so 4 in the ones of the quotient",
@@ -427,7 +429,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s33",
-      "step:s23#1"
+      "step:s23#2"
      ],
      "result": 36,
      "reason": "4 × 9 = 36 ones used"

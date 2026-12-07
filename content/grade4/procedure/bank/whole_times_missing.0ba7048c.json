@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -31,56 +31,37 @@
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
+     "rule": "mul.one",
      "inputs": [
-      "given:a_n",
-      "given:d"
+      "given:m",
+      "given:c_n"
      ],
-     "result": 3,
-     "reason": "3/6 is 3 parts of size 1/6",
+     "result": 15,
+     "reason": "15 × 1 is 15",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:c_n",
-      "given:d"
-     ],
-     "result": 1,
-     "reason": "1/6 is 1 part of size 1/6"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.one",
-     "inputs": [
-      "given:m",
-      "step:s3"
-     ],
-     "result": 15,
-     "reason": "15 × 1 is 15"
-    },
-    {
-     "id": "s5",
      "rule": "qty.how_many",
      "inputs": [
-      "step:s4",
-      "step:s2"
+      "step:s2",
+      "given:a_n"
      ],
      "result": [
+      "÷",
       15,
       3
      ],
      "reason": "15 parts of size 1/6 on the right, in groups of 3 parts on the left: the number of groups is the missing factor"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "div.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1"
+      "step:s3#1",
+      "step:s3#2"
      ],
      "result": 5,
      "reason": "15 ÷ 3: 3 × 5 = 15"

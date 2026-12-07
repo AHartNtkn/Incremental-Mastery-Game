@@ -12,33 +12,23 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:a_n",
-      "given:a_d"
-     ],
-     "result": 3,
-     "reason": "3/10 is 3 parts of size 1/10"
-    },
-    {
-     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:k",
-      "step:s1"
+      "given:a_n"
      ],
      "result": 18,
-     "reason": "6 × 3"
+     "reason": "multiply the number of groups by the parts in each: 6 × 3"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:a_d"
      ],
      "result": [
@@ -48,10 +38,10 @@
      "reason": "18 parts of size 1/10 is 18/10"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "frac.decide_same",
      "inputs": [
-      "step:s3#1",
+      "step:s2#1",
       "given:c_d"
      ],
      "result": "already the same",
@@ -65,25 +55,25 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s3#0",
-      "step:s3#1",
+      "step:s2#0",
+      "step:s2#1",
       "given:c_n",
-      "step:s3#1"
+      "step:s2#1"
      ],
      "result": "=",
      "reason": "both in tenths: compare how many, 18 and 18",
      "after": [
-      "step:s4"
+      "step:s3"
      ]
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s5"
+      "step:s4"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are"

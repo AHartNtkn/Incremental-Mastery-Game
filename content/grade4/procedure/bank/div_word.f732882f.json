@@ -31,6 +31,7 @@
       "given:story#0"
      ],
      "result": [
+      "÷",
       936,
       8
      ],
@@ -40,7 +41,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": [
       6,
@@ -54,7 +55,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s2#2",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "9 hundreds is at least 8: make groups of 8",
@@ -70,7 +71,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s2#2",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 1,
      "reason": "how many 8s fit in 9 hundreds? 1, so 1 in the hundreds of the quotient",
@@ -82,7 +83,7 @@
      "id": "s5",
      "rule": "mul.one",
      "inputs": [
-      "step:s1#1",
+      "step:s1#2",
       "step:s4"
      ],
      "result": 8,
@@ -96,7 +97,7 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "9 − 8"
+     "reason": "take the hundreds used from the hundreds there are: 9 − 8"
     },
     {
      "id": "s7",
@@ -113,7 +114,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s7",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "13 tens is at least 8: make groups of 8",
@@ -129,7 +130,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s7",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 1,
      "reason": "how many 8s fit in 13 tens? 1, so 1 in the tens of the quotient",
@@ -141,7 +142,7 @@
      "id": "s10",
      "rule": "mul.one",
      "inputs": [
-      "step:s1#1",
+      "step:s1#2",
       "step:s9"
      ],
      "result": 8,
@@ -155,7 +156,7 @@
       "step:s10"
      ],
      "result": 5,
-     "reason": "13 − 8"
+     "reason": "take the tens used from the tens there are: 13 − 8"
     },
     {
      "id": "s12",
@@ -172,7 +173,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s12",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "56 ones is at least 8: make groups of 8",
@@ -188,7 +189,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s12",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 7,
      "reason": "how many 8s fit in 56 ones? 7, so 7 in the ones of the quotient",
@@ -201,7 +202,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s14",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 56,
      "reason": "7 × 8 = 56 ones used"
@@ -214,7 +215,7 @@
       "step:s15"
      ],
      "result": 0,
-     "reason": "56 − 56: nothing is left"
+     "reason": "take the ones used from the ones there are: 56 − 56: nothing is left"
     },
     {
      "id": "s17",

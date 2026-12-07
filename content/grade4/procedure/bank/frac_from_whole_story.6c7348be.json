@@ -26,7 +26,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -34,7 +34,10 @@
      "inputs": [
       "given:d"
      ],
-     "result": 6,
+     "result": [
+      6,
+      6
+     ],
      "reason": "1 pound is 6/6"
     },
     {
@@ -56,68 +59,49 @@
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
+     "rule": "rel.take_away",
      "inputs": [
+      "given:story#0",
+      "step:s1#0",
       "given:nums#0",
-      "given:d"
+      "given:nums#1"
      ],
-     "result": 2,
-     "reason": "2/6 is 2 parts of size 1/6",
+     "result": [
+      "−",
+      6,
+      2,
+      3
+     ],
+     "reason": "2 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "frac.unit_count",
+     "rule": "sub.fact",
      "inputs": [
-      "given:nums#1",
-      "given:d"
+      "step:s3#1",
+      "step:s3#2"
      ],
-     "result": 3,
-     "reason": "3/6 is 3 parts of size 1/6"
+     "result": 4,
+     "reason": "take the next of the parts used from what is left: 6 − 2"
     },
     {
      "id": "s5",
-     "rule": "rel.take_away",
+     "rule": "sub.fact",
      "inputs": [
-      "given:story#0",
-      "step:s1",
-      "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s3#3"
      ],
-     "result": [
-      6,
-      2,
-      3
-     ],
-     "reason": "2 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)"
+     "result": 1,
+     "reason": "take the next of the parts used from what is left: 4 − 3"
     },
     {
      "id": "s6",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 4,
-     "reason": "6 − 2"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s6",
-      "step:s5#2"
-     ],
-     "result": 1,
-     "reason": "4 − 3"
-    },
-    {
-     "id": "s8",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s7",
+      "step:s5",
       "given:d"
      ],
      "result": [
@@ -130,7 +114,7 @@
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s8",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -138,7 +122,10 @@
      "inputs": [
       "given:d"
      ],
-     "result": 6,
+     "result": [
+      6,
+      6
+     ],
      "reason": "1 pound is 6/6"
     },
     {
@@ -160,68 +147,49 @@
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
+     "rule": "rel.take_away",
      "inputs": [
+      "given:story#0",
+      "step:s1#0",
       "given:nums#0",
-      "given:d"
+      "given:nums#1"
      ],
-     "result": 2,
-     "reason": "2/6 is 2 parts of size 1/6",
+     "result": [
+      "−",
+      6,
+      2,
+      3
+     ],
+     "reason": "2 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
-      "given:nums#1",
-      "given:d"
+      "step:s3#2",
+      "step:s3#3"
      ],
-     "result": 3,
-     "reason": "3/6 is 3 parts of size 1/6"
+     "result": 5,
+     "reason": "add the first of the parts used and the second of the parts used: 2 + 3"
     },
     {
      "id": "s5",
-     "rule": "rel.take_away",
+     "rule": "sub.fact",
      "inputs": [
-      "given:story#0",
-      "step:s1",
-      "step:s3",
+      "step:s3#1",
       "step:s4"
      ],
-     "result": [
-      6,
-      2,
-      3
-     ],
-     "reason": "2 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)"
+     "result": 1,
+     "reason": "take the known parts together from the whole: 6 − 5"
     },
     {
      "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#1",
-      "step:s5#2"
-     ],
-     "result": 5,
-     "reason": "2 + 3"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s6"
-     ],
-     "result": 1,
-     "reason": "6 − 5"
-    },
-    {
-     "id": "s8",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s7",
+      "step:s5",
       "given:d"
      ],
      "result": [

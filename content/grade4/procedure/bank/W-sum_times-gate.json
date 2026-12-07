@@ -63,7 +63,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -84,102 +84,74 @@
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
+     "rule": "rel.join",
      "inputs": [
+      "given:story#0",
       "given:nums#0",
-      "given:d"
+      "given:nums#1",
+      "given:nums#2"
      ],
-     "result": 1,
-     "reason": "1/5 is 1 part of size 1/5",
+     "result": [
+      "+",
+      1,
+      2,
+      2
+     ],
+     "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
-      "given:nums#1",
-      "given:d"
+      "step:s2#1",
+      "step:s2#2"
      ],
-     "result": 2,
-     "reason": "2/5 is 2 parts of size 1/5"
+     "result": 3,
+     "reason": "add the next of the parts: 1 + 2"
     },
     {
      "id": "s4",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
-      "given:nums#2",
-      "given:d"
+      "step:s3",
+      "step:s2#3"
      ],
-     "result": 2,
-     "reason": "2/5 is 2 parts of size 1/5"
+     "result": 5,
+     "reason": "add the next of the parts: 3 + 2"
     },
     {
      "id": "s5",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s2",
-      "step:s3",
-      "step:s4"
-     ],
-     "result": [
-      1,
-      2,
-      2
-     ],
-     "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)"
-    },
-    {
-     "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 3,
-     "reason": "1 + 2"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s6",
-      "step:s5#2"
-     ],
-     "result": 5,
-     "reason": "3 + 2"
-    },
-    {
-     "id": "s8",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s7"
+      "step:s4"
      ],
      "result": [
+      "×",
       4,
       5
      ],
      "reason": "equal groups, 4 and 5, and the total is wanted: it is the product of the two (4 × 5/5)"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "step:s8#0",
-      "step:s8#1"
+      "step:s5#1",
+      "step:s5#2"
      ],
      "result": 20,
-     "reason": "4 × 5"
+     "reason": "multiply the days by the parts in one day: 4 × 5"
     },
     {
-     "id": "s10",
+     "id": "s7",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s9",
+      "step:s6",
       "given:d"
      ],
      "result": "make a whole",
@@ -192,43 +164,43 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s11",
+     "id": "s8",
      "rule": "div.fact",
      "inputs": [
-      "step:s9",
+      "step:s6",
       "given:d"
      ],
      "result": 4,
      "reason": "how many 5s fit in 20? 4",
      "after": [
-      "step:s10"
+      "step:s7"
      ]
     },
     {
-     "id": "s12",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
-      "step:s11",
+      "step:s8",
       "given:d"
      ],
      "result": 20,
      "reason": "4 groups of 5 use up 20"
     },
     {
-     "id": "s13",
+     "id": "s10",
      "rule": "sub.self",
      "inputs": [
-      "step:s9",
-      "step:s12"
+      "step:s6",
+      "step:s9"
      ],
      "result": 0,
-     "reason": "20 − 20: nothing is left"
+     "reason": "take what is used from what there is: 20 − 20: nothing is left"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "ans.state",
      "inputs": [
-      "step:s11"
+      "step:s8"
      ],
      "result": 4,
      "reason": "4 wholes and no parts over: 4"
@@ -237,7 +209,7 @@
   },
   {
    "method": "taught: the total by multiply each, then add",
-   "answer": "step:s18",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -258,150 +230,124 @@
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
+     "rule": "rel.join",
      "inputs": [
+      "given:story#0",
       "given:nums#0",
-      "given:d"
+      "given:nums#1",
+      "given:nums#2"
      ],
-     "result": 1,
-     "reason": "1/5 is 1 part of size 1/5",
+     "result": [
+      "+",
+      1,
+      2,
+      2
+     ],
+     "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:nums#1",
-      "given:d"
-     ],
-     "result": 2,
-     "reason": "2/5 is 2 parts of size 1/5"
-    },
-    {
-     "id": "s4",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:nums#2",
-      "given:d"
-     ],
-     "result": 2,
-     "reason": "2/5 is 2 parts of size 1/5"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s2",
-      "step:s3",
-      "step:s4"
-     ],
-     "result": [
-      1,
-      2,
-      2
-     ],
-     "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)"
-    },
-    {
-     "id": "s6",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s5#0"
+      "step:s2#1"
      ],
      "result": [
+      "×",
       4,
       1
      ],
      "reason": "equal groups, 4 and 1, and the total is wanted: it is the product of the two (4 × 1/5)"
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "mul.one",
      "inputs": [
-      "step:s6#0",
-      "step:s6#1"
+      "step:s3#1",
+      "step:s3#2"
      ],
      "result": 4,
      "reason": "4 × 1 is 4"
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s5#1"
+      "step:s2#2"
      ],
      "result": [
+      "×",
       4,
       2
      ],
      "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s5#2"
+     ],
+     "result": 8,
+     "reason": "multiply the days by the parts in one run: 4 × 2"
+    },
+    {
+     "id": "s7",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s2#3"
+     ],
+     "result": [
+      "×",
+      4,
+      2
+     ],
+     "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7#1",
+      "step:s7#2"
+     ],
+     "result": 8,
+     "reason": "multiply the days by the parts in one run: 4 × 2"
     },
     {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "add.fact",
      "inputs": [
-      "step:s8#0",
-      "step:s8#1"
+      "step:s4",
+      "step:s6"
      ],
-     "result": 8,
-     "reason": "4 × 2"
+     "result": 12,
+     "reason": "add the next of the parts: 4 + 8"
     },
     {
      "id": "s10",
-     "rule": "rel.equal_groups_total",
+     "rule": "add.digit_on",
      "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s5#2"
+      "step:s9",
+      "step:s8"
      ],
-     "result": [
-      4,
-      2
-     ],
-     "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)"
+     "result": 20,
+     "reason": "add the next of the parts: 12 + 8"
     },
     {
      "id": "s11",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s10#0",
-      "step:s10#1"
-     ],
-     "result": 8,
-     "reason": "4 × 2"
-    },
-    {
-     "id": "s12",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s7",
-      "step:s9"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s13",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s12",
-      "step:s11"
-     ],
-     "result": 20,
-     "reason": "12 + 8"
-    },
-    {
-     "id": "s14",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s13",
+      "step:s10",
       "given:d"
      ],
      "result": "make a whole",
@@ -414,43 +360,43 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "div.fact",
      "inputs": [
-      "step:s13",
+      "step:s10",
       "given:d"
      ],
      "result": 4,
      "reason": "how many 5s fit in 20? 4",
      "after": [
-      "step:s14"
+      "step:s11"
      ]
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "mul.fact",
      "inputs": [
-      "step:s15",
+      "step:s12",
       "given:d"
      ],
      "result": 20,
      "reason": "4 groups of 5 use up 20"
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "sub.self",
      "inputs": [
-      "step:s13",
-      "step:s16"
+      "step:s10",
+      "step:s13"
      ],
      "result": 0,
-     "reason": "20 − 20: nothing is left"
+     "reason": "take what is used from what there is: 20 − 20: nothing is left"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "ans.state",
      "inputs": [
-      "step:s15"
+      "step:s12"
      ],
      "result": 4,
      "reason": "4 wholes and no parts over: 4"

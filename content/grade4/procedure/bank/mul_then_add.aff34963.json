@@ -56,6 +56,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       15,
       9
      ],
@@ -65,7 +66,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": [
       5,
@@ -77,7 +78,7 @@
      "id": "s3",
      "rule": "mul.one",
      "inputs": [
-      "step:s1#1",
+      "step:s1#2",
       "step:s2#1"
      ],
      "result": 9,
@@ -97,10 +98,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s2#0",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 45,
-     "reason": "5 × 9 = 45"
+     "reason": "the ones digit of the number bought times the ones digit of the price of a pen: 5 × 9 = 45"
     },
     {
      "id": "s6",
@@ -210,6 +211,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       15,
       4
      ],
@@ -219,7 +221,7 @@
      "id": "s16",
      "rule": "pv.split",
      "inputs": [
-      "step:s15#0"
+      "step:s15#1"
      ],
      "result": [
       5,
@@ -231,7 +233,7 @@
      "id": "s17",
      "rule": "mul.one",
      "inputs": [
-      "step:s15#1",
+      "step:s15#2",
       "step:s16#1"
      ],
      "result": 4,
@@ -251,10 +253,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s16#0",
-      "step:s15#1"
+      "step:s15#2"
      ],
      "result": 20,
-     "reason": "5 × 4 = 20"
+     "reason": "the ones digit of the number bought times the ones digit of the price of a notebook: 5 × 4 = 20"
     },
     {
      "id": "s20",
@@ -339,6 +341,7 @@
       "step:s25"
      ],
      "result": [
+      "+",
       135,
       60
      ],
@@ -348,7 +351,7 @@
      "id": "s27",
      "rule": "pv.split",
      "inputs": [
-      "step:s26#0"
+      "step:s26#1"
      ],
      "result": [
       5,
@@ -361,7 +364,7 @@
      "id": "s28",
      "rule": "pv.split",
      "inputs": [
-      "step:s26#1"
+      "step:s26#2"
      ],
      "result": [
       0,
@@ -456,7 +459,7 @@
       "step:s1#2"
      ],
      "result": 13,
-     "reason": "9 + 4"
+     "reason": "add the price of a pen and the price of a notebook: 9 + 4"
     },
     {
      "id": "s3",
@@ -576,7 +579,7 @@
       "step:s4#0"
      ],
      "result": 15,
-     "reason": "5 × 3 = 15"
+     "reason": "the ones digit of the number of pairs times the ones digit of the price of a pair: 5 × 3 = 15"
     },
     {
      "id": "s15",

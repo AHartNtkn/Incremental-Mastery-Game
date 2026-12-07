@@ -31,6 +31,7 @@
       "given:story#0"
      ],
      "result": [
+      "÷",
       5172,
       4
      ],
@@ -40,7 +41,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": [
       2,
@@ -55,7 +56,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s2#3",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "5 thousands is at least 4: make groups of 4",
@@ -71,7 +72,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s2#3",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 1,
      "reason": "how many 4s fit in 5 thousands? 1, so 1 in the thousands of the quotient",
@@ -83,7 +84,7 @@
      "id": "s5",
      "rule": "mul.one",
      "inputs": [
-      "step:s1#1",
+      "step:s1#2",
       "step:s4"
      ],
      "result": 4,
@@ -97,7 +98,7 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "5 − 4"
+     "reason": "take the thousands used from the thousands there are: 5 − 4"
     },
     {
      "id": "s7",
@@ -114,7 +115,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s7",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "11 hundreds is at least 4: make groups of 4",
@@ -130,7 +131,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s7",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 2,
      "reason": "how many 4s fit in 11 hundreds? 2, so 2 in the hundreds of the quotient",
@@ -143,7 +144,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s9",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 8,
      "reason": "2 × 4 = 8 hundreds used"
@@ -156,7 +157,7 @@
       "step:s10"
      ],
      "result": 3,
-     "reason": "11 − 8"
+     "reason": "take the hundreds used from the hundreds there are: 11 − 8"
     },
     {
      "id": "s12",
@@ -173,7 +174,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s12",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "37 tens is at least 4: make groups of 4",
@@ -189,7 +190,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s12",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 9,
      "reason": "how many 4s fit in 37 tens? 9, so 9 in the tens of the quotient",
@@ -202,7 +203,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s14",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 36,
      "reason": "9 × 4 = 36 tens used"
@@ -292,7 +293,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s21",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "12 ones is at least 4: make groups of 4",
@@ -308,7 +309,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s21",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 3,
      "reason": "how many 4s fit in 12 ones? 3, so 3 in the ones of the quotient",
@@ -321,7 +322,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s23",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 12,
      "reason": "3 × 4 = 12 ones used"
@@ -334,7 +335,7 @@
       "step:s24"
      ],
      "result": 0,
-     "reason": "12 − 12: nothing is left"
+     "reason": "take the ones used from the ones there are: 12 − 12: nothing is left"
     },
     {
      "id": "s26",

@@ -76,7 +76,7 @@
       "given:mid#2"
      ],
      "result": 12,
-     "reason": "4 × 3",
+     "reason": "multiply the first denominator by the second denominator: 4 × 3",
      "after": [
       "step:s3"
      ]
@@ -99,7 +99,7 @@
       "given:lo#2"
      ],
      "result": 8,
-     "reason": "2 × 4"
+     "reason": "multiply the second numerator by the first denominator: 2 × 4"
     },
     {
      "id": "s7",
@@ -112,158 +112,6 @@
      ],
      "result": "<",
      "reason": "both in twelfths: compare how many, 3 and 8"
-    },
-    {
-     "id": "s8",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": true,
-     "reason": "is the lower number less than the middle one?"
-    },
-    {
-     "id": "s9",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "<",
-     "reason": "compare the wholes: 2 and 3"
-    },
-    {
-     "id": "s10",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "the wholes settle it",
-     "reason": "the wholes differ, so that settles it",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s11",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "logic.and",
-     "inputs": [
-      "step:s8",
-      "step:s11"
-     ],
-     "result": true,
-     "reason": "between means both"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s12",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:lo#0",
-      "given:mid#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 2 and 2"
-    },
-    {
-     "id": "s2",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "compare the fractions",
-     "reason": "the wholes are equal: compare the fractions",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:lo#1",
-      "given:mid#1"
-     ],
-     "result": "scale one fraction",
-     "reason": "2 is a multiple of 1: scale the fraction with fewer parts",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "div.one",
-     "inputs": [
-      "given:mid#1",
-      "given:lo#1"
-     ],
-     "result": 2,
-     "reason": "2 ÷ 1 is 2",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s4",
-      "given:lo#1"
-     ],
-     "result": 2,
-     "reason": "1 × 2 is 2"
-    },
-    {
-     "id": "s6",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:lo#2",
-      "step:s4"
-     ],
-     "result": 8,
-     "reason": "4 × 2"
-    },
-    {
-     "id": "s7",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s5",
-      "step:s6",
-      "given:mid#1",
-      "given:mid#2"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: eighths are smaller than thirds, so 2/8 is less than 2/3"
     },
     {
      "id": "s8",

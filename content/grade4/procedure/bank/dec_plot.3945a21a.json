@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s19",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
@@ -140,6 +140,7 @@
       "step:s10"
      ],
      "result": [
+      "÷",
       10,
       2
      ],
@@ -149,8 +150,8 @@
      "id": "s12",
      "rule": "div.fact",
      "inputs": [
-      "step:s11#0",
-      "step:s11#1"
+      "step:s11#1",
+      "step:s11#2"
      ],
      "result": 5,
      "reason": "10 ÷ 2: 2 × 5 = 10"
@@ -214,6 +215,7 @@
       "step:s12"
      ],
      "result": [
+      "÷",
       5,
       5
      ],
@@ -223,20 +225,11 @@
      "id": "s18",
      "rule": "div.self",
      "inputs": [
-      "step:s17#0",
-      "step:s17#1"
+      "step:s17#1",
+      "step:s17#2"
      ],
      "result": 1,
      "reason": "5 ÷ 5 is 1"
-    },
-    {
-     "id": "s19",
-     "rule": "line.count_on",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 1,
-     "reason": "count 1 ticks on from 0.20"
     }
    ]
   }

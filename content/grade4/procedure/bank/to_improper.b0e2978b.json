@@ -17,7 +17,10 @@
      "inputs": [
       "given:d"
      ],
-     "result": 4,
+     "result": [
+      4,
+      4
+     ],
      "reason": "a whole is 4/4"
     },
     {
@@ -25,10 +28,10 @@
      "rule": "mul.fact",
      "inputs": [
       "given:w",
-      "step:s1"
+      "step:s1#0"
      ],
      "result": 12,
-     "reason": "3 × 4"
+     "reason": "multiply the wholes by the parts in one whole: 3 × 4"
     },
     {
      "id": "s3",
@@ -38,7 +41,7 @@
       "given:n"
      ],
      "result": 13,
-     "reason": "12 + 1"
+     "reason": "add the parts in the wholes and the extra parts: 12 + 1"
     },
     {
      "id": "s4",

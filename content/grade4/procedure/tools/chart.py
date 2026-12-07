@@ -108,8 +108,8 @@ def place_of(traces, keys="trace", _sigs=None):
     production in the column, first occurrence, traces in stored order (note 101 Rule K). The item
     compiler places products by this same function, with the family's kind of keys from the record."""
     if keys == "anchor":
-        # a written anchor of a chart step (tools/split_anchor.py): its layout is the source's chart cut to the
-        # step's column, one column and the step's own cell (translate.anchor_source_key; tools/record.py)
+        # a written anchor of a chart step (tools/split_anchor.py): its step alone, one column and the step's own
+        # cell, never a sampled source's chart (note 79 §2.1; note 147 C5)
         out = []
         for st in traces:
             if len(st) != 1:

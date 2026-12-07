@@ -1,35 +1,25 @@
 {
  "id": "anchor-rel.take_away",
  "family": "step:rel.take_away",
- "numbers": "written (the inputs of add_sub_story.2d688d0c step s26)",
+ "numbers": "written (the inputs of frac_from_whole_story.155b7c57 step s3)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "They give away 4,290 books. How many books do they have left?",
+   "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 4/8 pound. How much flour is left?",
    "asks": [
     {
      "situation": "take_away",
      "q": [
-      8000,
-      4290
+      8,
+      3,
+      4
      ]
     }
    ]
   },
-  "in1": {
-   "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
-   "asks": [
-    {
-     "situation": "join",
-     "q": [
-      3618,
-      2475,
-      1907
-     ]
-    }
-   ]
-  },
-  "in2": 8000
+  "in1": 8,
+  "in2": 3,
+  "in3": 4
  },
  "traces": [
   {
@@ -42,13 +32,16 @@
      "inputs": [
       "given:in0",
       "given:in1",
-      "given:in2"
+      "given:in2",
+      "given:in3"
      ],
      "result": [
-      8000,
-      4290
+      "−",
+      8,
+      3,
+      4
      ],
-     "reason": "the clause reads: 4,290 taken from 8,000: what is left is the other part of 8,000"
+     "reason": "the clause reads: 8 and 3 and 4 taken from −: what is left is the other part of −"
     }
    ]
   }

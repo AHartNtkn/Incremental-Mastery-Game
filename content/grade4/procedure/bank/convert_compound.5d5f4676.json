@@ -44,6 +44,7 @@
       "step:s1"
      ],
      "result": [
+      "×",
       4,
       60
      ],
@@ -53,7 +54,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": [
       0,
@@ -66,10 +67,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s3#1",
-      "step:s2#0"
+      "step:s2#1"
      ],
      "result": 24,
-     "reason": "6 × 4 = 24"
+     "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 4 = 24"
     },
     {
      "id": "s5",
@@ -88,6 +89,7 @@
       "step:s5"
      ],
      "result": [
+      "+",
       240,
       39
      ],
@@ -97,7 +99,7 @@
      "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s6#0"
+      "step:s6#1"
      ],
      "result": [
       0,
@@ -110,7 +112,7 @@
      "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s6#1"
+      "step:s6#2"
      ],
      "result": [
       9,

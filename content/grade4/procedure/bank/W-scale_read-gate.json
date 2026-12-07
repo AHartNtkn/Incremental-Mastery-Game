@@ -32,6 +32,7 @@
       "step:s1"
      ],
      "result": [
+      "÷",
       10,
       5
      ],
@@ -41,8 +42,8 @@
      "id": "s3",
      "rule": "div.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": 2,
      "reason": "10 ÷ 5: 5 × 2 = 10"
@@ -58,9 +59,8 @@
     },
     {
      "id": "s5",
-     "rule": "scale.one_interval",
+     "rule": "ans.state",
      "inputs": [
-      "step:s4",
       "step:s3"
      ],
      "result": 2,

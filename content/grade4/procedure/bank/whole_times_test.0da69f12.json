@@ -12,33 +12,23 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:a_n",
-      "given:a_d"
-     ],
-     "result": 5,
-     "reason": "5/12 is 5 parts of size 1/12"
-    },
-    {
-     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:k",
-      "step:s1"
+      "given:a_n"
      ],
      "result": 45,
-     "reason": "9 × 5"
+     "reason": "multiply the number of groups by the parts in each: 9 × 5"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:a_d"
      ],
      "result": [
@@ -48,30 +38,20 @@
      "reason": "45 parts of size 1/12 is 45/12"
     },
     {
-     "id": "s4",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": 1,
-     "reason": "1/12 is 1 part of size 1/12"
-    },
-    {
-     "id": "s5",
+     "id": "s3",
      "rule": "mul.one",
      "inputs": [
       "given:m",
-      "step:s4"
+      "given:c_n"
      ],
      "result": 45,
      "reason": "45 × 1 is 45"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:c_d"
      ],
      "result": [
@@ -81,11 +61,11 @@
      "reason": "45 parts of size 1/12 is 45/12"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "frac.decide_same",
      "inputs": [
-      "step:s3#1",
-      "step:s6#1"
+      "step:s2#1",
+      "step:s4#1"
      ],
      "result": "already the same",
      "reason": "both are in twelfths of the same whole: the parts are already the same size",
@@ -98,25 +78,25 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s8",
+     "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s3#0",
-      "step:s3#1",
-      "step:s6#0",
-      "step:s3#1"
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s2#1"
      ],
      "result": "=",
      "reason": "both in twelfths: compare how many, 45 and 45",
      "after": [
-      "step:s7"
+      "step:s5"
      ]
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s8"
+      "step:s6"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are"

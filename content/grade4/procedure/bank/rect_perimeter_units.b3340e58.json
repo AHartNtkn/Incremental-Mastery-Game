@@ -50,6 +50,7 @@
       "step:s1"
      ],
      "result": [
+      "+",
       7,
       5,
       7,
@@ -61,31 +62,31 @@
      "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": 12,
-     "reason": "7 + 5"
+     "reason": "add the next of the sides: 7 + 5"
     },
     {
      "id": "s4",
      "rule": "add.digit_on",
      "inputs": [
       "step:s3",
-      "step:s2#2"
+      "step:s2#3"
      ],
      "result": 19,
-     "reason": "12 + 7"
+     "reason": "add the next of the sides: 12 + 7"
     },
     {
      "id": "s5",
      "rule": "add.digit_on",
      "inputs": [
       "step:s4",
-      "step:s2#3"
+      "step:s2#4"
      ],
      "result": 24,
-     "reason": "19 + 5"
+     "reason": "add the next of the sides: 19 + 5"
     },
     {
      "id": "s6",
@@ -137,6 +138,7 @@
       "step:s1"
      ],
      "result": [
+      "+",
       7,
       5,
       7,
@@ -148,21 +150,21 @@
      "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#0"
+      "step:s2#1",
+      "step:s2#1"
      ],
      "result": 14,
-     "reason": "7 + 7"
+     "reason": "add the length and the same again: 7 + 7"
     },
     {
      "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#1",
-      "step:s2#1"
+      "step:s2#2",
+      "step:s2#2"
      ],
      "result": 10,
-     "reason": "5 + 5"
+     "reason": "add the width and the same again: 5 + 5"
     },
     {
      "id": "s5",
@@ -286,6 +288,7 @@
       "step:s1"
      ],
      "result": [
+      "+",
       7,
       5,
       7,
@@ -297,11 +300,11 @@
      "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": 12,
-     "reason": "7 + 5"
+     "reason": "add the length and the width: 7 + 5"
     },
     {
      "id": "s4",

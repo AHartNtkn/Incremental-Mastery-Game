@@ -78,84 +78,6 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s6",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:a_n",
-      "given:c_n"
-     ],
-     "result": "scale one fraction",
-     "reason": "4 is a multiple of 1: scale the fraction with fewer parts",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
-    },
-    {
-     "id": "s2",
-     "rule": "div.one",
-     "inputs": [
-      "given:a_n",
-      "given:c_n"
-     ],
-     "result": 4,
-     "reason": "4 ÷ 1 is 4",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s2",
-      "given:c_n"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:c_d",
-      "step:s2"
-     ],
-     "result": 12,
-     "reason": "3 × 4"
-    },
-    {
-     "id": "s5",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "step:s3",
-      "step:s4"
-     ],
-     "result": ">",
-     "reason": "the same number of parts: sixths are larger than twelfths, so 4/6 is greater than 4/12"
-    },
-    {
-     "id": "s6",
-     "rule": "test.relation",
-     "inputs": [
-      "step:s5",
-      "given:op"
-     ],
-     "result": true,
-     "reason": "the statement says >; the fractions say >"
-    }
-   ]
-  },
-  {
    "method": "taught: comparing by compare what each is short of a whole",
    "answer": "step:s5",
    "steps": [
@@ -167,7 +89,7 @@
       "given:a_n"
      ],
      "result": 2,
-     "reason": "6 − 4"
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 4"
     },
     {
      "id": "s2",
@@ -177,7 +99,7 @@
       "given:c_n"
      ],
      "result": 2,
-     "reason": "3 − 1"
+     "reason": "take the second fraction's parts from the parts in a whole: 3 − 1"
     },
     {
      "id": "s3",

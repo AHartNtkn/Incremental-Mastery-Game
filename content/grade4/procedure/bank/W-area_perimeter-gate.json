@@ -47,6 +47,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       7,
       3
      ],
@@ -56,11 +57,11 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s1#2"
      ],
      "result": 21,
-     "reason": "7 × 3"
+     "reason": "multiply the length by the width: 7 × 3"
     },
     {
      "id": "s3",
@@ -86,6 +87,7 @@
       "step:s3"
      ],
      "result": [
+      "+",
       7,
       3,
       7,
@@ -97,31 +99,31 @@
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s4#1"
+      "step:s4#1",
+      "step:s4#2"
      ],
      "result": 10,
-     "reason": "7 + 3"
+     "reason": "add the next of the sides: 7 + 3"
     },
     {
      "id": "s6",
      "rule": "pv.combine",
      "inputs": [
       "step:s5",
-      "step:s4#2"
+      "step:s4#3"
      ],
      "result": 17,
-     "reason": "10 + 7"
+     "reason": "add the next of the sides: 10 + 7"
     },
     {
      "id": "s7",
      "rule": "add.digit_on",
      "inputs": [
       "step:s6",
-      "step:s4#3"
+      "step:s4#4"
      ],
      "result": 20,
-     "reason": "17 + 3"
+     "reason": "add the next of the sides: 17 + 3"
     },
     {
      "id": "s8",
@@ -150,6 +152,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       7,
       3
      ],
@@ -159,11 +162,11 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s1#2"
      ],
      "result": 21,
-     "reason": "7 × 3"
+     "reason": "multiply the length by the width: 7 × 3"
     },
     {
      "id": "s3",
@@ -189,6 +192,7 @@
       "step:s3"
      ],
      "result": [
+      "+",
       7,
       3,
       7,
@@ -200,21 +204,21 @@
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s4#0"
+      "step:s4#1",
+      "step:s4#1"
      ],
      "result": 14,
-     "reason": "7 + 7"
+     "reason": "add the length and the same again: 7 + 7"
     },
     {
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s4#1",
-      "step:s4#1"
+      "step:s4#2",
+      "step:s4#2"
      ],
      "result": 6,
-     "reason": "3 + 3"
+     "reason": "add the width and the same again: 3 + 3"
     },
     {
      "id": "s7",
@@ -350,6 +354,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       7,
       3
      ],
@@ -359,11 +364,11 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s1#2"
      ],
      "result": 21,
-     "reason": "7 × 3"
+     "reason": "multiply the length by the width: 7 × 3"
     },
     {
      "id": "s3",
@@ -389,6 +394,7 @@
       "step:s3"
      ],
      "result": [
+      "+",
       7,
       3,
       7,
@@ -400,11 +406,11 @@
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s4#1"
+      "step:s4#1",
+      "step:s4#2"
      ],
      "result": 10,
-     "reason": "7 + 3"
+     "reason": "add the length and the width: 7 + 3"
     },
     {
      "id": "s6",

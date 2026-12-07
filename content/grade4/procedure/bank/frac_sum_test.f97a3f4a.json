@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -34,73 +34,33 @@
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
       "given:nums#0",
-      "given:d"
+      "given:nums#1"
      ],
-     "result": 3,
-     "reason": "3/10 is 3 parts of size 1/10",
+     "result": 8,
+     "reason": "add the next of the parts: 3 + 5",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:nums#1",
-      "given:d"
-     ],
-     "result": 5,
-     "reason": "5/10 is 5 parts of size 1/10"
-    },
-    {
-     "id": "s4",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:nums#2",
-      "given:d"
-     ],
-     "result": 2,
-     "reason": "2/10 is 2 parts of size 1/10"
-    },
-    {
-     "id": "s5",
      "rule": "add.fact",
      "inputs": [
       "step:s2",
-      "step:s3"
-     ],
-     "result": 8,
-     "reason": "3 + 5"
-    },
-    {
-     "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s4"
+      "given:nums#2"
      ],
      "result": 10,
-     "reason": "8 + 2"
+     "reason": "add the next of the parts: 8 + 2"
     },
     {
-     "id": "s7",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:t_n",
-      "given:d"
-     ],
-     "result": 10,
-     "reason": "10/10 is 10 parts of size 1/10"
-    },
-    {
-     "id": "s8",
+     "id": "s4",
      "rule": "test.equal",
      "inputs": [
-      "step:s6",
-      "step:s7"
+      "step:s3",
+      "given:t_n"
      ],
      "result": true,
      "reason": "10 parts and 10 parts"

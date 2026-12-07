@@ -31,6 +31,7 @@
       "step:s1"
      ],
      "result": [
+      "×",
       2,
       60
      ],
@@ -40,7 +41,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": [
       0,
@@ -53,10 +54,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s3#1",
-      "step:s2#0"
+      "step:s2#1"
      ],
      "result": 12,
-     "reason": "6 × 2 = 12"
+     "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 2 = 12"
     },
     {
      "id": "s5",
@@ -75,6 +76,7 @@
       "given:d"
      ],
      "result": [
+      "÷",
       60,
       4
      ],
@@ -84,7 +86,7 @@
      "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s6#0"
+      "step:s6#1"
      ],
      "result": [
       0,
@@ -97,7 +99,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s7#1",
-      "step:s6#1"
+      "step:s6#2"
      ],
      "result": "divide",
      "reason": "6 tens is at least 4: make groups of 4",
@@ -113,7 +115,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s7#1",
-      "step:s6#1"
+      "step:s6#2"
      ],
      "result": 1,
      "reason": "how many 4s fit in 6 tens? 1, so 1 in the tens of the quotient",
@@ -125,7 +127,7 @@
      "id": "s10",
      "rule": "mul.one",
      "inputs": [
-      "step:s6#1",
+      "step:s6#2",
       "step:s9"
      ],
      "result": 4,
@@ -139,7 +141,7 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "6 − 4"
+     "reason": "take the tens used from the tens there are: 6 − 4"
     },
     {
      "id": "s12",
@@ -156,7 +158,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s12",
-      "step:s6#1"
+      "step:s6#2"
      ],
      "result": "divide",
      "reason": "20 ones is at least 4: make groups of 4",
@@ -172,7 +174,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s12",
-      "step:s6#1"
+      "step:s6#2"
      ],
      "result": 5,
      "reason": "how many 4s fit in 20 ones? 5, so 5 in the ones of the quotient",
@@ -185,7 +187,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s14",
-      "step:s6#1"
+      "step:s6#2"
      ],
      "result": 20,
      "reason": "5 × 4 = 20 ones used"
@@ -198,7 +200,7 @@
       "step:s15"
      ],
      "result": 0,
-     "reason": "20 − 20: nothing is left"
+     "reason": "take the ones used from the ones there are: 20 − 20: nothing is left"
     },
     {
      "id": "s17",
@@ -218,6 +220,7 @@
       "step:s17"
      ],
      "result": [
+      "×",
       3,
       15
      ],
@@ -227,7 +230,7 @@
      "id": "s19",
      "rule": "pv.split",
      "inputs": [
-      "step:s18#1"
+      "step:s18#2"
      ],
      "result": [
       5,
@@ -239,7 +242,7 @@
      "id": "s20",
      "rule": "mul.one",
      "inputs": [
-      "step:s18#0",
+      "step:s18#1",
       "step:s19#1"
      ],
      "result": 3,
@@ -259,10 +262,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s19#0",
-      "step:s18#0"
+      "step:s18#1"
      ],
      "result": 15,
-     "reason": "5 × 3 = 15"
+     "reason": "the ones digit of the minutes in one part times the ones digit of the parts: 5 × 3 = 15"
     },
     {
      "id": "s23",

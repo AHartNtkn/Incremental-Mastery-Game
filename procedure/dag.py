@@ -390,6 +390,11 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     for i, it in items.items():
         if i in routes:
             cands.setdefault(cls(it["family"]), []).append(i)
+    # a family whose problems are all readings (no non-base step on any route) teaches nothing: a problem of
+    # the domain, not a skill (ruling 10; P §7.16 rule 9)
+    readings = sorted(F for F in cands if not any(any(U[i]) for i in cands[F]))
+    for F in readings:
+        del cands[F]
     for F in cands:
         cands[F].sort(key=lambda i: _size_key(i, items[i]))
     for F in sorted(cands):
@@ -414,6 +419,8 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             memo[m] = embeds(small, routes[i][k])
         return memo[m]
 
+    written_atoms = {aof[it["anchor"]] for it in items.values() if it.get("anchor") in aof}
+
     def attempt(choice):
         """(dag pieces, {family: reason}) for one realization per family."""
         nodes, bad = {}, {}
@@ -436,6 +443,10 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                 alone, picks = True, {anchored}
             if alone or (all(len(u) == 1 for u in U[i]) and len(us) == 1):
                 x = next(iter(picks)) if alone else next(iter(U[i][0]))
+                if x in written_atoms and not items[i].get("anchor"):
+                    # a sampled problem that does an atom alone is a problem of the domain; the node is defined
+                    # by the problem written for its step (note 147 C5: nothing sampled crosses)
+                    continue
                 n = nodes.setdefault(x, {"kind": "step", "unit": x, "items": [], "generated": False, "families": []})
                 n["items"].append(i)
                 n["families"].append(F)
@@ -578,6 +589,9 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     # dag.json names no problem (procedure/tasks.md §3): a note names the family, never the realization
     notes = [f"family {F}: a realization was passed over only under the other families' current choices, so this "
              f"tuple may not be the least (note 67 C2)" for F in sorted(coupled_fams)]
+    if readings:
+        notes.append(f"{len(readings)} families are readings only, with no step to teach: problems of the domain, "
+                     f"not skills ({', '.join(readings)})")
     if dropped:
         notes.append(f"methods not taught (another method of every problem that uses them needs fewer units; note 144): "
                      f"{', '.join(sorted(dropped))}")
@@ -615,9 +629,11 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     out_nodes = []
     for v in topo:
         n = nodes[v]
+        # a node is titled by its step's own name; a family's title only where the node has no step name of its
+        # own (a sampled family's title describes problems, not the skill; note 147 C5)
         fam_title = next((names["families"][F]["title"] for F in n["families"] if F in names.get("families", {})), None)
         step_name = names.get("types", {}).get(v)
-        node = {"id": v, "title": fam_title or (step_name[:1].upper() + step_name[1:] if step_name else v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
+        node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
         if n["generated"]:

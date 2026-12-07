@@ -28,6 +28,7 @@
       "given:d"
      ],
      "result": [
+      "÷",
       360,
       2
      ],
@@ -37,7 +38,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s2#1"
      ],
      "result": [
       0,
@@ -51,7 +52,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s3#2",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": "divide",
      "reason": "3 hundreds is at least 2: make groups of 2",
@@ -67,7 +68,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s3#2",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 1,
      "reason": "how many 2s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
@@ -79,7 +80,7 @@
      "id": "s6",
      "rule": "mul.one",
      "inputs": [
-      "step:s2#1",
+      "step:s2#2",
       "step:s5"
      ],
      "result": 2,
@@ -93,7 +94,7 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "3 − 2"
+     "reason": "take the hundreds used from the hundreds there are: 3 − 2"
     },
     {
      "id": "s8",
@@ -110,7 +111,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s8",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": "divide",
      "reason": "16 tens is at least 2: make groups of 2",
@@ -126,7 +127,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s8",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 8,
      "reason": "how many 2s fit in 16 tens? 8, so 8 in the tens of the quotient",
@@ -139,7 +140,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s10",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 16,
      "reason": "8 × 2 = 16 tens used"
@@ -152,7 +153,7 @@
       "step:s11"
      ],
      "result": 0,
-     "reason": "16 − 16: nothing is left"
+     "reason": "take the tens used from the tens there are: 16 − 16: nothing is left"
     },
     {
      "id": "s13",
@@ -169,7 +170,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s13",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"

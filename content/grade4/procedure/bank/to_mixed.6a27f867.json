@@ -8,23 +8,13 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:n",
-      "given:d"
-     ],
-     "result": 13,
-     "reason": "13/3 is 13 parts of size 1/3"
-    },
-    {
-     "id": "s2",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s1",
+      "given:n",
       "given:d"
      ],
      "result": "make a whole",
@@ -37,43 +27,43 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s1",
+      "given:n",
       "given:d"
      ],
      "result": 4,
      "reason": "how many 3s fit in 13? 4",
      "after": [
-      "step:s2"
+      "step:s1"
      ]
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
-      "step:s3",
+      "step:s2",
       "given:d"
      ],
      "result": 12,
      "reason": "4 groups of 3 use up 12"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "sub.fact",
      "inputs": [
-      "step:s1",
-      "step:s4"
+      "given:n",
+      "step:s3"
      ],
      "result": 1,
-     "reason": "13 − 12"
+     "reason": "take what is used from what there is: 13 − 12"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:d"
      ],
      "result": [
@@ -83,11 +73,11 @@
      "reason": "the 1 part over, of size 1/3, is 1/3"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
-      "step:s6"
+      "step:s2",
+      "step:s5"
      ],
      "result": [
       4,

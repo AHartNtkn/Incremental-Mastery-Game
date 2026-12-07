@@ -45,6 +45,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       4,
       12
      ],
@@ -54,7 +55,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": [
       2,
@@ -66,7 +67,7 @@
      "id": "s3",
      "rule": "mul.one",
      "inputs": [
-      "step:s1#0",
+      "step:s1#1",
       "step:s2#1"
      ],
      "result": 4,
@@ -86,10 +87,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s2#0",
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": 8,
-     "reason": "2 × 4 = 8"
+     "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 4 = 8"
     },
     {
      "id": "s6",
@@ -105,8 +106,8 @@
      "id": "s7",
      "rule": "eq.write_product",
      "inputs": [
-      "step:s1#0",
       "step:s1#1",
+      "step:s1#2",
       "step:s6"
      ],
      "result": "4 × 12 = 48",
@@ -121,6 +122,7 @@
       "step:s6"
      ],
      "result": [
+      "÷",
       48,
       3
      ],
@@ -130,8 +132,8 @@
      "id": "s9",
      "rule": "eq.write_quotient",
      "inputs": [
-      "step:s8#0",
       "step:s8#1",
+      "step:s8#2",
       "given:letter"
      ],
      "result": "48 ÷ 3 = c",

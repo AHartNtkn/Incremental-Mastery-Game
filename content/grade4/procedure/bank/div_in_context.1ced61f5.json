@@ -32,6 +32,7 @@
       "given:story#0"
      ],
      "result": [
+      "÷",
       254,
       6
      ],
@@ -41,7 +42,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": [
       4,
@@ -55,7 +56,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s2#2",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "zero in this place",
      "reason": "2 hundreds is less than 6: no group of 6 hundreds",
@@ -84,7 +85,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "25 tens is at least 6: make groups of 6",
@@ -100,7 +101,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s4",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 4,
      "reason": "how many 6s fit in 25 tens? 4, so 4 in the tens of the quotient",
@@ -113,7 +114,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s6",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 24,
      "reason": "4 × 6 = 24 tens used"
@@ -203,7 +204,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s13",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": "divide",
      "reason": "14 ones is at least 6: make groups of 6",
@@ -219,7 +220,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s13",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 2,
      "reason": "how many 6s fit in 14 ones? 2, so 2 in the ones of the quotient",
@@ -232,7 +233,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s15",
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": 12,
      "reason": "2 × 6 = 12 ones used"
@@ -245,7 +246,7 @@
       "step:s16"
      ],
      "result": 2,
-     "reason": "14 − 12"
+     "reason": "take the ones used from the ones there are: 14 − 12"
     },
     {
      "id": "s18",

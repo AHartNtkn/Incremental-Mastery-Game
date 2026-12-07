@@ -556,6 +556,16 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "step:ang.full_turn": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:ang.is_straight": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "step:ang.read": {
    "in_scope": false,
    "kind": "domain",
@@ -686,6 +696,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "step:dec.write": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "step:dist.decide_from_candidate": {
    "in_scope": false,
    "kind": "domain",
@@ -697,11 +712,6 @@
    "weight": 0.0
   },
   "step:div.fact": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "step:div.one": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -791,16 +801,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "step:frac.of_parts": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "step:frac.unit_count": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "step:frac.via_benchmark": {
    "in_scope": false,
    "kind": "domain",
@@ -826,6 +826,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "step:geo.name_angle": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "step:geo.rect_sides": {
    "in_scope": false,
    "kind": "domain",
@@ -842,11 +847,6 @@
    "weight": 0.0
   },
   "step:ins.decide_here": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "step:line.count_on": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -946,6 +946,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "step:pv.combine": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "step:pv.compose": {
    "in_scope": false,
    "kind": "domain",
@@ -1011,6 +1016,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "step:pv.tenths_as_hundredths": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "step:pv.term_hundred_thousands": {
    "in_scope": false,
    "kind": "domain",
@@ -1042,6 +1052,11 @@
    "weight": 0.0
   },
   "step:pv.unit_product": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:pv.units_in": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -1161,11 +1176,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "step:scale.one_interval": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "step:sub.decide_lend_here": {
    "in_scope": false,
    "kind": "domain",
@@ -1182,6 +1192,11 @@
    "weight": 0.0
   },
   "step:sub.self": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:test.divides": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -1997,6 +2012,16 @@
     "rule": "ang.decide_inner"
    }
   },
+  "ang.full_turn": {
+   "step": {
+    "rule": "ang.full_turn"
+   }
+  },
+  "ang.is_straight": {
+   "step": {
+    "rule": "ang.is_straight"
+   }
+  },
   "ang.read": {
    "step": {
     "rule": "ang.read"
@@ -2141,19 +2166,6 @@
    }
   },
   "cnt.prev": {
-   "source_family": "closest_left",
-   "source_key": {
-    "instance": [
-     3,
-     "cnt.prev",
-     0
-    ],
-    "trace": [
-     3,
-     "cnt.prev",
-     0
-    ]
-   },
    "step": {
     "rule": "cnt.prev"
    }
@@ -2176,6 +2188,11 @@
   "dec.read_model": {
    "step": {
     "rule": "dec.read_model"
+   }
+  },
+  "dec.write": {
+   "step": {
+    "rule": "dec.write"
    }
   },
   "dist.decide_from_candidate": {
@@ -2294,19 +2311,14 @@
     "rule": "frac.decide_same"
    }
   },
-  "frac.of_parts": {
-   "step": {
-    "rule": "frac.of_parts"
-   }
-  },
-  "frac.unit_count": {
-   "step": {
-    "rule": "frac.unit_count"
-   }
-  },
   "frac.whole_as": {
    "step": {
     "rule": "frac.whole_as"
+   }
+  },
+  "geo.name_angle": {
+   "step": {
+    "rule": "geo.name_angle"
    }
   },
   "geo.rect_sides": {
@@ -2333,11 +2345,6 @@
      "place it here"
     ],
     "rule": "ins.decide_here"
-   }
-  },
-  "line.count_on": {
-   "step": {
-    "rule": "line.count_on"
    }
   },
   "logic.and": {
@@ -2403,57 +2410,23 @@
    }
   },
   "pv.add_ten": {
-   "source_family": "closest_left",
-   "source_key": {
-    "instance": [
-     2,
-     "pv.add_ten",
-     0
-    ],
-    "trace": [
-     2,
-     "pv.add_ten",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.add_ten"
    }
   },
   "pv.all_zero": {
-   "source_family": "area_perimeter",
-   "source_key": {
-    "instance": [
-     0,
-     "pv.all_zero",
-     0
-    ],
-    "trace": [
-     0,
-     "pv.all_zero",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.all_zero"
    }
   },
   "pv.bring_down": {
-   "source_family": "closest_left",
-   "source_key": {
-    "instance": [
-     0,
-     "pv.bring_down",
-     0
-    ],
-    "trace": [
-     0,
-     "pv.bring_down",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.bring_down"
+   }
+  },
+  "pv.combine": {
+   "step": {
+    "rule": "pv.combine"
    }
   },
   "pv.compose": {
@@ -2488,19 +2461,6 @@
    }
   },
   "pv.ones": {
-   "source_family": "area_perimeter",
-   "source_key": {
-    "instance": [
-     0,
-     "pv.ones",
-     0
-    ],
-    "trace": [
-     0,
-     "pv.ones",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.ones"
    }
@@ -2526,19 +2486,6 @@
    }
   },
   "pv.tens_count": {
-   "source_family": "area_perimeter",
-   "source_key": {
-    "instance": [
-     0,
-     "pv.tens_count",
-     0
-    ],
-    "trace": [
-     0,
-     "pv.tens_count",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.tens_count"
    }
@@ -2574,37 +2521,16 @@
    }
   },
   "pv.unit_product": {
-   "source_family": "mul_2by2",
-   "source_key": {
-    "instance": [
-     1,
-     "pv.unit_product",
-     0
-    ],
-    "trace": [
-     1,
-     "pv.unit_product",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.unit_product"
    }
   },
+  "pv.units_in": {
+   "step": {
+    "rule": "pv.units_in"
+   }
+  },
   "pv.zero_out": {
-   "source_family": "estimate_total",
-   "source_key": {
-    "instance": [
-     0,
-     "pv.zero_out",
-     0
-    ],
-    "trace": [
-     0,
-     "pv.zero_out",
-     0
-    ]
-   },
    "step": {
     "rule": "pv.zero_out"
    }
@@ -2721,11 +2647,6 @@
     "rule": "rnd.decide_down_half"
    }
   },
-  "scale.one_interval": {
-   "step": {
-    "rule": "scale.one_interval"
-   }
-  },
   "sub.decide_lend_here": {
    "step": {
     "feature": "the next place holds 0",
@@ -2749,39 +2670,18 @@
    }
   },
   "sub.fact": {
-   "source_family": "closest_left",
-   "source_key": {
-    "instance": [
-     0,
-     "sub.fact",
-     0
-    ],
-    "trace": [
-     0,
-     "sub.fact",
-     0
-    ]
-   },
    "step": {
     "rule": "sub.fact"
    }
   },
   "sub.self": {
-   "source_family": "closest_left",
-   "source_key": {
-    "instance": [
-     2,
-     "sub.self",
-     0
-    ],
-    "trace": [
-     2,
-     "sub.self",
-     0
-    ]
-   },
    "step": {
     "rule": "sub.self"
+   }
+  },
+  "test.divides": {
+   "step": {
+    "rule": "test.divides"
    }
   },
   "test.equal": {

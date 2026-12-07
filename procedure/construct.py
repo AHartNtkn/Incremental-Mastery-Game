@@ -526,7 +526,20 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
             for a in sorted(new, key=lambda a: first_use[a]):
                 order.append(a)
                 placed.add(a)
-                anchors[a] = new[a]
+                # the atom is placed by the sampled row, but its anchor is a problem written for its step alone
+                # when the subject writes one (note 147 C5: a node's definition is its step's, and nothing
+                # sampled crosses to the problem side)
+                k = next(k for k in keys if k.split("/")[0] == new[a] and a in arows[k])
+                got = write(a, k, next(t for t in rws[k] if aof.get(t) == a))
+                if got is not None and a in dec:
+                    got["theta"] = dec[a]["theta"]
+                if got is not None and {aof.get(x) for tr in got.get("traces") or [] for x in
+                                        step_types(tr.get("steps") or [], P)} - {None} == {a}:
+                    anchors[a] = got["id"]
+                    problems.append(got)
+                    written.append(a)
+                else:
+                    anchors[a] = new[a]
             continue
         open_ = sorted((k for k in keys if any(a not in placed for a in arows[k])),
                        key=lambda k: (len([a for a in arows[k] if a not in placed]), keys.index(k)))

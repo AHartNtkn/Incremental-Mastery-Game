@@ -1,56 +1,22 @@
 {
  "id": "anchor-rel.equal_groups_total",
  "family": "step:rel.equal_groups_total",
- "numbers": "written (the inputs of W-sum_times-gate step s8)",
+ "numbers": "written (the inputs of whole_times_story.1414675c step s1)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "How many miles does the runner run in 4 days?",
+   "text": "A runner runs 8/10 mile each day for 7 days. How many miles does the runner run, as a fraction?",
    "asks": [
     {
      "situation": "equal_groups_total",
      "q": [
-      4,
-      5
-     ]
-    },
-    {
-     "situation": "equal_groups_total",
-     "q": [
-      4,
-      1
-     ]
-    },
-    {
-     "situation": "equal_groups_total",
-     "q": [
-      4,
-      2
-     ]
-    },
-    {
-     "situation": "equal_groups_total",
-     "q": [
-      4,
-      2
+      7,
+      8
      ]
     }
    ]
   },
-  "in1": {
-   "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 2/5 mile.",
-   "asks": [
-    {
-     "situation": "join",
-     "q": [
-      1,
-      2,
-      2
-     ]
-    }
-   ]
-  },
-  "in2": 5
+  "in1": 8
  },
  "traces": [
   {
@@ -62,14 +28,14 @@
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:in0",
-      "given:in1",
-      "given:in2"
+      "given:in1"
      ],
      "result": [
-      4,
-      5
+      "×",
+      7,
+      8
      ],
-     "reason": "the clause reads: equal groups, 4 and 5, and the total is wanted: it is the product of the two"
+     "reason": "the clause reads: equal groups, × and 7, and the total is wanted: it is the product of the two"
     }
    ]
   }

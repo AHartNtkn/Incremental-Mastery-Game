@@ -45,6 +45,7 @@
       "given:story#0"
      ],
      "result": [
+      "+",
       16,
       17
      ],
@@ -54,7 +55,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": [
       6,
@@ -66,7 +67,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": [
       7,
@@ -177,6 +178,7 @@
       "step:s11"
      ],
      "result": [
+      "÷",
       33,
       4
      ],
@@ -186,8 +188,8 @@
      "id": "s13",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s12#0",
-      "step:s12#1"
+      "step:s12#1",
+      "step:s12#2"
      ],
      "result": 8,
      "reason": "how many 4s fit in 33? 8"
@@ -197,7 +199,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s13",
-      "step:s12#1"
+      "step:s12#2"
      ],
      "result": 32,
      "reason": "8 groups of 4 use up 32"
@@ -206,7 +208,7 @@
      "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s12#0"
+      "step:s12#1"
      ],
      "result": [
       3,

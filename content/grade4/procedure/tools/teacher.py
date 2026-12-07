@@ -197,8 +197,8 @@ def setup(t, part, i=0, extra=(), why=None, show=None, then=None):
     if sit == "perimeter" and len(q) == 4:
         sides = t.step("geo.rect_sides", [part, *ctx, *extra], (f"a square has four sides of {q[0]}" if q[0] == q[1] else f"a rectangle has two sides of {q[0]} and two of {q[1]}"), result=q)
         extra = [sides]
-    r = t.step(f"rel.{sit}", [part, *ctx, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=q)
-    xs = [r[k] for k in range(len(q))]
+    r = t.step(f"rel.{sit}", [part, *ctx, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=[P.INVERSE[pat], *q])
+    xs = [r[k + 1] for k in range(len(q))]
     if then:      # what is done with the relation before it is worked (an equation written from it)
         then(Ref(r.ref, r.value), xs)
     return Op(P.INVERSE[pat]), xs
@@ -208,8 +208,8 @@ def read_rel(t, sit, refs, why):
     """A relation read from a figure or from quantities already found (review 13 S-2), keyed like the same
     relation read from a clause (rel.*); then, where two methods are taught, the choice (as in setup)."""
     q = [x.value for x in refs]
-    r = t.step(f"rel.{sit}", refs, why, result=q)
-    xs = [r[k] for k in range(len(q))]
+    r = t.step(f"rel.{sit}", refs, why, result=[P.INVERSE[P.PATTERN[sit]], *q])
+    xs = [r[k + 1] for k in range(len(q))]
     ask = {"situation": sit, "q": q}
     return Op(P.INVERSE[P.PATTERN[sit]]), xs
 
@@ -421,11 +421,11 @@ def add_any(t, a, b, wa="the first number", wb="the second number"):
     if not _add_fact(a.value, b.value) and disjoint([a.value, b.value]):
         return combine(t, [a, b])
     if _add_fact(a.value, b.value):
-        return t.step("add.fact", [a, b], f"{a.value} + {b.value}")
+        return t.step("add.fact", [a, b], f"add {wa} and {wb}: {a.value} + {b.value}")
     return as_number(t, column_add(t, a, b, wa, wb), "the sum")
 
 
-def sub_digits(t, a, b, lead=""):
+def sub_digits(t, a, b, lead="take one number from the other: "):
     """a − b within the facts; a number minus itself is 0 whatever its size (sub.self; review 3 M6)."""
     if a.value == b.value:
         return t.step("sub.self", [a, b], f"{lead}{a.value} − {a.value}: nothing is left")
@@ -434,7 +434,7 @@ def sub_digits(t, a, b, lead=""):
 
 def sub_any(t, a, b, wa="the larger number", wb="the number taken away", off=0):
     if a.value == b.value or _add_fact(b.value, a.value - b.value):
-        return sub_digits(t, a, b)
+        return sub_digits(t, a, b, f"take {wb} from {wa}: ")
     return as_number(t, column_sub(t, a, b, wa, wb, off), "the difference")
 
 
@@ -443,7 +443,7 @@ def sub_many(t, w, parts, what="the parts taken away"):
     x = w
     for k in parts:
         if not isinstance(x, list) and k.value <= x.value and _add_fact(k.value, x.value - k.value):
-            x = sub_digits(t, x, k)
+            x = sub_digits(t, x, k, f"take the next of {what} from what is left: ")
         else:
             x = column_sub(t, x, k, "what is left so far", f"the next of {what}")
     return as_number(t, x, "what is left") if isinstance(x, list) else x
@@ -461,7 +461,7 @@ def add_many(t, refs, what="the parts"):
     if all(r.value <= 9 for r in refs):
         s_ = refs[0]
         for x in refs[1:]:
-            s_ = _plus(t, s_, x, f"{s_.value} + {x.value}")
+            s_ = _plus(t, s_, x, f"add the next of {what}: {s_.value} + {x.value}")
         return s_
     return as_number(t, column_add_many(t, refs, [f"one of {what}"] * len(refs)), "the sum")
 
@@ -491,7 +491,7 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     if 1 in (a.value, b.value):
         return times_one(t, a, b)
     if a.value <= 9 and b.value <= 9:
-        return t.step("mul.fact", [a, b], f"{a.value} × {b.value}")
+        return t.step("mul.fact", [a, b], f"multiply {wa} by {wb}: {a.value} × {b.value}")
     if _pow10(a.value) or _pow10(b.value):
         p, other = (a, b) if _pow10(a.value) else (b, a)
         if other.value <= 9_999:
@@ -516,7 +516,7 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     parts = []
     for ka, da in pa:
         for kb, db in pb:
-            p = fact_or_one(t, da, db, f"{da.value} × {db.value} = {da.value * db.value}")
+            p = fact_or_one(t, da, db, f"the {PLACE[ka]} digit of {wa} times the {PLACE[kb]} digit of {wb}: {da.value} × {db.value} = {da.value * db.value}")
             if ka and kb:
                 va, vb = value(ka, da, "a"), value(kb, db, "b")
                 u = t.step("pv.unit_product", [va, vb], f"{PLACE[ka]} times {PLACE[kb]} make {PLACE[ka + kb]}")
@@ -583,10 +583,10 @@ def quotient(t, a, b, what="the number being divided"):
         return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}")
     if a.value == b.value:
         return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
-    fact = b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0
-    if b.value == 10 and a.value % 10 == 0 and a.value <= 990:
+    ok = lambda rule, v: P.PRODUCTIONS[rule]["in_bounds"](v)
+    if ok("pv.div10", [a.value, b.value]):
         return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
-    if fact:
+    if ok("div.fact", [a.value, b.value]):
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
     if r.value:
@@ -598,7 +598,7 @@ def divides(t, n, k, what="the number"):
     """Whether k divides n: a fact when n is in k's facts; otherwise divide and look at what is left, or,
     for 2, 5 and 10, read the ones digit. Both are written; the skill bag keeps the one the problems need
     (procedure/dag.py choose_methods, note 144; LOG item 30)."""
-    if 1 <= k.value <= 10 and n.value <= 10 * k.value:
+    if P.PRODUCTIONS["test.divides"]["in_bounds"]([n.value, k.value]):
         return t.step("test.divides", [n, k], f"is {n.value} in the {k.value}s facts?")
     if k.value in (2, 5, 10) and t.pick(f"divides/{n.ref}", ["the ones digit", "divide"], f"whether {k.value} divides {n.value:,}") == "the ones digit":
         ones = chart(t, n, what)[0]
@@ -615,8 +615,10 @@ def divides(t, n, k, what="the number"):
 # ------------------------------------------------------------------ factors
 def partner(t, n, K):
     """The other factor of a pair, once K is known to divide n: a fact, or the quotient already found."""
-    if n.value <= 10 * K.value:
+    if P.PRODUCTIONS["div.fact"]["in_bounds"]([n.value, K.value]):
         return t.step("div.fact", [n, K], f"{K.value} × what is {n.value}? {n.value // K.value}")
+    if P.PRODUCTIONS["pv.place_ratio"]["in_bounds"]([n.value, K.value]):
+        return t.step("pv.place_ratio", [n, K], f"{n.value:,} is {K.value:,} with its digits moved left: {K.value:,} × {n.value // K.value:,} = {n.value:,}")
     q = getattr(t, "last_quotient", None)
     if isinstance(q, list):
         return compose(t, q, "the quotient: the partner")
@@ -799,7 +801,8 @@ def unit_counts(t, ns, d):
     if len(ns) > 1:
         t.step("frac.decide_same", [d, d], f"all are in {parts_name(d.value)}: the parts are the same size, so the counts can be worked",
                (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other"))
-    return [t.step("frac.unit_count", [n, d], f"{n.value}/{d.value} is {n.value} parts of size 1/{d.value}") for n in ns]
+    # each numerator is the count of parts of size 1/d as displayed: a reading, not a step (P §7.16 rule 9)
+    return list(ns)
 
 
 def of_parts(t, n, d, why=""):
@@ -896,7 +899,7 @@ def whole_as(t, d):
     """A whole written as parts, once per denominator in a trace, then reused (LOG item 78; review 20 L-2)."""
     wholes = t.__dict__.setdefault("wholes_as", {})
     if d.ref not in wholes:
-        wholes[d.ref] = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}")
+        wholes[d.ref] = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}")[0]
     return wholes[d.ref]
 
 
@@ -936,7 +939,7 @@ def mixed_sub(t, w1, n1, w2, n2, d, missing=False):
     if n1.value < n2.value:
         t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
         w1 = t.step("cnt.prev", [w1], f"one whole fewer: {w1.value} − 1")
-        one = t.step("frac.whole_as", [d], f"the whole traded is {d.value}/{d.value}")     # LOG item 51; review 9 M-3
+        one = t.step("frac.whole_as", [d], f"the whole traded is {d.value}/{d.value}")[0]     # LOG item 51; review 9 M-3
         n1 = add_any(t, n1, one, "the parts", "one whole's parts")
     else:
         t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are enough to take {n2.value} away", opts)

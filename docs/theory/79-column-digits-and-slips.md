@@ -126,9 +126,11 @@ the bank by the §1 computation:
 | `pv.bring_down` | 42 of 43. One long-division occurrence takes inputs from two numbers | open until the long-division layout gives that product a cell |
 | `add.fact`, `sub.fact`, `div.qdigit`, `sub.self`, `sub.lend` | have rack occurrences (`add.fact` 112, `sub.fact` 80, `div.qdigit` 83, `sub.self` 53, `sub.lend` 5) | infeasible; note 78's type-sized board, every occurrence |
 
-A written anchor `step:<production>` isolates one step of a chart trace,
-so its layout is that trace's chart cut to the step's column. That gives
-`pv.ones`' anchor a cell.
+A written anchor `step:<production>` is its step posed alone, so its
+layout is a one-column chart of the step's own inputs, never the chart of
+the sampled trace it was cut from (note 147 C5; the project lead's ruling
+of 12-03 that a skill's own definition determines its problems' form).
+That gives `pv.ones`' anchor a cell.
 
 **The board types put their product in a working cell.** For `add.fact`
 in a column, the player drags the column's two digits onto the sum on

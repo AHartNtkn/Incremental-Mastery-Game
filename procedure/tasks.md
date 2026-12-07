@@ -155,7 +155,7 @@ Problem-side rows (4–7, 9) exclude, for each subject:
 `content/<subject>/procedure/`: `domain/`, `bank/`, `extend.json`,
 `split.json`, `anchors.json`, `anchor_families.json`, `defined_by.json`,
 and the skill side's tools (`tools/build.py`, `tools/split_anchor.py`,
-`tools/definitions_hook.py`; Book I's `tools/test_menus.py`, which
+Book I's `tools/definitions_hook.py` and `tools/test_menus.py`, which
 replays the bank). What they read from the skill side is
 `content/<subject>/dag.json`, `content/<subject>/skills.json`,
 `families.json` (the families' declarations), the step library

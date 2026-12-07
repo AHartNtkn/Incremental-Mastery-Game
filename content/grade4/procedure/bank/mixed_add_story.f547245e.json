@@ -31,7 +31,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -40,6 +40,7 @@
       "given:story#0"
      ],
      "result": [
+      "+",
       [
        1,
        3
@@ -70,42 +71,22 @@
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
       "given:n1",
-      "given:d"
+      "given:n2"
      ],
-     "result": 3,
-     "reason": "3/4 is 3 parts of size 1/4",
+     "result": 6,
+     "reason": "add the first parts and the second parts: 3 + 3",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:n2",
-      "given:d"
-     ],
-     "result": 3,
-     "reason": "3/4 is 3 parts of size 1/4"
-    },
-    {
-     "id": "s5",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s3",
-      "step:s4"
-     ],
-     "result": 6,
-     "reason": "3 + 3"
-    },
-    {
-     "id": "s6",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:d"
      ],
      "result": "make a whole",
@@ -118,20 +99,20 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "sub.fact",
      "inputs": [
-      "step:s5",
+      "step:s3",
       "given:d"
      ],
      "result": 2,
-     "reason": "6 − 4",
+     "reason": "take one whole's parts from the parts: 6 − 4",
      "after": [
-      "step:s6"
+      "step:s4"
      ]
     },
     {
-     "id": "s8",
+     "id": "s6",
      "rule": "cnt.next",
      "inputs": [
       "given:w1"
@@ -140,10 +121,10 @@
      "reason": "one more whole: 1 + 1"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s7",
+      "step:s5",
       "given:d"
      ],
      "result": [
@@ -153,11 +134,11 @@
      "reason": "the 2 parts over, of size 1/4, are 2/4"
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
-      "step:s8",
-      "step:s9"
+      "step:s6",
+      "step:s7"
      ],
      "result": [
       2,
@@ -172,7 +153,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s13",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -181,6 +162,7 @@
       "given:story#0"
      ],
      "result": [
+      "+",
       [
        1,
        3
@@ -211,61 +193,44 @@
     },
     {
      "id": "s3",
-     "rule": "frac.unit_count",
+     "rule": "frac.whole_as",
      "inputs": [
-      "given:n1",
       "given:d"
      ],
-     "result": 3,
-     "reason": "3/4 is 3 parts of size 1/4",
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "frac.unit_count",
+     "rule": "add.fact",
      "inputs": [
-      "given:n2",
-      "given:d"
+      "step:s3#0",
+      "given:n1"
      ],
-     "result": 3,
-     "reason": "3/4 is 3 parts of size 1/4"
+     "result": 7,
+     "reason": "add the parts in the wholes and the extra parts: 4 + 3"
     },
     {
      "id": "s5",
-     "rule": "frac.whole_as",
+     "rule": "add.fact",
      "inputs": [
-      "given:d"
+      "step:s4",
+      "given:n2"
      ],
-     "result": 4,
-     "reason": "a whole is 4/4"
+     "result": 10,
+     "reason": "add the first number's parts and the second number's parts: 7 + 3"
     },
     {
      "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s3"
-     ],
-     "result": 7,
-     "reason": "4 + 3"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s6",
-      "step:s4"
-     ],
-     "result": 10,
-     "reason": "7 + 3"
-    },
-    {
-     "id": "s8",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s7",
+      "step:s5",
       "given:d"
      ],
      "result": "make a whole",
@@ -278,43 +243,43 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s7",
+      "step:s5",
       "given:d"
      ],
      "result": 2,
      "reason": "how many 4s fit in 10? 2",
      "after": [
-      "step:s8"
+      "step:s6"
      ]
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "step:s9",
+      "step:s7",
       "given:d"
      ],
      "result": 8,
      "reason": "2 groups of 4 use up 8"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "sub.fact",
      "inputs": [
-      "step:s7",
-      "step:s10"
+      "step:s5",
+      "step:s8"
      ],
      "result": 2,
-     "reason": "10 − 8"
+     "reason": "take what is used from what there is: 10 − 8"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s11",
+      "step:s9",
       "given:d"
      ],
      "result": [
@@ -324,11 +289,11 @@
      "reason": "the 2 parts over, of size 1/4, are 2/4"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "ans.state",
      "inputs": [
-      "step:s9",
-      "step:s12"
+      "step:s7",
+      "step:s10"
      ],
      "result": [
       2,

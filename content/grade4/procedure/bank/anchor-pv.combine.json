@@ -1,0 +1,35 @@
+{
+ "id": "anchor-pv.combine",
+ "family": "step:pv.combine",
+ "numbers": "written (the inputs of from_expanded.e58bfa29 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 700000,
+  "in1": 5000,
+  "in2": 200,
+  "in3": 10,
+  "in4": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3",
+      "given:in4"
+     ],
+     "result": 705219,
+     "reason": "no two of them share a place: write each digit in its place, 705,219"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.combine"
+}

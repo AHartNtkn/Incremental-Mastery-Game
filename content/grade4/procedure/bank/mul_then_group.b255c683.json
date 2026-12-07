@@ -45,6 +45,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       8,
       10
      ],
@@ -54,8 +55,8 @@
      "id": "s2",
      "rule": "pv.times_pow10",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s1#2"
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up"
@@ -69,6 +70,7 @@
       "step:s2"
      ],
      "result": [
+      "÷",
       80,
       3
      ],
@@ -78,7 +80,7 @@
      "id": "s4",
      "rule": "pv.split",
      "inputs": [
-      "step:s3#0"
+      "step:s3#1"
      ],
      "result": [
       0,
@@ -91,7 +93,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4#1",
-      "step:s3#1"
+      "step:s3#2"
      ],
      "result": "divide",
      "reason": "8 tens is at least 3: make groups of 3",
@@ -107,7 +109,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s4#1",
-      "step:s3#1"
+      "step:s3#2"
      ],
      "result": 2,
      "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
@@ -120,7 +122,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s6",
-      "step:s3#1"
+      "step:s3#2"
      ],
      "result": 6,
      "reason": "2 × 3 = 6 tens used"
@@ -133,7 +135,7 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s9",
@@ -150,7 +152,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s9",
-      "step:s3#1"
+      "step:s3#2"
      ],
      "result": "divide",
      "reason": "20 ones is at least 3: make groups of 3",
@@ -166,7 +168,7 @@
      "rule": "div.qdigit",
      "inputs": [
       "step:s9",
-      "step:s3#1"
+      "step:s3#2"
      ],
      "result": 6,
      "reason": "how many 3s fit in 20 ones? 6, so 6 in the ones of the quotient",
@@ -179,7 +181,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s11",
-      "step:s3#1"
+      "step:s3#2"
      ],
      "result": 18,
      "reason": "6 × 3 = 18 ones used"

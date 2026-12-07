@@ -59,12 +59,14 @@ def main():
     inputs = construct.decision_inputs([q for q in bank if not q.get("written_anchor")], P)
     an = construct.anchor_order(R, construct.atom_of(spl), write, P, inputs=inputs)
     written = an["problems"]
-    # Every atom gets a single-step problem, so each node of the DAG has an item to pose: where no bank problem
-    # does that atom's step alone, one is written from its first use on the traces (the DAG's C3 gate).
+    # Every atom gets a single-step problem written for it, so each node of the DAG has an item to pose and a
+    # definition that is its step's (note 147 C5: nothing sampled crosses). A sampled problem that does the
+    # step alone still places the atom in the order, but never stands as its anchor: one is written from the
+    # step's first use on the traces, and the anchor points at it.
     aof = construct.atom_of(spl)
     base = set(P.BASE)
     alone = set()
-    for q in bank + written:
+    for q in written:
         for t in q.get("traces") or []:
             us = {aof.get(st["rule"]) for st in t["steps"] if st["rule"] not in base}
             if len(us) == 1:
@@ -79,6 +81,8 @@ def main():
             w = write(atom, f"{hit[0]}/{hit[1]}", hit[2])
             if all(x["id"] != w["id"] for x in written):
                 written.append(w)
+            if atom in an["anchors"]:
+                an["anchors"][atom] = w["id"]
     for q in written:
         (bdir / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         rule = q["family"].split(":", 1)[1]
@@ -91,7 +95,7 @@ def main():
     fpath.write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
-    print(f"{len(spl['atoms'])} atoms, {len(an['order']) - len(an['problems'])} anchored by sampled problems, "
+    print(f"{len(spl['atoms'])} atoms, {sum(1 for a in an['anchors'] if not any(q['id'] == an['anchors'][a] for q in written))} anchored by sampled problems, "
           f"{len(written)} single-step problems written")
 
 

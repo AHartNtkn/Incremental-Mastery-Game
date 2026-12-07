@@ -22,7 +22,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -30,48 +30,42 @@
      "inputs": [
       "given:d"
      ],
-     "result": 12,
+     "result": [
+      12,
+      12
+     ],
      "reason": "1 whole is 12/12"
     },
     {
      "id": "s2",
-     "rule": "frac.unit_count",
-     "inputs": [
-      "given:n",
-      "given:d"
-     ],
-     "result": 4,
-     "reason": "4/12 is 4 parts of size 1/12"
-    },
-    {
-     "id": "s3",
      "rule": "rel.add_to_make",
      "inputs": [
       "given:story#0",
-      "step:s1",
-      "step:s2"
+      "step:s1#0",
+      "given:n"
      ],
      "result": [
+      "−",
       12,
       4
      ],
      "reason": "what is added to 4 to make 12 is the missing part (1 = 12/12)"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3#0",
-      "step:s3#1"
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": 8,
-     "reason": "12 − 4"
+     "reason": "take the parts given from the parts in a whole: 12 − 4"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:d"
      ],
      "result": [

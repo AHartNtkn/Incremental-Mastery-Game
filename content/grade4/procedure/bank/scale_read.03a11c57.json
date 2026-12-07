@@ -30,6 +30,7 @@
       "step:s1"
      ],
      "result": [
+      "÷",
       200,
       4
      ],
@@ -39,7 +40,7 @@
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s2#1"
      ],
      "result": [
       0,
@@ -53,7 +54,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s3#2",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": "zero in this place",
      "reason": "2 hundreds is less than 4: no group of 4 hundreds",
@@ -82,7 +83,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s5",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": "divide",
      "reason": "20 tens is at least 4: make groups of 4",
@@ -98,7 +99,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s5",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 5,
      "reason": "how many 4s fit in 20 tens? 5, so 5 in the tens of the quotient",
@@ -111,7 +112,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s7",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 20,
      "reason": "5 × 4 = 20 tens used"
@@ -124,7 +125,7 @@
       "step:s8"
      ],
      "result": 0,
-     "reason": "20 − 20: nothing is left"
+     "reason": "take the tens used from the tens there are: 20 − 20: nothing is left"
     },
     {
      "id": "s10",
@@ -141,7 +142,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s10",
-      "step:s2#1"
+      "step:s2#2"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"
@@ -173,6 +174,7 @@
       "step:s12"
      ],
      "result": [
+      "×",
       3,
       50
      ],
@@ -182,7 +184,7 @@
      "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s14#1"
+      "step:s14#2"
      ],
      "result": [
       0,
@@ -195,10 +197,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s15#1",
-      "step:s14#0"
+      "step:s14#1"
      ],
      "result": 15,
-     "reason": "5 × 3 = 15"
+     "reason": "the tens digit of the amount in each times the ones digit of the intervals: 5 × 3 = 15"
     },
     {
      "id": "s17",

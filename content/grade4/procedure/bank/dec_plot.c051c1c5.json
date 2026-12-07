@@ -53,6 +53,7 @@
       "step:s3"
      ],
      "result": [
+      "÷",
       10,
       10
      ],
@@ -62,21 +63,20 @@
      "id": "s5",
      "rule": "div.self",
      "inputs": [
-      "step:s4#0",
-      "step:s4#1"
+      "step:s4#1",
+      "step:s4#2"
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1"
     },
     {
      "id": "s6",
-     "rule": "line.count_on",
+     "rule": "ans.state",
      "inputs": [
-      "step:s1#0",
-      "step:s5"
+      "step:s1#0"
      ],
      "result": 7,
-     "reason": "each tick is one of the tenths: count 7 ticks on from 0"
+     "reason": "the point is 7 ticks on from 0"
     }
    ]
   }

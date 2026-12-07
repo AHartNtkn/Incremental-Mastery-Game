@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s89",
+   "answer": "step:s96",
    "steps": [
     {
      "id": "s1",
@@ -165,7 +165,7 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s13",
@@ -388,7 +388,7 @@
       "step:s28"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s30",
@@ -586,7 +586,7 @@
       "step:s43"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s45",
@@ -845,7 +845,7 @@
       "step:s63"
      ],
      "result": 1,
-     "reason": "8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7"
     },
     {
      "id": "s65",
@@ -904,7 +904,7 @@
       "step:s68"
      ],
      "result": 6,
-     "reason": "13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7"
     },
     {
      "id": "s70",
@@ -1008,7 +1008,7 @@
       "step:s76"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s78",
@@ -1103,22 +1103,111 @@
     },
     {
      "id": "s85",
-     "rule": "test.divides",
+     "rule": "div.qdigit",
      "inputs": [
       "given:n",
       "step:s83"
      ],
-     "result": false,
-     "reason": "is 83 in the 9s facts?",
+     "result": 9,
+     "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s84"
      ]
     },
     {
      "id": "s86",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s85",
+      "step:s83"
+     ],
+     "result": 81,
+     "reason": "9 groups of 9 use up 81"
+    },
+    {
+     "id": "s87",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s86"
+     ],
+     "result": [
+      1,
+      8
+     ],
+     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s88",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s87#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s89",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s87#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 3 − 1",
+     "after": [
+      "step:s88"
+     ]
+    },
+    {
+     "id": "s90",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s87#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s91",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s87#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s90"
+     ]
+    },
+    {
+     "id": "s92",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s89"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s93",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s85"
+      "step:s92"
      ],
      "result": "go on",
      "reason": "9 does not divide it: no pair, go on",
@@ -1130,7 +1219,7 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s87",
+     "id": "s94",
      "rule": "cnt.next",
      "inputs": [
       "step:s83"
@@ -1138,14 +1227,14 @@
      "result": 10,
      "reason": "the next number to try: 10",
      "after": [
-      "step:s86"
+      "step:s93"
      ]
     },
     {
-     "id": "s88",
+     "id": "s95",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s87",
+      "step:s94",
       "step:s1#1"
      ],
      "result": "stop",
@@ -1158,7 +1247,7 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s89",
+     "id": "s96",
      "rule": "fac.is_prime",
      "inputs": [
       "step:s1#0",
@@ -1167,14 +1256,14 @@
      "result": true,
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
-      "step:s88"
+      "step:s95"
      ]
     }
    ]
   },
   {
    "method": "taught: whether 5 divides 83 by divide",
-   "answer": "step:s101",
+   "answer": "step:s108",
    "steps": [
     {
      "id": "s1",
@@ -1330,7 +1419,7 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s13",
@@ -1553,7 +1642,7 @@
       "step:s28"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s30",
@@ -1696,7 +1785,7 @@
       "step:s39"
      ],
      "result": 3,
-     "reason": "8 − 5"
+     "reason": "take the tens used from the tens there are: 8 − 5"
     },
     {
      "id": "s41",
@@ -1900,7 +1989,7 @@
       "step:s55"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s57",
@@ -2159,7 +2248,7 @@
       "step:s75"
      ],
      "result": 1,
-     "reason": "8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7"
     },
     {
      "id": "s77",
@@ -2218,7 +2307,7 @@
       "step:s80"
      ],
      "result": 6,
-     "reason": "13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7"
     },
     {
      "id": "s82",
@@ -2322,7 +2411,7 @@
       "step:s88"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s90",
@@ -2417,22 +2506,111 @@
     },
     {
      "id": "s97",
-     "rule": "test.divides",
+     "rule": "div.qdigit",
      "inputs": [
       "given:n",
       "step:s95"
      ],
-     "result": false,
-     "reason": "is 83 in the 9s facts?",
+     "result": 9,
+     "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s96"
      ]
     },
     {
      "id": "s98",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s97",
+      "step:s95"
+     ],
+     "result": 81,
+     "reason": "9 groups of 9 use up 81"
+    },
+    {
+     "id": "s99",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s98"
+     ],
+     "result": [
+      1,
+      8
+     ],
+     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s100",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s99#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s101",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s99#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 3 − 1",
+     "after": [
+      "step:s100"
+     ]
+    },
+    {
+     "id": "s102",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s99#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s103",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s99#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s102"
+     ]
+    },
+    {
+     "id": "s104",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s101"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s105",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s97"
+      "step:s104"
      ],
      "result": "go on",
      "reason": "9 does not divide it: no pair, go on",
@@ -2444,7 +2622,7 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s99",
+     "id": "s106",
      "rule": "cnt.next",
      "inputs": [
       "step:s95"
@@ -2452,14 +2630,14 @@
      "result": 10,
      "reason": "the next number to try: 10",
      "after": [
-      "step:s98"
+      "step:s105"
      ]
     },
     {
-     "id": "s100",
+     "id": "s107",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s99",
+      "step:s106",
       "step:s1#1"
      ],
      "result": "stop",
@@ -2472,7 +2650,7 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s101",
+     "id": "s108",
      "rule": "fac.is_prime",
      "inputs": [
       "step:s1#0",
@@ -2481,14 +2659,14 @@
      "result": true,
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
-      "step:s100"
+      "step:s107"
      ]
     }
    ]
   },
   {
    "method": "taught: whether 2 divides 83 by divide",
-   "answer": "step:s98",
+   "answer": "step:s105",
    "steps": [
     {
      "id": "s1",
@@ -2589,7 +2767,7 @@
       "step:s7"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s9",
@@ -2648,7 +2826,7 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "3 − 2"
+     "reason": "take the ones used from the ones there are: 3 − 2"
     },
     {
      "id": "s14",
@@ -2752,7 +2930,7 @@
       "step:s20"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s22",
@@ -2975,7 +3153,7 @@
       "step:s37"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s39",
@@ -3173,7 +3351,7 @@
       "step:s52"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s54",
@@ -3432,7 +3610,7 @@
       "step:s72"
      ],
      "result": 1,
-     "reason": "8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7"
     },
     {
      "id": "s74",
@@ -3491,7 +3669,7 @@
       "step:s77"
      ],
      "result": 6,
-     "reason": "13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7"
     },
     {
      "id": "s79",
@@ -3595,7 +3773,7 @@
       "step:s85"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s87",
@@ -3690,22 +3868,111 @@
     },
     {
      "id": "s94",
-     "rule": "test.divides",
+     "rule": "div.qdigit",
      "inputs": [
       "given:n",
       "step:s92"
      ],
-     "result": false,
-     "reason": "is 83 in the 9s facts?",
+     "result": 9,
+     "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s93"
      ]
     },
     {
      "id": "s95",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s94",
+      "step:s92"
+     ],
+     "result": 81,
+     "reason": "9 groups of 9 use up 81"
+    },
+    {
+     "id": "s96",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s95"
+     ],
+     "result": [
+      1,
+      8
+     ],
+     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s97",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s96#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s98",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s96#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 3 − 1",
+     "after": [
+      "step:s97"
+     ]
+    },
+    {
+     "id": "s99",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s96#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s100",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s96#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s99"
+     ]
+    },
+    {
+     "id": "s101",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s98"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s102",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s94"
+      "step:s101"
      ],
      "result": "go on",
      "reason": "9 does not divide it: no pair, go on",
@@ -3717,7 +3984,7 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s96",
+     "id": "s103",
      "rule": "cnt.next",
      "inputs": [
       "step:s92"
@@ -3725,14 +3992,14 @@
      "result": 10,
      "reason": "the next number to try: 10",
      "after": [
-      "step:s95"
+      "step:s102"
      ]
     },
     {
-     "id": "s97",
+     "id": "s104",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s96",
+      "step:s103",
       "step:s1#1"
      ],
      "result": "stop",
@@ -3745,7 +4012,7 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s98",
+     "id": "s105",
      "rule": "fac.is_prime",
      "inputs": [
       "step:s1#0",
@@ -3754,14 +4021,14 @@
      "result": true,
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
-      "step:s97"
+      "step:s104"
      ]
     }
    ]
   },
   {
    "method": "taught: whether 2 divides 83 by divide, whether 5 divides 83 by divide",
-   "answer": "step:s110",
+   "answer": "step:s117",
    "steps": [
     {
      "id": "s1",
@@ -3862,7 +4129,7 @@
       "step:s7"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s9",
@@ -3921,7 +4188,7 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "3 − 2"
+     "reason": "take the ones used from the ones there are: 3 − 2"
     },
     {
      "id": "s14",
@@ -4025,7 +4292,7 @@
       "step:s20"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s22",
@@ -4248,7 +4515,7 @@
       "step:s37"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s39",
@@ -4391,7 +4658,7 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "8 − 5"
+     "reason": "take the tens used from the tens there are: 8 − 5"
     },
     {
      "id": "s50",
@@ -4595,7 +4862,7 @@
       "step:s64"
      ],
      "result": 2,
-     "reason": "8 − 6"
+     "reason": "take the tens used from the tens there are: 8 − 6"
     },
     {
      "id": "s66",
@@ -4854,7 +5121,7 @@
       "step:s84"
      ],
      "result": 1,
-     "reason": "8 − 7"
+     "reason": "take the tens used from the tens there are: 8 − 7"
     },
     {
      "id": "s86",
@@ -4913,7 +5180,7 @@
       "step:s89"
      ],
      "result": 6,
-     "reason": "13 − 7"
+     "reason": "take the ones used from the ones there are: 13 − 7"
     },
     {
      "id": "s91",
@@ -5017,7 +5284,7 @@
       "step:s97"
      ],
      "result": 0,
-     "reason": "8 − 8: nothing is left"
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left"
     },
     {
      "id": "s99",
@@ -5112,22 +5379,111 @@
     },
     {
      "id": "s106",
-     "rule": "test.divides",
+     "rule": "div.qdigit",
      "inputs": [
       "given:n",
       "step:s104"
      ],
-     "result": false,
-     "reason": "is 83 in the 9s facts?",
+     "result": 9,
+     "reason": "how many 9s fit in 83? 9",
      "after": [
       "step:s105"
      ]
     },
     {
      "id": "s107",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s106",
+      "step:s104"
+     ],
+     "result": 81,
+     "reason": "9 groups of 9 use up 81"
+    },
+    {
+     "id": "s108",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s107"
+     ],
+     "result": [
+      1,
+      8
+     ],
+     "reason": "write what is used, 81, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s109",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s108#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s110",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s108#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 3 − 1",
+     "after": [
+      "step:s109"
+     ]
+    },
+    {
+     "id": "s111",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s108#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s112",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s108#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s111"
+     ]
+    },
+    {
+     "id": "s113",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s110"
+     ],
+     "result": false,
+     "reason": "2 left over: it does not divide"
+    },
+    {
+     "id": "s114",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s106"
+      "step:s113"
      ],
      "result": "go on",
      "reason": "9 does not divide it: no pair, go on",
@@ -5139,7 +5495,7 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s108",
+     "id": "s115",
      "rule": "cnt.next",
      "inputs": [
       "step:s104"
@@ -5147,14 +5503,14 @@
      "result": 10,
      "reason": "the next number to try: 10",
      "after": [
-      "step:s107"
+      "step:s114"
      ]
     },
     {
-     "id": "s109",
+     "id": "s116",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s108",
+      "step:s115",
       "step:s1#1"
      ],
      "result": "stop",
@@ -5167,7 +5523,7 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s110",
+     "id": "s117",
      "rule": "fac.is_prime",
      "inputs": [
       "step:s1#0",
@@ -5176,7 +5532,7 @@
      "result": true,
      "reason": "the only factors written are 1 and 83, so 83 is prime",
      "after": [
-      "step:s109"
+      "step:s116"
      ]
     }
    ]

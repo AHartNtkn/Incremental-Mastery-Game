@@ -44,6 +44,7 @@
       "given:story#0"
      ],
      "result": [
+      "×",
       8,
       15
      ],
@@ -53,7 +54,7 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#1"
+      "step:s1#2"
      ],
      "result": [
       5,
@@ -65,7 +66,7 @@
      "id": "s3",
      "rule": "mul.one",
      "inputs": [
-      "step:s1#0",
+      "step:s1#1",
       "step:s2#1"
      ],
      "result": 8,
@@ -85,10 +86,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s2#0",
-      "step:s1#0"
+      "step:s1#1"
      ],
      "result": 40,
-     "reason": "5 × 8 = 40"
+     "reason": "the ones digit of the pencils in a box times the ones digit of the boxes: 5 × 8 = 40"
     },
     {
      "id": "s6",
@@ -199,6 +200,7 @@
       "step:s14"
      ],
      "result": [
+      "÷",
       120,
       6
      ],
@@ -208,7 +210,7 @@
      "id": "s16",
      "rule": "pv.split",
      "inputs": [
-      "step:s15#0"
+      "step:s15#1"
      ],
      "result": [
       0,
@@ -222,7 +224,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s16#2",
-      "step:s15#1"
+      "step:s15#2"
      ],
      "result": "zero in this place",
      "reason": "1 hundred is less than 6: no group of 6 hundreds",
@@ -251,7 +253,7 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s18",
-      "step:s15#1"
+      "step:s15#2"
      ],
      "result": "divide",
      "reason": "12 tens is at least 6: make groups of 6",
@@ -267,7 +269,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s18",
-      "step:s15#1"
+      "step:s15#2"
      ],
      "result": 2,
      "reason": "how many 6s fit in 12 tens? 2, so 2 in the tens of the quotient",
@@ -280,7 +282,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s20",
-      "step:s15#1"
+      "step:s15#2"
      ],
      "result": 12,
      "reason": "2 × 6 = 12 tens used"
@@ -293,7 +295,7 @@
       "step:s21"
      ],
      "result": 0,
-     "reason": "12 − 12: nothing is left"
+     "reason": "take the tens used from the tens there are: 12 − 12: nothing is left"
     },
     {
      "id": "s23",
@@ -310,7 +312,7 @@
      "rule": "div.fact",
      "inputs": [
       "step:s23",
-      "step:s15#1"
+      "step:s15#2"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"
