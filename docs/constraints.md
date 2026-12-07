@@ -32,14 +32,6 @@ design.md Part B as having no derivation, and is provisional in the code.
 
 ---
 
-## Learning and memory
-
-**K1. Constraint. A review can be started only when it is due (K3);
-there is no way to review a skill early.** *Agreed*; his reading, 12-07
-03:00 ("1. A"). Source: "It's very
-important that the player doesn't have full control over when reviews
-are available" (11-23 20:48).
-
 ## Lessons, grading and reviews
 
 **L1. Constraint. A lesson or review item is rated by its time t against
@@ -60,51 +52,6 @@ they get within a small multiple of that, or better, it's considered easy
 ... the usage of undo ... wouldn't undo the amount of time that's taken"
 (12-01 19:07); the log-scale spacing: "yes, I can accept that" (12-06
 23:21).
-
-**L2. Constraint. Every scored item credits or blames each skill whose
-part it exercises, on a failed lesson too.** *Agreed.* "we can
-distribute blame across the different skill interfaces, indicating which
-things the player is actually weak on" (11-24 23:21); "if you fail a
-particular lesson, that should act as negative assignment for sub-skills
-as well" (12-01 19:02).
-
-**L3. Constraint. A failing lesson ends for the day.** It ends at two
-wrong scored problems or three wrong answers in all (the locked mastery
-section), and can be taken again on a later day. *Agreed.* "it actually
-does make sense to end a lesson after a certain amount of tries ... a bad
-idea to give a player infinite retries" (12-01 19:02). **Example:** "we
-can copy what Math Academy does" (same message): the source of the count,
-not a rule to copy Math Academy elsewhere.
-
-**L4. Constraint. A retry poses a different problem from the one it
-retries.** *Agreed.* "I don't think a retry should repeat the same
-problem" (12-02 03:00).
-
-**L5. Constraint. No limit on lessons per day.** Every lesson whose
-prerequisites are mastered is offered, in no order. *Agreed.* "The
-student should be allowed to do as many lessons as they want per day"
-(12-01 18:41); "They should appear when they are available; we should not
-model order" (12-07 02:37).
-
-**L6. Constraint. Buying a skill starts its lesson at once.** *Agreed.*
-"I think it makes sense that buying immediately starts the initial lesson
-tutorial" (12-02 02:42).
-
-**L8. Constraint. A player may skip a lesson's worked example and
-practice and go straight to its scored problems.** Passing that way also
-counts as mastery (the locked mastery section). *Agreed.* "if the player
-encounters a skill that they've already mastered, they can quickly go
-through the instructions by actually just solving it very quickly"
-(11-24 23:18).
-
-**L9. Constraint. A player without the skill passes a scored problem with
-probability at most 1 − 0.9 = 1/10** (`MAX_GUESS`), whatever strategy
-they use: random play, an answer chosen without the skill, or a
-remembered answer. A drag that allows more is redesigned. *Agreed.* "how
-likely is randomized input actually going to solve the problem? And if it
-has a very high likelihood ... the interactable ... needs to be
-redesigned" (12-01 18:18); the rate: he chose "1 in 10, matching FSRS's
-90%" (12-07 02:49; note 154).
 
 **L10. Constraint. When a stored problem is posed again, the model's
 recall of that problem's answer is below 1/2** (`REMEMBER_BOUND`), which
