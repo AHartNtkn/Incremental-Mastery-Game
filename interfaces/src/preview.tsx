@@ -2,6 +2,7 @@
 // screenshot: ?item=<id>&at=start shows the item as posed, ?at=end after its worked example (the
 // first stored method's script) is committed move by move through the session, as a player would;
 // ?at=<k> after its first k moves (a state midway, such as a supposition's argument);
+// &seed=<k> poses the skill's problem k alone (0 is the worked example, the problems' order in packaged items);
 // ?at=play is the item as posed and live, each gesture committed through the session, with the
 // accepted commits' count on #ready (data-accepted) for a driver to read.
 // It reads the items preview.ts writes beside it (src/__preview__/index.ts); nothing here is subject
@@ -21,7 +22,8 @@ const load = mods["./__preview__/index.ts"];
 if (!load) root.render(<p>No items to preview: run scripts/preview.ts.</p>);
 else load().then((c) => {
   (window as unknown as { __ITEMS__: string[] }).__ITEMS__ = Object.keys(c.ITEMS).sort();
-  const item = c.ITEMS[q.get("item") ?? ""];
+  const top = c.ITEMS[q.get("item") ?? ""];
+  const item = top && q.get("seed") !== null && top.one ? top.one(Number(q.get("seed"))) : top;
   if (!item) { root.render(<p id="ready">{Object.keys(c.ITEMS).length} items</p>); return; }
   const ses = new Session(c.CATALOG, item, "lesson", () => 0);
   let refused = 0;

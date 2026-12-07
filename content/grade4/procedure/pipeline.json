@@ -110,7 +110,7 @@
      "../../../interfaces",
      "run",
      "-s",
-     "compile",
+     "package",
      "--",
      "grade4"
     ],
@@ -119,7 +119,7 @@
      "tools/gate_work.py"
     ]
    ],
-   "note": "One item per skill (scripts/compile_items.ts, engine/skill.ts): the skill's problems (solved/) posed on its page, the first the worked example; every move is the component of its step type, judged by the subject's rule on the values it was given. A skill passes when each asked step is made right from that problem's own values. The members posed together are as many as keep a skill-free strategy's pass at or below MAX_GUESS (engine/skillfree.ts); a skill that cannot is listed in items.json findings, as is a problem whose asked step has no component. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
+   "note": "One item per skill (scripts/package_items.ts, engine/skill.ts): the skill's problems (solved/) posed on its page, the first the worked example; every move is the component of its step type, judged by the subject's rule on the values it was given. A skill passes when each asked step is made right from that problem's own values. The members posed together are as many as keep a skill-free strategy's pass at or below MAX_GUESS (engine/skillfree.ts); a skill that cannot is listed in items.json findings, as is a problem whose asked step has no component. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
    "outputs": [
     "/interfaces/src/grade4/items.json",
     "/interfaces/src/grade4/index.ts",
@@ -144,7 +144,7 @@
   {
    "id": "puzzles",
    "governs": "note 116 (how puzzles are made, measured and chosen); note 76 Prop. 8 and §5; note 95 P1; interfaces-in-the-project-leads-words §8",
-   "note": "Reads content/grade4/dag.json (openings are counted in lessons on it, note 116 B5), gate_work.json (each skill's item's commits, for M4) and the translation record, never the compiled items or the skills' problems (procedure/tasks.md row 9). Writes puzzles/*.json and the game's test routes (interfaces/src/grade4/puzzles.test.routes.json). A monument for each puzzle goes in game/content/grade4/town/monuments.json; run the game's reference-path and coin-schedule stages after it.",
+   "note": "Reads content/grade4/dag.json (openings are counted in lessons on it, note 116 B5), gate_work.json (each skill's item's commits, for M4) and the translation record, never the packaged items or the skills' problems (procedure/tasks.md row 9). Writes puzzles/*.json and the game's test routes (interfaces/src/grade4/puzzles.test.routes.json). A monument for each puzzle goes in game/content/grade4/town/monuments.json; run the game's reference-path and coin-schedule stages after it.",
    "run": [
     [
      "python3",

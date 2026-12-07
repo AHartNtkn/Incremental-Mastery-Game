@@ -141,7 +141,7 @@ export function normalize(pkg: ContentPackage): Node[] {
   const nodes = dag.nodes.map((n): Node => {
     const unit = n.newUnit;
     // a skill whose DAG lists no items is served by the item its module compiles under the skill's own id
-    // (one item per skill, posing the skill's problems: interfaces/scripts/compile_items.ts)
+    // (one item per skill, posing the skill's problems: interfaces/scripts/package_items.ts)
     const own = pkg.items[n.id] ? [n.id] : [];
     const listed = Array.isArray(n.gate) ? n.gate : itemsOf(n.id, "gate");
     const gate = listed.length ? listed : own;

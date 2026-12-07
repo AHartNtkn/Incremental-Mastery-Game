@@ -1,10 +1,10 @@
-// Screenshots of compiled items, drawn by the game's renderer, for looking at a family before its
+// Screenshots of packaged items, drawn by the game's renderer, for looking at a family before its
 // pipeline runs (decision "A family's items can be previewed without a pipeline run"; pipeline.py
 // preview runs this in a scratch copy of the tree).
 //
 //   node --import tsx interfaces/scripts/preview.ts <items.json> <out dir>
 //
-// <items.json> is a skill-items file (schema skill-items/1, as compile_items.ts writes it, for any
+// <items.json> is a skill-items file (schema skill-items/1, as package_items.ts writes it, for any
 // subset of a subject's skills). For each item it writes <out>/<item>-start.png (as posed) and
 // <out>/<item>-end.png (after its worked example is committed through the session). It writes the
 // items into interfaces/src/__preview__ for the page to load and removes that folder when done. It
@@ -15,8 +15,10 @@ import { join, resolve } from "node:path";
 import { createServer } from "vite";
 import { indexSource } from "./index_source";
 
-const [file, out] = process.argv.slice(2);
-if (!file || !out) { console.error("usage: preview.ts <items.json> <out dir>"); process.exit(2); }
+// `--seed <k>`: the skill's problem k alone (0 the worked example), for looking at one problem as it is made
+const [file, out, ...rest] = process.argv.slice(2);
+const SEED = rest[0] === "--seed" ? rest[1] : undefined;
+if (!file || !out || (rest.length && SEED === undefined)) { console.error("usage: preview.ts <items.json> <out dir> [--seed <k>]"); process.exit(2); }
 const HERE = resolve(new URL("..", import.meta.url).pathname);
 const data = JSON.parse(readFileSync(file, "utf8")) as { schema?: string; subject?: string; items?: Record<string, unknown> };
 if (data.schema !== "skill-items/1" || !data.subject || !data.items) { console.error(`preview: ${file} is not a skill-items/1 file`); process.exit(1); }
@@ -48,10 +50,10 @@ try {
   const ids = await page.evaluate(() => (window as unknown as { __ITEMS__: string[] }).__ITEMS__);
   for (const id of ids) for (const at of ["start", "end"]) {
     errors.length = 0;
-    await page.goto(`${url}preview.html?item=${encodeURIComponent(id)}&at=${at}`);
+    await page.goto(`${url}preview.html?item=${encodeURIComponent(id)}&at=${at}${SEED === undefined ? "" : `&seed=${SEED}`}`);
     await ready(`${id} (${at})`);
     const refused = Number(await page.getAttribute("#ready", "data-refused"));
-    await page.screenshot({ path: join(out, `${id.replace(/[^\w.-]/g, "_")}-${at}.png`), fullPage: true });
+    await page.screenshot({ path: join(out, `${id.replace(/[^\w.-]/g, "_")}${SEED === undefined ? "" : `-${SEED}`}-${at}.png`), fullPage: true });
     if (refused) failures.push(`${id}: the session refused ${refused} moves of the worked example`);
     for (const e of errors) failures.push(`${id} (${at}): ${e}`);
   }

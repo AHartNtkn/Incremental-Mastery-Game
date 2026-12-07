@@ -4,7 +4,7 @@
 // template's pick law and the ports' declared sorts allow it (rule 1). The ports are the subject's
 // declaration (productions.py `ports`, read through procedure/construct.py port_table), and each
 // carrier's sort is the subject's membership test applied to its value (productions.py SORTS and
-// REFINE), computed by the item compiler for every value the item can show (compile_items.ts). The
+// REFINE), computed by the item packager for every value the item can show (package_items.ts). The
 // session cannot run the subject's Python, so the grammar of a signature (construct.fits) and the
 // ordered readings of note 104 (grade 4's tools/bindings.py LAWS) are written again here. They are
 // reproduced against bindings.py's `decodes` and `count` on every context of the stored traces
@@ -17,7 +17,7 @@
 //   - a set (no order): the group is a set of distinct carriers, legal when some order of it fits a
 //     signature.
 // A mixed signature (two ports of one sort, one of them taking a list) has no stated ordered reading
-// (note 104 §1); a binding on one is not legal, and the compiler refuses a rule whose law needs it.
+// (note 104 §1); a binding on one is not legal, and the packager refuses a rule whose law needs it.
 
 /** A port token: (sort, refinements or null, at least, at most; null is unbounded), as construct.parse_token. */
 export type Tok = [string, string[] | null, number, number | null];

@@ -1,7 +1,7 @@
 // The `interfaces` stage of a subject's pipeline: each skill's problems made into the items the game poses
 // (P, "A skill's problems" and step 5; interfaces/README.md, "Components work on any values").
 //
-//   node --import tsx <repo>/interfaces/scripts/compile_items.ts <subject>
+//   node --import tsx <repo>/interfaces/scripts/package_items.ts <subject>
 //   (procedure/pipeline.py runs it from content/<subject>/procedure)
 //
 // Reads, and nothing else:
@@ -35,11 +35,15 @@ import type { TraceStep } from "../src/engine/types";
 import { indexSource } from "./index_source";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
-const [subject] = process.argv.slice(2);
-if (!subject) { console.error("usage: compile_items.ts <subject>"); process.exit(2); }
+// `--only <node> --out <dir>`: one skill's item alone, written to <dir> (for looking at one problem as it is made,
+// with scripts/preview.ts), never to the game's module
+const [subject, ...rest] = process.argv.slice(2);
+const flag = (f: string) => { const i = rest.indexOf(f); return i >= 0 ? rest[i + 1] : undefined; };
+const ONLY = flag("--only");
+if (!subject || (ONLY === undefined) !== (flag("--out") === undefined)) { console.error("usage: package_items.ts <subject> [--only <node> --out <dir>]"); process.exit(2); }
 const PROC = join(ROOT, "content", subject, "procedure");
-const OUT = join(ROOT, "interfaces", "src", subject);
-const refuse = (msg: string): never => { console.error(`compile_items ${subject}: ${msg}`); process.exit(1); };
+const OUT = flag("--out") ? resolve(flag("--out")!) : join(ROOT, "interfaces", "src", subject);
+const refuse = (msg: string): never => { console.error(`package_items ${subject}: ${msg}`); process.exit(1); };
 const canon = (v: unknown) => JSON.stringify(v);
 
 const TYPES = join(PROC, "translation_types.json");
@@ -56,7 +60,7 @@ const FINITE = new Set<string>(JSON.parse(execFileSync("python3", ["-c",
 type Solved = { node: string; seeds: { seed: number; givens: Record<string, unknown>; traces: { method: string; answer: string; steps: TraceStep[] }[]; needs?: string[]; posed?: { requested?: string } }[]; uncovered?: string[]; short?: number };
 type Seed = Solved["seeds"][number];
 const SOLVED = join(PROC, "solved");
-const solved: Solved[] = existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as Solved) : [];
+const solved: Solved[] = existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as Solved).filter((f) => ONLY === undefined || f.node === ONLY) : [];
 const dag = JSON.parse(readFileSync(join(ROOT, "content", subject, "dag.json"), "utf8")) as { nodes: { id: string; title: string }[] };
 
 // every step type the problems use, with its component; a step type with no template is the base `copy` (a value
@@ -158,7 +162,7 @@ for (const f of solved) {
   report[f.node] = { problems: problems.length, group: members.length, guess, met };
   if (!met) findings.push(`${f.node}: no group of its ${posable.length} problems posable at the lesson keeps guessing at or below ${MAX_GUESS} (it stays at ${guess.toPrecision(3)})`);
 }
-for (const n of dag.nodes) if (!items[n.id] && !findings.some((x) => x.startsWith(`${n.id}:`))) findings.push(`${n.id}: no problems`);
+for (const n of dag.nodes) if ((ONLY === undefined || n.id === ONLY) && !items[n.id] && !findings.some((x) => x.startsWith(`${n.id}:`))) findings.push(`${n.id}: no problems`);
 
 /** What a player without the skill passes on a fresh group of n of the problems posable at the lesson. */
 function guessOf(d: Draw, open: (s: number) => boolean, n: number): number { return freshWorst(within(d, open), n); }
@@ -187,7 +191,7 @@ const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws[t]])
 mkdirSync(OUT, { recursive: true });
 // one item per line: a change to one skill's problems is a one-line diff
 writeFileSync(join(OUT, "items.json"), `{"schema": "skill-items/1", "subject": ${canon(subject)}, "instrument": ${canon(instrument)}, "components": ${canon(components)},\n"report": ${canon(report)},\n"findings": ${canon(findings)},\n"items": {\n${Object.entries(items).map(([k, v]) => `${canon(k)}: ${canon(v)}`).join(",\n")}\n}}\n`);
-writeFileSync(join(OUT, "index.ts"), indexSource(subject));
+if (ONLY === undefined) writeFileSync(join(OUT, "index.ts"), indexSource(subject));
 const met = Object.values(report).filter((x) => x.met).length;
-console.log(`compile_items ${subject}: ${Object.keys(items).length} of ${dag.nodes.length} skills have items; ${met} meet the guessing bound; ${findings.length} findings`);
+console.log(`package_items ${subject}: ${Object.keys(items).length} of ${dag.nodes.length} skills have items; ${met} meet the guessing bound; ${findings.length} findings`);
 for (const x of findings) console.log(`  - ${x}`);

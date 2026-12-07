@@ -1,5 +1,5 @@
 """Book I's published reading of an ordered `ports` pick (note 69 §4 rules 1 and 4; note 104 §1), for
-the item compiler (interfaces/scripts/compile_items.ts reads LAWS[translate.PORTS_LAW]), for gate B
+the item compiler (interfaces/scripts/package_items.ts reads LAWS[translate.PORTS_LAW]), for gate B
 (interfaces/scripts/check_bindings.ts reads annotate, count, decodes and mixed) and for the evidence's m
 (tools/translate.py legal_bindings counts by count()).
 

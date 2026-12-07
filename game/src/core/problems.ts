@@ -32,10 +32,12 @@ export function pickSeed(stored: number | undefined, met: Readonly<Record<number
  *  members are added until the product of r + (1 − r)·rate is at most `bound`. */
 export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, open: (seed: number) => boolean, random: () => number = Math.random): number[] {
   const out: number[] = [];
-  // a step with a declared finite domain is posed whole: every input, each `repeat` times, in a random order (theory/145 §3)
+  // a step with a declared finite domain is posed whole: every input, each `repeat` times (theory/145 §3), in
+  // the order stored, round after round, so the page is the same every time it is posed: nothing is put
+  // together during play
   if (draw.whole) {
-    const all = draw.classes.map((_, s) => s).filter(open).flatMap((s) => Array<number>(draw.repeat ?? 1).fill(s));
-    while (all.length) out.push(all.splice(Math.floor(random() * all.length), 1)[0]);
+    const seeds = draw.classes.map((_, s) => s).filter(open);
+    for (let k = 0; k < (draw.repeat ?? 1); k++) out.push(...seeds);
     return out;
   }
   let product = 1;

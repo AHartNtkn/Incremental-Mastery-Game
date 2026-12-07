@@ -39,7 +39,7 @@ export type Component = { template: string; options?: unknown[]; base?: boolean 
  *  prerequisites that the problem uses (the game poses it only once they are learned). */
 export type SkillProblem = { givens: Record<string, unknown>; steps: TraceStep[]; answer: string; needs?: string[] };
 
-/** A skill's item record (items.json, written by scripts/compile_items.ts). Seeds are indices into
+/** A skill's item record (items.json, written by scripts/package_items.ts). Seeds are indices into
  *  `problems`; seed 0 is the worked example. */
 export type SkillRecord = {
   node: string;

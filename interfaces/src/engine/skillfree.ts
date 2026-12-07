@@ -14,7 +14,7 @@
 // that no class can supply, adds nothing (factor 1).
 //
 // A step with a declared finite domain is posed whole (theory/145 §3): one problem asks every input of the
-// domain, each `repeat` times, in a random order, and is answered right only when every answer is right.
+// domain, each `repeat` times, in the stored order, and is answered right only when every answer is right.
 // Holding the right answer for every input is holding the step (theory/135 §2), and any other rule a player
 // follows is wrong on some input the problem asks, so it fails. What remains is guessing answer by answer:
 // at worst a player who has every input but one guesses that input's `repeat` answers, g1^repeat.
