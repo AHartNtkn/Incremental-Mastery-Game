@@ -26,11 +26,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D01f590806c98": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D021dab03b2f6": {
    "in_scope": false,
    "kind": "domain",
@@ -52,6 +47,11 @@
    "weight": 0.0
   },
   "D030a652ab6bb": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "D032c76ab8930": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -176,11 +176,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D13db6b031db6": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D1437ed899d94": {
    "in_scope": false,
    "kind": "domain",
@@ -290,6 +285,11 @@
    "in_scope": true,
    "kind": "domain",
    "weight": 1.0
+  },
+  "D1bddd5627c11": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "D1bdf01805b78": {
    "in_scope": true,
@@ -467,6 +467,11 @@
    "weight": 0.0
   },
   "D2aec453a09eb": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "D2b47b7ed350e": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -886,6 +891,11 @@
    "kind": "domain",
    "weight": 1.0
   },
+  "D567135c24ba6": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "D5678f360b880": {
    "in_scope": false,
    "kind": "domain",
@@ -991,11 +1001,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D6224f7271dd1": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D6244baa6a808": {
    "in_scope": false,
    "kind": "domain",
@@ -1062,6 +1067,11 @@
    "weight": 1.0
   },
   "D6702b88e5877": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "D67079ba4140e": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -1166,11 +1176,6 @@
    "kind": "domain",
    "weight": 0.0
   },
-  "D705cba361aed": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
   "D7078d45f46a4": {
    "in_scope": true,
    "kind": "domain",
@@ -1187,11 +1192,6 @@
    "weight": 0.0
   },
   "D73a31e30e286": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "D73d6232f88a9": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -1240,6 +1240,11 @@
    "in_scope": true,
    "kind": "domain",
    "weight": 2.0
+  },
+  "D76f5f04e91e3": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "D770a9ca79c4a": {
    "in_scope": false,
@@ -1502,6 +1507,11 @@
    "weight": 0.0
   },
   "D90674f40842f": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "D9083ab70e882": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -1791,6 +1801,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "Db086ac4b8479": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "Db0b430b7e08d": {
    "in_scope": false,
    "kind": "domain",
@@ -1922,11 +1937,6 @@
    "weight": 0.0
   },
   "Dbf7559090c34": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "Dc0767a2c5bde": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -2187,11 +2197,6 @@
    "weight": 0.0
   },
   "Dd56c9597d1a2": {
-   "in_scope": false,
-   "kind": "domain",
-   "weight": 0.0
-  },
-  "Dd58c14d9c233": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -3386,6 +3391,12 @@
     "rule": "add.decide_carry"
    }
   },
+  "aux:add.digit_on": {
+   "step": {
+    "aux": {},
+    "rule": "add.digit_on"
+   }
+  },
   "aux:add.digit_on:add_many:p0": {
    "step": {
     "aux": {
@@ -3616,6 +3627,14 @@
     "rule": "cmp.digits"
    }
   },
+  "aux:cmp.digits:frac_compare:common_scale": {
+   "step": {
+    "aux": {
+     "key": "frac_compare:common_scale"
+    },
+    "rule": "cmp.digits"
+   }
+  },
   "aux:cnt.next": {
    "step": {
     "aux": {},
@@ -3626,6 +3645,14 @@
    "step": {
     "aux": {
      "key": "factor_pairs:fac.one#0"
+    },
+    "rule": "cnt.next"
+   }
+  },
+  "aux:cnt.next:round_digit:p0[]": {
+   "step": {
+    "aux": {
+     "key": "round_digit:p0[]"
     },
     "rule": "cnt.next"
    }
@@ -3890,18 +3917,26 @@
     "rule": "frac.cmp_like"
    }
   },
-  "aux:frac.cmp_like:frac_compare:common_scale": {
+  "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale": {
    "step": {
     "aux": {
-     "key": "frac_compare:common_scale"
+     "key": "frac_compare:cmp.digits,common_scale"
     },
     "rule": "frac.cmp_like"
    }
   },
-  "aux:frac.cmp_like:insert_all:dec.read#1,p0": {
+  "aux:frac.cmp_like:frac_compare:common_scale,compare_big": {
    "step": {
     "aux": {
-     "key": "insert_all:dec.read#1,p0"
+     "key": "frac_compare:common_scale,compare_big"
+    },
+    "rule": "frac.cmp_like"
+   }
+  },
+  "aux:frac.cmp_like:insert_all:dec.read#1,p1": {
+   "step": {
+    "aux": {
+     "key": "insert_all:dec.read#1,p1"
     },
     "rule": "frac.cmp_like"
    }
@@ -4326,14 +4361,6 @@
     "rule": "pv.compose"
    }
   },
-  "aux:pv.compose:to_improper:column_add_many": {
-   "step": {
-    "aux": {
-     "key": "to_improper:column_add_many"
-    },
-    "rule": "pv.compose"
-   }
-  },
   "aux:pv.count_places": {
    "step": {
     "aux": {},
@@ -4368,14 +4395,6 @@
      "no term"
     ],
     "rule": "pv.decide_no_term"
-   }
-  },
-  "aux:pv.digit_up:round_digit:p0[]": {
-   "step": {
-    "aux": {
-     "key": "round_digit:p0[]"
-    },
-    "rule": "pv.digit_up"
    }
   },
   "aux:pv.div10": {
@@ -4544,14 +4563,6 @@
     "rule": "pv.term_hundreds"
    }
   },
-  "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product": {
-   "step": {
-    "aux": {
-     "key": "partial_products:fact_or_one,pv.unit_product"
-    },
-    "rule": "pv.term_hundreds"
-   }
-  },
   "aux:pv.term_ten_thousands": {
    "step": {
     "aux": {},
@@ -4644,6 +4655,14 @@
    "step": {
     "aux": {
      "key": "common_scale:p0,quotient"
+    },
+    "rule": "pv.times_pow10"
+   }
+  },
+  "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product": {
+   "step": {
+    "aux": {
+     "key": "partial_products:fact_or_one,pv.unit_product"
     },
     "rule": "pv.times_pow10"
    }
@@ -5253,14 +5272,19 @@
     "rule": "frac.decide_same"
    }
   },
+  "frac.of_parts": {
+   "step": {
+    "rule": "frac.of_parts"
+   }
+  },
   "frac.whole_as": {
    "step": {
     "rule": "frac.whole_as"
    }
   },
-  "geo.name_angle": {
+  "geo.name_figure": {
    "step": {
-    "rule": "geo.name_angle"
+    "rule": "geo.name_figure"
    }
   },
   "geo.rect_sides": {
@@ -5390,11 +5414,6 @@
      "no term"
     ],
     "rule": "pv.decide_no_term"
-   }
-  },
-  "pv.digit_up": {
-   "step": {
-    "rule": "pv.digit_up"
    }
   },
   "pv.div10": {

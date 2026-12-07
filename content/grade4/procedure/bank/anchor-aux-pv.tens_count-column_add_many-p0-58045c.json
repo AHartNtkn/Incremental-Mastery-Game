@@ -1,73 +1,35 @@
 {
  "id": "anchor-aux-pv.tens_count-column_add_many-p0-58045c",
  "family": "step:aux:pv.tens_count:column_add_many:p0[]",
- "numbers": "written (the work of W-area_perimeter-gate before step s12)",
+ "numbers": "written (the work of add_multi.4cabe23c before step s9)",
  "params": {
   "inputs": [
-   "given:s9"
+   "given:s6"
   ]
  },
  "givens": {
-  "l": 7,
-  "w": 3,
-  "story": [
-   {
-    "text": "A rectangle is 7 units long and 3 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
-    "asks": [
-     {
-      "situation": "area",
-      "q": [
-       7,
-       3
-      ]
-     },
-     {
-      "situation": "perimeter",
-      "q": [
-       7,
-       3,
-       7,
-       3
-      ]
-     }
-    ]
-   }
-  ],
+  "a": 169201,
+  "b": 1000,
   "s1": [
-   "×",
-   7,
-   3
-  ],
-  "s2": 21,
-  "s3": [
-   7,
-   3,
-   7,
-   3
-  ],
-  "s4": [
-   "+",
-   7,
-   3,
-   7,
-   3
-  ],
-  "s5": 14,
-  "s6": 6,
-  "s7": [
-   4,
+   1,
+   0,
+   2,
+   9,
+   6,
    1
   ],
-  "s8": [
-   6
+  "s2": [
+   0,
+   0,
+   0,
+   1
   ],
-  "s9": 10,
-  "s10": "carry",
-  "s11": 0
+  "s3": 1,
+  "s4": 0,
+  "s5": 2,
+  "s6": 10,
+  "s7": "carry",
+  "s8": 0
  },
  "traces": [
   {
@@ -78,10 +40,10 @@
      "id": "s1",
      "rule": "pv.tens_count",
      "inputs": [
-      "given:s9"
+      "given:s6"
      ],
      "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1",
+     "reason": "the 1 ten of 10 goes to the ten-thousands as 1",
      "aux": {
       "key": "column_add_many:p0[]"
      }

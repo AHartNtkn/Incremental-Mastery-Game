@@ -95,11 +95,11 @@
      "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s1#1",
-      "step:s1#3"
+      "step:s1#3",
+      "step:s1#1"
      ],
      "result": 7,
-     "reason": "add the first wholes and the second wholes: 3 + 4",
+     "reason": "add the second wholes and the first wholes: 4 + 3",
      "after": [
       "step:s3"
      ],
@@ -111,11 +111,11 @@
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s1#2",
-      "step:s1#4"
+      "step:s1#4",
+      "step:s1#2"
      ],
      "result": 7,
-     "reason": "add the first parts and the second parts: 2 + 5",
+     "reason": "add the second parts and the first parts: 5 + 2",
      "aux": {
       "key": "mixed_add:p1,p3"
      }
@@ -225,7 +225,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s49",
+   "answer": "step:s34",
    "steps": [
     {
      "id": "s1",
@@ -305,94 +305,19 @@
     },
     {
      "id": "s6",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
-      "step:s5"
+      "step:s5",
+      "step:s1#2"
      ],
-     "result": [
-      4,
-      2
-     ],
-     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place",
+     "result": 26,
+     "reason": "add the parts in the wholes and the extra parts: 24 + 2",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "to_improper:multiply,p1"
      }
     },
     {
      "id": "s7",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": [
-      2
-     ],
-     "reason": "write the extra parts, 2, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s8",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s6#0",
-      "step:s7#0"
-     ],
-     "result": 6,
-     "reason": "add the ones digits: 4 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s9",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": "no carry",
-     "reason": "6 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "copy",
-     "inputs": [
-      "step:s6#1"
-     ],
-     "result": 2,
-     "reason": "nothing else in the tens: bring the 2 down",
-     "after": [
-      "step:s9"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s11",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s10",
-      "step:s8"
-     ],
-     "result": 26,
-     "reason": "read the sum off the chart: 26",
-     "aux": {
-      "key": "to_improper:column_add_many"
-     }
-    },
-    {
-     "id": "s12",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#3",
@@ -405,95 +330,20 @@
      }
     },
     {
-     "id": "s13",
-     "rule": "pv.split",
+     "id": "s8",
+     "rule": "add.digit_on",
      "inputs": [
-      "step:s12"
-     ],
-     "result": [
-      2,
-      3
-     ],
-     "reason": "write the parts in the wholes, 32, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s14",
-     "rule": "pv.split",
-     "inputs": [
+      "step:s7",
       "step:s1#4"
      ],
-     "result": [
-      5
-     ],
-     "reason": "write the extra parts, 5, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s15",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s13#0",
-      "step:s14#0"
-     ],
-     "result": 7,
-     "reason": "add the ones digits: 2 + 5",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s16",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "no carry",
-     "reason": "7 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s17",
-     "rule": "copy",
-     "inputs": [
-      "step:s13#1"
-     ],
-     "result": 3,
-     "reason": "nothing else in the tens: bring the 3 down",
-     "after": [
-      "step:s16"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s18",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s17",
-      "step:s15"
-     ],
      "result": 37,
-     "reason": "read the sum off the chart: 37",
+     "reason": "add the parts in the wholes and the extra parts: 32 + 5",
      "aux": {
-      "key": "to_improper:column_add_many"
+      "key": "to_improper:multiply,p1"
      }
     },
     {
-     "id": "s19",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#1",
@@ -506,157 +356,66 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s10",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s9",
+      "step:s2#2"
+     ],
+     "result": 20,
+     "reason": "add the parts in the wholes and the extra parts: 16 + 4",
+     "aux": {
+      "key": "to_improper:multiply,p1"
+     }
+    },
+    {
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s19"
+      "step:s8"
+     ],
+     "result": [
+      7,
+      3
+     ],
+     "reason": "write the second number's parts, 37, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
      ],
      "result": [
       6,
-      1
+      2
      ],
-     "reason": "write the parts in the wholes, 16, in the place-value chart, one digit per place",
+     "reason": "write the first number's parts, 26, in the place-value chart, one digit per place",
      "aux": {
       "key": "column_add_many:p0"
      }
     },
     {
-     "id": "s21",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": [
-      4
-     ],
-     "reason": "write the extra parts, 4, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s22",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s20#0",
-      "step:s21#0"
-     ],
-     "result": 10,
-     "reason": "add the ones digits: 6 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s23",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s24",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the ones",
-     "after": [
-      "step:s23"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s25",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s26",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s20#1",
-      "step:s25"
-     ],
-     "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s27",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s26"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s28",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s26",
-      "step:s24"
-     ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20",
-     "after": [
-      "step:s27"
-     ],
-     "aux": {
-      "key": "to_improper:column_add_many"
-     }
-    },
-    {
-     "id": "s29",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8",
-      "step:s15"
+      "step:s11#0",
+      "step:s12#0"
      ],
      "result": 13,
-     "reason": "add the ones digits: 6 + 7",
+     "reason": "add the ones digits: 7 + 6",
      "aux": {
       "key": "column_add_many:p0[]"
      }
     },
     {
-     "id": "s30",
+     "id": "s14",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s29"
+      "step:s13"
      ],
      "result": "carry",
      "reason": "13 is 10 or more: carry to the tens",
@@ -671,25 +430,25 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s15",
      "rule": "pv.ones",
      "inputs": [
-      "step:s29"
+      "step:s13"
      ],
      "result": 3,
      "reason": "keep the 3 in the ones",
      "after": [
-      "step:s30"
+      "step:s14"
      ],
      "aux": {
       "key": "column_add_many:p0[]"
      }
     },
     {
-     "id": "s32",
+     "id": "s16",
      "rule": "pv.tens_count",
      "inputs": [
-      "step:s29"
+      "step:s13"
      ],
      "result": 1,
      "reason": "the 1 ten of 13 goes to the tens as 1",
@@ -698,24 +457,24 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s10",
-      "step:s17"
+      "step:s11#1",
+      "step:s12#1"
      ],
      "result": 5,
-     "reason": "add the tens digits: 2 + 3",
+     "reason": "add the tens digits: 3 + 2",
      "aux": {
       "key": "column_add_many:p0[]"
      }
     },
     {
-     "id": "s34",
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s33",
-      "step:s32"
+      "step:s17",
+      "step:s16"
      ],
      "result": 6,
      "reason": "and the 1 carried into the tens: 5 + 1",
@@ -724,10 +483,10 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s19",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s34"
+      "step:s18"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the tens",
@@ -742,25 +501,40 @@
      }
     },
     {
-     "id": "s36",
+     "id": "s20",
      "rule": "pv.compose",
      "inputs": [
-      "step:s34",
-      "step:s31"
+      "step:s18",
+      "step:s15"
      ],
      "result": 63,
      "reason": "read the sum off the chart: 63",
      "after": [
-      "step:s35"
+      "step:s19"
      ],
      "aux": {}
     },
     {
-     "id": "s37",
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the parts taken away, 20, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
+    },
+    {
+     "id": "s22",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s31",
-      "step:s24"
+      "step:s15",
+      "step:s21#0"
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
@@ -769,11 +543,11 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s23",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s34",
-      "step:s26"
+      "step:s18",
+      "step:s21#1"
      ],
      "result": "no regroup",
      "reason": "6 is at least 2, so subtract the tens as they are",
@@ -788,37 +562,37 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s24",
      "rule": "sub.fact",
      "inputs": [
-      "step:s34",
-      "step:s26"
+      "step:s18",
+      "step:s21#1"
      ],
      "result": 4,
      "reason": "subtract the tens digits: 6 − 2",
      "after": [
-      "step:s38"
+      "step:s23"
      ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s40",
+     "id": "s25",
      "rule": "pv.compose",
      "inputs": [
-      "step:s39",
-      "step:s37"
+      "step:s24",
+      "step:s22"
      ],
      "result": 43,
      "reason": "read the difference off the chart: 43",
      "aux": {}
     },
     {
-     "id": "s41",
+     "id": "s26",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s40",
+      "step:s25",
       "given:d"
      ],
      "result": "make a whole",
@@ -834,26 +608,26 @@
      }
     },
     {
-     "id": "s42",
+     "id": "s27",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s40",
+      "step:s25",
       "given:d"
      ],
      "result": 5,
      "reason": "how many 8s fit in 43? 5",
      "after": [
-      "step:s41"
+      "step:s26"
      ],
      "aux": {
       "key": "divide:p0,p1"
      }
     },
     {
-     "id": "s43",
+     "id": "s28",
      "rule": "mul.fact",
      "inputs": [
-      "step:s42",
+      "step:s27",
       "given:d"
      ],
      "result": 40,
@@ -863,10 +637,10 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s29",
      "rule": "pv.split",
      "inputs": [
-      "step:s43"
+      "step:s28"
      ],
      "result": [
       0,
@@ -878,11 +652,11 @@
      }
     },
     {
-     "id": "s45",
+     "id": "s30",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s37",
-      "step:s44#0"
+      "step:s22",
+      "step:s29#0"
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
@@ -891,11 +665,11 @@
      }
     },
     {
-     "id": "s46",
+     "id": "s31",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s39",
-      "step:s44#1"
+      "step:s24",
+      "step:s29#1"
      ],
      "result": "no regroup",
      "reason": "4 is at least 4, so subtract the tens as they are",
@@ -910,26 +684,26 @@
      }
     },
     {
-     "id": "s47",
+     "id": "s32",
      "rule": "sub.self",
      "inputs": [
-      "step:s39",
-      "step:s44#1"
+      "step:s24",
+      "step:s29#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 4 − 4: nothing is left",
      "after": [
-      "step:s46"
+      "step:s31"
      ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s48",
+     "id": "s33",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s45",
+      "step:s30",
       "given:d"
      ],
      "result": [
@@ -940,11 +714,11 @@
      "aux": {}
     },
     {
-     "id": "s49",
+     "id": "s34",
      "rule": "ans.state",
      "inputs": [
-      "step:s42",
-      "step:s48"
+      "step:s27",
+      "step:s33"
      ],
      "result": [
       5,

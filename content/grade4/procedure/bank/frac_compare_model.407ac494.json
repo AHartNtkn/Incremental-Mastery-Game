@@ -16,7 +16,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
@@ -122,17 +122,151 @@
     },
     {
      "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one number, 15, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the other number, 16, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#1",
+      "step:s11#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 1 and 1",
+     "after": [
+      "step:s14"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#0",
+      "step:s11#0"
+     ],
+     "result": "<",
+     "reason": "compare the ones: 5 and 6",
+     "after": [
+      "step:s16"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s18",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s7",
+      "step:s17",
       "step:s6",
-      "step:s8",
       "step:s6"
      ],
      "result": "<",
-     "reason": "both in twenty-fourths: compare how many, 15 and 16",
+     "reason": "same-size parts: 15 < 16, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale,compare_big"
      }
     }
    ]

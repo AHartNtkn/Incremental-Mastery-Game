@@ -4,8 +4,7 @@
  "build": "procedure/dag.py (note 15 \u00a7\u00a77.13-7.15; note 67 \u00a73)",
  "base": [
   "ans.state",
-  "copy",
-  "frac.of_parts"
+  "copy"
  ],
  "units": {
   "add.decide_carry": {
@@ -42,6 +41,10 @@
   },
   "aux:add.decide_carry:column_add_many:p0[]": {
    "title": "aux:add.decide_carry:column_add_many:p0[]",
+   "role": null
+  },
+  "aux:add.digit_on": {
+   "title": "aux:add.digit_on",
    "role": null
   },
   "aux:add.digit_on:add_many:p0": {
@@ -148,12 +151,20 @@
    "title": "aux:cmp.digits:compare_mixed:p0,p1",
    "role": null
   },
+  "aux:cmp.digits:frac_compare:common_scale": {
+   "title": "aux:cmp.digits:frac_compare:common_scale",
+   "role": null
+  },
   "aux:cnt.next": {
    "title": "aux:cnt.next",
    "role": null
   },
   "aux:cnt.next:factor_pairs:fac.one#0": {
    "title": "aux:cnt.next:factor_pairs:fac.one#0",
+   "role": null
+  },
+  "aux:cnt.next:round_digit:p0[]": {
+   "title": "aux:cnt.next:round_digit:p0[]",
    "role": null
   },
   "aux:cnt.parts": {
@@ -292,12 +303,16 @@
    "title": "aux:frac.cmp_like",
    "role": null
   },
-  "aux:frac.cmp_like:frac_compare:common_scale": {
-   "title": "aux:frac.cmp_like:frac_compare:common_scale",
+  "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale": {
+   "title": "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
    "role": null
   },
-  "aux:frac.cmp_like:insert_all:dec.read#1,p0": {
-   "title": "aux:frac.cmp_like:insert_all:dec.read#1,p0",
+  "aux:frac.cmp_like:frac_compare:common_scale,compare_big": {
+   "title": "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
+   "role": null
+  },
+  "aux:frac.cmp_like:insert_all:dec.read#1,p1": {
+   "title": "aux:frac.cmp_like:insert_all:dec.read#1,p1",
    "role": null
   },
   "aux:frac.decide_same": {
@@ -504,10 +519,6 @@
    "title": "aux:pv.compose:sub_many:column_sub",
    "role": null
   },
-  "aux:pv.compose:to_improper:column_add_many": {
-   "title": "aux:pv.compose:to_improper:column_add_many",
-   "role": null
-  },
   "aux:pv.count_places": {
    "title": "aux:pv.count_places",
    "role": null
@@ -522,10 +533,6 @@
   },
   "aux:pv.decide_no_term:expanded:p0[]": {
    "title": "aux:pv.decide_no_term:expanded:p0[]",
-   "role": null
-  },
-  "aux:pv.digit_up:round_digit:p0[]": {
-   "title": "aux:pv.digit_up:round_digit:p0[]",
    "role": null
   },
   "aux:pv.div10": {
@@ -616,10 +623,6 @@
    "title": "aux:pv.term_hundreds:partial_products:fact_or_one",
    "role": null
   },
-  "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product": {
-   "title": "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product",
-   "role": null
-  },
   "aux:pv.term_ten_thousands": {
    "title": "aux:pv.term_ten_thousands",
    "role": null
@@ -670,6 +673,10 @@
   },
   "aux:pv.times_pow10:common_scale:p0,quotient": {
    "title": "aux:pv.times_pow10:common_scale:p0,quotient",
+   "role": null
+  },
+  "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product": {
+   "title": "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
    "role": null
   },
   "aux:pv.times_pow10:to_improper:p0,whole_as#0": {
@@ -1012,11 +1019,15 @@
    "title": "same-size parts or scale",
    "role": "choose"
   },
+  "frac.of_parts": {
+   "title": "parts make a fraction",
+   "role": "infer"
+  },
   "frac.whole_as": {
    "title": "a whole in parts",
    "role": "execute"
   },
-  "geo.name_angle": {
+  "geo.name_figure": {
    "title": "name the figure",
    "role": "recognize"
   },
@@ -1103,10 +1114,6 @@
   "pv.decide_no_term": {
    "title": "a term or none",
    "role": "choose"
-  },
-  "pv.digit_up": {
-   "title": "one more in a place",
-   "role": "execute"
   },
   "pv.div10": {
    "title": "divide by ten",
@@ -2327,17 +2334,17 @@
    ]
   },
   {
-   "id": "aux:frac.of_parts",
-   "title": "Parts make a fraction: which inputs",
-   "newUnit": "aux:frac.of_parts",
+   "id": "frac.of_parts",
+   "title": "Parts make a fraction",
+   "newUnit": "frac.of_parts",
    "composite": false,
    "prereqs": [],
    "components": [
-    "aux:frac.of_parts"
+    "frac.of_parts"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:frac.of_parts"
+    "step:frac.of_parts"
    ]
   },
   {
@@ -2506,20 +2513,6 @@
    "status": "provisional",
    "families": [
     "step:pv.decide_no_term"
-   ]
-  },
-  {
-   "id": "pv.digit_up",
-   "title": "One more in a place",
-   "newUnit": "pv.digit_up",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.digit_up"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.digit_up"
    ]
   },
   {
@@ -3083,17 +3076,17 @@
    ]
   },
   {
-   "id": "geo.name_angle",
+   "id": "geo.name_figure",
    "title": "Name the figure",
-   "newUnit": "geo.name_angle",
+   "newUnit": "geo.name_figure",
    "composite": false,
    "prereqs": [],
    "components": [
-    "geo.name_angle"
+    "geo.name_figure"
    ],
    "status": "provisional",
    "families": [
-    "step:geo.name_angle"
+    "step:geo.name_figure"
    ]
   },
   {
@@ -3153,6 +3146,23 @@
    "status": "provisional",
    "families": [
     "step:aux:add.decide_carry:column_add_many:p0[]"
+   ]
+  },
+  {
+   "id": "aux:add.digit_on",
+   "title": "Add a digit on: which inputs",
+   "newUnit": "aux:add.digit_on",
+   "composite": false,
+   "prereqs": [
+    "add.digit_on"
+   ],
+   "components": [
+    "add.digit_on",
+    "aux:add.digit_on"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:add.digit_on"
    ]
   },
   {
@@ -3476,23 +3486,6 @@
    "status": "provisional",
    "families": [
     "step:aux:pv.compose:sub_many:column_sub"
-   ]
-  },
-  {
-   "id": "aux:pv.compose:to_improper:column_add_many",
-   "title": "Read the answer off the chart: which inputs, in to improper (column_add_many)",
-   "newUnit": "aux:pv.compose:to_improper:column_add_many",
-   "composite": false,
-   "prereqs": [
-    "pv.compose"
-   ],
-   "components": [
-    "aux:pv.compose:to_improper:column_add_many",
-    "pv.compose"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.compose:to_improper:column_add_many"
    ]
   },
   {
@@ -4720,6 +4713,23 @@
    ]
   },
   {
+   "id": "aux:cmp.digits:frac_compare:common_scale",
+   "title": "Compare two digits: which inputs, in frac compare (common_scale)",
+   "newUnit": "aux:cmp.digits:frac_compare:common_scale",
+   "composite": false,
+   "prereqs": [
+    "cmp.digits"
+   ],
+   "components": [
+    "aux:cmp.digits:frac_compare:common_scale",
+    "cmp.digits"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:cmp.digits:frac_compare:common_scale"
+   ]
+  },
+  {
    "id": "aux:cnt.next",
    "title": "The next number: which inputs",
    "newUnit": "aux:cnt.next",
@@ -4751,6 +4761,23 @@
    "status": "provisional",
    "families": [
     "step:aux:cnt.next:factor_pairs:fac.one#0"
+   ]
+  },
+  {
+   "id": "aux:cnt.next:round_digit:p0[]",
+   "title": "The next number: which inputs, in round digit (p0[])",
+   "newUnit": "aux:cnt.next:round_digit:p0[]",
+   "composite": false,
+   "prereqs": [
+    "cnt.next"
+   ],
+   "components": [
+    "aux:cnt.next:round_digit:p0[]",
+    "cnt.next"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:cnt.next:round_digit:p0[]"
    ]
   },
   {
@@ -5179,37 +5206,54 @@
    ]
   },
   {
-   "id": "aux:frac.cmp_like:frac_compare:common_scale",
-   "title": "Same-size parts: which inputs, in frac compare (common_scale)",
-   "newUnit": "aux:frac.cmp_like:frac_compare:common_scale",
+   "id": "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
+   "title": "Same-size parts: which inputs, in frac compare (cmp.digits,common_scale)",
+   "newUnit": "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
    "composite": false,
    "prereqs": [
     "frac.cmp_like"
    ],
    "components": [
-    "aux:frac.cmp_like:frac_compare:common_scale",
+    "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
     "frac.cmp_like"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:frac.cmp_like:frac_compare:common_scale"
+    "step:aux:frac.cmp_like:frac_compare:cmp.digits,common_scale"
    ]
   },
   {
-   "id": "aux:frac.cmp_like:insert_all:dec.read#1,p0",
-   "title": "Same-size parts: which inputs, in insert all (dec.read#1,p0)",
-   "newUnit": "aux:frac.cmp_like:insert_all:dec.read#1,p0",
+   "id": "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
+   "title": "Same-size parts: which inputs, in frac compare (common_scale,compare_big)",
+   "newUnit": "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
    "composite": false,
    "prereqs": [
     "frac.cmp_like"
    ],
    "components": [
-    "aux:frac.cmp_like:insert_all:dec.read#1,p0",
+    "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
     "frac.cmp_like"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:frac.cmp_like:insert_all:dec.read#1,p0"
+    "step:aux:frac.cmp_like:frac_compare:common_scale,compare_big"
+   ]
+  },
+  {
+   "id": "aux:frac.cmp_like:insert_all:dec.read#1,p1",
+   "title": "Same-size parts: which inputs, in insert all (dec.read#1,p1)",
+   "newUnit": "aux:frac.cmp_like:insert_all:dec.read#1,p1",
+   "composite": false,
+   "prereqs": [
+    "frac.cmp_like"
+   ],
+   "components": [
+    "aux:frac.cmp_like:insert_all:dec.read#1,p1",
+    "frac.cmp_like"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:frac.cmp_like:insert_all:dec.read#1,p1"
    ]
   },
   {
@@ -5244,6 +5288,23 @@
    "status": "provisional",
    "families": [
     "step:aux:frac.decide_same:common_scale:p1,p3"
+   ]
+  },
+  {
+   "id": "aux:frac.of_parts",
+   "title": "Parts make a fraction: which inputs",
+   "newUnit": "aux:frac.of_parts",
+   "composite": false,
+   "prereqs": [
+    "frac.of_parts"
+   ],
+   "components": [
+    "aux:frac.of_parts",
+    "frac.of_parts"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:frac.of_parts"
    ]
   },
   {
@@ -5621,23 +5682,6 @@
    ]
   },
   {
-   "id": "aux:pv.digit_up:round_digit:p0[]",
-   "title": "One more in a place: which inputs, in round digit (p0[])",
-   "newUnit": "aux:pv.digit_up:round_digit:p0[]",
-   "composite": false,
-   "prereqs": [
-    "pv.digit_up"
-   ],
-   "components": [
-    "aux:pv.digit_up:round_digit:p0[]",
-    "pv.digit_up"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.digit_up:round_digit:p0[]"
-   ]
-  },
-  {
    "id": "aux:pv.div10",
    "title": "Divide by ten: which inputs",
    "newUnit": "aux:pv.div10",
@@ -5788,23 +5832,6 @@
    "status": "provisional",
    "families": [
     "step:aux:pv.term_hundreds:partial_products:fact_or_one"
-   ]
-  },
-  {
-   "id": "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product",
-   "title": "Value of the hundreds: which inputs, in partial products (fact_or_one,pv.unit_product)",
-   "newUnit": "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product",
-   "composite": false,
-   "prereqs": [
-    "pv.term_hundreds"
-   ],
-   "components": [
-    "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product",
-    "pv.term_hundreds"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product"
    ]
   },
   {
@@ -6026,6 +6053,23 @@
    "status": "provisional",
    "families": [
     "step:aux:pv.times_pow10:common_scale:p0,quotient"
+   ]
+  },
+  {
+   "id": "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
+   "title": "Times ten, a hundred or a thousand: which inputs, in partial products (fact_or_one,pv.unit_product)",
+   "newUnit": "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
+   "composite": false,
+   "prereqs": [
+    "pv.times_pow10"
+   ],
+   "components": [
+    "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
+    "pv.times_pow10"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product"
    ]
   },
   {
@@ -6490,8 +6534,7 @@
  ],
  "notes": [
   "1 families are readings only, with no step to teach: problems of the domain, not skills (count_degrees)",
-  "methods tied on units and steps (note 144 \u00a72): of the unit sets [['aux:sub.fact:missing_part_of:add_many,p0'], ['aux:sub.fact:sub_many:p0,p1']], the first is taught; the objective tells them apart only once unit durations are measured",
-  "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:add.digit_on, aux:add.fact, aux:add.fact:mixed_add:p0,p2, aux:add.fact:mixed_add:p1,p3, aux:add.fact:mixed_sub:frac.whole_as#0,p1, aux:add.fact:to_improper:p1,whole_as#0, aux:cmp.digits:against_half:mul.double,p1, aux:cnt.choose, aux:cnt.decide_keep, aux:cnt.next:mixed_add:add_any, aux:cnt.prev:mixed_sub:p0, aux:copy:round_half:p0[], aux:div.fact:frac_compare:p0,p2, aux:div.self:divide:p0,p1, aux:fac.decide_go_on, aux:frac.decide_num_same:frac_compare:p0,p2, aux:frac.via_benchmark:frac_compare:against_half, aux:frac.via_benchmark:frac_compare:against_one, aux:frac.via_gap:frac_compare:frac.via_numerators, aux:frac.via_numerators:frac_compare:missing_part_fact,p1,p3, aux:frac.via_numerators:frac_compare:multiply, aux:frac.via_numerators:frac_compare:multiply,p0,p1, aux:frac.via_numerators:frac_compare:multiply,p2,p3, aux:frac.via_numerators:frac_compare:p0,p1,p2,p3, aux:geo.is_square, aux:geo.side_count, aux:mix.decide_keep:mixed_add:add_any,p4, aux:mix.decide_no_trade:mixed_sub:p1,p3, aux:mul.double:against_half:p0, aux:mul.fact:frac_compare:p0,p2, aux:mul.fact:frac_compare:p0,p3, aux:mul.fact:frac_compare:p0,quotient, aux:mul.fact:frac_compare:p1,p2, aux:mul.fact:frac_compare:p1,quotient, aux:mul.fact:frac_compare:p2,quotient, aux:mul.fact:frac_compare:p3,quotient, aux:ord.by_digit:line_up:p0[], aux:ord.by_places:line_up:count_places, aux:ord.decide_next_place:line_up:ord.by_digit, aux:ord.decide_next_place:line_up:ord.by_places, aux:ord.next:line_up:ord.by_digit,ord.by_places,p0, aux:pv.combine:mixed_sub:frac.whole_as#0,p1, aux:pv.combine:round_half:as_number,pv.half_unit, aux:pv.compose:missing_part_of:column_sub, aux:pv.compose:round_half:column_add_many, aux:pv.compose:round_half:row, aux:pv.count_places:line_up:p0, aux:pv.hundredths_as_tenths, aux:pv.split:factor_pairs:p0, aux:pv.split:round_half:p0, aux:pv.tenths_as_hundredths, aux:pv.zero_out:round_half:p0[], aux:rel.same_count, aux:rnd.decide_down_half:round_half:compare, aux:sub.fact:frac_compare:p0,p1, aux:sub.fact:frac_compare:p2,p3, aux:sub.fact:mixed_add:add_any,p4, aux:sub.fact:mixed_sub:add_any,p3, aux:sub.fact:mixed_sub:p0,p2, aux:sub.fact:mixed_sub:p1,p3, aux:sub.fact:sub_many:p0,p1, aux:sub.self:mixed_sub:p0,p2, aux:test.ends_0_or_5, aux:test.ends_0_or_5:factor_pairs:p0[], aux:test.even:factor_pairs:p0[], cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5, test.even",
-  "114 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
+  "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:add.fact, aux:add.fact:mixed_add:p0,p2, aux:add.fact:mixed_add:p1,p3, aux:add.fact:mixed_sub:frac.whole_as#0,p1, aux:add.fact:to_improper:p1,whole_as#0, aux:cmp.digits:against_half:mul.double,p1, aux:cnt.choose, aux:cnt.decide_keep, aux:cnt.next:mixed_add:add_any, aux:cnt.prev:mixed_sub:p0, aux:copy:round_half:p0[], aux:div.fact:frac_compare:p0,p2, aux:div.self:divide:p0,p1, aux:fac.decide_go_on, aux:frac.decide_num_same:frac_compare:p0,p2, aux:frac.via_benchmark:frac_compare:against_half, aux:frac.via_benchmark:frac_compare:against_one, aux:frac.via_gap:frac_compare:frac.via_numerators, aux:frac.via_numerators:frac_compare:missing_part_fact,p1,p3, aux:frac.via_numerators:frac_compare:multiply, aux:frac.via_numerators:frac_compare:multiply,p0,p1, aux:frac.via_numerators:frac_compare:multiply,p2,p3, aux:frac.via_numerators:frac_compare:p0,p1,p2,p3, aux:geo.is_square, aux:geo.side_count, aux:mix.decide_keep:mixed_add:add_any,p4, aux:mix.decide_no_trade:mixed_sub:p1,p3, aux:mul.double:against_half:p0, aux:mul.fact:frac_compare:p0,p2, aux:mul.fact:frac_compare:p0,p3, aux:mul.fact:frac_compare:p0,quotient, aux:mul.fact:frac_compare:p1,p2, aux:mul.fact:frac_compare:p1,quotient, aux:mul.fact:frac_compare:p2,quotient, aux:mul.fact:frac_compare:p3,quotient, aux:ord.by_digit:line_up:p0[], aux:ord.by_places:line_up:count_places, aux:ord.decide_next_place:line_up:ord.by_digit, aux:ord.decide_next_place:line_up:ord.by_places, aux:ord.next:line_up:ord.by_digit,ord.by_places,p0, aux:pv.combine:mixed_sub:frac.whole_as#0,p1, aux:pv.combine:round_half:as_number,pv.half_unit, aux:pv.compose:missing_part_of:column_sub, aux:pv.compose:round_half:column_add_many, aux:pv.compose:round_half:row, aux:pv.count_places:line_up:p0, aux:pv.hundredths_as_tenths, aux:pv.split:factor_pairs:p0, aux:pv.split:round_half:p0, aux:pv.tenths_as_hundredths, aux:pv.zero_out:round_half:p0[], aux:rel.same_count, aux:rnd.decide_down_half:round_half:compare, aux:sub.fact:frac_compare:p0,p1, aux:sub.fact:frac_compare:p2,p3, aux:sub.fact:mixed_add:add_any,p4, aux:sub.fact:mixed_sub:add_any,p3, aux:sub.fact:mixed_sub:p0,p2, aux:sub.fact:mixed_sub:p1,p3, aux:sub.fact:sub_many:p0,p1, aux:sub.self:mixed_sub:p0,p2, aux:test.ends_0_or_5, aux:test.ends_0_or_5:factor_pairs:p0[], aux:test.even:factor_pairs:p0[], cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5, test.even",
+  "116 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }

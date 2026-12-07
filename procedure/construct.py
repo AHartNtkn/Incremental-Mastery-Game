@@ -27,7 +27,7 @@ A construction refuses (ConstructionError) when its inputs cannot yield a
 valid artefact; it never writes a partial or failing one.
 """
 import functools
-import importlib.util, itertools, json, math, pathlib
+import importlib.util, itertools, json, math, pathlib, sys
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
 ROLES_MERGEABLE = {"choose", "scope"}   # §7.17 item 2: only choices and scopes merge
@@ -69,6 +69,22 @@ def signature(proc):
     for name in ("READERS", "CHECKERS"):
         if not hasattr(mod, name):
             setattr(mod, name, set() if name == "READERS" else {})
+    # the sampled families' checkers, kept beside the step library so it names no sampled problem (note 147 C5):
+    # an optional checkers.py whose CHECKERS join the library's; it imports the library as `productions`
+    extra = pathlib.Path(proc) / "checkers.py"
+    if extra.exists():
+        saved = sys.modules.get("productions")
+        sys.modules["productions"] = mod
+        try:
+            spec = importlib.util.spec_from_file_location("checkers", extra)
+            chk = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(chk)
+        finally:
+            if saved is None:
+                sys.modules.pop("productions", None)
+            else:
+                sys.modules["productions"] = saved
+        mod.CHECKERS.update(chk.CHECKERS)
     return mod
 
 

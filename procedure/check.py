@@ -52,7 +52,10 @@ The subject supplies its productions as Python in procedure/productions.py:
   READERS = set of declared free readers (note 15 §7.12 item 8)
   CHECKERS = {checker name: callable(givens, params, result) -> bool}; a checker
              that takes `family` and `steps` keywords also receives the family's
-             declaration and the trace (so the goal comes from the declaration)
+             declaration and the trace (so the goal comes from the declaration).
+             The sampled families' checkers may sit in procedure/checkers.py beside it
+             (its CHECKERS join these; construct.signature), so the step library the
+             problem side reads names no sampled problem (note 147 C5)
   SORTS = {sort: callable(value) -> bool}, REFINE = {sort: callable(value) -> str}, and on each
          production ports=[[<sort token> per input], ...] (optionally extras=n): the sort of
          carrier each input port takes (note 69 §5; the grammar is in construct.py, 'port

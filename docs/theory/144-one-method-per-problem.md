@@ -63,6 +63,8 @@ method never leaves a skill out (every problem keeps a method that solves it); i
 the bag larger than it need be.
 
 The exact objective is the learner's total time to the goal (lessons, reviews and solving), which
-the units-then-steps order approximates. Grade 4 needs no comparison between the two counts: the
-fewest-units set was decided by steps between two sets of equal size. When durations per unit are
-measured (design.md Part D), the choice is recomputed on time.
+the units-then-steps order approximates: it never trades a unit for steps, so a set with one unit
+more and enough fewer steps to cost less time would be passed over. Grade 4 has four least sets
+(329 units each), and steps pick one of them (5,786 steps over the bank against 5,790 to 5,799);
+no larger set was compared. When durations per unit are measured (design.md Part D), the choice
+is recomputed on time, larger sets included.

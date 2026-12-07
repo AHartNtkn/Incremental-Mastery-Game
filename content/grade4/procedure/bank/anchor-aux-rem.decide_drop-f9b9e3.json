@@ -1,84 +1,86 @@
 {
  "id": "anchor-aux-rem.decide_drop-f9b9e3",
  "family": "step:aux:rem.decide_drop",
- "numbers": "written (the work of add_then_div.984e00d7 before step s21)",
+ "numbers": "written (the work of compare_sum_group.d06fb467 before step s13)",
  "params": {
   "inputs": [
-   "given:story#1",
-   "given:s18"
+   "given:story#2",
+   "given:s10"
   ]
  },
  "givens": {
-  "a": 16,
-  "b": 17,
-  "size": 4,
+  "a": 8,
+  "k": 3,
+  "size": 5,
   "story": [
    {
-    "text": "One box has 16 pins and another has 17 pins.",
+    "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
     "asks": [
      {
-      "situation": "join",
+      "situation": "equal_groups_total",
       "q": [
-       16,
-       17
+       3,
+       8
       ]
      }
     ]
    },
    {
-    "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
+    "text": "They put all their pretzels together.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       8,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many bags of 5 do they need to hold every pretzel?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       33,
-       4
+       32,
+       5
       ],
-      "leftover": "drop"
+      "leftover": "must_fit"
      }
     ]
    }
   ],
   "s1": [
-   "+",
-   16,
-   17
-  ],
-  "s2": [
-   6,
-   1
-  ],
-  "s3": [
-   7,
-   1
-  ],
-  "s4": 13,
-  "s5": "carry",
-  "s6": 3,
-  "s7": 1,
-  "s8": 2,
-  "s9": 3,
-  "s10": "no carry",
-  "s11": 33,
-  "s12": [
-   "÷",
-   33,
-   4
-  ],
-  "s13": 8,
-  "s14": 32,
-  "s15": [
+   "×",
    3,
-   3
+   8
   ],
-  "s16": [
+  "s2": 24,
+  "s3": [
+   "+",
+   8,
+   24
+  ],
+  "s4": 32,
+  "s5": [
+   "÷",
+   32,
+   5
+  ],
+  "s6": 6,
+  "s7": 30,
+  "s8": [
    2,
    3
   ],
-  "s17": "no regroup",
-  "s18": 1,
-  "s19": "no regroup",
-  "s20": 0
+  "s9": [
+   0,
+   3
+  ],
+  "s10": 2,
+  "s11": "no regroup",
+  "s12": 0
  },
  "traces": [
   {
@@ -89,11 +91,11 @@
      "id": "s1",
      "rule": "rem.decide_drop",
      "inputs": [
-      "given:story#1",
-      "given:s18"
+      "given:story#2",
+      "given:s10"
      ],
-     "result": "drop what is left",
-     "reason": "the 1 left over cannot fill another, and only full ones count",
+     "result": "one more for what is left",
+     "reason": "2 are left over and every one must go somewhere: one more",
      "kind": "decision",
      "options": [
       "one more for what is left",

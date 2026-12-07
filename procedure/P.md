@@ -1520,7 +1520,13 @@ settled six unclear points:
 9. **Readings are not steps.** A declared free reading (§7.12 item 8)
    makes a displayed value a step's input and has no commit. Any input
    that is not literally displayed is the result of a step, base or not,
-   and that step is a commit.
+   and that step is a commit. So a production whose result is its input,
+   the same value of the same sort on its whole domain, and which writes
+   nothing in a new place, is no step: what it would give is already
+   displayed, and its consumer takes that. A step whose result equals an
+   input only on a law's special premise (a number times 1, a digit with
+   0s) is a step, and so is one that writes a value of another sort (two
+   counts written as a fraction) or in another place (`copy`).
 10. **Decisions are fixed with the trace.** They are computed when the
     trace is written, by §7.12 item 3 and §7.15 items 10 and 13 applied to
     the item's declared palette (and declared mask), never to a built

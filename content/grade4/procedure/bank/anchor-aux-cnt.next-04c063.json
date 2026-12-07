@@ -1,24 +1,86 @@
 {
  "id": "anchor-aux-cnt.next-04c063",
  "family": "step:aux:cnt.next",
- "numbers": "written (the work of dec_between.21c29510 before step s4)",
+ "numbers": "written (the work of compare_sum_group.d06fb467 before step s14)",
  "params": {
   "inputs": [
-   "given:s1#0"
+   "given:s6"
   ]
  },
  "givens": {
-  "x": "0.47",
-  "y": "0.62",
+  "a": 8,
+  "k": 3,
+  "size": 5,
+  "story": [
+   {
+    "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "text": "They put all their pretzels together.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       8,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many bags of 5 do they need to hold every pretzel?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       32,
+       5
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   }
+  ],
   "s1": [
-   47,
-   100
+   "×",
+   3,
+   8
   ],
-  "s2": [
-   62,
-   100
+  "s2": 24,
+  "s3": [
+   "+",
+   8,
+   24
   ],
-  "s3": "already the same"
+  "s4": 32,
+  "s5": [
+   "÷",
+   32,
+   5
+  ],
+  "s6": 6,
+  "s7": 30,
+  "s8": [
+   2,
+   3
+  ],
+  "s9": [
+   0,
+   3
+  ],
+  "s10": 2,
+  "s11": "no regroup",
+  "s12": 0,
+  "s13": "one more for what is left"
  },
  "traces": [
   {
@@ -29,10 +91,10 @@
      "id": "s1",
      "rule": "cnt.next",
      "inputs": [
-      "given:s1#0"
+      "given:s6"
      ],
-     "result": 48,
-     "reason": "one more: 48",
+     "result": 7,
+     "reason": "6 + 1",
      "aux": {}
     }
    ]

@@ -23,7 +23,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -154,12 +154,10 @@
     },
     {
      "id": "s9",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "given:mid#1",
-      "given:mid#2",
-      "step:s8",
-      "given:mid#2"
+      "step:s8"
      ],
      "result": "<",
      "reason": "both in eighths: compare how many, 3 and 4",
@@ -169,20 +167,34 @@
     },
     {
      "id": "s10",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s9",
+      "given:mid#2",
+      "given:mid#2"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 4, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
+     }
+    },
+    {
+     "id": "s11",
      "rule": "test.is_less",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?",
      "aux": {}
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "logic.and",
      "inputs": [
       "step:s3",
-      "step:s10"
+      "step:s11"
      ],
      "result": true,
      "reason": "between means both",

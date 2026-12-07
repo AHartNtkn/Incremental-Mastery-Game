@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -45,12 +45,10 @@
     },
     {
      "id": "s3",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s1#0",
-      "step:s1#1",
-      "given:n",
-      "step:s1#1"
+      "given:n"
      ],
      "result": "=",
      "reason": "both in tenths: compare how many, 3 and 3",
@@ -63,9 +61,23 @@
     },
     {
      "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s3",
+      "step:s1#1",
+      "step:s1#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 3 = 3, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
+     }
+    },
+    {
+     "id": "s5",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",

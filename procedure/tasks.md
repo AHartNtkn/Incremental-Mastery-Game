@@ -159,9 +159,11 @@ Book I's `tools/definitions_hook.py` and `tools/test_menus.py`, which
 replays the bank). What they read from the skill side is
 `content/<subject>/dag.json`, `content/<subject>/skills.json`, the step
 library (`productions.py`) and the taught methods that hold no sampled
-problem (grade 4's `tools/teacher.py` and `tools/catalog.py`). They also
+problem (grade 4's `tools/teacher.py`). They also
 exclude `families.json` and `sweep.json` (the traced families'
-declarations and parameter grids), and Book I's `tools/solve*.py` and
+declarations and parameter grids), grade 4's `tools/catalog.py` (the
+families, each with its solve) and `checkers.py` (the families'
+checkers, kept out of the step library), and Book I's `tools/solve*.py` and
 `tools/anchors.py` (one solver per sampled family, and the slices of
 their solutions): each is written from a sampled problem, and nothing
 sampled crosses (note 147 C5). Book I's `tools/problems.py` still poses
@@ -217,7 +219,8 @@ held by these tools:
 - every sampled problem and what was written from it sits in `domain/`,
   `bank/`, the anchor records, `families.json` (the families'
   declarations: problems of D, never a skill's definition, note 147 C5),
-  `sweep.json` and Book I's solvers, all on the skill side;
+  `sweep.json`, grade 4's `tools/catalog.py` and `checkers.py`, and Book
+  I's solvers, all on the skill side;
 - the dag stage writes `skills.json` (`procedure/definitions.py`), and
   `dag.json` names no sampled problem (`defined_by.json` keeps that on
   the skill side); `dag.py` takes the step library's equivalences from

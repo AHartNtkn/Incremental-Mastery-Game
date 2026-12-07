@@ -1,47 +1,64 @@
 {
  "id": "anchor-aux-add.digit_on-31faea",
  "family": "step:aux:add.digit_on",
- "numbers": "written (the work of rect_perimeter_units.4decefcd before step s3)",
+ "numbers": "written (the work of W-area_perimeter-gate before step s7)",
  "params": {
   "inputs": [
-   "given:s2#1",
-   "given:s2#2"
+   "given:s5",
+   "given:s6"
   ]
  },
  "givens": {
-  "l": 12,
-  "w": 7,
-  "unit": "meters",
+  "l": 7,
+  "w": 3,
   "story": [
    {
-    "text": "A rectangle is 12 meters long and 7 meters wide. What is its perimeter, and in what unit?",
+    "text": "A rectangle is 7 units long and 3 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
     "asks": [
+     {
+      "situation": "area",
+      "q": [
+       7,
+       3
+      ]
+     },
      {
       "situation": "perimeter",
       "q": [
-       12,
        7,
-       12,
-       7
+       3,
+       7,
+       3
       ]
      }
-    ],
-    "unit": "meters"
+    ]
    }
   ],
   "s1": [
-   12,
+   "×",
    7,
-   12,
-   7
+   3
   ],
-  "s2": [
-   "+",
-   12,
+  "s2": 21,
+  "s3": [
    7,
-   12,
-   7
-  ]
+   3,
+   7,
+   3
+  ],
+  "s4": [
+   "+",
+   7,
+   3,
+   7,
+   3
+  ],
+  "s5": 14,
+  "s6": 6
  },
  "traces": [
   {
@@ -52,11 +69,11 @@
      "id": "s1",
      "rule": "add.digit_on",
      "inputs": [
-      "given:s2#1",
-      "given:s2#2"
+      "given:s5",
+      "given:s6"
      ],
-     "result": 19,
-     "reason": "add the length and the width: 12 + 7",
+     "result": 20,
+     "reason": "add two lengths and two widths: 14 + 6",
      "aux": {}
     }
    ]

@@ -80,9 +80,6 @@ def _dec_units(s, u):
     x = _F(str(s)) * u
     return int(x) if x.denominator == 1 else None
 
-def _dec_h(s):
-    n, u = _dec_read(s)
-    return n * (100 // u)
 
 def _dec_digits(s):
     w, _, f = str(s).partition(".")
@@ -110,11 +107,6 @@ def _words999(n):
         out.append(_ONES[n])
     return " ".join(out)
 
-def _words(n):
-    th, rest = divmod(n, 1000)
-    if th and rest:
-        return f"{_words999(th)} thousand, {_words999(rest)}"
-    return f"{_words999(th)} thousand" if th else _words999(rest)
 
 def _read999(w):
     total, hund = 0, 0
@@ -139,9 +131,6 @@ def _periods(w):
         return ["", w]
     return [th, rest.lstrip(", ").strip()]
 
-def _from_words(w):
-    th, rest = _periods(w)
-    return (_read999(th) * 1000 if th else 0) + (_read999(rest) if rest else 0)
 
 
 # ---- cards (rounding with number cards)
@@ -275,7 +264,8 @@ def _term(k):
                 in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999 and (len(v) == 1 or len(v) == 2 and v[1] in (k, 10 ** k)))
 
 def _add_fact(a, b):
-    return _int(a, b) and min(a, b) >= 0 and min(a, b) <= 9 and max(a, b) <= 18 and a + b <= 19
+    """An addition fact: two digits (a larger number and a digit is `add.digit_on`, P.canonical)."""
+    return _int(a, b) and 0 <= a <= 9 and 0 <= b <= 9
 
 
 # ---- stories (LOG item 27). A story is a list of parts: each part is a clause of the displayed text
@@ -347,12 +337,15 @@ def canonical(rule, v):
     an addend is one digit: a digit and a digit is the fact `add.fact`, a larger number and a digit
     `add.digit_on`, numbers whose places differ `pv.combine`. Two names for one schema take the one name:
     the tens in a number, carried or not, are `pv.tens_count`; one taken from a place, lent or not, is
-    `cnt.prev` (what lending adds is where the one goes, a separate step). Every other name is the move the
+    `cnt.prev` (what lending adds is where the one goes, a separate step); one more, in a place or in a count,
+    is `cnt.next`; a count times a place value found as an input is `pv.times_pow10`. Every other name is the move the
     solution writer made, never re-typed by a bound. A relation read from two quantities rather than a
     clause is QTY_RELATION's."""
     if rule in QTY_RELATION and v and not _part(v[0]):
         return QTY_RELATION[rule]
     rule = {"pv.tens": "pv.tens_count", "sub.lend": "cnt.prev"}.get(rule, rule)
+    if rule.startswith("pv.term_") and len(v) == 2 and _int(*v) and _pow10(v[1]):
+        return "pv.times_pow10"     # a count times a place's value, the place found as an input
     if rule == "add.fact" and _int(*v) and max(v) >= 10 and min(v) >= 1:
         rule = "add.digit_on"
     if rule == "add.digit_on" and _int(*v) and _disjoint(v):
@@ -408,12 +401,10 @@ PRODUCTIONS = {
     "pv.term_ten_thousands": _term(4), "pv.term_hundred_thousands": _term(5),
     "pv.decide_term": _decision(lambda v: "write a term" if v[0] else "no term", "write a term", 1, lambda v: _digit(v[0])),
     "pv.decide_no_term": _decision(lambda v: "write a term" if v[0] else "no term", "no term", 1, lambda v: _digit(v[0])),
-    "pv.empty_zero": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: v[0] in (1, 10, 100, 1000, 10000, 100000)),
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
     # the place a unit names, counted from the ones (1,000 names the thousands, place 3): where rounding to that
     # unit applies, which places become 0 and which stay (P §7.15 item 6: choosing where to apply is a step)
     "pv.place_of_unit": dict(role="recognize", arity=1, run=lambda v: _zeros(v[0]), in_bounds=lambda v: _pow10(v[0]) and v[0] >= 10),
-    "pv.digit_up": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _digit(v[0])),
     # how a numerator over 10 is written over 100 (inputs: the numerator and the two denominators): find the
     # scale and multiply, or each tenth is ten hundredths (review 16 M-3)
     "frac.meth_find_scale": dict(role="choose", arity=3, picks="find the scale", in_bounds=lambda v: _int(*v),
@@ -494,7 +485,10 @@ PRODUCTIONS = {
     "dist.decide_from_candidate": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take the number from it", 1, lambda v: v[0] in ("<", "=", ">")),
     "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", "=", ">")),   # a candidate equal to the number is not above it: 0 away (LOG item 83)
     # two fractions with the same denominator: compare the numerators (inputs: n1, d1, n2, d2)
-    "frac.cmp_like": dict(role="infer", arity=4, run=lambda v: _rel(v[0], v[2]), in_bounds=lambda v: _int(*v) and v[1] == v[3] and v[1] >= 1 and all(0 <= x <= 1000 for x in v)),
+    # two counts of same-size parts compared (inputs: how the counts compare, and the two denominators that make
+    # the parts the same size): the fractions compare as their counts do. The counts are compared as whole
+    # numbers first, a step of their own (`cmp.digits` or comparing by places)
+    "frac.cmp_like": dict(role="infer", arity=3, run=lambda v: v[0], in_bounds=lambda v: v[0] in ("<", "=", ">") and _int(v[1], v[2]) and v[1] == v[2] >= 1),
     "test.relation": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(x in ("<", ">", "=") for x in v)),
     "test.equal": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: _int(*v) or all(isinstance(x, list) for x in v)),
     "test.is_equal": dict(role="infer", arity=1, run=lambda v: v[0] == "=", in_bounds=lambda v: v[0] in ("<", ">", "=")),
@@ -507,7 +501,7 @@ PRODUCTIONS = {
     # ---- facts (recalled in one step)
     # a digit added on to a sum past the facts, inside a column or a short list (25 + 7)
     "add.digit_on": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and 10 <= v[0] <= 99 and 1 <= v[1] <= 9 and v[0] + v[1] <= 99),
-    "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and min(v) >= 1 and v[0] <= 9 and min(v) <= 9 and max(v) <= 18 and sum(v) <= 19),
+    "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _add_fact(*v) and min(v) >= 1),
     # a subtraction fact is an addition fact read backwards: a − b where b + (a − b) is an addition fact
     "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and 1 <= v[1] < v[0] and _add_fact(v[1], v[0] - v[1])),
     # a number take away itself leaves nothing
@@ -632,8 +626,6 @@ PRODUCTIONS = {
     # ---- decimals
     "dec.read": dict(role="execute", arity=1, run=lambda v: _dec_read(v[0]),
                      in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2 and _dec_read(v[0])[0] <= 999),
-    "dec.digits": dict(role="execute", arity=1, run=lambda v: _dec_digits(v[0]),
-                       in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2),
     # a decimal counted in tenths or hundredths: 1 is 10 tenths, 0.1 is 10 hundredths (inputs: the decimal, 10 or 100)
     "dec.in_units": dict(role="execute", arity=2, run=lambda v: _dec_units(v[0], v[1]),
                          in_bounds=lambda v: isinstance(v[0], str) and v[1] in (10, 100) and _dec_read(v[0])[1] != v[1] and _dec_units(v[0], v[1]) is not None and _dec_units(v[0], v[1]) <= 999),
@@ -644,11 +636,8 @@ PRODUCTIONS = {
     "cnt.parts": dict(role="execute", arity=1, run=lambda v: v[0][0], in_bounds=lambda v: isinstance(v[0], list) and 1 <= v[0][0] <= 12),
     "cnt.shaded": dict(role="execute", arity=1, run=lambda v: v[0][1], in_bounds=lambda v: isinstance(v[0], list) and 0 <= v[0][1] <= v[0][0] <= 12),
     "cnt.items": dict(role="execute", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 12),
-    "cnt.true": dict(role="execute", arity=None, run=lambda v: sum(1 for x in v if x is True), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
     "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
     "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20 and 0 <= v[0].get("level", -1) <= v[0]["intervals"]),
-    "line.tick_unit": dict(role="execute", arity=3, run=lambda v: (100 // (_dec_h(v[1]) - _dec_h(v[0]))) * v[2] if _dec_h(v[1]) > _dec_h(v[0]) else None,
-                           in_bounds=lambda v: isinstance(v[0], str) and isinstance(v[1], str) and _int(v[2]) and _dec_h(v[1]) - _dec_h(v[0]) in (10, 100)),
 
     # ---- measurement and geometry
     "unit.factor": dict(role="execute", arity=2, run=lambda v: {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"): 100,
@@ -663,7 +652,7 @@ PRODUCTIONS = {
                      in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2 and v[1] in ("inner scale", "outer scale")),
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
     # the named figures, from what the figure is drawn with: point, line, line segment, ray, angle
-    "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
+    "geo.name_figure": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
                            in_bounds=lambda v: isinstance(v[0], dict) and _figure_name(v[0]) is not None),
     # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
     # found as a rectangle, LOG item 78)
@@ -726,9 +715,9 @@ PRODUCTIONS = {
     "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
     # a count of parts of size 1/d named as a fraction: the parts keep their size (inputs: the count, d)
-    "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2,
-                          base="writing a count of parts over the size of the parts it counts, both already found: the "
-                               "fraction's notation, which no learner holding the count and the size can get wrong"),
+    # a count of parts of size 1/d written as a fraction, the count over d: a learner can write it upside
+    # down (4/3 for 3 fourths), so it is a unit, not base (LOG item 8)
+    "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
     # whether two fractions' numerators are the same, or one fraction must be scaled to make them so
     # (inputs: the two numerators; review 11 S-2)
     "frac.decide_num_same": _decision(_num_scale, "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
@@ -741,10 +730,11 @@ PRODUCTIONS = {
     "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0][1], v[0][0]], in_bounds=lambda v: isinstance(v[0], list) and v[0][0] in (10, 100) and 0 <= v[0][1] <= v[0][0]),
     # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
     # inputs: the card, the cards not yet placed (it among them), then the checks or decisions that let it go
-    # here; the result is the card and its place, counted from the highest (a puzzle of four cards fills its
-    # places from the thousands down, so the place is how many cards are already placed; review 24 M-3)
-    "card.put": dict(role="execute", arity=None, run=lambda v: [v[0], 4 - len(_card_left(v))],
-                     in_bounds=lambda v: _digit(v[0]) and 2 <= len(_card_left(v)) <= 4 and v[0] in _card_left(v)
+    # here; the result is the card and its place, counted from the ones (cards fill the places from the
+    # highest down, so the place is one less than the number of cards not yet placed, whatever the number of
+    # cards; review 24 M-3). Up to seven cards, the places pv.split writes.
+    "card.put": dict(role="execute", arity=None, run=lambda v: [v[0], len(_card_left(v)) - 1],
+                     in_bounds=lambda v: _digit(v[0]) and 2 <= len(_card_left(v)) <= 7 and v[0] in _card_left(v)
                      and all(x in ("it fits", "no longer binds") for x in v[1 + len(_card_left(v)):])),
     # the unit a perimeter or an area is measured in, from the clause that gives the side lengths' unit
     "unit.perimeter": dict(role="recognize", arity=1, run=lambda v: v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
@@ -809,178 +799,14 @@ BASE = {k for k, p in PRODUCTIONS.items() if p.get("base")}
 READERS = set()
 
 
-# ---- checkers ✓, one per family (each recomputes the answer from the givens)
 def _isqrt(n):
     return round(n ** 0.5)
 
-def _mixed(n, d):
-    """n/d as a mixed number with the same parts (no step of the method changes the size of the parts); a fraction below 1
-    stays a fraction, and whole parts with nothing over are a whole number (review 3 M4). The fraction of a
-    mixed number is its own value [n, d], named by `frac.of_parts` (review 12 M-1)."""
-    if n >= d and n % d == 0:
-        return n // d
-    return [n // d, [n % d, d]] if n >= d else [n, d]
 
-def _factors(n):
-    return [k for k in range(1, n + 1) if n % k == 0]
+# ---- checkers. The sampled families' checkers are in checkers.py, beside this file: the step library names no
+# sampled problem (note 147 C5). Here are the checkers of the problems every skill poses.
+CHECKERS = {}
 
-def _round(n, u):
-    return (n + u // 2) // u * u
-
-def _expanded(n):
-    """The nonzero terms, highest first; a number with one nonzero digit is its own expanded form, a
-    one-part answer (LOG item 26), so it is the number itself (LOG item 82)."""
-    ts = [int(c) * 10 ** i for i, c in reversed(list(enumerate(reversed(str(n))))) if c != "0"]
-    return ts[0] if len(ts) == 1 else ts
-
-def _ratio(g):
-    return 10 ** (str(g["b"])[::-1].index(str(g["digit"])) - str(g["a"])[::-1].index(str(g["digit"])))
-
-def _mx(w, n, d):
-    return _F(w * d + n, d)
-
-def _leftover(story, total, size):
-    kind = next(k for k in map(_leftover_kind, story) if k)
-    return total // size + (1 if kind == "must_fit" and total % size else 0)
-
-def _cards_ok(g, r):
-    if not _int(r) or sorted(str(r)) != sorted("".join(map(str, g["cards"]))) or _round(r, g["unit"]) != g["target"]:
-        return False
-    if g["want"] == "any":
-        return True
-    ok = [int("".join(map(str, q))) for q in itertools.permutations(g["cards"]) if q[0] != 0 and _round(int("".join(map(str, q))), g["unit"]) == g["target"]]
-    return r == (max(ok) if g["want"] == "greatest" else min(ok))
-
-CHECKERS = {
-    "sum": lambda g, p, r: r == g["a"] + g["b"],
-    "difference": lambda g, p, r: r == g["a"] - g["b"],
-    "missing_addend": lambda g, p, r: r == g["s"] - g["a"],
-    "product": lambda g, p, r: r == g["a"] * g["b"],
-    "partial_product": lambda g, p, r: r == g["x"] * g["y"],
-    "product_test": lambda g, p, r: r == (g["a"] * g["b"] == g["c"]),
-    "quotient_remainder": lambda g, p, r: r == [g["a"] // g["b"], g["a"] % g["b"]],
-    "quotient": lambda g, p, r: r == g["a"] // g["b"] and g["a"] % g["b"] == 0,
-    "remainder_in_context": lambda g, p, r: r == _leftover(g["story"], g["a"], g["b"]),
-    "rounded": lambda g, p, r: r == _round(g["n"], g["unit"]),
-    "round_test": lambda g, p, r: r == (_round(g["n"], g["unit"]) == g["target"]),
-    "expanded": lambda g, p, r: r == _expanded(g["n"]),
-    "relation_test": lambda g, p, r: r == (_rel(g["a"], g["b"]) == g["op"]),
-    "ascending": lambda g, p, r: r == sorted([g["a"], g["b"], g["c"], g["d"]]),
-    "forms_compare": lambda g, p, r: r == [_expanded(g["a"]), _expanded(g["b"]), _rel(g["a"], g["b"])],
-    "digit_ratio": lambda g, p, r: r == _ratio(g),
-    "digit_ratio_test": lambda g, p, r: r == (_ratio(g) == g["ratio"]),
-    "regroup_units": lambda g, p, r: r == g["count"] * g["from_unit"] // g["to_unit"],
-    "from_units": lambda g, p, r: r == g["c1"] * g["u1"] + g["c2"] * g["u2"],
-    "factors": lambda g, p, r: r == _factors(g["n"]),
-    "factor_test": lambda g, p, r: r == (g["n"] % g["k"] == 0),
-    "multiple_factor_test": lambda g, p, r: r == ((g["m"] % g["of"] == 0) and ((g["b"] % g["m"] == 0) == g["factor"])),
-    "prime_test": lambda g, p, r: r == (len(_factors(g["n"])) == 2),
-    "equiv_numerator": lambda g, p, r: r == [g["a_n"] * g["D"] // g["a_d"], g["D"]],
-    "equiv_denominator": lambda g, p, r: r == [g["c_n"], g["a_d"] * g["c_n"] // g["a_n"]],
-    "equiv_test": lambda g, p, r: r == (_F(g["a_n"], g["a_d"]) == _F(g["c_n"], g["c_d"])),
-    "frac_relation": lambda g, p, r: r == _rel(_F(g["a_n"], g["a_d"]), _F(g["c_n"], g["c_d"])),
-    "frac_relation_test": lambda g, p, r: r == (_rel(_F(g["a_n"], g["a_d"]), _F(g["c_n"], g["c_d"])) == g["op"]),
-    "between_test": lambda g, p, r: r == (_mx(*g["lo"]) < _mx(*g["mid"]) < _mx(*g["hi"])),
-    "like_sum": lambda g, p, r: r == [sum(g["nums"]), g["d"]],
-    "like_difference": lambda g, p, r: r == [g["a_n"] - g["c_n"], g["d"]],
-    "from_whole": lambda g, p, r: r == [g["d"] - sum(g["nums"]), g["d"]],
-    "sum_test": lambda g, p, r: r == (sum(g["nums"]) == g["t_n"]),
-    "mixed_sum": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] + g["w2"] * g["d"] + g["n2"], g["d"]),
-    "mixed_difference": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] - g["w2"] * g["d"] - g["n2"], g["d"]),
-    "mixed_add_sub": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] + g["w2"] * g["d"] + g["n2"] - g["w3"] * g["d"] - g["n3"], g["d"]),
-    "mixed_missing": lambda g, p, r: r == _mixed(g["w2"] * g["d"] + g["n2"] - g["w1"] * g["d"] - g["n1"], g["d"]),
-    "mixed_from_model": lambda g, p, r: r == [sum(1 for s in g["shapes"] if s[1] == s[0]), [g["shapes"][-1][1], g["shapes"][-1][0]]],
-    "whole_times": lambda g, p, r: r == [g["k"] * g["a_n"], g["a_d"]],
-    "whole_times_mixed": lambda g, p, r: r == _mixed(g["k"] * g["a_n"], g["a_d"]),
-    "whole_times_test": lambda g, p, r: r == (g["k"] * _F(g["a_n"], g["a_d"]) == g["m"] * _F(g["c_n"], g["c_d"])),
-    "model_product": lambda g, p, r: r == [len(g["shapes"]), [g["shapes"][0][1], g["shapes"][0][0]]],
-    "sum_times": lambda g, p, r: r == _mixed(g["days"] * sum(g["nums"]), g["d"]),
-    "th_sum": lambda g, p, r: r == 10 * g["a"] + g["b"],
-    "th_missing_tenths": lambda g, p, r: r == (g["t"] - g["b"]) // 10,
-    "decimal": lambda g, p, r: r == _dec_w(g["n"], g["d"]),
-    "decimal_test": lambda g, p, r: r == (_F(_dec_h(g["x"]), 100) == _F(g["n"], g["d"])),
-    "dec_relation": lambda g, p, r: r == _rel(_dec_h(g["x"]), _dec_h(g["y"])),
-    "dec_relation_test": lambda g, p, r: r == (_rel(_dec_h(g["x"]), _dec_h(g["y"])) == g["op"]),
-    "tick": lambda g, p, r: r == (_dec_h(g["x"]) - _dec_h(g["start"])) * g["line"]["intervals"] // (_dec_h(g["end"]) - _dec_h(g["start"])),
-    "converted": lambda g, p, r: r == g["q"] * {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"): 100, ("cm", "mm"): 10, ("h", "min"): 60, ("min", "s"): 60, ("yd", "ft"): 3}[(g["from"], g["to"])] + g.get("extra", 0),
-    "units_ascending": lambda g, p, r: r == sorted(g["units"], key=lambda u: {"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}[u]),
-    "area": lambda g, p, r: r == g["l"] * g["w"],
-    "perimeter": lambda g, p, r: r == 2 * (g["l"] + g["w"]),
-    "side_from_area": lambda g, p, r: r == g["A"] // g["l"],
-    "square_side": lambda g, p, r: r == g["P"] // 4,
-    "area_perimeter": lambda g, p, r: r == [g["l"] * g["w"], 2 * (g["l"] + g["w"])],
-    "larger_perimeter": lambda g, p, r: r == [2 * (g["A1"] // g["s1"] + g["s1"]), 4 * _isqrt(g["A2"]),
-                                              _rel(2 * (g["A1"] // g["s1"] + g["s1"]), 4 * _isqrt(g["A2"]))],
-    "model_difference": lambda g, p, r: r == [g["models"][0][1] - g["models"][1][1], g["models"][0][0]],
-    "model_parts_for": lambda g, p, r: r == g["a_n"] * g["model"][0] // g["a_d"],
-    "equiv_test_model": lambda g, p, r: r == (_F(g["a_n"], g["a_d"]) == _F(g["model"][1], g["model"][0])),
-    "angle_missing": lambda g, p, r: r == g["whole"] - sum(g["known"]),
-    "angle_sum": lambda g, p, r: r == sum(g["parts"]),
-    "angle_measure": lambda g, p, r: r == (g["ray"][0] if g["base"] == "right" else g["ray"][1]),
-    "circle_fraction": lambda g, p, r: r == [g["deg"], 360],
-    "turn_degrees": lambda g, p, r: r == 360 * g["n"] // g["d"],
-    "count_degrees": lambda g, p, r: r == g["n"],
-    "straight_test": lambda g, p, r: r == (abs(g["figure"][0] - g["figure"][1]) == 180),
-    "figure_name": lambda g, p, r: r == _figure_name(g["figure"]),
-    "from_words": lambda g, p, r: r == _from_words(g["words"]) and _words(r) == g["words"],
-    "words_relation_test": lambda g, p, r: r == (_rel(_from_words(g["words"]), g["b"]) == g["op"]),
-    "expanded_words_test": lambda g, p, r: r == (sum(c * u for c, u in zip(g["coefs"], g["units"])) == _from_words(g["words"])),
-    "other_rectangle": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] * r[1] == g["A"] and sorted(r) != sorted([g["l"], g["A"] // g["l"]]),
-    "dec_between": lambda g, p, r: _dec_h(g["x"]) < _dec_h(r) < _dec_h(g["y"]),
-    "dec_less": lambda g, p, r: 0 < _dec_h(r) < _dec_h(g["x"]),
-    "dec_closest": lambda g, p, r: r in g["cands"] and all(abs(_dec_h(r) - _dec_h(g["x"])) <= abs(_dec_h(c) - _dec_h(g["x"])) for c in g["cands"]),
-    "estimate_total": lambda g, p, r: r == sum(_round(n, g["unit"]) for n in g["nums"]),
-    "closest_left": lambda g, p, r: r in g["cands"] and all(abs(r - (g["goal"] - g["done1"] - g["done2"])) < abs(c - (g["goal"] - g["done1"] - g["done2"]))
-                                                           for c in g["cands"] if c != r),
-    "scale_read": lambda g, p, r: r == g["label"] // g["scale"]["intervals"] * g["scale"]["level"],
-    "between_units": lambda g, p, r: g["low"] < r < g["q"] * 1000,
-    "rounds_to_with_cards": lambda g, p, r: _cards_ok(g, r),
-    "plot_tick": lambda g, p, r: r == g["n"] * g["line"]["intervals"] // g["d"] and (g["n"] * g["line"]["intervals"]) % g["d"] == 0,
-    "mixed_sum_test": lambda g, p, r: r == (g["wholes"] * g["d"] + sum(g["nums"]) == g["t_w"] * g["d"] + g["t_n"]),
-    "more_than_one": lambda g, p, r: r == (g["k"] * g["a_n"] > g["a_d"]),
-    "multiple_with_factor": lambda g, p, r: r == (g["m"] % g["of"] == 0 and g["m"] % g["k"] == 0),
-    "model_sum": lambda g, p, r: r == [sum(s[1] for s in g["shapes"]), g["shapes"][0][0]],
-    "place_quotient_test": lambda g, p, r: r == (g["a"] // g["b"] == g["c"]),
-    "chain_mul_div": lambda g, p, r: r == g["a"] * g["b"] // g["c"] and g["a"] * g["b"] % g["c"] == 0,
-    "chain_mul_add": lambda g, p, r: r == g["n"] * g["p1"] + g["n"] * g["p2"],
-    "chain_mul_group": lambda g, p, r: r == _leftover(g["story"], g["rows"] * g["per_row"], g["size"]),
-    "chain_sub_div": lambda g, p, r: r == _leftover(g["story"], g["total"] - g["used"], g["size"]),
-    "angle_equation_straight": lambda g, p, r: r in (f"180 − {g['known'][0]} = {g['letter']}", f"{g['known'][0]} + {g['letter']} = 180"),
-    "angle_equation": lambda g, p, r: r in (f"{g['whole']} − {g['known'][0]} = {g['letter']}", f"{g['known'][0]} + {g['letter']} = {g['whole']}"),
-    "angle_equation_solve": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["whole"] - g["known"][0] and r[0] in (
-        f"{g['whole']} − {g['known'][0]} = {g['letter']}", f"{g['known'][0]} + {g['letter']} = {g['whole']}"),
-    "equations_mul_div": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] in (f"{g['a']} × {g['b']} = {g['a'] * g['b']}", f"{g['b']} × {g['a']} = {g['a'] * g['b']}")
-        and r[1] in (f"{g['a'] * g['b']} ÷ {g['c']} = {g['letter']}", f"{g['c']} × {g['letter']} = {g['a'] * g['b']}"),
-    "frac_relation_model": lambda g, p, r: r == _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0])),
-    "fracs_from_models": lambda g, p, r: r == [[g["models"][0][1], g["models"][0][0]], [g["models"][1][1], g["models"][1][0]]],
-    "frac_relation_model_write": lambda g, p, r: r == [g["models"][0][1], g["models"][0][0], g["models"][1][1], g["models"][1][0],
-                                                       _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0]))],
-    "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"][1] * (100 // g["model"][0]),
-    "perimeter_units": lambda g, p, r: r == [2 * (g["l"] + g["w"]), g["unit"]],
-    "area_units": lambda g, p, r: r == [g["l"] * g["w"], "square " + g["unit"]],
-    "frac_add_equation": lambda g, p, r: r == f"{g['nums'][0]}/{g['d']} + {g['nums'][1]}/{g['d']} = {sum(g['nums'])}/{g['d']}",
-    "to_whole": lambda g, p, r: r == [g["d"] - g["n"], g["d"]],
-    "th_expr": lambda g, p, r: r == [10 * g["a"], g["b"]],
-    "th_expr_model": lambda g, p, r: r == [10 * g["models"][0][1], g["models"][1][1]],
-    "model_product_test": lambda g, p, r: r == (len(g["shapes"]) == g["k"] and all(s == [g["a_d"], g["a_n"]] for s in g["shapes"])),
-    "circle_degrees": lambda g, p, r: r == 360,
-    "relation": lambda g, p, r: r == _rel(g["a"], g["b"]),
-    "chain_times_join_group": lambda g, p, r: r == _leftover(g["story"], g["a"] + g["k"] * g["a"], g["size"]),
-    "chain_add_div": lambda g, p, r: r == _leftover(g["story"], g["a"] + g["b"], g["size"]),
-    "chain_add_sub": lambda g, p, r: r == sum(g["nums"]) - g["used"],
-    "improper": lambda g, p, r: r == [g["w"] * g["d"] + g["n"], g["d"]],
-    "to_mixed": lambda g, p, r: r == _mixed(g["n"], g["d"]),
-    "hours_minutes": lambda g, p, r: r == g["w"] * 60 + 60 // g["d"] * g["n"],
-    "lengths_ascending": lambda g, p, r: r == sorted(q * {"in": 1, "ft": 12, "yd": 36}[u] for q, u in zip(g["qs"], g["units"])),
-    "dec_ascending": lambda g, p, r: r == sorted(g["xs"], key=_dec_h),
-    "frac_ascending": lambda g, p, r: r == sorted([g["f1"], g["f2"], g["f3"]], key=lambda f: _F(f[0], f[1])),
-    "from_expanded": lambda g, p, r: r == sum(g["terms"]),
-    "missing_whole_times": lambda g, p, r: r == g["m"] * g["c_n"] // g["a_n"] and (g["m"] * g["c_n"]) % g["a_n"] == 0,
-    "equation_total": lambda g, p, r: r in (f"{g['k']} × {g['each']} = {g['letter']}", f"{g['each']} × {g['k']} = {g['letter']}"),
-    "whole_minus_times": lambda g, p, r: r == _mixed(g["whole"] * g["a_d"] - g["k"] * g["a_n"], g["a_d"]),
-    "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in (
-        f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}"),
-}
 
 # ---- single-step problems (anchors written where missing, P step 4): the result of one production on given inputs
 def _one_step(prod):
@@ -1081,14 +907,14 @@ for _rule, (_carrier, _arity) in {
 
 # Steps whose input is a symbol of a finite carrier on D (note 128 §4, resolved 2026-12-03): each takes only
 # the values the carrier has, so its whole domain is declared and note 137 decides how it is posed.
-#   a digit: the digit raised, cleared, tested for even, read for rounding, or moved up a place as ten more
-for _rule in ("pv.digit_up", "pv.zero_out", "test.even", "rnd.decide_down", "pv.add_ten"):
+#   a digit: the digit cleared, tested for even, read for rounding, or moved up a place as ten more
+for _rule in ("pv.zero_out", "test.even", "rnd.decide_down", "pv.add_ten"):
     PRODUCTIONS[_rule]["domain"] = [[d] for d in range(10) if PRODUCTIONS[_rule]["in_bounds"]([d])]
 #   the digit lent from: a place's digit, or the 10 a place holds after it was lent to
 #   the hundred-thousands term is written for the digit in that place, and only a digit that is not zero
 #   (a zero writes no term); a count of ten or more is a million or more, written as a millions term
 PRODUCTIONS["pv.term_hundred_thousands"]["domain"] = [[d] for d in range(1, 10)]
-#   a double recalled as a fact: a count of at most 12 (a larger one is not doubled from memory, LOG item 82)
+#   a double recalled as a fact: a digit, as mul.fact's operands are (a larger number is not doubled from memory, LOG item 82)
 PRODUCTIONS["mul.double"]["domain"] = [[n] for n in range(10)]
 #   a square fact recalled: the squares of the times table, 1 × 1 to 10 × 10
 PRODUCTIONS["mul.square_fact"]["domain"] = [[n * n] for n in range(1, 11)]
@@ -1171,9 +997,7 @@ PORTS = {
     'cnt.parts': [["numbers"]],
     'cnt.prev': [["number"]],
     'cnt.shaded': [["numbers"]],
-    'cnt.true': [["truth*"]],
     'copy': [["number"]],
-    'dec.digits': [["decimal"]],
     'dec.in_units': [["number", "number"]],
     'dec.read': [["decimal"]],
     'dec.read_model': [["numbers"]],
@@ -1200,7 +1024,7 @@ PORTS = {
     'fac.pick_side': [["number"]],
     'fac.recall_pair': [["number"]],
     'frac.as_whole': [["number", "number"]],
-    'frac.cmp_like': [["number", "number", "number", "number"]],
+    'frac.cmp_like': [["word", "number", "number"]],
     'frac.decide_num_same': [["number", "number"]],
     'frac.decide_num_scale': [["number", "number"]],
     'frac.decide_num_scale_both': [["number", "number"]],
@@ -1220,12 +1044,11 @@ PORTS = {
     'frac.via_numerators': [["number", "number", "number", "number"]],
     'frac.whole_as': [["number"]],
     'geo.is_square': [["number", "number"]],
-    'geo.name_angle': [["figure"]],
+    'geo.name_figure': [["figure"]],
     'geo.rect_sides': [["clause", "clause", "number*"], ["clause*"], ["number*"]],
     'geo.side_count': [["word"]],
     'ins.decide_here': [["word"]],
     'ins.decide_lower': [["word"]],
-    'line.tick_unit': [["decimal", "decimal", "number"]],
     'logic.and': [["truth", "truth"]],
     'logic.and_not': [["truth", "truth"]],
     'meth.add_known_first': [["number*"]],
@@ -1267,9 +1090,7 @@ PORTS = {
     'pv.count_places': [["numbers"]],
     'pv.decide_no_term': [["number"]],
     'pv.decide_term': [["number"]],
-    'pv.digit_up': [["number"]],
     'pv.div10': [["number*"]],
-    'pv.empty_zero': [["number"]],
     'pv.half_unit': [["number"]],
     'pv.ones': [["number"]],
     'pv.place_of': [["numbers", "number"]],
@@ -1335,6 +1156,10 @@ PORTS = {
     'unit.compare': [["word", "word"]],
     'unit.factor': [["word", "word"]],
     'unit.perimeter': [["clause"]],
+    'qty.groups_total': [["number", "number"]],
+    'qty.share': [["number", "number"]],
+    'qty.how_many': [["number", "number"]],
+    'geo.rect_sides_from': [["number", "number"]],
 }
 for _k, _sigs in PORTS.items():
     _to = MERGED.get(_k, (_k,))[0]

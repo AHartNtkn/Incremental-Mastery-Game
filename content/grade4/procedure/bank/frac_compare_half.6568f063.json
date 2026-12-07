@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -57,17 +57,29 @@
     },
     {
      "id": "s4",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s3",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
+      "given:c_n"
      ],
      "result": ">",
      "reason": "both in tenths: compare how many, 6 and 4",
      "aux": {
       "key": "frac_compare:common_scale"
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s4",
+      "given:c_d",
+      "given:c_d"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 6 > 4, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
      }
     }
    ]

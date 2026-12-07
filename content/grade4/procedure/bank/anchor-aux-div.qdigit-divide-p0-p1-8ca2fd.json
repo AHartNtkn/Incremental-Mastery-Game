@@ -1,38 +1,58 @@
 {
  "id": "anchor-aux-div.qdigit-divide-p0-p1-8ca2fd",
  "family": "step:aux:div.qdigit:divide:p0,p1",
- "numbers": "written (the work of whole_times_mixed.93200b12 before step s4)",
+ "numbers": "written (the work of mixed_add_story.f547245e before step s7)",
  "params": {
   "inputs": [
-   "given:s2",
-   "given:a_d"
+   "given:s5",
+   "given:d"
   ]
  },
  "givens": {
-  "k": 5,
-  "a_n": 3,
-  "a_d": 4,
+  "w1": 1,
+  "n1": 3,
+  "w2": 0,
+  "n2": 3,
+  "d": 4,
   "story": [
    {
-    "text": "Each piece of ribbon is 3/4 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
+    "text": "Rosa mixes 1 3/4 gallons of one juice with 3/4 gallon of another. How many gallons of juice does she make?",
     "asks": [
      {
-      "situation": "equal_groups_total",
+      "situation": "join",
       "q": [
-       5,
-       3
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        3
+       ]
       ]
      }
     ]
    }
   ],
   "s1": [
-   "×",
-   5,
-   3
+   "+",
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    3
+   ]
   ],
-  "s2": 15,
-  "s3": "make a whole"
+  "s2": "already the same",
+  "s3": [
+   4,
+   4
+  ],
+  "s4": 7,
+  "s5": 10,
+  "s6": "make a whole"
  },
  "traces": [
   {
@@ -43,11 +63,11 @@
      "id": "s1",
      "rule": "div.qdigit",
      "inputs": [
-      "given:s2",
-      "given:a_d"
+      "given:s5",
+      "given:d"
      ],
-     "result": 3,
-     "reason": "how many 4s fit in 15? 3",
+     "result": 2,
+     "reason": "how many 4s fit in 10? 2",
      "aux": {
       "key": "divide:p0,p1"
      }

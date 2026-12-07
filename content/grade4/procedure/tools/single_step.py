@@ -115,6 +115,20 @@ SAY = {
     "sub.decide_no_regroup": lambda v, r: f"{v[0]} is at least {v[1]}: no regroup",
     "test.is_less": lambda v, r: f"the relation is {v[0]}: {'less' if r else 'not less'}",
     "test.is_greater": lambda v, r: f"the relation is {v[0]}: {'greater' if r else 'not greater'}",
+    "add.fact": lambda v, r: f"add the two digits: {v[0]} + {v[1]} = {r}",
+    "sub.fact": lambda v, r: f"take {v[1]} from {v[0]}: {v[0]} − {v[1]} = {r}",
+    "mul.fact": lambda v, r: f"the times fact: {v[0]} × {v[1]} = {r}",
+    "dec.write": lambda v, r: f"{v[0]} out of {v[1]} equal parts, written as a decimal: {r}",
+    "eq.write_quotient": lambda v, r: f"{v[0]} shared into groups of {v[1]}, and the number of groups {v[2]} is unknown: {r}",
+    "frac.cmp_like": lambda v, r: f"both fractions have {v[1]} equal parts in a whole, so the parts are the same size: the fractions compare as their counts do, {r}",
+    "pv.combine": lambda v, r: f"put the parts together: {' + '.join(f'{x:,}' for x in v)} = {r:,}",
+    "pv.bring_down": lambda v, r: f"only one of {', '.join(f'{x:,}' for x in v)} is not 0: the total is {r:,}",
+    "pv.tens_count": lambda v, r: f"{v[0]:,} holds {r:,} whole tens",
+    "pv.term_tens": lambda v, r: f"{v[0]:,} tens is {r:,}",
+    "pv.term_hundreds": lambda v, r: f"{v[0]:,} hundreds is {r:,}",
+    "pv.term_thousands": lambda v, r: f"{v[0]:,} thousands is {r:,}",
+    "test.even": lambda v, r: f"the ones digit is {v[0]}: {'even, so the number is even' if r else 'odd, so the number is odd'}",
+    "test.ends_0_or_5": lambda v, r: f"the ones digit is {v[0]}: {'0 or 5, so 5 divides the number' if r else 'not 0 or 5, so 5 does not divide the number'}",
     "test.is_equal": lambda v, r: f"the relation is {v[0]}: {'equal' if r else 'not equal'}",
 }
 
@@ -162,7 +176,7 @@ def single_step(key, st, bank):
     if said_here:
         step["reason"] = said_here
     elif st["rule"].startswith("rel.") and st["rule"][4:] in teacher.REL_WHY:
-        step["reason"] = "the clause reads: " + teacher.REL_WHY[st["rule"][4:]](st["result"])
+        step["reason"] = "the clause reads: " + teacher.REL_WHY[st["rule"][4:]](st["result"][1:])
     elif reason and said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", reason):
         step["reason"] = reason
     elif st.get("kind") == "decision":

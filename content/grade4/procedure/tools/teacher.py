@@ -555,8 +555,12 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
     return out
 
 
-def _add_fact(a, b):
-    return min(a, b) <= 9 and max(a, b) <= 18 and a + b <= 19
+def _fact(rule, *vals):
+    """Whether one step of `rule` takes these values: the step type P.canonical makes of them is within its
+    bounds (an addition of two digits, or of a digit on to a larger number; a subtraction whose parts are
+    digits)."""
+    r = P.canonical(rule, list(vals))
+    return P.PRODUCTIONS[r].get("in_bounds", lambda v: True)(list(vals))
 
 
 def disjoint(vals):
@@ -579,10 +583,12 @@ def combine(t, refs):
 
 
 def add_any(t, a, b, wa="the first number", wb="the second number"):
-    if not _add_fact(a.value, b.value) and disjoint([a.value, b.value]):
-        return combine(t, [a, b])
-    if _add_fact(a.value, b.value):
+    if b.value > a.value:      # a digit is added on to the larger number
+        a, b, wa, wb = b, a, wb, wa
+    if _fact("add.fact", a.value, b.value):
         return t.step("add.fact", [a, b], f"add {wa} and {wb}: {a.value} + {b.value}")
+    if disjoint([a.value, b.value]):
+        return combine(t, [a, b])
     return as_number(t, column_add(t, a, b, wa, wb), "the sum")
 
 
@@ -594,7 +600,7 @@ def sub_digits(t, a, b, lead="take one number from the other: "):
 
 
 def sub_any(t, a, b, wa="the larger number", wb="the number taken away", off=0):
-    if a.value == b.value or _add_fact(b.value, a.value - b.value):
+    if _fact("sub.fact", a.value, b.value):
         return sub_digits(t, a, b, f"take {wb} from {wa}: ")
     return as_number(t, column_sub(t, a, b, wa, wb, off), "the difference")
 
@@ -604,7 +610,7 @@ def sub_many(t, w, parts, what="the parts taken away"):
     """Several numbers taken away in turn; as in add_many, a difference in the chart stays there."""
     x = w
     for k in parts:
-        if not isinstance(x, list) and k.value <= x.value and _add_fact(k.value, x.value - k.value):
+        if not isinstance(x, list) and k.value <= x.value and _fact("sub.fact", x.value, k.value):
             x = t.slot(sub_digits(t, x, k, f"take the next of {what} from what is left: "), x)     # what is left, in place
         else:
             x = column_sub(t, x, k, "what is left so far", f"the next of {what}")
@@ -617,7 +623,7 @@ def add_many(t, refs, what="the parts"):
     numbers: added in turn in the head. Otherwise stacked and added in one column pass (LOG item 47)."""
     if len(refs) == 1:
         return refs[0]
-    if disjoint([r.value for r in refs]) and not (len(refs) == 2 and _add_fact(refs[0].value, refs[1].value)):
+    if disjoint([r.value for r in refs]) and not (len(refs) == 2 and _fact("add.fact", *sorted((r.value for r in refs), reverse=True))):
         return combine(t, refs)
     if len(refs) == 2:
         return add_any(t, refs[0], refs[1], "the first of " + what, "the second of " + what)
@@ -929,7 +935,7 @@ def round_digit(t, n, unit, what="the number"):
         t.step("rnd.decide_down", [d], f"the digit after the {PLACE[k]} is {d.value}, 5 or more: round up", opts)
         j = k
         while True:
-            up = t.step("pv.digit_up", [digits[j]], f"one more in the {PLACE[j]}: {digits[j].value} becomes {digits[j].value + 1}", inplace=True)
+            up = t.step("cnt.next", [digits[j]], f"one more in the {PLACE[j]}: {digits[j].value} becomes {digits[j].value + 1}", inplace=True)
             if up.value < 10:
                 digits[j] = up
                 break
@@ -1071,7 +1077,14 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
         t.step("frac.meth_common", [a_n, a_d, c_n, c_d], "put both over a common denominator", opts, result=m)
     n1, n2, D = common_scale(t, a_n, a_d, c_n, c_d)
     # the shared denominator licenses comparing the counts, so it is an input (review 8 L-1)
-    return t.step("frac.cmp_like", [n1, D, n2, D], f"both in {parts_name(D.value)}: compare how many, {n1.value} and {n2.value}")
+    return cmp_like(t, n1, D, n2, D, f"both in {parts_name(D.value)}: compare how many, {n1.value} and {n2.value}")
+
+
+def cmp_like(t, n1, d1, n2, d2, why):
+    """Two counts of same-size parts: the counts compared as whole numbers, then the fractions compare as
+    their counts do, the shared size licensing it (review 8 L-1)."""
+    rel = compare(t, n1, n2, why)
+    return t.step("frac.cmp_like", [rel, d1, d2], f"same-size parts: {n1.value} {rel.value} {n2.value}, so the fractions compare the same way")
 
 
 def whole_as(t, d):
@@ -1219,3 +1232,83 @@ def read_dec(t, x):
 
 
 _OWN = {f.__code__ for f in vars(Trace).values() if callable(f)} | {Ref.__getitem__.__code__}
+
+
+# ---- ordering several numbers (two taught methods)
+INSERT = (["go lower", "place it here"], "the new one is less than the one compared")
+
+
+@taught
+def insert_all(t, xs, compare, say):
+    """Insertion: put the first in the row, then each next one in turn, compared with those already
+    placed from the greatest down, and put where it belongs (every placing is a step, LOG item 34)."""
+    placed = []
+    for n, x in enumerate(xs):
+        i = len(placed)
+        seen = []
+        while i > 0:
+            rel = compare(x, placed[i - 1])
+            seen.append(rel)
+            if rel.value == ">":
+                t.step("ins.decide_here", [rel], f"{say(x)} is greater than {say(placed[i - 1])}: it goes just after it", INSERT)
+                break
+            t.step("ins.decide_here", [rel], f"{say(x)} is less than {say(placed[i - 1])}: look lower", INSERT)
+            i -= 1
+        where = "first in the row" if n == 0 else ("at the start of the row" if i == 0 else f"just after {say(placed[i - 1])}")
+        # the comparisons that put it there are its inputs (review 8 L-1)
+        # the first item starts the row as it stands: any item could, so placing it has no wrong
+        # response and carries no evidence (LOG items 26, 81)
+        if seen:
+            # the result is the gap: its place in the row from the start (review 23 M-1)
+            pl = t.step("ord.place", [x, *placed, *seen], f"place {say(x)} {where}: gap {i} of the row from its start")
+            t.__dict__.setdefault("row_steps", []).append(pl.ref)
+        placed.insert(i, x)
+    return placed
+
+
+@taught
+def line_up(t, xs):
+    """Lining up: write the numbers in one place-value chart, order them by how many places
+    they have, then, among those still tied, by the digits of each place from the highest. Returns the
+    numbers from least to greatest."""
+    cs = [chart(t, x, "a number") for x in xs]
+    cnt = [count_places(t, x, "a number") for x in xs]
+    opts = (["settled", "compare the next place"], "some numbers are still tied")
+    r = t.step("ord.by_places", cnt, "order them by how many places they have: fewer places, smaller number")
+    groups = {}
+    why = {x.ref: [r] for x in xs}      # the ordering steps that fix each number's spot (review 8 L-1)
+    for x, c, k in zip(xs, cs, r.value):
+        groups.setdefault(k, []).append((x, c))
+    if all(len(g) == 1 for g in groups.values()):
+        t.step("ord.decide_next_place", [r], "no two have the same number of places: that settles the order", opts)
+    else:
+        t.step("ord.decide_next_place", [r], "some have the same number of places: line them up and compare the highest place", opts)
+    out = []
+    for key in sorted(groups):
+        out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts, why)
+    # which number comes next is read off the rankings (LOG item 81): its own key, apart from inserting
+    # a number among those placed; the last one left has no rival and is not a step (LOG item 26)
+    # its inputs: the number, those still left to take, and the rankings (review 22 M-2)
+    return [t.step("ord.next", [x, *out[i + 1:], *why[x.ref]], f"{x.value:,} comes {'first' if i == 0 else 'next'}") if i < len(out) - 1 else x
+            for i, x in enumerate(out)]
+
+
+def _order_group(t, group, k, opts, why):
+    if len(group) == 1 or k < 0:
+        return [x for x, _ in group]
+    r = t.step("ord.by_digit", [c[k] for _, c in group], f"order these by their {PLACE[k]} digits: " + ", ".join(str(c[k].value) for _, c in group))
+    for x, _ in group:
+        why[x.ref].append(r)
+    sub = {}
+    for (x, c), rk in zip(group, r.value):
+        sub.setdefault(rk, []).append((x, c))
+    if k == 0:
+        pass      # the ones are the last place: nothing is left to compare, so no choice (§7.15 item 13; review 22 L-7)
+    elif all(len(g) == 1 for g in sub.values()):
+        t.step("ord.decide_next_place", [r], f"the {PLACE[k]} digits are all different: that settles these", opts)
+    else:
+        t.step("ord.decide_next_place", [r], f"some {PLACE[k]} digits are the same: compare those numbers in the next place", opts)
+    out = []
+    for key in sorted(sub):
+        out += _order_group(t, sub[key], k - 1, opts, why)
+    return out

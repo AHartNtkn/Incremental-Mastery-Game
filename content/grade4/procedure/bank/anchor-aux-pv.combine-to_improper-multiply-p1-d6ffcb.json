@@ -1,37 +1,27 @@
 {
  "id": "anchor-aux-pv.combine-to_improper-multiply-p1-d6ffcb",
  "family": "step:aux:pv.combine:to_improper:multiply,p1",
- "numbers": "written (the work of mixed_add.9d048ab4 before step s11)",
+ "numbers": "written (the work of mixed_sub.5e40d310 before step s6)",
  "params": {
   "inputs": [
-   "given:s10",
+   "given:s5",
    "given:n2"
   ]
  },
  "givens": {
-  "w1": 4,
+  "w1": 5,
   "n1": 1,
-  "w2": 5,
-  "n2": 2,
-  "d": 8,
+  "w2": 2,
+  "n2": 3,
+  "d": 5,
   "s1": "already the same",
   "s2": [
-   8,
-   8
+   5,
+   5
   ],
-  "s3": 32,
-  "s4": [
-   2,
-   3
-  ],
-  "s5": [
-   1
-  ],
-  "s6": 3,
-  "s7": "no carry",
-  "s8": 3,
-  "s9": 33,
-  "s10": 40
+  "s3": 25,
+  "s4": 26,
+  "s5": 10
  },
  "traces": [
   {
@@ -42,11 +32,11 @@
      "id": "s1",
      "rule": "pv.combine",
      "inputs": [
-      "given:s10",
+      "given:s5",
       "given:n2"
      ],
-     "result": 42,
-     "reason": "no two of them share a place: write each digit in its place, 42",
+     "result": 13,
+     "reason": "add the parts in the wholes and the extra parts: 10 + 3",
      "aux": {
       "key": "to_improper:multiply,p1"
      }

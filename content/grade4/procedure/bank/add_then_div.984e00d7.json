@@ -56,21 +56,6 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#1"
-     ],
-     "result": [
-      6,
-      1
-     ],
-     "reason": "write the first box, 16, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s3",
-     "rule": "pv.split",
-     "inputs": [
       "step:s1#2"
      ],
      "result": [
@@ -83,6 +68,21 @@
      }
     },
     {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the first box, 16, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_add_many:p0"
+     }
+    },
+    {
      "id": "s4",
      "rule": "add.fact",
      "inputs": [
@@ -90,7 +90,7 @@
       "step:s3#0"
      ],
      "result": 13,
-     "reason": "add the ones digits: 6 + 7",
+     "reason": "add the ones digits: 7 + 6",
      "aux": {
       "key": "column_add_many:p0[]"
      }

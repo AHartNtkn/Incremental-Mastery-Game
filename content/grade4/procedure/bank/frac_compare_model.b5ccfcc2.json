@@ -16,7 +16,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -109,17 +109,29 @@
     },
     {
      "id": "s8",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s2",
-      "step:s1",
-      "step:s7",
-      "step:s1"
+      "step:s7"
      ],
      "result": "<",
      "reason": "both in twelfths: compare how many, 7 and 9",
      "aux": {
       "key": "frac_compare:common_scale"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s1",
+      "step:s1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 7 < 9, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
      }
     }
    ]
@@ -265,7 +277,7 @@
       "step:s10"
      ],
      "result": 36,
-     "reason": "no two of them share a place: write each digit in its place, 36",
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 6",
      "aux": {
       "key": "add_many:p0"
      }

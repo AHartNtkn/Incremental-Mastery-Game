@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -83,12 +83,10 @@
     },
     {
      "id": "s6",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s5",
-      "step:s1",
-      "step:s2",
-      "step:s1"
+      "step:s2"
      ],
      "result": ">",
      "reason": "both in eighths: compare how many, 6 and 5",
@@ -98,9 +96,23 @@
     },
     {
      "id": "s7",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s6",
+      "step:s1",
+      "step:s1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 6 > 5, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
+     }
+    },
+    {
+     "id": "s8",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": false,
      "reason": "the model shows the fraction only if the relation is =: it is >, so it does not",

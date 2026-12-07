@@ -1,28 +1,24 @@
 {
  "id": "anchor-aux-cnt.decide_keep-7e58f6",
  "family": "step:aux:cnt.decide_keep",
- "numbers": "written (the work of dec_between.21c29510 before step s7)",
+ "numbers": "written (the work of dec_less_model.4b0db178 before step s5)",
  "params": {
   "inputs": [
-   "given:s5",
-   "given:s6"
+   "given:s4"
   ]
  },
  "givens": {
-  "x": "0.47",
-  "y": "0.62",
+  "model": [
+   100,
+   9
+  ],
   "s1": [
-   47,
+   9,
    100
   ],
-  "s2": [
-   62,
-   100
-  ],
-  "s3": "already the same",
-  "s4": 54,
-  "s5": ">",
-  "s6": "<"
+  "s2": 4,
+  "s3": "<",
+  "s4": "<"
  },
  "traces": [
   {
@@ -33,11 +29,10 @@
      "id": "s1",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "given:s5",
-      "given:s6"
+      "given:s4"
      ],
      "result": "keep it",
-     "reason": "54 is inside the range: keep it",
+     "reason": "4 is inside the range: keep it",
      "kind": "decision",
      "options": [
       "keep it",

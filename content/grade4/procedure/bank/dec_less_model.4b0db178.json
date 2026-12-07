@@ -49,7 +49,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -75,12 +75,10 @@
     },
     {
      "id": "s3",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s2",
-      "step:s1#1",
-      "step:s1#0",
-      "step:s1#1"
+      "step:s1#0"
      ],
      "result": "<",
      "reason": "4 against 9",
@@ -88,9 +86,21 @@
     },
     {
      "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s3",
+      "step:s1#1",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 4 < 9, so the fractions compare the same way",
+     "aux": {}
+    },
+    {
+     "id": "s5",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": "keep it",
      "reason": "4 is inside the range: keep it",
@@ -103,7 +113,7 @@
      "aux": {}
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "dec.write",
      "inputs": [
       "step:s2",
@@ -112,7 +122,7 @@
      "result": "0.04",
      "reason": "4 hundredths as a decimal",
      "after": [
-      "step:s4"
+      "step:s5"
      ],
      "aux": {}
     }

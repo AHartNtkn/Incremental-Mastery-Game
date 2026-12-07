@@ -1,58 +1,107 @@
 {
  "id": "anchor-aux-pv.combine-column_add_many-p0-37e75f",
  "family": "step:aux:pv.combine:column_add_many:p0[]",
- "numbers": "written (the work of angle_sum.010fa211 before step s11)",
+ "numbers": "written (the work of sum_times.97bc577e before step s13)",
  "params": {
   "inputs": [
-   "given:s10",
-   "given:s4#1"
+   "given:s12",
+   "given:s11#0"
   ]
  },
  "givens": {
-  "parts": [
-   65,
-   49,
-   28
+  "nums": [
+   7,
+   5,
+   3
   ],
+  "d": 8,
+  "days": 5,
   "story": [
    {
-    "text": "An angle is made of parts that measure 65°, 49° and 28°. How many degrees is the whole angle?",
+    "text": "Each day a runner runs 7/8 mile, then 5/8 mile, then 3/8 mile.",
     "asks": [
      {
       "situation": "join",
       "q": [
-       65,
-       49,
-       28
+       7,
+       5,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many miles does the runner run in 5 days?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       15
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       7
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       5
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       3
       ]
      }
     ]
    }
   ],
-  "s1": [
-   "+",
-   65,
-   49,
-   28
-  ],
+  "s1": "already the same",
   "s2": [
+   "+",
+   7,
    5,
-   6
+   3
   ],
   "s3": [
-   9,
-   4
+   "×",
+   5,
+   7
   ],
-  "s4": [
-   8,
+  "s4": 35,
+  "s5": [
+   "×",
+   5,
+   5
+  ],
+  "s6": 25,
+  "s7": [
+   "×",
+   5,
+   3
+  ],
+  "s8": 15,
+  "s9": [
+   5,
+   3
+  ],
+  "s10": [
+   5,
    2
   ],
-  "s5": 14,
-  "s6": 22,
-  "s7": "carry",
-  "s8": 2,
-  "s9": 2,
-  "s10": 10
+  "s11": [
+   5,
+   1
+  ],
+  "s12": 10
  },
  "traces": [
   {
@@ -63,11 +112,11 @@
      "id": "s1",
      "rule": "pv.combine",
      "inputs": [
-      "given:s10",
-      "given:s4#1"
+      "given:s12",
+      "given:s11#0"
      ],
-     "result": 12,
-     "reason": "and the next tens digit: 10 + 2",
+     "result": 15,
+     "reason": "and the next ones digit: 10 + 5",
      "aux": {
       "key": "column_add_many:p0[]"
      }

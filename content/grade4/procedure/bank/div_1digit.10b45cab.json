@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s27",
+   "answer": "step:s31",
    "steps": [
     {
      "id": "s1",
@@ -401,19 +401,91 @@
     },
     {
      "id": "s25",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s21",
       "step:s24"
      ],
-     "result": 3,
-     "reason": "take the ones used from the ones there are: 19 − 16",
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the ones used, 16, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "column_sub:p1"
      }
     },
     {
      "id": "s26",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#0",
+      "step:s25#0"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 6, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s25#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 9 − 6",
+     "after": [
+      "step:s26"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s18",
+      "step:s25#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s18",
+      "step:s25#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s28"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s30",
      "rule": "pv.compose",
      "inputs": [
       "step:s5",
@@ -427,11 +499,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s31",
      "rule": "ans.state",
      "inputs": [
-      "step:s26",
-      "step:s25"
+      "step:s30",
+      "step:s27"
      ],
      "result": [
       332,

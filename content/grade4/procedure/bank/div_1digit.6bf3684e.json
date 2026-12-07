@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s19",
+   "answer": "step:s23",
    "steps": [
     {
      "id": "s1",
@@ -109,22 +109,94 @@
     },
     {
      "id": "s7",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3",
       "step:s6"
      ],
-     "result": 1,
-     "reason": "take the hundreds used from the hundreds there are: 13 − 12",
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the hundreds used, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "column_sub:p1"
      }
     },
     {
      "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#2",
+      "step:s7#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 2, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s7#0"
+     ],
+     "result": 1,
+     "reason": "subtract the hundreds digits: 3 − 2",
+     "after": [
+      "step:s8"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#3",
+      "step:s7#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1#3",
+      "step:s7#1"
+     ],
+     "result": 0,
+     "reason": "subtract the thousands digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s10"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
-      "step:s7",
+      "step:s9",
       "step:s1#1"
      ],
      "result": 12,
@@ -134,10 +206,10 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s13",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s8",
+      "step:s12",
       "given:b"
      ],
      "result": "divide",
@@ -153,26 +225,26 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s14",
      "rule": "div.fact",
      "inputs": [
-      "step:s8",
+      "step:s12",
       "given:b"
      ],
      "result": 4,
      "reason": "how many 3s fit in 12 tens? 4, so 4 in the tens of the quotient",
      "after": [
-      "step:s9"
+      "step:s13"
      ],
      "aux": {
       "key": "divide:p0[],p1"
      }
     },
     {
-     "id": "s11",
+     "id": "s15",
      "rule": "mul.fact",
      "inputs": [
-      "step:s10",
+      "step:s14",
       "given:b"
      ],
      "result": 12,
@@ -182,11 +254,11 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s16",
      "rule": "sub.self",
      "inputs": [
-      "step:s8",
-      "step:s11"
+      "step:s12",
+      "step:s15"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
@@ -195,10 +267,10 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s17",
      "rule": "pv.compose",
      "inputs": [
-      "step:s12",
+      "step:s16",
       "step:s1#0"
      ],
      "result": 7,
@@ -208,10 +280,10 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s18",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s13",
+      "step:s17",
       "given:b"
      ],
      "result": "divide",
@@ -227,26 +299,26 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s19",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s13",
+      "step:s17",
       "given:b"
      ],
      "result": 2,
      "reason": "how many 3s fit in 7 ones? 2, so 2 in the ones of the quotient",
      "after": [
-      "step:s14"
+      "step:s18"
      ],
      "aux": {
       "key": "divide:p0[],p1"
      }
     },
     {
-     "id": "s16",
+     "id": "s20",
      "rule": "mul.fact",
      "inputs": [
-      "step:s15",
+      "step:s19",
       "given:b"
      ],
      "result": 6,
@@ -256,11 +328,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s21",
      "rule": "sub.fact",
      "inputs": [
-      "step:s13",
-      "step:s16"
+      "step:s17",
+      "step:s20"
      ],
      "result": 1,
      "reason": "take the ones used from the ones there are: 7 − 6",
@@ -269,12 +341,12 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s22",
      "rule": "pv.compose",
      "inputs": [
       "step:s5",
-      "step:s10",
-      "step:s15"
+      "step:s14",
+      "step:s19"
      ],
      "result": 442,
      "reason": "read the quotient: the groups from each place off the chart: 442",
@@ -283,11 +355,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s23",
      "rule": "ans.state",
      "inputs": [
-      "step:s18",
-      "step:s17"
+      "step:s22",
+      "step:s21"
      ],
      "result": [
       442,

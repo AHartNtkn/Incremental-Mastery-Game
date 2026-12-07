@@ -1,44 +1,26 @@
 {
  "id": "anchor-aux-sub.decide_no_regroup-column_sub-p0-p1-99bfd5",
  "family": "step:aux:sub.decide_no_regroup:column_sub:p0[],p1[]",
- "numbers": "written (the work of angle_missing.eb5b0266 before step s4)",
+ "numbers": "written (the work of to_mixed.6a27f867 before step s6)",
  "params": {
   "inputs": [
-   "given:s2#0",
-   "given:s3#0"
+   "given:s4#0",
+   "given:s5#0"
   ]
  },
  "givens": {
-  "whole": 87,
-  "known": [
-   64
+  "n": 13,
+  "d": 3,
+  "s1": "make a whole",
+  "s2": 4,
+  "s3": 12,
+  "s4": [
+   3,
+   1
   ],
-  "story": [
-   {
-    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
-    "asks": [
-     {
-      "situation": "missing_part",
-      "q": [
-       87,
-       64
-      ]
-     }
-    ]
-   }
-  ],
-  "s1": [
-   "−",
-   87,
-   64
-  ],
-  "s2": [
-   7,
-   8
-  ],
-  "s3": [
-   4,
-   6
+  "s5": [
+   2,
+   1
   ]
  },
  "traces": [
@@ -50,11 +32,11 @@
      "id": "s1",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "given:s2#0",
-      "given:s3#0"
+      "given:s4#0",
+      "given:s5#0"
      ],
      "result": "no regroup",
-     "reason": "7 is at least 4, so subtract the ones as they are",
+     "reason": "3 is at least 2, so subtract the ones as they are",
      "kind": "decision",
      "options": [
       "regroup",

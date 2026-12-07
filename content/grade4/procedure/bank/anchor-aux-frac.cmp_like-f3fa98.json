@@ -1,27 +1,25 @@
 {
  "id": "anchor-aux-frac.cmp_like-f3fa98",
  "family": "step:aux:frac.cmp_like",
- "numbers": "written (the work of dec_compare.62c0e418 before step s4)",
+ "numbers": "written (the work of dec_less_model.4b0db178 before step s4)",
  "params": {
   "inputs": [
-   "given:s1#0",
+   "given:s3",
    "given:s1#1",
-   "given:s2#0",
-   "given:s2#1"
+   "given:s1#1"
   ]
  },
  "givens": {
-  "x": "2.09",
-  "y": "1.95",
+  "model": [
+   100,
+   9
+  ],
   "s1": [
-   209,
+   9,
    100
   ],
-  "s2": [
-   195,
-   100
-  ],
-  "s3": "already the same"
+  "s2": 4,
+  "s3": "<"
  },
  "traces": [
   {
@@ -32,13 +30,12 @@
      "id": "s1",
      "rule": "frac.cmp_like",
      "inputs": [
-      "given:s1#0",
+      "given:s3",
       "given:s1#1",
-      "given:s2#0",
-      "given:s2#1"
+      "given:s1#1"
      ],
-     "result": ">",
-     "reason": "same-size parts, so compare how many: 209 and 195",
+     "result": "<",
+     "reason": "same-size parts: 4 < 9, so the fractions compare the same way",
      "aux": {}
     }
    ]

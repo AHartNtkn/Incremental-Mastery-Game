@@ -60,7 +60,7 @@
   },
   {
    "method": "taught: whether 5 divides 63 by divide",
-   "answer": "step:s13",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -208,33 +208,83 @@
     },
     {
      "id": "s11",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s7",
       "step:s10"
      ],
-     "result": 3,
-     "reason": "take the ones used from the ones there are: 13 − 10",
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the ones used, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "column_sub:p1"
      }
     },
     {
      "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s2#0",
+      "step:s11#0"
+     ],
+     "result": 3,
+     "reason": "3 and a 0 in the ones: bring the 3 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6",
+      "step:s11#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s6",
+      "step:s11#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s13"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s15",
      "rule": "test.zero",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": false,
      "reason": "3 left over: it does not divide",
      "aux": {}
     },
     {
-     "id": "s13",
+     "id": "s16",
      "rule": "logic.and",
      "inputs": [
       "step:s1",
-      "step:s12"
+      "step:s15"
      ],
      "result": false,
      "reason": "both must hold",

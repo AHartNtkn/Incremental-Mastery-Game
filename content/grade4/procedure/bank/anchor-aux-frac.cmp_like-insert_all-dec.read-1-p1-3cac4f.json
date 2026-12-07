@@ -1,12 +1,11 @@
 {
- "id": "anchor-aux-frac.cmp_like-insert_all-dec.read-1-p0-ce7cd1",
- "family": "step:aux:frac.cmp_like:insert_all:dec.read#1,p0",
- "numbers": "written (the work of dec_order.39472f4a before step s12)",
+ "id": "anchor-aux-frac.cmp_like-insert_all-dec.read-1-p1-3cac4f",
+ "family": "step:aux:frac.cmp_like:insert_all:dec.read#1,p1",
+ "numbers": "written (the work of dec_order.39472f4a before step s18)",
  "params": {
   "inputs": [
-   "given:s9",
+   "given:s16",
    "given:s5#1",
-   "given:s7",
    "given:s5#1"
   ]
  },
@@ -43,7 +42,20 @@
   "s8": 10,
   "s9": 60,
   "s10": 10,
-  "s11": 80
+  "s11": 80,
+  "s12": [
+   0,
+   6
+  ],
+  "s13": 2,
+  "s14": [
+   0,
+   6,
+   1
+  ],
+  "s15": 3,
+  "s16": "<",
+  "s17": "more places wins"
  },
  "traces": [
   {
@@ -54,19 +66,18 @@
      "id": "s1",
      "rule": "frac.cmp_like",
      "inputs": [
-      "given:s9",
+      "given:s16",
       "given:s5#1",
-      "given:s7",
       "given:s5#1"
      ],
      "result": "<",
-     "reason": "60 against 160",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "insert_all:dec.read#1,p1"
      }
     }
    ]
   }
  ],
- "written_anchor": "aux:frac.cmp_like:insert_all:dec.read#1,p0"
+ "written_anchor": "aux:frac.cmp_like:insert_all:dec.read#1,p1"
 }

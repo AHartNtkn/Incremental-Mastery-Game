@@ -16,7 +16,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -122,17 +122,103 @@
     },
     {
      "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write one number, 18, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write the other number, 8, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s15",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s7",
+      "step:s13",
       "step:s6",
-      "step:s8",
       "step:s6"
      ],
      "result": ">",
-     "reason": "both in twenty-fourths: compare how many, 18 and 8",
+     "reason": "same-size parts: 18 > 8, so the fractions compare the same way",
+     "after": [
+      "step:s14"
+     ],
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale,compare_big"
      }
     }
    ]

@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -58,12 +58,10 @@
     },
     {
      "id": "s4",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "given:a_n",
-      "given:a_d",
-      "step:s3",
-      "given:a_d"
+      "step:s3"
      ],
      "result": "<",
      "reason": "both in twelfths: compare how many, 5 and 6",
@@ -73,9 +71,23 @@
     },
     {
      "id": "s5",
-     "rule": "test.relation",
+     "rule": "frac.cmp_like",
      "inputs": [
       "step:s4",
+      "given:a_d",
+      "given:a_d"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 5 < 6, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
       "given:op"
      ],
      "result": true,

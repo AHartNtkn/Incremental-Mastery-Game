@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
@@ -95,19 +95,176 @@
     },
     {
      "id": "s7",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s6",
-      "step:s2#1",
-      "step:s2#0",
-      "step:s2#1"
+      "step:s6"
      ],
-     "result": "<",
-     "reason": "121 is less than 135",
-     "aux": {}
+     "result": [
+      1,
+      2,
+      1
+     ],
+     "reason": "write one number, 121, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      5,
+      3,
+      1
+     ],
+     "reason": "write the other number, 135, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#2",
+      "step:s9#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s12"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#1",
+      "step:s9#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 2 and 3",
+     "after": [
+      "step:s14"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 121 < 135, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": {}
+    },
+    {
+     "id": "s18",
      "rule": "dec.write",
      "inputs": [
       "step:s6",
@@ -121,7 +278,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s10",
+   "answer": "step:s29",
    "steps": [
     {
      "id": "s1",
@@ -209,36 +366,335 @@
     },
     {
      "id": "s7",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s6",
-      "step:s2#1",
-      "step:s5",
-      "step:s2#1"
+      "step:s6"
      ],
-     "result": ">",
-     "reason": "127 against 120",
-     "aux": {}
+     "result": [
+      7,
+      2,
+      1
+     ],
+     "reason": "write one number, 127, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s8",
-     "rule": "frac.cmp_like",
+     "rule": "pv.count_places",
      "inputs": [
-      "step:s6",
-      "step:s2#1",
-      "step:s2#0",
-      "step:s2#1"
+      "step:s7"
      ],
-     "result": "<",
-     "reason": "127 against 135",
-     "aux": {}
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      2,
+      1
+     ],
+     "reason": "write the other number, 120, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#2",
+      "step:s9#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s12"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#1",
+      "step:s9#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 2 and 2",
+     "after": [
+      "step:s14"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#0",
+      "step:s9#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 7 and 0",
+     "after": [
+      "step:s16"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s17",
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 127 > 120, so the fractions compare the same way",
+     "aux": {}
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      5,
+      3,
+      1
+     ],
+     "reason": "write the other number, 135, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#2",
+      "step:s19#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s22"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#1",
+      "step:s19#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 2 and 3",
+     "after": [
+      "step:s24"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 127 < 135, so the fractions compare the same way",
+     "after": [
+      "step:s26"
+     ],
+     "aux": {}
+    },
+    {
+     "id": "s28",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s18",
+      "step:s27"
      ],
      "result": "keep it",
      "reason": "127 is inside the range: keep it",
@@ -251,7 +707,7 @@
      "aux": {}
     },
     {
-     "id": "s10",
+     "id": "s29",
      "rule": "dec.write",
      "inputs": [
       "step:s6",
@@ -260,7 +716,7 @@
      "result": "1.27",
      "reason": "127 hundredths as a decimal",
      "after": [
-      "step:s9"
+      "step:s28"
      ],
      "aux": {}
     }

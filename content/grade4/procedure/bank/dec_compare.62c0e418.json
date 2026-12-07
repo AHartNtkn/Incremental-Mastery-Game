@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -54,17 +54,140 @@
     },
     {
      "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      9,
+      0,
+      2
+     ],
+     "reason": "write one number, 209, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      5,
+      9,
+      1
+     ],
+     "reason": "write the other number, 195, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4#2",
+      "step:s6#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 2 and 1",
+     "after": [
+      "step:s9"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s12",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s1#0",
+      "step:s10",
       "step:s1#1",
-      "step:s2#0",
       "step:s2#1"
      ],
      "result": ">",
-     "reason": "same-size parts, so compare how many: 209 and 195",
+     "reason": "same-size parts: 209 > 195, so the fractions compare the same way",
      "after": [
-      "step:s3"
+      "step:s11"
      ],
      "aux": {}
     }

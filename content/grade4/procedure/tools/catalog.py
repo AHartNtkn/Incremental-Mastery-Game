@@ -23,7 +23,7 @@ step of the trace. Revised after the first trace review
 """
 import json
 import itertools
-from teacher import (Ref, taught, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Ref, cmp_like, insert_all, line_up, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, compare, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as, combine)
@@ -303,85 +303,6 @@ class CompareWholeTest:
     def solve(t):
         rel = compare_big(t, t.g("a"), t.g("b"))
         return ans(t, [t.step("test.relation", [rel, t.g("op")], f"the statement says {t.givens['op']}; the numbers say {rel.value}")])
-
-
-INSERT = (["go lower", "place it here"], "the new one is less than the one compared")
-
-
-@taught
-def insert_all(t, xs, compare, say):
-    """Insertion: put the first in the row, then each next one in turn, compared with those already
-    placed from the greatest down, and put where it belongs (every placing is a step, LOG item 34)."""
-    placed = []
-    for n, x in enumerate(xs):
-        i = len(placed)
-        seen = []
-        while i > 0:
-            rel = compare(x, placed[i - 1])
-            seen.append(rel)
-            if rel.value == ">":
-                t.step("ins.decide_here", [rel], f"{say(x)} is greater than {say(placed[i - 1])}: it goes just after it", INSERT)
-                break
-            t.step("ins.decide_here", [rel], f"{say(x)} is less than {say(placed[i - 1])}: look lower", INSERT)
-            i -= 1
-        where = "first in the row" if n == 0 else ("at the start of the row" if i == 0 else f"just after {say(placed[i - 1])}")
-        # the comparisons that put it there are its inputs (review 8 L-1)
-        # the first item starts the row as it stands: any item could, so placing it has no wrong
-        # response and carries no evidence (LOG items 26, 81)
-        if seen:
-            # the result is the gap: its place in the row from the start (review 23 M-1)
-            pl = t.step("ord.place", [x, *placed, *seen], f"place {say(x)} {where}: gap {i} of the row from its start")
-            t.__dict__.setdefault("row_steps", []).append(pl.ref)
-        placed.insert(i, x)
-    return placed
-
-
-@taught
-def line_up(t, xs):
-    """Lining up: write the numbers in one place-value chart, order them by how many places
-    they have, then, among those still tied, by the digits of each place from the highest. Returns the
-    numbers from least to greatest."""
-    cs = [chart(t, x, "a number") for x in xs]
-    cnt = [count_places(t, x, "a number") for x in xs]
-    opts = (["settled", "compare the next place"], "some numbers are still tied")
-    r = t.step("ord.by_places", cnt, "order them by how many places they have: fewer places, smaller number")
-    groups = {}
-    why = {x.ref: [r] for x in xs}      # the ordering steps that fix each number's spot (review 8 L-1)
-    for x, c, k in zip(xs, cs, r.value):
-        groups.setdefault(k, []).append((x, c))
-    if all(len(g) == 1 for g in groups.values()):
-        t.step("ord.decide_next_place", [r], "no two have the same number of places: that settles the order", opts)
-    else:
-        t.step("ord.decide_next_place", [r], "some have the same number of places: line them up and compare the highest place", opts)
-    out = []
-    for key in sorted(groups):
-        out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts, why)
-    # which number comes next is read off the rankings (LOG item 81): its own key, apart from inserting
-    # a number among those placed; the last one left has no rival and is not a step (LOG item 26)
-    # its inputs: the number, those still left to take, and the rankings (review 22 M-2)
-    return [t.step("ord.next", [x, *out[i + 1:], *why[x.ref]], f"{x.value:,} comes {'first' if i == 0 else 'next'}") if i < len(out) - 1 else x
-            for i, x in enumerate(out)]
-
-
-def _order_group(t, group, k, opts, why):
-    if len(group) == 1 or k < 0:
-        return [x for x, _ in group]
-    r = t.step("ord.by_digit", [c[k] for _, c in group], f"order these by their {PLACE[k]} digits: " + ", ".join(str(c[k].value) for _, c in group))
-    for x, _ in group:
-        why[x.ref].append(r)
-    sub = {}
-    for (x, c), rk in zip(group, r.value):
-        sub.setdefault(rk, []).append((x, c))
-    if k == 0:
-        pass      # the ones are the last place: nothing is left to compare, so no choice (§7.15 item 13; review 22 L-7)
-    elif all(len(g) == 1 for g in sub.values()):
-        t.step("ord.decide_next_place", [r], f"the {PLACE[k]} digits are all different: that settles these", opts)
-    else:
-        t.step("ord.decide_next_place", [r], f"some {PLACE[k]} digits are the same: compare those numbers in the next place", opts)
-    out = []
-    for key in sorted(sub):
-        out += _order_group(t, sub[key], k - 1, opts, why)
-    return out
 
 
 @family("order_whole", ["a", "b", "c", "d"], "the four numbers from least to greatest", "ascending")
@@ -1072,7 +993,7 @@ def dec_rel(t):
             yn = tenths_as_hundredths(t, yn, yd, xd)
             yd = xd
     # the same unit read off both is what lets the counts be compared (review 9 L-1)
-    return t.step("frac.cmp_like", [xn, xd, yn, yd], f"same-size parts, so compare how many: {xn.value} and {yn.value}")
+    return cmp_like(t, xn, xd, yn, yd, f"same-size parts, so compare how many: {xn.value} and {yn.value}")
 
 
 def _fmt(v):
@@ -1145,9 +1066,9 @@ class DecBetween:
         else:
             out = n2.value + (n2.value - n1.value) // 2
             n = choose_checked(t, [n1, n2], (n1.value + n2.value) // 2, out if out <= 99 else None,
-                               lambda n: [t.step("frac.cmp_like", [n, D, n1, D], f"{n.value} against {n1.value}"), t.step("frac.cmp_like", [n, D, n2, D], f"{n.value} against {n2.value}")])
+                               lambda n: [cmp_like(t, n, D, n1, D, f"{n.value} against {n1.value}"), cmp_like(t, n, D, n2, D, f"{n.value} against {n2.value}")])
         if t.steps[-1]["rule"] == "cnt.next":
-            t.step("frac.cmp_like", [n, D, n2, D], f"{n.value} is less than {n2.value}")
+            cmp_like(t, n, D, n2, D, f"{n.value} is less than {n2.value}")
         return ans(t, [t.step("dec.write", [n, D], f"{n.value} {'hundredths' if D.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1159,7 +1080,7 @@ class DecLess:
             n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
         else:
             n = choose_checked(t, [xn], max(1, xn.value // 2), xn.value + max(1, xn.value // 2) if xn.value + max(1, xn.value // 2) <= 99 else None,
-                               lambda n: [t.step("frac.cmp_like", [n, xd, xn, xd], f"{n.value} against {xn.value}")])
+                               lambda n: [cmp_like(t, n, xd, xn, xd, f"{n.value} against {xn.value}")])
         return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1172,7 +1093,7 @@ class DecLessModel:
             n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
         else:
             n = choose_checked(t, [xn], max(1, xn.value // 2), xn.value + max(1, xn.value // 2) if xn.value + max(1, xn.value // 2) <= 99 else None,
-                               lambda n: [t.step("frac.cmp_like", [n, xd, xn, xd], f"{n.value} against {xn.value}")])
+                               lambda n: [cmp_like(t, n, xd, xn, xd, f"{n.value} against {xn.value}")])
         return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1185,7 +1106,7 @@ class DecClosest:
         dopts = (["take the number from it", "take it from the number"], "the candidate is above the number")
         for c in items(t, "cands"):
             cn, cd = read_dec(t, c)
-            rel = t.step("frac.cmp_like", [cn, cd, x, xd], f"is {cn.value} above or below {x.value}?")
+            rel = cmp_like(t, cn, cd, x, xd, f"is {cn.value} above or below {x.value}?")
             if rel.value == ">":
                 t.step("dist.decide_from_candidate", [rel], f"{cn.value} is above {x.value}: the distance is {cn.value} − {x.value}", dopts)
                 dist = sub_any(t, cn, x, "the candidate", "the number")
@@ -1195,7 +1116,7 @@ class DecClosest:
             if best is None:
                 best, bestd = c, dist
                 continue
-            rr = t.step("frac.cmp_like", [dist, xd, bestd, xd], f"{dist.value} hundredths away, against {bestd.value} for the best so far")
+            rr = cmp_like(t, dist, xd, bestd, xd, f"{dist.value} hundredths away, against {bestd.value} for the best so far")
             if rr.value == "<":
                 t.step("cmp.decide_keep", [rr], f"{c.value} is closer", opts)
                 best, bestd = c, dist
@@ -1645,7 +1566,7 @@ WHY_FIGURE = {"point": "one endpoint alone is a point", "line": "a straight path
 class NameFigure:
     def solve(t):
         f = t.g("figure")
-        return ans(t, [t.step("geo.name_angle", [f], WHY_FIGURE[next(k for k, v in FIGURES.items() if v == f.value)])])
+        return ans(t, [t.step("geo.name_figure", [f], WHY_FIGURE[next(k for k, v in FIGURES.items() if v == f.value)])])
 
 
 # ============================================================ several steps
@@ -2177,7 +2098,7 @@ class DecOrder:
             out[x.ref] = n
         D = hund or counts[0][1]
         by = {id(out[x.ref]): x for x in xs}
-        placed = insert_all(t, [out[x.ref] for x in xs], lambda a, b: t.step("frac.cmp_like", [a, D, b, D], f"{a.value} against {b.value}"),
+        placed = insert_all(t, [out[x.ref] for x in xs], lambda a, b: cmp_like(t, a, D, b, D, f"{a.value} against {b.value}"),
                             lambda a: f"{a.value} {'hundredths' if D.value == 100 else 'tenths'}")
         return ans(t, [by[id(p)] for p in placed], "least to greatest")
 

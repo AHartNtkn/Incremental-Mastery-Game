@@ -1,75 +1,49 @@
 {
  "id": "anchor-aux-pv.compose-904042",
  "family": "step:aux:pv.compose",
- "numbers": "written (the work of area_perimeter.af6baa64 before step s12)",
+ "numbers": "written (the work of angle_missing.eb5b0266 before step s8)",
  "params": {
   "inputs": [
-   "given:s10",
-   "given:s9"
+   "given:s7",
+   "given:s5"
   ]
  },
  "givens": {
-  "l": 9,
-  "w": 5,
+  "whole": 87,
+  "known": [
+   64
+  ],
   "story": [
    {
-    "text": "A rectangle is 9 units long and 5 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
+    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
     "asks": [
      {
-      "situation": "area",
+      "situation": "missing_part",
       "q": [
-       9,
-       5
-      ]
-     },
-     {
-      "situation": "perimeter",
-      "q": [
-       9,
-       5,
-       9,
-       5
+       87,
+       64
       ]
      }
     ]
    }
   ],
   "s1": [
-   "×",
-   9,
-   5
+   "−",
+   87,
+   64
   ],
-  "s2": 45,
+  "s2": [
+   7,
+   8
+  ],
   "s3": [
-   9,
-   5,
-   9,
-   5
+   4,
+   6
   ],
-  "s4": [
-   "+",
-   9,
-   5,
-   9,
-   5
-  ],
-  "s5": 18,
-  "s6": 10,
-  "s7": [
-   8,
-   1
-  ],
-  "s8": [
-   0,
-   1
-  ],
-  "s9": 8,
-  "s10": 2,
-  "s11": "no carry"
+  "s4": "no regroup",
+  "s5": 3,
+  "s6": "no regroup",
+  "s7": 2
  },
  "traces": [
   {
@@ -80,11 +54,11 @@
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:s10",
-      "given:s9"
+      "given:s7",
+      "given:s5"
      ],
-     "result": 28,
-     "reason": "read the sum off the chart: 28",
+     "result": 23,
+     "reason": "read the difference off the chart: 23",
      "aux": {}
     }
    ]

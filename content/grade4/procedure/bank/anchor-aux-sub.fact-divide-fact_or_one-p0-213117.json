@@ -1,51 +1,46 @@
 {
  "id": "anchor-aux-sub.fact-divide-fact_or_one-p0-213117",
  "family": "step:aux:sub.fact:divide:fact_or_one,p0[]",
- "numbers": "written (the work of div_1digit.10b45cab before step s25)",
+ "numbers": "written (the work of div_in_context.1c959e88 before step s8)",
  "params": {
   "inputs": [
-   "given:s21",
-   "given:s24"
+   "given:s4",
+   "given:s7"
   ]
  },
  "givens": {
-  "a": 2659,
-  "b": 8,
+  "a": 110,
+  "b": 9,
+  "story": [
+   {
+    "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       110,
+       9
+      ],
+      "leftover": "drop"
+     }
+    ]
+   }
+  ],
   "s1": [
-   9,
-   5,
-   6,
-   2
+   "÷",
+   110,
+   9
   ],
-  "s2": "zero in this place",
-  "s3": 26,
-  "s4": "divide",
-  "s5": 3,
-  "s6": 24,
-  "s7": [
-   4,
-   2
+  "s2": [
+   0,
+   1,
+   1
   ],
-  "s8": "no regroup",
-  "s9": 2,
-  "s10": "no regroup",
-  "s11": 0,
-  "s12": 25,
-  "s13": "divide",
-  "s14": 3,
-  "s15": 24,
-  "s16": [
-   4,
-   2
-  ],
-  "s17": "no regroup",
-  "s18": 1,
-  "s19": "no regroup",
-  "s20": 0,
-  "s21": 19,
-  "s22": "divide",
-  "s23": 2,
-  "s24": 16
+  "s3": "zero in this place",
+  "s4": 11,
+  "s5": "divide",
+  "s6": 1,
+  "s7": 9
  },
  "traces": [
   {
@@ -56,11 +51,11 @@
      "id": "s1",
      "rule": "sub.fact",
      "inputs": [
-      "given:s21",
-      "given:s24"
+      "given:s4",
+      "given:s7"
      ],
-     "result": 3,
-     "reason": "take the ones used from the ones there are: 19 − 16",
+     "result": 2,
+     "reason": "take the tens used from the tens there are: 11 − 9",
      "aux": {
       "key": "divide:fact_or_one,p0[]"
      }

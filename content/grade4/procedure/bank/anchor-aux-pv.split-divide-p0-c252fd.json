@@ -1,34 +1,34 @@
 {
  "id": "anchor-aux-pv.split-divide-p0-c252fd",
  "family": "step:aux:pv.split:divide:p0",
- "numbers": "written (the work of div_in_context.1c959e88 before step s2)",
+ "numbers": "written (the work of div_in_context.1ced61f5 before step s2)",
  "params": {
   "inputs": [
    "given:s1#1"
   ]
  },
  "givens": {
-  "a": 110,
-  "b": 9,
+  "a": 254,
+  "b": 6,
   "story": [
    {
-    "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
+    "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       110,
-       9
+       254,
+       6
       ],
-      "leftover": "drop"
+      "leftover": "must_fit"
      }
     ]
    }
   ],
   "s1": [
    "÷",
-   110,
-   9
+   254,
+   6
   ]
  },
  "traces": [
@@ -43,11 +43,11 @@
       "given:s1#1"
      ],
      "result": [
-      0,
-      1,
-      1
+      4,
+      5,
+      2
      ],
-     "reason": "write the number being divided, 110, in the place-value chart, one digit per place",
+     "reason": "write the number being divided, 254, in the place-value chart, one digit per place",
      "aux": {
       "key": "divide:p0"
      }

@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s37",
+   "answer": "step:s61",
    "steps": [
     {
      "id": "s1",
@@ -41,22 +41,156 @@
     },
     {
      "id": "s3",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1",
-      "step:s1#0",
-      "step:s1#1"
+      "step:s2#0"
      ],
-     "result": "<",
-     "reason": "is 50 above or below 58?",
-     "aux": {}
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write one number, 50, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
     },
     {
      "id": "s4",
-     "rule": "dist.decide_from_candidate",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s3"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      8,
+      5
+     ],
+     "reason": "write the other number, 58, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#1",
+      "step:s5#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 5 and 5",
+     "after": [
+      "step:s8"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s5#0"
+     ],
+     "result": "<",
+     "reason": "compare the ones: 0 and 8",
+     "after": [
+      "step:s10"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s11",
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 50 < 58, so the fractions compare the same way",
+     "aux": {}
+    },
+    {
+     "id": "s13",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "step:s12"
      ],
      "result": "take it from the number",
      "reason": "50 is below 58: the distance is 58 − 50",
@@ -69,57 +203,27 @@
      "aux": {}
     },
     {
-     "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": [
-      8,
-      5
-     ],
-     "reason": "write the number, 58, in the place-value chart, one digit per place",
-     "after": [
-      "step:s4"
-     ],
-     "aux": {
-      "key": "column_sub:p0"
-     }
-    },
-    {
-     "id": "s6",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": [
-      0,
-      5
-     ],
-     "reason": "write the candidate, 50, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1"
-     }
-    },
-    {
-     "id": "s7",
+     "id": "s14",
      "rule": "pv.bring_down",
      "inputs": [
       "step:s5#0",
-      "step:s6#0"
+      "step:s3#0"
      ],
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
+     "after": [
+      "step:s13"
+     ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s8",
+     "id": "s15",
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s5#1",
-      "step:s6#1"
+      "step:s3#1"
      ],
      "result": "no regroup",
      "reason": "5 is at least 5, so subtract the tens as they are",
@@ -134,23 +238,23 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s16",
      "rule": "sub.self",
      "inputs": [
       "step:s5#1",
-      "step:s6#1"
+      "step:s3#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 5 − 5: nothing is left",
      "after": [
-      "step:s8"
+      "step:s15"
      ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s10",
+     "id": "s17",
      "rule": "dec.read",
      "inputs": [
       "given:cands#1"
@@ -163,23 +267,117 @@
      "aux": {}
     },
     {
-     "id": "s11",
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s17#0"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "write one number, 61, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19",
+      "step:s6"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 5",
+     "after": [
+      "step:s21"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s24",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s10#0",
-      "step:s10#1",
-      "step:s1#0",
+      "step:s22",
+      "step:s17#1",
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "is 61 above or below 58?",
+     "reason": "same-size parts: 61 > 58, so the fractions compare the same way",
+     "after": [
+      "step:s23"
+     ],
      "aux": {}
     },
     {
-     "id": "s12",
+     "id": "s25",
      "rule": "dist.decide_from_candidate",
      "inputs": [
-      "step:s11"
+      "step:s24"
      ],
      "result": "take the number from it",
      "reason": "61 is above 58: the distance is 61 − 58",
@@ -192,28 +390,10 @@
      "aux": {}
     },
     {
-     "id": "s13",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": [
-      1,
-      6
-     ],
-     "reason": "write the candidate, 61, in the place-value chart, one digit per place",
-     "after": [
-      "step:s12"
-     ],
-     "aux": {
-      "key": "column_sub:p0"
-     }
-    },
-    {
-     "id": "s14",
+     "id": "s26",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s13#0",
+      "step:s18#0",
       "step:s5#0"
      ],
      "result": "regroup",
@@ -224,15 +404,18 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s25"
+     ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s15",
+     "id": "s27",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s13#1"
+      "step:s18#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 6: take one here",
@@ -243,32 +426,32 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s14"
+      "step:s26"
      ],
      "aux": {
       "key": "column_sub:p0[]"
      }
     },
     {
-     "id": "s16",
+     "id": "s28",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s13#1"
+      "step:s18#1"
      ],
      "result": 5,
      "reason": "take one from the tens: 6 becomes 5",
      "after": [
-      "step:s15"
+      "step:s27"
      ],
      "aux": {
       "key": "column_sub:p0[]"
      }
     },
     {
-     "id": "s17",
+     "id": "s29",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s13#0"
+      "step:s18#0"
      ],
      "result": 11,
      "reason": "the ten you took joins the ones: 1 becomes 11",
@@ -277,10 +460,10 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s30",
      "rule": "sub.fact",
      "inputs": [
-      "step:s17",
+      "step:s29",
       "step:s5#0"
      ],
      "result": 3,
@@ -290,10 +473,10 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s31",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s16",
+      "step:s28",
       "step:s5#1"
      ],
      "result": "no regroup",
@@ -309,39 +492,49 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s32",
      "rule": "sub.self",
      "inputs": [
-      "step:s16",
+      "step:s28",
       "step:s5#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 5 − 5: nothing is left",
      "after": [
-      "step:s19"
+      "step:s31"
      ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s21",
-     "rule": "frac.cmp_like",
+     "id": "s33",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s18",
-      "step:s1#1",
-      "step:s7",
-      "step:s1#1"
+      "step:s30",
+      "step:s14"
      ],
      "result": "<",
      "reason": "3 hundredths away, against 8 for the best so far",
      "aux": {}
     },
     {
-     "id": "s22",
+     "id": "s34",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s33",
+      "step:s1#1",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 8, so the fractions compare the same way",
+     "aux": {}
+    },
+    {
+     "id": "s35",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s21"
+      "step:s34"
      ],
      "result": "take the new one",
      "reason": "0.61 is closer",
@@ -354,7 +547,7 @@
      "aux": {}
     },
     {
-     "id": "s23",
+     "id": "s36",
      "rule": "dec.read",
      "inputs": [
       "given:cands#2"
@@ -365,28 +558,122 @@
      ],
      "reason": "0.85: 85 hundredths",
      "after": [
-      "step:s22"
+      "step:s35"
      ],
      "aux": {}
     },
     {
-     "id": "s24",
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s36#0"
+     ],
+     "result": [
+      5,
+      8
+     ],
+     "reason": "write one number, 85, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s6"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 5",
+     "after": [
+      "step:s40"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s43",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s23#0",
-      "step:s23#1",
-      "step:s1#0",
+      "step:s41",
+      "step:s36#1",
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "is 85 above or below 58?",
+     "reason": "same-size parts: 85 > 58, so the fractions compare the same way",
+     "after": [
+      "step:s42"
+     ],
      "aux": {}
     },
     {
-     "id": "s25",
+     "id": "s44",
      "rule": "dist.decide_from_candidate",
      "inputs": [
-      "step:s24"
+      "step:s43"
      ],
      "result": "take the number from it",
      "reason": "85 is above 58: the distance is 85 − 58",
@@ -399,28 +686,10 @@
      "aux": {}
     },
     {
-     "id": "s26",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s23#0"
-     ],
-     "result": [
-      5,
-      8
-     ],
-     "reason": "write the candidate, 85, in the place-value chart, one digit per place",
-     "after": [
-      "step:s25"
-     ],
-     "aux": {
-      "key": "column_sub:p0"
-     }
-    },
-    {
-     "id": "s27",
+     "id": "s45",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s26#0",
+      "step:s37#0",
       "step:s5#0"
      ],
      "result": "regroup",
@@ -431,15 +700,18 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
+     "after": [
+      "step:s44"
+     ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s28",
+     "id": "s46",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s26#1"
+      "step:s37#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 8: take one here",
@@ -450,32 +722,32 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s27"
+      "step:s45"
      ],
      "aux": {
       "key": "column_sub:p0[]"
      }
     },
     {
-     "id": "s29",
+     "id": "s47",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s26#1"
+      "step:s37#1"
      ],
      "result": 7,
      "reason": "take one from the tens: 8 becomes 7",
      "after": [
-      "step:s28"
+      "step:s46"
      ],
      "aux": {
       "key": "column_sub:p0[]"
      }
     },
     {
-     "id": "s30",
+     "id": "s48",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s26#0"
+      "step:s37#0"
      ],
      "result": 15,
      "reason": "the ten you took joins the ones: 5 becomes 15",
@@ -484,10 +756,10 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s49",
      "rule": "sub.fact",
      "inputs": [
-      "step:s30",
+      "step:s48",
       "step:s5#0"
      ],
      "result": 7,
@@ -497,10 +769,10 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s50",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s29",
+      "step:s47",
       "step:s5#1"
      ],
      "result": "no regroup",
@@ -516,50 +788,136 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s51",
      "rule": "sub.fact",
      "inputs": [
-      "step:s29",
+      "step:s47",
       "step:s5#1"
      ],
      "result": 2,
      "reason": "subtract the tens digits: 7 − 5",
      "after": [
-      "step:s32"
+      "step:s50"
      ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s34",
+     "id": "s52",
      "rule": "pv.compose",
      "inputs": [
-      "step:s33",
-      "step:s31"
+      "step:s51",
+      "step:s49"
      ],
      "result": 27,
      "reason": "read the difference off the chart: 27",
      "aux": {}
     },
     {
-     "id": "s35",
+     "id": "s53",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": [
+      7,
+      2
+     ],
+     "reason": "write one number, 27, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "write the other number, 3, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s54",
+      "step:s56"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s59",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s34",
+      "step:s57",
       "step:s1#1",
-      "step:s18",
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "27 hundredths away, against 3 for the best so far",
+     "reason": "same-size parts: 27 > 3, so the fractions compare the same way",
+     "after": [
+      "step:s58"
+     ],
      "aux": {}
     },
     {
-     "id": "s36",
+     "id": "s60",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s35"
+      "step:s59"
      ],
      "result": "keep the one you have",
      "reason": "0.61 is still closer",
@@ -572,7 +930,7 @@
      "aux": {}
     },
     {
-     "id": "s37",
+     "id": "s61",
      "rule": "ans.state",
      "inputs": [
       "given:cands#1"
@@ -580,7 +938,7 @@
      "result": "0.61",
      "reason": "0.61 is the closest",
      "after": [
-      "step:s36"
+      "step:s60"
      ],
      "aux": {}
     }

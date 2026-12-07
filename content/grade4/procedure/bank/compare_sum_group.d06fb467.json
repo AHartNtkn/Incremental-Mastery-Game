@@ -48,7 +48,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s22",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -94,144 +94,23 @@
     },
     {
      "id": "s4",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
+      "step:s3#2",
       "step:s3#1"
      ],
-     "result": [
-      8
-     ],
-     "reason": "write Ana's pretzels, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s3#2"
-     ],
-     "result": [
-      4,
-      2
-     ],
-     "reason": "write Ben's pretzels, 24, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s6",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s5#0"
-     ],
-     "result": 12,
-     "reason": "add the ones digits: 8 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s7",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": "carry",
-     "reason": "12 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s8",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 2,
-     "reason": "keep the 2 in the ones",
-     "after": [
-      "step:s7"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s9",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 12 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#1",
-      "step:s9"
-     ],
-     "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s11",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": "no carry",
-     "reason": "3 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s12",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s10",
-      "step:s8"
-     ],
      "result": 32,
-     "reason": "read the sum off the chart: 32",
-     "after": [
-      "step:s11"
-     ],
+     "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8",
      "aux": {}
     },
     {
-     "id": "s13",
+     "id": "s5",
      "rule": "rel.how_many_groups",
      "inputs": [
       "given:story#2",
       "given:story#0",
       "given:story#1",
-      "step:s12"
+      "step:s4"
      ],
      "result": [
       "÷",
@@ -242,11 +121,11 @@
      "aux": {}
     },
     {
-     "id": "s14",
+     "id": "s6",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s13#1",
-      "step:s13#2"
+      "step:s5#1",
+      "step:s5#2"
      ],
      "result": 6,
      "reason": "how many 5s fit in 32? 6",
@@ -255,11 +134,11 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
-      "step:s14",
-      "step:s13#2"
+      "step:s6",
+      "step:s5#2"
      ],
      "result": 30,
      "reason": "6 groups of 5 use up 30",
@@ -268,10 +147,10 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s13#1"
+      "step:s5#1"
      ],
      "result": [
       2,
@@ -283,10 +162,10 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "step:s15"
+      "step:s7"
      ],
      "result": [
       0,
@@ -298,11 +177,11 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s10",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s16#0",
-      "step:s17#0"
+      "step:s8#0",
+      "step:s9#0"
      ],
      "result": 2,
      "reason": "2 and a 0 in the ones: bring the 2 down",
@@ -311,11 +190,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s11",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s16#1",
-      "step:s17#1"
+      "step:s8#1",
+      "step:s9#1"
      ],
      "result": "no regroup",
      "reason": "3 is at least 3, so subtract the tens as they are",
@@ -330,27 +209,27 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s12",
      "rule": "sub.self",
      "inputs": [
-      "step:s16#1",
-      "step:s17#1"
+      "step:s8#1",
+      "step:s9#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
-      "step:s19"
+      "step:s11"
      ],
      "aux": {
       "key": "column_sub:p0[],p1[]"
      }
     },
     {
-     "id": "s21",
+     "id": "s13",
      "rule": "rem.decide_drop",
      "inputs": [
       "given:story#2",
-      "step:s18"
+      "step:s10"
      ],
      "result": "one more for what is left",
      "reason": "2 are left over and every one must go somewhere: one more",
@@ -363,15 +242,15 @@
      "aux": {}
     },
     {
-     "id": "s22",
+     "id": "s14",
      "rule": "cnt.next",
      "inputs": [
-      "step:s14"
+      "step:s6"
      ],
      "result": 7,
      "reason": "6 + 1",
      "after": [
-      "step:s21"
+      "step:s13"
      ],
      "aux": {}
     }

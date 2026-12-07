@@ -16,7 +16,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -109,17 +109,29 @@
     },
     {
      "id": "s8",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s7",
-      "step:s3",
-      "step:s4",
-      "step:s3"
+      "step:s4"
      ],
      "result": "<",
      "reason": "both in sixths: compare how many, 2 and 4",
      "aux": {
       "key": "frac_compare:common_scale"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 2 < 4, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
      }
     }
    ]

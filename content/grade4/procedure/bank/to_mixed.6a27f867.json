@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -54,22 +54,106 @@
     },
     {
      "id": "s4",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "given:n",
-      "step:s3"
+      "given:n"
      ],
-     "result": 1,
-     "reason": "take what is used from what there is: 13 − 12",
-     "aux": {
-      "key": "divide:fact_or_one,p0"
-     }
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write what there is, 13, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write what is used, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 3 − 2",
+     "after": [
+      "step:s6"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s8"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s10",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s4",
+      "step:s7",
       "given:d"
      ],
      "result": [
@@ -80,11 +164,11 @@
      "aux": {}
     },
     {
-     "id": "s6",
+     "id": "s11",
      "rule": "ans.state",
      "inputs": [
       "step:s2",
-      "step:s5"
+      "step:s10"
      ],
      "result": [
       4,

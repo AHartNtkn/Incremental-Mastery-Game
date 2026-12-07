@@ -77,11 +77,11 @@
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "given:n1",
-      "step:s4#0"
+      "step:s4#0",
+      "given:n1"
      ],
      "result": 5,
-     "reason": "add the parts and one whole's parts: 1 + 4",
+     "reason": "add one whole's parts and the parts: 4 + 1",
      "aux": {
       "key": "mixed_sub:frac.whole_as#0,p1"
      }
@@ -147,7 +147,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s13",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -235,20 +235,87 @@
     },
     {
      "id": "s7",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s4",
-      "step:s6"
+      "step:s4"
      ],
-     "result": 7,
-     "reason": "take the parts taken away from the first number's parts: 17 − 10",
-     "aux": {}
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write the first number's parts, 17, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the parts taken away, 10, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 7,
+     "reason": "7 and a 0 in the ones: bring the 7 down",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7#1",
+      "step:s8#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7#1",
+      "step:s8#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s10"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s12",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s7",
+      "step:s9",
       "given:d"
      ],
      "result": "make a whole",
@@ -264,27 +331,27 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s13",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s7",
+      "step:s9",
       "given:d"
      ],
      "result": 1,
      "reason": "how many 4s fit in 7? 1",
      "after": [
-      "step:s8"
+      "step:s12"
      ],
      "aux": {
       "key": "divide:p0,p1"
      }
     },
     {
-     "id": "s10",
+     "id": "s14",
      "rule": "mul.one",
      "inputs": [
       "given:d",
-      "step:s9"
+      "step:s13"
      ],
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used",
@@ -293,11 +360,11 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s15",
      "rule": "sub.fact",
      "inputs": [
-      "step:s7",
-      "step:s10"
+      "step:s9",
+      "step:s14"
      ],
      "result": 3,
      "reason": "take what is used from what there is: 7 − 4",
@@ -306,10 +373,10 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s16",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s11",
+      "step:s15",
       "given:d"
      ],
      "result": [
@@ -320,11 +387,11 @@
      "aux": {}
     },
     {
-     "id": "s13",
+     "id": "s17",
      "rule": "ans.state",
      "inputs": [
-      "step:s9",
-      "step:s12"
+      "step:s13",
+      "step:s16"
      ],
      "result": [
       1,

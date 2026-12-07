@@ -1,23 +1,26 @@
 {
  "id": "anchor-aux-pv.times_pow10-common_scale-p0-quotient-de1a27",
  "family": "step:aux:pv.times_pow10:common_scale:p0,quotient",
- "numbers": "written (the work of decimal_test.b3f04a6d before step s4)",
+ "numbers": "written (the work of dec_between.37d12e80 before step s5)",
  "params": {
   "inputs": [
    "given:s1#0",
-   "given:s3"
+   "given:s4"
   ]
  },
  "givens": {
-  "x": "0.3",
-  "n": 30,
-  "d": 100,
+  "x": "1.2",
+  "y": "1.35",
   "s1": [
-   3,
+   12,
    10
   ],
-  "s2": "scale one fraction",
-  "s3": 10
+  "s2": [
+   135,
+   100
+  ],
+  "s3": "scale one fraction",
+  "s4": 10
  },
  "traces": [
   {
@@ -29,10 +32,10 @@
      "rule": "pv.times_pow10",
      "inputs": [
       "given:s1#0",
-      "given:s3"
+      "given:s4"
      ],
-     "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up",
+     "result": 120,
+     "reason": "12 × 10: each digit moves 1 place up",
      "aux": {
       "key": "common_scale:p0,quotient"
      }

@@ -34,11 +34,7 @@ reference; nothing here is a rule beyond this subject.
    fraction answers keep the denominator their method produces. Where an
    item asks for an improper fraction (frac_from_model.9221e487), the family asks for
    one; where it asks for a mixed number, the family does.
-7. ~~**"Closest to"** in closest_left.fd7cf8e9 is the option format around an exact
-   two-step subtraction; the family is the subtraction (S5).~~ Superseded:
-   ~~the item assesses reasonableness by estimation, so the family is `estimate_left` (round each amount to the
-   nearest ten, then subtract), the estimate the item scores (trace review
-   1, finding 34).~~ Superseded by item 59.
+7. Superseded by item 59.
 
 ## Trace (P step 2)
 
@@ -67,22 +63,12 @@ reference; nothing here is a rule beyond this subject.
     each records its options and the feature that settles it, and its
     production recomputes the option from the inputs, so a wrong pick fails
     the step check.
-13. ~~**Grain to put to the trace review.** Productions whose grain a
-    reviewer should test against "a learner does it in one step" (§7.3):
-    `card.greatest`/`card.least` (choosing a card for a place under
-    rounding bounds), `name.read` (reading the name of a number up to 999),
-    `rnd.up`/`rnd.down`, `dec.hundredths`, `unit.factor`, `pv.combine`.~~ Reviewed in trace review 1: the card
+13. **Grain** (trace review 1). The card
     choices, `rnd.up`, `dec.hundredths` and `pv.combine` were too coarse and
     are replaced; `name.read` stands (one step for a name up to 999, inner
     zeros included: reading "eight hundred one" as 801 is the recall the
     item tests); `unit.factor` stands (one recalled fact).
-14. ~~**Stories** are displayed as sentences. Each sentence is a given with
-    its text and the situation its text describes; recognising the
-    operation is a decision whose input is the sentence (`op.*`, keyed by
-    the option picked). The situation types are: join, take away, missing part (part–whole with the
-    part unknown), equal groups (total unknown), share equally, how many
-    groups, missing factor (area ÷ side), area, perimeter; and a leftover
-    sentence says what to do with a remainder.~~ *Superseded by item 27 (trace review 2, A1–A3).*
+14. *Superseded by item 27 (trace review 2, A1–A3).*
 15. **Pictures** are displayed objects: a shape cut into equal parts is
     [parts, shaded], a scale is {intervals, level} beside its labelled top
     mark, a number line is {intervals} between its labels, a protractor
@@ -94,28 +80,11 @@ reference; nothing here is a rule beyond this subject.
     inside the facts: `add.fact` (one addend at most 9, sum at most 19),
     `sub.fact`, `mul.fact` (one-digit factors), `div.fact` (exact, quotient
     at most 10), `test.divides` (n at most 10k).
-17. ~~**Factor search.** Each number k from 2 on is divided into n; the
-    search stops when k passes its quotient, because any pair from there
-    on has its smaller member already tried. This is the grade 4 rule
-    (stop at the partner of a pair found) stated for every quotient, so it
-    needs no product k × k that the trace would not show.~~ *Not sound (trace review 2, A6): superseded by item 29.*
-18. ~~**Ordering four numbers** (`order_whole`, `order_units`) is insertion:
-    each new number is compared with the placed ones from the greatest
-    down, and where it goes is a decision. Lining all four up by place is
-    a second admissible method; it is not traced because the bank has one
-    item of each family and the insertion trace already uses every step
-    type the place-by-place method would (place counts, digit comparisons,
-    the stop-or-go-on decision), so it adds no unit (§7.16 rule 11 asks for
-    a trace per admitted method; this is recorded as an open gap for the
-    second review).~~ *Not sound (trace review 2, item 20): superseded by item 34.*
-19. ~~**Equation form.** `equation_div` traces the division form
-    (total ÷ each = letter). The multiplication form (each × letter = total)
-    is the same equation solved the same way; it is not traced, for the
-    reason in item 18 (open gap for the second review).~~ *Not sound (trace review 2, A4): superseded by item 28.*
+17. *Not sound (trace review 2, A6): superseded by item 29.*
+18. *Not sound (trace review 2, item 20): superseded by item 34.*
+19. *Not sound (trace review 2, A4): superseded by item 28.*
 20. **The letter** in equation_div.7fae34d4 is stored as `n`. Any letter is the same task.
-21. ~~**Several right answers.** Where a family's problem admits several
-    answers (`round_cards` with "any", `other_rectangle`), each answer has
-    its own trace, named by the answer.~~ *Superseded for `other_rectangle` by item 39, and for ranges and `round_cards` by item 41.*
+21. *Superseded for `other_rectangle` by item 39, and for ranges and `round_cards` by item 41.*
 22. **frac_plot.10885a5e** is generated with two ticks per third (n = 5, d = 3),
     so its trace places 5/3 by sharing one whole's ticks among its three
     parts first (two ticks per third), the route that problems with one
@@ -144,18 +113,7 @@ reviews/trace-review-2.md. The rules adopted:
     e = 1 − a/m = 0 (§7.18), so it would carry no evidence. `ans.state`
     remains where the answer is several values or a value produced
     earlier. Each stored trace names its answer (`answer`).
-27. ~~**Stories** (replaces item 14). A story is shown as its text, written
-    in our own words with the instance's numbers (note 39 S4), in at most
-    two sentences (§7.18 rule 13). It is stored as parts: each part is a
-    clause and the relations it states (situation and operands). Two steps
-    read a clause: which operation it calls for (`op.add`, `op.sub`,
-    `op.mul`, `op.div`: a decision keyed by the option picked, §7.15 item
-    13, whose deciding feature is the situation the clause describes), and
-    which quantities go into it in which order (`bind.*`, a recognition of
-    the operands, note 43 Q1). The situation is not a separate step: no
-    step uses a situation label except this choice, so the commit is the
-    operation. A remainder is handled as the question says (`rem.*`).
-    The arithmetic takes the bound operands as its inputs.~~ *Not sound (trace review 3, S1): superseded by item 38.*
+27. *Not sound (trace review 3, S1): superseded by item 38.*
 28. **Missing factors and parts** (replaces item 19). Where the unknown is
     a factor or an addend, the operation that computes it is always the
     inverse one; the direct one (`k × ? = total`, `k + ? = total`) is a
@@ -184,16 +142,13 @@ reviews/trace-review-2.md. The rules adopted:
     comes down (`copy`) and there is no carry or regroup decision, because
     no state of such a column can give the other option (§7.15 item 13).
     Every addition and subtraction writes its answer in a new row, so every
-    digit brought down is a `copy`. ~~A running total (several numbers added
-    or taken away in turn) stays in the chart and is read off once, at the
-    end.~~ *Several numbers added: item 47.* A subtraction fact is an addition fact read backwards (`sub.fact`
+    digit brought down is a `copy`. A subtraction fact is an addition fact read backwards (`sub.fact`
     now has the bounds of `add.fact`, replacing item 16's), and a number
     minus itself is 0 (`sub.self`).
 32. **Multiplication** (amends item 16). Both factors one digit: a fact.
     1 × a number: that number (`mul.one`). A number times 10, 100 or 1,000:
     its digits move up (`pv.times_pow10`). Otherwise partial products:
-    ~~each place of a factor is used or skipped (`mul.decide_use`,
-    `mul.decide_skip`);~~ each product of two used places is a fact, and
+    each product of two used places is a fact, and
     where both places are above the ones, which place it lands in is its
     own step (`pv.unit_product`: tens × tens make hundreds) before it is
     written as a number. *Amended by item 42: no use/skip decision for a 0 place.*
@@ -246,11 +201,7 @@ reviews/trace-review-2.md. The rules adopted:
 Review 3 (reviews/trace-review-3.md) found
 that the bank does not pass. These rules answer it.
 
-38. **Stories** (replaces item 27). Reading a clause is one recognition,
-    ~~keyed by the pattern sought (§7.15 item 10): a product of known
-    factors (`rel.product`), a sum of known parts (`rel.sum`), a missing
-    factor of a known product (`rel.factor`), or a missing part of a known
-    whole (`rel.part`).~~ *keyed by situation: item 45.* The step places the known quantities in the
+38. **Stories** (replaces item 27). Reading a clause is one recognition, keyed by situation (item 45). The step places the known quantities in the
     relation (note 43 Q1): factors or parts in any order, and for a
     missing factor or part the total first. Where two methods find the
     unknown (item 28: dividing or recalling the times fact; subtracting or
@@ -348,9 +299,7 @@ that the bank does not pass. These rules answer it.
     prime when the factors written are only 1 and itself
     (`fac.is_prime`), not by counting failed tests. A chosen number (a
     side, a number in a range) is checked and kept or replaced by a
-    decision (`fac.decide_pair`/`go_on`, `cnt.decide_keep`/`try_again`),
-    ~~and one route per family first chooses one that fails~~ (item 85: such
-    a route is never irredundant, so it is not a method). Anchor reasons
+    decision (`fac.decide_pair`/`go_on`, `cnt.decide_keep`/`try_again`). Anchor reasons
     are written per step type from what the anchor shows.
 
 ## Trace rework after review 5 (P step 2)
@@ -365,7 +314,7 @@ one severe and three medium findings.
     tables. **Creating common numerators** joins item 46's
     part-size method: where one numerator is a multiple of the other, the
     fraction with the smaller one is scaled to match, then the sizes of
-    the parts decide ~~(and only then)~~ (item 70: where neither is a
+    the parts decide (item 70: where neither is a
     multiple, each is scaled by the other's numerator). **Doubling** in the perimeter formula is adding the
     sum to itself at every size (one method, not a size bound). **A goal
     minus what is done** ("wants to read 750 pages … how many are left")
@@ -384,8 +333,7 @@ one severe and three medium findings.
     is recalled within the facts and found by dividing beyond them (item
     30); closest_left.fd7cf8e9 rounds every number its story gives, as its item
     does. **Refused** (§7.16 rule 11): comparing decimals place by place;
-    the bank compares them as counts of one unit (item 36)~~, and the
-    interface asks for those counts~~ (reason replaced by item 77).
+    the bank compares them as counts of one unit (item 36; its reason is item 77's).
 
 ## Trace rework after review 6 (P step 2)
 
@@ -472,11 +420,7 @@ two medium findings and five low ones.
     learner makes the same check in every column or place, and skipping it
     would need its own recognition that the rival cannot happen, which is
     a decision in itself (unlike a 0 below, which leaves nothing to
-    subtract, item 31). ~~closest_left.fd7cf8e9 keeps the estimate to the nearest
-    ten (item 7): the item's key, 350, is an option of the source's
-    scoring format (S5, item 2), and the bank problem states its rounding,
-    so its answer is 340; the step types sampled are the same.~~
-    Superseded by item 59.
+    subtract, item 31).
 
 ## Trace rework after review 9 (P step 2)
 
@@ -510,28 +454,21 @@ their source by the sample stage; only the facts used are recorded here.
     (`cmp.decide_take`/`keep`). Working it out exactly always settles it;
     rounding each amount to the nearest ten first is a second method
     where it picks the same option (here 340, nearest 350), and refused
-    where it would not (`est.meth_exact`, `est.meth_round`). ~~Rounding
-    as a second method~~ is withdrawn by item 62. The story no
-    longer states a rounding.
+    where it would not (`est.meth_exact`, `est.meth_round`). Item 62 withdraws the rounding method: the story no longer states a rounding.
 60. **Perimeter** (amends item 46). A rectangle's perimeter has three
     traced methods: add the four sides, double a length plus a width, and
     double each side and add (`meth.twice_each`, 2 × l + 2 × w, where
     doubling is adding a number to itself as in item 55). A square's is
     4 × its side: the square's 4 equal sides are `geo.side_count`, the
     one key for that recognition, and `rel.square_perimeter` reads the
-    clause; adding a square's four equal sides is refused (§7.16 rule 11),
-    ~~since the square interface takes the side count and the side~~
-    (reason replaced in item 63).
+    clause; adding a square's four equal sides is refused (§7.16 rule 11; its reason is item 63's).
 61. **Smaller rules from review 9.** Trading a whole writes it as parts
     (`frac.whole_as`, item 51). Decimal counts are compared with their
     shared unit as an input (`frac.cmp_like`), as fractions are. A card
     goes in its place by `card.put`, which takes the checks made there
     and the decisions that freed the bounds. **Kept:** `other_rectangle`
     checks that the new sides differ from both old ones (one check when
-    they are equal); ~~a rectangle is fixed by its area and perimeter, so a
-    different rectangle with the same area has a different perimeter, and
-    the item's answer is the sides~~ (superseded by item 67: both
-    perimeters are found and compared). `pv.place_ratio` stays one step: the
+    they are equal); both perimeters are found and compared (item 67). `pv.place_ratio` stays one step: the
     digits are the same and the learner reads how far they moved.
 
 ## Trace rework after review 10 (P step 2)
@@ -571,9 +508,7 @@ three severe and three medium findings.
     player may take (any valid derivation passes); which written method
     the bag keeps is note 144's choice. **Kept:** a one-place quotient below ten groups stays one
     `div.qdigit` (review 6 L-5); the order of trying cards for "any" is
-    free (item 35), so a card tried is not a step; ~~the different
-    perimeter of another rectangle with the same area is not traced
-    (item 61)~~ (superseded by item 67).
+    free (item 35), so a card tried is not a step.
 
 ## Trace rework after review 11 (P step 2)
 
@@ -597,19 +532,11 @@ two severe and four medium findings.
     and their comparison (`frac_compare_model`), each weight 0.5; the
     "reason about the size" it asks for is the comparison's traced method.
     Dividing by ten takes the 10 where it is a value shown (`pv.div10`).
-    ~~**Kept:** comparing two fractions by how far each is from 1 is made
-    only of traced units (a missing part to a whole, then the part-size
-    comparison), so it adds no unit and the interfaces admit it;~~
     (withdrawn by item 66: the route is traced) **Kept:** division is traced place by place, which is partial quotients with
     place-value chunks (item 16), and other chunk sizes are refused for
     one-digit divisors (open: a chunk other than a place value is a free
     choice among many, and whether such a method needs fewer units than
-    place-value chunks has not been written out; item 89);
-    ~~the ones term in expanded form is the digit written as it is, where a
-    value-of-a-digit item asks for the value as its question
-    (`pv.digit_value`)~~ (reason restated in item 69); ~~the different
-    perimeter of another rectangle stays untraced (items 61, 63)~~
-    (superseded by item 67).
+    place-value chunks has not been written out; item 89).
 
 ## Trace rework after review 12 (P step 2)
 
@@ -655,12 +582,7 @@ Review: `reviews/trace-review-12.md`.
     over as a factor pair (`factors_story`, `rel.arrays`; the context is the one the
     sampled problem names).
 69. **Why the ones digit is sometimes a step** (restates the item 65
-    reason, which did not describe the bank). ~~Where the place of a digit
-    is found by a step (`pv.place_of`, in value-of-a-digit and ratio
-    items), its value is found by `pv.digit_value` from the digit and the
-    place, whatever the place, ones included: the learner applies the
-    place found.~~ (superseded by item 70: one term key per place
-    everywhere.) In expanded form each place has its own term key fixed by
+    reason, which did not describe the bank). In expanded form each place has its own term key fixed by
     the chart's column (`pv.term_*`), and in the ones that term is the
     digit itself: a commit with one possible response carries no evidence
     (item 26), so the digit is written as it is. A ones digit used as a
@@ -682,14 +604,13 @@ Review: `reviews/trace-review-13.md`.
     numerator (`frac.decide_num_scale_both`, the rival of "already the
     same" and "scale one fraction"); the part-size route is offered
     whenever both numerators are at least 1 and the denominators
-    differ (item 73). *A digit's value*: one key
-    per place everywhere (`pv.term_<place>`), with the place found as an
-    input where a step found it; `pv.digit_value` is gone. Whether the
-    place-generic grain or the per-place grain is right is not decidable
-    from the bank (note 15 §7.8 table: two contexts of one step, settled
-    by transfer), and over-splitting is harmless for the units (Theorem
-    2a), so the finer grain is kept; in the ones the digit is its value
-    (item 69). *Rounding*: comparing the number with the halfway number between the two
+    differ (item 73). *A digit's value*: where the
+    place is fixed by the step, each place is its own key
+    (`pv.term_<place>`), because the schema keeps its constant once the
+    values are abstracted (P §7.3: x ↦ 10x and x ↦ 100x are two schemas);
+    where a step found the place, the power of ten is an input and the
+    move is one schema of two inputs (`pv.times_pow10`). `pv.digit_value`
+    is gone. In the ones the digit is its value (item 69). *Rounding*: comparing the number with the halfway number between the two
     multiples decides the rounding, so it is a valid method, so `round_to` offers it beside the next-digit rule
     (`rnd.meth_digit`, `rnd.meth_halfway`): the multiple below, half a
     unit added, the number compared with that (`compare_big`), then up
@@ -712,20 +633,12 @@ Review: `reviews/trace-review-13.md`.
     51, review 13 M-2). In `other_rectangle` the perimeter method is
     chosen once, a step only for the first rectangle (review 13 M-1); the
     given rectangle is drawn with sides that differ, since the item names
-    its rectangles by a length and a width (item 73). ~~A new rectangle that happens to be a square is
-    worked by the rectangle methods: its four sides are written
-    (`geo.rect_sides`), unlike a square given by one side (items 60, 63).~~
-    (superseded by item 78)
+    its rectangles by a length and a width (item 73).
     A shape fully shaded is 1 whole by `frac.as_whole`, the one key for
     n/n (review 13 L-1). The refusal of the unequal-gap route rests on its
     first reason alone (item 66; review 13 L-2). Anchor reasons for
     `frac.decide_same`, `cmp.decide_take`, `fac.decide_go_on` and the
-    rounding methods are written from their inputs (item 49). ~~**Kept:**
-    add_missing.e694eadf stays a "needs/has" story read as a missing part
-    (review 13 L-3): the sampled problem
-    names an addend and a sum, which both readings fit; the recognition
-    (`rel.missing_part` against `rel.equation_addend`) has the same
-    pattern sought, a missing part.~~ (withdrawn by item 73)
+    rounding methods are written from their inputs (item 49).
 
 ## Trace rework after review 14 (P step 2)
 
@@ -793,8 +706,7 @@ Review: `reviews/trace-review-16.md`.
     quotient offers the choice there (item 74). `th_missing` finds its
     tenths through the quotient, so its ÷ 10 gets the choice. Where the
     count is exactly the units that make one larger unit, the answer is 1
-    by `div.self`~~, with no relation read~~ (regroup_units.6a8fff74; the relation
-    is read, item 76). *The divide
+    by `div.self` (the relation is read, item 76). *The divide
     route of `other_rectangle` within the facts* recalls the partner from
     the fact it tested (`partner`, as the factor search does; M-2).
     *Tenths as hundredths* (M-3): an equivalent fraction from tenths to
@@ -835,16 +747,7 @@ Review: `reviews/trace-review-17.md`.
     fact (`div.fact` is a recalled fact, item 28), so the route differs
     from "recall a times fact" in what is chosen first (a side, then its
     test), which is the option's point; the label stays the item 39
-    wording. ~~A subtraction that a method performs within the facts (a
-    gap to a whole, the parts of mixed numbers after the wholes route,
-    the rest after adding the known parts) is a subtraction fact, with no
-    missing-addend recall offered (L-4): the recall method is posed where
-    a clause is read as a missing part with two quantities (item 28),
-    and a missing factor is posed everywhere (item 73) because dividing
-    and recalling the times fact are different facts (÷ against ×),
-    whereas a subtraction fact within 20 and its addition fact are taught
-    as one fact family (1.OA.4, 2.OA.2), so the learner's recall is the
-    same either way.~~ (withdrawn by item 77.) The product of the denominators stays a taught
+    wording. The product of the denominators stays a taught
     common denominator where neither is a multiple of the other (L-5;
     item 53): any common denominator gives an equal fraction, so the least
     is not required.
@@ -895,10 +798,7 @@ Review: `reviews/trace-review-19.md`.
     *A square found as the answer of `other_rectangle`* (M-2; settles
     items 63 and 67, superseding the item 72 sentence): a square's
     perimeter is 4 × its side wherever a square occurs (item 63), so a
-    square answer is recognised ~~from its four equal sides
-    (`geo.side_count` on the sides written,~~ (item 79: by
-    `geo.is_square`, then `geo.side_count`) `rel.square_perimeter`, a
-    product); the method chosen for the comparison applies to the given
+    square answer is recognised by `geo.is_square`, then `geo.side_count`, and its perimeter is `rel.square_perimeter`, a product (item 79); the method chosen for the comparison applies to the given
     rectangle, which is never a square. *A whole written as parts is
     written once per denominator* in the "turn each into parts" routes
     and reused (L-2). **Kept:** a distance on a number line from its
@@ -960,8 +860,7 @@ recorded.
     number among those already placed (`ord.place`, chosen by
     comparisons; §7.15 items 9, 10). The last number left is not a step.
     The answer statement's gesture is writing the parts in the answer
-    boxes, one commit (the base keeps it, LOG item 26). ~~`ans.state`
-    occurs only for answers of two or more parts~~: it also occurs for a
+    boxes, one commit (the base keeps it, LOG item 26). `ans.state` occurs for answers of two or more parts and also for a
     one-part answer produced earlier in the trace (LOG item 26; review 22
     L-4). Its slot-fill is ineligible because one template serves every
     occurrence (rule 7d) and the multi-part answers need a field.
@@ -1129,8 +1028,7 @@ failed the translation. Each finding was fixed at its cause.
     ids). Item 49's rule that one route per family first chooses one that
     fails is struck. Two step types occurred only in those methods and are
     gone from the bank (`cnt.decide_try_again`, `card.decide_too_small`):
-    211 atoms, 131 anchored by sampled problems. ~~They are gone~~ (review
-    23 H-1): `card.decide_too_small` still occurs in Θ, at instances now
+    211 atoms, 131 anchored by sampled problems. Review 23 H-1: `card.decide_too_small` still occurs in Θ, at instances now
     outside the bank until item 87 extends it. Where the order shown is irredundant
     (it does not contain a direct placement), it stays.
 
@@ -1140,8 +1038,7 @@ Review: `reviews/trace-review-23.md`. It
 failed the translation on two high findings and two medium ones.
 
 86. **Response to review 23.**
-    - ~~*H-1 (step types in Θ that no sampled problem shows).*~~
-      Superseded by item 87: the bank is extended, the support is not
+    - *H-1 (step types in Θ that no sampled problem shows).* Superseded by item 87: the bank is extended, the support is not
       narrowed. A step type
       gets a unit only from the sampled problems' worked solutions
       (rule 4 of `CLAUDE.md`; §7.3), and a template only from a unit's
@@ -1386,8 +1283,11 @@ failed the translation on one high finding and three medium ones.
       ticks on to a count already found (`line.count_on`), one interval up
       a scale (`scale.one_interval`) and an angle's degrees read from its
       count of one-degree angles (`ang.count_degrees`) are no longer steps;
-      their consumers take the value shown. Writing a count of parts over
-      their size (`frac.of_parts`) is base, since both are already found.
+      their consumers take the value shown (P §7.16 rule 9 states the
+      rule: the same value of the same sort, nowhere new). Writing a count
+      of parts over their size (`frac.of_parts`) writes a fraction, another
+      sort, and can be written upside down (4/3 for 3 fourths), so it is a
+      unit (item 8).
       A whole as parts (`frac.whole_as`) gives the fraction d/d, not the
       d it is read from. A relation step (`rel.*`, and one read from two
       quantities, `qty.*`) gives the operation that finds its unknown

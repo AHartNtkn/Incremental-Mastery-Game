@@ -115,11 +115,11 @@
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s1#2",
-      "step:s5#0"
+      "step:s5#0",
+      "step:s1#2"
      ],
      "result": 5,
-     "reason": "add the parts and one whole's parts: 1 + 4",
+     "reason": "add one whole's parts and the parts: 4 + 1",
      "aux": {
       "key": "mixed_sub:frac.whole_as#0,p1"
      }
@@ -168,7 +168,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s10",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -272,20 +272,109 @@
     },
     {
      "id": "s8",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5",
-      "step:s7"
+      "step:s5"
      ],
-     "result": 3,
-     "reason": "take the parts known from the parts in all: 17 − 14",
-     "aux": {}
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write the parts in all, 17, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p0"
+     }
     },
     {
      "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write the parts known, 14, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 4, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 7 − 4",
+     "after": [
+      "step:s10"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s8#1",
+      "step:s9#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s8#1",
+      "step:s9#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s12"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s14",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s8",
+      "step:s11",
       "given:d"
      ],
      "result": "keep the fraction",
@@ -301,10 +390,10 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s15",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s8",
+      "step:s11",
       "given:d"
      ],
      "result": [
@@ -313,7 +402,7 @@
      ],
      "reason": "the 3 parts over, of size 1/4, are 3/4",
      "after": [
-      "step:s9"
+      "step:s14"
      ],
      "aux": {}
     }

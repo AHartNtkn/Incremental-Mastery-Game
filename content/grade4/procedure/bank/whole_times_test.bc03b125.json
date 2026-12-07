@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s19",
    "steps": [
     {
      "id": "s1",
@@ -135,31 +135,149 @@
       "step:s8"
      ],
      "result": 36,
-     "reason": "no two of them share a place: write each digit in its place, 36",
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 6",
      "aux": {
       "key": "add_many:p0"
      }
     },
     {
      "id": "s10",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s9",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
+      "step:s9"
      ],
-     "result": ">",
-     "reason": "both in twenty-firsts: compare how many, 36 and 12",
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write one number, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s11",
-     "rule": "test.is_equal",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the other number, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10#1",
+      "step:s12#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 3 and 1",
+     "after": [
+      "step:s15"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s16",
+      "given:c_d",
+      "given:c_d"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 36 > 12, so the fractions compare the same way",
+     "after": [
+      "step:s17"
+     ],
+     "aux": {
+      "key": "frac_compare:common_scale,compare_big"
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s18"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",

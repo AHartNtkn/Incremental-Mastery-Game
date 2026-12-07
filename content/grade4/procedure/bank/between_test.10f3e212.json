@@ -21,7 +21,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -121,12 +121,10 @@
     },
     {
      "id": "s7",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s5",
-      "step:s4",
-      "step:s6",
-      "step:s4"
+      "step:s6"
      ],
      "result": "<",
      "reason": "both in twelfths: compare how many, 3 and 8",
@@ -136,16 +134,30 @@
     },
     {
      "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s7",
+      "step:s4",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 8, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
+     }
+    },
+    {
+     "id": "s9",
      "rule": "test.is_less",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": true,
      "reason": "is the lower number less than the middle one?",
      "aux": {}
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "cmp.digits",
      "inputs": [
       "given:mid#0",
@@ -158,10 +170,10 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "mix.decide_wholes_differ",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": "the wholes settle it",
      "reason": "the wholes differ, so that settles it",
@@ -176,24 +188,24 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "test.is_less",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?",
      "after": [
-      "step:s10"
+      "step:s11"
      ],
      "aux": {}
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "logic.and",
      "inputs": [
-      "step:s8",
-      "step:s11"
+      "step:s9",
+      "step:s12"
      ],
      "result": true,
      "reason": "between means both",

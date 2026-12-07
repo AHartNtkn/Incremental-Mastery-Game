@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -44,38 +44,182 @@
     },
     {
      "id": "s3",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s1#0",
-      "given:nums#0"
+      "step:s1#0"
      ],
-     "result": 10,
-     "reason": "take the next of the parts taken away from what is left: 12 − 2",
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write what is left so far, 12, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
      ],
      "aux": {
-      "key": "sub_many:p0,p1"
+      "key": "column_sub:p0"
      }
     },
     {
      "id": "s4",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3",
-      "given:nums#1"
+      "given:nums#0"
      ],
-     "result": 3,
-     "reason": "take the next of the parts taken away from what is left: 10 − 7",
+     "result": [
+      2
+     ],
+     "reason": "write the next of the parts taken away, 2, in the place-value chart, one digit per place",
      "aux": {
-      "key": "sub_many:p0,p1"
+      "key": "column_sub:p1"
      }
     },
     {
      "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s5"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "nothing else in the tens: bring the 1 down",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "write the next of the parts taken away, 7, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6",
+      "step:s8#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 7, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s9"
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "take one from the tens: 1 becomes 0",
+     "after": [
+      "step:s10"
+     ],
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": {
+      "key": "column_sub:p0[]"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s8#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 10 − 7",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s14",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s4",
+      "step:s13",
       "given:d"
      ],
      "result": [
@@ -124,11 +268,11 @@
      "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "given:nums#0",
-      "given:nums#1"
+      "given:nums#1",
+      "given:nums#0"
      ],
      "result": 9,
-     "reason": "add the first of the parts taken away and the second of the parts taken away: 2 + 7",
+     "reason": "add the second of the parts taken away and the first of the parts taken away: 7 + 2",
      "after": [
       "step:s2"
      ],

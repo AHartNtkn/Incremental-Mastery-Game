@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -65,12 +65,10 @@
     },
     {
      "id": "s5",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
       "step:s3",
-      "step:s2",
-      "step:s4",
-      "step:s2"
+      "step:s4"
      ],
      "result": ">",
      "reason": "both in twenty-fourths: compare how many, 8 and 6",
@@ -80,9 +78,23 @@
     },
     {
      "id": "s6",
-     "rule": "test.relation",
+     "rule": "frac.cmp_like",
      "inputs": [
       "step:s5",
+      "step:s2",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 6, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:cmp.digits,common_scale"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
       "given:op"
      ],
      "result": false,

@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s32",
+   "answer": "step:s73",
    "steps": [
     {
      "id": "s1",
@@ -148,24 +148,112 @@
     },
     {
      "id": "s12",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s9"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s13",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s12"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13",
+      "step:s15"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s16",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s17"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s18"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -180,42 +268,184 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s20",
      "rule": "ord.place",
      "inputs": [
       "step:s9",
       "step:s7",
-      "step:s12"
+      "step:s18"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s13"
+      "step:s19"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s15",
-     "rule": "frac.cmp_like",
+     "id": "s21",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s16",
+     "id": "s22",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s22",
+      "step:s15"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#2",
+      "step:s14#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s24"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#1",
+      "step:s14#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s26"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#0",
+      "step:s14#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s28"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s29",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s31",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s15"
+      "step:s30"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -230,43 +460,103 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s32",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s9",
       "step:s7",
-      "step:s15"
+      "step:s30"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s16"
+      "step:s31"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s18",
-     "rule": "frac.cmp_like",
+     "id": "s33",
+     "rule": "pv.split",
      "inputs": [
-      "step:s11",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s11"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s19",
+     "id": "s34",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s34",
+      "step:s22"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s35",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s36"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s38",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s18"
+      "step:s37"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -281,28 +571,61 @@
      }
     },
     {
-     "id": "s20",
-     "rule": "frac.cmp_like",
+     "id": "s39",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s11",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s34",
+      "step:s15"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s19"
+      "step:s38"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s21",
+     "id": "s40",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s39",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s40"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s42",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s20"
+      "step:s41"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -317,28 +640,95 @@
      }
     },
     {
-     "id": "s22",
-     "rule": "frac.cmp_like",
+     "id": "s43",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s11",
-      "step:s5#1",
-      "step:s9",
-      "step:s5#1"
+      "step:s34",
+      "step:s13"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s21"
+      "step:s42"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s23",
+     "id": "s44",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s33#1",
+      "step:s12#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s44"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s45",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s46"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s48",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s22"
+      "step:s47"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -353,46 +743,175 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s49",
      "rule": "ord.place",
      "inputs": [
       "step:s11",
       "step:s9",
       "step:s7",
       "step:s3#0",
-      "step:s18",
-      "step:s20",
-      "step:s22"
+      "step:s37",
+      "step:s41",
+      "step:s47"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s23"
+      "step:s48"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s25",
-     "rule": "frac.cmp_like",
+     "id": "s50",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s26",
+     "id": "s51",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51",
+      "step:s22"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50#2",
+      "step:s21#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s53"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50#1",
+      "step:s21#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s55"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s56",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s57"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s59",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s25"
+      "step:s58"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -407,28 +926,129 @@
      }
     },
     {
-     "id": "s27",
-     "rule": "frac.cmp_like",
+     "id": "s60",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s51",
+      "step:s15"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s26"
+      "step:s59"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s28",
+     "id": "s61",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50#2",
+      "step:s14#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s61"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50#1",
+      "step:s14#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s63"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s64"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s64",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s65"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s67",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s27"
+      "step:s66"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -443,28 +1063,61 @@
      }
     },
     {
-     "id": "s29",
-     "rule": "frac.cmp_like",
+     "id": "s68",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s11",
-      "step:s5#1"
+      "step:s51",
+      "step:s34"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s28"
+      "step:s67"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s30",
+     "id": "s69",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s68"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s70",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s68",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s69"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s71",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s29"
+      "step:s70"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -479,7 +1132,7 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s72",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -487,12 +1140,494 @@
       "step:s11",
       "step:s7",
       "step:s3#0",
-      "step:s25",
-      "step:s27",
-      "step:s29"
+      "step:s58",
+      "step:s66",
+      "step:s70"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
+     "after": [
+      "step:s71"
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
+    },
+    {
+     "id": "s73",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#1",
+      "given:xs#3",
+      "given:xs#4",
+      "given:xs#0",
+      "given:xs#2"
+     ],
+     "result": [
+      "0.6",
+      "0.8",
+      "1.58",
+      "1.6",
+      "1.65"
+     ],
+     "reason": "least to greatest",
+     "aux": {},
+     "after": [
+      "step:s20",
+      "step:s32",
+      "step:s49",
+      "step:s72"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: 8 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s72",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      16,
+      10
+     ],
+     "reason": "1.6: 16 tenths",
+     "aux": {}
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      6,
+      10
+     ],
+     "reason": "0.6: 6 tenths",
+     "aux": {}
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      165,
+      100
+     ],
+     "reason": "1.65: 165 hundredths",
+     "aux": {}
+    },
+    {
+     "id": "s4",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      8,
+      10
+     ],
+     "reason": "0.8: 8 tenths",
+     "aux": {}
+    },
+    {
+     "id": "s5",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#4"
+     ],
+     "result": [
+      158,
+      100
+     ],
+     "reason": "1.58: 158 hundredths",
+     "aux": {}
+    },
+    {
+     "id": "s6",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s5#1",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "aux": {}
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s6"
+     ],
+     "result": 160,
+     "reason": "16 × 10: each digit moves 1 place up",
+     "aux": {}
+    },
+    {
+     "id": "s8",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s5#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "aux": {}
+    },
+    {
+     "id": "s9",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s8"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "aux": {}
+    },
+    {
+     "id": "s10",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 80,
+     "reason": "each tenth is ten hundredths: 8 tenths = 80 hundredths",
+     "aux": {}
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "go lower",
+     "reason": "60 hundredths is less than 160 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s9",
+      "step:s7",
+      "step:s17"
+     ],
+     "result": 0,
+     "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s18"
+     ],
+     "aux": {
+      "key": "insert_all:p0,p1"
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#2",
+      "step:s13#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s23"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#1",
+      "step:s13#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s25"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#0",
+      "step:s13#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s27"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s28",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "place it here",
+     "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1"
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s3#0",
+      "step:s9",
+      "step:s7",
+      "step:s29"
+     ],
+     "result": 2,
+     "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
      ],
@@ -502,276 +1637,84 @@
     },
     {
      "id": "s32",
-     "rule": "ans.state",
+     "rule": "pv.split",
      "inputs": [
-      "given:xs#1",
-      "given:xs#3",
-      "given:xs#4",
-      "given:xs#0",
-      "given:xs#2"
+      "step:s10"
      ],
      "result": [
-      "0.6",
-      "0.8",
-      "1.58",
-      "1.6",
-      "1.65"
+      0,
+      8
      ],
-     "reason": "least to greatest",
-     "aux": {},
-     "after": [
-      "step:s14",
-      "step:s17",
-      "step:s24",
-      "step:s31"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: 8 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s31",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "dec.read",
-     "inputs": [
-      "given:xs#0"
-     ],
-     "result": [
-      16,
-      10
-     ],
-     "reason": "1.6: 16 tenths",
-     "aux": {}
-    },
-    {
-     "id": "s2",
-     "rule": "dec.read",
-     "inputs": [
-      "given:xs#1"
-     ],
-     "result": [
-      6,
-      10
-     ],
-     "reason": "0.6: 6 tenths",
-     "aux": {}
-    },
-    {
-     "id": "s3",
-     "rule": "dec.read",
-     "inputs": [
-      "given:xs#2"
-     ],
-     "result": [
-      165,
-      100
-     ],
-     "reason": "1.65: 165 hundredths",
-     "aux": {}
-    },
-    {
-     "id": "s4",
-     "rule": "dec.read",
-     "inputs": [
-      "given:xs#3"
-     ],
-     "result": [
-      8,
-      10
-     ],
-     "reason": "0.8: 8 tenths",
-     "aux": {}
-    },
-    {
-     "id": "s5",
-     "rule": "dec.read",
-     "inputs": [
-      "given:xs#4"
-     ],
-     "result": [
-      158,
-      100
-     ],
-     "reason": "1.58: 158 hundredths",
-     "aux": {}
-    },
-    {
-     "id": "s6",
-     "rule": "pv.div10",
-     "inputs": [
-      "step:s5#1",
-      "step:s1#1"
-     ],
-     "result": 10,
-     "reason": "100 ÷ 10: each digit moves one place down, 10",
-     "aux": {}
-    },
-    {
-     "id": "s7",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s1#0",
-      "step:s6"
-     ],
-     "result": 160,
-     "reason": "16 × 10: each digit moves 1 place up",
-     "aux": {}
-    },
-    {
-     "id": "s8",
-     "rule": "pv.div10",
-     "inputs": [
-      "step:s5#1",
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "100 ÷ 10: each digit moves one place down, 10",
-     "aux": {}
-    },
-    {
-     "id": "s9",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s2#0",
-      "step:s8"
-     ],
-     "result": 60,
-     "reason": "6 × 10: each digit moves 1 place up",
-     "aux": {}
-    },
-    {
-     "id": "s10",
-     "rule": "pv.tenths_as_hundredths",
-     "inputs": [
-      "step:s4#0"
-     ],
-     "result": 80,
-     "reason": "each tenth is ten hundredths: 8 tenths = 80 hundredths",
-     "aux": {}
-    },
-    {
-     "id": "s11",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
-     ],
-     "result": "<",
-     "reason": "60 against 160",
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s12",
-     "rule": "ins.decide_here",
+     "id": "s33",
+     "rule": "pv.count_places",
      "inputs": [
-      "step:s11"
-     ],
-     "result": "go lower",
-     "reason": "60 hundredths is less than 160 hundredths: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1"
-     }
-    },
-    {
-     "id": "s13",
-     "rule": "ord.place",
-     "inputs": [
-      "step:s9",
-      "step:s7",
-      "step:s11"
-     ],
-     "result": 0,
-     "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
-     "after": [
-      "step:s12"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1"
-     }
-    },
-    {
-     "id": "s14",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
-     ],
-     "result": ">",
-     "reason": "165 against 160",
-     "aux": {
-      "key": "insert_all:dec.read#1,p0"
-     }
-    },
-    {
-     "id": "s15",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "place it here",
-     "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1"
-     }
-    },
-    {
-     "id": "s16",
-     "rule": "ord.place",
-     "inputs": [
-      "step:s3#0",
-      "step:s9",
-      "step:s7",
-      "step:s14"
+      "step:s32"
      ],
      "result": 2,
-     "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
-     "after": [
-      "step:s15"
-     ],
+     "reason": "count the places of one number: 2",
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s17",
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s33",
+      "step:s21"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s36",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s10",
+      "step:s34",
       "step:s5#1",
-      "step:s3#0",
       "step:s5#1"
      ],
      "result": "<",
-     "reason": "80 against 165",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s35"
+     ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "insert_all:dec.read#1,p1"
      }
     },
     {
-     "id": "s18",
+     "id": "s37",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s17"
+      "step:s36"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -786,28 +1729,61 @@
      }
     },
     {
-     "id": "s19",
-     "rule": "frac.cmp_like",
+     "id": "s38",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s33",
+      "step:s14"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s18"
+      "step:s37"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s20",
+     "id": "s39",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s38",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s39"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s41",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s19"
+      "step:s40"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -822,28 +1798,95 @@
      }
     },
     {
-     "id": "s21",
-     "rule": "frac.cmp_like",
+     "id": "s42",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s9",
-      "step:s5#1"
+      "step:s33",
+      "step:s12"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s20"
+      "step:s41"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s22",
+     "id": "s43",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32#1",
+      "step:s11#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s43"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s44",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s45"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s47",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s21"
+      "step:s46"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -858,46 +1901,175 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s48",
      "rule": "ord.place",
      "inputs": [
       "step:s10",
       "step:s9",
       "step:s7",
       "step:s3#0",
-      "step:s17",
-      "step:s19",
-      "step:s21"
+      "step:s36",
+      "step:s40",
+      "step:s46"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s22"
+      "step:s47"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s24",
-     "rule": "frac.cmp_like",
+     "id": "s49",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s25",
+     "id": "s50",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50",
+      "step:s21"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#2",
+      "step:s20#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s52"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#1",
+      "step:s20#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s54"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s55",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s56"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s58",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s24"
+      "step:s57"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -912,28 +2084,129 @@
      }
     },
     {
-     "id": "s26",
-     "rule": "frac.cmp_like",
+     "id": "s59",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s50",
+      "step:s14"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s25"
+      "step:s58"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s27",
+     "id": "s60",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#2",
+      "step:s13#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s60"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#1",
+      "step:s13#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s62"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s63",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s64"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s66",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s26"
+      "step:s65"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -948,28 +2221,61 @@
      }
     },
     {
-     "id": "s28",
-     "rule": "frac.cmp_like",
+     "id": "s67",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s10",
-      "step:s5#1"
+      "step:s50",
+      "step:s33"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s27"
+      "step:s66"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s29",
+     "id": "s68",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s67",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s68"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s70",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s28"
+      "step:s69"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -984,7 +2290,7 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s71",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -992,21 +2298,21 @@
       "step:s10",
       "step:s7",
       "step:s3#0",
-      "step:s24",
-      "step:s26",
-      "step:s28"
+      "step:s57",
+      "step:s65",
+      "step:s69"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s29"
+      "step:s70"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s31",
+     "id": "s72",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -1025,17 +2331,17 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s13",
-      "step:s16",
-      "step:s23",
-      "step:s30"
+      "step:s19",
+      "step:s31",
+      "step:s48",
+      "step:s71"
      ]
     }
    ]
   },
   {
    "method": "taught: 6 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s31",
+   "answer": "step:s72",
    "steps": [
     {
      "id": "s1",
@@ -1158,24 +2464,112 @@
     },
     {
      "id": "s11",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s8"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s12",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s11"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s17"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -1190,42 +2584,184 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s19",
      "rule": "ord.place",
      "inputs": [
       "step:s8",
       "step:s7",
-      "step:s11"
+      "step:s17"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s12"
+      "step:s18"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s14",
-     "rule": "frac.cmp_like",
+     "id": "s20",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s15",
+     "id": "s21",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#2",
+      "step:s13#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s23"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#1",
+      "step:s13#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s25"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#0",
+      "step:s13#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s27"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s28",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s30",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s29"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -1240,43 +2776,103 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s31",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s8",
       "step:s7",
-      "step:s14"
+      "step:s29"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s30"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s17",
-     "rule": "frac.cmp_like",
+     "id": "s32",
+     "rule": "pv.split",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s10"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s18",
+     "id": "s33",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s33",
+      "step:s21"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s34",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s35"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s37",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s17"
+      "step:s36"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -1291,28 +2887,61 @@
      }
     },
     {
-     "id": "s19",
-     "rule": "frac.cmp_like",
+     "id": "s38",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s33",
+      "step:s14"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s18"
+      "step:s37"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s20",
+     "id": "s39",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s38",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s39"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s41",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s19"
+      "step:s40"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -1327,28 +2956,95 @@
      }
     },
     {
-     "id": "s21",
-     "rule": "frac.cmp_like",
+     "id": "s42",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s8",
-      "step:s5#1"
+      "step:s33",
+      "step:s12"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s20"
+      "step:s41"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s22",
+     "id": "s43",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32#1",
+      "step:s11#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s43"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s44",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s45"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s47",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s21"
+      "step:s46"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -1363,46 +3059,175 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s48",
      "rule": "ord.place",
      "inputs": [
       "step:s10",
       "step:s8",
       "step:s7",
       "step:s3#0",
-      "step:s17",
-      "step:s19",
-      "step:s21"
+      "step:s36",
+      "step:s40",
+      "step:s46"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s22"
+      "step:s47"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s24",
-     "rule": "frac.cmp_like",
+     "id": "s49",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s25",
+     "id": "s50",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50",
+      "step:s21"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#2",
+      "step:s20#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s52"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#1",
+      "step:s20#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s54"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s55",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s56"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s58",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s24"
+      "step:s57"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -1417,28 +3242,129 @@
      }
     },
     {
-     "id": "s26",
-     "rule": "frac.cmp_like",
+     "id": "s59",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s50",
+      "step:s14"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s25"
+      "step:s58"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s27",
+     "id": "s60",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#2",
+      "step:s13#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s60"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#1",
+      "step:s13#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s62"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s63",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s64"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s66",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s26"
+      "step:s65"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -1453,28 +3379,61 @@
      }
     },
     {
-     "id": "s28",
-     "rule": "frac.cmp_like",
+     "id": "s67",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s10",
-      "step:s5#1"
+      "step:s50",
+      "step:s33"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s27"
+      "step:s66"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s29",
+     "id": "s68",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s67",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s68"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s70",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s28"
+      "step:s69"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -1489,7 +3448,7 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s71",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -1497,21 +3456,21 @@
       "step:s10",
       "step:s7",
       "step:s3#0",
-      "step:s24",
-      "step:s26",
-      "step:s28"
+      "step:s57",
+      "step:s65",
+      "step:s69"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s29"
+      "step:s70"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s31",
+     "id": "s72",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -1530,17 +3489,17 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s13",
-      "step:s16",
-      "step:s23",
-      "step:s30"
+      "step:s19",
+      "step:s31",
+      "step:s48",
+      "step:s71"
      ]
     }
    ]
   },
   {
    "method": "taught: 6 tenths as hundredths by each tenth is ten hundredths, 8 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s30",
+   "answer": "step:s71",
    "steps": [
     {
      "id": "s1",
@@ -1651,24 +3610,112 @@
     },
     {
      "id": "s10",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s8"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s11",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s14",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s15"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s16"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -1683,42 +3730,184 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s18",
      "rule": "ord.place",
      "inputs": [
       "step:s8",
       "step:s7",
-      "step:s10"
+      "step:s16"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s11"
+      "step:s17"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s13",
-     "rule": "frac.cmp_like",
+     "id": "s19",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s14",
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s22"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#1",
+      "step:s12#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s24"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#0",
+      "step:s12#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s26"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s27",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s29",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s13"
+      "step:s28"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -1733,43 +3922,103 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s30",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s8",
       "step:s7",
-      "step:s13"
+      "step:s28"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s14"
+      "step:s29"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s16",
-     "rule": "frac.cmp_like",
+     "id": "s31",
+     "rule": "pv.split",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s9"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s17",
+     "id": "s32",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32",
+      "step:s20"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s33",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s34"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s36",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s16"
+      "step:s35"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -1784,28 +4033,61 @@
      }
     },
     {
-     "id": "s18",
-     "rule": "frac.cmp_like",
+     "id": "s37",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s32",
+      "step:s13"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s17"
+      "step:s36"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s19",
+     "id": "s38",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s37",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s38"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s40",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s18"
+      "step:s39"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -1820,28 +4102,95 @@
      }
     },
     {
-     "id": "s20",
-     "rule": "frac.cmp_like",
+     "id": "s41",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s8",
-      "step:s5#1"
+      "step:s32",
+      "step:s11"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s19"
+      "step:s40"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s21",
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31#1",
+      "step:s10#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s42"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s43",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s44"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s46",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s20"
+      "step:s45"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -1856,46 +4205,175 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s47",
      "rule": "ord.place",
      "inputs": [
       "step:s9",
       "step:s8",
       "step:s7",
       "step:s3#0",
-      "step:s16",
-      "step:s18",
-      "step:s20"
+      "step:s35",
+      "step:s39",
+      "step:s45"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s21"
+      "step:s46"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s23",
-     "rule": "frac.cmp_like",
+     "id": "s48",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s24",
+     "id": "s49",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#2",
+      "step:s19#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s51"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#1",
+      "step:s19#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s53"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s54",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s55"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s57",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s23"
+      "step:s56"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -1910,28 +4388,129 @@
      }
     },
     {
-     "id": "s25",
-     "rule": "frac.cmp_like",
+     "id": "s58",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s49",
+      "step:s13"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s24"
+      "step:s57"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s26",
+     "id": "s59",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s59"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#1",
+      "step:s12#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s61"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s62",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s63"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s65",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s25"
+      "step:s64"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -1946,28 +4525,61 @@
      }
     },
     {
-     "id": "s27",
-     "rule": "frac.cmp_like",
+     "id": "s66",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s9",
-      "step:s5#1"
+      "step:s49",
+      "step:s32"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s26"
+      "step:s65"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s28",
+     "id": "s67",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s66"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s66",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s67"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s69",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s27"
+      "step:s68"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -1982,7 +4594,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s70",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -1990,21 +4602,21 @@
       "step:s9",
       "step:s7",
       "step:s3#0",
-      "step:s23",
-      "step:s25",
-      "step:s27"
+      "step:s56",
+      "step:s64",
+      "step:s68"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s28"
+      "step:s69"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s30",
+     "id": "s71",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -2023,17 +4635,17 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s12",
-      "step:s15",
-      "step:s22",
-      "step:s29"
+      "step:s18",
+      "step:s30",
+      "step:s47",
+      "step:s70"
      ]
     }
    ]
   },
   {
    "method": "taught: 16 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s31",
+   "answer": "step:s72",
    "steps": [
     {
      "id": "s1",
@@ -2156,24 +4768,112 @@
     },
     {
      "id": "s11",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s8"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s12",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s11"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s17"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -2188,42 +4888,184 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s19",
      "rule": "ord.place",
      "inputs": [
       "step:s8",
       "step:s6",
-      "step:s11"
+      "step:s17"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s12"
+      "step:s18"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s14",
-     "rule": "frac.cmp_like",
+     "id": "s20",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s15",
+     "id": "s21",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#2",
+      "step:s13#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s23"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#1",
+      "step:s13#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s25"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#0",
+      "step:s13#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s27"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s28",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s30",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s29"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -2238,43 +5080,103 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s31",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s8",
       "step:s6",
-      "step:s14"
+      "step:s29"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s15"
+      "step:s30"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s17",
-     "rule": "frac.cmp_like",
+     "id": "s32",
+     "rule": "pv.split",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s10"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s18",
+     "id": "s33",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s33",
+      "step:s21"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s34",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s35"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s37",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s17"
+      "step:s36"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -2289,28 +5191,61 @@
      }
     },
     {
-     "id": "s19",
-     "rule": "frac.cmp_like",
+     "id": "s38",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s33",
+      "step:s14"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s18"
+      "step:s37"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s20",
+     "id": "s39",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s38",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s39"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s41",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s19"
+      "step:s40"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -2325,28 +5260,95 @@
      }
     },
     {
-     "id": "s21",
-     "rule": "frac.cmp_like",
+     "id": "s42",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s10",
-      "step:s5#1",
-      "step:s8",
-      "step:s5#1"
+      "step:s33",
+      "step:s12"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s20"
+      "step:s41"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s22",
+     "id": "s43",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32#1",
+      "step:s11#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s43"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s44",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s45"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s47",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s21"
+      "step:s46"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -2361,46 +5363,175 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s48",
      "rule": "ord.place",
      "inputs": [
       "step:s10",
       "step:s8",
       "step:s6",
       "step:s3#0",
-      "step:s17",
-      "step:s19",
-      "step:s21"
+      "step:s36",
+      "step:s40",
+      "step:s46"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s22"
+      "step:s47"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s24",
-     "rule": "frac.cmp_like",
+     "id": "s49",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s25",
+     "id": "s50",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50",
+      "step:s21"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#2",
+      "step:s20#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s52"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#1",
+      "step:s20#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s54"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s55",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s56"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s58",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s24"
+      "step:s57"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -2415,28 +5546,129 @@
      }
     },
     {
-     "id": "s26",
-     "rule": "frac.cmp_like",
+     "id": "s59",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s50",
+      "step:s14"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s25"
+      "step:s58"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s27",
+     "id": "s60",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#2",
+      "step:s13#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s60"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49#1",
+      "step:s13#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s62"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s63",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s64"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s66",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s26"
+      "step:s65"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -2451,28 +5683,61 @@
      }
     },
     {
-     "id": "s28",
-     "rule": "frac.cmp_like",
+     "id": "s67",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s10",
-      "step:s5#1"
+      "step:s50",
+      "step:s33"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s27"
+      "step:s66"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s29",
+     "id": "s68",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s67",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s68"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s70",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s28"
+      "step:s69"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -2487,7 +5752,7 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s71",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -2495,21 +5760,21 @@
       "step:s10",
       "step:s6",
       "step:s3#0",
-      "step:s24",
-      "step:s26",
-      "step:s28"
+      "step:s57",
+      "step:s65",
+      "step:s69"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s29"
+      "step:s70"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s31",
+     "id": "s72",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -2528,17 +5793,17 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s13",
-      "step:s16",
-      "step:s23",
-      "step:s30"
+      "step:s19",
+      "step:s31",
+      "step:s48",
+      "step:s71"
      ]
     }
    ]
   },
   {
    "method": "taught: 16 tenths as hundredths by each tenth is ten hundredths, 8 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s30",
+   "answer": "step:s71",
    "steps": [
     {
      "id": "s1",
@@ -2649,24 +5914,112 @@
     },
     {
      "id": "s10",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s8"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s11",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s14",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s15"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s16"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -2681,42 +6034,184 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s18",
      "rule": "ord.place",
      "inputs": [
       "step:s8",
       "step:s6",
-      "step:s10"
+      "step:s16"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s11"
+      "step:s17"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s13",
-     "rule": "frac.cmp_like",
+     "id": "s19",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s14",
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s22"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#1",
+      "step:s12#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s24"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#0",
+      "step:s12#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s26"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s27",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s29",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s13"
+      "step:s28"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -2731,43 +6226,103 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s30",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s8",
       "step:s6",
-      "step:s13"
+      "step:s28"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s14"
+      "step:s29"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s16",
-     "rule": "frac.cmp_like",
+     "id": "s31",
+     "rule": "pv.split",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s9"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s17",
+     "id": "s32",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32",
+      "step:s20"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s33",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s34"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s36",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s16"
+      "step:s35"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -2782,28 +6337,61 @@
      }
     },
     {
-     "id": "s18",
-     "rule": "frac.cmp_like",
+     "id": "s37",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s32",
+      "step:s13"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s17"
+      "step:s36"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s19",
+     "id": "s38",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s37",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s38"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s40",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s18"
+      "step:s39"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -2818,28 +6406,95 @@
      }
     },
     {
-     "id": "s20",
-     "rule": "frac.cmp_like",
+     "id": "s41",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s8",
-      "step:s5#1"
+      "step:s32",
+      "step:s11"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s19"
+      "step:s40"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s21",
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31#1",
+      "step:s10#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s42"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s43",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s44"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s46",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s20"
+      "step:s45"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -2854,46 +6509,175 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s47",
      "rule": "ord.place",
      "inputs": [
       "step:s9",
       "step:s8",
       "step:s6",
       "step:s3#0",
-      "step:s16",
-      "step:s18",
-      "step:s20"
+      "step:s35",
+      "step:s39",
+      "step:s45"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s21"
+      "step:s46"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s23",
-     "rule": "frac.cmp_like",
+     "id": "s48",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s24",
+     "id": "s49",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#2",
+      "step:s19#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s51"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#1",
+      "step:s19#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s53"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s54",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s55"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s57",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s23"
+      "step:s56"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -2908,28 +6692,129 @@
      }
     },
     {
-     "id": "s25",
-     "rule": "frac.cmp_like",
+     "id": "s58",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s49",
+      "step:s13"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s24"
+      "step:s57"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s26",
+     "id": "s59",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s59"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#1",
+      "step:s12#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s61"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s62",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s63"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s65",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s25"
+      "step:s64"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -2944,28 +6829,61 @@
      }
     },
     {
-     "id": "s27",
-     "rule": "frac.cmp_like",
+     "id": "s66",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s9",
-      "step:s5#1"
+      "step:s49",
+      "step:s32"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s26"
+      "step:s65"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s28",
+     "id": "s67",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s66"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s66",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s67"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s69",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s27"
+      "step:s68"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -2980,7 +6898,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s70",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -2988,21 +6906,21 @@
       "step:s9",
       "step:s6",
       "step:s3#0",
-      "step:s23",
-      "step:s25",
-      "step:s27"
+      "step:s56",
+      "step:s64",
+      "step:s68"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s28"
+      "step:s69"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s30",
+     "id": "s71",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -3021,17 +6939,17 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s12",
-      "step:s15",
-      "step:s22",
-      "step:s29"
+      "step:s18",
+      "step:s30",
+      "step:s47",
+      "step:s70"
      ]
     }
    ]
   },
   {
    "method": "taught: 16 tenths as hundredths by each tenth is ten hundredths, 6 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s30",
+   "answer": "step:s71",
    "steps": [
     {
      "id": "s1",
@@ -3142,24 +7060,112 @@
     },
     {
      "id": "s10",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s7",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s7"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s11",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s14",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s15"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s16"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -3174,42 +7180,184 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s18",
      "rule": "ord.place",
      "inputs": [
       "step:s7",
       "step:s6",
-      "step:s10"
+      "step:s16"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s11"
+      "step:s17"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s13",
-     "rule": "frac.cmp_like",
+     "id": "s19",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s14",
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s22"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#1",
+      "step:s12#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s24"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#0",
+      "step:s12#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s26"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s27",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s29",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s13"
+      "step:s28"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -3224,43 +7372,103 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s30",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s7",
       "step:s6",
-      "step:s13"
+      "step:s28"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s14"
+      "step:s29"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s16",
-     "rule": "frac.cmp_like",
+     "id": "s31",
+     "rule": "pv.split",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s9"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s17",
+     "id": "s32",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32",
+      "step:s20"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s33",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s34"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s36",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s16"
+      "step:s35"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -3275,28 +7483,61 @@
      }
     },
     {
-     "id": "s18",
-     "rule": "frac.cmp_like",
+     "id": "s37",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s32",
+      "step:s13"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s17"
+      "step:s36"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s19",
+     "id": "s38",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s37",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s38"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s40",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s18"
+      "step:s39"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -3311,28 +7552,95 @@
      }
     },
     {
-     "id": "s20",
-     "rule": "frac.cmp_like",
+     "id": "s41",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s9",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s32",
+      "step:s11"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s19"
+      "step:s40"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s21",
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31#1",
+      "step:s10#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s42"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s43",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s44"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s46",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s20"
+      "step:s45"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -3347,46 +7655,175 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s47",
      "rule": "ord.place",
      "inputs": [
       "step:s9",
       "step:s7",
       "step:s6",
       "step:s3#0",
-      "step:s16",
-      "step:s18",
-      "step:s20"
+      "step:s35",
+      "step:s39",
+      "step:s45"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s21"
+      "step:s46"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s23",
-     "rule": "frac.cmp_like",
+     "id": "s48",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s24",
+     "id": "s49",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s49",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#2",
+      "step:s19#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s51"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#1",
+      "step:s19#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s53"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s54",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s55"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s57",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s23"
+      "step:s56"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -3401,28 +7838,129 @@
      }
     },
     {
-     "id": "s25",
-     "rule": "frac.cmp_like",
+     "id": "s58",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s49",
+      "step:s13"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s24"
+      "step:s57"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s26",
+     "id": "s59",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s59"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48#1",
+      "step:s12#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s61"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s62",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s63"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s65",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s25"
+      "step:s64"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -3437,28 +7975,61 @@
      }
     },
     {
-     "id": "s27",
-     "rule": "frac.cmp_like",
+     "id": "s66",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s9",
-      "step:s5#1"
+      "step:s49",
+      "step:s32"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s26"
+      "step:s65"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s28",
+     "id": "s67",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s66"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s66",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s67"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s69",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s27"
+      "step:s68"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -3473,7 +8044,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s70",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -3481,21 +8052,21 @@
       "step:s9",
       "step:s6",
       "step:s3#0",
-      "step:s23",
-      "step:s25",
-      "step:s27"
+      "step:s56",
+      "step:s64",
+      "step:s68"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s28"
+      "step:s69"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s30",
+     "id": "s71",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -3514,17 +8085,17 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s12",
-      "step:s15",
-      "step:s22",
-      "step:s29"
+      "step:s18",
+      "step:s30",
+      "step:s47",
+      "step:s70"
      ]
     }
    ]
   },
   {
    "method": "taught: 16 tenths as hundredths by each tenth is ten hundredths, 6 tenths as hundredths by each tenth is ten hundredths, 8 tenths as hundredths by each tenth is ten hundredths",
-   "answer": "step:s29",
+   "answer": "step:s70",
    "steps": [
     {
      "id": "s1",
@@ -3623,24 +8194,112 @@
     },
     {
      "id": "s9",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s7",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s7"
      ],
-     "result": "<",
-     "reason": "60 against 160",
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s10",
-     "rule": "ins.decide_here",
+     "rule": "pv.count_places",
      "inputs": [
       "step:s9"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s14"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s15"
      ],
      "result": "go lower",
      "reason": "60 hundredths is less than 160 hundredths: look lower",
@@ -3655,42 +8314,184 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s17",
      "rule": "ord.place",
      "inputs": [
       "step:s7",
       "step:s6",
-      "step:s9"
+      "step:s15"
      ],
      "result": 0,
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s10"
+      "step:s16"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s12",
-     "rule": "frac.cmp_like",
+     "id": "s18",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s3#0"
      ],
-     "result": ">",
-     "reason": "165 against 160",
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s13",
+     "id": "s19",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19",
+      "step:s12"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18#2",
+      "step:s11#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s21"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18#1",
+      "step:s11#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 6 and 6",
+     "after": [
+      "step:s23"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18#0",
+      "step:s11#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 5 and 0",
+     "after": [
+      "step:s25"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s26",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s28",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s12"
+      "step:s27"
      ],
      "result": "place it here",
      "reason": "165 hundredths is greater than 160 hundredths: it goes just after it",
@@ -3705,43 +8506,103 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s29",
      "rule": "ord.place",
      "inputs": [
       "step:s3#0",
       "step:s7",
       "step:s6",
-      "step:s12"
+      "step:s27"
      ],
      "result": 2,
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s13"
+      "step:s28"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s15",
-     "rule": "frac.cmp_like",
+     "id": "s30",
+     "rule": "pv.split",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s8"
      ],
-     "result": "<",
-     "reason": "80 against 165",
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s16",
+     "id": "s31",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31",
+      "step:s19"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s32",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s33"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s35",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s15"
+      "step:s34"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 165 hundredths: look lower",
@@ -3756,28 +8617,61 @@
      }
     },
     {
-     "id": "s17",
-     "rule": "frac.cmp_like",
+     "id": "s36",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s31",
+      "step:s12"
      ],
      "result": "<",
-     "reason": "80 against 160",
+     "reason": "2 places and 3 places",
      "after": [
-      "step:s16"
+      "step:s35"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s18",
+     "id": "s37",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s36",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 80 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s37"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s39",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s17"
+      "step:s38"
      ],
      "result": "go lower",
      "reason": "80 hundredths is less than 160 hundredths: look lower",
@@ -3792,28 +8686,95 @@
      }
     },
     {
-     "id": "s19",
-     "rule": "frac.cmp_like",
+     "id": "s40",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s8",
-      "step:s5#1",
-      "step:s7",
-      "step:s5#1"
+      "step:s31",
+      "step:s10"
      ],
-     "result": ">",
-     "reason": "80 against 60",
+     "result": "=",
+     "reason": "2 places and 2 places",
      "after": [
-      "step:s18"
+      "step:s39"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s20",
+     "id": "s41",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s30#1",
+      "step:s9#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 6",
+     "after": [
+      "step:s41"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s42",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 80 > 60, so the fractions compare the same way",
+     "after": [
+      "step:s43"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s45",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s19"
+      "step:s44"
      ],
      "result": "place it here",
      "reason": "80 hundredths is greater than 60 hundredths: it goes just after it",
@@ -3828,46 +8789,175 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s46",
      "rule": "ord.place",
      "inputs": [
       "step:s8",
       "step:s7",
       "step:s6",
       "step:s3#0",
-      "step:s15",
-      "step:s17",
-      "step:s19"
+      "step:s34",
+      "step:s38",
+      "step:s44"
      ],
      "result": 1,
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
-      "step:s20"
+      "step:s45"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s22",
-     "rule": "frac.cmp_like",
+     "id": "s47",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s3#0",
-      "step:s5#1"
+      "step:s5#0"
      ],
-     "result": "<",
-     "reason": "158 against 165",
+     "result": [
+      8,
+      5,
+      1
+     ],
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:p0"
      }
     },
     {
-     "id": "s23",
+     "id": "s48",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s48",
+      "step:s19"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s47#2",
+      "step:s18#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s50"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s47#1",
+      "step:s18#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s52"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s53",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 165, so the fractions compare the same way",
+     "after": [
+      "step:s54"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s56",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s22"
+      "step:s55"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 165 hundredths: look lower",
@@ -3882,28 +8972,129 @@
      }
     },
     {
-     "id": "s24",
-     "rule": "frac.cmp_like",
+     "id": "s57",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s6",
-      "step:s5#1"
+      "step:s48",
+      "step:s12"
      ],
-     "result": "<",
-     "reason": "158 against 160",
+     "result": "=",
+     "reason": "3 places and 3 places",
      "after": [
-      "step:s23"
+      "step:s56"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s25",
+     "id": "s58",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s47#2",
+      "step:s11#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s58"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s47#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 6",
+     "after": [
+      "step:s60"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s61",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 158 < 160, so the fractions compare the same way",
+     "after": [
+      "step:s62"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s64",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s24"
+      "step:s63"
      ],
      "result": "go lower",
      "reason": "158 hundredths is less than 160 hundredths: look lower",
@@ -3918,28 +9109,61 @@
      }
     },
     {
-     "id": "s26",
-     "rule": "frac.cmp_like",
+     "id": "s65",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1",
-      "step:s8",
-      "step:s5#1"
+      "step:s48",
+      "step:s31"
      ],
      "result": ">",
-     "reason": "158 against 80",
+     "reason": "3 places and 2 places",
      "after": [
-      "step:s25"
+      "step:s64"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p0"
+      "key": "compare_big:count_places"
      }
     },
     {
-     "id": "s27",
+     "id": "s66",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s65",
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 158 > 80, so the fractions compare the same way",
+     "after": [
+      "step:s66"
+     ],
+     "aux": {
+      "key": "insert_all:dec.read#1,p1"
+     }
+    },
+    {
+     "id": "s68",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s26"
+      "step:s67"
      ],
      "result": "place it here",
      "reason": "158 hundredths is greater than 80 hundredths: it goes just after it",
@@ -3954,7 +9178,7 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s69",
      "rule": "ord.place",
      "inputs": [
       "step:s5#0",
@@ -3962,21 +9186,21 @@
       "step:s8",
       "step:s6",
       "step:s3#0",
-      "step:s22",
-      "step:s24",
-      "step:s26"
+      "step:s55",
+      "step:s63",
+      "step:s67"
      ],
      "result": 2,
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
-      "step:s27"
+      "step:s68"
      ],
      "aux": {
       "key": "insert_all:p0,p1"
      }
     },
     {
-     "id": "s29",
+     "id": "s70",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -3995,10 +9219,10 @@
      "reason": "least to greatest",
      "aux": {},
      "after": [
-      "step:s11",
-      "step:s14",
-      "step:s21",
-      "step:s28"
+      "step:s17",
+      "step:s29",
+      "step:s46",
+      "step:s69"
      ]
     }
    ]

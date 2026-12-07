@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s18",
+   "answer": "step:s27",
    "steps": [
     {
      "id": "s1",
@@ -229,31 +229,165 @@
       "step:s15"
      ],
      "result": 48,
-     "reason": "no two of them share a place: write each digit in its place, 48",
+     "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
      "aux": {
       "key": "add_many:p0"
      }
     },
     {
      "id": "s17",
-     "rule": "frac.cmp_like",
+     "rule": "pv.split",
      "inputs": [
-      "step:s12",
-      "step:s11",
-      "step:s16",
-      "step:s11"
+      "step:s12"
      ],
-     "result": "<",
-     "reason": "both in ninety-sixths: compare how many, 40 and 48",
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write one number, 40, in the place-value chart, one digit per place",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "compare_big:p0"
      }
     },
     {
      "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "aux": {
+      "key": "compare_big:p0"
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "aux": {
+      "key": "compare_big:p1"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": {
+      "key": "compare_big:count_places"
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17#1",
+      "step:s19#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 4 and 4",
+     "after": [
+      "step:s22"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "aux": {
+      "key": "compare_big:cmp.digits"
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17#0",
+      "step:s19#0"
+     ],
+     "result": "<",
+     "reason": "compare the ones: 0 and 8",
+     "after": [
+      "step:s24"
+     ],
+     "aux": {
+      "key": "compare_big:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "step:s11",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 40 < 48, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:common_scale,compare_big"
+     }
+    },
+    {
+     "id": "s27",
      "rule": "test.relation",
      "inputs": [
-      "step:s17",
+      "step:s26",
       "given:op"
      ],
      "result": true,
@@ -354,7 +488,7 @@
       "step:s6"
      ],
      "result": 48,
-     "reason": "no two of them share a place: write each digit in its place, 48",
+     "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
      "aux": {
       "key": "add_many:p0"
      }

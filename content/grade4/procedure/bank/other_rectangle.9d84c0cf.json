@@ -356,7 +356,7 @@
   },
   {
    "method": "taught: 1 by the area: the perimeters by double each side and add",
-   "answer": "step:s34",
+   "answer": "step:s22",
    "steps": [
     {
      "id": "s1",
@@ -442,138 +442,17 @@
     },
     {
      "id": "s8",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
+      "step:s7",
       "step:s6"
      ],
-     "result": [
-      8
-     ],
-     "reason": "write two lengths, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      8,
-      1
-     ],
-     "reason": "write two widths, 18, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s9#0"
-     ],
-     "result": 16,
-     "reason": "add the ones digits: 8 + 8",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s11",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": "carry",
-     "reason": "16 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s12",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 6,
-     "reason": "keep the 6 in the ones",
-     "after": [
-      "step:s11"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s13",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#1",
-      "step:s13"
-     ],
-     "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s12"
-     ],
      "result": 26,
-     "reason": "read the sum off the chart: 26",
-     "after": [
-      "step:s15"
-     ],
+     "reason": "add two widths and two lengths: 18 + 8",
      "aux": {}
     },
     {
-     "id": "s17",
+     "id": "s9",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "step:s2#0",
@@ -589,21 +468,21 @@
      "aux": {}
     },
     {
-     "id": "s18",
+     "id": "s10",
      "rule": "add.fact",
      "inputs": [
-      "step:s17#0",
-      "step:s17#0"
+      "step:s9#0",
+      "step:s9#0"
      ],
      "result": 2,
      "reason": "add the length and the same again: 1 + 1",
      "aux": {}
     },
     {
-     "id": "s19",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s17#1"
+      "step:s9#1"
      ],
      "result": [
       6,
@@ -615,11 +494,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s12",
      "rule": "add.fact",
      "inputs": [
-      "step:s19#0",
-      "step:s19#0"
+      "step:s11#0",
+      "step:s11#0"
      ],
      "result": 12,
      "reason": "add the ones digits: 6 + 6",
@@ -628,10 +507,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s13",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s20"
+      "step:s12"
      ],
      "result": "carry",
      "reason": "12 is 10 or more: carry to the tens",
@@ -646,25 +525,25 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s14",
      "rule": "pv.ones",
      "inputs": [
-      "step:s20"
+      "step:s12"
      ],
      "result": 2,
      "reason": "keep the 2 in the ones",
      "after": [
-      "step:s21"
+      "step:s13"
      ],
      "aux": {
       "key": "column_add_many:p0[]"
      }
     },
     {
-     "id": "s23",
+     "id": "s15",
      "rule": "pv.tens_count",
      "inputs": [
-      "step:s20"
+      "step:s12"
      ],
      "result": 1,
      "reason": "the 1 ten of 12 goes to the tens as 1",
@@ -673,11 +552,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s16",
      "rule": "add.fact",
      "inputs": [
-      "step:s19#1",
-      "step:s19#1"
+      "step:s11#1",
+      "step:s11#1"
      ],
      "result": 6,
      "reason": "add the tens digits: 3 + 3",
@@ -686,11 +565,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s24",
-      "step:s23"
+      "step:s16",
+      "step:s15"
      ],
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1",
@@ -699,10 +578,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s18",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s25"
+      "step:s17"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -717,103 +596,43 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
-      "step:s25",
-      "step:s22"
+      "step:s17",
+      "step:s14"
      ],
      "result": 72,
      "reason": "read the sum off the chart: 72",
      "after": [
-      "step:s26"
-     ],
-     "aux": {}
-    },
-    {
-     "id": "s28",
-     "rule": "pv.split",
-     "inputs": [
       "step:s18"
      ],
-     "result": [
-      2
-     ],
-     "reason": "write two lengths, 2, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s29",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s28#0",
-      "step:s22"
-     ],
-     "result": 4,
-     "reason": "add the ones digits: 2 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s30",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s31",
-     "rule": "copy",
-     "inputs": [
-      "step:s25"
-     ],
-     "result": 7,
-     "reason": "nothing else in the tens: bring the 7 down",
-     "after": [
-      "step:s30"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s32",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s31",
-      "step:s29"
-     ],
-     "result": 74,
-     "reason": "read the sum off the chart: 74",
      "aux": {}
     },
     {
-     "id": "s33",
+     "id": "s20",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s19",
+      "step:s10"
+     ],
+     "result": 74,
+     "reason": "add two widths and two lengths: 72 + 2",
+     "aux": {}
+    },
+    {
+     "id": "s21",
      "rule": "test.equal",
      "inputs": [
-      "step:s32",
-      "step:s16"
+      "step:s20",
+      "step:s8"
      ],
      "result": false,
      "reason": "74 around against 26 around: the perimeter is different",
      "aux": {}
     },
     {
-     "id": "s34",
+     "id": "s22",
      "rule": "ans.state",
      "inputs": [
       "step:s2#0",
@@ -830,7 +649,7 @@
   },
   {
    "method": "taught: 1 by the area: the perimeters by double a length plus a width",
-   "answer": "step:s29",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -896,11 +715,11 @@
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1"
+      "step:s5#1",
+      "step:s5#0"
      ],
      "result": 13,
-     "reason": "add the length and the width: 4 + 9",
+     "reason": "add the width and the length: 9 + 4",
      "aux": {}
     },
     {
@@ -1015,29 +834,26 @@
     },
     {
      "id": "s14",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
+      "step:s13#1",
       "step:s13#0"
      ],
-     "result": [
-      1
-     ],
-     "reason": "write the length, 1, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
+     "result": 37,
+     "reason": "add the width and the length: 36 + 1",
+     "aux": {}
     },
     {
      "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s13#1"
+      "step:s14"
      ],
      "result": [
-      6,
+      7,
       3
      ],
-     "reason": "write the width, 36, in the place-value chart, one digit per place",
+     "reason": "write a length and a width, 37, in the place-value chart, one digit per place",
      "aux": {
       "key": "column_add_many:p0"
      }
@@ -1046,11 +862,11 @@
      "id": "s16",
      "rule": "add.fact",
      "inputs": [
-      "step:s14#0",
+      "step:s15#0",
       "step:s15#0"
      ],
-     "result": 7,
-     "reason": "add the ones digits: 1 + 6",
+     "result": 14,
+     "reason": "add the ones digits: 7 + 7",
      "aux": {
       "key": "column_add_many:p0[]"
      }
@@ -1060,63 +876,6 @@
      "rule": "add.decide_carry",
      "inputs": [
       "step:s16"
-     ],
-     "result": "no carry",
-     "reason": "7 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s18",
-     "rule": "copy",
-     "inputs": [
-      "step:s15#1"
-     ],
-     "result": 3,
-     "reason": "nothing else in the tens: bring the 3 down",
-     "after": [
-      "step:s17"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s19",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s18",
-      "step:s16"
-     ],
-     "result": 37,
-     "reason": "read the sum off the chart: 37",
-     "aux": {}
-    },
-    {
-     "id": "s20",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s16",
-      "step:s16"
-     ],
-     "result": 14,
-     "reason": "add the ones digits: 7 + 7",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s21",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s20"
      ],
      "result": "carry",
      "reason": "14 is 10 or more: carry to the tens",
@@ -1131,25 +890,25 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s18",
      "rule": "pv.ones",
      "inputs": [
-      "step:s20"
+      "step:s16"
      ],
      "result": 4,
      "reason": "keep the 4 in the ones",
      "after": [
-      "step:s21"
+      "step:s17"
      ],
      "aux": {
       "key": "column_add_many:p0[]"
      }
     },
     {
-     "id": "s23",
+     "id": "s19",
      "rule": "pv.tens_count",
      "inputs": [
-      "step:s20"
+      "step:s16"
      ],
      "result": 1,
      "reason": "the 1 ten of 14 goes to the tens as 1",
@@ -1158,11 +917,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s20",
      "rule": "add.fact",
      "inputs": [
-      "step:s18",
-      "step:s18"
+      "step:s15#1",
+      "step:s15#1"
      ],
      "result": 6,
      "reason": "add the tens digits: 3 + 3",
@@ -1171,11 +930,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s21",
      "rule": "add.fact",
      "inputs": [
-      "step:s24",
-      "step:s23"
+      "step:s20",
+      "step:s19"
      ],
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1",
@@ -1184,10 +943,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s22",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s25"
+      "step:s21"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -1202,24 +961,24 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s25",
-      "step:s22"
+      "step:s21",
+      "step:s18"
      ],
      "result": 74,
      "reason": "read the sum off the chart: 74",
      "after": [
-      "step:s26"
+      "step:s22"
      ],
      "aux": {}
     },
     {
-     "id": "s28",
+     "id": "s24",
      "rule": "test.equal",
      "inputs": [
-      "step:s27",
+      "step:s23",
       "step:s12"
      ],
      "result": false,
@@ -1227,7 +986,7 @@
      "aux": {}
     },
     {
-     "id": "s29",
+     "id": "s25",
      "rule": "ans.state",
      "inputs": [
       "step:s2#0",
@@ -1421,7 +1180,7 @@
   },
   {
    "method": "taught: 6 by 6, a times fact: the perimeters by double each side and add",
-   "answer": "step:s22",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -1507,138 +1266,17 @@
     },
     {
      "id": "s8",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
+      "step:s7",
       "step:s6"
      ],
-     "result": [
-      8
-     ],
-     "reason": "write two lengths, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      8,
-      1
-     ],
-     "reason": "write two widths, 18, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s9#0"
-     ],
-     "result": 16,
-     "reason": "add the ones digits: 8 + 8",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s11",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": "carry",
-     "reason": "16 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s12",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 6,
-     "reason": "keep the 6 in the ones",
-     "after": [
-      "step:s11"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s13",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#1",
-      "step:s13"
-     ],
-     "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s12"
-     ],
      "result": 26,
-     "reason": "read the sum off the chart: 26",
-     "after": [
-      "step:s15"
-     ],
+     "reason": "add two widths and two lengths: 18 + 8",
      "aux": {}
     },
     {
-     "id": "s17",
+     "id": "s9",
      "rule": "geo.is_square",
      "inputs": [
       "step:s2#0",
@@ -1649,20 +1287,20 @@
      "aux": {}
     },
     {
-     "id": "s18",
+     "id": "s10",
      "rule": "geo.side_count",
      "inputs": [
-      "step:s17"
+      "step:s9"
      ],
      "result": 4,
      "reason": "a square has 4 equal sides",
      "aux": {}
     },
     {
-     "id": "s19",
+     "id": "s11",
      "rule": "qty.groups_total",
      "inputs": [
-      "step:s18",
+      "step:s10",
       "step:s2#0"
      ],
      "result": [
@@ -1674,29 +1312,29 @@
      "aux": {}
     },
     {
-     "id": "s20",
+     "id": "s12",
      "rule": "mul.fact",
      "inputs": [
-      "step:s19#1",
-      "step:s19#2"
+      "step:s11#1",
+      "step:s11#2"
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
      "aux": {}
     },
     {
-     "id": "s21",
+     "id": "s13",
      "rule": "test.equal",
      "inputs": [
-      "step:s20",
-      "step:s16"
+      "step:s12",
+      "step:s8"
      ],
      "result": false,
      "reason": "24 around against 26 around: the perimeter is different",
      "aux": {}
     },
     {
-     "id": "s22",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
       "step:s2#0",
@@ -1779,11 +1417,11 @@
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1"
+      "step:s5#1",
+      "step:s5#0"
      ],
      "result": 13,
-     "reason": "add the length and the width: 4 + 9",
+     "reason": "add the width and the length: 9 + 4",
      "aux": {}
     },
     {
@@ -2490,7 +2128,7 @@
   },
   {
    "method": "taught: 2 by 18, dividing by a chosen side: the perimeters by double each side and add",
-   "answer": "step:s50",
+   "answer": "step:s35",
    "steps": [
     {
      "id": "s1",
@@ -2762,138 +2400,17 @@
     },
     {
      "id": "s21",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
+      "step:s20",
       "step:s19"
      ],
-     "result": [
-      8
-     ],
-     "reason": "write two lengths, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s22",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": [
-      8,
-      1
-     ],
-     "reason": "write two widths, 18, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s23",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s21#0",
-      "step:s22#0"
-     ],
-     "result": 16,
-     "reason": "add the ones digits: 8 + 8",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s24",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": "carry",
-     "reason": "16 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s25",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": 6,
-     "reason": "keep the 6 in the ones",
-     "after": [
-      "step:s24"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s26",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 16 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s27",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s22#1",
-      "step:s26"
-     ],
-     "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s28",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s27"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s29",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s27",
-      "step:s25"
-     ],
      "result": 26,
-     "reason": "read the sum off the chart: 26",
-     "after": [
-      "step:s28"
-     ],
+     "reason": "add two widths and two lengths: 18 + 8",
      "aux": {}
     },
     {
-     "id": "s30",
+     "id": "s22",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "step:s2",
@@ -2909,21 +2426,21 @@
      "aux": {}
     },
     {
-     "id": "s31",
+     "id": "s23",
      "rule": "add.fact",
      "inputs": [
-      "step:s30#0",
-      "step:s30#0"
+      "step:s22#0",
+      "step:s22#0"
      ],
      "result": 4,
      "reason": "add the length and the same again: 2 + 2",
      "aux": {}
     },
     {
-     "id": "s32",
+     "id": "s24",
      "rule": "pv.split",
      "inputs": [
-      "step:s30#1"
+      "step:s22#1"
      ],
      "result": [
       8,
@@ -2935,11 +2452,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s25",
      "rule": "add.fact",
      "inputs": [
-      "step:s32#0",
-      "step:s32#0"
+      "step:s24#0",
+      "step:s24#0"
      ],
      "result": 16,
      "reason": "add the ones digits: 8 + 8",
@@ -2948,10 +2465,10 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s26",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s33"
+      "step:s25"
      ],
      "result": "carry",
      "reason": "16 is 10 or more: carry to the tens",
@@ -2966,25 +2483,25 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s27",
      "rule": "pv.ones",
      "inputs": [
-      "step:s33"
+      "step:s25"
      ],
      "result": 6,
      "reason": "keep the 6 in the ones",
      "after": [
-      "step:s34"
+      "step:s26"
      ],
      "aux": {
       "key": "column_add_many:p0[]"
      }
     },
     {
-     "id": "s36",
+     "id": "s28",
      "rule": "pv.tens_count",
      "inputs": [
-      "step:s33"
+      "step:s25"
      ],
      "result": 1,
      "reason": "the 1 ten of 16 goes to the tens as 1",
@@ -2993,11 +2510,11 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s29",
      "rule": "add.fact",
      "inputs": [
-      "step:s32#1",
-      "step:s32#1"
+      "step:s24#1",
+      "step:s24#1"
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
@@ -3006,11 +2523,11 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s30",
      "rule": "add.fact",
      "inputs": [
-      "step:s37",
-      "step:s36"
+      "step:s29",
+      "step:s28"
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
@@ -3019,10 +2536,10 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s31",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s38"
+      "step:s30"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the tens",
@@ -3037,149 +2554,43 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s32",
      "rule": "pv.compose",
      "inputs": [
-      "step:s38",
-      "step:s35"
+      "step:s30",
+      "step:s27"
      ],
      "result": 36,
      "reason": "read the sum off the chart: 36",
      "after": [
-      "step:s39"
-     ],
-     "aux": {}
-    },
-    {
-     "id": "s41",
-     "rule": "pv.split",
-     "inputs": [
       "step:s31"
      ],
-     "result": [
-      4
-     ],
-     "reason": "write two lengths, 4, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
-    },
-    {
-     "id": "s42",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s41#0",
-      "step:s35"
-     ],
-     "result": 10,
-     "reason": "add the ones digits: 4 + 6",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s43",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s42"
-     ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s44",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s42"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the ones",
-     "after": [
-      "step:s43"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s45",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s42"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s46",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s38",
-      "step:s45"
-     ],
-     "result": 4,
-     "reason": "and the 1 carried into the tens: 3 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s47",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s48",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s46",
-      "step:s44"
-     ],
-     "result": 40,
-     "reason": "read the sum off the chart: 40",
-     "after": [
-      "step:s47"
-     ],
      "aux": {}
     },
     {
-     "id": "s49",
+     "id": "s33",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s32",
+      "step:s23"
+     ],
+     "result": 40,
+     "reason": "add two widths and two lengths: 36 + 4",
+     "aux": {}
+    },
+    {
+     "id": "s34",
      "rule": "test.equal",
      "inputs": [
-      "step:s48",
-      "step:s29"
+      "step:s33",
+      "step:s21"
      ],
      "result": false,
      "reason": "40 around against 26 around: the perimeter is different",
      "aux": {}
     },
     {
-     "id": "s50",
+     "id": "s35",
      "rule": "ans.state",
      "inputs": [
       "step:s2",
@@ -3196,7 +2607,7 @@
   },
   {
    "method": "taught: 2 by 18, dividing by a chosen side: the perimeters by double a length plus a width",
-   "answer": "step:s41",
+   "answer": "step:s34",
    "steps": [
     {
      "id": "s1",
@@ -3448,11 +2859,11 @@
      "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s18#1",
+      "step:s18#0"
      ],
      "result": 13,
-     "reason": "add the length and the width: 4 + 9",
+     "reason": "add the width and the length: 9 + 4",
      "aux": {}
     },
     {
@@ -3567,142 +2978,36 @@
     },
     {
      "id": "s27",
-     "rule": "pv.split",
+     "rule": "add.digit_on",
      "inputs": [
+      "step:s26#1",
       "step:s26#0"
      ],
-     "result": [
-      2
-     ],
-     "reason": "write the length, 2, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0"
-     }
+     "result": 20,
+     "reason": "add the width and the length: 18 + 2",
+     "aux": {}
     },
     {
      "id": "s28",
      "rule": "pv.split",
      "inputs": [
-      "step:s26#1"
+      "step:s27"
      ],
      "result": [
-      8,
-      1
+      0,
+      2
      ],
-     "reason": "write the width, 18, in the place-value chart, one digit per place",
+     "reason": "write a length and a width, 20, in the place-value chart, one digit per place",
      "aux": {
       "key": "column_add_many:p0"
      }
     },
     {
      "id": "s29",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s27#0",
-      "step:s28#0"
-     ],
-     "result": 10,
-     "reason": "add the ones digits: 2 + 8",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s30",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s31",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the ones",
-     "after": [
-      "step:s30"
-     ],
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s32",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s33",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s28#1",
-      "step:s32"
-     ],
-     "result": 2,
-     "reason": "and the 1 carried into the tens: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens"
-     }
-    },
-    {
-     "id": "s34",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s33"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]"
-     }
-    },
-    {
-     "id": "s35",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s33",
-      "step:s31"
-     ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20",
-     "after": [
-      "step:s34"
-     ],
-     "aux": {}
-    },
-    {
-     "id": "s36",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s31",
-      "step:s31"
+      "step:s28#0",
+      "step:s28#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -3711,11 +3016,11 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s30",
      "rule": "add.fact",
      "inputs": [
-      "step:s33",
-      "step:s33"
+      "step:s28#1",
+      "step:s28#1"
      ],
      "result": 4,
      "reason": "add the tens digits: 2 + 2",
@@ -3724,10 +3029,10 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s31",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s37"
+      "step:s30"
      ],
      "result": "no carry",
      "reason": "4 is less than 10: it stays in the tens",
@@ -3742,24 +3047,24 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s32",
      "rule": "pv.compose",
      "inputs": [
-      "step:s37",
-      "step:s36"
+      "step:s30",
+      "step:s29"
      ],
      "result": 40,
      "reason": "read the sum off the chart: 40",
      "after": [
-      "step:s38"
+      "step:s31"
      ],
      "aux": {}
     },
     {
-     "id": "s40",
+     "id": "s33",
      "rule": "test.equal",
      "inputs": [
-      "step:s39",
+      "step:s32",
       "step:s25"
      ],
      "result": false,
@@ -3767,7 +3072,7 @@
      "aux": {}
     },
     {
-     "id": "s41",
+     "id": "s34",
      "rule": "ans.state",
      "inputs": [
       "step:s2",

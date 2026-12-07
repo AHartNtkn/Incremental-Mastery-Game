@@ -23,7 +23,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -101,22 +101,109 @@
     },
     {
      "id": "s6",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s2",
-      "step:s5"
+      "step:s2"
      ],
-     "result": 3,
-     "reason": "take what is used from what there is: 15 − 12",
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write what there is, 15, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:fact_or_one,p0"
+      "key": "column_sub:p0"
      }
     },
     {
      "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write what is used, 12, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "column_sub:p1"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 5 − 2",
+     "after": [
+      "step:s8"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s10"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s12",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s6",
+      "step:s9",
       "given:a_d"
      ],
      "result": [
@@ -127,11 +214,11 @@
      "aux": {}
     },
     {
-     "id": "s8",
+     "id": "s13",
      "rule": "ans.state",
      "inputs": [
       "step:s4",
-      "step:s7"
+      "step:s12"
      ],
      "result": [
       3,

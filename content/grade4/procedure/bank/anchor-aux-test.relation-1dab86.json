@@ -1,29 +1,39 @@
 {
  "id": "anchor-aux-test.relation-1dab86",
  "family": "step:aux:test.relation",
- "numbers": "written (the work of dec_compare_test.1f0fbcb0 before step s7)",
+ "numbers": "written (the work of frac_compare_test.0867a477 before step s15)",
  "params": {
   "inputs": [
-   "given:s6",
+   "given:s14",
    "given:op"
   ]
  },
  "givens": {
-  "x": "4.3",
-  "y": "4.28",
+  "a_n": 3,
+  "a_d": 4,
   "op": "<",
-  "s1": [
-   43,
-   10
+  "c_n": 4,
+  "c_d": 5,
+  "s1": "use the product of the denominators",
+  "s2": 20,
+  "s3": 15,
+  "s4": 16,
+  "s5": [
+   5,
+   1
   ],
-  "s2": [
-   428,
-   100
+  "s6": 2,
+  "s7": [
+   6,
+   1
   ],
-  "s3": "scale one fraction",
-  "s4": 10,
-  "s5": 430,
-  "s6": ">"
+  "s8": 2,
+  "s9": "=",
+  "s10": "line up the places",
+  "s11": "=",
+  "s12": "compare the next place",
+  "s13": "<",
+  "s14": "<"
  },
  "traces": [
   {
@@ -34,11 +44,11 @@
      "id": "s1",
      "rule": "test.relation",
      "inputs": [
-      "given:s6",
+      "given:s14",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says <; the decimals say >",
+     "result": true,
+     "reason": "the statement says <; the fractions say <",
      "aux": {}
     }
    ]

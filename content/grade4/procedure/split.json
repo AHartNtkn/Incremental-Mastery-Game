@@ -210,6 +210,11 @@
     "aux:cmp.digits:compare_mixed:p0,p1"
    ]
   },
+  "aux:cmp.digits:frac_compare:common_scale": {
+   "steps": [
+    "aux:cmp.digits:frac_compare:common_scale"
+   ]
+  },
   "aux:cnt.choose": {
    "steps": [
     "aux:cnt.choose"
@@ -233,6 +238,11 @@
   "aux:cnt.next:mixed_add:add_any": {
    "steps": [
     "aux:cnt.next:mixed_add:add_any"
+   ]
+  },
+  "aux:cnt.next:round_digit:p0[]": {
+   "steps": [
+    "aux:cnt.next:round_digit:p0[]"
    ]
   },
   "aux:cnt.parts": {
@@ -430,14 +440,19 @@
     "aux:frac.cmp_like"
    ]
   },
-  "aux:frac.cmp_like:frac_compare:common_scale": {
+  "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale": {
    "steps": [
-    "aux:frac.cmp_like:frac_compare:common_scale"
+    "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale"
    ]
   },
-  "aux:frac.cmp_like:insert_all:dec.read#1,p0": {
+  "aux:frac.cmp_like:frac_compare:common_scale,compare_big": {
    "steps": [
-    "aux:frac.cmp_like:insert_all:dec.read#1,p0"
+    "aux:frac.cmp_like:frac_compare:common_scale,compare_big"
+   ]
+  },
+  "aux:frac.cmp_like:insert_all:dec.read#1,p1": {
+   "steps": [
+    "aux:frac.cmp_like:insert_all:dec.read#1,p1"
    ]
   },
   "aux:frac.decide_num_same:frac_compare:p0,p2": {
@@ -850,11 +865,6 @@
     "aux:pv.compose:sub_many:column_sub"
    ]
   },
-  "aux:pv.compose:to_improper:column_add_many": {
-   "steps": [
-    "aux:pv.compose:to_improper:column_add_many"
-   ]
-  },
   "aux:pv.count_places": {
    "steps": [
     "aux:pv.count_places"
@@ -878,11 +888,6 @@
   "aux:pv.decide_no_term:expanded:p0[]": {
    "steps": [
     "aux:pv.decide_no_term:expanded:p0[]"
-   ]
-  },
-  "aux:pv.digit_up:round_digit:p0[]": {
-   "steps": [
-    "aux:pv.digit_up:round_digit:p0[]"
    ]
   },
   "aux:pv.div10": {
@@ -1015,11 +1020,6 @@
     "aux:pv.term_hundreds:partial_products:fact_or_one"
    ]
   },
-  "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product": {
-   "steps": [
-    "aux:pv.term_hundreds:partial_products:fact_or_one,pv.unit_product"
-   ]
-  },
   "aux:pv.term_ten_thousands": {
    "steps": [
     "aux:pv.term_ten_thousands"
@@ -1083,6 +1083,11 @@
   "aux:pv.times_pow10:common_scale:p0,quotient": {
    "steps": [
     "aux:pv.times_pow10:common_scale:p0,quotient"
+   ]
+  },
+  "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product": {
+   "steps": [
+    "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product"
    ]
   },
   "aux:pv.times_pow10:to_improper:p0,whole_as#0": {
@@ -1605,6 +1610,11 @@
     "frac.decide_same"
    ]
   },
+  "frac.of_parts": {
+   "steps": [
+    "frac.of_parts"
+   ]
+  },
   "frac.via_benchmark": {
    "steps": [
     "frac.via_benchmark"
@@ -1630,9 +1640,9 @@
     "geo.is_square"
    ]
   },
-  "geo.name_angle": {
+  "geo.name_figure": {
    "steps": [
-    "geo.name_angle"
+    "geo.name_figure"
    ]
   },
   "geo.rect_sides": {
@@ -1768,11 +1778,6 @@
   "pv.decide_no_term": {
    "steps": [
     "pv.decide_no_term"
-   ]
-  },
-  "pv.digit_up": {
-   "steps": [
-    "pv.digit_up"
    ]
   },
   "pv.div10": {

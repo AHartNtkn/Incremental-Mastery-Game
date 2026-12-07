@@ -23,7 +23,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s24",
    "steps": [
     {
      "id": "s1",
@@ -286,19 +286,91 @@
     },
     {
      "id": "s17",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s13",
       "step:s16"
      ],
-     "result": 2,
-     "reason": "take the ones used from the ones there are: 14 − 12",
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the ones used, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "column_sub:p1"
      }
     },
     {
      "id": "s18",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s17#0"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s17#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 4 − 2",
+     "after": [
+      "step:s18"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s10",
+      "step:s17#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s10",
+      "step:s17#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s20"
+     ],
+     "aux": {
+      "key": "column_sub:p0[],p1[]"
+     }
+    },
+    {
+     "id": "s22",
      "rule": "pv.compose",
      "inputs": [
       "step:s6",
@@ -311,11 +383,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s23",
      "rule": "rem.decide_drop",
      "inputs": [
       "given:story#0",
-      "step:s17"
+      "step:s19"
      ],
      "result": "one more for what is left",
      "reason": "2 are left over and every one must go somewhere: one more",
@@ -328,15 +400,15 @@
      "aux": {}
     },
     {
-     "id": "s20",
+     "id": "s24",
      "rule": "cnt.next",
      "inputs": [
-      "step:s18"
+      "step:s22"
      ],
      "result": 43,
      "reason": "42 + 1",
      "after": [
-      "step:s19"
+      "step:s23"
      ],
      "aux": {}
     }
