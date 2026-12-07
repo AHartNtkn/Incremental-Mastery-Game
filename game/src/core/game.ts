@@ -243,10 +243,10 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     lessons: lessons.map((a) => nodes[a.node].id),
     remediate,
   };
-  const bias = plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days"
-    : "no certified bias bound (note 49's were for FSRS-4.5's curve; re-asked for FSRS-6, note 150)";
+  // Note 150's answer, Q1: against the cap ceiling every policy loses at a positive rate, so no finite bias bound exists.
+  const bias = "no finite bias bound against the cap ceiling exists (note 150)";
   const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
-    + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}`
+    + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper.toLocaleString("en")} nodes a day, ${bias}`
     + (plan.leaves === "relative" ? " (note 75: rollouts undiscounted, leaves scored by the basket rule's relative value)." : ".");
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }

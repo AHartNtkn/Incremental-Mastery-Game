@@ -16,13 +16,13 @@
 // equals the 180-day evaluation length of note 10. Note 46 makes the
 // objective gain, then bias (Blackwell), so δ is only a computational device;
 // note 48's resolution rules out an all-state safe discount. The day log
-// records the course guarantees of note 49. In regime H the rollout instead
-// sums undiscounted days (rDayFlat) and scores its leaf with note 49's prefix
-// midpoint (prefix.ts), whose ratios meet the factor-of-ten target (decision
-// 2026-11-26 "Problem 49 answered"). In regime L (every lesson fits, below the
-// hold budget) the rollout sums undiscounted days and scores its leaf with the
-// basket rule's relative value (relative-value.ts, note 75). The discount stays
-// only below B_lesson.
+// records the course guarantees of note 150's answer: a certified gain loss in
+// the hold and rotation regimes, and no finite bias bound, which against the cap
+// ceiling exists for no course. In regime H the rollout is scored discounted,
+// since no finite undiscounted leaf interval exists there either. In regime L
+// (every lesson fits, below the hold budget) the rollout sums undiscounted days
+// and scores its leaf with the basket rule's relative value (relative-value.ts,
+// note 75). Every other day is scored with the discount.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";

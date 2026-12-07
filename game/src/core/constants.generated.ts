@@ -27,6 +27,18 @@ export const MA_KP_QUESTIONS = 5;
 /** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold.md. */
 export const ROTATE_STABILITY_FLOOR = 0.05;
 
+/** sourced: Q2 (14), D = 5: the amortized recall-deficit certificate with alpha = ROTATE_DEFICIT_TIGHT holds for every review gap 2..6 days (a rotation of at most three baskets); verified by the archived verifier. Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
+export const ROTATE_GAP_TIGHT = 6;
+
+/** sourced: Q2 (22): for gaps up to ROTATE_GAP_TIGHT a unit's long-run recall deficit is at most 1/1000 per day, so the gain g >= n - sum_v min(1, k_v/1000). Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
+export const ROTATE_DEFICIT_TIGHT = 0.001;
+
+/** sourced: Q2 (18), D = 5: the certificate with alpha = ROTATE_DEFICIT_WIDE holds for every gap 2..43 days (a rotation of at most 21 baskets). Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
+export const ROTATE_GAP_WIDE = 43;
+
+/** sourced: Q2 (23): for gaps up to ROTATE_GAP_WIDE, g >= n - sum_v min(1, k_v/100). Beyond it only the floor fallback (25), g >= sum_v R(STABILITY_MIN, P)^k_v, holds; that is computed, not an input. Source: docs/theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md. */
+export const ROTATE_DEFICIT_WIDE = 0.01;
+
 /** sourced: delta_- of note 85 Rule S, derived: the game plans and stamps practice on whole days, so a return more often than daily finds no new work and one day is the shortest gap that changes anything (note 88 §2, 798d907). Source: 2026-11-26. The game stamps practice on the memory model's day lattice. */
 export const COIN_RETURN_DAYS = 1;
 

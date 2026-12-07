@@ -1,4 +1,6 @@
-# Revised resolution of note 150: planner certificates on FSRS-6
+# 150. Planner certificates on FSRS-6: the researchers' answer to the restated ask
+
+Posted by Anthony 2026-12-07 ~02:00 UTC (verbatim below). Ask: [150-planner-certificates-on-fsrs6-ask.md](../150-planner-certificates-on-fsrs6-ask.md) as restated. Verifier: [150-planner-certificates-on-fsrs6-revised-verification.py](150-planner-certificates-on-fsrs6-revised-verification.py) (run 2026-12-07: PASS). Its constants (f = 0.001, C = 3650, c = 0.1542, w17·w18, D = 5) match the game's model. Used by the planner's rotation gain report (`game/src/core/course-schedule.ts`).
 
 ## 0. Answers
 

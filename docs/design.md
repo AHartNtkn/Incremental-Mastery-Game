@@ -937,10 +937,19 @@ computed from it)
   (`STABILITY_MIN`, now in the model), and the lattice counted practice on
   consecutive days as zero days apart; practice is now judged at the end of
   its day, so consecutive days are a day apart (decision 2026-12-07
-  "Practice is judged at the end of its day"). Ask 150 is restated on the
-  corrected model and goes back to the researchers. Until it returns, regime H is scored
-  with the discounted value, the rotation reports the trivial gain bound n,
-  and a one-skill course is planned like any course.
+  "Practice is judged at the end of its day"). Ask 150 was restated on the
+  corrected model; its answer ([archive](theory/archive/150-planner-certificates-on-fsrs6-revised-answer.md),
+  verified) settles what the planner can certify. Against the cap ceiling
+  no finite total deficit exists for any course: every policy loses at a
+  positive rate, so regime H is scored with the discounted value and the
+  day log says no finite bias bound exists. A rotation's gain loss is
+  certified for every finite period P: node v loses at most
+  min(1 − R(0.001, P)^k_v, α·k_v) nodes a day, with α = 1/1000 for P ≤ 6 and
+  1/100 for P ≤ 43; the hold regime gets the floor term at P = 2. The day
+  log reports this sum. The answer's one-skill rule bounds only the time
+  until the skill first reaches the cap, which the objective does not use,
+  so a one-skill course is planned like any course. Whether a bias bound
+  centred on the best achievable gain exists is not covered.
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review

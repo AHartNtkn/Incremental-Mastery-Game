@@ -1,5 +1,6 @@
 // Review baskets for a fixed course and daily budget (theory/49).
-import { S_MAX } from "./memory";
+import { STABILITY_MIN, S_MAX, recall } from "./memory";
+import { ROTATE_DEFICIT_TIGHT, ROTATE_DEFICIT_WIDE, ROTATE_GAP_TIGHT, ROTATE_GAP_WIDE } from "./constants.generated";
 import type { Action, Model, SimState } from "./planner";
 
 export type CourseSchedule =
@@ -66,3 +67,22 @@ export function phaseOf(schedule: RotateSchedule, t: number): number {
 
 /** The nodes reviewed on a day of the given phase: its basket on even phases, none on rest days. */
 export const basketAt = (schedule: RotateSchedule, phase: number): number[] => (phase % 2 === 0 ? schedule.baskets[phase / 2] : []);
+
+/** An upper bound on n - g, the long-run nodes per day lost against perfect recall when the planner repeats
+ *  its day under this schedule (note 150's answer, archive/150-planner-certificates-on-fsrs6-revised-answer.md).
+ *  Once acquired, every unit is retrieved at most `gap` days apart, so it keeps recall at least
+ *  r = R(STABILITY_MIN, gap) and node v keeps at least r^k_v (equation (25)). A rotation's gaps are also at
+ *  least two days, where the amortized certificates bound v's loss by alpha k_v (equations (22), (23)); each
+ *  node takes the smaller loss (27). A hold day can follow a hold day, so only (25) applies there.
+ *  No finite bound on the total deficit against the cap ceiling exists for any course (the answer's Q1). */
+export function gainLossUpper(m: Model, schedule: CourseSchedule): number {
+  if (schedule.regime === "outside") return m.N;
+  const gap = schedule.regime === "hold" ? HOLD_GAP : rotationPeriod(schedule);
+  const r = recall(STABILITY_MIN, gap);
+  const alpha = schedule.regime === "hold" ? Infinity
+    : gap <= ROTATE_GAP_TIGHT ? ROTATE_DEFICIT_TIGHT : gap <= ROTATE_GAP_WIDE ? ROTATE_DEFICIT_WIDE : Infinity;
+  return m.K.reduce((loss, units) => loss + Math.min(1 - Math.pow(r, units.length), alpha * units.length), 0);
+}
+
+/** A hold course rests only on a day after every unit was reviewed, so its gaps are one or two days. */
+const HOLD_GAP = rotationPeriod({ regime: "rotate", baskets: [[]] });

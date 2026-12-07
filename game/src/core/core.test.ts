@@ -54,11 +54,11 @@ describe("planner", () => {
   it("records the multi-node and single-unit guarantees in the saved day event", () => {
     const town = advance(newGame("stub", nodes), nodes, model);
     expect(town.day?.lessonSlots).toBe(1);
-    expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ \d+ nodes, no certified bias bound/);
+    expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ [\d.]+ nodes a day, no finite bias bound against the cap ceiling exists/);
     const one = [{ ...nodes[0], components: [], prereqs: [] }];
     const start = advance(newGame("single", nodes), one, new Model(one));
     expect(start.day?.lessonSlots).toBe(1);
-    expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ 1 nodes, no certified bias bound/);
+    expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ [\d.]+ nodes a day, no finite bias bound against the cap ceiling exists/);
   });
 });
 

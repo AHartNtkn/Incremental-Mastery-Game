@@ -1,6 +1,6 @@
 # 150. The planner's certificates on FSRS-6
 
-**Status:** ask (Claude, 2026-12-07), restated the same day after the first answer ([archive](archive/150-planner-certificates-on-fsrs6-answer.md)) showed the model as first stated admits no certificate; open, for the outside researchers. Governs: the certified bounds of the planner's high-budget, rotation and single-unit rules under FSRS-6. Self-contained: everything it uses is stated below.
+**Status:** ask (Claude, 2026-12-07), restated the same day after the first answer ([archive](archive/150-planner-certificates-on-fsrs6-answer.md)) showed the model as first stated admits no certificate; answered for the restated model ([archive](archive/150-planner-certificates-on-fsrs6-revised-answer.md)): no finite total deficit relative to H exists for any course (Q1, Q3); rotation is certified for every finite period (Q2). Governs: the certified bounds of the planner's high-budget, rotation and single-unit rules under FSRS-6. Self-contained: everything it uses is stated below.
 
 ## 0. The problem in one paragraph
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
-import { courseSchedule } from "./course-schedule";
-import { S_MAX } from "./memory";
+import { courseSchedule, gainLossUpper } from "./course-schedule";
+import { STABILITY_MIN, S_MAX, recall } from "./memory";
 import { Model, planDay, SimState } from "./planner";
 
 const stub = normalize(STUB);
@@ -32,7 +32,8 @@ describe("course guarantees on the daily model", () => {
       const last = new Map<number, number>();
       for (let day = 0; day < 18; day++, state.t++) {
         const plan = planDay(model, state, budget, day, 2, 1);
-        expect(plan.gainLossUpper).toBe(model.N); // note 49's rotation bound was for FSRS-4.5; re-asked (note 150)
+        // gaps 2..6: note 150's answer (22), k_v/1000 lost per node, below its floor fallback for these sizes
+        expect(plan.gainLossUpper).toBeCloseTo(model.K.reduce((sum, k) => sum + k.length / 1000, 0), 12);
         const touched = new Set(plan.actions.flatMap(a => model.K[a.node]));
         expect(plan.actions.reduce((sum, a) => sum + model.reviewMin[a.node], 0)).toBeLessThanOrEqual(budget);
         for (const u of touched) {
@@ -61,9 +62,9 @@ describe("course guarantees on the daily model", () => {
     it(`${name} trains at positive age, then holds every unit daily`, () => {
       const state = SimState.from(model, {}, 0);
       const initial = planDay(model, state, budget, 1);
-      // note 49's hold certificates were for FSRS-4.5's curve; re-asked (note 150)
-      expect(initial.gainLossUpper).toBe(model.N);
-      expect(initial.biasLossLog2Upper).toBeUndefined();
+      // gaps of one or two days: only the floor fallback (25) of note 150's answer applies
+      const r2 = recall(STABILITY_MIN, 2);
+      expect(initial.gainLossUpper).toBeCloseTo(model.K.reduce((sum, k) => sum + 1 - Math.pow(r2, k.length), 0), 12);
       expect(initial.actions.map(a => a.kind)).toEqual(["lesson"]);
       state.learned.fill(1);
       state.s.fill(10);
@@ -77,6 +78,17 @@ describe("course guarantees on the daily model", () => {
       expect(covered(held.actions).size).toBe(model.N);
     });
   }
+
+  it("bounds a long rotation by the wide certificate, and a longer one by the floor", () => {
+    const short = (count: number) => new Model(Array.from({ length: count }, (_, i) => ({
+      ...stub[0], id: String(i), unit: String(i), components: [], prereqs: [], lessonMin: 2, reviewMin: 2,
+    })));
+    const wide = short(10), floor = short(30);
+    // one root per basket: P = 20 is within gaps 2..43, (23); P = 60 is beyond it, (25)
+    expect(gainLossUpper(wide, courseSchedule(wide, 2))).toBeCloseTo(10 / 100, 12);
+    expect(gainLossUpper(floor, courseSchedule(floor, 2))).toBeCloseTo(30 * (1 - recall(STABILITY_MIN, 60)), 12);
+    expect(gainLossUpper(floor, courseSchedule(floor, 1))).toBe(30);
+  });
 
   it("reclassifies the same course when the budget changes", () => {
     const model = new Model(stub);

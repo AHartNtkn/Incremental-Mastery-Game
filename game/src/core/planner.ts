@@ -11,7 +11,7 @@ import { LP_GROUPS, LP_TOLERANCE, MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, M
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, rDayFlat, upperValue } from "./value";
-import { courseActions, courseSchedule, type RotateSchedule } from "./course-schedule";
+import { courseActions, courseSchedule, gainLossUpper, type RotateSchedule } from "./course-schedule";
 import { maintenanceValue, relativeTable } from "./relative-value";
 import { maximize } from "./lp";
 
@@ -366,13 +366,12 @@ export type Plan = {
   actions: Action[];
   candidate: string;
   candidates: Record<string, number>;
-  /** Bounds for repeating the planner on its daily model at the given budget (note 48). */
+  /** An upper bound on the long-run nodes per day lost against perfect recall by repeating the planner on its
+   *  daily model at the given budget (note 150's answer; N outside the hold and rotation regimes). */
   gainLossUpper: number;
-  /** A finite bias-loss bound of 2^k node-days. Zero loss uses -Infinity. */
-  biasLossLog2Upper?: number;
   /** How the rollout leaves were scored: in regime L undiscounted with the basket rule's relative value ("relative",
-   *  note 75); else the discounted note 41 midpoint. Note 49's regime-H certificates were for FSRS-4.5's curve
-   *  and are re-asked for FSRS-6 (note 150), so regime H is scored discounted until they return. */
+   *  note 75); else the discounted note 41 midpoint. Regime H is scored discounted: on FSRS-6 no finite
+   *  interval [L, U] for its undiscounted leaf exists against the cap ceiling (note 150's answer, Q1). */
   leaves?: "relative" | "discounted";
 };
 
@@ -438,8 +437,8 @@ export function planDay(model: Model, st: SimState, budget: number, seed: number
     seen.add(key);
     distinct.push([name, plan]);
   }
-  // Regime L by note 75's relative value; otherwise, regime H included, the discounted note 41 score (note 49's
-  // regime-H leaf bounds were certified for FSRS-4.5's curve and are re-asked for FSRS-6, note 150).
+  // Regime L by note 75's relative value; otherwise, regime H included, the discounted note 41 score (note 150's
+  // answer, Q1: on FSRS-6 no finite undiscounted leaf interval exists against the cap ceiling).
   let values: Record<string, number> | undefined;
   let leaves: Plan["leaves"] = "discounted";
   if (schedule.regime === "rotate") {
@@ -465,12 +464,13 @@ export function planDay(model: Model, st: SimState, budget: number, seed: number
   let best = "ma", bv = -Infinity;
   for (const [name] of distinct) if (values[name] > bv) { best = name; bv = values[name]; }
   return { actions: cands[best], candidate: best, candidates: values, leaves,
-    gainLossUpper: m.N };
+    gainLossUpper: gainLossUpper(std, schedule) };
 }
 
 /** The policy the planner's rollouts follow after their first day: theory/49's course rule
- *  for affordable courses, else the Math Academy-style continuation. (Note 48's isolated-unit rule needs a
- *  lapse to keep min(S, 1), which FSRS-6's lapse cap S / e^(w17 w18) never allows; re-asked, note 150.) */
+ *  for affordable courses, else the Math Academy-style continuation. (A one-skill course gets no rule of its own:
+ *  note 150's rule (33) bounds only the first time the skill reaches the cap, and its total deficit against
+ *  the cap ceiling is infinite like every policy's, so it certifies nothing the planner's objective uses.) */
 export function continuation(model: Model, budget: number): (st: SimState) => Action[] {
   // a day's actions at that day's minutes (Model.dayModel); the course's regime at standard minutes
   const std = model.standard ?? model, at = (state: SimState) => model.dayModel?.(state.t) ?? std;
