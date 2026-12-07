@@ -233,3 +233,113 @@ def opposite_angles_equal_parallelogram(params):
                  "BC falls on AB and DC making the interior angles on one side together two right angles: AB is parallel to DC")
     t.step("def.parallelogram_from", [A, B, C, D, pAB, pAD], "both pairs of opposite sides of ABCD are parallel: it is a parallelogram")
     return g, [("angle_sum", t)]
+
+
+# ---------------------------------------------------------------- equal_bisectors_isosceles
+
+def _bisector_foot(v, x, y):
+    """Where the bisector of the angle at v of the triangle v, x, y meets xy."""
+    a, b = math.dist(v, x), math.dist(v, y)
+    return ((b * x[0] + a * y[0]) / (a + b), (b * x[1] + a * y[1]) / (a + b))
+
+
+@solver("equal_bisectors_isosceles")
+def equal_bisectors_isosceles(params):
+    bc, th = params["BC"], math.radians(params["base_angle_deg"])
+    side = bc / 2 / math.cos(th)
+    if side < bc / 5 or bc < side / 5:
+        raise OutsideBox("a side less than a fifth of another (DOMAIN.md)")
+
+    def tri(b_deg, c_deg):
+        # the triangle on BC with these base angles, BC along the bottom
+        b, c = math.radians(b_deg), math.radians(c_deg)
+        h = bc * math.tan(b) * math.tan(c) / (math.tan(b) + math.tan(c))
+        a = (h / math.tan(b), h)
+        B, C = (0.0, 0.0), (bc, 0.0)
+        return {"A": a, "B": B, "C": C, "D": _bisector_foot(B, a, C), "E": _bisector_foot(C, a, B)}
+
+    m0 = tri(math.degrees(th), math.degrees(th))
+    g = place(list(m0.items()), params["turn_deg"])
+    g.update(segs("AB", "BC", "CA", "BD", "CE"))
+    g.update(h1=eq([ang("A", "B", "D")], [ang("D", "B", "C")]), h2=eq([ang("A", "C", "E")], [ang("E", "C", "B")]),
+             h3=eq([seg("B", "D")], [seg("C", "E")]))
+    t, (A, B, C, D, Ee) = setup(g, *"ABCDE")
+
+    def figure(b_deg, c_deg):
+        # the supposed figure (note 51): the base angles as supposed
+        f = {k: pt(k, *xy) for k, xy in tri(b_deg, c_deg).items()}
+        f.update(segs("AB", "BC", "CA", "BD", "CE"))
+        return f
+
+    def argue(X, Y, Pn, Qn, bis):
+        """Suppose the angle at X greater than the angle at Y (X, Y the base corners; Pn on the side
+        opposite X and Qn on the side opposite Y the feet of their bisectors; bis the arguments'
+        places of the two bisections and the equality of the bisectors)."""
+        a_n = "A"
+
+        def run(sub, s_, args):
+            R = {k: sub.points[k] for k in sub.points}
+            hX, hY, hE = args[bis[0]], args[bis[1]], args[2]
+            # the halves: the angle PXY is greater than the angle QYX
+            w1 = sub.step("fig.ang_sum", [R[a_n], R[X], R[Y], R[Pn]], f"{X}{Pn} lies inside the angle A{X}{Y}: it is the angles A{X}{Pn} and {Pn}{X}{Y} together")
+            w1 = sub.step("ax.subst", [w1, hX], f"{X}{Pn} bisects it: the angle A{X}{Y} is twice {Pn}{X}{Y}", out=ang(a_n, X, Pn))
+            w2 = sub.step("fig.ang_sum", [R[a_n], R[Y], R[X], R[Qn]], f"{Y}{Qn} lies inside the angle A{Y}{X}: it is the angles A{Y}{Qn} and {Qn}{Y}{X} together")
+            w2 = sub.step("ax.subst", [w2, hY], f"{Y}{Qn} bisects it: the angle A{Y}{X} is twice {Qn}{Y}{X}", out=ang(a_n, Y, Qn))
+            x = sub.step("ax.subst", [s_, w1], f"so twice the angle {Pn}{X}{Y} is greater than the angle A{Y}{X}", out=ang(a_n, X, Y))
+            x = sub.step("ax.subst", [x, w2], f"and so greater than twice the angle {Qn}{Y}{X}", out=ang(a_n, Y, X))
+            half = sub.step("ax.halves_unequal", [x], f"halves of unequals: the angle {Pn}{X}{Y} is greater than the angle {Qn}{Y}{X}")
+            # the bases: YP is greater than XQ (I.24)
+            cXY = sub.step("ax.common", [R[X], R[Y]], f"{X}{Y} is common to the triangles {Pn}{X}{Y} and {Qn}{Y}{X}")
+            big = sub.step("I.24", [hE, cXY, half],
+                           f"the triangles {Pn}{X}{Y} and {Qn}{Y}{X} have {X}{Pn}, {X}{Y} equal to {Y}{Qn}, {Y}{X}, and the angle at {X} greater: the base {Y}{Pn} is greater than the base {X}{Qn}")
+            # the parallelogram on XP, XQ
+            nK, nL, nF = fresh_names(sub, 3)
+            mm = sub.coords
+            F0 = (mm[Pn][0] + mm[Qn][0] - mm[X][0], mm[Pn][1] + mm[Qn][1] - mm[X][1])   # where the parallels meet
+            K = free_point(sub, "c.I31.line", [R[Pn], R[X], R[Qn]], nK, f"through {Pn} draw a straight line parallel to {X}{Qn}", avoid=[F0])
+            L_ = free_point(sub, "c.I31.line", [R[Qn], R[X], R[Pn]], nL, f"through {Qn} draw a straight line parallel to {X}{Pn}", avoid=[F0])
+            F = line_meet(sub, R[Pn], K, R[Qn], L_, nF)
+            pPF = sub.step("fig.par_on_line", [pick(K, P.par(Pn + nK, X + Qn)), R[Pn], K, F], f"{nF} is on the parallel through {Pn}: {Pn}{nF} is parallel to {X}{Qn}")
+            pQF = sub.step("fig.par_on_line", [pick(L_, P.par(Qn + nL, X + Pn)), R[Qn], L_, F], f"{nF} is on the parallel through {Qn}: {Qn}{nF} is parallel to {X}{Pn}")
+            pg = sub.step("def.parallelogram_from", [R[X], R[Pn], F, R[Qn], pPF, pQF], f"{X}{Pn}{nF}{Qn} has its opposite sides parallel: it is a parallelogram")
+            k = sub.step("I.34", [pg], f"the opposite sides and angles of the parallelogram {X}{Pn}{nF}{Qn} are equal")
+            fs = P.facts_of(k.value)
+            eQF = pick(k, next(f for f in fs if set(f[1] + f[2]) == {seg(Qn, nF), seg(X, Pn)}))
+            ePF = pick(k, next(f for f in fs if set(f[1] + f[2]) == {seg(Pn, nF), seg(X, Qn)}))
+            aF = pick(k, next(f for f in fs if f[1][0].startswith("a:") and nF in (f[1][0][3], f[2][0][3])))
+            sub.step("g.join", [R[Y], F], f"join {Y}{nF}")
+            # the triangle QYF is isosceles: QF equals XP equals YQ
+            e = sub.step("ax.trans", [eQF, hE], f"{Qn}{nF} equals {X}{Pn}, which equals {Y}{Qn}")
+            base = sub.step("I.5", [e], f"{Qn}{nF} equals {Qn}{Y}: the angles at the base {Y}{nF} of the triangle {Qn}{Y}{nF} are equal")
+            # the angle QFP equals PXQ, which is PXY; the angle QYP is QYX
+            s1 = sub.step("fig.same_angle", [R[a_n], R[X], R[Pn], R[Qn]], f"{Qn} is on {X}A: the angle {Pn}{X}{Qn} is the angle {Pn}{X}A")
+            s1 = sub.step("ax.trans", [aF, s1], f"so the angle {Pn}{nF}{Qn} equals the angle {Pn}{X}A")
+            s1 = sub.step("ax.trans", [s1, hX], f"and so the angle {Pn}{X}{Y}")
+            s2 = sub.step("fig.same_angle", [R[a_n], R[Y], R[Qn], R[Pn]], f"{Pn} is on {Y}A: the angle {Qn}{Y}{Pn} is the angle {Qn}{Y}A")
+            s2 = sub.step("ax.trans", [s2, hY], f"so the angle {Qn}{Y}{Pn} equals the angle {Qn}{Y}{X}")
+            g1 = sub.step("ax.subst", [half, s1], f"so the angle {Pn}{nF}{Qn} is greater than the angle {Qn}{Y}{X}", out=ang(Pn, X, Y))
+            g1 = sub.step("ax.subst", [g1, s2], f"which is the angle {Qn}{Y}{Pn}", out=ang(Qn, Y, X))
+            # the angle PYF is greater than the angle PFY
+            u1 = sub.step("fig.ang_sum", [R[Qn], F, R[Y], R[Pn]], f"{Pn} lies inside the angle {Qn}{nF}{Y}: it is the angles {Qn}{nF}{Pn} and {Pn}{nF}{Y} together")
+            u2 = sub.step("fig.ang_sum", [R[Qn], R[Y], F, R[Pn]], f"{Pn} lies inside the angle {Qn}{Y}{nF}: it is the angles {Qn}{Y}{Pn} and {Pn}{Y}{nF} together")
+            z = sub.step("ax.subst", [base, u1], f"put its parts for the angle {Qn}{nF}{Y}", out=ang(Qn, nF, Y))
+            z = sub.step("ax.subst", [z, u2], f"and for the angle {Qn}{Y}{nF}: the angles {Qn}{nF}{Pn}, {Pn}{nF}{Y} together equal {Qn}{Y}{Pn}, {Pn}{Y}{nF} together", out=ang(Qn, Y, nF))
+            c1 = sub.step("ax.common", [R[Pn], F, R[Y]], f"the angle {Pn}{nF}{Y} is common")
+            x = sub.step("ax.add_unequal", [g1, c1], f"add the angle {Pn}{nF}{Y}: the angles {Pn}{nF}{Qn}, {Pn}{nF}{Y} together are greater than {Qn}{Y}{Pn}, {Pn}{nF}{Y} together")
+            x = sub.step("ax.subst", [x, z], f"the first two together equal {Qn}{Y}{Pn}, {Pn}{Y}{nF} together")
+            x = sub.step("ax.cancel", [x], f"take the angle {Qn}{Y}{Pn} from both: the angle {Pn}{Y}{nF} is greater than the angle {Pn}{nF}{Y}")
+            # but YP is greater than XQ, which is PF: the angle PFY is the greater
+            y = sub.step("ax.subst", [big, ePF], f"{X}{Qn} equals {Pn}{nF}: so {Y}{Pn} is greater than {Pn}{nF}", out=seg(X, Qn))
+            y = sub.step("I.18", [y], f"in the triangle {Pn}{Y}{nF} the greater side {Y}{Pn} has the greater angle opposite it: the angle {Pn}{nF}{Y} is greater than the angle {Pn}{Y}{nF}")
+            sub.step("ax.absurd", [x, y], "impossible")
+        return run
+
+    h = [t.g("h1"), t.g("h2"), t.g("h3")]
+    b0 = math.degrees(th)
+    n1 = t.suppose(gt([ang("A", "B", "C")], [ang("A", "C", "B")]), figure(min(b0 + 15, 80), max(b0 - 15, 10)), h,
+                   "suppose the angle ABC were greater than the angle ACB", argue("B", "C", "D", "E", (0, 1)))
+    n2 = t.suppose(gt([ang("A", "C", "B")], [ang("A", "B", "C")]), figure(max(b0 - 15, 10), min(b0 + 15, 80)), h,
+                   "suppose the angle ACB were greater than the angle ABC", argue("C", "B", "E", "D", (1, 0)))
+    e = t.step("ax.not_unequal", [n1, n2], "neither angle is greater than the other: the angles ABC and ACB are equal")
+    t.step("I.6", [e], "the angles at B and C of the triangle ABC are equal, so the sides opposite them are equal: AB equals AC")
+    return g, [("suppose_one_base_angle_greater", t)]
