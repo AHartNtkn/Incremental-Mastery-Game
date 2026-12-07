@@ -2,3303 +2,1333 @@
  "build": "procedure/definitions.py (procedure/tasks.md §3)",
  "families": {
   "add_missing": {
-   "checker": "missing_addend",
-   "fixed": {},
-   "givens": [
-    "a",
-    "s",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the missing addend: a + ? = s, shown as an equation",
+   "kind": "domain",
    "weight": 3.0
   },
   "add_multi": {
-   "checker": "sum",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the sum a + b",
+   "kind": "domain",
    "weight": 4.25
   },
   "add_sub_story": {
-   "checker": "chain_add_sub",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "used",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the sum of three amounts, less an amount taken away, told as a story",
+   "kind": "domain",
    "weight": 1.0
   },
   "add_then_div": {
-   "checker": "chain_add_div",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "size",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "(a + b) ÷ size, with what is left over treated as the story says",
+   "kind": "domain",
    "weight": 1.0
   },
   "angle_equation": {
-   "checker": "angle_equation",
-   "fixed": {},
-   "givens": [
-    "whole",
-    "known",
-    "letter",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part",
+   "kind": "domain",
    "weight": 1.0
   },
   "angle_equation_solve": {
-   "checker": "angle_equation_solve",
-   "fixed": {},
-   "givens": [
-    "whole",
-    "known",
-    "letter",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "an equation for the unknown part of an angle, and its measure",
+   "kind": "domain",
    "weight": 1.0
   },
   "angle_equation_straight": {
-   "checker": "angle_equation_straight",
-   "fixed": {},
-   "givens": [
-    "known",
-    "letter",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray",
+   "kind": "domain",
    "weight": 1.0
   },
   "angle_measure": {
-   "checker": "angle_measure",
-   "fixed": {},
-   "givens": [
-    "base",
-    "ray"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
+   "kind": "domain",
    "weight": 11.0
   },
   "angle_missing": {
-   "checker": "angle_missing",
-   "fixed": {},
-   "givens": [
-    "whole",
-    "known",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the unknown part of an angle made of known parts",
+   "kind": "domain",
    "weight": 5.0
   },
   "angle_sum": {
-   "checker": "angle_sum",
-   "fixed": {},
-   "givens": [
-    "parts",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the measure of an angle made of the given parts",
+   "kind": "domain",
    "weight": 2.0
   },
   "area_perimeter": {
-   "checker": "area_perimeter",
-   "fixed": {},
-   "givens": [
-    "l",
-    "w",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the area and the perimeter of an l by w rectangle",
+   "kind": "domain",
    "weight": 0.3333
   },
   "between_test": {
-   "checker": "between_test",
-   "fixed": {},
-   "givens": [
-    "lo",
-    "mid",
-    "hi"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the middle mixed number is between the other two (each [whole, numerator, denominator])",
+   "kind": "domain",
    "weight": 1.0
   },
   "between_units": {
-   "checker": "between_units",
-   "fixed": {
-    "from": "kg",
-    "to": "g"
-   },
-   "givens": [
-    "q",
-    "low",
-    "from",
-    "to"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "a mass in grams more than `low` grams and less than q kilograms",
+   "kind": "domain",
    "weight": 0.25
   },
   "circle_degrees": {
-   "checker": "circle_degrees",
-   "fixed": {
-    "turn": "circle"
-   },
-   "givens": [
-    "turn"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "how many one-degree angles make a full turn",
+   "kind": "domain",
    "weight": 1.0
   },
   "circle_fraction": {
-   "checker": "circle_fraction",
-   "fixed": {
-    "turn": "circle"
-   },
-   "givens": [
-    "deg",
-    "turn"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the fraction of a full turn that an angle of deg degrees turns through",
+   "kind": "domain",
    "weight": 2.0
   },
   "closest_left": {
-   "checker": "closest_left",
-   "fixed": {},
-   "givens": [
-    "goal",
-    "done1",
-    "done2",
-    "cands",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "which candidate is closest to what is left of goal after done1 and then done2",
+   "kind": "domain",
    "weight": 1.0
   },
   "compare_sum_group": {
-   "checker": "chain_times_join_group",
-   "fixed": {},
-   "givens": [
-    "a",
-    "k",
-    "size",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "how many containers of `size` hold a items and k times as many more (every item packed)",
+   "kind": "domain",
    "weight": 1.0
   },
   "compare_whole": {
-   "checker": "relation",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the relation between the whole numbers a and b",
+   "kind": "domain",
    "weight": 0.5832999999999999
   },
   "compare_whole_test": {
-   "checker": "relation_test",
-   "fixed": {},
-   "givens": [
-    "a",
-    "op",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the statement a op b is true",
+   "kind": "domain",
    "weight": 1.0
   },
   "convert": {
-   "checker": "converted",
-   "fixed": {},
-   "givens": [
-    "q",
-    "from",
-    "to"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "q in the unit `from`, expressed in the smaller unit `to`",
+   "kind": "domain",
    "weight": 4.25
   },
   "convert_compound": {
-   "checker": "converted",
-   "fixed": {},
-   "givens": [
-    "q",
-    "from",
-    "to",
-    "extra",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "q `from` and `extra` `to`, all in `to`, told as a story",
+   "kind": "domain",
    "weight": 0.75
   },
   "count_degrees": {
-   "checker": "count_degrees",
-   "fixed": {},
-   "givens": [
-    "n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the measure of an angle that turns through n one-degree angles",
+   "kind": "domain",
    "weight": 2.0
   },
   "dec_between": {
-   "checker": "dec_between",
-   "fixed": {},
-   "givens": [
-    "x",
-    "y"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "a decimal between x and y",
+   "kind": "domain",
    "weight": 1.5833
   },
   "dec_closest": {
-   "checker": "dec_closest",
-   "fixed": {},
-   "givens": [
-    "x",
-    "cands"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "which of the candidate decimals is closest to x",
+   "kind": "domain",
    "weight": 1.0833
   },
   "dec_compare": {
-   "checker": "dec_relation",
-   "fixed": {},
-   "givens": [
-    "x",
-    "y"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the relation between the decimals x and y",
+   "kind": "domain",
    "weight": 1.5833
   },
   "dec_compare_test": {
-   "checker": "dec_relation_test",
-   "fixed": {},
-   "givens": [
-    "x",
-    "op",
-    "y"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the statement x op y is true",
+   "kind": "domain",
    "weight": 7.0
   },
   "dec_less_model": {
-   "checker": "dec_less_model",
-   "fixed": {},
-   "givens": [
-    "model"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "a decimal less than the one a decimal model shows (and more than 0)",
+   "kind": "domain",
    "weight": 1.0
   },
   "dec_order": {
-   "checker": "dec_ascending",
-   "fixed": {},
-   "givens": [
-    "xs"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the decimals from least to greatest",
+   "kind": "domain",
    "weight": 0.75
   },
   "dec_plot": {
-   "checker": "tick",
-   "fixed": {},
-   "givens": [
-    "x",
-    "start",
-    "end",
-    "line"
-   ],
    "in_scope": true,
-   "method": "Count the labels and x in x's unit, find what one tick is worth, then how many ticks x is from\nthe start.",
-   "requested": "the tick of a number line from start to end, cut into equal intervals, where x lies",
+   "kind": "domain",
    "weight": 5.0
   },
   "decimal_test": {
-   "checker": "decimal_test",
-   "fixed": {},
-   "givens": [
-    "x",
-    "n",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the decimal x equals n/d",
+   "kind": "domain",
    "weight": 5.0
   },
   "decimal_write": {
-   "checker": "decimal",
-   "fixed": {},
-   "givens": [
-    "n",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "n/d written as a decimal",
+   "kind": "domain",
    "weight": 5.0
   },
   "digit_ratio": {
-   "checker": "digit_ratio",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "digit"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "how many times the value of digit in b is the value of digit in a",
+   "kind": "domain",
    "weight": 4.0
   },
   "digit_ratio_test": {
-   "checker": "digit_ratio_test",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "digit",
-    "ratio"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the digit's value in b is ratio times its value in a",
+   "kind": "domain",
    "weight": 6.0
   },
   "div_1digit": {
-   "checker": "quotient_remainder",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the quotient and remainder of a ÷ b",
+   "kind": "domain",
    "weight": 8.0
   },
   "div_exact": {
-   "checker": "quotient",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the quotient a ÷ b (it divides exactly)",
+   "kind": "domain",
    "weight": 7.0
   },
   "div_in_context": {
-   "checker": "remainder_in_context",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "how many groups, with what is left over treated as the story says",
+   "kind": "domain",
    "weight": 3.0
   },
   "div_place_test": {
-   "checker": "place_quotient_test",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "c"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether a ÷ b = c, where a and b have the same digits and a has more zeros",
+   "kind": "domain",
    "weight": 1.0
   },
   "div_word": {
-   "checker": "quotient",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "a story: a items shared equally among b; how many each",
+   "kind": "domain",
    "weight": 2.0
   },
   "equation_div": {
-   "checker": "equation_and_answer",
-   "fixed": {},
-   "givens": [
-    "total",
-    "each",
-    "letter",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "an equation for the number of items bought, with a letter for the unknown, and its solution",
+   "kind": "domain",
    "weight": 1.5
   },
   "equation_product": {
-   "checker": "equation_total",
-   "fixed": {},
-   "givens": [
-    "k",
-    "each",
-    "letter",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "an equation, with a letter for the total, for k equal groups of `each`",
+   "kind": "domain",
    "weight": 1.0
   },
   "equations_mul_div": {
-   "checker": "equations_mul_div",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "c",
-    "letter",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "two equations for (a × b) ÷ c: the product found, then the share with a letter",
+   "kind": "domain",
    "weight": 2.0
   },
   "equiv_denominator": {
-   "checker": "equiv_denominator",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "c_n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the denominator that makes c_n/? equal to a_n/a_d",
+   "kind": "domain",
    "weight": 2.0
   },
   "equiv_numerator": {
-   "checker": "equiv_numerator",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "D"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the fraction equal to a_n/a_d with denominator D",
+   "kind": "domain",
    "weight": 10.0
   },
   "equiv_numerator_model": {
-   "checker": "model_parts_for",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "model"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "how many parts of a model cut into equal parts make a_n/a_d",
+   "kind": "domain",
    "weight": 1.0
   },
   "equiv_test": {
-   "checker": "equiv_test",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "c_n",
-    "c_d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether c_n/c_d equals a_n/a_d",
+   "kind": "domain",
    "weight": 2.5
   },
   "equiv_test_model": {
-   "checker": "equiv_test_model",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "model"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the shaded model shows a_n/a_d",
+   "kind": "domain",
    "weight": 7.0
   },
   "estimate_total": {
-   "checker": "estimate_total",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "unit",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "about how many in all, rounding each number to the unit first",
+   "kind": "domain",
    "weight": 1.0
   },
   "expanded": {
-   "checker": "expanded",
-   "fixed": {},
-   "givens": [
-    "n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "n written in expanded form",
+   "kind": "domain",
    "weight": 2.0833
   },
   "expanded_words_test": {
-   "checker": "expanded_words_test",
-   "fixed": {},
-   "givens": [
-    "coefs",
-    "units",
-    "words"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`",
+   "kind": "domain",
    "weight": 1.0
   },
   "factor_test": {
-   "checker": "factor_test",
-   "fixed": {},
-   "givens": [
-    "n",
-    "k"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether k is a factor of n",
+   "kind": "domain",
    "weight": 6.5
   },
   "factors": {
-   "checker": "factors",
-   "fixed": {},
-   "givens": [
-    "n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "all the factors of n",
+   "kind": "domain",
    "weight": 2.5
   },
   "factors_story": {
-   "checker": "factors",
-   "fixed": {},
-   "givens": [
-    "n",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "all the factors of n, told as a story of equal rows",
+   "kind": "domain",
    "weight": 1.0
   },
   "forms_compare": {
-   "checker": "forms_compare",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "a and b in expanded form, and the relation between them",
+   "kind": "domain",
    "weight": 1.5
   },
   "frac_add_equation": {
-   "checker": "frac_add_equation",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
+   "kind": "domain",
    "weight": 2.0
   },
   "frac_add_like": {
-   "checker": "like_sum",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the sum of fractions with the same denominator d",
+   "kind": "domain",
    "weight": 1.75
   },
   "frac_compare_half": {
-   "checker": "frac_relation",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "c_n",
-    "c_d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the relation between two fractions",
+   "kind": "domain",
    "weight": 1.0
   },
   "frac_compare_model": {
-   "checker": "frac_relation_model",
-   "fixed": {},
-   "givens": [
-    "models"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the relation between the fractions shown by two models of the same size and shape",
+   "kind": "domain",
    "weight": 4.1666
   },
   "frac_compare_test": {
-   "checker": "frac_relation_test",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "a_d",
-    "op",
-    "c_n",
-    "c_d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether a_n/a_d op c_n/c_d is true",
+   "kind": "domain",
    "weight": 10.833300000000001
   },
   "frac_from_model": {
-   "checker": "model_sum",
-   "fixed": {},
-   "givens": [
-    "shapes"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
+   "kind": "domain",
    "weight": 1.0
   },
   "frac_from_whole": {
-   "checker": "from_whole",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "what is left of one whole after taking away nums/d",
+   "kind": "domain",
    "weight": 1.25
   },
   "frac_from_whole_story": {
-   "checker": "from_whole",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "what is left of one whole after taking away nums/d, told as a story",
+   "kind": "domain",
    "weight": 3.0
   },
   "frac_plot": {
-   "checker": "plot_tick",
-   "fixed": {},
-   "givens": [
-    "n",
-    "d",
-    "line"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the tick (counting from 0, with the line's ticks per whole) where n/d lies",
+   "kind": "domain",
    "weight": 1.0
   },
   "frac_sub_like": {
-   "checker": "model_difference",
-   "fixed": {},
-   "givens": [
-    "models"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
+   "kind": "domain",
    "weight": 1.0
   },
   "frac_sum_test": {
-   "checker": "sum_test",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "d",
-    "t_n"
-   ],
    "in_scope": true,
-   "method": "Counted in parts, both sides: each term and the target as a count of parts of the same size,\nthe counts added, then compared.",
-   "requested": "whether the sum of nums/d equals t_n/d",
+   "kind": "domain",
    "weight": 3.25
   },
   "fracs_from_models": {
-   "checker": "fracs_from_models",
-   "fixed": {},
-   "givens": [
-    "models"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the fractions shown by two models of the same size and shape",
+   "kind": "domain",
    "weight": 0.5
   },
   "from_expanded": {
-   "checker": "from_expanded",
-   "fixed": {},
-   "givens": [
-    "terms"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the number whose expanded form is the sum of terms, in standard form",
+   "kind": "domain",
    "weight": 1.0
   },
   "from_units": {
-   "checker": "from_units",
-   "fixed": {},
-   "givens": [
-    "c1",
-    "u1",
-    "c2",
-    "u2"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the number made of c1 u1s and c2 u2s, in standard form",
+   "kind": "domain",
    "weight": 1.0
   },
   "from_words": {
-   "checker": "from_words",
-   "fixed": {},
-   "givens": [
-    "words"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the number named by `words`, in standard form",
+   "kind": "domain",
    "weight": 2.0833
   },
   "hours_fraction": {
-   "checker": "hours_minutes",
-   "fixed": {
-    "from": "h",
-    "to": "min"
-   },
-   "givens": [
-    "w",
-    "n",
-    "d",
-    "from",
-    "to"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "w n/d hours in minutes",
+   "kind": "domain",
    "weight": 1.0
   },
   "larger_perimeter": {
-   "checker": "larger_perimeter",
-   "fixed": {
-    "shape": "square"
-   },
-   "givens": [
-    "A1",
-    "s1",
-    "A2",
-    "shape",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
+   "kind": "domain",
    "weight": 1.0
   },
   "mixed_add": {
-   "checker": "mixed_sum",
-   "fixed": {},
-   "givens": [
-    "w1",
-    "n1",
-    "w2",
-    "n2",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "w1 n1/d + w2 n2/d as a mixed number",
+   "kind": "domain",
    "weight": 2.0
   },
   "mixed_add_story": {
-   "checker": "mixed_sum",
-   "fixed": {},
-   "givens": [
-    "w1",
-    "n1",
-    "w2",
-    "n2",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "w1 n1/d and w2 n2/d put together, told as a story, as a mixed number",
+   "kind": "domain",
    "weight": 1.0
   },
   "mixed_add_sub": {
-   "checker": "mixed_add_sub",
-   "fixed": {},
-   "givens": [
-    "w1",
-    "n1",
-    "w2",
-    "n2",
-    "w3",
-    "n3",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story",
+   "kind": "domain",
    "weight": 1.0
   },
   "mixed_from_model": {
-   "checker": "mixed_from_model",
-   "fixed": {},
-   "givens": [
-    "shapes"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the mixed number shown by equal shapes, each cut into the same number of equal parts",
+   "kind": "domain",
    "weight": 1.0
   },
   "mixed_missing": {
-   "checker": "mixed_missing",
-   "fixed": {},
-   "givens": [
-    "w1",
-    "n1",
-    "w2",
-    "n2",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the number to add to w1 n1/d to make w2 n2/d, told as a story",
+   "kind": "domain",
    "weight": 1.0
   },
   "mixed_missing_eq": {
-   "checker": "mixed_missing",
-   "fixed": {},
-   "givens": [
-    "w1",
-    "n1",
-    "w2",
-    "n2",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
+   "kind": "domain",
    "weight": 1.0
   },
   "mixed_sub": {
-   "checker": "mixed_difference",
-   "fixed": {},
-   "givens": [
-    "w1",
-    "n1",
-    "w2",
-    "n2",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "w1 n1/d − w2 n2/d as a mixed number",
+   "kind": "domain",
    "weight": 3.25
   },
   "mixed_sum_test": {
-   "checker": "mixed_sum_test",
-   "fixed": {},
-   "givens": [
-    "wholes",
-    "nums",
-    "d",
-    "t_w",
-    "t_n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether wholes + the sum of nums/d equals t_w t_n/d",
+   "kind": "domain",
    "weight": 3.0
   },
   "model_product": {
-   "checker": "model_product",
-   "fixed": {},
-   "givens": [
-    "shapes"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the product shown by equal shapes with the same fraction shaded",
+   "kind": "domain",
    "weight": 3.0
   },
   "model_product_test": {
-   "checker": "model_product_test",
-   "fixed": {},
-   "givens": [
-    "k",
-    "a_n",
-    "a_d",
-    "shapes"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the model of equal shapes shows k × a_n/a_d",
+   "kind": "domain",
    "weight": 1.0
   },
   "more_than_one": {
-   "checker": "more_than_one",
-   "fixed": {},
-   "givens": [
-    "k",
-    "a_n",
-    "a_d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether k × a_n/a_d is more than 1",
+   "kind": "domain",
    "weight": 1.0
   },
   "mul_1digit": {
-   "checker": "product",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the product a × b",
+   "kind": "domain",
    "weight": 8.3332
   },
   "mul_2by2": {
-   "checker": "product",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the product a × b",
+   "kind": "domain",
    "weight": 5.6666
   },
   "mul_area_model": {
-   "checker": "product",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the product a × b, from the parts of an area model",
+   "kind": "domain",
    "weight": 1.0
   },
   "mul_tens_by_ones": {
-   "checker": "partial_product",
-   "fixed": {},
-   "givens": [
-    "x",
-    "y"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "one part of an area model: a multiple of ten times a one-digit number",
+   "kind": "domain",
    "weight": 1.0
   },
   "mul_test": {
-   "checker": "product_test",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "c"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether a × b = c",
+   "kind": "domain",
    "weight": 3.0
   },
   "mul_then_add": {
-   "checker": "chain_mul_add",
-   "fixed": {},
-   "givens": [
-    "n",
-    "p1",
-    "p2",
-    "story"
-   ],
    "in_scope": true,
-   "method": "Multiply each and add, or add the prices and multiply once, whichever the skill bag keeps.",
-   "requested": "the total cost: n items at p1 each and n at p2 each",
+   "kind": "domain",
    "weight": 2.5
   },
   "mul_then_div": {
-   "checker": "chain_mul_div",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "c",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "(a × b) ÷ c: groups of equal size, then shared equally",
+   "kind": "domain",
    "weight": 1.0
   },
   "mul_then_group": {
-   "checker": "chain_mul_group",
-   "fixed": {},
-   "givens": [
-    "rows",
-    "per_row",
-    "size",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "how many containers of `size` hold rows × per_row items (every item packed)",
+   "kind": "domain",
    "weight": 2.0
   },
   "multiple_factor_test": {
-   "checker": "multiple_factor_test",
-   "fixed": {},
-   "givens": [
-    "m",
-    "of",
-    "b",
-    "factor"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether m is a multiple of `of` and is (or is not) a factor of b",
+   "kind": "domain",
    "weight": 1.0
   },
   "multiple_with_factor_test": {
-   "checker": "multiple_with_factor",
-   "fixed": {},
-   "givens": [
-    "m",
-    "of",
-    "k"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether m is a multiple of `of` and has k as a factor",
+   "kind": "domain",
    "weight": 1.0
   },
   "name_figure": {
-   "checker": "figure_name",
-   "fixed": {},
-   "givens": [
-    "figure"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the name of a figure: point, line, line segment, ray or angle",
+   "kind": "domain",
    "weight": 1.0
   },
   "order_fractions": {
-   "checker": "frac_ascending",
-   "fixed": {},
-   "givens": [
-    "f1",
-    "f2",
-    "f3"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the three fractions (each [numerator, denominator]) from least to greatest",
+   "kind": "domain",
    "weight": 1.5
   },
   "order_lengths": {
-   "checker": "lengths_ascending",
-   "fixed": {
-    "mid": "ft",
-    "small": "in"
-   },
-   "givens": [
-    "qs",
-    "units",
-    "small",
-    "mid"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "lengths in inches, feet and yards, from least to greatest, as inches",
+   "kind": "domain",
    "weight": 0.5
   },
   "order_units": {
-   "checker": "units_ascending",
-   "fixed": {},
-   "givens": [
-    "units"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "metric length units from smallest to largest",
+   "kind": "domain",
    "weight": 1.0
   },
   "order_whole": {
-   "checker": "ascending",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b",
-    "c",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the four numbers from least to greatest",
+   "kind": "domain",
    "weight": 2.0
   },
   "other_rectangle": {
-   "checker": "other_rectangle",
-   "fixed": {},
-   "givens": [
-    "A",
-    "l"
-   ],
    "in_scope": true,
-   "method": "Any other pair of sides whose product is A, checked to be a different rectangle: 1 by A, a\ntimes fact with product A, or a chosen side k with A ÷ k found by dividing, whichever the skill\nbag keeps.",
-   "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
+   "kind": "domain",
    "weight": 0.3333
   },
   "prime_test": {
-   "checker": "prime_test",
-   "fixed": {},
-   "givens": [
-    "n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether n is prime",
+   "kind": "domain",
    "weight": 4.0
   },
   "rect_area_units": {
-   "checker": "area_units",
-   "fixed": {},
-   "givens": [
-    "l",
-    "w",
-    "unit",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the area of an l by w rectangle and the unit it is measured in",
+   "kind": "domain",
    "weight": 4.3332999999999995
   },
   "rect_perimeter_units": {
-   "checker": "perimeter_units",
-   "fixed": {},
-   "givens": [
-    "l",
-    "w",
-    "unit",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the perimeter of an l by w rectangle and the unit it is measured in",
+   "kind": "domain",
    "weight": 3.3333
   },
   "regroup_units": {
-   "checker": "regroup_units",
-   "fixed": {},
-   "givens": [
-    "count",
-    "from_unit",
-    "to_unit"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "count from_units expressed in to_units",
+   "kind": "domain",
    "weight": 2.0
   },
   "round": {
-   "checker": "rounded",
-   "fixed": {},
-   "givens": [
-    "n",
-    "unit"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "n rounded to the nearest unit",
+   "kind": "domain",
    "weight": 2.0
   },
   "round_cards": {
-   "checker": "rounds_to_with_cards",
-   "fixed": {},
-   "givens": [
-    "cards",
-    "target",
-    "unit",
-    "want"
-   ],
    "in_scope": true,
-   "method": "The numbers that round to target lie from lo = target − unit/2 to hi = target + unit/2 − 1. Place\ncards from the highest place. While the number so far matches lo's digits, a card must be at least\nlo's digit in its place; while it matches hi's digits, at most hi's digit. Try the cards from the\nlargest down for the greatest number, from the smallest up for the least, and any card for some\nnumber (one trace per number it can be). If no card is left that fits a place, the card in the\nplace before comes back out and the next one is tried there.",
-   "requested": "the (greatest, least or any) number made of all the cards that rounds to target at the nearest unit",
+   "kind": "domain",
    "weight": 1.0
   },
   "round_test": {
-   "checker": "round_test",
-   "fixed": {},
-   "givens": [
-    "n",
-    "unit",
-    "target"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether n rounds to target at the nearest unit",
+   "kind": "domain",
    "weight": 8.5
   },
   "scale_read": {
-   "checker": "scale_read",
-   "fixed": {},
-   "givens": [
-    "scale",
-    "label"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the amount a measuring scale shows: its top mark is labelled `label`, the marks below it cut it into equal intervals",
+   "kind": "domain",
    "weight": 0.25
   },
   "side_from_area": {
-   "checker": "side_from_area",
-   "fixed": {},
-   "givens": [
-    "A",
-    "l",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the width of a rectangle with area A and length l",
+   "kind": "domain",
    "weight": 1.6665999999999999
   },
   "square_side": {
-   "checker": "square_side",
-   "fixed": {
-    "shape": "square"
-   },
-   "givens": [
-    "P",
-    "shape",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the side of a square with perimeter P",
+   "kind": "domain",
    "weight": 1.0
   },
   "step:add.decide_carry": {
-   "checker": "step:add.decide_carry",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of add.decide_carry",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:add.digit_on": {
-   "checker": "step:add.digit_on",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of add.digit_on",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:add.fact": {
-   "checker": "step:add.fact",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of add.fact",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:ang.decide_inner": {
-   "checker": "step:ang.decide_inner",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of ang.decide_inner",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:ang.read": {
-   "checker": "step:ang.read",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of ang.read",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:ang.straight": {
-   "checker": "step:ang.straight",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of ang.straight",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.decide_fits_high": {
-   "checker": "step:card.decide_fits_high",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.decide_fits_high",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.decide_fits_low": {
-   "checker": "step:card.decide_fits_low",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.decide_fits_low",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.decide_high_binds": {
-   "checker": "step:card.decide_high_binds",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.decide_high_binds",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.decide_low_binds": {
-   "checker": "step:card.decide_low_binds",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.decide_low_binds",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.decide_places_free": {
-   "checker": "step:card.decide_places_free",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.decide_places_free",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.largest_left": {
-   "checker": "step:card.largest_left",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2",
-    "in3"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.largest_left",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.put": {
-   "checker": "step:card.put",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2",
-    "in3",
-    "in4",
-    "in5",
-    "in6"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.put",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:card.smallest_left": {
-   "checker": "step:card.smallest_left",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2",
-    "in3"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of card.smallest_left",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cmp.decide_keep": {
-   "checker": "step:cmp.decide_keep",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cmp.decide_keep",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cmp.decide_more_places": {
-   "checker": "step:cmp.decide_more_places",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cmp.decide_more_places",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cmp.decide_next_place": {
-   "checker": "step:cmp.decide_next_place",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cmp.decide_next_place",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cmp.digits": {
-   "checker": "step:cmp.digits",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cmp.digits",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:cnt.choose": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:cnt.decide_keep": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.intervals": {
-   "checker": "step:cnt.intervals",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.intervals",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.items": {
-   "checker": "step:cnt.items",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.items",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.level": {
-   "checker": "step:cnt.level",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.level",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.next": {
-   "checker": "step:cnt.next",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.next",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.parts": {
-   "checker": "step:cnt.parts",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.parts",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.prev": {
-   "checker": "step:cnt.prev",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.prev",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:cnt.shaded": {
-   "checker": "step:cnt.shaded",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of cnt.shaded",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:dec.in_units": {
-   "checker": "step:dec.in_units",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of dec.in_units",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:dec.read": {
-   "checker": "step:dec.read",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of dec.read",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:dec.read_model": {
-   "checker": "step:dec.read_model",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of dec.read_model",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:dist.decide_from_candidate": {
-   "checker": "step:dist.decide_from_candidate",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of dist.decide_from_candidate",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:div.decide_divide": {
-   "checker": "step:div.decide_divide",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of div.decide_divide",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:div.fact": {
-   "checker": "step:div.fact",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of div.fact",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:div.one": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:div.qdigit": {
-   "checker": "step:div.qdigit",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of div.qdigit",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:div.self": {
-   "checker": "step:div.self",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of div.self",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:eq.write_difference": {
-   "checker": "step:eq.write_difference",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of eq.write_difference",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:eq.write_frac_sum": {
-   "checker": "step:eq.write_frac_sum",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2",
-    "in3"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of eq.write_frac_sum",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:eq.write_product": {
-   "checker": "step:eq.write_product",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of eq.write_product",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:eq.write_quotient": {
-   "checker": "step:eq.write_quotient",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of eq.write_quotient",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:eq.write_total": {
-   "checker": "step:eq.write_total",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of eq.write_total",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:fac.decide_go_on": {
-   "checker": "step:fac.decide_go_on",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of fac.decide_go_on",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:fac.decide_stop": {
-   "checker": "step:fac.decide_stop",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of fac.decide_stop",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:fac.is_prime": {
-   "checker": "step:fac.is_prime",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of fac.is_prime",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:fac.one": {
-   "checker": "step:fac.one",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of fac.one",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:fac.pick_side": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:fac.recall_pair": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:frac.as_whole": {
-   "checker": "step:frac.as_whole",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.as_whole",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:frac.cmp_like": {
-   "checker": "step:frac.cmp_like",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2",
-    "in3"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.cmp_like",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:frac.decide_num_same": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:frac.decide_same": {
-   "checker": "step:frac.decide_same",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.decide_same",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:frac.of_parts": {
-   "checker": "step:frac.of_parts",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.of_parts",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:frac.unit_count": {
-   "checker": "step:frac.unit_count",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.unit_count",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:frac.via_benchmark": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:frac.via_gap": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:frac.via_numerators": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:frac.whole_as": {
-   "checker": "step:frac.whole_as",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of frac.whole_as",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:geo.is_square": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:geo.rect_sides": {
-   "checker": "step:geo.rect_sides",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of geo.rect_sides",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:geo.rect_sides_from": {
-   "checker": "step:geo.rect_sides_from",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of geo.rect_sides_from",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:geo.side_count": {
-   "checker": "step:geo.side_count",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of geo.side_count",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:ins.decide_here": {
-   "checker": "step:ins.decide_here",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of ins.decide_here",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:line.count_on": {
-   "checker": "step:line.count_on",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of line.count_on",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:logic.and": {
-   "checker": "step:logic.and",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of logic.and",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:logic.and_not": {
-   "checker": "step:logic.and_not",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of logic.and_not",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:mix.decide_keep": {
-   "checker": "step:mix.decide_keep",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mix.decide_keep",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:mix.decide_no_trade": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:mix.decide_wholes_differ": {
-   "checker": "step:mix.decide_wholes_differ",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mix.decide_wholes_differ",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:mul.double": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:mul.fact": {
-   "checker": "step:mul.fact",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mul.fact",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:mul.one": {
-   "checker": "step:mul.one",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mul.one",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:mul.square_fact": {
-   "checker": "step:mul.square_fact",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of mul.square_fact",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:name.periods": {
-   "checker": "step:name.periods",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of name.periods",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:name.read": {
-   "checker": "step:name.read",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of name.read",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:ord.by_digit": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:ord.by_places": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:ord.decide_next_place": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:ord.next": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:ord.place": {
-   "checker": "step:ord.place",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of ord.place",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.add_ten": {
-   "checker": "step:pv.add_ten",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.add_ten",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.all_zero": {
-   "checker": "step:pv.all_zero",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.all_zero",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.bring_down": {
-   "checker": "step:pv.bring_down",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.bring_down",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.compose": {
-   "checker": "step:pv.compose",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.compose",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.count_places": {
-   "checker": "step:pv.count_places",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.count_places",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.decide_no_term": {
-   "checker": "step:pv.decide_no_term",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.decide_no_term",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:pv.digit_up": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.div10": {
-   "checker": "step:pv.div10",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.div10",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.half_unit": {
-   "checker": "step:pv.half_unit",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.half_unit",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.ones": {
-   "checker": "step:pv.ones",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.ones",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.place_of": {
-   "checker": "step:pv.place_of",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.place_of",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.place_of_unit": {
-   "checker": "step:pv.place_of_unit",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.place_of_unit",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.place_ratio": {
-   "checker": "step:pv.place_ratio",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.place_ratio",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.split": {
-   "checker": "step:pv.split",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.split",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.tens_count": {
-   "checker": "step:pv.tens_count",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.tens_count",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.term_hundred_thousands": {
-   "checker": "step:pv.term_hundred_thousands",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.term_hundred_thousands",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.term_hundreds": {
-   "checker": "step:pv.term_hundreds",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.term_hundreds",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.term_ten_thousands": {
-   "checker": "step:pv.term_ten_thousands",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.term_ten_thousands",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.term_tens": {
-   "checker": "step:pv.term_tens",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.term_tens",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.term_thousands": {
-   "checker": "step:pv.term_thousands",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.term_thousands",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.times_pow10": {
-   "checker": "step:pv.times_pow10",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.times_pow10",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.unit_product": {
-   "checker": "step:pv.unit_product",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.unit_product",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:pv.zero_out": {
-   "checker": "step:pv.zero_out",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of pv.zero_out",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:qty.groups_total": {
-   "checker": "step:qty.groups_total",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of qty.groups_total",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:qty.how_many": {
-   "checker": "step:qty.how_many",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of qty.how_many",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:qty.share": {
-   "checker": "step:qty.share",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of qty.share",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.add_to_make": {
-   "checker": "step:rel.add_to_make",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.add_to_make",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.area": {
-   "checker": "step:rel.area",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.area",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.area_side": {
-   "checker": "step:rel.area_side",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.area_side",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.arrays": {
-   "checker": "step:rel.arrays",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.arrays",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.equal_groups_total": {
-   "checker": "step:rel.equal_groups_total",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.equal_groups_total",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.equation_addend": {
-   "checker": "step:rel.equation_addend",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.equation_addend",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.how_many_groups": {
-   "checker": "step:rel.how_many_groups",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.how_many_groups",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.join": {
-   "checker": "step:rel.join",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.join",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.missing_part": {
-   "checker": "step:rel.missing_part",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.missing_part",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.perimeter": {
-   "checker": "step:rel.perimeter",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.perimeter",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:rel.same_count": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.share_equally": {
-   "checker": "step:rel.share_equally",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.share_equally",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.square_area": {
-   "checker": "step:rel.square_area",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.square_area",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.square_perimeter": {
-   "checker": "step:rel.square_perimeter",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2",
-    "in3"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.square_perimeter",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.square_side": {
-   "checker": "step:rel.square_side",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.square_side",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rel.take_away": {
-   "checker": "step:rel.take_away",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1",
-    "in2"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rel.take_away",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rem.decide_drop": {
-   "checker": "step:rem.decide_drop",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rem.decide_drop",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:rnd.decide_down": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:rnd.decide_down_half": {
-   "checker": "step:rnd.decide_down_half",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of rnd.decide_down_half",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:scale.one_interval": {
-   "checker": "step:scale.one_interval",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of scale.one_interval",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:sub.decide_lend_here": {
-   "checker": "step:sub.decide_lend_here",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of sub.decide_lend_here",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:sub.decide_no_regroup": {
-   "checker": "step:sub.decide_no_regroup",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of sub.decide_no_regroup",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:sub.fact": {
-   "checker": "step:sub.fact",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of sub.fact",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:sub.self": {
-   "checker": "step:sub.self",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of sub.self",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:test.ends_0_or_5": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:test.equal": {
-   "checker": "step:test.equal",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of test.equal",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "step:test.even": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:test.is_equal": {
-   "checker": "step:test.is_equal",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of test.is_equal",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:test.is_greater": {
-   "checker": "step:test.is_greater",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of test.is_greater",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:test.is_less": {
-   "checker": "step:test.is_less",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of test.is_less",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:test.relation": {
-   "checker": "step:test.relation",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of test.relation",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:test.zero": {
-   "checker": "step:test.zero",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of test.zero",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:unit.area": {
-   "checker": "step:unit.area",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of unit.area",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:unit.compare": {
-   "checker": "step:unit.compare",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of unit.compare",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:unit.factor": {
-   "checker": "step:unit.factor",
-   "fixed": {},
-   "givens": [
-    "in0",
-    "in1"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of unit.factor",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "step:unit.perimeter": {
-   "checker": "step:unit.perimeter",
-   "fixed": {},
-   "givens": [
-    "in0"
-   ],
    "in_scope": false,
-   "method": null,
-   "params": {},
-   "requested": "the result of one step of unit.perimeter",
-   "weight": 0.0,
-   "written": "anchor written where missing (P step 4)"
+   "kind": "domain",
+   "weight": 0.0
   },
   "straight_test": {
-   "checker": "straight_test",
-   "fixed": {},
-   "givens": [
-    "figure"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the angle between two rays (their directions in degrees) is a straight angle",
+   "kind": "domain",
    "weight": 1.0
   },
   "sub_multi": {
-   "checker": "difference",
-   "fixed": {},
-   "givens": [
-    "a",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the difference a − b",
+   "kind": "domain",
    "weight": 8.0
   },
   "sub_then_div": {
-   "checker": "chain_sub_div",
-   "fixed": {},
-   "givens": [
-    "total",
-    "used",
-    "size",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "(total − used) ÷ size, with what is left over treated as the story says",
+   "kind": "domain",
    "weight": 1.0
   },
   "sum_times": {
-   "checker": "sum_times",
-   "fixed": {},
-   "givens": [
-    "nums",
-    "d",
-    "days",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "days × (the sum of nums/d), as a mixed number, told as a story",
+   "kind": "domain",
    "weight": 1.0
   },
   "th_expr": {
-   "checker": "th_expr",
-   "fixed": {
-    "hundredths": 100,
-    "tenths": 10
-   },
-   "givens": [
-    "a",
-    "b",
-    "tenths",
-    "hundredths"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the expression in hundredths equal to a/10 + b/100",
+   "kind": "domain",
    "weight": 4.0
   },
   "th_expr_model": {
-   "checker": "th_expr_model",
-   "fixed": {},
-   "givens": [
-    "models"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the expression in hundredths for a tenths model and a hundredths model",
+   "kind": "domain",
    "weight": 2.0
   },
   "th_missing": {
-   "checker": "th_missing_tenths",
-   "fixed": {
-    "hundredths": 100,
-    "tenths": 10
-   },
-   "givens": [
-    "b",
-    "t",
-    "story",
-    "tenths",
-    "hundredths"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the tenths that make ?/10 + b/100 = t/100",
+   "kind": "domain",
    "weight": 2.0
   },
   "to_improper": {
-   "checker": "improper",
-   "fixed": {},
-   "givens": [
-    "w",
-    "n",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the mixed number w n/d as a fraction",
+   "kind": "domain",
    "weight": 1.0
   },
   "to_mixed": {
-   "checker": "to_mixed",
-   "fixed": {},
-   "givens": [
-    "n",
-    "d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the fraction n/d (more than 1) as a mixed number",
+   "kind": "domain",
    "weight": 1.0
   },
   "to_whole": {
-   "checker": "to_whole",
-   "fixed": {},
-   "givens": [
-    "n",
-    "d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the fraction that is added to n/d to make 1 whole",
+   "kind": "domain",
    "weight": 1.0
   },
   "turn_degrees": {
-   "checker": "turn_degrees",
-   "fixed": {
-    "turn": "circle"
-   },
-   "givens": [
-    "n",
-    "d",
-    "turn"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the degrees in n/d of a full turn",
+   "kind": "domain",
    "weight": 6.0
   },
   "whole_minus_times": {
-   "checker": "whole_minus_times",
-   "fixed": {},
-   "givens": [
-    "whole",
-    "a_n",
-    "a_d",
-    "k",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "what is left of `whole` after k pieces of a_n/a_d are used, as a mixed number",
+   "kind": "domain",
    "weight": 1.0
   },
   "whole_times": {
-   "checker": "whole_times",
-   "fixed": {},
-   "givens": [
-    "k",
-    "a_n",
-    "a_d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "k × a_n/a_d as a fraction",
+   "kind": "domain",
    "weight": 2.0
   },
   "whole_times_missing": {
-   "checker": "missing_whole_times",
-   "fixed": {},
-   "givens": [
-    "a_n",
-    "d",
-    "m",
-    "c_n"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "the whole number □ that makes □ × a_n/d = m × c_n/d true",
+   "kind": "domain",
    "weight": 1.0
   },
   "whole_times_mixed": {
-   "checker": "whole_times_mixed",
-   "fixed": {},
-   "givens": [
-    "k",
-    "a_n",
-    "a_d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "k equal pieces of a_n/a_d, told as a story, as a mixed number",
+   "kind": "domain",
    "weight": 3.0
   },
   "whole_times_story": {
-   "checker": "whole_times",
-   "fixed": {},
-   "givens": [
-    "k",
-    "a_n",
-    "a_d",
-    "story"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "k equal pieces of a_n/a_d, told as a story, as a fraction",
+   "kind": "domain",
    "weight": 5.0
   },
   "whole_times_test": {
-   "checker": "whole_times_test",
-   "fixed": {},
-   "givens": [
-    "k",
-    "a_n",
-    "a_d",
-    "m",
-    "c_n",
-    "c_d"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether k × a_n/a_d equals m × c_n/c_d",
+   "kind": "domain",
    "weight": 8.0
   },
   "words_compare_test": {
-   "checker": "words_relation_test",
-   "fixed": {},
-   "givens": [
-    "words",
-    "op",
-    "b"
-   ],
    "in_scope": true,
-   "method": null,
-   "requested": "whether the statement (number named by words) op b is true",
+   "kind": "domain",
    "weight": 2.0
   }
  },
