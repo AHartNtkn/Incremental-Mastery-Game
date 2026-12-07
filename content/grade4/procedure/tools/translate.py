@@ -31,7 +31,7 @@ DIGITS = 7                      # longest numeral a number field accepts (the ba
 
 CONVENTIONS = {
     "carriers": ["number-card", "digit-cell", "fraction-card", "decimal-card", "word-card", "phrase-card",
-                 "figure", "option-chip", "board-detent", "row-gap", "answer-slot", "chart-cell", "tray-tile"],
+                 "figure", "option-chip", "board-detent", "row-gap", "answer-slot", "chart-cell", "tray-tile", "take-zone"],
     "readers": [],
     "drag_templates": {
         "option-drop": {"pick": "the step's input carriers, as one ordered group", "drops": "one option-chip of the type's vocabulary",
@@ -55,6 +55,8 @@ CONVENTIONS = {
                        "snap": "the label under the pointer", "effects": "the place is marked"},
         "slot-fill": {"pick": "one visible value", "drops": "the slot the step fills", "snap": "the slot under the pointer",
                       "effects": "the value sits in the slot"},
+        "take": {"pick": "one visible value", "drops": "the step type's one take zone, the same for every step of the type",
+                 "snap": "the zone under the pointer", "effects": "the value is taken as it is: the product is a new card holding it"},
     },
     "field_templates": {
         "number-field": {"language": f"whole numbers written with at most {DIGITS} digits", "parse": "integer"},
@@ -94,7 +96,8 @@ CONVENTIONS = {
                        "cell-of-product": "the empty chart-cell of a product, which names the step (tools/chart.py place_of)",
                        "empty-product": "an empty product place of the item",
                        "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
-                       "places-of-chart": "the place labels of the chart holding the picked digit's number"},
+                       "places-of-chart": "the place labels of the chart holding the picked digit's number",
+                       "take": "the step type's one take zone: the response is the picked carrier's value"},
         "field": "a field template has no drop: its pick binds the step type's ports; the response is constructed in the field by dragging, never typed (§7.18 rule 8), by the construction the skill's interface gives it",
     },
     "laws": {
@@ -104,6 +107,7 @@ CONVENTIONS = {
         "gap-drop": {"pick": {"binds": "one", "state": "unplaced"}, "drop": {"on": "row-gap", "among": "gaps-of-row"}},
         "place-drop": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "digit-cell", "among": "places-of-chart"}},
         "slot-fill": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "answer-slot", "among": "empty-product"}},
+        "take": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "take-zone", "among": "take"}},
         "tile-to-cell": {"pick": {"binds": "one", "state": "tray"}, "drop": {"on": "chart-cell", "among": "cell-of-product"}},
         **{f: {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": None}
            for f in ("number-field", "chart-field", "fraction-field", "decimal-field", "count-unit-field", "pair-field",
@@ -278,8 +282,9 @@ def _candidates(rule, occ):
         out.append(("drag", tpl, [field_m(tpl, s) for s, _ in occ]))
         out.append(("drag", "number-board", None, "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"))
         return out
-    if rule == "copy":                     # base: drag a value to a place; any value shown can be dragged there
+    if rule == "copy":                     # base: a value taken as it is; any value shown can be taken
         out.append(("drag", "slot-fill", [(len(c["shown"]), 1) for _, c in occ]))
+        out.append(("drag", "take", [(len(c["shown"]), 1) for _, c in occ]))
         return out
     if rule == "ans.state":                # base: the answer's parts written in the answer boxes, committed once
         out.append(("drag", "answer-field", const(10 ** DIGITS)))
@@ -389,7 +394,7 @@ def response_values(rule, tpl, c):
             if w in left:
                 left.remove(w)
         return {x for x in left if _ints(x)}
-    if tpl == "slot-fill" and rule == "copy":
+    if tpl in ("slot-fill", "take") and rule == "copy":
         return {x for x in c["shown"] if _ints(x)}
     if tpl == "gap-drop" and rule == "ord.place":
         return set(range(P._place_gap(c["inputs"])[1] + 1))

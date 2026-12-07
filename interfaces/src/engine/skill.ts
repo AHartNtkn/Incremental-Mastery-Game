@@ -30,7 +30,9 @@ import type { Draw } from "./skillfree";
 import type { Carrier, Item, Move, MoveSpec, ScriptStep, SkillModule, TraceStep } from "./types";
 
 /** One step type's component: its template, and for a choice the options its chips show. */
-export type Component = { template: string; options?: unknown[] };
+/** A step type's component: its template, a choice's options, and for a step of the base (a value taken as
+ *  it is), `base`: it is an act only where a problem asks it; elsewhere its result stands where its input does. */
+export type Component = { template: string; options?: unknown[]; base?: boolean };
 
 /** One of a skill's problems as the problems stage stores it: the page's values and the worked solution,
  *  whose step `answer` is the step the problem asks for. `needs`: skills beyond the skill's own
@@ -272,9 +274,9 @@ export class SkillBook {
       };
       for (const st of q.steps) {
         values.set(st.id, st.result);
-        if (!this.components[st.rule]) {
+        if (!this.components[st.rule] || (this.components[st.rule].base && `step:${st.id}` !== q.answer)) {
           // a step with no component (the base `copy`: a value taken as it is) is no act: its result is its input's carrier
-          if (st.inputs.length !== 1) throw new Error(`${key}: step ${st.id} (${st.rule}) has no component and is not a copy of one value`);
+          if (st.inputs.length !== 1) throw new Error(`${key}: step ${st.id} (${st.rule}) is no act and is not a copy of one value`);
           at.set(st.id, carrierOf(st.inputs[0]));
           continue;
         }
@@ -319,6 +321,7 @@ export class SkillBook {
         return { inputs: bind.map((id) => this.valueOf(s, id)), right: j === "right", unscored: j === "out" };
       },
       stateKey: (s) => canon(s.acts),
+      valueOf: (s, id) => this.valueOf(s, id),
     };
   }
 }

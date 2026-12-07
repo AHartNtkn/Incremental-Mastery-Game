@@ -85,6 +85,8 @@ for (const [r, m] of optionsOf) {
   for (const [q, n] of optionsOf) if (vocabKey(q) === vocabKey(r)) for (const k of [...n.keys()]) if (!opts.some((o) => canon(o) === k)) m.set(k, n.get(k));
   for (const o of opts) m.delete(canon(o));
 }
+// a step of the base (a value taken as it is) is an act only where a problem asks it (engine/skill.ts)
+if (components.copy) components.copy.base = true;
 for (const [r, m] of optionsOf) components[r].options = [...m.values()].sort((a, b) => canon(a).localeCompare(canon(b)));
 
 const findings: string[] = [];
@@ -92,7 +94,7 @@ const items: Record<string, SkillRecord> = {};
 const report: Record<string, { problems: number; group: number; guess: number; met: boolean }> = {};
 for (const f of solved) {
   if (!f.seeds.length) { findings.push(`${f.node}: no problems`); continue; }
-  const missing = [...new Set(f.seeds.flatMap((x) => x.traces[0].steps.map((s) => s.rule)))].filter((r) => !components[r] && !(r === "copy"));
+  const missing = [...new Set(f.seeds.flatMap((x) => x.traces[0].steps.map((s) => s.rule)))].filter((r) => !components[r]);
   if (missing.length) { findings.push(`${f.node}: no component for ${missing.join(", ")}`); continue; }
   // a problem whose asked step has no component (a value taken as it is) poses no act that could answer it
   const askedRule = (x: Seed) => x.traces[0].steps.find((s) => `step:${s.id}` === x.traces[0].answer)?.rule;
@@ -102,11 +104,14 @@ for (const f of solved) {
   if (!f.seeds.length) continue;
   const problems: SkillProblem[] = f.seeds.map((x) => ({ givens: x.givens, steps: x.traces[0].steps, answer: x.traces[0].answer, ...(x.needs?.length ? { needs: x.needs } : {}) }));
   const asked = problems.map((q) => q.steps.find((s) => `step:${s.id}` === q.answer)!);
-  // the answer classes: problems with the same answer are one class
-  const keys: string[] = [];
-  const classes = asked.map((st) => { const k = canon(st.result); const i = keys.indexOf(k); return i >= 0 ? i : keys.push(k) - 1; });
-  // random play on one problem: the asked step's component guessed, and for a choice of what to use, the pick
+  // the answer classes: problems one fixed answer passes together are one class. For a step, its result. For
+  // a choice of what to use (a where-step), the player holds the operation, so a fixed answer is a fixed
+  // pick: the carriers taken, by where they stand on the page
   const where = f.node.startsWith("aux:");
+  const keys: string[] = [];
+  const classes = asked.map((st) => { const k = canon(where ? [...st.inputs].sort() : st.result); const i = keys.indexOf(k); return i >= 0 ? i : keys.push(k) - 1; });
+  // random play on one problem: the asked step's component guessed; for a where-step, the pick alone (the
+  // operation on what was picked is held)
   const g1 = Math.max(...asked.map((st, k) => {
     const g = types.types[st.rule]?.g ?? 1;
     if (!where) return g;
@@ -119,10 +124,12 @@ for (const f of solved) {
     });
     if (want.some((w) => w === undefined || !page.includes(w))) return g;     // the inputs are made on the way: no pick counted
     // a random ordered pick of as many carriers as the step takes holds the asked values with this chance
-    return g * want.reduce((p, w) => p * page.filter((v) => v === w).length / page.length, 1);
+    return want.reduce((p, w) => p * page.filter((v) => v === w).length / page.length, 1);
   }));
   const needs = Object.fromEntries(problems.flatMap((q, k) => (q.needs?.length ? [[k, q.needs]] : [])));
-  const whole = asked.every((st) => FINITE.has(st.rule));
+  // a step with a declared finite domain is posed whole (theory/137); a choice of what to use is not: its
+  // skill is the pick, whatever the operation's domain
+  const whole = !where && asked.every((st) => FINITE.has(st.rule));
   // where the asked step gives one answer on every problem of the skill and no case of the skill is left
   // unshown, holding that answer is holding the skill, so an answer sheet is no skill-free strategy (theory/135)
   const sheet = keys.length > 1 || !!f.uncovered?.length;

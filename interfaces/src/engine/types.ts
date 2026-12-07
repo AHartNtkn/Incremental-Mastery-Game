@@ -244,6 +244,8 @@ export interface Item<S> {
    *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
    *  over a play tree too large to walk. */
   stateKey?(s: S): string;
+  /** The value a carrier holds in s (a component that takes a value as it is reads it here). */
+  valueOf?(s: S, id: string): unknown;
   /** The bank problem whose stored worked solutions this item poses (content/<subject>/procedure/bank,
    *  note 15 §7.16). G10 fails an item without one. */
   problem?: string;

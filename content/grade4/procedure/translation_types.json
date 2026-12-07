@@ -13,7 +13,8 @@
    "row-gap",
    "answer-slot",
    "chart-cell",
-   "tray-tile"
+   "tray-tile",
+   "take-zone"
   ],
   "readers": [],
   "drag_templates": {
@@ -58,6 +59,12 @@
     "drops": "the slot the step fills",
     "snap": "the slot under the pointer",
     "effects": "the value sits in the slot"
+   },
+   "take": {
+    "pick": "one visible value",
+    "drops": "the step type's one take zone, the same for every step of the type",
+    "snap": "the zone under the pointer",
+    "effects": "the value is taken as it is: the product is a new card holding it"
    }
   },
   "field_templates": {
@@ -131,7 +138,8 @@
     "cell-of-product": "the empty chart-cell of a product, which names the step (tools/chart.py place_of)",
     "empty-product": "an empty product place of the item",
     "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
-    "places-of-chart": "the place labels of the chart holding the picked digit's number"
+    "places-of-chart": "the place labels of the chart holding the picked digit's number",
+    "take": "the step type's one take zone: the response is the picked carrier's value"
    },
    "field": "a field template has no drop: its pick binds the step type's ports; the response is constructed in the field by dragging, never typed (\u00a77.18 rule 8), by the construction the skill's interface gives it"
   },
@@ -196,6 +204,17 @@
     "drop": {
      "on": "answer-slot",
      "among": "empty-product"
+    }
+   },
+   "take": {
+    "pick": {
+     "binds": "ports",
+     "order": "ordered",
+     "state": "any"
+    },
+    "drop": {
+     "on": "take-zone",
+     "among": "take"
     }
    },
    "tile-to-cell": {
@@ -811,12 +830,18 @@
   },
   "copy": {
    "mode": "drag",
-   "template": null,
+   "template": "take",
+   "g": 0.142857143,
    "candidates": [
     {
      "template": "slot-fill",
      "eligible": false,
      "why": "drops onto a place reserved for one stored step"
+    },
+    {
+     "template": "take",
+     "eligible": true,
+     "g": 0.142857143
     }
    ]
   },

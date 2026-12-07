@@ -423,6 +423,16 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         </div>
       );
     }
+    if (law.drop.among === "take") {
+      // one zone per step type: the picked carrier's value is taken as it is (its product is that value)
+      const kinds = cat.visible(item.palette).filter((sp) => sp.template === t).map((sp) => sp.kind).sort();
+      return kinds.map((k) => (
+        <div key={`${t}:${k}`} className="take" data-template={t} data-kind={k} role="button" aria-label={instrument.names?.[k] ?? "take"}
+          onClick={() => tryCommit(picked.length === 1 && item.valueOf ? act(t, picked, canon(item.valueOf(s, picked[0])), undefined, k) : undefined, "Pick one card to take.")}>
+          {instrument.names?.[k] ?? "take"}
+        </div>
+      ));
+    }
     if (chart && (law.drop.among === "empty-product" || law.drop.on === "chart-cell")) return null; // the chart's cells
     if (law.drop.among === "empty-product") {
       const places = [...new Set((byTemplate.get(t) ?? []).map((o) => String(o.args[0])))]; // an empty place shows only while it is empty

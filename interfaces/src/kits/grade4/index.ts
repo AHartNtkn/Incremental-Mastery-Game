@@ -46,6 +46,7 @@ const PRODUCT: Record<string, string> = {
   "relation-field": "phrase-card",
   "equation-field": "phrase-card",
   "answer-field": "answer-slot",
+  "take": "number-card",                                          // a value taken as it is: a card holding it
   "word-field": "word-card",
 };
 // the chart's place labels, lowest place first (the chart-field's declared places)
