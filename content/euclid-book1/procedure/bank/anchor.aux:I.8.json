@@ -4,79 +4,121 @@
  "item": null,
  "anchor_of": "I.8",
  "written_anchor": "aux:I.8",
- "taken_from": "square_greater_than_rhombus",
+ "taken_from": "isosceles_perpendiculars_bisect",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AE"
+    "s:AB"
    ],
    [
-    "s:AE"
+    "s:AC"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AB"
+    "s:AO"
    ],
    [
-    "s:EF"
+    "s:AO"
    ]
   ],
   "h3": [
    "=",
    [
-    "s:AF"
+    "s:BO"
    ],
    [
-    "s:BE"
+    "s:CO"
    ]
   ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.28377338,
+    0.286589478
+   ]
+  },
   "A": {
    "pt": "A",
    "at": [
-    0.237403792,
-    0.248940321
+    0.436877889,
+    0.857983283
    ]
   },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.509731949,
+    0.444807372
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.776177256,
+    0.373413567
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "a:AOE"
+   ],
+   [
+    "a:AOF"
+   ]
+  ],
   "E": {
    "pt": "E",
    "at": [
-    0.825192417,
-    0.602119358
+    0.654975318,
+    0.546507874
    ]
   },
   "F": {
    "pt": "F",
    "at": [
-    0.425192417,
-    0.602119358
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.637403792,
-    0.248940321
+    0.338464207,
+    0.490698425
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BE"
+   "seg": "AC"
   },
   "d3": {
-   "seg": "EF"
+   "seg": "BC"
   },
   "d4": {
-   "seg": "AF"
+   "seg": "BE"
   },
   "d5": {
-   "seg": "AE"
-  }
+   "seg": "CF"
+  },
+  "d6": {
+   "seg": "AO"
+  },
+  "l1": [
+   "line",
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "AFB"
+  ],
+  "l3": [
+   "line",
+   "BOE"
+  ],
+  "l4": [
+   "line",
+   "COF"
+  ]
  },
  "traces": [
   {
@@ -89,51 +131,58 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:A",
-      "given:E",
-      "given:F",
       "given:B",
       "given:A",
-      "given:E"
+      "given:O",
+      "given:C",
+      "given:A",
+      "given:O"
      ],
      "result": [
       "=",
       [
-       "a:AEF"
+       "a:BAO"
       ],
       [
-       "a:BAE"
+       "a:CAO"
       ]
      ],
-     "reason": "the triangles AEF and EAB have EA, EF equal to AE, AB and the base AF equal to EB: the angle AEF equals the angle EAB, so that: AE falls on AB and EF making the alternate angles EAB and AEF equal: AB is parallel to EF",
+     "reason": "the triangles ABO and ACO have AB, AO equal to AC, AO, and the bases BO, CO equal: the angles BAO and CAO are equal, so AO bisects the angle at the vertex, so that: AO bisects the vertical angle BAC and the angle FOE between the perpendiculars",
      "aux": {
-      "for": "I.27",
-      "at": "s6"
+      "for": "goal",
+      "at": "s22"
      }
     },
     {
      "id": "s2",
-     "rule": "I.27",
+     "rule": "g.state",
      "inputs": [
       "step:s1",
-      "given:B",
-      "given:A",
-      "given:E",
-      "given:F",
-      "given:A",
-      "given:E"
+      "given:h4"
      ],
      "result": [
-      "par",
-      "AB",
-      "EF"
+      [
+       "=",
+       [
+        "a:BAO"
+       ],
+       [
+        "a:CAO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AOE"
+       ],
+       [
+        "a:AOF"
+       ]
+      ]
      ],
-     "reason": "AE falls on AB and EF making the alternate angles EAB and AEF equal: AB is parallel to EF, so that: the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
+     "reason": "AO bisects the vertical angle BAC and the angle FOE between the perpendiculars"
     }
    ]
   }
- ],
- "beyond": [
-  "I.27"
  ]
 }

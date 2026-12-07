@@ -280,6 +280,10 @@ def build(bank, atom, t, o, qid):
         step["expansion"] = _bring_in(st["expansion"], bank[qid]["givens"], givens)
     if not t.startswith("pick:"):
         step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
+    elif isinstance(step.get("pick"), dict):
+        # the anchor poses the one kind it anchors: a source step using several kinds of the card's
+        # conclusion carries one unit per kind (note 149 R1), and the anchor isolates this one
+        step["pick"] = dict(step["pick"], goal=t[len("pick:"):].rsplit(":", 1)[0])
     if not t.startswith("aux:"):
         step.pop("aux", None)
     steps = [step] + tail
@@ -390,6 +394,15 @@ def _bring_in(expansion, source, givens):
     return out
 
 
+def _plain(sts):
+    """The steps without their picks and choices, in every scope."""
+    for z in sts:
+        z.pop("pick", None)
+        z.pop("aux", None)
+        _plain(z.get("expansion") or [])
+    return sts
+
+
 def _container(steps, st, scope=()):
     """The list of steps that holds st, and the path of supposition ids to it."""
     for x in steps:
@@ -425,6 +438,9 @@ def _slice(bank, qid, st, givens, where, holds, drawn):
         anc.add(y)
         todo += [str(i).partition("#")[0][5:] for i in byid[y].get("inputs") or [] if str(i).startswith("step:")]
     k = next(n for n, x in enumerate(src) if x is st)
+    if at == st["id"]:
+        # the step ends its scope's argument (it refutes the supposition): it is posed alone, on what was drawn
+        return [], drawn
     # the steps the choice reaches (note 147 §4: through its product, or a joined line's two ends); a step the
     # purpose reads that the choice does not reach is no part of doing it, and its result is given
     ends = set(st["result"]["seg"]) if st["rule"] == "g.join" and isinstance(st.get("result"), dict) \
@@ -474,7 +490,8 @@ def _slice(bank, qid, st, givens, where, holds, drawn):
             if q in x:
                 y[q] = copy.deepcopy(x[q])
         if x.get("expansion"):
-            y["expansion"] = _bring_in(x["expansion"], bank[qid]["givens"], givens)
+            # an argument the slice takes whole keeps no pick or choice of its own: only the construction is posed
+            y["expansion"] = _plain(_bring_in(x["expansion"], bank[qid]["givens"], givens))
         steps.append(y)
         if x["id"] == at:
             # what was drawn before the step it is for, less what the slice itself draws

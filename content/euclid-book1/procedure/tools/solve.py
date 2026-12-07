@@ -1277,6 +1277,25 @@ def square_secant(params):
 
 # ---------------------------------------------------------------- quad_bisectors_angle
 
+def quad_angle_sum(t, A, B, C, D):
+    """The four angles of the four-sided figure ABCD, with no re-entrant angle, together equal four right
+    angles: the diameter AC cuts it into the triangles ABC and ACD, whose angles make up its four (I.32 on
+    each). Euclid states this for no figure but the triangle (the corollaries printed after I.32 are
+    Proclus's, added in Simson's edition: Heath on I.32), so it is proved where it is used."""
+    a, b, c, d = (x.value["pt"] for x in (A, B, C, D))
+    if not t.drawn(a, c):
+        t.step("g.join", [A, C], f"join {a}{c}, cutting the figure into the triangles {a}{b}{c} and {a}{c}{d}")
+    s1 = t.step("I.32.sum", [A, B, C], f"the three angles of the triangle {a}{b}{c} together equal two right angles")
+    s2 = t.step("I.32.sum", [A, C, D], f"and those of the triangle {a}{c}{d}")
+    s = t.step("ax.add", [s1, s2], f"add the equals: the six angles of the two triangles together equal four right angles",
+               result=eq([ang(c, a, b), ang(a, b, c), ang(a, c, b), ang(d, a, c), ang(a, c, d), ang(a, d, c)], ["R"] * 4))
+    wa = t.step("fig.ang_sum", [D, A, B, C], f"{a}{c} lies inside the angle {d}{a}{b}, so that angle is made up of {d}{a}{c} and {c}{a}{b}")
+    wc = t.step("fig.ang_sum", [B, C, D, A], f"{c}{a} lies inside the angle {b}{c}{d}, so that angle is made up of {b}{c}{a} and {a}{c}{d}")
+    s = t.step("ax.subst", [s, wa], f"put the angle {d}{a}{b} for {d}{a}{c} and {c}{a}{b} together", out=ang(d, a, c))
+    return t.step("ax.subst", [s, wc], f"and the angle {b}{c}{d} for {b}{c}{a} and {a}{c}{d}: the four angles of {a}{b}{c}{d} together equal four right angles",
+                  out=ang(b, c, a))
+
+
 @solver("quad_bisectors_angle")
 def quad_bisectors(params):
     m = {k: (params[k + "x"], params[k + "y"]) for k in "ABCD"}
@@ -1314,8 +1333,7 @@ def quad_bisectors(params):
     s4 = t.step("ax.subst", [s1, hA], f"put {On}AB for its equal DA{On}: the angle DAB is twice the angle {On}AB", out=ang("D", "A", On))
     s5 = t.step("fig.ang_sum", [A, B, C, O], f"B{On} lies inside the angle ABC, so that angle is made up of AB{On} and {On}BC")
     s8 = t.step("ax.subst", [s5, hB], f"put AB{On} for its equal {On}BC: the angle ABC is twice the angle AB{On}", out=ang(On, "B", "C"))
-    s9 = t.step("I.32.cor1", [A, B, C, D], "the interior angles of the four-sided figure ABCD, with four right angles, equal eight right angles")
-    s9 = t.step("ax.cancel", [s9], "take four right angles from both: the four angles of ABCD together equal four right angles")
+    s9 = quad_angle_sum(t, A, B, C, D)
     s10 = t.step("ax.subst", [s9, s4], f"put twice {On}AB for the angle DAB")
     s11 = t.step("ax.subst", [s10, s8], f"put twice AB{On} for the angle ABC")
     s12 = t.step("I.32.sum", [O, A, B], f"the three angles of the triangle A{On}B together equal two right angles")

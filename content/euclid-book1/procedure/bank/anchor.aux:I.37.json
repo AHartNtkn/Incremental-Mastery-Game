@@ -4,148 +4,120 @@
  "item": null,
  "anchor_of": "I.37",
  "written_anchor": "aux:I.37",
- "taken_from": "parallels_cut_equal_segments",
+ "taken_from": "isosceles_equal_to_triangle",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AB",
-   "EH"
+   "AF",
+   "BC"
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.22740469,
-    0.194021166
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.662071311,
-    0.310489736
+    0.15,
+    0.2
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.3
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.8
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.217466696,
-    0.424295429
-   ]
-  },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.565199993,
-    0.517470286
-   ]
-  },
-  "H": {
-   "pt": "H",
-   "at": [
-    0.782533304,
-    0.575704571
-   ]
-  },
-  "h2": [
-   "=",
-   [
-    "t:ABE",
-    "t:BEF",
-    "t:CEF"
+    0.419,
+    0.817
    ],
-   [
-    "t:ABG",
-    "t:BGH",
-    "t:DGH"
-   ]
-  ],
-  "C": {
-   "pt": "C",
-   "at": [
-    0.207528702,
-    0.654569692
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.902995297,
-    0.840919405
+   "on": [
+    {
+     "seg": "DK"
+    },
+    {
+     "seg": "AF"
+    }
    ]
   },
   "F": {
    "pt": "F",
    "at": [
-    0.434800007,
-    0.482529714
+    1.0,
+    0.9
+   ],
+   "facts": [
+    [
+     "par",
+     "AF",
+     "BC"
+    ]
    ]
   },
-  "h3": [
-   "par",
-   "AB",
-   "EH"
-  ],
-  "h4": [
-   "par",
-   "CD",
-   "EH"
+  "h2": [
+   "=",
+   [
+    "s:BE"
+   ],
+   [
+    "s:CE"
+   ]
   ],
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "AC"
-  },
-  "d3": {
    "seg": "BC"
   },
+  "d3": {
+   "seg": "AC"
+  },
   "d4": {
-   "seg": "AD"
+   "seg": "AF"
   },
   "d5": {
-   "seg": "BD"
-  },
-  "d6": {
-   "seg": "CD"
-  },
-  "d7": {
-   "seg": "EH"
-  },
-  "d8": {
    "seg": "BE"
   },
-  "d9": {
-   "seg": "BG"
+  "d6": {
+   "seg": "CE"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.25
+   ]
   },
   "l1": [
    "line",
-   "AEC"
+   "BDC"
   ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.4,
+    0.95
+   ]
+  },
   "l2": [
    "line",
-   "BFC"
+   "DEK"
   ],
   "l3": [
    "line",
-   "AGD"
+   "AEF"
   ],
-  "l4": [
-   "line",
-   "BHD"
-  ],
-  "l5": [
-   "line",
-   "EFH"
-  ],
-  "l6": [
-   "line",
-   "EGH"
-  ],
-  "l7": [
-   "line",
-   "EFGH"
-  ]
+  "d7": {
+   "seg": "DK"
+  }
  },
  "traces": [
   {
@@ -156,530 +128,57 @@
      "rule": "I.37",
      "inputs": [
       "given:h1",
-      "given:A",
       "given:B",
+      "given:C",
+      "given:A",
       "given:E",
-      "given:G",
-      "given:H"
+      "given:F"
      ],
      "result": [
       "=",
       [
-       "t:ABE"
+       "t:ABC"
       ],
       [
-       "t:ABG"
+       "t:BCE"
       ]
      ],
-     "reason": "the triangles ABE and ABG are on the same base AB and between the same parallels AB and EH: they are equal, so that: EF is the greater: from EF cut off EK equal to GH",
+     "reason": "the triangles ABC and EBC are on the same base BC and between the same parallels BC and AF: they are equal, so that: so EBC is an isosceles triangle, EB equal to EC, and it is equal to the given triangle ABC",
      "aux": {
-      "for": "c.I3.on",
-      "at": "s15/s1"
+      "for": "goal",
+      "at": "s19"
      }
     },
     {
      "id": "s2",
-     "rule": "ax.subtract",
+     "rule": "g.state",
      "inputs": [
       "given:h2",
       "step:s1"
      ],
      "result": [
-      "=",
       [
-       "t:BEF",
-       "t:CEF"
-      ],
-      [
-       "t:BGH",
-       "t:DGH"
-      ]
-     ],
-     "reason": "take the equal triangles ABE and ABG away: EBF and EFC together equal GBH and GHD together"
-    },
-    {
-     "id": "s3",
-     "rule": "suppose",
-     "inputs": [
-      "step:s2",
-      "given:h3",
-      "given:h4"
-     ],
-     "result": [
-      "not",
-      [
-       ">",
+       "=",
        [
-        "s:EF"
+        "s:BE"
        ],
        [
-        "s:GH"
+        "s:CE"
        ]
-      ]
-     ],
-     "reason": "suppose EF were greater than GH",
-     "kind": "suppose",
-     "supposed": [
-      ">",
-      [
-       "s:EF"
       ],
       [
-       "s:GH"
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:BCE"
+       ]
       ]
      ],
-     "figure": {
-      "A": {
-       "pt": "A",
-       "at": [
-        0.22740469,
-        0.194021166
-       ]
-      },
-      "B": {
-       "pt": "B",
-       "at": [
-        0.662071311,
-        0.310489736
-       ]
-      },
-      "C": {
-       "pt": "C",
-       "at": [
-        0.207528702,
-        0.654569692
-       ]
-      },
-      "D": {
-       "pt": "D",
-       "at": [
-        0.902995297,
-        0.840919405
-       ]
-      },
-      "E": {
-       "pt": "E",
-       "at": [
-        0.217466696,
-        0.424295429
-       ]
-      },
-      "F": {
-       "pt": "F",
-       "at": [
-        0.521733331,
-        0.505823428
-       ]
-      },
-      "G": {
-       "pt": "G",
-       "at": [
-        0.565199993,
-        0.517470286
-       ]
-      },
-      "H": {
-       "pt": "H",
-       "at": [
-        0.782533304,
-        0.575704571
-       ]
-      },
-      "sAB": {
-       "seg": "AB"
-      },
-      "sCA": {
-       "seg": "AC"
-      },
-      "sCB": {
-       "seg": "BC"
-      },
-      "sDA": {
-       "seg": "AD"
-      },
-      "sDB": {
-       "seg": "BD"
-      },
-      "sCD": {
-       "seg": "CD"
-      },
-      "sEH": {
-       "seg": "EH"
-      }
-     },
-     "expansion": [
-      {
-       "id": "s1",
-       "rule": "c.I3.on",
-       "inputs": [
-        "fig:F",
-        "fig:E",
-        "fig:G",
-        "fig:H",
-        "arg:0"
-       ],
-       "result": {
-        "pt": "K",
-        "at": [
-         0.434800006981,
-         0.482529714071
-        ],
-        "facts": [
-         [
-          "=",
-          [
-           "s:EK"
-          ],
-          [
-           "s:GH"
-          ]
-         ]
-        ]
-       },
-       "reason": "EF is the greater: from EF cut off EK equal to GH, so that: EK equals GH, on one straight line, and C, D are on the parallel to it: the triangles EKC and GHD are equal",
-       "aux": {
-        "for": "I.38",
-        "at": "s15/s2"
-       },
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "ax.common",
-         "c.I1",
-         "c.I10",
-         "c.I2",
-         "c.I3.on",
-         "fig.seg_sum"
-        ]
-       }
-      },
-      {
-       "id": "s2",
-       "rule": "I.38",
-       "inputs": [
-        "step:s1#0",
-        "arg:3",
-        "fig:E",
-        "step:s1",
-        "fig:G",
-        "fig:H",
-        "fig:C",
-        "fig:D"
-       ],
-       "result": [
-        "=",
-        [
-         "t:CEK"
-        ],
-        [
-         "t:DGH"
-        ]
-       ],
-       "reason": "EK equals GH, on one straight line, and C, D are on the parallel to it: the triangles EKC and GHD are equal",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "I.37",
-         "I.38",
-         "ax.add",
-         "ax.common_figure",
-         "ax.doubles",
-         "fig.area_split",
-         "fig.area_split_tri"
-        ]
-       }
-      },
-      {
-       "id": "s3",
-       "rule": "I.38",
-       "inputs": [
-        "step:s1#0",
-        "arg:2",
-        "fig:E",
-        "step:s1",
-        "fig:G",
-        "fig:H",
-        "fig:B",
-        "fig:B",
-        "fig:A"
-       ],
-       "result": [
-        "=",
-        [
-         "t:BEK"
-        ],
-        [
-         "t:BGH"
-        ]
-       ],
-       "reason": "and B is on the parallel AB: the triangles EKB and GHB are equal",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "I.37",
-         "I.38",
-         "ax.add",
-         "ax.common_figure",
-         "ax.doubles",
-         "ax.subst",
-         "fig.area_split",
-         "fig.area_split_tri"
-        ]
-       }
-      },
-      {
-       "id": "s4",
-       "rule": "fig.area_split_tri",
-       "inputs": [
-        "fig:B",
-        "fig:E",
-        "fig:F",
-        "step:s1"
-       ],
-       "result": [
-        "=",
-        [
-         "t:BEF"
-        ],
-        [
-         "t:BEK",
-         "t:BFK"
-        ]
-       ],
-       "reason": "K is on EF: the triangle BEF is made up of BEK and BKF",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "I.37",
-         "I.38",
-         "ax.add",
-         "ax.common_figure",
-         "ax.doubles",
-         "ax.subst",
-         "fig.area_split",
-         "fig.area_split_tri"
-        ]
-       }
-      },
-      {
-       "id": "s5",
-       "rule": "fig.area_split_tri",
-       "inputs": [
-        "fig:C",
-        "fig:E",
-        "fig:F",
-        "step:s1"
-       ],
-       "result": [
-        "=",
-        [
-         "t:CEF"
-        ],
-        [
-         "t:CEK",
-         "t:CFK"
-        ]
-       ],
-       "reason": "K is on EF: the triangle CEF is made up of CEK and CKF",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "I.37",
-         "I.38",
-         "ax.add",
-         "ax.common_figure",
-         "ax.doubles",
-         "ax.subst",
-         "fig.area_split",
-         "fig.area_split_tri"
-        ]
-       }
-      },
-      {
-       "id": "s6",
-       "rule": "ax.whole_part_sum",
-       "inputs": [
-        "step:s4"
-       ],
-       "result": [
-        [
-         ">",
-         [
-          "t:BEF"
-         ],
-         [
-          "t:BEK"
-         ]
-        ],
-        [
-         ">",
-         [
-          "t:BEF"
-         ],
-         [
-          "t:BFK"
-         ]
-        ]
-       ],
-       "reason": "the whole triangle BEF is greater than its part BEK"
-      },
-      {
-       "id": "s7",
-       "rule": "ax.whole_part_sum",
-       "inputs": [
-        "step:s5"
-       ],
-       "result": [
-        [
-         ">",
-         [
-          "t:CEF"
-         ],
-         [
-          "t:CEK"
-         ]
-        ],
-        [
-         ">",
-         [
-          "t:CEF"
-         ],
-         [
-          "t:CFK"
-         ]
-        ]
-       ],
-       "reason": "the whole triangle CEF is greater than its part CEK",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_sum"
-        ]
-       }
-      },
-      {
-       "id": "s8",
-       "rule": "ax.add_unequal",
-       "inputs": [
-        "step:s6#0",
-        "step:s7#0"
-       ],
-       "result": [
-        ">",
-        [
-         "t:BEF",
-         "t:CEF"
-        ],
-        [
-         "t:BEK",
-         "t:CEK"
-        ]
-       ],
-       "reason": "adding: BEF and CEF together are greater than BEK and CEK together",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_sum"
-        ]
-       }
-      },
-      {
-       "id": "s9",
-       "rule": "ax.subst",
-       "inputs": [
-        "step:s8",
-        "step:s2"
-       ],
-       "result": [
-        ">",
-        [
-         "t:BEF",
-         "t:CEF"
-        ],
-        [
-         "t:BEK",
-         "t:DGH"
-        ]
-       ],
-       "reason": "put GHD for its equal EKC",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_sum"
-        ]
-       }
-      },
-      {
-       "id": "s10",
-       "rule": "ax.subst",
-       "inputs": [
-        "step:s9",
-        "step:s3"
-       ],
-       "result": [
-        ">",
-        [
-         "t:BEF",
-         "t:CEF"
-        ],
-        [
-         "t:BGH",
-         "t:DGH"
-        ]
-       ],
-       "reason": "put GHB for its equal EKB",
-       "pick": {
-        "goal": "any",
-        "menu": [
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_sum"
-        ]
-       }
-      },
-      {
-       "id": "s11",
-       "rule": "ax.absurd",
-       "inputs": [
-        "step:s10",
-        "arg:1"
-       ],
-       "result": [
-        "absurd"
-       ],
-       "reason": "but BEF with CEF equals BGH with DGH: impossible"
-      }
-     ]
+     "reason": "so EBC is an isosceles triangle, EB equal to EC, and it is equal to the given triangle ABC"
     }
    ]
   }
- ],
- "beyond": [
-  "I.38",
-  "aux:c.I3.on",
-  "ax.absurd",
-  "ax.add_unequal",
-  "ax.subst",
-  "ax.subtract",
-  "ax.whole_part_sum",
-  "c.I3.on",
-  "fig.area_split_tri",
-  "pick:any:I.38",
-  "pick:any:ax.add_unequal",
-  "pick:any:ax.subst",
-  "pick:any:ax.whole_part_sum",
-  "pick:any:c.I3.on",
-  "pick:any:fig.area_split_tri",
-  "suppose"
  ]
 }

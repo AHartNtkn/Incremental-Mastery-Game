@@ -4,79 +4,86 @@
  "item": null,
  "anchor_of": "I.18",
  "written_anchor": "aux:I.18",
- "taken_from": "point_in_base_greater_side",
+ "taken_from": "equal_bisectors_isosceles",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:AB"
+    "s:CD"
    ],
    [
-    "s:AC"
+    "s:DH"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.35,
-    0.15
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.1,
-    0.85
-   ]
-  },
   "C": {
    "pt": "C",
    "at": [
-    0.75,
-    0.55
+    0.4,
+    0.0
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.234729636,
+    0.196961551
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.265119916,
+    0.369313394
+   ],
+   "on": [
+    {
+     "seg": "DF"
+    },
+    {
+     "seg": "EG"
+    }
    ]
   },
   "h2": [
    ">",
    [
-    "a:ADB"
+    "a:DCH"
    ],
    [
-    "a:ACB"
+    "a:CHD"
    ]
   ],
-  "D": {
-   "pt": "D",
+  "A": {
+   "pt": "A",
    "at": [
-    0.3925,
-    0.715
+    0.069459271,
+    0.393923101
    ]
   },
-  "h3": [
-   "=",
-   [
-    "a:ABC"
-   ],
-   [
-    "a:ABD"
-   ]
-  ],
   "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "BC"
-  },
-  "d3": {
    "seg": "AC"
   },
-  "d4": {
-   "seg": "AD"
+  "F": {
+   "pt": "F",
+   "at": [
+    0.287938524568,
+    0.498724154327
+   ]
+  },
+  "d2": {
+   "seg": "DF"
+  },
+  "d3": {
+   "seg": "CH"
   },
   "l1": [
    "line",
-   "BDC"
+   "ADC"
+  ],
+  "l2": [
+   "line",
+   "DHF"
   ]
  },
  "traces": [
@@ -88,87 +95,41 @@
      "rule": "I.18",
      "inputs": [
       "given:h1",
-      "given:A",
-      "given:B",
-      "given:C"
+      "given:C",
+      "given:D",
+      "given:H"
      ],
      "result": [
       ">",
       [
-       "a:ACB"
+       "a:CHD"
       ],
       [
-       "a:ABC"
+       "a:DCH"
       ]
      ],
-     "reason": "AB is greater than AC, so in the triangle ABC the angle ACB, opposite AB, is greater than the angle ABC, opposite AC, so that: in the triangle ABD the greater angle ADB has the greater side opposite it: AB is greater than AD",
+     "reason": "in the triangle DCH the greater side CD has the greater angle opposite it: the angle DHC is greater than the angle DCH, so that: impossible",
      "aux": {
-      "for": "I.19",
-      "at": "s8"
+      "for": "suppose",
+      "at": "s1/s40"
      }
     },
     {
      "id": "s2",
-     "rule": "ax.trans_unequal",
+     "rule": "ax.absurd",
      "inputs": [
       "given:h2",
       "step:s1"
      ],
      "result": [
-      ">",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:ABC"
-      ]
+      "absurd"
      ],
-     "reason": "the angle ACB is greater than the angle ABC, so the angle ADB is greater than the angle ABC"
-    },
-    {
-     "id": "s3",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s2",
-      "given:h3"
-     ],
-     "result": [
-      ">",
-      [
-       "a:ADB"
-      ],
-      [
-       "a:ABD"
-      ]
-     ],
-     "reason": "the angle ABC is the angle ABD: the angle ADB is greater than the angle ABD"
-    },
-    {
-     "id": "s4",
-     "rule": "I.19",
-     "inputs": [
-      "step:s3",
-      "given:A",
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      ">",
-      [
-       "s:AB"
-      ],
-      [
-       "s:AD"
-      ]
-     ],
-     "reason": "in the triangle ABD the greater angle ADB has the greater side opposite it: AB is greater than AD"
+     "reason": "impossible"
     }
    ]
   }
  ],
  "beyond": [
-  "I.19",
-  "ax.subst",
-  "ax.trans_unequal"
+  "ax.absurd"
  ]
 }

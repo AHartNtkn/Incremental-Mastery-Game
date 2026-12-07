@@ -4,222 +4,80 @@
  "item": null,
  "anchor_of": "c.I23",
  "written_anchor": "aux:c.I23",
- "taken_from": "twice_as_far_on_the_line",
+ "taken_from": "segment_containing_angle",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
+  "C": {
+   "pt": "C",
    "at": [
-    0.35,
-    0.384529946
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.475,
-    0.601036297
+    0.056299557,
+    0.766575029
    ],
    "on": [
     {
      "circle": [
-      "A",
-      "B"
+      "O",
+      "A"
      ]
-    },
-    {
-     "seg": "AC"
     }
    ]
   },
-  "B": {
-   "pt": "B",
+  "A": {
+   "pt": "A",
    "at": [
-    0.6,
-    0.384529946
+    0.402486373,
+    0.586361579
    ]
   },
-  "P": {
-   "pt": "P",
+  "Z": {
+   "pt": "Z",
    "at": [
-    0.7,
-    0.687638837
-   ],
-   "on": [
-    {
-     "ray": [
-      "A",
-      "L"
-     ]
-    }
+    0.732486373,
+    0.388361579
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.534486373,
+    0.388361579
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.648054508,
+    0.550553684
    ]
   },
   "o1": {
    "circle": [
-    "A",
-    "P"
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.182486373,
+    0.586361579
    ]
   },
   "o2": {
    "circle": [
-    "A",
-    "P"
-   ]
-  },
-  "h1": [
-   "=",
-   [
-    "s:AB"
-   ],
-   [
-    "s:AF"
-   ]
-  ],
-  "d1": {
-   "seg": "AB"
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.55,
-    0.730940108
-   ]
-  },
-  "d2": {
-   "seg": "AC"
-  },
-  "d3": {
-   "circle": [
-    "A",
-    "B"
-   ]
-  },
-  "d4": {
-   "seg": "AE"
-  },
-  "d5": {
-   "circle": [
-    "F",
+    "O",
     "A"
    ]
   },
-  "L": {
-   "pt": "L",
-   "at": [
-    0.6,
-    0.601036297
-   ]
+  "d1": {
+   "seg": "XY"
   },
-  "d6": {
-   "seg": "AL"
+  "d2": {
+   "seg": "YZ"
   },
-  "d7": {
-   "seg": "AP"
-  },
-  "d8": {
-   "seg": "AM"
-  },
-  "d9": {
-   "seg": "BP"
-  },
-  "d10": {
-   "seg": "FP"
-  },
-  "l1": [
-   "line",
-   "AFC"
-  ],
-  "E": {
-   "pt": "E",
-   "at": [
-    0.6,
-    0.817542648
-   ],
-   "on": [
-    {
-     "circle": [
-      "F",
-      "A"
-     ]
-    },
-    {
-     "ray": [
-      "A",
-      "C"
-     ]
-    }
-   ]
-  },
-  "l2": [
-   "line",
-   "ACE"
-  ],
-  "l3": [
-   "line",
-   "BLE"
-  ],
-  "l4": [
-   "line",
-   "ALP"
-  ],
-  "M": {
-   "pt": "M",
-   "at": [
-    0.7,
-    0.384529946
-   ]
-  },
-  "l5": [
-   "line",
-   "ABM"
-  ],
-  "N": {
-   "pt": "N",
-   "at": [
-    0.568749999583,
-    0.763416059965
-   ]
-  },
-  "l6": [
-   "line",
-   "ACN"
-  ],
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.831250000417,
-    0.611861614035
-   ]
-  },
-  "l7": [
-   "line",
-   "NPQ"
-  ],
-  "d11": {
-   "seg": "BE"
-  },
-  "d12": {
-   "seg": "MP"
-  },
-  "d13": {
-   "seg": "NP"
-  },
-  "d14": {
-   "seg": "EP"
-  },
-  "d15": {
-   "seg": "NQ"
-  },
-  "d16": {
-   "seg": "FQ"
-  },
-  "d17": {
-   "seg": "EQ"
-  },
-  "l8": [
-   "line",
-   "AFCNE"
-  ]
+  "d3": {
+   "seg": "AC"
+  }
  },
  "traces": [
   {
@@ -229,229 +87,197 @@
      "id": "s1",
      "rule": "c.I23",
      "inputs": [
+      "given:C",
       "given:A",
-      "given:F",
-      "given:B",
-      "given:A",
-      "given:P"
+      "given:Z",
+      "given:Y",
+      "given:X"
      ],
      "result": {
-      "pt": "W",
+      "pt": "F",
       "at": [
-       0.586227795579,
-       0.466361654989
+       0.125071776813,
+       0.244198162538
       ],
       "facts": [
        [
         "=",
         [
-         "a:BAP"
+         "a:ACF"
         ],
         [
-         "a:FAW"
+         "a:XYZ"
         ]
        ]
       ]
      },
-     "reason": "at A on AF make the angle FAW equal to the angle BAP, on the side of AC on which B is, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect",
+     "reason": "at the point C of CA construct the angle ACF equal to the given angle XYZ, on the side of CA towards the centre, so that: so AB cuts off from the circle the segment ACB, which contains an angle equal to the given angle",
+     "free": "any point of the arm: the same construction",
      "aux": {
-      "for": "I.4",
-      "at": "s67"
+      "for": "goal",
+      "at": "s11"
      }
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:C",
       "step:s1"
      ],
      "result": {
-      "seg": "AW"
+      "seg": "CF"
      },
-     "reason": "join AW"
+     "reason": "draw CF"
     },
     {
      "id": "s3",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s2",
-      "given:A",
-      "step:s1"
-     ],
-     "result": {
-      "ray": [
-       "A",
-       "W"
-      ]
-     },
-     "reason": "produce AW beyond W, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect"
-    },
-    {
-     "id": "s4",
      "rule": "g.mark",
      "inputs": [
+      "step:s2",
       "given:o1",
-      "step:s3",
-      "given:A",
-      "given:P",
-      "given:A",
-      "step:s1"
+      "given:C",
+      "step:s1",
+      "given:O",
+      "given:A"
      ],
      "result": {
-      "pt": "R",
+      "pt": "B",
       "at": [
-       0.7875,
-       0.536084392
+       0.107241942,
+       0.379629202
       ],
       "on": [
        {
-        "circle": [
-         "A",
-         "P"
-        ]
+        "seg": "CF"
        },
        {
-        "ray": [
-         "A",
-         "W"
+        "circle": [
+         "O",
+         "A"
         ]
        }
       ]
      },
-     "reason": "mark R where it meets AW produced, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect"
+     "reason": "mark B where CF meets the circle again, so that: B is on CF, so the angle ACB is the angle ACF"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "AB"
+     },
+     "reason": "join AB, so that: the straight line AB and the circumference through C contain a segment of the circle"
     },
     {
      "id": "s5",
-     "rule": "def.circle",
+     "rule": "fig.same_angle",
      "inputs": [
-      "given:o2",
+      "step:s1",
+      "given:C",
       "given:A",
-      "given:P",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "=",
       [
-       "s:AP"
+       "a:ACB"
       ],
       [
-       "s:AR"
+       "a:ACF"
       ]
      ],
-     "reason": "AR is drawn from the centre to the circle, so it equals AP"
+     "reason": "B is on CF, so the angle ACB is the angle ACF"
     },
     {
      "id": "s6",
-     "rule": "g.join",
-     "inputs": [
-      "given:F",
-      "step:s4"
-     ],
-     "result": {
-      "seg": "FR"
-     },
-     "reason": "join FR, so that: AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "step:s4",
-      "given:A",
-      "given:F",
-      "step:s1"
-     ],
-     "result": [
-      "=",
-      [
-       "a:FAR"
-      ],
-      [
-       "a:FAW"
-      ]
-     ],
-     "reason": "R is on AW produced, so the angle FAR is the angle FAW"
-    },
-    {
-     "id": "s8",
      "rule": "ax.trans",
      "inputs": [
-      "step:s7",
+      "step:s5",
       "step:s1#0"
      ],
      "result": [
       "=",
       [
-       "a:BAP"
+       "a:ACB"
       ],
       [
-       "a:FAR"
+       "a:XYZ"
       ]
      ],
-     "reason": "so the angle FAR equals the angle BAP"
+     "reason": "so the angle ACB equals the given angle XYZ"
+    },
+    {
+     "id": "s7",
+     "rule": "def.III.6",
+     "inputs": [
+      "given:o2",
+      "given:A",
+      "given:C",
+      "step:s3"
+     ],
+     "result": [
+      "segment",
+      "OA",
+      "ACB"
+     ],
+     "reason": "the straight line AB and the circumference through C contain a segment of the circle"
+    },
+    {
+     "id": "s8",
+     "rule": "def.III.8",
+     "inputs": [
+      "step:s7",
+      "given:A",
+      "given:C",
+      "step:s3",
+      "given:C"
+     ],
+     "result": [
+      "angle_in",
+      "a:ACB",
+      "OA",
+      "ACB"
+     ],
+     "reason": "C is on the circumference of the segment and is joined to A and B, the ends of its base: the angle ACB is an angle in the segment"
     },
     {
      "id": "s9",
-     "rule": "I.4",
+     "rule": "g.state",
      "inputs": [
-      "given:h1",
-      "step:s5",
       "step:s8",
-      "given:A",
-      "given:B",
-      "given:P",
-      "given:A",
-      "given:F",
-      "step:s4"
+      "step:s6"
      ],
      "result": [
       [
-       "=",
-       [
-        "s:BP"
-       ],
-       [
-        "s:FR"
-       ]
+       "angle_in",
+       "a:ACB",
+       "OA",
+       "ACB"
       ],
       [
        "=",
        [
-        "a:ABP"
+        "a:ACB"
        ],
        [
-        "a:AFR"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:APB"
-       ],
-       [
-        "a:ARF"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABP"
-       ],
-       [
-        "t:AFR"
+        "a:XYZ"
        ]
       ]
      ],
-     "reason": "AB, AP equal AF, AR and contain equal angles: the triangles ABP and AFR are equal in every respect, so that: the equal triangles AFR and FEQ are on the equal bases AF, FE in one straight line and on the same side: RQ is parallel to AE"
+     "reason": "so AB cuts off from the circle the segment ACB, which contains an angle equal to the given angle"
     }
    ]
   }
  ],
  "beyond": [
-  "I.4",
   "ax.trans",
-  "def.circle",
+  "def.III.6",
+  "def.III.8",
   "fig.same_angle"
  ]
 }

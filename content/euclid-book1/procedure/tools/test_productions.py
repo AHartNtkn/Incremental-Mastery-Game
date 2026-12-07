@@ -35,6 +35,16 @@ def run(rule, vals):
 
 
 class Theorems(unittest.TestCase):
+    def test_I5_under(self):
+        A, B, C = pt("A", 0, 3), pt("B", -1, 0), pt("C", 1, 0)
+        D, E = pt("D", -4 / 3, -1), pt("E", 4 / 3, -1)
+        f = P.eq([P.seg("A", "B")], [P.seg("A", "C")])
+        r = run("I.5.under", [f, D, E, A, B, C])
+        self.assertEqual(P.norm(r), P.norm(P.eq([P.ang("C", "B", "D")], [P.ang("B", "C", "E")])))
+        self.assertTrue(true_in(r, A, B, C, D, E))
+        with self.assertRaises(AssertionError):      # D between A and B, not beyond B
+            run("I.5.under", [f, pt("D", -0.5, 1.5), E, A, B, C])
+
     def test_I7(self):
         A, B, C, D = pt("A", 0, 0), pt("B", 4, 0), pt("C", 1, 2), pt("D", 3, 2)
         f1 = P.eq([P.seg("A", "C")], [P.seg("A", "D")])

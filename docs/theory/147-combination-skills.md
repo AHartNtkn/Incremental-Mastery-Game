@@ -115,9 +115,12 @@ of its statement it brings about. Its pick unit (note 149) tests that it is the 
 already known to be needed; it does not test choosing, before that statement is in hand, the instance
 a later step will need, and that is the step a learner holding every rule and every pick still lacks
 in a rider (the "deciding how they fit" of the project lead's card). So it is a where-to-apply unit too,
-keyed as the key paragraph below says, and a proposition-level step whose result no later proposition-level
-step reaches (the one that concludes the goal) has none: its instance is the goal's, which its pick
-tests. A restatement (definition, axiom, reading, recognition) chooses nothing of its own: its
+keyed as the key paragraph below says. A proposition-level step has none only where its instance is
+the goal's: its result is the goal, or the goal restates that result alone (every later step that
+reads it reads nothing else a step concluded). One whose result reaches the goal only by being
+combined with other results (the middle magnitude of a transitivity), or that refutes a supposition
+(the instance that contradicts it), chooses an instance the goal does not name, and is for the goal
+of its scope: the trace's last step, or the supposition. A restatement (definition, axiom, reading, recognition) chooses nothing of its own: its
 instance is fixed by the statement it is wanted for, and its pick tests that.
 
 Nothing here is particular to geometry. The operation is any step that chooses where to apply

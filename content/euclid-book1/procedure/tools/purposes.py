@@ -16,8 +16,9 @@ The step gets `aux: {"for": <that rule>, "at": <that step's path of ids>}` (a st
 reached through what the supposition takes in) and its reason says what it is for.
 The unit is `aux:<construction>` (construct.aux_key): one rule, whose argument is the step it is for,
 makes every such choice (note 151 §4), so the purpose goes into the reason and the anchor, not the key. A base gesture that reaches no such step
-gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field, nor
-does a proposition-level step that reaches no later one (note 147 §4).
+gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field. A
+proposition-level step that reaches no later one is for the goal of its scope (the trace's last step, or
+the supposition it refutes), unless the goal is its result or restates that result alone (note 147 §4).
 A join that draws a straight line the taught construction making one of its ends
 states (the perpendicular it drops, the parallel it draws, a side of the square it describes) carries
 that construction out and is no choice either.
@@ -95,8 +96,7 @@ def purpose(nodes, n, givens=None):
     reached = {ck}
     ends = set(c["result"]["seg"]) if c["rule"] == "g.join" and isinstance(c.get("result"), dict) and "seg" in c["result"] else None
     first = None
-    # a base gesture made for nothing proposition-level is for the first taught step it reaches; a
-    # proposition-level step whose result no later one reaches concludes for the goal, and its pick tests it
+    # a base gesture made for nothing proposition-level is for the first taught step it reaches
     base = c["rule"] in CONSTRUCTIONS
     results = {k: st.get("result") for k, st, _, _ in nodes}
     for key, t, keys, pts in nodes[n + 1:]:
@@ -108,7 +108,26 @@ def purpose(nodes, n, givens=None):
                 first = (t["rule"], key)
             continue
         return t["rule"], key
-    return first
+    if base or first is not None:
+        return first
+    # a proposition-level step no later one reaches: its instance is fixed only where its result is the
+    # goal, or the goal restates that result alone (each later step reaching it reads nothing else that
+    # a step concluded). Otherwise the goal names the end of a chain whose middle the step chooses (the
+    # magnitude a transitivity passes through, the instance that contradicts a supposition), and the step
+    # is for the goal of its scope: the supposition it refutes, or the trace's last step
+    if len(ck) > 1:
+        # posed with the rest of the argument, to the step that ends it
+        return "suppose", [k for k, _, _, _ in nodes if k[:-1] == ck[:-1]][-1]
+    last = max((k for k, _, _, _ in nodes if len(k) == 1), key=lambda k: [x for x, *_ in nodes].index(k))
+    if last == ck:
+        return None
+    chain = {ck}
+    for key, t, keys, pts in nodes[n + 1:]:
+        if len(key) == 1 and keys & chain:
+            if keys - chain:
+                return "goal", last
+            chain.add(key)
+    return None
 
 
 def _facts(r):

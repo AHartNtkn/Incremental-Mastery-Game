@@ -4,79 +4,88 @@
  "item": null,
  "anchor_of": "I.38",
  "written_anchor": "aux:I.38",
- "taken_from": "medial_triangle_equiangular",
+ "taken_from": "trapezium_middle_triangles",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AF"
+    "s:BF"
    ],
    [
-    "s:BF"
+    "s:CF"
    ]
   ],
   "h2": [
    "par",
-   "AB",
-   "EG"
+   "BC",
+   "EK"
   ],
-  "A": {
-   "pt": "A",
+  "B": {
+   "pt": "B",
    "at": [
-    0.3,
-    0.85
+    0.258088235,
+    0.323529412
    ]
   },
   "F": {
    "pt": "F",
    "at": [
-    0.2,
-    0.525
+    0.533088235,
+    0.323529412
    ]
   },
-  "B": {
-   "pt": "B",
+  "C": {
+   "pt": "C",
    "at": [
-    0.1,
-    0.2
+    0.808088235,
+    0.323529412
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.6,
-    0.575
+    0.484558824,
+    0.582352941
    ]
   },
-  "G": {
-   "pt": "G",
+  "K": {
+   "pt": "K",
    "at": [
-    0.4,
-    -0.075
+    1.034558824,
+    0.582352941
    ],
    "facts": [
     [
      "par",
-     "AB",
-     "EG"
+     "BC",
+     "EK"
     ]
    ]
   },
   "h3": [
    "=",
    [
-    "t:AEF"
+    "t:AEF",
+    "t:CEF"
    ],
    [
-    "t:CEF"
+    "t:BEF",
+    "t:DEF"
    ]
   ],
-  "C": {
-   "pt": "C",
+  "A": {
+   "pt": "A",
    "at": [
-    0.9,
-    0.3
+    0.308088235,
+    0.723529412
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.608088235,
+    0.723529412
    ]
   },
   "d1": {
@@ -86,48 +95,40 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "EF"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "BE"
+   "seg": "AC"
   },
   "d6": {
-   "seg": "CF"
+   "seg": "BD"
   },
   "d7": {
-   "seg": "EG"
+   "seg": "EF"
   },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.5,
-    0.25
-   ]
-  },
-  "l1": [
-   "line",
-   "BDC"
-  ],
-  "l2": [
-   "line",
-   "CEA"
-  ],
-  "l3": [
-   "line",
-   "AFB"
-  ],
   "d8": {
-   "seg": "DE"
+   "seg": "AF"
   },
   "d9": {
    "seg": "DF"
   },
-  "l4": [
+  "d10": {
+   "seg": "EK"
+  },
+  "l1": [
    "line",
-   "EDG"
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "BED"
+  ],
+  "l3": [
+   "line",
+   "BFC"
   ]
  },
  "traces": [
@@ -140,35 +141,13 @@
      "inputs": [
       "given:h1",
       "given:h2",
-      "given:A",
-      "given:F",
-      "given:F",
       "given:B",
+      "given:F",
+      "given:F",
+      "given:C",
       "given:E",
       "given:E",
-      "given:G"
-     ],
-     "result": [
-      "=",
-      [
-       "t:AEF"
-      ],
-      [
-       "t:BEF"
-      ]
-     ],
-     "reason": "AF equals FB, on one straight line, and E is on the parallel to AB: the triangles AFE and FBE are equal, so that: the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC",
-     "aux": {
-      "for": "I.39",
-      "at": "s10"
-     }
-    },
-    {
-     "id": "s2",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s1",
-      "given:h3"
+      "given:K"
      ],
      "result": [
       "=",
@@ -179,33 +158,34 @@
        "t:CEF"
       ]
      ],
-     "reason": "both equal the triangle AFE, so the triangles FBE and EFC are equal"
+     "reason": "BF equals FC, on one straight line, and E is on the parallel to BC: the triangles EBF and EFC are equal, so that: take the equal triangles EFC and EFB away: the triangles AEF and DEF are equal",
+     "aux": {
+      "for": "goal",
+      "at": "s18"
+     }
     },
     {
-     "id": "s3",
-     "rule": "I.39",
+     "id": "s2",
+     "rule": "ax.subtract",
      "inputs": [
-      "step:s2",
-      "step:s2",
-      "given:F",
-      "given:E",
-      "given:F",
-      "given:E",
-      "given:B",
-      "given:C"
+      "given:h3",
+      "step:s1"
      ],
      "result": [
-      "par",
-      "BC",
-      "EF"
+      "=",
+      [
+       "t:AEF"
+      ],
+      [
+       "t:DEF"
+      ]
      ],
-     "reason": "the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC, so that: the opposite angles of the parallelogram BDEF are equal"
+     "reason": "take the equal triangles EFC and EFB away: the triangles AEF and DEF are equal"
     }
    ]
   }
  ],
  "beyond": [
-  "I.39",
-  "ax.trans"
+  "ax.subtract"
  ]
 }

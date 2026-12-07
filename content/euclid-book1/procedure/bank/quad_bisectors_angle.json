@@ -87,12 +87,11 @@
      "reason": "bisect the angle DAB: AK is its bisector, so that: the three angles of the triangle AOB together equal two right angles",
      "aux": {
       "for": "I.32.sum",
-      "at": "s23"
+      "at": "s29"
      },
      "pick": {
       "goal": "any",
       "menu": [
-       "I.32.cor1",
        "I.32.sum",
        "ax.common",
        "c.I11",
@@ -135,12 +134,11 @@
      "reason": "bisect the angle ABC: BL is its bisector, so that: the three angles of the triangle AOB together equal two right angles",
      "aux": {
       "for": "I.32.sum",
-      "at": "s23"
+      "at": "s29"
      },
      "pick": {
       "goal": "any",
       "menu": [
-       "I.32.cor1",
        "I.32.sum",
        "ax.add",
        "ax.common",
@@ -246,7 +244,7 @@
      "reason": "mark O where the two bisectors meet, so that: the three angles of the triangle AOB together equal two right angles",
      "aux": {
       "for": "I.32.sum",
-      "at": "s23"
+      "at": "s29"
      }
     },
     {
@@ -273,7 +271,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -315,7 +312,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -357,7 +353,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -399,7 +394,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -443,7 +437,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -487,7 +480,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -529,7 +521,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -571,7 +562,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -616,7 +606,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -659,7 +648,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -704,7 +692,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -747,7 +734,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
@@ -769,94 +755,53 @@
     },
     {
      "id": "s19",
-     "rule": "I.32.cor1",
+     "rule": "g.join",
      "inputs": [
       "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
+      "given:C"
      ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R",
-       "R",
-       "R",
-       "R",
-       "R",
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "R",
-       "R",
-       "R",
-       "a:ABC",
-       "a:ADC",
-       "a:BAD",
-       "a:BCD"
-      ]
-     ],
-     "reason": "the interior angles of the four-sided figure ABCD, with four right angles, equal eight right angles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join AC, cutting the figure into the triangles ABC and ACD, so that: the three angles of the triangle ABC together equal two right angles",
+     "aux": {
+      "for": "I.32.sum",
+      "at": "s20"
      }
     },
     {
      "id": "s20",
-     "rule": "ax.cancel",
+     "rule": "I.32.sum",
      "inputs": [
-      "step:s19"
+      "given:A",
+      "given:B",
+      "given:C"
      ],
      "result": [
       "=",
       [
        "R",
-       "R",
-       "R",
        "R"
       ],
       [
        "a:ABC",
-       "a:ADC",
-       "a:BAD",
-       "a:BCD"
+       "a:ACB",
+       "a:BAC"
       ]
      ],
-     "reason": "take four right angles from both: the four angles of ABCD together equal four right angles",
+     "reason": "the three angles of the triangle ABC together equal two right angles, so that: take twice OAB and twice ABO from both: twice the angle AOB equals the angles BCD and CDA together",
+     "aux": {
+      "for": "goal",
+      "at": "s32"
+     },
      "pick": {
       "goal": "any",
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
-       "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -875,9 +820,294 @@
     },
     {
      "id": "s21",
-     "rule": "ax.subst",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACD",
+       "a:ADC",
+       "a:CAD"
+      ]
+     ],
+     "reason": "and those of the triangle ACD, so that: take twice OAB and twice ABO from both: twice the angle AOB equals the angles BCD and CDA together",
+     "aux": {
+      "for": "goal",
+      "at": "s32"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "ax.add",
      "inputs": [
       "step:s20",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ACB",
+       "a:ACD",
+       "a:ADC",
+       "a:BAC",
+       "a:CAD"
+      ]
+     ],
+     "reason": "add the equals: the six angles of the two triangles together equal four right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC",
+       "a:CAD"
+      ],
+      [
+       "a:BAD"
+      ]
+     ],
+     "reason": "AC lies inside the angle DAB, so that angle is made up of DAC and CAB",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB",
+       "a:ACD"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "CA lies inside the angle BCD, so that angle is made up of BCA and ACD",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s22",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ACB",
+       "a:ACD",
+       "a:ADC",
+       "a:BAD"
+      ]
+     ],
+     "reason": "put the angle DAB for DAC and CAB together",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s25",
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ADC",
+       "a:BAD",
+       "a:BCD"
+      ]
+     ],
+     "reason": "and the angle BCD for BCA and ACD: the four angles of ABCD together equal four right angles",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s26",
       "step:s16"
      ],
      "result": [
@@ -902,11 +1132,9 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
-       "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -925,10 +1153,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s28",
      "rule": "ax.subst",
      "inputs": [
-      "step:s21",
+      "step:s27",
       "step:s18"
      ],
      "result": [
@@ -954,11 +1182,9 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
-       "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -977,7 +1203,7 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s29",
      "rule": "I.32.sum",
      "inputs": [
       "step:s6",
@@ -996,17 +1222,19 @@
        "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOB together equal two right angles",
+     "reason": "the three angles of the triangle AOB together equal two right angles, so that: take twice OAB and twice ABO from both: twice the angle AOB equals the angles BCD and CDA together",
+     "aux": {
+      "for": "goal",
+      "at": "s32"
+     },
      "pick": {
       "goal": "any",
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
-       "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -1025,10 +1253,10 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s30",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s23"
+      "step:s29"
      ],
      "result": [
       "=",
@@ -1053,11 +1281,9 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
-       "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -1076,11 +1302,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s31",
      "rule": "ax.trans",
      "inputs": [
-      "step:s22",
-      "step:s24"
+      "step:s28",
+      "step:s30"
      ],
      "result": [
       "=",
@@ -1107,11 +1333,9 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",
-       "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
@@ -1131,10 +1355,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s32",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s25"
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1153,7 +1377,6 @@
       "menu": [
        "I.13",
        "I.15",
-       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "ax.add",

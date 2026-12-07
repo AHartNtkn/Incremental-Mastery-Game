@@ -4,98 +4,121 @@
  "item": null,
  "anchor_of": "I.26.aas",
  "written_anchor": "aux:I.26.aas",
- "taken_from": "isosceles_perpendiculars_bisect",
+ "taken_from": "isosceles_perpendiculars_sum",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:BEC"
+    "a:AED"
    ],
    [
-    "a:BFC"
+    "a:AHD"
    ]
   ],
   "h2": [
    "=",
    [
-    "a:BCE"
+    "a:ADH"
    ],
    [
-    "a:CBF"
+    "a:DAE"
    ]
   ],
   "h3": [
    "=",
    [
-    "s:BC"
+    "s:AD"
    ],
    [
-    "s:BC"
+    "s:AD"
    ]
   ],
-  "B": {
-   "pt": "B",
+  "D": {
+   "pt": "D",
    "at": [
-    0.28377338,
-    0.286589478
+    0.413159597,
+    0.381607969
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.654975318,
-    0.546507874
+    0.292377784,
+    0.466180304
    ]
   },
-  "C": {
-   "pt": "C",
+  "A": {
+   "pt": "A",
    "at": [
-    0.776177256,
-    0.373413567
+    0.233159597,
+    0.381607969
    ]
   },
-  "F": {
-   "pt": "F",
+  "H": {
+   "pt": "H",
    "at": [
-    0.338464207,
-    0.490698425
+    0.35394141,
+    0.466180305
+   ],
+   "on": [
+    {
+     "seg": "DK"
+    },
+    {
+     "seg": "AG"
+    }
    ]
   },
   "h4": [
    "=",
    [
-    "a:CBE"
+    "s:AG"
    ],
    [
-    "a:CBO"
+    "s:AH",
+    "s:GH"
    ]
   ],
-  "O": {
-   "pt": "O",
+  "G": {
+   "pt": "G",
    "at": [
-    0.509731949,
-    0.444807372
+    0.635765639984,
+    0.663515755241
    ]
   },
   "h5": [
    "=",
    [
-    "a:BCF"
+    "s:DF"
    ],
    [
-    "a:BCO"
+    "s:GH"
    ]
   ],
-  "A": {
-   "pt": "A",
+  "F": {
+   "pt": "F",
    "at": [
-    0.436877889,
-    0.857983283
+    0.694983827,
+    0.578943419
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.833159597,
+    0.381607969
    ]
   },
   "d1": {
    "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.533159597,
+    0.810052371
+   ]
   },
   "d2": {
    "seg": "AC"
@@ -104,29 +127,51 @@
    "seg": "BC"
   },
   "d4": {
-   "seg": "BE"
+   "seg": "DE"
   },
   "d5": {
-   "seg": "CF"
+   "seg": "DF"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.113159597,
+    0.810052371
+   ]
   },
   "d6": {
-   "seg": "AO"
+   "seg": "DK"
+  },
+  "d7": {
+   "seg": "AG"
   },
   "l1": [
    "line",
-   "AEC"
+   "ADB"
   ],
   "l2": [
    "line",
-   "AFB"
+   "AEC"
   ],
   "l3": [
    "line",
-   "BOE"
+   "BFC"
   ],
   "l4": [
    "line",
-   "COF"
+   "BGC"
+  ],
+  "l5": [
+   "line",
+   "DHK"
+  ],
+  "l6": [
+   "line",
+   "AHG"
+  ],
+  "l7": [
+   "line",
+   "BFGC"
   ]
  },
  "traces": [
@@ -140,69 +185,70 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:B",
+      "given:D",
       "given:E",
-      "given:C",
-      "given:C",
-      "given:F",
-      "given:B"
+      "given:A",
+      "given:A",
+      "given:H",
+      "given:D"
      ],
      "result": [
       [
        "=",
        [
-        "s:BE"
+        "s:AH"
        ],
        [
-        "s:CF"
+        "s:DE"
        ]
       ],
       [
        "=",
        [
-        "s:BF"
+        "s:AE"
        ],
        [
-        "s:CE"
+        "s:DH"
        ]
       ],
       [
        "=",
        [
-        "a:BCF"
+        "a:ADE"
        ],
        [
-        "a:CBE"
+        "a:DAH"
        ]
       ]
      ],
-     "reason": "the triangles BEC and CFB have the right angles at E and F equal, the angles at C and B equal, and the side BC, opposite the right angles, common: so the remaining angles EBC and FCB are equal, so that: the angles OBC and OCB of the triangle OBC are equal, so the sides OB and OC opposite them are equal",
+     "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH, so that: put DF for its equal HG: AG equals DE and DF together",
      "aux": {
-      "for": "I.6",
-      "at": "s13"
+      "for": "goal",
+      "at": "s36"
      }
     },
     {
      "id": "s2",
-     "rule": "ax.trans",
+     "rule": "ax.subst",
      "inputs": [
-      "step:s1#2",
-      "given:h4"
+      "given:h4",
+      "step:s1#0"
      ],
      "result": [
       "=",
       [
-       "a:BCF"
+       "s:AG"
       ],
       [
-       "a:CBO"
+       "s:DE",
+       "s:GH"
       ]
      ],
-     "reason": "so the angle OBC equals the angle FCB"
+     "reason": "put DE for its equal AH"
     },
     {
      "id": "s3",
-     "rule": "ax.trans",
+     "rule": "ax.subst",
      "inputs": [
       "step:s2",
       "given:h5"
@@ -210,39 +256,19 @@
      "result": [
       "=",
       [
-       "a:BCO"
+       "s:AG"
       ],
       [
-       "a:CBO"
+       "s:DE",
+       "s:DF"
       ]
      ],
-     "reason": "and so equals the angle OCB"
-    },
-    {
-     "id": "s4",
-     "rule": "I.6",
-     "inputs": [
-      "step:s3",
-      "given:B",
-      "given:C",
-      "given:O"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BO"
-      ],
-      [
-       "s:CO"
-      ]
-     ],
-     "reason": "the angles OBC and OCB of the triangle OBC are equal, so the sides OB and OC opposite them are equal, so that: the triangles ABO and ACO have AB, AO equal to AC, AO, and the bases BO, CO equal: the angles BAO and CAO are equal, so AO bisects the angle at the vertex"
+     "reason": "put DF for its equal HG: AG equals DE and DF together"
     }
    ]
   }
  ],
  "beyond": [
-  "I.6",
-  "ax.trans"
+  "ax.subst"
  ]
 }

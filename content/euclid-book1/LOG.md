@@ -25,14 +25,15 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
 5. **Supposing the contrary is posed with its argument** (checker `suppose`), by the supposition
    holding the fewest other skills; it has no edges, as in item 4.
 
-6. **A step Euclid takes without proof is a production; a step he neither states nor takes is proved
-   on the trace that needs it.** That rectangles contained by equal lines are equal is taken tacitly
-   throughout Book II (Heath on II Def. 1), as I.48 takes the squares on equal lines, so it is a
-   production (`lem.rect_of_equal`). Comparing arcs by applying circle to circle is III Def. 1 applied
-   by superposition, Book I's own primitive (I.4), so `def.III.1.arc` is a production. That the
-   greater straight line has the greater square, and the converse, Euclid neither states nor takes,
-   so every trace that needs them carries the proof (`tools/solve.py` `greater_square`, and
-   `greater_line` by supposing the contrary).
+6. **A property of a notion that a solution needs is proved on the trace, unless it is a statement of
+   Book I** (design A6). The productions are Euclid's statements: I.32's corollaries were added in
+   Simson's edition from Proclus (Heath on I.32), so the four-angle sum is proved where it is used
+   (`tools/solve.py` `quad_angle_sum`), and I.5's second conclusion is a production (`I.5.under`). That
+   the greater straight line has the greater square, and the converse, is proved on every trace that
+   needs it (`greater_square`, and `greater_line` by supposing the contrary). Two productions still
+   stand against this rule and are to be replaced by proofs on their traces: `lem.rect_of_equal`
+   (rectangles contained by equal lines are equal, which Book II takes tacitly) and `def.III.1.arc`
+   (arcs compared through their angles at the centre).
 
 Open: the pick keys the screen bounds and no trace or argument has settled (note 134 C10 lists them
 and the part that would witness each), and six solvers that fail near their boxes' edges

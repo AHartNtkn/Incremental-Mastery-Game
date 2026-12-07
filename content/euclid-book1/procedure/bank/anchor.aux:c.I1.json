@@ -4,25 +4,80 @@
  "item": null,
  "anchor_of": "c.I1",
  "written_anchor": "aux:c.I1",
- "taken_from": "three_equal_circles_touching",
+ "taken_from": "equilateral_at_point",
  "params": {},
  "givens": {
-  "X": {
-   "pt": "X",
+  "A": {
+   "pt": "A",
    "at": [
-    0.37,
-    0.5
+    0.3,
+    0.6
    ]
   },
-  "Y": {
-   "pt": "Y",
+  "E": {
+   "pt": "E",
    "at": [
-    0.63,
-    0.5
+    0.018386648646,
+    0.524541929927
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:BC"
+     ]
+    ]
    ]
   },
+  "h1": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.6,
+    0.3
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.45
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
   "d1": {
-   "seg": "XY"
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "AE"
   }
  },
  "traces": [
@@ -33,98 +88,146 @@
      "id": "s1",
      "rule": "c.I1",
      "inputs": [
-      "given:X",
-      "given:Y"
+      "given:A",
+      "given:E"
      ],
      "result": {
-      "pt": "Z",
+      "pt": "F",
       "at": [
-       0.5,
-       0.725166604984
+       0.224541929927,
+       0.318386648646
       ],
       "facts": [
        [
         "=",
         [
-         "s:XY"
+         "s:AE"
         ],
         [
-         "s:XZ"
+         "s:AF"
         ]
        ],
        [
         "=",
         [
-         "s:XY"
+         "s:AE"
         ],
         [
-         "s:YZ"
+         "s:EF"
         ]
        ]
       ]
      },
-     "reason": "on XY describe the equilateral triangle XYZ, so that: bisect XZ at N",
-     "free": "either side of XY: the same construction",
+     "reason": "on AE describe the equilateral triangle AEF, so that: the triangle AEF has its three sides each equal to BC, and its corner A at the given point",
+     "free": "either side of AE: the same argument",
      "aux": {
-      "for": "c.I10",
-      "at": "s5"
+      "for": "goal",
+      "at": "s8"
      }
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:X",
+      "given:A",
       "step:s1"
      ],
      "result": {
-      "seg": "XZ"
+      "seg": "AF"
      },
-     "reason": "join XZ"
+     "reason": "draw its side AF"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "given:Y",
+      "given:E",
       "step:s1"
      ],
      "result": {
-      "seg": "YZ"
+      "seg": "EF"
      },
-     "reason": "join YZ"
+     "reason": "draw its side EF"
     },
     {
      "id": "s4",
-     "rule": "c.I10",
+     "rule": "ax.trans",
      "inputs": [
-      "given:X",
-      "step:s1"
+      "step:s1#0",
+      "given:h1"
      ],
-     "result": {
-      "pt": "N",
-      "at": [
-       0.435,
-       0.612583302492
+     "result": [
+      "=",
+      [
+       "s:AF"
       ],
-      "facts": [
+      [
+       "s:BC"
+      ]
+     ],
+     "reason": "AF equals AE, and AE equals BC: AF equals BC"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s1#1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "EF equals AE, and AE equals BC: EF equals BC"
+    },
+    {
+     "id": "s6",
+     "rule": "g.state",
+     "inputs": [
+      "given:h3",
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      [
+       "=",
        [
-        "=",
-        [
-         "s:NX"
-        ],
-        [
-         "s:NZ"
-        ]
+        "s:AE"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AF"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:EF"
        ]
       ]
-     },
-     "reason": "bisect XZ at N, so that: the two sides XV, VZ of the triangle XVZ are together greater than XZ"
+     ],
+     "reason": "the triangle AEF has its three sides each equal to BC, and its corner A at the given point"
     }
    ]
   }
  ],
  "beyond": [
-  "c.I10"
+  "ax.trans"
  ]
 }

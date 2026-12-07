@@ -1991,6 +1991,36 @@ def _I5(v):
     return eq([ang(A, B, C)], [ang(A, C, B)])
 
 
+def _I5_under_tri(v):
+    """The triangle I.5.under speaks of: the points of its equality of sides."""
+    f = one_fact(v[0])
+    x, y = _match_sides(f)
+    return ["".join(sorted(set(letters(x)) | set(letters(y))))]
+
+
+def _I5_under(v):
+    """I.5, its second conclusion: the sides AB, AC of an isosceles triangle produced
+    beyond B and C to D and E, the angles under the base, CBD and BCE, are equal.
+    Inputs: AB = AC, D, E, then the triangle's vertices (as I.5's follow its fact);
+    result: the angle CBD equals the angle BCE."""
+    f = one_fact(v[0])
+    d, e = v[1], v[2]
+    assert is_point(d) and is_point(e) and all(is_point(p_) for p_ in v[3:]) and len(v) == 6
+    x, y = _match_sides(f)
+    common = set(letters(x)) & set(letters(y))
+    assert len(common) == 1 and x != y
+    A = common.pop()
+    B = letters(x).replace(A, "")
+    C = letters(y).replace(A, "")
+    at = {p_["pt"]: xy(p_) for p_ in v[3:]}
+    assert set(at) == {A, B, C} and triangle(at[A], at[B], at[C])
+    D, E = d["pt"], e["pt"]
+    if not (between(at[A], at[B], xy(d)) and between(at[A], at[C], xy(e))):
+        D, E, d, e = E, D, e, d
+    assert between(at[A], at[B], xy(d)) and between(at[A], at[C], xy(e)), "D and E are not on AB, AC produced beyond the base"
+    return eq([ang(C, B, D)], [ang(B, C, E)])
+
+
 def _I6(v):
     """I.6: if two angles of a triangle are equal, the sides opposite them are equal.
     Input: the angle ABC equals the angle ACB; result AB = AC."""
@@ -2413,6 +2443,7 @@ def _treg(pid, fn, nfacts, ntri, tris_of, of_facts=False):
 
 _treg("I.4", _I4, 3, 2, _tri_by_tri)
 _treg("I.5", _I5, 1, 1, _tri_one)
+reg("I.5.under", "infer", arity=6, run=_I5_under, triangles=(3, _I5_under_tri))
 _treg("I.6", _I6, 1, 1, _tri_one)
 _treg("I.8", _I8, 3, 2, _tri_by_angle)
 reg("I.13", "infer", arity=None, run=_I13)
@@ -2663,22 +2694,6 @@ def _sector(v):
         if inside_angle(y, xy(x), b, xy(z)):
             return x["pt"] + B["pt"] + z["pt"]
     raise AssertionError("the line falls nowhere among them")
-
-
-def _I32_cor1(v):
-    """I.32 Cor. 1: all the interior angles of a rectilineal figure, with four
-    right angles, are equal to twice as many right angles as the figure has
-    sides. Inputs the vertices in order round a figure with no re-entrant angle."""
-    n = len(v)
-    assert n >= 3 and all(is_point(p) for p in v)
-    m = [xy(p) for p in v]
-    # each corner turns the same way: a side of a line, read with its measure
-    # (note 64 J2; trace review 9 M4)
-    turns = [side(m[(i + 2) % n], m[i], m[(i + 1) % n]) for i in range(n)]
-    assert all(t > 0 for t in turns) or all(t < 0 for t in turns), "not a figure without re-entrant angles"
-    N = names(v)
-    inner = [ang(N[i - 1], N[i], N[(i + 1) % n]) for i in range(n)]
-    return eq(inner + ["R"] * 4, ["R"] * (2 * n))
 
 
 def _between(v):
@@ -2951,7 +2966,6 @@ def _not_card(v, r):
 
 
 reg("pick.not", "choose", arity=None, check=_not_card)
-reg("I.32.cor1", "infer", arity=None, run=_I32_cor1)
 reg("rec.on_line", "recognize", arity=None, run=_on_line)
 
 
@@ -4556,6 +4570,7 @@ DECL = {
     "def.right": ([["fact:=:a"] + _P4], {"=:a"}),
     "I.4": ([["fact:=:s", "fact:=:s", "fact:=:a"]], {"=:s", "=:a", "=:t"}),
     "I.5": ([["fact:=:s"]], {"=:a"}),
+    "I.5.under": ([["fact:=:s", PT, PT]], {"=:a"}),
     "I.6": ([["fact:=:a"]], {"=:s"}),
     "I.8": ([["fact:=:s", "fact:=:s", "fact:=:s"]], {"=:a"}),
     "I.13": ([_P4, _P4 + ["fact:line"]], {"=:a"}),
@@ -4575,7 +4590,6 @@ DECL = {
     "I.30": ([[PAR, PAR]], {"par"}),
     "I.32.ext": ([_P4], {"=:a"}),
     "I.32.sum": ([_P3], {"=:a"}),
-    "I.32.cor1": ([["pt{3,None}"]], {"=:a"}),
     "I.33": ([["fact:=:s", PAR] + _P4], {"=:s", "par"}),
     "I.34": ([[PG]], {"=:s", "=:a", "=:t"}),
     "I.35": ([["fact:=:s", PAR, PG, PG] + _P4 * 2], {"=:q"}),
@@ -5241,7 +5255,7 @@ def _anchor_check(g, params, r, family=None, steps=None):
 def _aux_check(g, params, r, family=None, steps=None):
     """Note 147 §4: an auxiliary construction's anchor poses the construction with what it is for. Its first
     step is the construction, carrying `aux`; its last non-base step applies the rule it is for (itself, or
-    within the supposition it takes whole) and states the family's goal; every given fact is an input of some step; no step but the first carries `aux`."""
+    within the supposition it takes whole), or ends the scope whose goal it is for, and states the family's goal; every given fact is an input of some step; no step but the first carries `aux`."""
     if family is None or not steps:
         return False
     first = steps[0]
@@ -5250,8 +5264,11 @@ def _aux_check(g, params, r, family=None, steps=None):
     taught = [x for x in steps if x.get("rule") not in BASE]
 
     def applies(x, rule):        # the step, or a supposition whose scope applies the rule (reductio)
-        return x.get("rule") == rule or any(applies(z, rule) for z in x.get("expansion") or [])
-    if not taught or not applies(taught[-1], first["aux"].get("for")) or taught[-1].get("result") != family.get("goal"):
+        # a step made for the goal of its scope (the trace's end, or the supposition it refutes) is posed with
+        # the steps to that end, and the last of them states it (note 147 §4)
+        return rule in ("goal", "suppose") or x.get("rule") == rule or any(applies(z, rule) for z in x.get("expansion") or [])
+    end = steps[-1] if first["aux"].get("for") in ("goal", "suppose") else (taught[-1] if taught else None)
+    if not taught or not applies(end, first["aux"].get("for")) or end.get("result") != family.get("goal"):
         return False
     if any(isinstance(x.get("aux"), dict) for x in steps[1:]):
         return False

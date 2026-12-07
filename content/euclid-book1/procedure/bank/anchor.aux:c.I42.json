@@ -4,35 +4,35 @@
  "item": null,
  "anchor_of": "c.I42",
  "written_anchor": "aux:c.I42",
- "taken_from": "square_equal_to_triangle",
+ "taken_from": "rectangle_equal_to_triangle",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.2,
-    0.25
+    0.35,
+    0.7
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.75,
-    0.3
+    0.15,
+    0.25
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.45,
-    0.7
+    0.8,
+    0.3
    ]
   },
   "K": {
    "pt": "K",
    "at": [
-    0.35,
-    -0.0
+    0.1,
+    0.9
    ],
    "facts": [
     [
@@ -46,6 +46,15 @@
     ]
    ]
   },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CBK"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -77,27 +86,27 @@
      "result": {
       "points": {
        "E": [
-        0.6,
-        0.5
+        0.475,
+        0.275
        ],
-       "L": [
-        0.224,
-        0.218
+       "F": [
+        0.441764705882,
+        0.707058823529
        ],
-       "M": [
-        0.074,
-        0.418
+       "G": [
+        0.766764705882,
+        0.732058823529
        ]
       },
       "facts": [
        [
         "pg",
-        "CELM"
+        "CEFG"
        ],
        [
         "=",
         [
-         "q:CELM"
+         "q:CEFG"
         ],
         [
          "t:ABC"
@@ -109,96 +118,109 @@
          "a:CBK"
         ],
         [
-         "a:CEL"
+         "a:CEF"
         ]
        ]
       ]
      },
-     "reason": "in the right angle KBC construct the parallelogram LECM equal to the triangle ABC, E the middle of BC, so that: EC falls on the parallels EL and CM: the angles LEC and ECM together equal two right angles",
+     "reason": "in the right angle KBC construct the parallelogram FECG equal to the triangle ABC (E the middle of BC, F on the parallel to BC through A), so that: so FECG is a rectangular parallelogram, and it is equal to the triangle ABC",
      "aux": {
-      "for": "I.29.int",
-      "at": "s9"
+      "for": "goal",
+      "at": "s8"
      }
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "step:s1#L",
-      "step:s1#E"
+      "step:s1#E",
+      "step:s1#F"
      ],
      "result": {
-      "seg": "EL"
+      "seg": "EF"
      },
-     "reason": "join LE"
+     "reason": "join EF"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "given:C",
-      "step:s1#M"
+      "step:s1#F",
+      "step:s1#G"
      ],
      "result": {
-      "seg": "CM"
+      "seg": "FG"
      },
-     "reason": "join CM"
+     "reason": "join FG"
     },
     {
      "id": "s4",
      "rule": "g.join",
      "inputs": [
-      "step:s1#M",
-      "step:s1#L"
+      "step:s1#G",
+      "given:C"
      ],
      "result": {
-      "seg": "LM"
+      "seg": "CG"
      },
-     "reason": "join ML"
+     "reason": "join GC"
     },
     {
      "id": "s5",
-     "rule": "def.parallelogram",
+     "rule": "ax.trans",
      "inputs": [
-      "step:s1#0"
-     ],
-     "result": [
-      "par",
-      "CM",
-      "EL"
-     ],
-     "reason": "the opposite sides LE and MC of the parallelogram are parallel"
-    },
-    {
-     "id": "s6",
-     "rule": "I.29.int",
-     "inputs": [
-      "step:s5",
-      "step:s1#E",
-      "step:s1#L",
-      "given:C",
-      "step:s1#M",
-      "step:s1#E",
-      "given:C"
+      "step:s1#2",
+      "given:h1"
      ],
      "result": [
       "=",
       [
-       "R",
        "R"
       ],
       [
-       "a:CEL",
-       "a:ECM"
+       "a:CEF"
       ]
      ],
-     "reason": "EC falls on the parallels EL and CM: the angles LEC and ECM together equal two right angles, so that: CG falls on CH and GP making the interior angles on one side two right angles: CH is parallel to GP"
+     "reason": "its angle CEF equals the right angle KBC, so it is a right angle"
+    },
+    {
+     "id": "s6",
+     "rule": "g.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": [
+      [
+       "pg",
+       "CEFG"
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:CEF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "q:CEFG"
+       ],
+       [
+        "t:ABC"
+       ]
+      ]
+     ],
+     "reason": "so FECG is a rectangular parallelogram, and it is equal to the triangle ABC"
     }
    ]
   }
  ],
  "beyond": [
-  "I.29.int",
-  "def.parallelogram"
+  "ax.trans"
  ]
 }

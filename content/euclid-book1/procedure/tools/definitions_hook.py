@@ -60,8 +60,10 @@ def step_extra(anchor, proc):
                         "skill": f"choosing where to apply {rule} (which points, lines or premises it takes, or where "
                                  f"its object is made) so that the step it is made for can be applied after it; each "
                                  f"problem poses the step with what it is for and the readings between them, the "
-                                 f"inputs of {rule} left for the player to choose, and the problems range over the "
-                                 f"steps listed under for (note 147 §4; note 151 §4)"}}
+                                 f"inputs of {rule} left for the player to choose. The rule's argument is the step it is "
+                                 f"made for, and it ranges over every step of the step library that {rule}'s product "
+                                 f"can serve; for lists the ones the worked solutions use, as evidence, not as the "
+                                 f"range (note 147 §4; note 151 §4)"}}
     if unit == "suppose":
         return {"suppose": "supposing the contrary of the statement needed, on its own figure, and arguing from it to "
                            "a contradiction; each problem poses the supposition with the argument it opens (note 51)"}
@@ -71,7 +73,8 @@ def step_extra(anchor, proc):
     # "any": the card concludes one statement, of whatever kind the needed one is (note 149 R1)
     kind = "the needed statement's kind" if goal == "any" else f"kind {goal}"
     return {"menu": union_menu(unit, proc), "outcomes": {
-        "applies": f"{rule}, on some binding, concludes the statement of {kind} that is needed; "
+        "applies": f"{rule}, on some binding, concludes the statement that is needed"
+                   + ("" if goal == "any" else f", of {kind}") + "; "
                    f"the player commits {rule} with that binding",
         "does_not_apply": f"{rule} has a binding concluding a statement of {kind}, but none concluding "
                           f"the one needed; the player commits that {rule} is not the card (the production "

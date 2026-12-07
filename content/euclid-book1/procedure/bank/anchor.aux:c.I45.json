@@ -4,28 +4,28 @@
  "item": null,
  "anchor_of": "c.I45",
  "written_anchor": "aux:c.I45",
- "taken_from": "square_equal_to_figure",
+ "taken_from": "rectangle_on_line_equal_to_figure",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
+  "P": {
+   "pt": "P",
    "at": [
-    0.3,
-    0.45
+    0.55,
+    0.7
    ]
   },
-  "A": {
-   "pt": "A",
+  "Q": {
+   "pt": "Q",
    "at": [
-    0.3,
-    0.3
+    0.85,
+    0.75
    ]
   },
   "K": {
    "pt": "K",
    "at": [
-    0.45,
-    0.45
+    0.5,
+    1.0
    ],
    "facts": [
     [
@@ -34,25 +34,48 @@
       "R"
      ],
      [
-      "a:ADK"
+      "a:KPQ"
      ]
     ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.1,
+    0.15
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.7,
-    0.3
+    0.45,
+    0.1
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.75,
+    0.5,
+    0.45
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.15,
     0.5
    ]
   },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:KPQ"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
@@ -66,7 +89,10 @@
    "seg": "AD"
   },
   "d5": {
-   "seg": "DK"
+   "seg": "PQ"
+  },
+  "d6": {
+   "seg": "KP"
   }
  },
  "traces": [
@@ -77,31 +103,31 @@
      "id": "s1",
      "rule": "c.I45",
      "inputs": [
-      "given:D",
-      "given:A",
+      "given:P",
+      "given:Q",
       "given:K",
-      "given:D",
-      "given:A",
-      "given:D",
+      "given:P",
+      "given:Q",
       "given:A",
       "given:B",
-      "given:C"
+      "given:C",
+      "given:D"
      ],
      "result": {
       "points": {
        "X": [
-        -0.191666666667,
-        0.3
+        0.917567567568,
+        0.344594594595
        ],
        "Y": [
-        -0.191666666667,
-        0.45
+        0.617567567568,
+        0.294594594595
        ]
       },
       "facts": [
        [
         "pg",
-        "ADYX"
+        "PQXY"
        ],
        [
         "=",
@@ -109,37 +135,37 @@
          "q:ABCD"
         ],
         [
-         "q:ADYX"
+         "q:PQXY"
         ]
        ],
        [
         "=",
         [
-         "a:ADK"
+         "a:KPQ"
         ],
         [
-         "a:DAX"
+         "a:PQX"
         ]
        ]
       ]
      },
-     "reason": "to the straight line DA apply, in the right angle KDA, the parallelogram DAXY equal to the figure DABC, so that: from XA produced cut off AF equal to AD",
+     "reason": "to the straight line PQ apply, in the right angle KPQ, the parallelogram PQXY equal to the figure ABCD, so that: so PQXY is a rectangular parallelogram on PQ, and it is equal to the figure ABCD",
      "aux": {
-      "for": "c.I3",
-      "at": "s9"
+      "for": "goal",
+      "at": "s8"
      }
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:Q",
       "step:s1#X"
      ],
      "result": {
-      "seg": "AX"
+      "seg": "QX"
      },
-     "reason": "join AX"
+     "reason": "join QX"
     },
     {
      "id": "s3",
@@ -158,63 +184,69 @@
      "rule": "g.join",
      "inputs": [
       "step:s1#Y",
-      "given:D"
+      "given:P"
      ],
      "result": {
-      "seg": "DY"
+      "seg": "PY"
      },
-     "reason": "join YD"
+     "reason": "join YP"
     },
     {
      "id": "s5",
-     "rule": "g.produce",
+     "rule": "ax.trans",
      "inputs": [
-      "step:s2",
-      "step:s1#X",
-      "given:A"
+      "step:s1#2",
+      "given:h1"
      ],
-     "result": {
-      "ray": [
-       "X",
-       "A"
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:PQX"
       ]
-     },
-     "reason": "produce XA beyond A, so that: from XA produced cut off AF equal to AD"
+     ],
+     "reason": "its angle PQX equals the right angle KPQ, so it is a right angle"
     },
     {
      "id": "s6",
-     "rule": "c.I3",
+     "rule": "g.state",
      "inputs": [
+      "step:s1#0",
       "step:s5",
-      "step:s1#X",
-      "given:A",
-      "given:A",
-      "given:D"
+      "step:s1#1"
      ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.45,
-       0.3
+     "result": [
+      [
+       "pg",
+       "PQXY"
       ],
-      "facts": [
+      [
+       "=",
        [
-        "=",
-        [
-         "s:AD"
-        ],
-        [
-         "s:AF"
-        ]
+        "R"
+       ],
+       [
+        "a:PQX"
+       ]
+      ],
+      [
+       "=",
+       [
+        "q:ABCD"
+       ],
+       [
+        "q:PQXY"
        ]
       ]
-     },
-     "reason": "from XA produced cut off AF equal to AD, so that: bisect XF at G"
+     ],
+     "reason": "so PQXY is a rectangular parallelogram on PQ, and it is equal to the figure ABCD"
     }
    ]
   }
  ],
  "beyond": [
-  "c.I3"
+  "ax.trans"
  ]
 }

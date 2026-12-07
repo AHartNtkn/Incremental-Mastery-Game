@@ -120,15 +120,22 @@ def build(subject):
     h = hook(proc)
     steps, sampled = {}, {}
     bank = [json.loads(f.read_text()) for f in sorted((proc / "bank").glob("*.json"))]
-    # each rule's value of every field at every occurrence, scopes included
+    # each rule's value of every field at every occurrence on the domain's problems, scopes included, and
+    # the number of distinct problems it occurs in: a written anchor copies a step of one of them, and two
+    # occurrences in one problem share its figure, so neither is a second witness of a field's value
     seen = {}
     count = {}
     for q in bank:
+        if q.get("written_anchor"):
+            continue
+        rules = set()
         for t in q["traces"]:
             for st in walk(t["steps"]):
-                count[st["rule"]] = count.get(st["rule"], 0) + 1
+                rules.add(st["rule"])
                 for k in STEP_FIELDS:
                     seen.setdefault((st["rule"], k), set()).add(key(st.get(k)))
+        for r in rules:
+            count[r] = count.get(r, 0) + 1
     for q in bank:
         if q.get("written_anchor") and taught is not None and q["written_anchor"] not in taught:
             continue
@@ -140,7 +147,7 @@ def build(subject):
             # a field crosses only where at least two occurrences agree on it: one occurrence's wording is
             # its figure's, a sampled one's included
             steps[q["written_anchor"]] = {"step": {k: st[k] for k in STEP_FIELDS
-                                                   if k in st and (k == "rule" or (count[st["rule"]] >= 2
+                                                   if k in st and (k == "rule" or (count.get(st["rule"], 0) >= 2
                                                                    and len(seen[(st["rule"], k)]) == 1))},
                                           **(h.step_extra(q, proc) if h else {})}
             if q["written_anchor"].startswith("aux:"):
