@@ -1,26 +1,27 @@
-// Per-unit memory model: capped component FSRS-4.5 with fixed difficulty,
-// ported unchanged from sim/mastery_sim.py (decisions.md 2026-11-24: the
-// scheduler plans over this model). Time is in days.
+// Per-unit memory model: capped component FSRS-6 with fixed difficulty (decision 2026-12-06 "The memory
+// model is FSRS-6"), as in sim/mastery_sim.py (decisions.md 2026-11-24: the scheduler plans over this
+// model). Time is in days.
 
 // The model's constants are written by the game-constants stage (constants.generated.ts):
-// W, FACT, DECAY, DIFF, S_MAX and RHO are sourced; S0 (FSRS "Good" initial stability) and
-// TARGET (R(S, S), so a unit's interval equals its stability) are derived from them.
-import { DECAY, DIFF, FACT, FSRS_EASY_BONUS, FSRS_HARD_PENALTY, RHO, S0, S0_EASY, S0_HARD, S_MAX, TARGET, W } from "./constants.generated";
+// W, DECAY, DIFF, S_MAX and RHO are sourced; FACT and TARGET (R(S, S) = 0.9, so a unit's interval equals
+// its stability) follow from DECAY, and S0, the stability a new skill's passed lesson leaves (note 146), from W.
+import { DECAY, DIFF, FACT, RHO, S0, S0_EASY, S0_GOOD, S0_HARD, S_MAX, TARGET, W } from "./constants.generated";
 export { DECAY, DIFF, FACT, RHO, S0, S_MAX, TARGET, W };
 
 /** The grade of an observed success, from its time against the item's par (src/core/pace.ts; decision
- *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS-4.5's Hard, Good and Easy. */
+ *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS's Hard, Good and Easy. */
 export type Grade = "hard" | "good" | "easy";
-const GRADE_FACTOR: Record<Grade, number> = { hard: FSRS_HARD_PENALTY, good: 1, easy: FSRS_EASY_BONUS };
-/** FSRS-4.5's stability after a first success at each grade: w[1], w[2], w[3]. */
-export const firstStability: Record<Grade, number> = { hard: S0_HARD, good: S0, easy: S0_EASY };
+const GRADE_NUMBER: Record<Grade, number> = { hard: 2, good: 3, easy: 4 };
+// FSRS-6: the increment is multiplied by w15 on a Hard success and w16 on an Easy one.
+const GRADE_FACTOR: Record<Grade, number> = { hard: W[15], good: 1, easy: W[16] };
+/** FSRS-6's stability after a first rating recalled at each grade: w[1], w[2], w[3] (Again is w[0]). */
+export const firstStability: Record<Grade, number> = { hard: S0_HARD, good: S0_GOOD, easy: S0_EASY };
 
-// Take the square roots before dividing. Even at tiny positive stability
+// Take the powers before dividing. Even at tiny positive stability
 // the success branch of a finite-age review has positive probability.
 export const recall = (s: number, age: number) => Math.pow(s, -DECAY) / Math.pow(s + FACT * Math.max(age, 0), -DECAY);
 
-// FSRS-4.5: the increment is multiplied by w15 on a Hard success and w16 on an Easy one. The planner
-// simulates every future success as Good.
+// The planner simulates every future success as Good.
 export const sSuccess = (s: number, r: number, grade: Grade = "good") =>
   Math.min(S_MAX, s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * GRADE_FACTOR[grade]));
 
@@ -30,8 +31,14 @@ export function sLapse(s: number, r: number): number {
   // precision. Multiply S last so an intermediate cannot round it to zero.
   const lapse = s < Number.EPSILON ? s * (W[13] * scale)
     : Math.expm1(W[13] * Math.log1p(s)) * scale;
-  return Math.min(s, lapse);
+  // FSRS-6 also caps a lapse at S / e^(w17 w18).
+  return Math.min(s / Math.exp(W[17] * W[18]), lapse);
 }
+
+/** FSRS-6's same-day review (note 146): S e^(w17 (G - 3 + w18)) S^(-w19), never lowered by a success.
+ *  A lesson's scored items after its first presentation are same-day reviews. */
+export const sSameDay = (s: number, grade: Grade) =>
+  Math.min(S_MAX, s * Math.max(1, Math.exp(W[17] * (GRADE_NUMBER[grade] - 3 + W[18])) * Math.pow(s, -W[19])));
 
 export type UnitMem = { s: number; last: number };
 /** Memory of every learned unit, keyed by unit id. Absent = not learned. */
@@ -59,7 +66,7 @@ export function recallIntegral(s: number, a: number, b: number): number {
 export type Exposure = Grade | "again";
 
 /** The memory of one problem after it is met at time t (note 129 §3): the game's model applied to the
- *  problem as an item of its own. A first meeting starts at FSRS-4.5's first-rating stability (w₀ for
+ *  problem as an item of its own. A first meeting starts at FSRS-6's first-rating stability (w₀ for
  *  Again); a later one is a review of it, a success when solved and a lapse when the solution was shown. */
 export function expose(m: UnitMem | undefined, how: Exposure, t: number): UnitMem {
   if (!m) return { s: how === "again" ? W[0] : firstStability[how], last: t };

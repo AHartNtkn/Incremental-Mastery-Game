@@ -178,7 +178,11 @@ export function Card(props: {
         return;
       }
       pass = v === "pass";
-      props.onScored(mergeOutcomes(pass, all.map(outcome)));
+      // note 146: each passing scored item's grade, and whether the skill was taught before them (the walkthrough
+      // finished or a practice problem posed); a player who skipped the teaching was rated at first sight
+      const outs = all.map(outcome);
+      const items = outs.filter((o) => o.pass).map((o) => gradeOf(o.pace?.[node.unit]));
+      props.onScored({ ...mergeOutcomes(pass, outs), items, taught: tries.length > 0 });
     } else {
       const outs = all.map(outcome);
       const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));

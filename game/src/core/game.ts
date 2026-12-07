@@ -1,7 +1,8 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { S0, S_MAX, expose, firstStability, observe, unitRecall, type Exposure, type Memory, type UnitMem } from "./memory";
+import { S0, S_MAX, expose, firstStability, observe, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
+import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
 import { bought, collect, economy, rateOf, ripen, setSkillEconomy, skillEconomy, skillPrice, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFirstDays, type Action } from "./planner";
@@ -237,14 +238,11 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     lessons: lessons.map((a) => nodes[a.node].id),
     remediate,
   };
-  const bias = plan.biasLossLog2Upper === undefined
-    ? (courseSchedule(model, budget).regime === "rotate" ? "equal-gain bias loss uncertified" : "equal-gain bias loss has no finite general bound")
-    : plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days" : `bias loss ≤ 2^${plan.biasLossLog2Upper} node-days`;
+  const bias = plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days"
+    : "no certified bias bound (note 49's were for FSRS-4.5's curve; re-asked for FSRS-6, note 150)";
   const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
     + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}`
-    + (plan.leaves === "prefix" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint, undiscounted)."
-      : plan.leaves === "general" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint where it applies, else the general continuation's, undiscounted)."
-      : plan.leaves === "relative" ? " (note 75: rollouts undiscounted, leaves scored by the basket rule's relative value)." : ".");
+    + (plan.leaves === "relative" ? " (note 75: rollouts undiscounted, leaves scored by the basket rule's relative value)." : ".");
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
@@ -338,7 +336,9 @@ export const priceNow = (g: GameState) => skillPrice(bought(g.sites));
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= priceNow(g);
 
 /** Outcome of one task, per unit (blame through the call tree). Missing = unobserved. */
-export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces };
+/** A practice's result. A lesson adds the grade of each passing scored item, in order, and whether the skill
+ *  was taught before them (the worked example walked or practice posed): note 146. */
+export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces; items?: Grade[]; taught?: boolean };
 
 function credit(g: GameState, minutes: number): { g: GameState; earned: number } {
   const earned = minutes * rateOf(bought(g.sites), g.mem);
@@ -396,13 +396,26 @@ function coinPractice(g: GameState, nodes: Node[], day: { at: number; stamp: num
   return box;
 }
 
+/** The stability a passed lesson leaves (note 146; decision 2026-12-06 "The memory model is FSRS-6"). FSRS's
+ *  first rating is the grade at the skill's first presentation: Again when the lesson taught it first (w0), the
+ *  first scored item's grade when the player skipped the teaching and solved it unaided. Every later scored
+ *  item is a same-day review. Without item grades, a new skill's planned lesson: S0. */
+export function lessonStability(out: Outcome): number {
+  const items = out.items;
+  if (!items?.length) return S0;
+  const recalled = out.taught === false;
+  let s = recalled ? firstStability[items[0]] : S0_AGAIN;
+  for (const g of recalled ? items.slice(1) : items) s = sSameDay(s, g);
+  return s;
+}
+
 export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[]): { g: GameState; earned: number } {
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
   const cp = coinPractice(g, nodes, day);
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
   practise(mem, [out], 0, day, n.unit, cp.before);
-  if (out.pass) mem[n.unit] = { s: firstStability[gradeOf(out.pace?.[n.unit])], last: day.stamp };
+  if (out.pass) mem[n.unit] = { s: lessonStability(out), last: day.stamp };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
   let next: GameState = { ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
   let earned = 0;

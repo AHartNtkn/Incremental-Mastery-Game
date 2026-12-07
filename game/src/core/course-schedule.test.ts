@@ -11,12 +11,12 @@ const roots = (count: number) => new Model(Array.from({ length: count }, (_, i) 
 })));
 
 describe("course guarantees on the daily model", () => {
-  for (const [name, model, budget, gap] of [
-    ["L1", roots(5), 8.5, 0.05],
-    ["L2", roots(20), 15, 0.20],
-    ["L3", new Model(stub), 10, 0.15],
+  for (const [name, model, budget] of [
+    ["L1", roots(5), 8.5],
+    ["L2", roots(20), 15],
+    ["L3", new Model(stub), 10],
   ] as const) {
-    it(`${name} acquires lessons and covers every unit at the certified intervals`, () => {
+    it(`${name} acquires lessons and covers every unit at the rotation's intervals`, () => {
       const state = SimState.from(model, {}, 0);
       // Plan after each adversarial acquisition, even when the due roots
       // compete for minutes and some learned prerequisites have gone stale.
@@ -30,7 +30,7 @@ describe("course guarantees on the daily model", () => {
       const last = new Map<number, number>();
       for (let day = 0; day < 18; day++, state.t++) {
         const plan = planDay(model, state, budget, day, 2, 1);
-        expect(plan.gainLossUpper).toBe(gap);
+        expect(plan.gainLossUpper).toBe(model.N); // note 49's rotation bound was for FSRS-4.5; re-asked (note 150)
         const touched = new Set(plan.actions.flatMap(a => model.K[a.node]));
         expect(plan.actions.reduce((sum, a) => sum + model.reviewMin[a.node], 0)).toBeLessThanOrEqual(budget);
         for (const u of touched) {
@@ -53,14 +53,15 @@ describe("course guarantees on the daily model", () => {
     components: Array.from({ length: i }, (_, j) => String(j)),
     prereqs: i ? [String(i - 1)] : [], reviewMin: 1.5 + (i + 1) / 2, lessonMin: 8 + (i + 1) / 2,
   })));
-  for (const [name, model, budget, bits] of [
-    ["H1", new Model(stub), 15, 188], ["H2", path, 18, 502],
+  for (const [name, model, budget] of [
+    ["H1", new Model(stub), 15], ["H2", path, 18],
   ] as const) {
     it(`${name} trains at positive age, then holds every unit daily`, () => {
       const state = SimState.from(model, {}, 0);
       const initial = planDay(model, state, budget, 1);
-      expect(initial.gainLossUpper).toBe(0);
-      expect(initial.biasLossLog2Upper).toBe(bits);
+      // note 49's hold certificates were for FSRS-4.5's curve; re-asked (note 150)
+      expect(initial.gainLossUpper).toBe(model.N);
+      expect(initial.biasLossLog2Upper).toBeUndefined();
       expect(initial.actions.map(a => a.kind)).toEqual(["lesson"]);
       state.learned.fill(1);
       state.s.fill(10);
@@ -72,7 +73,6 @@ describe("course guarantees on the daily model", () => {
       state.last.fill(state.t);
       const held = planDay(model, state, budget, 1);
       expect(covered(held.actions).size).toBe(model.N);
-      expect(held.biasLossLog2Upper).toBe(-Infinity);
     });
   }
 

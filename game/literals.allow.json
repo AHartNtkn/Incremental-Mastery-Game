@@ -16,20 +16,8 @@
   {
    "file": "src/core/course-schedule.ts",
    "literal": "2",
-   "count": 4,
-   "reason": "Note 49 rotation: each basket is followed by a rest day, so the period is two days per basket; phase parity picks review or rest."
-  },
-  {
-   "file": "src/core/course-schedule.ts",
-   "literal": "100",
    "count": 3,
-   "reason": "Note 49's lower log bound floor(100 N1 / (1 + 3P)) / 100 for P > 6: rounding to hundredths, part of the stated bound (the per-incidence scale is ROTATE_INCIDENCE_SCALE)."
-  },
-  {
-   "file": "src/core/course-schedule.ts",
-   "literal": "3",
-   "count": 1,
-   "reason": "Note 49: R(1/20, P) >= 1/(1 + 3P) for P > 6, the coefficient of the proved bound."
+   "reason": "Note 49 rotation: each basket is followed by a rest day, so the period is two days per basket; phase parity picks review or rest."
   },
   {
    "file": "src/core/economy.ts",
@@ -74,58 +62,46 @@
    "reason": "Floating-point tolerance on affordability."
   },
   {
-   "file": "src/core/hold-certificate.ts",
-   "literal": "2",
-   "count": 4,
-   "reason": "Note 49 day-log bound: doubling stages, the age-one success exponent j/2, the base-two logarithm."
-  },
-  {
-   "file": "src/core/hold-certificate.ts",
-   "literal": "4",
-   "count": 5,
-   "reason": "Note 49 day-log bound: a first fractional-age lapse keeps min(S, 1)/4; R(S, 1) >= 2^(-4 - i/2) below the floor; the 4 + j/2 acquisition exponent."
-  },
-  {
    "file": "src/core/memory.ts",
    "literal": "8",
    "count": 1,
-   "reason": "FSRS-4.5 weight index w8 (growth), into the sourced W."
+   "reason": "FSRS-6 weight index w8 (growth), into the sourced W."
   },
   {
    "file": "src/core/memory.ts",
    "literal": "9",
    "count": 1,
-   "reason": "FSRS-4.5 weight index w9 (stability decay of growth)."
+   "reason": "FSRS-6 weight index w9 (stability decay of growth)."
   },
   {
    "file": "src/core/memory.ts",
    "literal": "10",
    "count": 1,
-   "reason": "FSRS-4.5 weight index w10 (retrievability term of growth)."
+   "reason": "FSRS-6 weight index w10 (retrievability term of growth)."
   },
   {
    "file": "src/core/memory.ts",
    "literal": "11",
    "count": 2,
-   "reason": "FSRS-4.5 weight index w11 (lapse scale), and the 11 - D difficulty factor of the FSRS-4.5 success update."
+   "reason": "FSRS-6 weight index w11 (lapse scale), and the 11 - D difficulty factor of the FSRS-6 success update."
   },
   {
    "file": "src/core/memory.ts",
    "literal": "12",
    "count": 1,
-   "reason": "FSRS-4.5 weight index w12 (lapse difficulty exponent)."
+   "reason": "FSRS-6 weight index w12 (lapse difficulty exponent)."
   },
   {
    "file": "src/core/memory.ts",
    "literal": "13",
    "count": 2,
-   "reason": "FSRS-4.5 weight index w13 (lapse stability exponent)."
+   "reason": "FSRS-6 weight index w13 (lapse stability exponent)."
   },
   {
    "file": "src/core/memory.ts",
    "literal": "14",
    "count": 1,
-   "reason": "FSRS-4.5 weight index w14 (lapse retrievability term)."
+   "reason": "FSRS-6 weight index w14 (lapse retrievability term)."
   },
   {
    "file": "src/core/planner.ts",
@@ -166,20 +142,8 @@
   {
    "file": "src/core/planner.ts",
    "literal": "2",
-   "count": 7,
+   "count": 5,
    "reason": "Note 48 singleton rule: a success must double S, the base-two exponent (2 + j); the terminal value V = (L + U) / 2 of note 41 §3; theory/08's LP: a dyadic group h covers ages h to 2h - 1, its pieces end at 1/(2h), and its rounding's fair coin."
-  },
-  {
-   "file": "src/core/planner.ts",
-   "literal": "18",
-   "count": 1,
-   "reason": "Note 48 singleton bias bound: the 18 C term of the expected time to a fresh cap."
-  },
-  {
-   "file": "src/core/prefix.ts",
-   "literal": "2",
-   "count": 3,
-   "reason": "Note 49 Q1 prefix continuation: the 2 in L_* = max{L, G_min u(u+1)/(2 rho b)}, in A = 2u/rho + 1 (acquisition), and in the midpoint (L_* + U)/2 that decision 'Problem 49 answered' scores regime-H leaves with. Coefficients of the proved bound inside the function that implements it."
   },
   {
    "file": "src/core/review.ts",
@@ -228,6 +192,54 @@
    "literal": "2",
    "count": 1,
    "reason": "Rule II.19 of the 123-124 answer: theta = (1 + lambda)/2, the midpoint between lambda and 1 that the proof of II.20 uses. A coefficient of the proved rule inside the function that implements it."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "15",
+   "count": 1,
+   "reason": "FSRS-6 weight index w15 (Hard factor), into the sourced W."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "16",
+   "count": 1,
+   "reason": "FSRS-6 weight index w16 (Easy factor), into the sourced W."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "17",
+   "count": 2,
+   "reason": "FSRS-6 weight index w17 (same-day update scale; lapse short-term cap), into the sourced W."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "18",
+   "count": 2,
+   "reason": "FSRS-6 weight index w18 (same-day update offset; lapse short-term cap), into the sourced W."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "19",
+   "count": 1,
+   "reason": "FSRS-6 weight index w19 (same-day update stability exponent), into the sourced W."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "2",
+   "count": 1,
+   "reason": "FSRS's rating number for Hard (Again 1, Hard 2, Good 3, Easy 4), part of the published same-day formula."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "3",
+   "count": 2,
+   "reason": "FSRS's rating number for Good, and the G - 3 of FSRS-6's same-day formula."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "4",
+   "count": 1,
+   "reason": "FSRS's rating number for Easy."
   }
  ]
 }

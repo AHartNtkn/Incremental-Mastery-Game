@@ -133,23 +133,25 @@ def load_inputs():
 
 # ---------------------------------------------------------------- derivations (one function per rule)
 
-def fsrs_target(fact, decay):
-    """memory.ts: R(S, S) = (1 + FACT)^DECAY, the recall at an interval equal to the stability.
-    Exact when (1 + FACT)^DECAY is rational (19/81, -1/2 gives 9/10)."""
-    base = 1 + fact
-    if decay.denominator == 1:
-        return base ** decay.numerator
-    if decay.denominator != 2:
-        raise Refuse(f"DECAY {decay}: only integer and half-integer exponents give an exact target")
-    n, d = math.isqrt(base.numerator), math.isqrt(base.denominator)
-    if n * n != base.numerator or d * d != base.denominator:
-        raise Refuse(f"1 + FACT = {base} is not a rational square; the target is not exact")
-    return Fraction(n, d) ** decay.numerator
+def fsrs_fact(decay):
+    """FSRS-6: R(S, t) = (1 + FACT t / S)^DECAY with FACT = 0.9^(1/DECAY) - 1, so R(S, S) = 0.9 exactly
+    and the interval at the target 0.9 equals the stability. Irrational: the nearest double is written."""
+    getcontext().prec = 60
+    return Decimal("0.9") ** (Decimal(1) / dec(decay)) - 1
 
 
-def fsrs_initial_stability(w):
-    """FSRS-4.5: the stability after a first 'Good' is w[2] (memory.ts S0)."""
-    return w[2]
+FSRS_TARGET = Fraction(9, 10)  # FSRS-6 defines FACT so that R(S, S) is exactly this
+
+
+def lesson_stability(w, scored):
+    """Note 146: the stability a passed lesson leaves on a new skill. Its first rating is Again (the skill is
+    taught before anything is scored, so it was not recalled at its first presentation): w[0]. Each passing
+    scored item is a same-day review at Good: S <- S e^(w17 (G - 3 + w18)) S^(-w19), never lowered."""
+    getcontext().prec = 60
+    s = dec(w[0])
+    for _ in range(scored):
+        s = s * max(Decimal(1), (dec(w[17]) * dec(w[18])).exp() * (s.ln() * -dec(w[19])).exp())
+    return s
 
 
 def recall_window(max_guess, fact, decay, s):
@@ -163,15 +165,16 @@ def posings_within_recall(w, diff, cap, hard, target, lesson, max_guess, fact, d
     it"): the distinct problems a skill needs so that, for every player who never fails, no problem's first
     repeat comes while its recall exceeds max_guess. A problem solved at its first posing has stability at most
     w[3] (Easy), so its recall stays above max_guess for recall_window(w[3]) days. The densest never-failing
-    schedule is the lesson's posings on day 0, then the all-Hard path (first stability w[1], each success at the
-    Hard factor, each review at the target recall, where the interval equals the stability, memory.ts sSuccess).
+    schedule is the lesson's posings on day 0, then the all-Hard path (first stability w[0], a new skill's first
+    rating Again, note 146; each success at the Hard factor, each review at the target recall, where the interval
+    equals the stability, but no sooner than the next day, since reviews are planned by the day; memory.ts sSuccess).
     With N problems in rotation a problem's next posing is at least N posings later, so N is the number of
     posings that schedule makes in that window."""
     window = recall_window(max_guess, fact, decay, w[3])
-    s, t, n = float(w[1]), 0.0, int(lesson)
+    s, t, n = float(w[0]), 0.0, int(lesson)
     inc = math.exp(float(w[8])) * (11 - float(diff)) * (math.exp(float(w[10]) * (1 - float(target))) - 1) * float(hard)
-    while t + s < window:
-        t += s
+    while t + max(s, 1.0) < window:
+        t += max(s, 1.0)
         n += 1
         s = min(float(cap), s * (1 + inc * s ** (-float(w[9]))))
     return n
@@ -205,146 +208,9 @@ def dec(f):
     return Decimal(f.numerator) / Decimal(f.denominator)
 
 
-def hold_block(w, fact, diff, cap, floor, growth_lower, cap_power_lower):
-    """Note 49's day-log bound for the implemented curve. Each success at age one below t multiplies S
-    by at least 1 + x(t), x(t) = k FACT / (2 (t + FACT)) with k = growth_lower (11 - D) cap_power_lower,
-    using e^w8 > growth_lower, C^-w9 > cap_power_lower, w10 >= 1, e^z - 1 >= z and
-    1 - R >= (1 - R^2) / 2. Doubling stages from the floor to C, each of ceil(1 / x(t)) successes,
-    t = min(2 s, C). Returns (sum of stage lengths, success bits b with prod (1/R)^2 < 2^(2b))."""
-    getcontext().prec = 60
-    if not dec(w[8]).exp() > dec(growth_lower):
-        raise Refuse(f"HOLD_GROWTH_LOWER {growth_lower} is not below e^{w[8]}")
-    if not (dec(cap).ln() * -dec(w[9])).exp() > dec(cap_power_lower):
-        raise Refuse(f"HOLD_CAP_POWER_LOWER {cap_power_lower} is not below {cap}^-{w[9]}")
-    if w[10] < 1:
-        raise Refuse(f"w10 = {w[10]} < 1: the bound drops w10 and needs it at least 1")
-    k = growth_lower * (11 - diff) * cap_power_lower
-    left, block, reciprocal, stages = floor, 0, Fraction(1), []
-    while left < cap:
-        right = min(2 * left, cap)
-        count = math.ceil(2 * (right + fact) / (k * fact))
-        reciprocal *= (1 + fact / left) ** count    # (1 / R(left, 1))^2, the stage's worst success
-        block += count
-        stages.append((right, count))
-        left = right
-    bits = 0
-    while reciprocal >= Fraction(4) ** bits:
-        bits += 1
-    return block, bits, stages
-
-
-def matches_certificate(cert, floor, cap, block, bits, stages):
-    """Refuse unless the game claims exactly what the certificate certified: same floor and cap, the
-    same length for every stage, the same block, and success bits b with 2b equal to its exponent."""
-    if cert["floor"] != floor or cert["cap"] != cap:
-        raise Refuse(f"HOLD_BASE_FLOOR {floor} and S_MAX {cap} differ from the certificate's floor {cert['floor']} "
-                     f"and cap {cert['cap']}: no certificate covers these day-log values")
-    for right, n in stages:
-        if cert["count"](right) != n:
-            raise Refuse(f"the stage ending at {right} has {n} successes here and {cert['count'](right)} in the certificate")
-    if block != cert["block"] or 2 * bits != cert["exponent"]:
-        raise Refuse(f"derived {block} reviews and {bits} success bits; the certificate certifies {cert['block']} "
-                     f"and a product below 2^{cert['exponent']}")
-
-
-CERT_SCRIPT = "docs/theory/certificates/49-course-bounds.py"
-
-
-def certified_day_log(source):
-    """What 49-course-bounds.py's verify_game_exponent certifies, read from its source (not run here):
-    the floor, the cap, the stage-length rule, the block length and the exponent e of the claim
-    product < 2^e. The research stage being current means that source ran and its assertion held."""
-    tree = ast.parse(source)
-    f = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "verify_game_exponent"), None)
-    if f is None:
-        raise Refuse(f"{CERT_SCRIPT} has no verify_game_exponent: the day-log values have no certificate")
-    try:
-        start = next(n.value for n in f.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "left")
-        if not (isinstance(start, ast.Call) and getattr(start.func, "id", "") == "Fraction" and len(start.args) == 2):
-            raise TypeError("the floor is not Fraction(p, q)")
-        floor = exact(start.args[0]) / exact(start.args[1])
-        loop = next(n for n in f.body if isinstance(n, ast.While))
-        cap = exact(loop.test.comparators[0])
-        count_expr = next(n.value for n in loop.body if isinstance(n, ast.Assign) and n.targets[0].id == "count")
-        claim = next(n for n in f.body if isinstance(n, ast.Assert)).test.values
-        block = exact(claim[0].comparators[0])
-        bound = claim[1].comparators[0]
-        exponent = exact(bound.right) if exact(bound.left) == 2 else None
-    except (StopIteration, AttributeError, IndexError, TypeError) as e:
-        raise Refuse(f"{CERT_SCRIPT}: verify_game_exponent no longer has the shape this reader knows ({e!r})")
-    if exponent is None:
-        raise Refuse(f"{CERT_SCRIPT}: the product bound is not a power of two")
-    if not (isinstance(count_expr, ast.Call) and getattr(count_expr.func, "id", "") == "ceil"):
-        raise Refuse(f"{CERT_SCRIPT}: the stage length is not ceil(...)")
-    inner = count_expr.args[0]
-
-    def count(right):  # the certificate's own stage-length rule, evaluated exactly
-        expr = ast.fix_missing_locations(_substitute(inner, "right", right))
-        return math.ceil(exact(expr))
-    return {"floor": floor, "cap": cap, "count": count, "block": int(block), "exponent": int(exponent)}
-
-
-def _substitute(node, name, value):
-    """A copy of the expression with `name` replaced by the exact rational `value`."""
-    import copy
-
-    class Sub(ast.NodeTransformer):
-        def visit_Name(self, n):
-            if n.id == name:
-                return ast.BinOp(ast.Constant(value.numerator), ast.Div(), ast.Constant(value.denominator))
-            return n
-    return Sub().visit(copy.deepcopy(node))
-
-
-def rotate_certificate(transcript, bound):
-    """Note 49's rotation bound, game curve: the per-incidence gain loss for review intervals
-    j = 2 .. P is at most `bound`. The certificate prints the certified upper values for
-    j = 2, 3, ... on the line starting 'game ['. Returns P, the longest interval it covers."""
-    lines = [l for l in transcript.splitlines() if l.startswith("game [")]
-    if len(lines) != 1:
-        raise Refuse("the 49-course-bounds transcript has no single 'game [...]' line (note 49 rotation bound)")
-    values = [Decimal(v) for v in json.loads(lines[0][5:].replace("'", '"'))]
-    if not values or max(values) >= dec(bound):
-        raise Refuse(f"ROTATE_INCIDENCE_BOUND {bound} is not above the certified values {values}")
-    if bound.numerator != 1:
-        raise Refuse(f"ROTATE_INCIDENCE_BOUND {bound}: the course schedule scales by 1/bound, an integer")
-    return 1 + len(values)
-
-
-PREFIX_LINE = re.compile(r"^game prefix capped-frame cost <= (\S+) mean frames <= (\S+) "
-                         r"initial potentials \(floor, lesson\) <= (\S+) (\S+)$", re.M)
-
-
-def prefix_bounds(transcript):
-    """Note 49 Q1 (decision 'Problem 49 answered'): the game curve's prefix-continuation bounds, as the
-    certificate's verify_prefix_table prints them after asserting them: the price per capped frame, the
-    mean number of frames, and the initial potentials from the floor and from a lesson. All are upper
-    bounds (outward-rounded interval ends)."""
-    found = PREFIX_LINE.findall(transcript)
-    if len(found) != 1:
-        raise Refuse("the 49-course-bounds transcript has no single 'game prefix capped-frame cost' line (note 49 Q1)")
-    vals = [Fraction(Decimal(x)) for x in found[0]]
-    if not all(x > 0 for x in vals):
-        raise Refuse(f"note 49 Q1 prefix bounds must be positive: {found[0]}")
-    return dict(zip(["PREFIX_FRAME_COST", "PREFIX_MEAN_FRAMES", "PREFIX_V_FLOOR", "PREFIX_V_LESSON"], vals))
-
-
 # Upper bounds are written as the smallest double at or above the certified value, so the game never
 # uses a number below what the certificate allows.
 UPPER = set()
-
-
-def certificate(stage):
-    """A research script's transcript, as its last run wrote it (docs/theory/certificates/pipeline.json)."""
-    base = ROOT / "docs" / "theory" / "certificates"
-    spec = json.loads((base / "pipeline.json").read_text())
-    st = next((s for s in spec["stages"] if s["id"] == stage), None)
-    if st is None:
-        raise Refuse(f"the research pipeline declares no stage {stage}")
-    out = base / st["stdout"]
-    if not out.is_file():
-        raise Refuse(f"{out} is missing: run `python3 procedure/pipeline.py run research {stage}` first")
-    return out.read_text()
 
 
 def derive(v, kind):
@@ -352,40 +218,25 @@ def derive(v, kind):
     out = {}
     def put(name, value, rule, uses):
         out[name] = (value, rule, uses)
-    put("TARGET", fsrs_target(v["FACT"], v["DECAY"]), "R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability", ["FACT", "DECAY"])
-    put("S0", fsrs_initial_stability(v["W"]), "FSRS-4.5 first-Good stability w[2]", ["W"])
-    put("S0_HARD", v["W"][1], "FSRS-4.5 first-Hard stability w[1]", ["W"])
-    put("S0_EASY", v["W"][3], "FSRS-4.5 first-Easy stability w[3]", ["W"])
+    put("FACT", fsrs_fact(v["DECAY"]), "FSRS-6: 0.9^(1/DECAY) - 1, so R(S, S) = 0.9", ["DECAY"])
+    put("TARGET", FSRS_TARGET, "FSRS-6: R(S, S) = 0.9 by FACT's definition; the interval at this target equals the stability", ["DECAY"])
+    put("S0", lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
+        "note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review",
+        ["W", "LESSON_AGREEING_SCORED"])
+    put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
+    put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
+    put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
+    put("S0_EASY", v["W"][3], "FSRS-6 first-Easy stability w3", ["W"])
     put("P_STAR", release_threshold(v["LESSON_COST_RATIO"]), "note 42 Q1: p* = C_P / (C_P + C_F)", ["LESSON_COST_RATIO"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
     put("LESSON_WRONG_ANSWERS", Fraction(lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"]))),
         "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
-    target = fsrs_target(v["FACT"], v["DECAY"])
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
-    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["S_MAX"], v["FSRS_HARD_PENALTY"], target, lesson,
-                                                        v["MAX_GUESS"], v["FACT"], v["DECAY"])),
-        "theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET) within the days a problem solved Easy stays above MAX_GUESS recall",
-        ["W", "DIFF", "S_MAX", "FSRS_HARD_PENALTY", "FACT", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "MAX_GUESS"])
-    block, bits, stages = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
-                                     v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])
-    hold_uses = ["W", "FACT", "DIFF", "S_MAX", "HOLD_BASE_FLOOR", "HOLD_GROWTH_LOWER", "HOLD_CAP_POWER_LOWER"]
-    certificate("49-course-bounds")  # current: the source below ran and its assertion held
-    matches_certificate(certified_day_log((ROOT / CERT_SCRIPT).read_text()),
-                        v["HOLD_BASE_FLOOR"], v["S_MAX"], block, bits, stages)
-    put("HOLD_BASE_REVIEWS", Fraction(block), "note 49 day-log bound: the doubling stages' lengths from the floor to C", hold_uses)
-    put("HOLD_BASE_SUCCESS_BITS", Fraction(bits), "note 49 day-log bound: one unit's block succeeds with probability at least 2^-bits", hold_uses)
-    period = rotate_certificate(certificate("49-course-bounds"), v["ROTATE_INCIDENCE_BOUND"])
-    put("ROTATE_CERTIFIED_PERIOD", Fraction(period), "note 49 rotation bound: the longest review interval the certificate covers (docs/theory/certificates/runs/49-course-bounds.out)", ["ROTATE_INCIDENCE_BOUND"])
-    put("ROTATE_INCIDENCE_SCALE", 1 / v["ROTATE_INCIDENCE_BOUND"], "note 49 rotation bound: 1 / the per-incidence bound", ["ROTATE_INCIDENCE_BOUND"])
-    rules = {"PREFIX_FRAME_COST": "price per capped frame (node-days), upper bound",
-             "PREFIX_MEAN_FRAMES": "mean number of frames, upper bound",
-             "PREFIX_V_FLOOR": "initial potential from the floor, upper bound",
-             "PREFIX_V_LESSON": "initial potential from a lesson, upper bound"}
-    for name, val in prefix_bounds(certificate("49-course-bounds")).items():
-        UPPER.add(name)
-        put(name, val, f"note 49 Q1 prefix continuation, game curve: {rules[name]}, asserted and printed by "
-                       f"verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out)", [])
+    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["S_MAX"], v["W"][15], FSRS_TARGET, lesson,
+                                                        v["MAX_GUESS"], fsrs_fact(v["DECAY"]), v["DECAY"])),
+        "theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above MAX_GUESS recall",
+        ["W", "DIFF", "S_MAX", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "MAX_GUESS"])
     return out
 
 

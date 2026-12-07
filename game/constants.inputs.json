@@ -4,25 +4,19 @@
   {
    "name": "W",
    "source": "sim/mastery_sim.py",
-   "why": "FSRS-4.5 default weights of the component memory model the scheduler plans over (decision 'The scheduler is derived, not copied from Math Academy'); the certificates in docs/theory/certificates/ use the same weights.",
+   "why": "FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay.",
    "read": "W"
-  },
-  {
-   "name": "FACT",
-   "source": "sim/mastery_sim.py",
-   "why": "FSRS-4.5 forgetting curve R(S, t) = (1 + FACT t / S)^DECAY.",
-   "read": "FACT"
   },
   {
    "name": "DECAY",
    "source": "sim/mastery_sim.py",
-   "why": "FSRS-4.5 forgetting curve exponent.",
+   "why": "FSRS-6 forgetting curve exponent, -w20.",
    "read": "DECAY"
   },
   {
    "name": "DIFF",
    "source": "sim/mastery_sim.py",
-   "why": "The game's fixed FSRS difficulty (note 49 day-log bound: 'in the fixed-difficulty game the factor 11 - D = 6').",
+   "why": "The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, constraints.md K5).",
    "read": "DIFF"
   },
   {
@@ -44,36 +38,6 @@
    "why": "Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02)."
   },
   {
-   "name": "HOLD_BASE_FLOOR",
-   "value": "1/1000",
-   "source": "docs/theory/archive/49-planner-certificates-and-quitting-answer.md",
-   "why": "Note 49 day-log bound: the doubling stages start from the floor .001."
-  },
-  {
-   "name": "HOLD_GROWTH_LOWER",
-   "value": 5,
-   "source": "docs/theory/archive/49-planner-certificates-and-quitting-answer.md",
-   "why": "Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator)."
-  },
-  {
-   "name": "HOLD_CAP_POWER_LOWER",
-   "value": "1/4",
-   "source": "docs/theory/archive/49-planner-certificates-and-quitting-answer.md",
-   "why": "Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator)."
-  },
-  {
-   "name": "ROTATE_INCIDENCE_BOUND",
-   "value": "1/100",
-   "source": "docs/theory/archive/49-planner-certificates-and-quitting-answer.md",
-   "why": "Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript."
-  },
-  {
-   "name": "PREFIX_STABILITY_FLOOR",
-   "value": "1/20",
-   "source": "docs/theory/archive/49-planner-certificates-and-quitting-answer.md",
-   "why": "Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05."
-  },
-  {
    "name": "ROTATE_STABILITY_FLOOR",
    "value": "1/20",
    "source": "docs/theory/75-planner-objective-below-hold.md",
@@ -90,18 +54,6 @@
    "value": 7,
    "source": "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed",
    "why": "delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (docs/vision/project-lead-in-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it."
-  },
-  {
-   "name": "FSRS_HARD_PENALTY",
-   "value": 0.2272,
-   "source": "2026-12-01. Lessons and reviews are graded by time against par",
-   "why": "FSRS-4.5 default weight w15: a 'Hard' success multiplies the stability increment by it. The rest of the same default weight vector is W (sim/mastery_sim.py), which stops at w14 because the simulator only ever graded 'Good'."
-  },
-  {
-   "name": "FSRS_EASY_BONUS",
-   "value": 2.8755,
-   "source": "2026-12-01. Lessons and reviews are graded by time against par",
-   "why": "FSRS-4.5 default weight w16: an 'Easy' success multiplies the stability increment by it (same vector as W)."
   },
   {
    "name": "LP_GROUPS",

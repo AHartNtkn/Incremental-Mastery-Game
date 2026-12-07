@@ -288,16 +288,18 @@ accurate enough that the exact computation would offer the same tasks.
 
 ## Memory-model numbers, case by case (K5)
 
-The published FSRS-4.5 defaults are agreed: "We do need to fix a model for
+The published FSRS defaults are agreed: "We do need to fix a model for
 our memory related calculations to be meaningful. Published FSRS defaults
-are fine" (12-06 23:28). That settles the first four rows. The last three
+are fine" (12-06 23:28), in the current version, FSRS-6: "thats what we
+should have been using from the begining" (12-06 23:47). That settles the
+first four rows. The last three
 are ours, not FSRS's, and stay open: he asked why a cap is needed, what one
 difficulty means, and what the 90% feeds into (12-06 23:28). Each is listed with what the game uses it
 for, where it comes from, and what speaks for and against it applying
 here. Every value computed from them is provisional until its row is
 settled.
 
-What speaks against all of them at once: the published FSRS-4.5 defaults
+What speaks against all of them at once: the published FSRS defaults
 are a population fit to Anki flashcard logs, where one card is one fact,
 the same card comes back each time, and the learner grades themself. Here
 a skill is a procedure, a review poses a different problem each time, a
@@ -310,12 +312,12 @@ strictly optimal wait between 115,000 and 162,000 days at difficulty ten).
 
 | Number | Value | What the game uses it for | Source | For applying here | Against |
 |---|---|---|---|---|---|
-| Forgetting curve shape, FACT and DECAY | R(S, t) = (1 + 19/81 · t/S)^−0.5 | Every recall the planner, harvest and coins compute | FSRS-4.5 | A power-law curve fits forgetting across many kinds of material | Fitted to flashcards; never checked on procedural skills |
-| First-lesson stabilities (w0–w3) | 0.49, 1.40, 3.71, 13.82 days (Again, Hard, Good, Easy) | When the first review comes after a lesson; the skill price scale (every unit at S₀ the day after everything is mastered); the 32 problems per skill | FSRS-4.5 defaults | None specific to us | A first exposure to a flashcard is not a passed lesson with scored problems. They put the first review of a lesson passed at Good about 3.7 days later (Hard 1.4, Easy 13.8), which the project lead questions (12-06 23:40); to be fitted from this game's own first-review outcomes, the way FSRS fits them |
-| Growth on success (w8–w10) and the Hard and Easy factors (w15, w16) | e^1.6474, 0.1367, 1.0461; 0.2272, 2.8755 | How much each review lengthens the next interval; with grading by time, how much speed matters | FSRS-4.5 defaults | None specific to us | Grades here come from time against par, not self-report |
-| Lapse (w11–w14) | 2.1072, 0.0793, 0.3246, 1.587 | Stability after a failed review | FSRS-4.5 defaults | None specific to us | As above |
+| Forgetting curve shape, FACT and DECAY | R(S, t) = (1 + 0.9803 · t/S)^−0.1542 (w20) | Every recall the planner, harvest and coins compute | FSRS-6 | A power-law curve fits forgetting across many kinds of material | Fitted to flashcards; never checked on procedural skills. Its flat tail makes `POOL_PROBLEMS` meaningless at the guess bound 0.05 (design Part B) |
+| First-rating stabilities (w0–w3) and the same-day update (w17–w19) | 0.212, 1.293, 2.307, 8.296 days (Again, Hard, Good, Easy); 0.5425, 0.0912, 0.0658 | The stability a passed lesson leaves (note 146: Again, then the scored items as same-day reviews; S₀ ≈ 0.28 days, first review the next day), and so the skill price scale | FSRS-6 defaults | None specific to us | A first exposure to a flashcard is not a taught skill; the project lead's 12-06 23:40–23:41 objection is answered by rating a taught skill Again |
+| Growth on success (w8–w10) and the Hard and Easy factors (w15, w16) | e^1.8722, 0.1666, 0.796; 0.6014, 1.8729 | How much each review lengthens the next interval; with grading by time, how much speed matters | FSRS-6 defaults | None specific to us | Grades here come from time against par, not self-report |
+| Lapse (w11–w14) and its short-term cap | 1.4835, 0.0614, 0.2629, 1.6483; S/e^(w17·w18) | Stability after a failed review | FSRS-6 defaults | None specific to us | As above. The cap breaks note 48's and 49's proofs (ask 150) |
 | One difficulty for every skill | 5 | Every update above | Our simplification (notes 01–10) | Keeps the proofs of notes 41–49 tractable | Skills plainly differ in difficulty |
-| Stability cap | 3,650 days | Bounds every stability in the planner's proofs; `POOL_PROBLEMS` (32 at this cap, 31 at any cap from 4,090). Not what mastery means ("10 years is an INSANE requirement for mastery", 12-06 23:30) and no longer in the skill prices | Our choice (note 09), to tame the growth that breaks the review rule | The planner's proofs need a finite cap; they leave its value free | Ten years is a round number, not derived; to be set by the goal that it changes nothing a player sees (design Part B) |
+| Stability cap | 3,650 days | Bounds every stability in the planner's proofs; `POOL_PROBLEMS` (on FSRS-6, 634,566 at this cap, 88 with none). Not what mastery means ("10 years is an INSANE requirement for mastery", 12-06 23:30) and not in the skill prices | Our choice (note 09), to tame the growth that breaks the review rule | The planner's proofs need a finite cap; they leave its value free | Ten years is a round number, not derived; set with the guess bound (design Part D item 7) |
 | Lesson success ceiling | 0.9 | The chance a ready player passes a lesson (note 41's lesson value) | Our assumption (note 41) | None measured | Not measured |
 
 These are brought to the project lead one row at a time, each with the

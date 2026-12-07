@@ -814,7 +814,7 @@ this table is the summary by area and must agree with it.
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
 | Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
-| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); the project lead 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered harvests 10⁹. Mastered is read as passed, since the project lead rejects 10-year stability as mastery (12-06 23:30: "10 years is an INSANE requirement for mastery"), so that day every unit holds the stability its lesson gives, S₀, and is reviewed once per S₀ days: s·q^N·m·Σr_i/S₀ = 10⁹, so q^(N−1) = 10⁹·L₋·S₀/Σr_i, m = ln(1 + S₀), L₋ the shortest lesson. A real player's earlier skills have grown by then, so it harvests somewhat less that day; the state with every skill just passed is the one "everything is mastered" names with nothing added, and the stability cap plays no part. "Mastered" has the meaning the locked mastery philosophy gives it and the frontier uses, a passed lesson kept by reviews ([note 143](theory/143-mastery-in-other-systems.md) §6, option A, from a survey of how other systems define mastery). One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. Buying a skill starts its first lesson (the project lead 12-02 02:42), so a player holds at most one paid lesson not yet taken and buys nothing else until it is taken; a paid skill stays paid, and its later attempts are free. Under that rule the chain theorem applies, and a fork's several ready skills never need paying for at once (eq. I.11's batch history cannot happen). A player who outruns their ripe credit waits for it, at most one window. Grade 4 (305 skills): q ≈ 1.0586, P₁ ≈ 0.89, fund ≈ 6.95 first prices. `game/src/core/economy.ts` `skillEconomy`. q is computed from the planned durations L₋ and Σr_i, which are in Part B, and "the first 5 or so" is read as six skills from the starting fund. |
+| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); the project lead 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered harvests 10⁹. Mastered is read as passed, since the project lead rejects 10-year stability as mastery (12-06 23:30: "10 years is an INSANE requirement for mastery"), so that day every unit holds the stability a new skill's lesson leaves, S₀ (note 146), and is reviewed once per interval, its stability but at least a day since reviews are planned by the day: s·q^N·m·Σr_i/max(S₀, 1) = 10⁹, so q^(N−1) = 10⁹·L₋·max(S₀, 1)/Σr_i, m = ln(1 + S₀), L₋ the shortest lesson. A real player's earlier skills have grown by then, so it harvests somewhat less that day; the state with every skill just passed is the one "everything is mastered" names with nothing added, and the stability cap plays no part. "Mastered" has the meaning the locked mastery philosophy gives it and the frontier uses, a passed lesson kept by reviews ([note 143](theory/143-mastery-in-other-systems.md) §6, option A, from a survey of how other systems define mastery). One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. Buying a skill starts its first lesson (the project lead 12-02 02:42), so a player holds at most one paid lesson not yet taken and buys nothing else until it is taken; a paid skill stays paid, and its later attempts are free. Under that rule the chain theorem applies, and a fork's several ready skills never need paying for at once (eq. I.11's batch history cannot happen). A player who outruns their ripe credit waits for it, at most one window. Grade 4 (305 skills): q ≈ 1.0666, P₁ ≈ 0.88, fund ≈ 7.09 first prices. `game/src/core/economy.ts` `skillEconomy`. q is computed from the planned durations L₋ and Σr_i, which are in Part B, and "the first 5 or so" is read as six skills from the starting fund. |
 | Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count (its coin conditions wait on ask 126, Part D item 3); how puzzles are generated, measured (M1 to M5) and chosen, with openings counted in lessons on the DAG. |
 
 ---
@@ -876,34 +876,50 @@ computed from it)
   wrong answers below. Part D item 7.
 - The guess bound `MAX_GUESS` = 0.05 (P §7.18 rule 9 says "provisionally";
   no source fixes it). From it come gate G14, G4's copy and group tests,
-  each posing's group size (note 136), `POOL_PROBLEMS` = 32 (note 129 §3)
+  each posing's group size (note 136), `POOL_PROBLEMS` (note 129 §3; below)
   and the puzzles' M3 threshold. Part D item 7.
 - The scheduler's objective (note 46: gain first, then bias, every skill
   worth 1). Agreed by the project lead 12-06 23:21 ([`constraints.md`](constraints.md)
   K3); no longer a gap.
-- The memory model's numbers: FSRS-4.5's published default weights (`W`,
-  `FSRS_HARD_PENALTY`, `FSRS_EASY_BONUS`), the fixed difficulty 5, the
-  stability cap 3650 days and the lesson success ceiling 0.9
-  (`sim/mastery_sim.py`). They are a population fit and modelling
-  assumptions of notes 01–10, not measurements of this game's players.
-  The FSRS defaults (curve, weights, Hard and Easy factors) are agreed
-  (12-06 23:28, [`constraints.md`](constraints.md) K5); the fixed
-  difficulty, the cap and the success ceiling are ours and still open.
-  The stability a passed lesson leaves is wrong as built: it applies the
-  lesson's grade as FSRS's first rating, giving first reviews 2 to 14 days
-  out for a new skill, which the project lead rejects (12-06 23:40, 23:41).
-  [Note 146](theory/146-first-review-after-a-lesson.md) works out the fix:
-  a new skill's first rating is Again, the lesson's scored items are
-  same-day reviews under FSRS-6's published defaults, and only a first
-  problem solved before the example counts as a skill already had.
+- The memory model's numbers: FSRS-6's published default weights `W`
+  (w0–w20, fsrs 6.3.4; decision 2026-12-06 "The memory model is FSRS-6"),
+  the fixed difficulty 5, the stability cap 3650 days and the lesson
+  success ceiling 0.9 (`sim/mastery_sim.py`). The weights are a population
+  fit, not measurements of this game's players; the project lead accepted
+  the published defaults (12-06 23:28) and FSRS-6 as their version (23:47).
+  The fixed difficulty, the cap and the success ceiling are ours and still
+  open ([`constraints.md`](constraints.md) K5).
+  A passed lesson leaves, per [note 146](theory/146-first-review-after-a-lesson.md),
+  FSRS-6's first rating Again (w0) followed by its scored items as
+  same-day reviews; a player who skipped the teaching is rated at first
+  sight by the first scored item. A new skill's planned lesson leaves
+  S₀ ≈ 0.28 days, so its first review is the next day.
   The cap is not what mastery means (the project lead 12-06 23:30) and no
   longer sets prices. The planner's proofs need some finite cap (note 09;
   note 49's continuation trains every unit to it), but leave its value
-  free. Its one effect a player could see is `POOL_PROBLEMS`: on the
-  all-Hard path over the provisional guess bound's 64-year window, 3650
-  gives 32 and any cap from 4090 up gives 31. Once Part D item 7 derives
-  the guess bound, the cap is set by the goal that it changes nothing a
-  player sees, and note 49's certificates are recomputed at it.
+  free. On FSRS-6 it changes `POOL_PROBLEMS` enormously (below), so it is
+  set, with the guess bound, by Part D item 7.
+- `POOL_PROBLEMS` is 634,566 on FSRS-6. The criterion "no problem comes
+  back while the player could still remember it" at the provisional guess
+  bound 0.05 needs a window of 2.3 × 10⁹ days on FSRS-6's flat curve (a
+  problem solved Easy stays above 5% recall that long), and the cap decides
+  how many reviews fit in it (2,353 at a cap of 10⁶ days, 88 with none).
+  The number is meaningless until Part D item 7 derives the guess bound,
+  and the problem-writing tools' "short of POOL_PROBLEMS" reports should
+  be ignored until then.
+- The reference path (`game/reference-path`, note 90) did not finish in
+  15 minutes on FSRS-6 (it was stopped), so its stored output and the coin
+  schedule computed from it are still FSRS-4.5's. A new skill now comes
+  back the next day and stabilities grow from 0.28 days, so the path plans
+  many more reviews; a run that long means the procedure is wrong (locked,
+  "Output comes first"). The reference player was ruled out on 12-02 and
+  ask 126 replaces it, so the stage is not reworked to run faster.
+- Note 49's and note 48's certificates (regime H's bounds, the rotation
+  bound, the one-skill rule) were proved on FSRS-4.5 and fail on FSRS-6's
+  lapse rule; they are re-asked in [ask 150](theory/150-planner-certificates-on-fsrs6-ask.md).
+  Until it returns, regime H is scored with the discounted value, the
+  rotation reports the trivial gain bound n, and a one-skill course is
+  planned like any course.
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review

@@ -3,16 +3,13 @@
 // sourced: fixed by a governing document. derived: computed by the rule named. PROVISIONAL: a stopgap
 // (game/README.md 'Choices made here'), or computed from one.
 
-/** sourced: FSRS-4.5 default weights of the component memory model the scheduler plans over (decision 'The scheduler is derived, not copied from Math Academy'); the certificates in docs/theory/certificates/ use the same weights. Source: sim/mastery_sim.py. */
-export const W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587];
+/** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: sim/mastery_sim.py. */
+export const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
 
-/** sourced: FSRS-4.5 forgetting curve R(S, t) = (1 + FACT t / S)^DECAY. Source: sim/mastery_sim.py. */
-export const FACT = 19 / 81;
+/** sourced: FSRS-6 forgetting curve exponent, -w20. Source: sim/mastery_sim.py. */
+export const DECAY = -0.1542;
 
-/** sourced: FSRS-4.5 forgetting curve exponent. Source: sim/mastery_sim.py. */
-export const DECAY = -0.5;
-
-/** sourced: The game's fixed FSRS difficulty (note 49 day-log bound: 'in the fixed-difficulty game the factor 11 - D = 6'). Source: sim/mastery_sim.py. */
+/** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, constraints.md K5). Source: sim/mastery_sim.py. */
 export const DIFF = 5;
 
 /** sourced: Stability cap C = 3650 days (note 41 §1; note 09 cap growth); the certificate 49-course-bounds.py uses the same cap. Source: sim/mastery_sim.py. */
@@ -24,21 +21,6 @@ export const RHO = 0.9;
 /** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
 export const MA_KP_QUESTIONS = 5;
 
-/** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
-export const HOLD_BASE_FLOOR = 0.001;
-
-/** sourced: Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
-export const HOLD_GROWTH_LOWER = 5;
-
-/** sourced: Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
-export const HOLD_CAP_POWER_LOWER = 0.25;
-
-/** sourced: Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
-export const ROTATE_INCIDENCE_BOUND = 0.01;
-
-/** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
-export const PREFIX_STABILITY_FLOOR = 0.05;
-
 /** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold.md. */
 export const ROTATE_STABILITY_FLOOR = 0.05;
 
@@ -47,12 +29,6 @@ export const COIN_RETURN_DAYS = 1;
 
 /** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (docs/vision/project-lead-in-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
 export const COIN_GATE_LEAD_DAYS = 7;
-
-/** sourced: FSRS-4.5 default weight w15: a 'Hard' success multiplies the stability increment by it. The rest of the same default weight vector is W (sim/mastery_sim.py), which stops at w14 because the simulator only ever graded 'Good'. Source: 2026-12-01. Lessons and reviews are graded by time against par. */
-export const FSRS_HARD_PENALTY = 0.2272;
-
-/** sourced: FSRS-4.5 default weight w16: an 'Easy' success multiplies the stability increment by it (same vector as W). Source: 2026-12-01. Lessons and reviews are graded by time against par. */
-export const FSRS_EASY_BONUS = 2.8755;
 
 /** sourced: theory/08's dyadic age groups h <= l < 2h of the LP candidate, up to the cutoff the simulator's lp_review_rates uses (decision 2026-11-24 'The scheduler is derived': LP rounding stays in as a candidate plan). Source: sim/mastery_sim.py. */
 export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
@@ -132,17 +108,26 @@ export const STUB_MIN_PER_UNIT = 0.5;
 /** provisional: PROVISIONAL (game/README.md choice 14). u in note 85's x_i = u k^(l_i - 1) m_i, the coin unit: every Rule S price scales with it, so it sets only the display scale. Source: docs/theory/85-coin-parameters-from-the-balance-objective.md. */
 export const COIN_BASE_PRODUCTION = 240;
 
-/** derived: R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability. From FACT, DECAY. */
+/** derived: FSRS-6: 0.9^(1/DECAY) - 1, so R(S, S) = 0.9. From DECAY. */
+export const FACT = 0.9803464944134801;
+
+/** derived: FSRS-6: R(S, S) = 0.9 by FACT's definition; the interval at this target equals the stability. From DECAY. */
 export const TARGET = 0.9;
 
-/** derived: FSRS-4.5 first-Good stability w[2]. From W. */
-export const S0 = 3.7145;
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
+export const S0 = 0.28420635927589494;
 
-/** derived: FSRS-4.5 first-Hard stability w[1]. From W. */
-export const S0_HARD = 1.4003;
+/** derived: FSRS-6 first-Again stability w0. From W. */
+export const S0_AGAIN = 0.212;
 
-/** derived: FSRS-4.5 first-Easy stability w[3]. From W. */
-export const S0_EASY = 13.8206;
+/** derived: FSRS-6 first-Hard stability w1. From W. */
+export const S0_HARD = 1.2931;
+
+/** derived: FSRS-6 first-Good stability w2. From W. */
+export const S0_GOOD = 2.3065;
+
+/** derived: FSRS-6 first-Easy stability w3. From W. */
+export const S0_EASY = 8.2956;
 
 /** provisional: PROVISIONAL (derived from provisional LESSON_COST_RATIO). note 42 Q1: p* = C_P / (C_P + C_F). From LESSON_COST_RATIO. */
 export const P_STAR = 0.9;
@@ -153,32 +138,8 @@ export const MAX_SCORED = 3;
 /** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED, MAX_GUESS). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET) within the days a problem solved Easy stays above MAX_GUESS recall. From W, DIFF, S_MAX, FSRS_HARD_PENALTY, FACT, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, MAX_GUESS. */
-export const POOL_PROBLEMS = 32;
-
-/** derived: note 49 day-log bound: the doubling stages' lengths from the floor to C. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */
-export const HOLD_BASE_REVIEWS = 8935;
-
-/** derived: note 49 day-log bound: one unit's block succeeds with probability at least 2^-bits. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */
-export const HOLD_BASE_SUCCESS_BITS = 24;
-
-/** derived: note 49 rotation bound: the longest review interval the certificate covers (docs/theory/certificates/runs/49-course-bounds.out). From ROTATE_INCIDENCE_BOUND. */
-export const ROTATE_CERTIFIED_PERIOD = 6;
-
-/** derived: note 49 rotation bound: 1 / the per-incidence bound. From ROTATE_INCIDENCE_BOUND. */
-export const ROTATE_INCIDENCE_SCALE = 100;
-
-/** derived: note 49 Q1 prefix continuation, game curve: price per capped frame (node-days), upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
-export const PREFIX_FRAME_COST = 6.683586744148243e-05;
-
-/** derived: note 49 Q1 prefix continuation, game curve: mean number of frames, upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
-export const PREFIX_MEAN_FRAMES = 4359.862605720502;
-
-/** derived: note 49 Q1 prefix continuation, game curve: initial potential from the floor, upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
-export const PREFIX_V_FLOOR = 9.774253254717213;
-
-/** derived: note 49 Q1 prefix continuation, game curve: initial potential from a lesson, upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
-export const PREFIX_V_LESSON = 1.7629188051228863;
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED, MAX_GUESS). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above MAX_GUESS recall. From W, DIFF, S_MAX, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, MAX_GUESS. */
+export const POOL_PROBLEMS = 634566;
 
 export const TUNING = {
   /** sourced: Ripening window, about a day: the project lead accepted one town-wide window of about a day ('I'll accept your recommendation', 11-24 17:39; design.md A3). Source: docs/design.md. */
@@ -188,4 +149,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_LEAVES", "MAX_SCORED", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "POOL_PROBLEMS", "P_STAR", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_LEAVES", "MAX_SCORED", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "POOL_PROBLEMS", "P_STAR", "RECENT_DAYS", "S0", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;

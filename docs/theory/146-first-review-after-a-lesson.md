@@ -1,6 +1,6 @@
 # 146. When the first review comes after a lesson
 
-**Status:** research (Claude, 2026-12-06); worked out, not yet built. Governs: the memory a passed lesson leaves: FSRS first rating, same-day practice, first review. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-06); built 2026-12-07 on FSRS-6 (decision 2026-12-06 "The memory model is FSRS-6"). Governs: the memory a passed lesson leaves: FSRS first rating, same-day practice, first review. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** The project lead, 12-06 23:40 and 23:41: a first review four days after a lesson is "insane" for "a genuinely new skill they aren't good on"; "'good' would actually be fine, as long as we can actually measure that meaningfully. That would be for a lesson for a skill the person already had." What memory should a passed lesson leave, and so when does its first review come?
 
@@ -28,12 +28,13 @@ A new skill (first rating Again) leaves a stability under a day whatever its pra
 
 ## 3. Measuring "already had" meaningfully
 
-"Already had" means the skill was recalled at its first presentation, before the teaching. A lesson that always shows the worked example first cannot observe that: fast scored items after an example show quick learning as much as prior knowledge. The measurement exists only if the lesson's first presentation is an attempt before the example. The project lead described this himself: "if the player encounters a skill that they've already mastered, they can quickly go through the instructions by actually just solving it very quickly" (11-24). So the rule:
+"Already had" means the skill was recalled at its first presentation, before the teaching. Fast scored items after a worked example show quick learning as much as prior knowledge, so the measurement needs a first presentation without the teaching. The lesson already has one: a player who already holds the skill goes straight to the scored items ("advance the gate", the project lead 11-24 23:18; note 25 C6c). The project lead described the same signal: "if the player encounters a skill that they've already mastered, they can quickly go through the instructions by actually just solving it very quickly" (11-24). So the rule, as built (`lessonStability` in `game/src/core/game.ts`, the lesson card in `game/src/ui/Card.tsx`):
 
-- the lesson opens on its first problem, with "See the example" available (as practice has it, the project lead's ruling 2 in CLAUDE.md);
-- solved without opening the example, it is the first presentation recalled, graded by time against par (Hard, Good, Easy);
-- the example opened, or the problem failed, is Again;
-- the scored items that follow are same-day reviews (§2's update), each graded by time against par.
+- the skill counts as taught once a practice problem has been posed (the worked example walked to its end);
+- taught, the first rating is Again (w0), and every passing scored item is a same-day review at its grade by time against par;
+- skipped before any practice, the first passing scored item is the first rating, at its grade, and the rest are same-day reviews.
+
+A player who skips during the walkthrough has seen at most its opening steps; that is counted as not taught, the reading that matches "advance the gate".
 
 ## 4. What changes, and what it touches
 
@@ -41,4 +42,4 @@ A new skill (first rating Again) leaves a stability under a day whatever its pra
 2. **The first rating is the first presentation** (§3), and the scored items update by §2.
 3. **The skill price scale's "everything mastered" day** (decision 2026-12-06 "Mastered means passed and kept") puts every unit at the stability a passed lesson leaves. With §3, that stability depends on how the lesson went; the state that names "every skill just passed" with nothing added is a new skill's: first rating Again, then the passing scored items at Good. q is recomputed from it.
 
-Until these are built, the game keeps FSRS-4.5 and the current mapping, and its first reviews come 2 to 14 days after a lesson.
+All three are built. The certificates that did not carry over are asked in [ask 150](150-planner-certificates-on-fsrs6-ask.md).

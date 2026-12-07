@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import { gradeOf, pacesOf, sumPaces, type ItemPar } from "./pace";
-import { firstStability, observe, sSuccess, S0, type Memory } from "./memory";
+import { firstStability, observe, sSameDay, sSuccess, S0, type Memory } from "./memory";
+import { S0_AGAIN } from "./constants.generated";
 import { mergeOutcomes } from "./lesson";
 import { DAY_MS, finishLesson, finishReview, newGame, latticeDay, nowMs } from "./game";
 import type { Node } from "../content/schema";
@@ -51,24 +52,29 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
   it("orders the FSRS transition Hard < Good < Easy, and first stabilities w1 < w2 < w3", () => {
     expect(sSuccess(10, 0.9, "hard")).toBeLessThan(sSuccess(10, 0.9));
     expect(sSuccess(10, 0.9, "easy")).toBeGreaterThan(sSuccess(10, 0.9));
-    expect(firstStability.good).toBe(S0);
-    expect(firstStability.hard).toBeLessThan(S0);
-    expect(firstStability.easy).toBeGreaterThan(S0);
+    expect(firstStability.hard).toBeLessThan(firstStability.good);
+    expect(firstStability.easy).toBeGreaterThan(firstStability.good);
+    // a new skill's planned lesson (first rating Again, then same-day Goods) leaves less than a recalled Hard
+    expect(S0).toBeLessThan(firstStability.hard);
     const mem: Memory = { u: { s: 10, last: 0 } };
     observe(mem, "u", true, 10, "hard");
     expect(mem.u.s).toBeCloseTo(sSuccess(10, 0.9, "hard"));
   });
-  it("starts a passed lesson's new unit at its grade, and grades a review's successes per unit", () => {
+  it("starts a passed lesson's new unit at Again when taught, at its first grade when the teaching was skipped (note 146)", () => {
     const node = { id: "n", unit: "b", components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
     let g = newGame("x", [node, { ...node, id: "m" }]);
     const d = latticeDay(nowMs(g));
     g = { ...g, mem: { a: { s: 10, last: d - 10 } } };
     const slowB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 60_000)], par);
     const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 6_000)], par);
-    const slow = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: slowB }, [node]).g;
-    const fast = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: fastB }, [node]).g;
-    expect(slow.mem.b.s).toBe(firstStability.hard);
-    expect(fast.mem.b.s).toBe(firstStability.easy);
+    const units = { a: true, b: true };
+    const slow = finishLesson(g, node, { pass: true, units, pace: slowB, items: ["hard", "hard"], taught: true }, [node]).g;
+    const fast = finishLesson(g, node, { pass: true, units, pace: fastB, items: ["easy", "easy"], taught: true }, [node]).g;
+    const known = finishLesson(g, node, { pass: true, units, pace: fastB, items: ["easy", "easy"], taught: false }, [node]).g;
+    expect(slow.mem.b.s).toBe(S0_AGAIN); // a same-day Hard never raises S
+    expect(fast.mem.b.s).toBe(sSameDay(sSameDay(S0_AGAIN, "easy"), "easy"));
+    expect(known.mem.b.s).toBe(sSameDay(firstStability.easy, "easy"));
+    expect(fast.mem.b.s).toBeLessThan(1); // a taught skill comes back the next day
     expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both
     const later = { ...slow, offsetMs: slow.offsetMs + 3 * DAY_MS };
     const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 60_000)], par) }, [node]).g;

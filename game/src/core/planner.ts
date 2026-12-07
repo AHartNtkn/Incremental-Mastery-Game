@@ -11,10 +11,8 @@ import { LP_GROUPS, LP_TOLERANCE, MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, M
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, rDayFlat, upperValue } from "./value";
-import { leafDeficit } from "./prefix";
 import { courseActions, courseSchedule, type RotateSchedule } from "./course-schedule";
 import { maintenanceValue, relativeTable } from "./relative-value";
-import { holdContinuationLossLog2 } from "./hold-certificate";
 import { maximize } from "./lp";
 
 export type Action = { kind: "review" | "lesson"; node: number };
@@ -298,33 +296,6 @@ function rolloutRng(seed: number, k: number): () => number {
 }
 
 /**
- * Regime H (decision 2026-11-26 "Problem 49 answered"): undiscounted daily rewards and the
- * leaf's deficit-to-go midpoint from note 49's prefix continuation, so the score is the
- * negated expected total deficit up to a constant. A leaf outside the prefix hypotheses
- * uses the general continuation's midpoint (prefix.ts leafDeficit). Undefined only if
- * some leaf's bound is not a finite number (then the day is planned with the discounted score).
- */
-function evaluateFlat(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number,
-                      continueDay: (state: SimState) => Action[]): { value: number; prefix: boolean } | undefined {
-  let tot = 0, prefix = true;
-  for (let k = 0; k < rollouts; k++) {
-    const rng = rolloutRng(seed, k);
-    const sim = st.copy();
-    let v = rDayFlat(m, sim);
-    applyDay(m, sim, first, rng);
-    for (let h = 1; h < H; h++) {
-      v += rDayFlat(m, sim);
-      applyDay(m, sim, continueDay(sim), rng);
-    }
-    const leaf = leafDeficit(m, sim, budget);
-    if (leaf === undefined) return undefined;
-    tot += v - leaf.value;
-    prefix &&= leaf.prefix;
-  }
-  return { value: tot / rollouts, prefix };
-}
-
-/**
  * Regime L when every lesson fits (decision 2026-11-26 "The planner scores rollouts without a
  * discount below the hold budget (note 75)"): undiscounted daily rewards over H days under the
  * basket rule, plus the rule's relative value h at the leaf (relative-value.ts). An acquisition
@@ -385,46 +356,17 @@ export type Plan = {
   gainLossUpper: number;
   /** A finite bias-loss bound of 2^k node-days. Zero loss uses -Infinity. */
   biasLossLog2Upper?: number;
-  /** How the rollout leaves were scored: in regime H undiscounted, every leaf by note 49's prefix midpoint ("prefix") or some by the
-   *  general continuation's ("general"); in regime L undiscounted with the basket rule's relative value ("relative",
-   *  note 75); else the discounted note 41 midpoint. */
-  leaves?: "prefix" | "general" | "relative" | "discounted";
+  /** How the rollout leaves were scored: in regime L undiscounted with the basket rule's relative value ("relative",
+   *  note 75); else the discounted note 41 midpoint. Note 49's regime-H certificates were for FSRS-4.5's curve
+   *  and are re-asked for FSRS-6 (note 150), so regime H is scored discounted until they return. */
+  leaves?: "relative" | "discounted";
 };
-
-/** Note 48, singleton fallback. A run of successful reviews doubles stability
- *  up to the cap. A lapse preserves the floor min(1, starting stability). */
-function planSingleUnit(m: Model, st: SimState, budget: number): Plan {
-  const u = m.own[0];
-  const learned = nodeLearned(m, st, 0);
-  const s = learned ? st.s[u] : S0;
-  const age = st.t - st.last[u];
-  const actions: Action[] = [];
-  if (!learned && m.lessonMin[0] <= budget) actions.push({ kind: "lesson", node: 0 });
-  if (learned && m.reviewMin[0] <= budget) {
-    const r = recall(s, age);
-    if (sSuccess(s, r) >= Math.min(S_MAX, 2 * s) && sLapse(s, r) >= Math.min(s, 1))
-      actions.push({ kind: "review", node: 0 });
-  }
-  const plan: Plan = { actions, candidate: "single_unit", candidates: {}, gainLossUpper: 0 };
-  if ((!learned && !actions.length) || (learned && s === S_MAX && age === 0 && actions.length)) {
-    plan.biasLossLog2Upper = -Infinity;
-  } else if (m.reviewMin[0] <= budget) {
-    // Bound the expected time to a fresh cap, including acquisition and
-    // the first reset. Keep the exponent even for very small imported S.
-    const j = Math.max(0, Math.ceil(-Math.log2(s)));
-    const mReviews = Math.ceil(Math.log2(S_MAX)) + j;
-    plan.biasLossLog2Upper = (2 + j) * mReviews + Math.ceil(Math.log2(mReviews + 1))
-      + Math.ceil(Math.log2(Math.ceil(18 * S_MAX) + 1)) + 1 + Math.max(0, Math.ceil(-Math.log2(RHO)));
-  }
-  return plan;
-}
 
 /** Plan one day with `budget` minutes. `st.t` should be the start of the day. */
 export function planDay(model: Model, st: SimState, budget: number, seed: number, H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): Plan {
   // today's tasks at today's minutes (their scored groups, note 129 §3); the course's regime and the leaves
   // at standard minutes; each later rollout day's continuation at that day's minutes (continuation)
   const m = model.dayModel?.(st.t) ?? model, std = model.standard ?? model;
-  if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return planSingleUnit(m, st, budget);
   const schedule = courseSchedule(std, budget);
   const continueDay = continuation(model, budget);
   const cands: Record<string, Action[]> = {
@@ -482,8 +424,8 @@ export function planDay(model: Model, st: SimState, budget: number, seed: number
     seen.add(key);
     distinct.push([name, plan]);
   }
-  // Regime H: every candidate undiscounted, leaves by note 49's midpoints (prefix continuation where
-  // it applies, else the general one); if some bound is not finite, all are scored the discounted way.
+  // Regime L by note 75's relative value; otherwise, regime H included, the discounted note 41 score (note 49's
+  // regime-H leaf bounds were certified for FSRS-4.5's curve and are re-asked for FSRS-6, note 150).
   let values: Record<string, number> | undefined;
   let leaves: Plan["leaves"] = "discounted";
   if (schedule.regime === "rotate") {
@@ -504,32 +446,20 @@ export function planDay(model: Model, st: SimState, budget: number, seed: number
         : score(plan);
     }
     leaves = "relative";
-  } else if (schedule.regime === "hold") {
-    values = {};
-    let prefix = true;
-    for (const [name, plan] of distinct) {
-      const r = evaluateFlat(std, st, plan, budget, H, rollouts, seed, continueDay);
-      if (r === undefined) { values = undefined; break; }
-      values[name] = r.value;
-      prefix &&= r.prefix;
-    }
-    if (values) leaves = prefix ? "prefix" : "general";
   }
   if (!values) values = Object.fromEntries(distinct.map(([name, plan]) => [name, evaluate(std, st, plan, budget, H, rollouts, seed, continueDay)]));
   let best = "ma", bv = -Infinity;
   for (const [name] of distinct) if (values[name] > bv) { best = name; bv = values[name]; }
   return { actions: cands[best], candidate: best, candidates: values, leaves,
-    gainLossUpper: schedule.regime === "hold" ? 0 : schedule.regime === "rotate" ? schedule.gainLossUpper : m.N,
-    biasLossLog2Upper: schedule.regime === "hold" ? holdContinuationLossLog2(std, st) : undefined };
+    gainLossUpper: m.N };
 }
 
 /** The policy the planner's rollouts follow after their first day: theory/49's course rule
- *  for affordable courses, else the Math Academy-style continuation; the isolated unit
- *  follows note 48's rule. */
+ *  for affordable courses, else the Math Academy-style continuation. (Note 48's isolated-unit rule needs a
+ *  lapse to keep min(S, 1), which FSRS-6's lapse cap S / e^(w17 w18) never allows; re-asked, note 150.) */
 export function continuation(model: Model, budget: number): (st: SimState) => Action[] {
   // a day's actions at that day's minutes (Model.dayModel); the course's regime at standard minutes
   const std = model.standard ?? model, at = (state: SimState) => model.dayModel?.(state.t) ?? std;
-  if (std.N === 1 && std.K[0].length === 1 && std.PRE[0].length === 0) return (state) => planSingleUnit(at(state), state, budget).actions;
   const schedule = courseSchedule(std, budget);
   return schedule.regime !== "outside" ? (state) => courseActions(at(state), state, schedule) : (state) => policyMa(at(state), state, budget);
 }
@@ -561,8 +491,8 @@ export function offerNodes(m: Model, st: SimState, budget: number, reviews: numb
 
 /**
  * Score first days under the planner's own objective at this budget (the declared scheduling loss): the
- * evaluator planDay uses in the current regime (note 75's relative rollouts in regime L, note 49's
- * undiscounted prefix midpoints in regime H, else the discounted note 41 score), on common random numbers.
+ * evaluator planDay uses in the current regime (note 75's relative rollouts in regime L, else the discounted
+ * note 41 score), on common random numbers.
  * Note 42 Q3 compares remediating a prerequisite with retrying a failed lesson by it (game.ts remediation).
  */
 export function scoreFirstDays(model: Model, st: SimState, budget: number, seed: number, plans: Action[][], H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): number[] {
@@ -570,9 +500,5 @@ export function scoreFirstDays(model: Model, st: SimState, budget: number, seed:
   const schedule = courseSchedule(m, budget);
   const continueDay = continuation(model, budget);
   if (schedule.regime === "rotate") return plans.map((p) => evaluateRelative(m, st, p, budget, H, rollouts, seed, continueDay, schedule));
-  if (schedule.regime === "hold") {
-    const flat = plans.map((p) => evaluateFlat(m, st, p, budget, H, rollouts, seed, continueDay));
-    if (flat.every((x) => x !== undefined)) return flat.map((x) => x!.value);
-  }
   return plans.map((p) => evaluate(m, st, p, budget, H, rollouts, seed, continueDay));
 }

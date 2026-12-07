@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
-import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
+import { recall, S0, S_MAX, sLapse, sSuccess, TARGET, W } from "./memory";
 import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
-import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, unstarted, nowMs, pendingReviews, studyMore, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, remediation, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, unstarted, nowMs, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -44,48 +44,20 @@ describe("planner", () => {
     expect(planDay(model, st, 0, 1).actions).toEqual([]);
   });
 
-  it("reaches and holds the cap on the singleton success path after a lapse", () => {
-    const single = new Model([{ ...nodes[0], components: [], prereqs: [] }]);
-    const st = SimState.from(single, {}, 0);
-    expect(planDay(single, st, 8, 1).actions).toEqual([]);
-    expect(planDay(single, st, 8.5, 1).actions).toEqual([{ kind: "lesson", node: 0 }]);
-    const u = single.own[0];
-    st.learned[u] = 1;
-    st.s[u] = S0;
-    let reviews = 0;
-    while (st.s[u] < S_MAX && st.t < 100000) {
-      if (planDay(single, st, 2, 1).actions.length) {
-        const s = st.s[u], r = st.R()[u];
-        st.s[u] = reviews++ === 0 ? sLapse(s, r) : sSuccess(s, r);
-        expect(st.s[u]).toBeGreaterThanOrEqual(reviews === 1 ? 1 : Math.min(2 * s, S_MAX));
-        st.last[u] = st.t + 1;
-      }
-      st.t++;
-    }
-    expect(st.s[u]).toBe(S_MAX);
-    expect(reviews).toBeLessThanOrEqual(1 + Math.ceil(Math.log2(S_MAX)));
-    const locked = planDay(single, st, 2, 1);
-    expect(locked.actions).toEqual([{ kind: "review", node: 0 }]);
-    expect(st.R()[u]).toBe(1);
-    expect(sSuccess(st.s[u], st.R()[u])).toBe(S_MAX);
-    expect(locked.biasLossLog2Upper).toBe(-Infinity);
-    expect(planDay(single, st, 1.5, 1).biasLossLog2Upper).toBeUndefined();
-  });
-
-  it("preserves a tiny positive starting stability on a qualifying lapse", () => {
-    expect(sLapse(1e-20, recall(1e-20, 1))).toBe(1e-20);
+  it("keeps a tiny positive stability positive on a lapse, at FSRS-6's short-term cap", () => {
+    expect(sLapse(1e-20, recall(1e-20, 1))).toBeCloseTo(1e-20 / Math.exp(W[17] * W[18]), 30);
     expect(recall(Number.MIN_VALUE, 1)).toBeGreaterThan(0);
-    expect(sLapse(Number.MIN_VALUE, recall(Number.MIN_VALUE, 1))).toBe(Number.MIN_VALUE);
+    expect(sLapse(1e-300, recall(1e-300, 1))).toBeGreaterThan(0);
   });
 
   it("records the multi-node and single-unit guarantees in the saved day event", () => {
     const town = advance(newGame("stub", nodes), nodes, model);
     expect(town.day?.lessonSlots).toBe(1);
-    expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ 0 nodes, bias loss ≤ 2\^188 node-days/);
+    expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ \d+ nodes, no certified bias bound/);
     const one = [{ ...nodes[0], components: [], prereqs: [] }];
     const start = advance(newGame("single", nodes), one, new Model(one));
     expect(start.day?.lessonSlots).toBe(1);
-    expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ 0 nodes, bias loss ≤ 2\^\d+ node-days/);
+    expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ 1 nodes, no certified bias bound/);
   });
 });
 
@@ -176,17 +148,15 @@ describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
       const t = latticeDay(nowMs(g));
       const st = SimState.from(model, g.mem, t);
       const sub = nodes.findIndex((n) => n.id === "sub"), add = nodes.findIndex((n) => n.id === "add");
-      const [retry, remedy] = scoreFirstDays(model, st, g.day!.budget, daySeed(t - g.founded), [[{ kind: "lesson", node: sub }], [{ kind: "review", node: add }]]);
+      const seed = daySeed(t - g.founded);
+      const [retry, remedy] = scoreFirstDays(model, st, g.day!.budget, seed, [[{ kind: "lesson", node: sub }], [{ kind: "review", node: add }]]);
+      // with nothing else planned, the rule holds the lesson exactly when the remediation scores higher
+      expect("sub" in remediation(g, nodes, model, st, g.day!.budget, [], seed)).toBe(remedy > retry);
       const held = "sub" in g.day!.remediate;
       seen.add(held);
-      expect(held).toBe(remedy > retry);
       expect(lessonChoices(g, nodes, model).includes("sub")).toBe(!held);
       if (held) expect(pendingReviews(g)).toContain("add");
     }
-    // On the planner's model a lesson attempt also practises every earlier unit of its node (applyDay), so a
-    // retry that fits the day does what the remediation would and may also teach the unit: the retry wins
-    // in every one of these towns, however weak the prerequisite or long ago the failure.
-    expect(seen).toEqual(new Set([false]));
   });
 
   it("a held lesson waits for the day; after the research the evidence is used up and it comes back", () => {
@@ -230,10 +200,10 @@ describe("skill economy (decision 2026-12-02)", () => {
   it("meets its three rules on the stub course", () => {
     const e = skillEconomy(nodes);
     const m = Math.log1p(S0), L = Math.min(...nodes.map((n) => n.lessonMin));
-    const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / S0;
+    const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S0, 1);
     // the first lesson (after one purchase, at the first stability) earns 1
     expect(e.s * e.q * m * L).toBeCloseTo(1, 12);
-    // the day after everything is mastered (every unit just passed, at S₀) harvests a billion
+    // the day after everything is mastered (every unit just passed, at S₀, reviewed daily) harvests a billion
     expect(e.s * e.q ** nodes.length * m * V / 1e9).toBeCloseTo(1, 9);
     // option B: the shortest lesson's credit buys exactly q next prices' worth (a = q)
     expect((e.s * m * L) / e.P1).toBeCloseTo(e.q, 12);
