@@ -97,6 +97,8 @@
 
 **When reviews come up.** The game uses FSRS-6, a model of how memory fades (the one Anki uses), to decide when each skill's next review is due, and it adds no scheduling rules of its own. Every review that's due is offered.
 
+**How speed is rated.** Each problem has an expected time, predicted from its intended solution by adding up standard times for each move it takes. A correct answer is rated Easy, Good or Hard by how its time compares with that prediction. The cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time.
+
 ### A8. Coins
 
 **What coins buy.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. An upgrade's price depends both on how many upgrades you've bought in total and on how many its own building already has. So a building's 11th upgrade can cost more than a new building's first, and late in the game you may be able to buy a new building's early upgrades relatively cheaply.
@@ -256,19 +258,6 @@ above, it says so)
   from A8's "amplified by memory". He approved an amplifier (11-26
   19:49), not this form; it is in use only through the coin schedule,
   which is itself in Part B.
-- Par: the sum of per-step times from the Keystroke-Level Model, his "each
-  step should take a certain amount of time" (12-01 19:07).
-- The pace bands (Easy up to r × par, Good up to r² × par, Hard past it).
-  Since 12-07 one r holds for every problem and par is one standard
-  procedure's prediction from the solution trace (the project lead 03:00,
-  constraints.md L1): par becomes the Keystroke-Level Model's own
-  prediction of the intended solution, and r ≈ 1.50, so that a skilled,
-  error-free run is rated Easy 90% of the time (his goal, 12-07 03:07;
-  [note 155](theory/155-par-and-the-easy-multiple.md)).
-  The code still uses each item's KLM box spread, careful run over expert
-  run, as r, with par at the box's fast end; it changes when note 155 is
-  built. The r² edge is our reading of "a scale", which he accepted
-  (12-06 23:21).
 - Three wrong answers before a lesson waits: computed from Math
   Academy's published window, a failed lesson when mastery is not shown
   "within 2-5 questions" (A6, "we can copy what Math Academy does"). After
