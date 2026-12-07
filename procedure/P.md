@@ -51,6 +51,8 @@
 
 **Step 2: write out a full solution to every problem.** For each problem collected in step 1, write the solution a careful teacher would show a student, with every step a student actually takes. That includes the easy steps and every point where the student must choose between methods. The later steps find the skills by comparing these steps, so a step left out is a skill that may never be found. Each step records what it works on (what the problem gives, or the results of earlier steps), the one rule it applies, what it produces, and why it's done. A choice records the options and what about the problem decides between them. Each step is checked by applying its rule to what it works on, and the solution must actually reach the answer, so a solution that only states the answer can't be stored. Steps the subject assumes every student can already do stay in the solution; they just aren't taught. Where a step uses another skill as a whole, it counts as one step, with that skill's own solution written out beneath it.
 
+**Which methods are included.** A method is a skill of the subject when the material about the subject teaches it, even if another method already solves the same problems. A digit-sum test for divisibility by three is a skill of a course that teaches it, though long division answers the same question. Methods the material doesn't teach aren't sought out. Where a subject has little written material, the honest judgment described in "What a DAG covers" decides instead. Skills are found only from the worked solutions, so every method the material teaches must be used in at least one of them. If the material teaches a method that none of the collected problems' solutions use, add a problem whose solution uses it.
+
 **Step 3: sort the steps into skills.** Group the steps of all the solutions by the rule each one applies, and count each kind of choice between methods as its own rule. Each rule is a skill. Two rules become one skill only if it can be shown that no problem could ever need one without the other. It isn't enough that none of the collected problems separates them, because a problem outside the collection might. Every step of every solution is then labelled with its skill. Steps the subject assumes every student can already do aren't skills and get no label.
 
 **Step 4: connect the skills.** Skill A comes before skill B when every use of B in the solutions involves A. That means following a use of B back through the steps it builds on, as far as what the problem gives, always passes through A. Only then is an edge drawn from A to B, and only once every collected problem has been solved, since an unsolved one could show B used without A. Nothing else adds an edge. If a use of B can't actually be carried out without A, but its solution shows no A step, that solution is missing a step, and the fix is to add that step, not the edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
@@ -411,12 +413,7 @@ open; [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md) and
    scored claim: a whole-outcome gate certifies the outcome and the common
    calls; a required-method gate must force its method (d₊ ≤ k < d₋, or
    d₋ = ∞ uncapped); split into method nodes only when each method has its
-   own scoreable whole gate. Where a problem has several methods, each
-   method is its own skill: the bag keeps the methods that let every
-   sampled problem be solved with the fewest units (then the fewest steps),
-   each problem keeps its shortest kept method, and a unit only an unkept
-   method uses is not a skill; no node lists alternatives
-   ([note 144](../docs/theory/144-one-method-per-problem.md)).
+   own scoreable whole gate.
 3. **A step gets a dedicated gate iff one exists, and otherwise stays
    local.** x has a dedicated gate iff some unsupplied whole item has a
    success, every success executes x in its declared role, and every

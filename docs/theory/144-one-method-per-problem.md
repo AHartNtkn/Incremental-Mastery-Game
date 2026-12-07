@@ -1,11 +1,6 @@
 # 144. A problem with several methods
 
-**Status:** resolution (Claude, 2026-12-06), built in `procedure/dag.py` (`choose_methods`) and
-`procedure/definitions.py`. Replaces this note's first answer (a skill listing its methods as
-alternatives, `anyOf`), which the project lead rejected the same day ("What are we using routes
-for? Why are we keeping track of routes?", 12-06 23:42). Governs: which methods a subject's skill
-bag teaches. The locked paragraph "Edges come from the same solutions" in P was changed to match, with the
-project lead's approval (12-06 23:47).
+**Status:** replaced (2026-12-07). Its answer, keeping only the methods that solve every sampled problem with the fewest units, is replaced by P "Which methods are included": every method the subject's material teaches is a skill. `procedure/dag.py` (`choose_methods`) still implements the old answer and is to be changed.
 
 **The question.** Some sampled problems can be solved by more than one method: two fractions
 compared over a common denominator, over a common numerator, or against one half; whole numbers
