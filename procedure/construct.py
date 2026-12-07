@@ -85,6 +85,9 @@ def signature(proc):
             else:
                 sys.modules["productions"] = saved
         mod.CHECKERS.update(chk.CHECKERS)
+        # families declared one task (note 67 C5) name sampled families too, so they sit there as well
+        if hasattr(chk, "SAME_TASK"):
+            mod.SAME_TASK = {**getattr(mod, "SAME_TASK", {}), **chk.SAME_TASK}
     return mod
 
 

@@ -178,11 +178,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -191,11 +187,7 @@
       "step:s12"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s14",
@@ -208,11 +200,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -221,11 +209,7 @@
       "step:s14"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s16",
@@ -274,7 +258,7 @@
       "step:s17"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -291,11 +275,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s20",
@@ -309,11 +289,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s19"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s21",
@@ -326,11 +302,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s22",
@@ -339,11 +311,7 @@
       "step:s21"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s23",
@@ -478,7 +446,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -495,11 +463,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s32",
@@ -514,11 +478,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s31"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s33",
@@ -530,11 +490,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s34",
@@ -543,11 +499,7 @@
       "step:s33"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s35",
@@ -596,7 +548,7 @@
       "step:s36"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -613,11 +565,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s39",
@@ -669,7 +617,7 @@
       "step:s40"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -686,11 +634,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s43",
@@ -778,7 +722,7 @@
       "step:s46"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -795,11 +739,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s49",
@@ -817,11 +757,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s48"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s50",
@@ -834,11 +770,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s51",
@@ -847,11 +779,7 @@
       "step:s50"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s52",
@@ -972,7 +900,7 @@
       "step:s57"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -989,11 +917,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s60",
@@ -1117,7 +1041,7 @@
       "step:s65"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -1134,11 +1058,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s68",
@@ -1190,7 +1110,7 @@
       "step:s69"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -1207,11 +1127,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s72",
@@ -1230,11 +1146,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s71"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s73",
@@ -1419,11 +1331,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -1432,11 +1340,7 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s13",
@@ -1449,11 +1353,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -1462,11 +1362,7 @@
       "step:s13"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s15",
@@ -1515,7 +1411,7 @@
       "step:s16"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -1532,11 +1428,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s19",
@@ -1550,11 +1442,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s18"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s20",
@@ -1567,11 +1455,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -1580,11 +1464,7 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s22",
@@ -1719,7 +1599,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -1736,11 +1616,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s31",
@@ -1755,11 +1631,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s32",
@@ -1771,11 +1643,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s33",
@@ -1784,11 +1652,7 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s34",
@@ -1837,7 +1701,7 @@
       "step:s35"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -1854,11 +1718,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s38",
@@ -1910,7 +1770,7 @@
       "step:s39"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -1927,11 +1787,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s42",
@@ -2019,7 +1875,7 @@
       "step:s45"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -2036,11 +1892,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s48",
@@ -2058,11 +1910,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s47"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s49",
@@ -2075,11 +1923,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s50",
@@ -2088,11 +1932,7 @@
       "step:s49"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s51",
@@ -2213,7 +2053,7 @@
       "step:s56"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -2230,11 +2070,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s59",
@@ -2358,7 +2194,7 @@
       "step:s64"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -2375,11 +2211,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s67",
@@ -2431,7 +2263,7 @@
       "step:s68"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -2448,11 +2280,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s71",
@@ -2471,11 +2299,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s70"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s72",
@@ -2660,11 +2484,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -2673,11 +2493,7 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s13",
@@ -2690,11 +2506,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -2703,11 +2515,7 @@
       "step:s13"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s15",
@@ -2756,7 +2564,7 @@
       "step:s16"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -2773,11 +2581,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s19",
@@ -2791,11 +2595,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s18"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s20",
@@ -2808,11 +2608,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -2821,11 +2617,7 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s22",
@@ -2960,7 +2752,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -2977,11 +2769,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s31",
@@ -2996,11 +2784,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s32",
@@ -3012,11 +2796,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s33",
@@ -3025,11 +2805,7 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s34",
@@ -3078,7 +2854,7 @@
       "step:s35"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -3095,11 +2871,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s38",
@@ -3151,7 +2923,7 @@
       "step:s39"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -3168,11 +2940,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s42",
@@ -3260,7 +3028,7 @@
       "step:s45"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -3277,11 +3045,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s48",
@@ -3299,11 +3063,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s47"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s49",
@@ -3316,11 +3076,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s50",
@@ -3329,11 +3085,7 @@
       "step:s49"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s51",
@@ -3454,7 +3206,7 @@
       "step:s56"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -3471,11 +3223,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s59",
@@ -3599,7 +3347,7 @@
       "step:s64"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -3616,11 +3364,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s67",
@@ -3672,7 +3416,7 @@
       "step:s68"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -3689,11 +3433,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s71",
@@ -3712,11 +3452,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s70"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s72",
@@ -3887,11 +3623,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -3900,11 +3632,7 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s12",
@@ -3917,11 +3645,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -3930,11 +3654,7 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s14",
@@ -3983,7 +3703,7 @@
       "step:s15"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4000,11 +3720,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s18",
@@ -4018,11 +3734,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s17"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s19",
@@ -4035,11 +3747,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s20",
@@ -4048,11 +3756,7 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s21",
@@ -4187,7 +3891,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4204,11 +3908,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s30",
@@ -4223,11 +3923,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s29"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s31",
@@ -4239,11 +3935,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s32",
@@ -4252,11 +3944,7 @@
       "step:s31"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s33",
@@ -4305,7 +3993,7 @@
       "step:s34"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4322,11 +4010,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s37",
@@ -4378,7 +4062,7 @@
       "step:s38"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4395,11 +4079,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s41",
@@ -4487,7 +4167,7 @@
       "step:s44"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4504,11 +4184,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s47",
@@ -4526,11 +4202,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s46"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s48",
@@ -4543,11 +4215,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s49",
@@ -4556,11 +4224,7 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s50",
@@ -4681,7 +4345,7 @@
       "step:s55"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4698,11 +4362,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s58",
@@ -4826,7 +4486,7 @@
       "step:s63"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4843,11 +4503,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s66",
@@ -4899,7 +4555,7 @@
       "step:s67"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -4916,11 +4572,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s70",
@@ -4939,11 +4591,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s69"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s71",
@@ -5128,11 +4776,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -5141,11 +4785,7 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s13",
@@ -5158,11 +4798,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -5171,11 +4807,7 @@
       "step:s13"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s15",
@@ -5224,7 +4856,7 @@
       "step:s16"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -5241,11 +4873,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s19",
@@ -5259,11 +4887,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s18"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s20",
@@ -5276,11 +4900,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -5289,11 +4909,7 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s22",
@@ -5428,7 +5044,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -5445,11 +5061,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s31",
@@ -5464,11 +5076,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s30"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s32",
@@ -5480,11 +5088,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s33",
@@ -5493,11 +5097,7 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s34",
@@ -5546,7 +5146,7 @@
       "step:s35"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -5563,11 +5163,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s38",
@@ -5619,7 +5215,7 @@
       "step:s39"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -5636,11 +5232,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s42",
@@ -5728,7 +5320,7 @@
       "step:s45"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -5745,11 +5337,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s48",
@@ -5767,11 +5355,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s47"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s49",
@@ -5784,11 +5368,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s50",
@@ -5797,11 +5377,7 @@
       "step:s49"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s51",
@@ -5922,7 +5498,7 @@
       "step:s56"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -5939,11 +5515,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s59",
@@ -6067,7 +5639,7 @@
       "step:s64"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6084,11 +5656,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s67",
@@ -6140,7 +5708,7 @@
       "step:s68"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6157,11 +5725,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s71",
@@ -6180,11 +5744,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s70"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s72",
@@ -6355,11 +5915,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -6368,11 +5924,7 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s12",
@@ -6385,11 +5937,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -6398,11 +5946,7 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s14",
@@ -6451,7 +5995,7 @@
       "step:s15"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6468,11 +6012,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s18",
@@ -6486,11 +6026,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s17"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s19",
@@ -6503,11 +6039,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s20",
@@ -6516,11 +6048,7 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s21",
@@ -6655,7 +6183,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6672,11 +6200,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s30",
@@ -6691,11 +6215,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s29"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s31",
@@ -6707,11 +6227,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s32",
@@ -6720,11 +6236,7 @@
       "step:s31"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s33",
@@ -6773,7 +6285,7 @@
       "step:s34"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6790,11 +6302,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s37",
@@ -6846,7 +6354,7 @@
       "step:s38"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6863,11 +6371,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s41",
@@ -6955,7 +6459,7 @@
       "step:s44"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -6972,11 +6476,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s47",
@@ -6994,11 +6494,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s46"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s48",
@@ -7011,11 +6507,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s49",
@@ -7024,11 +6516,7 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s50",
@@ -7149,7 +6637,7 @@
       "step:s55"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -7166,11 +6654,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s58",
@@ -7294,7 +6778,7 @@
       "step:s63"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -7311,11 +6795,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s66",
@@ -7367,7 +6847,7 @@
       "step:s67"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -7384,11 +6864,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s70",
@@ -7407,11 +6883,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s69"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s71",
@@ -7582,11 +7054,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -7595,11 +7063,7 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s12",
@@ -7612,11 +7076,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -7625,11 +7085,7 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s14",
@@ -7678,7 +7134,7 @@
       "step:s15"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -7695,11 +7151,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s18",
@@ -7713,11 +7165,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s17"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s19",
@@ -7730,11 +7178,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s20",
@@ -7743,11 +7187,7 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s21",
@@ -7882,7 +7322,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -7899,11 +7339,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s30",
@@ -7918,11 +7354,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s29"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s31",
@@ -7934,11 +7366,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s32",
@@ -7947,11 +7375,7 @@
       "step:s31"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s33",
@@ -8000,7 +7424,7 @@
       "step:s34"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8017,11 +7441,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s37",
@@ -8073,7 +7493,7 @@
       "step:s38"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8090,11 +7510,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s41",
@@ -8182,7 +7598,7 @@
       "step:s44"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8199,11 +7615,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s47",
@@ -8221,11 +7633,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s46"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s48",
@@ -8238,11 +7646,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s49",
@@ -8251,11 +7655,7 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s50",
@@ -8376,7 +7776,7 @@
       "step:s55"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8393,11 +7793,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s58",
@@ -8521,7 +7917,7 @@
       "step:s63"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8538,11 +7934,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s66",
@@ -8594,7 +7986,7 @@
       "step:s67"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8611,11 +8003,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s70",
@@ -8634,11 +8022,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s69"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s71",
@@ -8795,11 +8179,7 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -8808,11 +8188,7 @@
       "step:s9"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s11",
@@ -8825,11 +8201,7 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -8838,11 +8210,7 @@
       "step:s11"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s13",
@@ -8891,7 +8259,7 @@
       "step:s14"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -8908,11 +8276,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s17",
@@ -8926,11 +8290,7 @@
      "reason": "place 60 hundredths at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s16"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s18",
@@ -8943,11 +8303,7 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 165, in the place-value chart, one digit per place"
     },
     {
      "id": "s19",
@@ -8956,11 +8312,7 @@
       "step:s18"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s20",
@@ -9095,7 +8447,7 @@
      "result": ">",
      "reason": "same-size parts: 165 > 160, so the fractions compare the same way",
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9112,11 +8464,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s29",
@@ -9131,11 +8479,7 @@
      "reason": "place 165 hundredths just after 160 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s28"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s30",
@@ -9147,11 +8491,7 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s31",
@@ -9160,11 +8500,7 @@
       "step:s30"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s32",
@@ -9213,7 +8549,7 @@
       "step:s33"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9230,11 +8566,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s36",
@@ -9286,7 +8618,7 @@
       "step:s37"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9303,11 +8635,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s40",
@@ -9395,7 +8723,7 @@
       "step:s43"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9412,11 +8740,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s46",
@@ -9434,11 +8758,7 @@
      "reason": "place 80 hundredths just after 60 hundredths: gap 1 of the row from its start",
      "after": [
       "step:s45"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s47",
@@ -9451,11 +8771,7 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 158, in the place-value chart, one digit per place"
     },
     {
      "id": "s48",
@@ -9464,11 +8780,7 @@
       "step:s47"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s49",
@@ -9589,7 +8901,7 @@
       "step:s54"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9606,11 +8918,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s57",
@@ -9734,7 +9042,7 @@
       "step:s62"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9751,11 +9059,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s65",
@@ -9807,7 +9111,7 @@
       "step:s66"
      ],
      "aux": {
-      "key": "insert_all:dec.read#1,p1",
+      "key": "insert_all:compare,dec.read#1",
       "op": "frac.cmp_like"
      }
     },
@@ -9824,11 +9128,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s69",
@@ -9847,11 +9147,7 @@
      "reason": "place 158 hundredths just after 80 hundredths: gap 2 of the row from its start",
      "after": [
       "step:s68"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s70",

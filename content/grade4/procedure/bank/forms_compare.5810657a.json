@@ -45,9 +45,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term",
      "inputs": [
-      "step:s1#3"
+      "step:s1#3",
+      "place:3"
      ],
      "result": 6000,
      "reason": "6 thousands is 6,000",
@@ -102,9 +103,10 @@
     },
     {
      "id": "s6",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s1#1"
+      "step:s1#1",
+      "place:1"
      ],
      "result": 40,
      "reason": "4 tens is 40",
@@ -173,9 +175,10 @@
     },
     {
      "id": "s10",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term",
      "inputs": [
-      "step:s8#3"
+      "step:s8#3",
+      "place:3"
      ],
      "result": 6000,
      "reason": "6 thousands is 6,000",
@@ -230,9 +233,10 @@
     },
     {
      "id": "s13",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s8#1"
+      "step:s8#1",
+      "place:1"
      ],
      "result": 70,
      "reason": "7 tens is 70",
@@ -273,11 +277,7 @@
      "reason": "count the places of the first number: 4",
      "after": [
       "step:s14"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     ]
     },
     {
      "id": "s16",
@@ -286,11 +286,7 @@
       "step:s8"
      ],
      "result": 4,
-     "reason": "count the places of the second number: 4",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the second number: 4"
     },
     {
      "id": "s17",

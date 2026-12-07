@@ -63,11 +63,7 @@
       0,
       6
      ],
-     "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -85,9 +81,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:1"
      ],
      "result": 240,
      "reason": "6 tens × 4 = 24 tens, which is 240",
@@ -124,11 +121,7 @@
       4,
       2
      ],
-     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -140,11 +133,7 @@
       9,
       3
      ],
-     "reason": "write the extra minutes, 39, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the extra minutes, 39, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -157,7 +146,7 @@
      "reason": "9 and a 0 in the ones: bring the 9 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -206,7 +195,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -220,6 +209,7 @@
      "result": 279,
      "reason": "read the sum off the chart: 279",
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

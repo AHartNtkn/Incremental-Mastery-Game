@@ -40,9 +40,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:3"
      ],
      "result": 8000,
      "reason": "2 thousands × 4 = 8 thousands, which is 8,000",
@@ -67,9 +68,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:2"
      ],
      "result": 400,
      "reason": "1 hundred × 4 = 4 hundreds, which is 400",
@@ -94,9 +96,10 @@
     },
     {
      "id": "s7",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s6"
+      "step:s6",
+      "place:1"
      ],
      "result": 360,
      "reason": "9 tens × 4 = 36 tens, which is 360",
@@ -131,11 +134,7 @@
       0,
       8
      ],
-     "reason": "write one of the partial products, 8,000, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 8,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -148,11 +147,7 @@
       0,
       4
      ],
-     "reason": "write one of the partial products, 400, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 400, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -165,11 +160,7 @@
       6,
       3
      ],
-     "reason": "write one of the partial products, 360, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 360, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -181,11 +172,7 @@
       0,
       2
      ],
-     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -200,7 +187,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -285,7 +272,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -300,7 +287,7 @@
      "result": 8780,
      "reason": "read the sum off the chart: 8780",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

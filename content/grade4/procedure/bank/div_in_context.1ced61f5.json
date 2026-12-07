@@ -49,11 +49,7 @@
       5,
       2
      ],
-     "reason": "write the number being divided, 254, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the number being divided, 254, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -88,7 +84,7 @@
       "step:s3"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -153,11 +149,7 @@
       4,
       2
      ],
-     "reason": "write the tens used, 24, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the tens used, 24, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -243,7 +235,7 @@
      "result": 14,
      "reason": "1 ten left and 4 ones make 14 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -308,11 +300,7 @@
       2,
       1
      ],
-     "reason": "write the ones used, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s18",

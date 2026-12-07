@@ -60,11 +60,7 @@
       0,
       4
      ],
-     "reason": "write the end, 40, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the end, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -76,11 +72,7 @@
       0,
       3
      ],
-     "reason": "write the start, 30, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the start, 30, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -92,8 +84,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -143,6 +135,7 @@
      "result": 10,
      "reason": "read the difference off the chart: 10",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -195,11 +188,7 @@
       7,
       3
      ],
-     "reason": "write the hundredths of the number, 37, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the hundredths of the number, 37, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -211,8 +200,8 @@
      "result": 7,
      "reason": "7 and a 0 in the ones: bring the 7 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {

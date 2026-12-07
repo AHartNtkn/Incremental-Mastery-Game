@@ -111,11 +111,7 @@
       "step:s2#2"
      ],
      "result": 12,
-     "reason": "add the next of the parts: 7 + 5",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the parts: 7 + 5"
     },
     {
      "id": "s4",
@@ -125,11 +121,7 @@
       "step:s2#3"
      ],
      "result": 15,
-     "reason": "add the next of the parts: 12 + 3",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the parts: 12 + 3"
     },
     {
      "id": "s5",
@@ -159,11 +151,7 @@
       5,
       1
      ],
-     "reason": "write the parts in one day, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the parts in one day, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -181,9 +169,10 @@
     },
     {
      "id": "s8",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "place:1"
      ],
      "result": 50,
      "reason": "1 ten × 5 = 5 tens, which is 50",
@@ -216,11 +205,7 @@
       0,
       5
      ],
-     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -232,11 +217,7 @@
       5,
       2
      ],
-     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -249,7 +230,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -298,7 +279,7 @@
       "step:s14"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -316,11 +297,7 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "make_wholes:p0,p1",
-      "op": "mix.decide_keep"
-     }
+     "feature": "the parts make at least one whole"
     },
     {
      "id": "s17",
@@ -363,11 +340,7 @@
       2,
       7
      ],
-     "reason": "write what is used, 72, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write what is used, 72, in the place-value chart, one digit per place"
     },
     {
      "id": "s20",
@@ -627,11 +600,7 @@
       5,
       3
      ],
-     "reason": "write one of the parts, 35, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the parts, 35, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -643,11 +612,7 @@
       5,
       2
      ],
-     "reason": "write one of the parts, 25, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the parts, 25, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -659,11 +624,7 @@
       5,
       1
      ],
-     "reason": "write one of the parts, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the parts, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -815,7 +776,7 @@
       "step:s20"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -833,11 +794,7 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "make_wholes:p0,p1",
-      "op": "mix.decide_keep"
-     }
+     "feature": "the parts make at least one whole"
     },
     {
      "id": "s23",
@@ -880,11 +837,7 @@
       2,
       7
      ],
-     "reason": "write what is used, 72, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write what is used, 72, in the place-value chart, one digit per place"
     },
     {
      "id": "s26",

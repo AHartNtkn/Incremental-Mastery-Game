@@ -1,0 +1,60 @@
+{
+ "id": "anchor-aux-pv.bring_down-column_add_many-p0-674414",
+ "family": "step:aux:pv.bring_down:column_add_many:p0[]",
+ "numbers": "sampled (the work of W-equiv_test-gate before step s10)",
+ "params": {
+  "inputs": [
+   "given:s9#0",
+   "given:s8#0"
+  ],
+  "rule": "pv.bring_down"
+ },
+ "givens": {
+  "a_n": 7,
+  "a_d": 4,
+  "c_n": 14,
+  "c_d": 10,
+  "stated": "=",
+  "s1": "use the product of the denominators",
+  "s2": 40,
+  "s3": 70,
+  "s4": [
+   4,
+   1
+  ],
+  "s5": 4,
+  "s6": 40,
+  "s7": 16,
+  "s8": [
+   0,
+   4
+  ],
+  "s9": [
+   6,
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "given:s9#0",
+      "given:s8#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": {
+      "key": "column_add_many:p0[]",
+      "op": "pv.bring_down"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.bring_down:column_add_many:p0[]"
+}

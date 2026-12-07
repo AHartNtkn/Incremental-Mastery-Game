@@ -1,24 +1,28 @@
 {
  "id": "anchor-aux-logic.and-704470",
  "family": "step:aux:logic.and",
- "numbers": "sampled (the work of W-multiple_with_factor_test-test.ends_0_or_5 before step s4)",
+ "numbers": "sampled (the work of mixed_sum_test.7a41b80b before step s6)",
  "params": {
   "inputs": [
-   "given:s1",
-   "given:s3"
+   "given:s4",
+   "given:s5"
   ],
   "rule": "logic.and"
  },
  "givens": {
-  "m": 63,
-  "of": 7,
-  "k": 5,
-  "s1": true,
-  "s2": [
-   3,
-   6
+  "wholes": 1,
+  "nums": [
+   4,
+   3
   ],
-  "s3": false
+  "d": 8,
+  "t_w": 1,
+  "t_n": 7,
+  "s1": "already the same",
+  "s2": 7,
+  "s3": "keep the fraction",
+  "s4": true,
+  "s5": true
  },
  "traces": [
   {
@@ -29,11 +33,11 @@
      "id": "s1",
      "rule": "logic.and",
      "inputs": [
-      "given:s1",
-      "given:s3"
+      "given:s4",
+      "given:s5"
      ],
-     "result": false,
-     "reason": "both must hold",
+     "result": true,
+     "reason": "equal when both the wholes and the parts over match",
      "aux": {
       "op": "logic.and"
      }

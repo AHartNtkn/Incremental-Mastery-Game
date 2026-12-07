@@ -1,21 +1,37 @@
 {
  "id": "anchor-aux-mul.fact-partial_products-p0-p1-6f28ac",
  "family": "step:aux:mul.fact:partial_products:p0[],p1[]",
- "numbers": "sampled (the work of mul_tens_by_ones.dd8c7055 before step s2)",
+ "numbers": "sampled (the work of frac_compare_model.b5ccfcc2 before step s10)",
  "params": {
   "inputs": [
-   "given:s1#1",
-   "given:y"
+   "given:s7#0",
+   "given:s4"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "x": 50,
-  "y": 8,
-  "s1": [
-   0,
-   5
-  ]
+  "models": [
+   [
+    12,
+    7
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  "s1": 12,
+  "s2": 7,
+  "s3": 4,
+  "s4": 3,
+  "s5": "use the product of the numerators",
+  "s6": 21,
+  "s7": [
+   2,
+   1
+  ],
+  "s8": 3,
+  "s9": 30
  },
  "traces": [
   {
@@ -26,11 +42,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:s1#1",
-      "given:y"
+      "given:s7#0",
+      "given:s4"
      ],
-     "result": 40,
-     "reason": "the tens digit of the first factor times the ones digit of the second factor: 5 × 8 = 40",
+     "result": 6,
+     "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 3 = 6",
      "aux": {
       "key": "partial_products:p0[],p1[]",
       "op": "mul.fact"

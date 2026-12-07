@@ -197,6 +197,10 @@ class Checker:
                     vals.append(env["given"][name])
                 elif kind == "step" and name in res:
                     vals.append(res[name])
+                elif kind == "place" and name.isdigit() and not comp:
+                    # a column's place on a displayed layout, counted from the ones: `place:k` is k (a column
+                    # heading, an input of the step that uses it; P §7.16 rules 1, 9)
+                    vals.append(int(name))
                 elif kind == "arg" and scope_inputs is not None and name.isdigit() and int(name) < len(scope_inputs):
                     vals.append(scope_inputs[int(name)])
                 elif kind == "read":

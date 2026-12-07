@@ -26,8 +26,8 @@ solutions: the bank's and the posed pools' (ten draws per family, P §7.3
 "about ten stored problems per skill"), plus any Θ the anchor stores
 (note 77's declared domain). It kept only tuples of the anchor's own
 arity, the form of the step's first use; note 77 rule 3 takes every
-input tuple the bank shows, and a production such as `pv.term_thousands`
-occurs in several forms (a count of thousands, or a digit with its place),
+input tuple the bank shows, and a production can occur in several forms
+(a count of thousands, or a digit with its place),
 so the pool now holds every form, each instance written in its own form
 (grade 4 LOG item 88: 30 anchors' steps occur in more than one form). So
 an anchor's pool was bounded by how often
@@ -88,16 +88,15 @@ Two things can make the estimate short of V, and each has its own answer.
    fact: V is the carrier's values that the production admits, whatever
    the draws show. It is declared as the step's `domain` (note 137 §3
    rule 3) and the pool is V, posed whole or the step made local by note
-   137's test. Grade 4 declares 15 more: `pv.digit_up`, `pv.zero_out`,
-   `test.even`, `rnd.decide_down`, `pv.add_ten` (a digit), `sub.lend` (a
-   digit, or the 10 a place holds after lending), `pv.term_hundred_thousands`
-   (the nonzero digit of that place), `mul.double` (0 to 12, LOG item 82),
+   137's test. Grade 4 declares 12 more: `pv.zero_out`,
+   `test.even`, `rnd.decide_down`, `pv.add_ten` (a digit),
+   `mul.double` (a digit, LOG item 82),
    `mul.square_fact` (1 × 1 to 10 × 10), `frac.via_benchmark`,
    `unit.compare`, `unit.factor`, `geo.side_count`, `pv.half_unit` (10 to
    1,000,000) and `pv.all_zero` (two to six places, the widest chart D
    shows). Three of them give g* > MAX_GUESS and are local (`pv.zero_out`
    and `pv.all_zero` answer 0 on every input, g* = 1; `geo.side_count`,
-   g* = 1/3); the other twelve are posed whole.
+   g* = 1/3); the other nine are posed whole.
 2. **Any other input.** The pool is written for by hand, one problem at a
    time, with its worked solution (the production's own step, written by
    `split_anchor.single_step`), until it holds POOL_PROBLEMS; until then it

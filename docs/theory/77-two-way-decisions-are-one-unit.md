@@ -200,9 +200,9 @@ and the grade 4 productions are the inputs that then change
 (grade4-tools). Method choices have no `run` that computes the answer,
 so the refusal does not touch them.
 
-This note does not decide `pv.term_*`, one execute production indexed by
-place. That is §7.9 rule 3's lattice choice ("minimizing certification
-cost plus expected teaching cost"), which the grade 4 thread is pricing.
+This note does not decide how a digit's value is keyed. Grade 4 keys it
+as one production, `pv.term`, with the place as an input (grade 4 LOG
+item 92).
 
 Residual (what the construction cannot enforce, workflow-correction.md
 step 7): rule 1's scope is read off the syntactic form "a `choose`

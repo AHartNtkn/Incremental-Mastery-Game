@@ -65,11 +65,7 @@
       8,
       4
      ],
-     "reason": "write the apples picked, 486, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the apples picked, 486, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -81,11 +77,7 @@
       5,
       9
      ],
-     "reason": "write the apples sold, 95, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the apples sold, 95, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -219,7 +211,7 @@
      "reason": "nothing else in the hundreds: bring the 3 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -233,6 +225,7 @@
      "result": 391,
      "reason": "read the difference off the chart: 391",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -265,11 +258,7 @@
       9,
       3
      ],
-     "reason": "write the apples left, 391, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the apples left, 391, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -346,7 +335,7 @@
      "result": 9,
      "reason": "nothing left over, so the tens are just the 9 tens",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -425,7 +414,7 @@
      "result": 1,
      "reason": "nothing left over, so the ones are just the 1 one",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },

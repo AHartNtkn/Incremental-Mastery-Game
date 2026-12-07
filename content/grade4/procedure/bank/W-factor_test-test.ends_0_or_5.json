@@ -129,7 +129,7 @@
      "result": 24,
      "reason": "2 tens left and 4 ones make 24 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -194,11 +194,7 @@
       0,
       2
      ],
-     "reason": "write the ones used, 20, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -210,8 +206,8 @@
      "result": 4,
      "reason": "4 and a 0 in the ones: bring the 4 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {

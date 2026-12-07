@@ -215,7 +215,7 @@
      "result": 21,
      "reason": "2 tens left and 1 one make 21 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -489,7 +489,7 @@
      "result": 11,
      "reason": "1 ten left and 1 one make 11 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -554,11 +554,7 @@
       0,
       1
      ],
-     "reason": "write the ones used, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -570,8 +566,8 @@
      "result": 1,
      "reason": "1 and a 0 in the ones: bring the 1 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -757,7 +753,7 @@
      "result": 21,
      "reason": "2 tens left and 1 one make 21 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },

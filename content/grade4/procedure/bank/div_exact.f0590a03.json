@@ -57,7 +57,7 @@
       "step:s2"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -122,11 +122,7 @@
       0,
       3
      ],
-     "reason": "write the hundreds used, 30, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the hundreds used, 30, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -138,8 +134,8 @@
      "result": 5,
      "reason": "5 and a 0 in the hundreds: bring the 5 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -189,7 +185,7 @@
      "result": 52,
      "reason": "5 hundreds left and 2 tens make 52 tens",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -254,11 +250,7 @@
       8,
       4
      ],
-     "reason": "write the tens used, 48, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the tens used, 48, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",
@@ -392,7 +384,7 @@
      "result": 48,
      "reason": "4 tens left and 8 ones make 48 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },

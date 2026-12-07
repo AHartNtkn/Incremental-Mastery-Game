@@ -39,11 +39,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s3",
@@ -73,7 +69,7 @@
      "result": "=",
      "reason": "same-size parts: 5 = 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },
@@ -115,11 +111,7 @@
       "step:s1#0"
      ],
      "result": 10,
-     "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
-     "aux": {
-      "key": "against_half:p0",
-      "op": "mul.double"
-     }
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2"
     },
     {
      "id": "s3",
@@ -131,11 +123,7 @@
       0,
       1
      ],
-     "reason": "write one number, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -144,11 +132,7 @@
       "step:s3"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s5",
@@ -160,11 +144,7 @@
       0,
       1
      ],
-     "reason": "write the other number, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -173,11 +153,7 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s7",
@@ -284,11 +260,7 @@
       0,
       1
      ],
-     "reason": "write one number, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -297,11 +269,7 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s15",
@@ -322,11 +290,7 @@
       "step:s15"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s17",

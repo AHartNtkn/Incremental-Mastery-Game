@@ -75,11 +75,7 @@
       0,
       8
      ],
-     "reason": "write the number bought, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the number bought, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -97,9 +93,10 @@
     },
     {
      "id": "s4",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s3"
+      "step:s3",
+      "place:1"
      ],
      "result": 240,
      "reason": "8 tens × 3 = 24 tens, which is 240",
@@ -135,11 +132,7 @@
       0,
       8
      ],
-     "reason": "write the number bought, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the number bought, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -157,9 +150,10 @@
     },
     {
      "id": "s8",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "place:1"
      ],
      "result": 160,
      "reason": "8 tens × 2 = 16 tens, which is 160",
@@ -199,11 +193,7 @@
       4,
       2
      ],
-     "reason": "write the cost of the pens, 240, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the cost of the pens, 240, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -216,11 +206,7 @@
       6,
       1
      ],
-     "reason": "write the cost of the notebooks, 160, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the cost of the notebooks, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -233,7 +219,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -359,6 +345,7 @@
       "step:s19"
      ],
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }
@@ -409,11 +396,7 @@
       0,
       8
      ],
-     "reason": "write the number of pairs, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the number of pairs, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -431,9 +414,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:1"
      ],
      "result": 400,
      "reason": "8 tens × 5 = 40 tens, which is 400",

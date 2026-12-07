@@ -1,0 +1,101 @@
+{
+ "id": "anchor-frac.decide_scale_first",
+ "family": "step:frac.decide_scale_first",
+ "numbers": "written (the inputs of W-between_test-gate step s7)",
+ "params": {},
+ "givens": {
+  "in0": 8,
+  "in1": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "scale the second",
+     "reason": "8 is a multiple of 2: the second fraction is in the larger parts, rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_scale_first",
+ "theta": [
+  [
+   8,
+   2
+  ],
+  [
+   10,
+   100
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   6,
+   12
+  ],
+  [
+   3,
+   12
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   10
+  ],
+  [
+   12,
+   4
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   12,
+   2
+  ],
+  [
+   10,
+   2
+  ],
+  [
+   4,
+   20
+  ],
+  [
+   7,
+   21
+  ]
+ ]
+}

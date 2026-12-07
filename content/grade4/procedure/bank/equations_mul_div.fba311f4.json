@@ -64,11 +64,7 @@
       2,
       1
      ],
-     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -86,9 +82,10 @@
     },
     {
      "id": "s4",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s3"
+      "step:s3",
+      "place:1"
      ],
      "result": 60,
      "reason": "1 ten × 6 = 6 tens, which is 60",
@@ -121,11 +118,7 @@
       0,
       6
      ],
-     "reason": "write the first of the partial products, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -137,11 +130,7 @@
       2,
       1
      ],
-     "reason": "write the second of the partial products, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -154,7 +143,7 @@
      "reason": "2 and a 0 in the ones: bring the 2 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -203,7 +192,7 @@
       "step:s10"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },

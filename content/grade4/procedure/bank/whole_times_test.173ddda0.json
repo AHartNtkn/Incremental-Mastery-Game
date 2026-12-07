@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s24",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -56,14 +56,29 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s4",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s2#1",
+      "given:c_d"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fourths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
      "rule": "div.fact",
      "inputs": [
       "given:c_d",
@@ -72,15 +87,11 @@
      "result": 5,
      "reason": "20 ÷ 4: 4 × 5 = 20",
      "after": [
-      "step:s3"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "div.fact"
-     }
+      "step:s4"
+     ]
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
       "step:s2#0"
@@ -89,18 +100,14 @@
       5,
       1
      ],
-     "reason": "write the numerator, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the numerator, 15, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "mul.one",
      "inputs": [
-      "step:s4",
-      "step:s5#1"
+      "step:s5",
+      "step:s6#1"
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
@@ -110,10 +117,11 @@
      }
     },
     {
-     "id": "s7",
-     "rule": "pv.term_tens",
+     "id": "s8",
+     "rule": "pv.term",
      "inputs": [
-      "step:s6"
+      "step:s7",
+      "place:1"
      ],
      "result": 50,
      "reason": "1 ten × 5 = 5 tens, which is 50",
@@ -123,11 +131,11 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s4"
+      "step:s6#0",
+      "step:s5"
      ],
      "result": 25,
      "reason": "the ones digit of the numerator times the ones digit of the scale: 5 × 5 = 25",
@@ -137,57 +145,49 @@
      }
     },
     {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      0,
-      5
-     ],
-     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
-    },
-    {
      "id": "s10",
      "rule": "pv.split",
      "inputs": [
       "step:s8"
      ],
      "result": [
-      5,
-      2
+      0,
+      5
      ],
-     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s10#0",
-      "step:s9#0"
+      "step:s11#0",
+      "step:s10#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s9#1",
-      "step:s10#1"
+      "step:s10#1",
+      "step:s11#1"
      ],
      "result": 7,
      "reason": "add the tens digits: 5 + 2",
@@ -197,10 +197,10 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s12"
+      "step:s13"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -216,53 +216,45 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "pv.compose",
      "inputs": [
-      "step:s12",
-      "step:s11"
+      "step:s13",
+      "step:s12"
      ],
      "result": 75,
      "reason": "read the sum off the chart: 75",
      "after": [
-      "step:s13"
+      "step:s14"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "pv.split",
      "inputs": [
-      "step:s14"
+      "step:s15"
      ],
      "result": [
       5,
       7
      ],
-     "reason": "write one number, 75, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s16",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write one number, 75, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s18",
      "rule": "pv.split",
      "inputs": [
       "given:c_n"
@@ -274,24 +266,20 @@
      "reason": "write the other number, 15, in the place-value chart, one digit per place"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s17"
+      "step:s18"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s16",
-      "step:s18"
+      "step:s17",
+      "step:s19"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -301,10 +289,10 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s19"
+      "step:s20"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -320,16 +308,16 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s15#1",
-      "step:s17#1"
+      "step:s16#1",
+      "step:s18#1"
      ],
      "result": ">",
      "reason": "compare the tens: 7 and 1",
      "after": [
-      "step:s20"
+      "step:s21"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -337,10 +325,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s21"
+      "step:s22"
      ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
@@ -356,28 +344,28 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s21",
+      "step:s22",
       "given:c_d",
       "given:c_d"
      ],
      "result": ">",
      "reason": "same-size parts: 75 > 15, so the fractions compare the same way",
      "after": [
-      "step:s22"
+      "step:s23"
      ],
      "aux": {
-      "key": "frac_compare:common_scale,compare_big",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "test.relation",
      "inputs": [
-      "step:s23",
+      "step:s24",
       "given:stated"
      ],
      "result": false,
@@ -433,11 +421,7 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "frac_compare:p0,p2",
-      "op": "frac.decide_num_same"
-     }
+     "feature": "the numerators are equal, or one is a multiple of the other"
     },
     {
      "id": "s4",
@@ -452,11 +436,7 @@
      "reason": "the same number of parts: fourths are larger than twentieths, so 15/4 is greater than 15/20",
      "after": [
       "step:s3"
-     ],
-     "aux": {
-      "key": "frac_compare:p0,p1,p2,p3",
-      "op": "frac.via_numerators"
-     }
+     ]
     },
     {
      "id": "s5",
@@ -513,11 +493,7 @@
       5,
       1
      ],
-     "reason": "write one number, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -526,11 +502,7 @@
       "step:s3"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s5",
@@ -541,11 +513,7 @@
      "result": [
       4
      ],
-     "reason": "write the other number, 4, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 4, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -554,11 +522,7 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "count the places of the other number: 1",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 1"
     },
     {
      "id": "s7",
@@ -615,11 +579,7 @@
       "step:s9"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s11",
@@ -640,11 +600,7 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s13",

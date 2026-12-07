@@ -102,11 +102,7 @@
       2,
       1
      ],
-     "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -124,9 +120,10 @@
     },
     {
      "id": "s8",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "place:1"
      ],
      "result": 90,
      "reason": "1 ten × 9 = 9 tens, which is 90",
@@ -159,11 +156,7 @@
       0,
       9
      ],
-     "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -175,11 +168,7 @@
       8,
       1
      ],
-     "reason": "write the second of the partial products, 18, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 18, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -192,7 +181,7 @@
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -281,7 +270,7 @@
      "result": 108,
      "reason": "read the sum off the chart: 108",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -312,11 +301,7 @@
       2,
       1
      ],
-     "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -334,9 +319,10 @@
     },
     {
      "id": "s22",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s21"
+      "step:s21",
+      "place:1"
      ],
      "result": 80,
      "reason": "1 ten × 8 = 8 tens, which is 80",
@@ -369,11 +355,7 @@
       0,
       8
      ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s25",
@@ -385,11 +367,7 @@
       6,
       1
      ],
-     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place"
     },
     {
      "id": "s26",
@@ -402,7 +380,7 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -451,7 +429,7 @@
       "step:s28"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -466,11 +444,7 @@
       0,
       1
      ],
-     "reason": "write one number, 108, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 108, in the place-value chart, one digit per place"
     },
     {
      "id": "s31",
@@ -479,11 +453,7 @@
       "step:s30"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s32",
@@ -496,11 +466,7 @@
       2,
       1
      ],
-     "reason": "write the other number, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s33",
@@ -509,11 +475,7 @@
       "step:s32"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s34",
@@ -636,11 +598,7 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s39"
-     ],
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     ]
     },
     {
      "id": "s41",
@@ -654,11 +612,7 @@
      "reason": "place 108 inches at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s40"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s42",
@@ -670,11 +624,7 @@
       6,
       9
      ],
-     "reason": "write one number, 96, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 96, in the place-value chart, one digit per place"
     },
     {
      "id": "s43",
@@ -683,11 +633,7 @@
       "step:s42"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s44",
@@ -738,11 +684,7 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s45"
-     ],
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     ]
     },
     {
      "id": "s47",
@@ -796,11 +738,7 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s48"
-     ],
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     ]
     },
     {
      "id": "s50",
@@ -816,11 +754,7 @@
      "reason": "place 96 inches at the start of the row: gap 0 of the row from its start",
      "after": [
       "step:s49"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s51",
@@ -833,11 +767,7 @@
       0,
       1
      ],
-     "reason": "write one number, 100, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 100, in the place-value chart, one digit per place"
     },
     {
      "id": "s52",
@@ -846,11 +776,7 @@
       "step:s51"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s53",
@@ -973,11 +899,7 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s58"
-     ],
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     ]
     },
     {
      "id": "s60",
@@ -1117,11 +1039,7 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared",
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s68",
@@ -1175,11 +1093,7 @@
      "feature": "the new one is less than the one compared",
      "after": [
       "step:s69"
-     ],
-     "aux": {
-      "key": "insert_all:p1",
-      "op": "ins.decide_here"
-     }
+     ]
     },
     {
      "id": "s71",
@@ -1197,11 +1111,7 @@
      "reason": "place 100 inches just after 96 inches: gap 1 of the row from its start",
      "after": [
       "step:s70"
-     ],
-     "aux": {
-      "key": "insert_all:p0,p1",
-      "op": "ord.place"
-     }
+     ]
     },
     {
      "id": "s72",

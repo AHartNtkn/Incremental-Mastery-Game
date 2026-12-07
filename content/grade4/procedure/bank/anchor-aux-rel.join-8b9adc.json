@@ -1,73 +1,49 @@
 {
  "id": "anchor-aux-rel.join-8b9adc",
  "family": "step:aux:rel.join",
- "numbers": "sampled (the work of W-sum_times-gate before step s2)",
+ "numbers": "sampled (the work of mixed_add_sub.fdf5f89c before step s1)",
  "params": {
   "inputs": [
-   "given:story#0",
-   "given:nums#0",
-   "given:nums#1",
-   "given:nums#2"
+   "given:story#0"
   ],
   "rule": "rel.join"
  },
  "givens": {
-  "nums": [
-   1,
-   2,
-   2
-  ],
-  "d": 5,
-  "days": 4,
+  "w1": 3,
+  "n1": 2,
+  "w2": 4,
+  "n2": 5,
+  "w3": 2,
+  "n3": 4,
+  "d": 8,
   "story": [
    {
-    "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 2/5 mile.",
+    "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
     "asks": [
      {
       "situation": "join",
       "q": [
-       1,
+       3,
        2,
-       2
+       4,
+       5
       ]
      }
     ]
    },
    {
-    "text": "How many miles does the runner run in 4 days?",
+    "text": "The baker uses 2 4/8 cups. How many cups of flour are left?",
     "asks": [
      {
-      "situation": "equal_groups_total",
+      "situation": "take_away",
       "q": [
-       4,
-       5
-      ]
-     },
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       4,
-       1
-      ]
-     },
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       4,
-       2
-      ]
-     },
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       4,
-       2
+       2,
+       4
       ]
      }
     ]
    }
-  ],
-  "s1": "already the same"
+  ]
  },
  "traces": [
   {
@@ -78,18 +54,16 @@
      "id": "s1",
      "rule": "rel.join",
      "inputs": [
-      "given:story#0",
-      "given:nums#0",
-      "given:nums#1",
-      "given:nums#2"
+      "given:story#0"
      ],
      "result": [
       "+",
-      1,
+      3,
       2,
-      2
+      4,
+      5
      ],
-     "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)",
+     "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum",
      "aux": {
       "op": "rel.join"
      }

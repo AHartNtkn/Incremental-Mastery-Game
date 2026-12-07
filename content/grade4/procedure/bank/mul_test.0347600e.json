@@ -40,9 +40,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:2"
      ],
      "result": 1000,
      "reason": "2 hundreds × 5 = 10 hundreds, which is 1,000",
@@ -67,9 +68,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:1"
      ],
      "result": 250,
      "reason": "5 tens × 5 = 25 tens, which is 250",
@@ -104,11 +106,7 @@
       0,
       1
      ],
-     "reason": "write one of the partial products, 1,000, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 1,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -121,11 +119,7 @@
       5,
       2
      ],
-     "reason": "write one of the partial products, 250, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 250, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -137,11 +131,7 @@
       5,
       3
      ],
-     "reason": "write one of the partial products, 35, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 35, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -155,7 +145,7 @@
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -205,7 +195,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -218,7 +208,7 @@
      "reason": "nothing else in the thousands: bring the 1 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -233,7 +223,7 @@
      "result": 1285,
      "reason": "read the sum off the chart: 1285",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },

@@ -1,50 +1,80 @@
 {
  "id": "anchor-aux-pv.compose-904042",
  "family": "step:aux:pv.compose",
- "numbers": "sampled (the work of angle_missing.eb5b0266 before step s8)",
+ "numbers": "sampled (the work of round_cards.99f4ada2 before step s33)",
  "params": {
   "inputs": [
-   "given:s7",
-   "given:s5"
+   "given:s19#0",
+   "given:s26#0",
+   "given:s31#0",
+   "given:cards#3"
   ],
   "rule": "pv.compose"
  },
  "givens": {
-  "whole": 87,
-  "known": [
-   64
-  ],
-  "story": [
-   {
-    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
-    "asks": [
-     {
-      "situation": "missing_part",
-      "q": [
-       87,
-       64
-      ]
-     }
-    ]
-   }
-  ],
-  "s1": [
-   "−",
-   87,
-   64
-  ],
-  "s2": [
+  "cards": [
+   9,
+   6,
    7,
-   8
+   2
+  ],
+  "target": 9700,
+  "unit": 100,
+  "want": "any",
+  "s1": 50,
+  "s2": [
+   0,
+   0,
+   7,
+   9
   ],
   "s3": [
-   4,
-   6
+   0,
+   5
   ],
-  "s4": "no regroup",
-  "s5": 3,
-  "s6": "no regroup",
-  "s7": 2
+  "s4": 0,
+  "s5": "regroup",
+  "s6": "take one here",
+  "s7": 6,
+  "s8": 10,
+  "s9": 5,
+  "s10": 6,
+  "s11": 9,
+  "s12": 9750,
+  "s13": 9749,
+  "s14": [
+   9,
+   4,
+   7,
+   9
+  ],
+  "s15": "=",
+  "s16": "it fits",
+  "s17": "=",
+  "s18": "it fits",
+  "s19": [
+   9,
+   3
+  ],
+  "s20": "still binds",
+  "s21": "still binds",
+  "s22": "=",
+  "s23": "it fits",
+  "s24": "<",
+  "s25": "it fits",
+  "s26": [
+   6,
+   2
+  ],
+  "s27": "still binds",
+  "s28": "no longer binds",
+  "s29": ">",
+  "s30": "it fits",
+  "s31": [
+   7,
+   1
+  ],
+  "s32": "no longer binds"
  },
  "traces": [
   {
@@ -55,11 +85,13 @@
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:s7",
-      "given:s5"
+      "given:s19#0",
+      "given:s26#0",
+      "given:s31#0",
+      "given:cards#3"
      ],
-     "result": 23,
-     "reason": "read the difference off the chart: 23",
+     "result": 9672,
+     "reason": "read the number off the chart: 9672",
      "aux": {
       "op": "pv.compose"
      }

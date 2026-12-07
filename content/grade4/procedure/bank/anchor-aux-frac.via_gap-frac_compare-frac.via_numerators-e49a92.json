@@ -1,22 +1,31 @@
 {
  "id": "anchor-aux-frac.via_gap-frac_compare-frac.via_numerators-e49a92",
  "family": "step:aux:frac.via_gap:frac_compare:frac.via_numerators",
- "numbers": "sampled (the work of frac_compare_test.0867a477 before step s4)",
+ "numbers": "sampled (the work of frac_compare_model.2a2408cb before step s8)",
  "params": {
   "inputs": [
-   "given:s3"
+   "given:s7"
   ],
   "rule": "frac.via_gap"
  },
  "givens": {
-  "a_n": 3,
-  "a_d": 4,
-  "op": "<",
-  "c_n": 4,
-  "c_d": 5,
-  "s1": 1,
+  "models": [
+   [
+    6,
+    1
+   ],
+   [
+    8,
+    3
+   ]
+  ],
+  "s1": 6,
   "s2": 1,
-  "s3": ">"
+  "s3": 8,
+  "s4": 3,
+  "s5": 5,
+  "s6": 5,
+  "s7": ">"
  },
  "traces": [
   {
@@ -27,7 +36,7 @@
      "id": "s1",
      "rule": "frac.via_gap",
      "inputs": [
-      "given:s3"
+      "given:s7"
      ],
      "result": "<",
      "reason": "the larger the piece missing from the whole, the smaller the fraction",

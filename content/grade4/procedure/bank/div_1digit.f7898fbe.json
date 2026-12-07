@@ -99,7 +99,7 @@
      "result": 12,
      "reason": "1 thousand left and 2 hundreds make 12 hundreds",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -178,7 +178,7 @@
      "result": 2,
      "reason": "nothing left over, so the tens are just the 2 tens",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -229,7 +229,7 @@
      "result": 25,
      "reason": "2 tens left and 5 ones make 25 ones",
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -294,11 +294,7 @@
       4,
       2
      ],
-     "reason": "write the ones used, 24, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 24, in the place-value chart, one digit per place"
     },
     {
      "id": "s19",

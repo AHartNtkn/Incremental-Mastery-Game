@@ -582,9 +582,9 @@ Review: `reviews/trace-review-12.md`.
     over as a factor pair (`factors_story`, `rel.arrays`; the context is the one the
     sampled problem names).
 69. **Why the ones digit is sometimes a step** (restates the item 65
-    reason, which did not describe the bank). In expanded form each place has its own term key fixed by
-    the chart's column (`pv.term_*`), and in the ones that term is the
-    digit itself: a commit with one possible response carries no evidence
+    reason, which did not describe the bank). In expanded form each place's
+    term is `pv.term` with the chart's column as its place input (item 92),
+    and in the ones that term is the digit itself: a commit with one possible response carries no evidence
     (item 26), so the digit is written as it is. A ones digit used as a
     number elsewhere (a sum, a card) is the digit. **Kept:** the method
     choice in `meth.each_then_add` / `meth.combine_first` reads the
@@ -604,13 +604,10 @@ Review: `reviews/trace-review-13.md`.
     numerator (`frac.decide_num_scale_both`, the rival of "already the
     same" and "scale one fraction"); the part-size route is offered
     whenever both numerators are at least 1 and the denominators
-    differ (item 73). *A digit's value*: where the
-    place is fixed by the step, each place is its own key
-    (`pv.term_<place>`), because the schema keeps its constant once the
-    values are abstracted (P §7.3: x ↦ 10x and x ↦ 100x are two schemas);
-    where a step found the place, the power of ten is an input and the
-    move is one schema of two inputs (`pv.times_pow10`). `pv.digit_value`
-    is gone. In the ones the digit is its value (item 69). *Rounding*: comparing the number with the halfway number between the two
+    differ (item 73). *A digit's value*: one
+    schema of two inputs, the count and the place, `pv.term` (item 92
+    replaced the per-place keys: the place is an input, not a constant of
+    the schema). `pv.digit_value` is gone. In the ones the digit is its value (item 69). *Rounding*: comparing the number with the halfway number between the two
     multiples decides the rounding, so it is a valid method, so `round_to` offers it beside the next-digit rule
     (`rnd.meth_digit`, `rnd.meth_halfway`): the multiple below, half a
     unit added, the number compared with that (`compare_big`), then up
@@ -1319,7 +1316,7 @@ failed the translation on one high finding and three medium ones.
     - *`test.is_*` beside `test.relation`.* One step: item 92.
     - *No edges, all nodes provisional.* The where-steps are note 151's.
 
-92. **The fourth to sixth independent reviews of the bag** (2026-12-07).
+92. **The fourth to seventh independent reviews of the bag** (2026-12-07).
     What was done with each finding:
     - *Where-steps split by the values, or merged across rules.* A
       where-step a taught method fixes is keyed
@@ -1330,23 +1327,40 @@ failed the translation on one high finding and three medium ones.
       values re-type it into does not (`teacher.step`'s `site`: an exact
       quotient, a fact or × 1, a place's term). A relation read from
       quantities keeps its own name (item 89). Parameters a method treats
-      alike are one position class (`compare_big`), and a one-digit
-      factor or a dividend with one place is a one-cell row. A choice
-      with nothing else to choose (the one sentence of a story) is no
-      where-step. A where-step's anchor does the operation its key names
-      where the bank has it.
+      alike are one position class (`compare_big`, `common_scale`), and a
+      one-digit factor or a dividend with one place is a one-cell row. A
+      value-branching helper's result is labelled by the helper, and a
+      step that writes into the method's own layout is keyed by that
+      layout cell (`pos`), so a key does not depend on which method
+      called the helper. A column method reads its rows and composes its
+      result itself (`read=`). A choice with nothing else to choose (the
+      one sentence of a story), or a method's own parameters taken whole
+      as its caller hands them, is no where-step. A where-step's anchor
+      does the operation its key names where the bank has it. A family's
+      solve that calls an operation directly keys it `aux:<operation>`:
+      a family's solve is no taught method, so it has no method or
+      positions to key by. A where-step's definition is the operation's
+      own (the selection is the where-step, the operation the operation's
+      skill).
     - *One move under two names.* `card.decide_low_binds` and
       `card.decide_high_binds` are one decision, `card.decide_binds`.
       `test.is_equal`, `test.is_less` and `test.is_greater` checked a
       relation the question states, so they are `test.relation` with the
       stated relation as a given (`stated`), replacing items 77 and 91's
-      reason. A digit's value from a place a step found is one step of two
-      inputs, `pv.term_at` (item 70). The per-place terms with the place
-      fixed stay apart: x ↦ 10x and x ↦ 100x are two schemas. Counting
+      reason. A digit's value at a place is one step of two inputs, the
+      count and the place, `pv.term`, whether the place is fixed or a
+      step found it (replacing item 70's per-place terms): the place is
+      an input (`place:k`), not part of the schema. "n thousand" is
+      `name.thousand`. Counting
       back by one (`cnt.prev`) is one schema whatever the number's size
       (P §7.3).
     - *A multiplicative comparison read as equal groups.* "k times as
       many as a" is its own recognition, `rel.times_as_many`.
+    - *A choice made silently.* Which fraction to rescale to a common
+      denominator is a decision, `frac.decide_scale_first` against
+      `frac.decide_scale_second`.
+    - *A containment cycle.* Multiplying tens by ones is the task of
+      multiplying by one digit (`checkers.SAME_TASK`).
     - *Assumed structure.* `card.put`'s place is counted from the ones,
       for any number of cards; `geo.name_angle` is `geo.name_figure`.
     - *Sampled material on the problem side.* The families' checkers are
@@ -1369,7 +1383,7 @@ failed the translation on one high finding and three medium ones.
       the domain, and a combination is a skill only for the step it
       needs beyond its parts (ruling 10); in a taught method that is the
       choice of inputs, which the where-steps are.
-    The bag: 275 skills (122 one-step, 153 where-steps, 73 of them
-    `aux:<operation>`) and 149 edges, each where-step after the operation
-    its anchor does. Eight unit sets of 275 tie on units; steps pick one
+    The bag: 245 skills (119 one-step, 126 where-steps, 73 of them
+    `aux:<operation>`) and 123 edges, each where-step after the operation
+    its anchor does. Four unit sets of 245 tie on units; steps pick one
     (note 144 §4).

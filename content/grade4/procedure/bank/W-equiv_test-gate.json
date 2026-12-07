@@ -85,9 +85,10 @@
     },
     {
      "id": "s6",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s5"
+      "step:s5",
+      "place:1"
      ],
      "result": 40,
      "reason": "1 ten × 4 = 4 tens, which is 40",
@@ -120,11 +121,7 @@
       0,
       4
      ],
-     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -136,11 +133,7 @@
       6,
       1
      ],
-     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -153,7 +146,7 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -202,7 +195,7 @@
       "step:s12"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -216,11 +209,7 @@
       0,
       7
      ],
-     "reason": "write one number, 70, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 70, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -229,11 +218,7 @@
       "step:s14"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s16",
@@ -245,11 +230,7 @@
       6,
       5
      ],
-     "reason": "write the other number, 56, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 56, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -258,11 +239,7 @@
       "step:s16"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s18",
@@ -347,7 +324,7 @@
       "step:s21"
      ],
      "aux": {
-      "key": "frac_compare:common_scale,compare_big",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },

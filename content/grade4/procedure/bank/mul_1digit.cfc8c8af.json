@@ -39,9 +39,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:2"
      ],
      "result": 2400,
      "reason": "4 hundreds × 6 = 24 hundreds, which is 2,400",
@@ -66,9 +67,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:1"
      ],
      "result": 180,
      "reason": "3 tens × 6 = 18 tens, which is 180",
@@ -103,11 +105,7 @@
       4,
       2
      ],
-     "reason": "write one of the partial products, 2,400, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 2,400, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -120,11 +118,7 @@
       8,
       1
      ],
-     "reason": "write one of the partial products, 180, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 180, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -136,11 +130,7 @@
       2,
       1
      ],
-     "reason": "write one of the partial products, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -154,7 +144,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -239,7 +229,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -254,7 +244,7 @@
      "result": 2592,
      "reason": "read the sum off the chart: 2592",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

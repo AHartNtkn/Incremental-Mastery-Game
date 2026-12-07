@@ -1,10 +1,11 @@
 {
  "id": "anchor-cnt.decide_keep",
  "family": "step:cnt.decide_keep",
- "numbers": "written (the inputs of dec_less_model.4b0db178 step s5)",
+ "numbers": "written (the inputs of between_units.cc504a6a step s23)",
  "params": {},
  "givens": {
-  "in0": "<"
+  "in0": ">",
+  "in1": "<"
  },
  "traces": [
   {
@@ -15,10 +16,11 @@
      "id": "s1",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1"
      ],
      "result": "keep it",
-     "reason": "keep it: it turns on whether the number is above the lower bound and below the upper one (here \"<\")",
+     "reason": "keep it: it turns on whether the number is above the lower bound and below the upper one (here \">\", \"<\")",
      "kind": "decision",
      "options": [
       "keep it",

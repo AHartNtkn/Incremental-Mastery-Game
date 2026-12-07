@@ -47,16 +47,12 @@
    "title": "add two digits: choosing the inputs",
    "role": "where"
   },
-  "aux:add.fact:add_many:p0": {
-   "title": "add two digits: which inputs, in adding several numbers (the numbers added)",
-   "role": "where"
-  },
   "aux:add.fact:column_add_many:p0[]": {
    "title": "add two digits: which inputs, in column addition (a digit of the numbers added)",
    "role": "where"
   },
   "aux:add.fact:column_add_many:p0[],pv.tens_count": {
-   "title": "add two digits: which inputs, in column addition (a digit of the numbers added; the result of \u201chow many tens\u201d)",
+   "title": "add two digits: which inputs, in column addition (a digit of the numbers added; the carry)",
    "role": "where"
   },
   "aux:add.fact:to_improper:multiply,p1": {
@@ -68,7 +64,7 @@
    "role": "where"
   },
   "aux:ans.state": {
-   "title": "ans.state: choosing the inputs",
+   "title": "write the answer: choosing the inputs",
    "role": "where"
   },
   "aux:card.decide_binds": {
@@ -104,11 +100,11 @@
    "role": "where"
   },
   "aux:cmp.decide_more_places:compare_big:cmp.digits": {
-   "title": "more places or line up: which inputs, in comparing by places (the result of \u201ccompare two digits\u201d)",
+   "title": "more places or line up: which inputs, in comparing by places (the comparison of the digits)",
    "role": "where"
   },
   "aux:cmp.decide_next_place:compare_big:cmp.digits": {
-   "title": "next place or settled: which inputs, in comparing by places (the result of \u201ccompare two digits\u201d)",
+   "title": "next place or settled: which inputs, in comparing by places (the comparison of the digits)",
    "role": "where"
   },
   "aux:cmp.digits": {
@@ -116,15 +112,11 @@
    "role": "where"
   },
   "aux:cmp.digits:compare_big:count_places": {
-   "title": "compare two digits: which inputs, in comparing by places (the count of places)",
+   "title": "compare two digits: which inputs, in comparing by places (the counts of places)",
    "role": "where"
   },
   "aux:cmp.digits:compare_big:p0[]": {
    "title": "compare two digits: which inputs, in comparing by places (a digit of a number compared)",
-   "role": "where"
-  },
-  "aux:cmp.digits:compare_mixed:p0,p1": {
-   "title": "compare two digits: which inputs, in comparing mixed numbers (the first mixed number; the second mixed number)",
    "role": "where"
   },
   "aux:cmp.digits:frac_compare:common_scale": {
@@ -136,7 +128,7 @@
    "role": "where"
   },
   "aux:cnt.next:factor_pairs:fac.one#0": {
-   "title": "the next number: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1))",
+   "title": "the next number: which inputs, in finding factor pairs (the number tried)",
    "role": "where"
   },
   "aux:cnt.next:round_digit:p0[]": {
@@ -160,11 +152,11 @@
    "role": "where"
   },
   "aux:copy:column_add_many:pv.tens_count": {
-   "title": "copy: which inputs, in column addition (the result of \u201chow many tens\u201d)",
+   "title": "bring a value down: which inputs, in column addition (the carry)",
    "role": "where"
   },
   "aux:copy:round_digit:p0[]": {
-   "title": "copy: which inputs, in rounding by the next digit (a digit of the number)",
+   "title": "bring a value down: which inputs, in rounding by the next digit (a digit of the number)",
    "role": "where"
   },
   "aux:dec.in_units": {
@@ -195,12 +187,8 @@
    "title": "divide: choosing the inputs",
    "role": "where"
   },
-  "aux:div.fact:common_scale:p1,p3": {
-   "title": "divide: which inputs, in making the denominators the same (the first denominator; the second denominator)",
-   "role": "where"
-  },
   "aux:div.fact:factor_pairs:fac.one#0,p0": {
-   "title": "divide: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the number)",
+   "title": "divide: which inputs, in finding factor pairs (the number tried; the number)",
    "role": "where"
   },
   "aux:div.qdigit:divide:p0[],p1": {
@@ -232,15 +220,11 @@
    "role": "where"
   },
   "aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1": {
-   "title": "try or stop: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the result of \u201c1 is a factor\u201d (part 2))",
+   "title": "try or stop: which inputs, in finding factor pairs (the number tried; its partner)",
    "role": "where"
   },
   "aux:fac.is_prime": {
    "title": "prime from the factors written: choosing the inputs",
-   "role": "where"
-  },
-  "aux:fac.one:factor_pairs:p0": {
-   "title": "1 is a factor: which inputs, in finding factor pairs (the number)",
    "role": "where"
   },
   "aux:frac.as_whole": {
@@ -251,24 +235,16 @@
    "title": "same-size parts: choosing the inputs",
    "role": "where"
   },
-  "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale": {
-   "title": "same-size parts: which inputs, in comparing fractions (the result of \u201ccompare two digits\u201d; the scaled fractions)",
-   "role": "where"
-  },
-  "aux:frac.cmp_like:frac_compare:common_scale,compare_big": {
+  "aux:frac.cmp_like:frac_compare:common_scale,compare": {
    "title": "same-size parts: which inputs, in comparing fractions (the scaled fractions; the comparison)",
    "role": "where"
   },
-  "aux:frac.cmp_like:insert_all:dec.read#1,p1": {
-   "title": "same-size parts: which inputs, in ordering by inserting (the result of \u201cread a decimal\u201d (part 2); the comparison)",
+  "aux:frac.cmp_like:insert_all:compare,dec.read#1": {
+   "title": "same-size parts: which inputs, in ordering by inserting (the comparison; the decimal's parts)",
    "role": "where"
   },
   "aux:frac.decide_same": {
    "title": "same-size parts or scale: choosing the inputs",
-   "role": "where"
-  },
-  "aux:frac.decide_same:common_scale:p1,p3": {
-   "title": "same-size parts or scale: which inputs, in making the denominators the same (the first denominator; the second denominator)",
    "role": "where"
   },
   "aux:frac.of_parts": {
@@ -283,10 +259,6 @@
    "title": "sides from a length and a width: choosing the inputs",
    "role": "where"
   },
-  "aux:ins.decide_here:insert_all:p1": {
-   "title": "place it or go lower: which inputs, in ordering by inserting (the comparison)",
-   "role": "where"
-  },
   "aux:logic.and": {
    "title": "both true: choosing the inputs",
    "role": "where"
@@ -299,10 +271,6 @@
    "title": "make a whole or keep: choosing the inputs",
    "role": "where"
   },
-  "aux:mix.decide_keep:make_wholes:p0,p1": {
-   "title": "make a whole or keep: which inputs, in making wholes from parts (the parts; the parts in a whole)",
-   "role": "where"
-  },
   "aux:mix.decide_wholes_differ:compare_mixed:compare": {
    "title": "wholes or fractions: which inputs, in comparing mixed numbers (the comparison)",
    "role": "where"
@@ -311,28 +279,12 @@
    "title": "multiply two digits: choosing the inputs",
    "role": "where"
   },
-  "aux:mul.fact:common_scale:p0,p3": {
-   "title": "multiply two digits: which inputs, in making the denominators the same (the first numerator; the second denominator)",
-   "role": "where"
-  },
   "aux:mul.fact:common_scale:p0,quotient": {
    "title": "multiply two digits: which inputs, in making the denominators the same (the first numerator; the quotient)",
    "role": "where"
   },
-  "aux:mul.fact:common_scale:p1,p2": {
-   "title": "multiply two digits: which inputs, in making the denominators the same (the first denominator; the second numerator)",
-   "role": "where"
-  },
-  "aux:mul.fact:common_scale:p1,p3": {
-   "title": "multiply two digits: which inputs, in making the denominators the same (the first denominator; the second denominator)",
-   "role": "where"
-  },
-  "aux:mul.fact:common_scale:p2,quotient": {
-   "title": "multiply two digits: which inputs, in making the denominators the same (the second numerator; the quotient)",
-   "role": "where"
-  },
   "aux:mul.fact:divide:div.qdigit,p1": {
-   "title": "multiply two digits: which inputs, in dividing place by place (the result of \u201cdigit of the quotient\u201d; the divisor)",
+   "title": "multiply two digits: which inputs, in dividing place by place (the quotient's digits; the divisor)",
    "role": "where"
   },
   "aux:mul.fact:partial_products:p0[],p1[]": {
@@ -340,7 +292,7 @@
    "role": "where"
   },
   "aux:mul.fact:to_improper:p0,whole_as#0": {
-   "title": "multiply two digits: which inputs, in writing a mixed number as a fraction (the wholes; one whole as parts (part 1))",
+   "title": "multiply two digits: which inputs, in writing a mixed number as a fraction (the wholes; one whole as parts)",
    "role": "where"
   },
   "aux:mul.one": {
@@ -355,12 +307,20 @@
    "title": "read the number: choosing the inputs",
    "role": "where"
   },
-  "aux:ord.place:insert_all:p0,p1": {
-   "title": "place in order: which inputs, in ordering by inserting (the numbers ordered; the comparison)",
+  "aux:name.thousand": {
+   "title": "read a number of thousands: choosing the inputs",
    "role": "where"
   },
   "aux:pv.add_ten:column_sub:p0[]": {
    "title": "add the ten: which inputs, in column subtraction (a digit of the top number)",
+   "role": "where"
+  },
+  "aux:pv.bring_down:column_add_many:p0[]": {
+   "title": "bring a digit down: which inputs, in column addition (a digit of the numbers added)",
+   "role": "where"
+  },
+  "aux:pv.bring_down:column_sub:p0[]": {
+   "title": "bring a digit down: which inputs, in column subtraction (a digit of the top number)",
    "role": "where"
   },
   "aux:pv.combine": {
@@ -371,20 +331,20 @@
    "title": "read the answer off the chart: choosing the inputs",
    "role": "where"
   },
-  "aux:pv.compose:add_many:column_add_many": {
-   "title": "read the answer off the chart: which inputs, in adding several numbers (the column sum)",
+  "aux:pv.compose:column_add_many:row": {
+   "title": "read the answer off the chart: which inputs, in column addition (the row it wrote)",
+   "role": "where"
+  },
+  "aux:pv.compose:column_sub:row": {
+   "title": "read the answer off the chart: which inputs, in column subtraction (the row it wrote)",
    "role": "where"
   },
   "aux:pv.compose:divide:div.qdigit": {
-   "title": "read the answer off the chart: which inputs, in dividing place by place (the result of \u201cdigit of the quotient\u201d)",
+   "title": "read the answer off the chart: which inputs, in dividing place by place (the quotient's digits)",
    "role": "where"
   },
-  "aux:pv.compose:divide:p0[]": {
-   "title": "read the answer off the chart: which inputs, in dividing place by place (a digit of the number divided)",
-   "role": "where"
-  },
-  "aux:pv.compose:divide:p0[],sub_any": {
-   "title": "read the answer off the chart: which inputs, in dividing place by place (a digit of the number divided; the difference)",
+  "aux:pv.compose:divide:left,p0[]": {
+   "title": "read the answer off the chart: which inputs, in dividing place by place (what is left over; a digit of the number divided)",
    "role": "where"
   },
   "aux:pv.compose:factor_pairs:divide": {
@@ -395,16 +355,8 @@
    "title": "read the answer off the chart: which inputs, in rounding by the next digit (the row it wrote)",
    "role": "where"
   },
-  "aux:pv.compose:sub_many:column_sub": {
-   "title": "read the answer off the chart: which inputs, in taking several parts away (the difference)",
-   "role": "where"
-  },
   "aux:pv.count_places": {
    "title": "count the places: choosing the inputs",
-   "role": "where"
-  },
-  "aux:pv.count_places:compare_big:p0": {
-   "title": "count the places: which inputs, in comparing by places (a number compared)",
    "role": "where"
   },
   "aux:pv.decide_no_term:expanded:p0[]": {
@@ -424,55 +376,19 @@
    "role": "where"
   },
   "aux:pv.place_ratio:factor_pairs:fac.one#0,p0": {
-   "title": "ten times the place: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the number)",
+   "title": "ten times the place: which inputs, in finding factor pairs (the number tried; the number)",
    "role": "where"
   },
   "aux:pv.split": {
    "title": "write in the chart: choosing the inputs",
    "role": "where"
   },
-  "aux:pv.split:column_add_many:p0": {
-   "title": "write in the chart: which inputs, in column addition (the numbers added)",
-   "role": "where"
-  },
-  "aux:pv.split:column_sub:p0": {
-   "title": "write in the chart: which inputs, in column subtraction (the top number)",
-   "role": "where"
-  },
-  "aux:pv.split:column_sub:p0[]": {
-   "title": "write in the chart: which inputs, in column subtraction (a digit of the top number)",
-   "role": "where"
-  },
-  "aux:pv.split:column_sub:p1": {
-   "title": "write in the chart: which inputs, in column subtraction (the number taken away)",
-   "role": "where"
-  },
-  "aux:pv.split:compare_big:p0": {
-   "title": "write in the chart: which inputs, in comparing by places (a number compared)",
-   "role": "where"
-  },
-  "aux:pv.split:divide:p0": {
-   "title": "write in the chart: which inputs, in dividing place by place (the number divided)",
-   "role": "where"
-  },
-  "aux:pv.split:partial_products:p0": {
-   "title": "write in the chart: which inputs, in partial products (the top factor)",
-   "role": "where"
-  },
-  "aux:pv.split:partial_products:p1": {
-   "title": "write in the chart: which inputs, in partial products (the bottom factor)",
-   "role": "where"
-  },
-  "aux:pv.split:round_digit:p0": {
-   "title": "write in the chart: which inputs, in rounding by the next digit (the number)",
-   "role": "where"
-  },
   "aux:pv.tens_count:column_add_many:p0[]": {
    "title": "how many tens: which inputs, in column addition (a digit of the numbers added)",
    "role": "where"
   },
-  "aux:pv.tens_count:divide:p0": {
-   "title": "how many tens: which inputs, in dividing place by place (the number divided)",
+  "aux:pv.term": {
+   "title": "value of a digit in its place: choosing the inputs",
    "role": "where"
   },
   "aux:pv.term:expanded:p0[]": {
@@ -483,10 +399,6 @@
    "title": "value of a digit in its place: which inputs, in partial products (the product)",
    "role": "where"
   },
-  "aux:pv.term:partial_products:fact_or_one,pv.unit_product": {
-   "title": "value of a digit in its place: which inputs, in partial products (the product; the result of \u201cthe place of a product\u201d)",
-   "role": "where"
-  },
   "aux:pv.term:partial_products:p0[]": {
    "title": "value of a digit in its place: which inputs, in partial products (a digit of the top factor)",
    "role": "where"
@@ -495,16 +407,12 @@
    "title": "value of a digit in its place: which inputs, in partial products (a digit of the bottom factor)",
    "role": "where"
   },
-  "aux:pv.term_at": {
-   "title": "value of a digit in the place found: choosing the inputs",
-   "role": "where"
-  },
-  "aux:pv.term_thousands": {
-   "title": "value of the thousands: choosing the inputs",
-   "role": "where"
-  },
   "aux:pv.times_pow10": {
    "title": "times ten, a hundred or a thousand: choosing the inputs",
+   "role": "where"
+  },
+  "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product": {
+   "title": "times ten, a hundred or a thousand: which inputs, in partial products (the product; the place of the product)",
    "role": "where"
   },
   "aux:pv.unit_product:partial_products:value": {
@@ -603,10 +511,6 @@
    "title": "subtract two digits: choosing the inputs",
    "role": "where"
   },
-  "aux:sub.fact:column_sub:p0[]": {
-   "title": "subtract two digits: which inputs, in column subtraction (a digit of the top number)",
-   "role": "where"
-  },
   "aux:sub.fact:column_sub:p0[],p1[]": {
    "title": "subtract two digits: which inputs, in column subtraction (a digit of the top number; a digit of the number taken away)",
    "role": "where"
@@ -615,16 +519,8 @@
    "title": "subtract two digits: which inputs, in dividing place by place (the product; a digit of the number divided)",
    "role": "where"
   },
-  "aux:sub.fact:missing_part_of:add_many,p0": {
-   "title": "subtract two digits: which inputs, in finding a missing part (the sum; the whole)",
-   "role": "where"
-  },
   "aux:test.divides:factor_pairs:fac.one#0,p0": {
-   "title": "in the times table: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the number)",
-   "role": "where"
-  },
-  "aux:test.divides:factor_pairs:fac.one#0,p0[]": {
-   "title": "in the times table: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); a digit of the number)",
+   "title": "in the times table: which inputs, in finding factor pairs (the number tried; the number)",
    "role": "where"
   },
   "aux:test.equal": {
@@ -641,10 +537,6 @@
   },
   "aux:test.zero:factor_pairs:divide": {
    "title": "nothing left: which inputs, in finding factor pairs (the quotient and what is left)",
-   "role": "where"
-  },
-  "aux:unit.compare:insert_all:p0": {
-   "title": "which unit is longer: which inputs, in ordering by inserting (the numbers ordered)",
    "role": "where"
   },
   "aux:unit.factor": {
@@ -807,6 +699,10 @@
    "title": "same-size parts or scale",
    "role": "choose"
   },
+  "frac.decide_scale_first": {
+   "title": "which fraction to rewrite",
+   "role": "choose"
+  },
   "frac.of_parts": {
    "title": "parts make a fraction",
    "role": "infer"
@@ -869,6 +765,10 @@
   },
   "name.read": {
    "title": "read the number",
+   "role": "execute"
+  },
+  "name.thousand": {
+   "title": "read a number of thousands",
    "role": "execute"
   },
   "ord.place": {
@@ -935,28 +835,8 @@
    "title": "how many tens",
    "role": "execute"
   },
-  "pv.term_at": {
-   "title": "value of a digit in the place found",
-   "role": "execute"
-  },
-  "pv.term_hundred_thousands": {
-   "title": "value of the hundred thousands",
-   "role": "execute"
-  },
-  "pv.term_hundreds": {
-   "title": "value of the hundreds",
-   "role": "execute"
-  },
-  "pv.term_ten_thousands": {
-   "title": "value of the ten thousands",
-   "role": "execute"
-  },
-  "pv.term_tens": {
-   "title": "value of the tens",
-   "role": "execute"
-  },
-  "pv.term_thousands": {
-   "title": "value of the thousands",
+  "pv.term": {
+   "title": "value of a digit in its place",
    "role": "execute"
   },
   "pv.times_pow10": {
@@ -1363,7 +1243,7 @@
   },
   {
    "id": "aux:ans.state",
-   "title": "Ans.state: choosing the inputs",
+   "title": "Write the answer: choosing the inputs",
    "newUnit": "aux:ans.state",
    "composite": false,
    "prereqs": [],
@@ -1545,7 +1425,7 @@
   },
   {
    "id": "aux:copy:column_add_many:pv.tens_count",
-   "title": "Copy: which inputs, in column addition (the result of \u201chow many tens\u201d)",
+   "title": "Bring a value down: which inputs, in column addition (the carry)",
    "newUnit": "aux:copy:column_add_many:pv.tens_count",
    "composite": false,
    "prereqs": [],
@@ -1797,7 +1677,7 @@
   },
   {
    "id": "aux:copy:round_digit:p0[]",
-   "title": "Copy: which inputs, in rounding by the next digit (a digit of the number)",
+   "title": "Bring a value down: which inputs, in rounding by the next digit (a digit of the number)",
    "newUnit": "aux:copy:round_digit:p0[]",
    "composite": false,
    "prereqs": [],
@@ -2006,20 +1886,6 @@
    ]
   },
   {
-   "id": "fac.one",
-   "title": "1 is a factor",
-   "newUnit": "fac.one",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.one"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:fac.one"
-   ]
-  },
-  {
    "id": "frac.as_whole",
    "title": "A fraction as a whole",
    "newUnit": "frac.as_whole",
@@ -2087,20 +1953,6 @@
    "status": "provisional",
    "families": [
     "step:geo.rect_sides_from"
-   ]
-  },
-  {
-   "id": "ins.decide_here",
-   "title": "Place it or go lower",
-   "newUnit": "ins.decide_here",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ins.decide_here"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:ins.decide_here"
    ]
   },
   {
@@ -2202,17 +2054,17 @@
    ]
   },
   {
-   "id": "ord.place",
-   "title": "Place in order",
-   "newUnit": "ord.place",
+   "id": "name.thousand",
+   "title": "Read a number of thousands",
+   "newUnit": "name.thousand",
    "composite": false,
    "prereqs": [],
    "components": [
-    "ord.place"
+    "name.thousand"
    ],
    "status": "provisional",
    "families": [
-    "step:ord.place"
+    "step:name.thousand"
    ]
   },
   {
@@ -2272,31 +2124,17 @@
    ]
   },
   {
-   "id": "pv.term_ten_thousands",
-   "title": "Value of the ten thousands",
-   "newUnit": "pv.term_ten_thousands",
+   "id": "pv.term",
+   "title": "Value of a digit in its place",
+   "newUnit": "pv.term",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pv.term_ten_thousands"
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
-    "step:pv.term_ten_thousands"
-   ]
-  },
-  {
-   "id": "pv.term_tens",
-   "title": "Value of the tens",
-   "newUnit": "pv.term_tens",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_tens"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_tens"
+    "step:pv.term"
    ]
   },
   {
@@ -2311,34 +2149,6 @@
    "status": "provisional",
    "families": [
     "step:pv.times_pow10"
-   ]
-  },
-  {
-   "id": "pv.term_at",
-   "title": "Value of a digit in the place found",
-   "newUnit": "pv.term_at",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_at"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_at"
-   ]
-  },
-  {
-   "id": "pv.term_thousands",
-   "title": "Value of the thousands",
-   "newUnit": "pv.term_thousands",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_thousands"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_thousands"
    ]
   },
   {
@@ -2538,20 +2348,6 @@
    ]
   },
   {
-   "id": "aux:sub.fact:column_sub:p0[]",
-   "title": "Subtract two digits: which inputs, in column subtraction (a digit of the top number)",
-   "newUnit": "aux:sub.fact:column_sub:p0[]",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "aux:sub.fact:column_sub:p0[]"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:sub.fact:column_sub:p0[]"
-   ]
-  },
-  {
    "id": "test.divides",
    "title": "In the times table",
    "newUnit": "test.divides",
@@ -2608,20 +2404,6 @@
    ]
   },
   {
-   "id": "unit.compare",
-   "title": "Which unit is longer",
-   "newUnit": "unit.compare",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "unit.compare"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:unit.compare"
-   ]
-  },
-  {
    "id": "unit.factor",
    "title": "Small units in one big unit",
    "newUnit": "unit.factor",
@@ -2633,6 +2415,20 @@
    "status": "provisional",
    "families": [
     "step:unit.factor"
+   ]
+  },
+  {
+   "id": "frac.decide_scale_first",
+   "title": "Which fraction to rewrite",
+   "newUnit": "frac.decide_scale_first",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "frac.decide_scale_first"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.decide_scale_first"
    ]
   },
   {
@@ -2678,6 +2474,34 @@
    ]
   },
   {
+   "id": "ins.decide_here",
+   "title": "Place it or go lower",
+   "newUnit": "ins.decide_here",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "ins.decide_here"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:ins.decide_here"
+   ]
+  },
+  {
+   "id": "ord.place",
+   "title": "Place in order",
+   "newUnit": "ord.place",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "ord.place"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:ord.place"
+   ]
+  },
+  {
    "id": "pv.div10",
    "title": "Divide by ten",
    "newUnit": "pv.div10",
@@ -2720,20 +2544,6 @@
    ]
   },
   {
-   "id": "pv.term_hundreds",
-   "title": "Value of the hundreds",
-   "newUnit": "pv.term_hundreds",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_hundreds"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_hundreds"
-   ]
-  },
-  {
    "id": "name.periods",
    "title": "Split a number name",
    "newUnit": "name.periods",
@@ -2745,6 +2555,20 @@
    "status": "provisional",
    "families": [
     "step:name.periods"
+   ]
+  },
+  {
+   "id": "fac.one",
+   "title": "1 is a factor",
+   "newUnit": "fac.one",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "fac.one"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:fac.one"
    ]
   },
   {
@@ -2804,6 +2628,20 @@
    ]
   },
   {
+   "id": "unit.compare",
+   "title": "Which unit is longer",
+   "newUnit": "unit.compare",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "unit.compare"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:unit.compare"
+   ]
+  },
+  {
    "id": "pv.half_unit",
    "title": "Half of a place",
    "newUnit": "pv.half_unit",
@@ -2815,20 +2653,6 @@
    "status": "provisional",
    "families": [
     "step:pv.half_unit"
-   ]
-  },
-  {
-   "id": "pv.term_hundred_thousands",
-   "title": "Value of the hundred thousands",
-   "newUnit": "pv.term_hundred_thousands",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_hundred_thousands"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_hundred_thousands"
    ]
   },
   {
@@ -2908,23 +2732,6 @@
    ]
   },
   {
-   "id": "aux:add.fact:add_many:p0",
-   "title": "Add two digits: which inputs, in adding several numbers (the numbers added)",
-   "newUnit": "aux:add.fact:add_many:p0",
-   "composite": false,
-   "prereqs": [
-    "add.fact"
-   ],
-   "components": [
-    "add.fact",
-    "aux:add.fact:add_many:p0"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:add.fact:add_many:p0"
-   ]
-  },
-  {
    "id": "aux:add.fact:column_add_many:p0[]",
    "title": "Add two digits: which inputs, in column addition (a digit of the numbers added)",
    "newUnit": "aux:add.fact:column_add_many:p0[]",
@@ -2943,7 +2750,7 @@
   },
   {
    "id": "aux:add.fact:column_add_many:p0[],pv.tens_count",
-   "title": "Add two digits: which inputs, in column addition (a digit of the numbers added; the result of \u201chow many tens\u201d)",
+   "title": "Add two digits: which inputs, in column addition (a digit of the numbers added; the carry)",
    "newUnit": "aux:add.fact:column_add_many:p0[],pv.tens_count",
    "composite": false,
    "prereqs": [
@@ -3044,25 +2851,42 @@
    ]
   },
   {
-   "id": "aux:pv.compose:add_many:column_add_many",
-   "title": "Read the answer off the chart: which inputs, in adding several numbers (the column sum)",
-   "newUnit": "aux:pv.compose:add_many:column_add_many",
+   "id": "aux:pv.compose:column_add_many:row",
+   "title": "Read the answer off the chart: which inputs, in column addition (the row it wrote)",
+   "newUnit": "aux:pv.compose:column_add_many:row",
    "composite": false,
    "prereqs": [
     "pv.compose"
    ],
    "components": [
-    "aux:pv.compose:add_many:column_add_many",
+    "aux:pv.compose:column_add_many:row",
     "pv.compose"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:pv.compose:add_many:column_add_many"
+    "step:aux:pv.compose:column_add_many:row"
+   ]
+  },
+  {
+   "id": "aux:pv.compose:column_sub:row",
+   "title": "Read the answer off the chart: which inputs, in column subtraction (the row it wrote)",
+   "newUnit": "aux:pv.compose:column_sub:row",
+   "composite": false,
+   "prereqs": [
+    "pv.compose"
+   ],
+   "components": [
+    "aux:pv.compose:column_sub:row",
+    "pv.compose"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.compose:column_sub:row"
    ]
   },
   {
    "id": "aux:pv.compose:divide:div.qdigit",
-   "title": "Read the answer off the chart: which inputs, in dividing place by place (the result of \u201cdigit of the quotient\u201d)",
+   "title": "Read the answer off the chart: which inputs, in dividing place by place (the quotient's digits)",
    "newUnit": "aux:pv.compose:divide:div.qdigit",
    "composite": false,
    "prereqs": [
@@ -3078,37 +2902,20 @@
    ]
   },
   {
-   "id": "aux:pv.compose:divide:p0[]",
-   "title": "Read the answer off the chart: which inputs, in dividing place by place (a digit of the number divided)",
-   "newUnit": "aux:pv.compose:divide:p0[]",
+   "id": "aux:pv.compose:divide:left,p0[]",
+   "title": "Read the answer off the chart: which inputs, in dividing place by place (what is left over; a digit of the number divided)",
+   "newUnit": "aux:pv.compose:divide:left,p0[]",
    "composite": false,
    "prereqs": [
     "pv.compose"
    ],
    "components": [
-    "aux:pv.compose:divide:p0[]",
+    "aux:pv.compose:divide:left,p0[]",
     "pv.compose"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:pv.compose:divide:p0[]"
-   ]
-  },
-  {
-   "id": "aux:pv.compose:divide:p0[],sub_any",
-   "title": "Read the answer off the chart: which inputs, in dividing place by place (a digit of the number divided; the difference)",
-   "newUnit": "aux:pv.compose:divide:p0[],sub_any",
-   "composite": false,
-   "prereqs": [
-    "pv.compose"
-   ],
-   "components": [
-    "aux:pv.compose:divide:p0[],sub_any",
-    "pv.compose"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.compose:divide:p0[],sub_any"
+    "step:aux:pv.compose:divide:left,p0[]"
    ]
   },
   {
@@ -3146,23 +2953,6 @@
    ]
   },
   {
-   "id": "aux:pv.compose:sub_many:column_sub",
-   "title": "Read the answer off the chart: which inputs, in taking several parts away (the difference)",
-   "newUnit": "aux:pv.compose:sub_many:column_sub",
-   "composite": false,
-   "prereqs": [
-    "pv.compose"
-   ],
-   "components": [
-    "aux:pv.compose:sub_many:column_sub",
-    "pv.compose"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.compose:sub_many:column_sub"
-   ]
-  },
-  {
    "id": "aux:pv.split",
    "title": "Write in the chart: choosing the inputs",
    "newUnit": "aux:pv.split",
@@ -3177,159 +2967,6 @@
    "status": "provisional",
    "families": [
     "step:aux:pv.split"
-   ]
-  },
-  {
-   "id": "aux:pv.split:column_add_many:p0",
-   "title": "Write in the chart: which inputs, in column addition (the numbers added)",
-   "newUnit": "aux:pv.split:column_add_many:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:column_add_many:p0",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:column_add_many:p0"
-   ]
-  },
-  {
-   "id": "aux:pv.split:column_sub:p0",
-   "title": "Write in the chart: which inputs, in column subtraction (the top number)",
-   "newUnit": "aux:pv.split:column_sub:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:column_sub:p0",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:column_sub:p0"
-   ]
-  },
-  {
-   "id": "aux:pv.split:column_sub:p0[]",
-   "title": "Write in the chart: which inputs, in column subtraction (a digit of the top number)",
-   "newUnit": "aux:pv.split:column_sub:p0[]",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:column_sub:p0[]",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:column_sub:p0[]"
-   ]
-  },
-  {
-   "id": "aux:pv.split:column_sub:p1",
-   "title": "Write in the chart: which inputs, in column subtraction (the number taken away)",
-   "newUnit": "aux:pv.split:column_sub:p1",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:column_sub:p1",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:column_sub:p1"
-   ]
-  },
-  {
-   "id": "aux:pv.split:compare_big:p0",
-   "title": "Write in the chart: which inputs, in comparing by places (a number compared)",
-   "newUnit": "aux:pv.split:compare_big:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:compare_big:p0",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:compare_big:p0"
-   ]
-  },
-  {
-   "id": "aux:pv.split:divide:p0",
-   "title": "Write in the chart: which inputs, in dividing place by place (the number divided)",
-   "newUnit": "aux:pv.split:divide:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:divide:p0",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:divide:p0"
-   ]
-  },
-  {
-   "id": "aux:pv.split:partial_products:p0",
-   "title": "Write in the chart: which inputs, in partial products (the top factor)",
-   "newUnit": "aux:pv.split:partial_products:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:partial_products:p0",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:partial_products:p0"
-   ]
-  },
-  {
-   "id": "aux:pv.split:partial_products:p1",
-   "title": "Write in the chart: which inputs, in partial products (the bottom factor)",
-   "newUnit": "aux:pv.split:partial_products:p1",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:partial_products:p1",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:partial_products:p1"
-   ]
-  },
-  {
-   "id": "aux:pv.split:round_digit:p0",
-   "title": "Write in the chart: which inputs, in rounding by the next digit (the number)",
-   "newUnit": "aux:pv.split:round_digit:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.split"
-   ],
-   "components": [
-    "aux:pv.split:round_digit:p0",
-    "pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.split:round_digit:p0"
    ]
   },
   {
@@ -3418,20 +3055,37 @@
    ]
   },
   {
-   "id": "aux:sub.fact:missing_part_of:add_many,p0",
-   "title": "Subtract two digits: which inputs, in finding a missing part (the sum; the whole)",
-   "newUnit": "aux:sub.fact:missing_part_of:add_many,p0",
+   "id": "aux:pv.bring_down:column_add_many:p0[]",
+   "title": "Bring a digit down: which inputs, in column addition (a digit of the numbers added)",
+   "newUnit": "aux:pv.bring_down:column_add_many:p0[]",
    "composite": false,
    "prereqs": [
-    "sub.fact"
+    "pv.bring_down"
    ],
    "components": [
-    "aux:sub.fact:missing_part_of:add_many,p0",
-    "sub.fact"
+    "aux:pv.bring_down:column_add_many:p0[]",
+    "pv.bring_down"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:sub.fact:missing_part_of:add_many,p0"
+    "step:aux:pv.bring_down:column_add_many:p0[]"
+   ]
+  },
+  {
+   "id": "aux:pv.bring_down:column_sub:p0[]",
+   "title": "Bring a digit down: which inputs, in column subtraction (a digit of the top number)",
+   "newUnit": "aux:pv.bring_down:column_sub:p0[]",
+   "composite": false,
+   "prereqs": [
+    "pv.bring_down"
+   ],
+   "components": [
+    "aux:pv.bring_down:column_sub:p0[]",
+    "pv.bring_down"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.bring_down:column_sub:p0[]"
    ]
   },
   {
@@ -3466,23 +3120,6 @@
    "status": "provisional",
    "families": [
     "step:aux:pv.tens_count:column_add_many:p0[]"
-   ]
-  },
-  {
-   "id": "aux:pv.tens_count:divide:p0",
-   "title": "How many tens: which inputs, in dividing place by place (the number divided)",
-   "newUnit": "aux:pv.tens_count:divide:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.tens_count"
-   ],
-   "components": [
-    "aux:pv.tens_count:divide:p0",
-    "pv.tens_count"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.tens_count:divide:p0"
    ]
   },
   {
@@ -3571,23 +3208,6 @@
    ]
   },
   {
-   "id": "aux:mul.fact:common_scale:p0,p3",
-   "title": "Multiply two digits: which inputs, in making the denominators the same (the first numerator; the second denominator)",
-   "newUnit": "aux:mul.fact:common_scale:p0,p3",
-   "composite": false,
-   "prereqs": [
-    "mul.fact"
-   ],
-   "components": [
-    "aux:mul.fact:common_scale:p0,p3",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:mul.fact:common_scale:p0,p3"
-   ]
-  },
-  {
    "id": "aux:mul.fact:common_scale:p0,quotient",
    "title": "Multiply two digits: which inputs, in making the denominators the same (the first numerator; the quotient)",
    "newUnit": "aux:mul.fact:common_scale:p0,quotient",
@@ -3605,59 +3225,8 @@
    ]
   },
   {
-   "id": "aux:mul.fact:common_scale:p1,p2",
-   "title": "Multiply two digits: which inputs, in making the denominators the same (the first denominator; the second numerator)",
-   "newUnit": "aux:mul.fact:common_scale:p1,p2",
-   "composite": false,
-   "prereqs": [
-    "mul.fact"
-   ],
-   "components": [
-    "aux:mul.fact:common_scale:p1,p2",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:mul.fact:common_scale:p1,p2"
-   ]
-  },
-  {
-   "id": "aux:mul.fact:common_scale:p1,p3",
-   "title": "Multiply two digits: which inputs, in making the denominators the same (the first denominator; the second denominator)",
-   "newUnit": "aux:mul.fact:common_scale:p1,p3",
-   "composite": false,
-   "prereqs": [
-    "mul.fact"
-   ],
-   "components": [
-    "aux:mul.fact:common_scale:p1,p3",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:mul.fact:common_scale:p1,p3"
-   ]
-  },
-  {
-   "id": "aux:mul.fact:common_scale:p2,quotient",
-   "title": "Multiply two digits: which inputs, in making the denominators the same (the second numerator; the quotient)",
-   "newUnit": "aux:mul.fact:common_scale:p2,quotient",
-   "composite": false,
-   "prereqs": [
-    "mul.fact"
-   ],
-   "components": [
-    "aux:mul.fact:common_scale:p2,quotient",
-    "mul.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:mul.fact:common_scale:p2,quotient"
-   ]
-  },
-  {
    "id": "aux:mul.fact:divide:div.qdigit,p1",
-   "title": "Multiply two digits: which inputs, in dividing place by place (the result of \u201cdigit of the quotient\u201d; the divisor)",
+   "title": "Multiply two digits: which inputs, in dividing place by place (the quotient's digits; the divisor)",
    "newUnit": "aux:mul.fact:divide:div.qdigit,p1",
    "composite": false,
    "prereqs": [
@@ -3691,7 +3260,7 @@
   },
   {
    "id": "aux:mul.fact:to_improper:p0,whole_as#0",
-   "title": "Multiply two digits: which inputs, in writing a mixed number as a fraction (the wholes; one whole as parts (part 1))",
+   "title": "Multiply two digits: which inputs, in writing a mixed number as a fraction (the wholes; one whole as parts)",
    "newUnit": "aux:mul.fact:to_improper:p0,whole_as#0",
    "composite": false,
    "prereqs": [
@@ -3980,7 +3549,7 @@
   },
   {
    "id": "aux:cmp.decide_more_places:compare_big:cmp.digits",
-   "title": "More places or line up: which inputs, in comparing by places (the result of \u201ccompare two digits\u201d)",
+   "title": "More places or line up: which inputs, in comparing by places (the comparison of the digits)",
    "newUnit": "aux:cmp.decide_more_places:compare_big:cmp.digits",
    "composite": false,
    "prereqs": [
@@ -3997,7 +3566,7 @@
   },
   {
    "id": "aux:cmp.decide_next_place:compare_big:cmp.digits",
-   "title": "Next place or settled: which inputs, in comparing by places (the result of \u201ccompare two digits\u201d)",
+   "title": "Next place or settled: which inputs, in comparing by places (the comparison of the digits)",
    "newUnit": "aux:cmp.decide_next_place:compare_big:cmp.digits",
    "composite": false,
    "prereqs": [
@@ -4031,7 +3600,7 @@
   },
   {
    "id": "aux:cmp.digits:compare_big:count_places",
-   "title": "Compare two digits: which inputs, in comparing by places (the count of places)",
+   "title": "Compare two digits: which inputs, in comparing by places (the counts of places)",
    "newUnit": "aux:cmp.digits:compare_big:count_places",
    "composite": false,
    "prereqs": [
@@ -4061,23 +3630,6 @@
    "status": "provisional",
    "families": [
     "step:aux:cmp.digits:compare_big:p0[]"
-   ]
-  },
-  {
-   "id": "aux:cmp.digits:compare_mixed:p0,p1",
-   "title": "Compare two digits: which inputs, in comparing mixed numbers (the first mixed number; the second mixed number)",
-   "newUnit": "aux:cmp.digits:compare_mixed:p0,p1",
-   "composite": false,
-   "prereqs": [
-    "cmp.digits"
-   ],
-   "components": [
-    "aux:cmp.digits:compare_mixed:p0,p1",
-    "cmp.digits"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:cmp.digits:compare_mixed:p0,p1"
    ]
   },
   {
@@ -4116,7 +3668,7 @@
   },
   {
    "id": "aux:cnt.next:factor_pairs:fac.one#0",
-   "title": "The next number: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1))",
+   "title": "The next number: which inputs, in finding factor pairs (the number tried)",
    "newUnit": "aux:cnt.next:factor_pairs:fac.one#0",
    "composite": false,
    "prereqs": [
@@ -4302,25 +3854,8 @@
    ]
   },
   {
-   "id": "aux:div.fact:common_scale:p1,p3",
-   "title": "Divide: which inputs, in making the denominators the same (the first denominator; the second denominator)",
-   "newUnit": "aux:div.fact:common_scale:p1,p3",
-   "composite": false,
-   "prereqs": [
-    "div.fact"
-   ],
-   "components": [
-    "aux:div.fact:common_scale:p1,p3",
-    "div.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:div.fact:common_scale:p1,p3"
-   ]
-  },
-  {
    "id": "aux:div.fact:factor_pairs:fac.one#0,p0",
-   "title": "Divide: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the number)",
+   "title": "Divide: which inputs, in finding factor pairs (the number tried; the number)",
    "newUnit": "aux:div.fact:factor_pairs:fac.one#0,p0",
    "composite": false,
    "prereqs": [
@@ -4422,7 +3957,7 @@
   },
   {
    "id": "aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1",
-   "title": "Try or stop: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the result of \u201c1 is a factor\u201d (part 2))",
+   "title": "Try or stop: which inputs, in finding factor pairs (the number tried; its partner)",
    "newUnit": "aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1",
    "composite": false,
    "prereqs": [
@@ -4452,23 +3987,6 @@
    "status": "provisional",
    "families": [
     "step:aux:fac.is_prime"
-   ]
-  },
-  {
-   "id": "aux:fac.one:factor_pairs:p0",
-   "title": "1 is a factor: which inputs, in finding factor pairs (the number)",
-   "newUnit": "aux:fac.one:factor_pairs:p0",
-   "composite": false,
-   "prereqs": [
-    "fac.one"
-   ],
-   "components": [
-    "aux:fac.one:factor_pairs:p0",
-    "fac.one"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:fac.one:factor_pairs:p0"
    ]
   },
   {
@@ -4506,54 +4024,37 @@
    ]
   },
   {
-   "id": "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
-   "title": "Same-size parts: which inputs, in comparing fractions (the result of \u201ccompare two digits\u201d; the scaled fractions)",
-   "newUnit": "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
-   "composite": false,
-   "prereqs": [
-    "frac.cmp_like"
-   ],
-   "components": [
-    "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale",
-    "frac.cmp_like"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:frac.cmp_like:frac_compare:cmp.digits,common_scale"
-   ]
-  },
-  {
-   "id": "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
+   "id": "aux:frac.cmp_like:frac_compare:common_scale,compare",
    "title": "Same-size parts: which inputs, in comparing fractions (the scaled fractions; the comparison)",
-   "newUnit": "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
+   "newUnit": "aux:frac.cmp_like:frac_compare:common_scale,compare",
    "composite": false,
    "prereqs": [
     "frac.cmp_like"
    ],
    "components": [
-    "aux:frac.cmp_like:frac_compare:common_scale,compare_big",
+    "aux:frac.cmp_like:frac_compare:common_scale,compare",
     "frac.cmp_like"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:frac.cmp_like:frac_compare:common_scale,compare_big"
+    "step:aux:frac.cmp_like:frac_compare:common_scale,compare"
    ]
   },
   {
-   "id": "aux:frac.cmp_like:insert_all:dec.read#1,p1",
-   "title": "Same-size parts: which inputs, in ordering by inserting (the result of \u201cread a decimal\u201d (part 2); the comparison)",
-   "newUnit": "aux:frac.cmp_like:insert_all:dec.read#1,p1",
+   "id": "aux:frac.cmp_like:insert_all:compare,dec.read#1",
+   "title": "Same-size parts: which inputs, in ordering by inserting (the comparison; the decimal's parts)",
+   "newUnit": "aux:frac.cmp_like:insert_all:compare,dec.read#1",
    "composite": false,
    "prereqs": [
     "frac.cmp_like"
    ],
    "components": [
-    "aux:frac.cmp_like:insert_all:dec.read#1,p1",
+    "aux:frac.cmp_like:insert_all:compare,dec.read#1",
     "frac.cmp_like"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:frac.cmp_like:insert_all:dec.read#1,p1"
+    "step:aux:frac.cmp_like:insert_all:compare,dec.read#1"
    ]
   },
   {
@@ -4571,23 +4072,6 @@
    "status": "provisional",
    "families": [
     "step:aux:frac.decide_same"
-   ]
-  },
-  {
-   "id": "aux:frac.decide_same:common_scale:p1,p3",
-   "title": "Same-size parts or scale: which inputs, in making the denominators the same (the first denominator; the second denominator)",
-   "newUnit": "aux:frac.decide_same:common_scale:p1,p3",
-   "composite": false,
-   "prereqs": [
-    "frac.decide_same"
-   ],
-   "components": [
-    "aux:frac.decide_same:common_scale:p1,p3",
-    "frac.decide_same"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:frac.decide_same:common_scale:p1,p3"
    ]
   },
   {
@@ -4622,23 +4106,6 @@
    "status": "provisional",
    "families": [
     "step:aux:geo.rect_sides_from"
-   ]
-  },
-  {
-   "id": "aux:ins.decide_here:insert_all:p1",
-   "title": "Place it or go lower: which inputs, in ordering by inserting (the comparison)",
-   "newUnit": "aux:ins.decide_here:insert_all:p1",
-   "composite": false,
-   "prereqs": [
-    "ins.decide_here"
-   ],
-   "components": [
-    "aux:ins.decide_here:insert_all:p1",
-    "ins.decide_here"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:ins.decide_here:insert_all:p1"
    ]
   },
   {
@@ -4690,23 +4157,6 @@
    "status": "provisional",
    "families": [
     "step:aux:mix.decide_keep"
-   ]
-  },
-  {
-   "id": "aux:mix.decide_keep:make_wholes:p0,p1",
-   "title": "Make a whole or keep: which inputs, in making wholes from parts (the parts; the parts in a whole)",
-   "newUnit": "aux:mix.decide_keep:make_wholes:p0,p1",
-   "composite": false,
-   "prereqs": [
-    "mix.decide_keep"
-   ],
-   "components": [
-    "aux:mix.decide_keep:make_wholes:p0,p1",
-    "mix.decide_keep"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:mix.decide_keep:make_wholes:p0,p1"
    ]
   },
   {
@@ -4778,20 +4228,20 @@
    ]
   },
   {
-   "id": "aux:ord.place:insert_all:p0,p1",
-   "title": "Place in order: which inputs, in ordering by inserting (the numbers ordered; the comparison)",
-   "newUnit": "aux:ord.place:insert_all:p0,p1",
+   "id": "aux:name.thousand",
+   "title": "Read a number of thousands: choosing the inputs",
+   "newUnit": "aux:name.thousand",
    "composite": false,
    "prereqs": [
-    "ord.place"
+    "name.thousand"
    ],
    "components": [
-    "aux:ord.place:insert_all:p0,p1",
-    "ord.place"
+    "aux:name.thousand",
+    "name.thousand"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:ord.place:insert_all:p0,p1"
+    "step:aux:name.thousand"
    ]
   },
   {
@@ -4809,23 +4259,6 @@
    "status": "provisional",
    "families": [
     "step:aux:pv.count_places"
-   ]
-  },
-  {
-   "id": "aux:pv.count_places:compare_big:p0",
-   "title": "Count the places: which inputs, in comparing by places (a number compared)",
-   "newUnit": "aux:pv.count_places:compare_big:p0",
-   "composite": false,
-   "prereqs": [
-    "pv.count_places"
-   ],
-   "components": [
-    "aux:pv.count_places:compare_big:p0",
-    "pv.count_places"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.count_places:compare_big:p0"
    ]
   },
   {
@@ -4881,7 +4314,7 @@
   },
   {
    "id": "aux:pv.place_ratio:factor_pairs:fac.one#0,p0",
-   "title": "Ten times the place: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the number)",
+   "title": "Ten times the place: which inputs, in finding factor pairs (the number tried; the number)",
    "newUnit": "aux:pv.place_ratio:factor_pairs:fac.one#0,p0",
    "composite": false,
    "prereqs": [
@@ -4897,16 +4330,33 @@
    ]
   },
   {
+   "id": "aux:pv.term",
+   "title": "Value of a digit in its place: choosing the inputs",
+   "newUnit": "aux:pv.term",
+   "composite": false,
+   "prereqs": [
+    "pv.term"
+   ],
+   "components": [
+    "aux:pv.term",
+    "pv.term"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:pv.term"
+   ]
+  },
+  {
    "id": "aux:pv.term:expanded:p0[]",
    "title": "Value of a digit in its place: which inputs, in writing a number in expanded form (a digit of the number)",
    "newUnit": "aux:pv.term:expanded:p0[]",
    "composite": false,
    "prereqs": [
-    "pv.term_ten_thousands"
+    "pv.term"
    ],
    "components": [
     "aux:pv.term:expanded:p0[]",
-    "pv.term_ten_thousands"
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
@@ -4919,11 +4369,11 @@
    "newUnit": "aux:pv.term:partial_products:fact_or_one",
    "composite": false,
    "prereqs": [
-    "pv.term_tens"
+    "pv.term"
    ],
    "components": [
     "aux:pv.term:partial_products:fact_or_one",
-    "pv.term_tens"
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
@@ -4936,11 +4386,11 @@
    "newUnit": "aux:pv.term:partial_products:p0[]",
    "composite": false,
    "prereqs": [
-    "pv.term_tens"
+    "pv.term"
    ],
    "components": [
     "aux:pv.term:partial_products:p0[]",
-    "pv.term_tens"
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
@@ -4953,32 +4403,15 @@
    "newUnit": "aux:pv.term:partial_products:p1[]",
    "composite": false,
    "prereqs": [
-    "pv.term_tens"
+    "pv.term"
    ],
    "components": [
     "aux:pv.term:partial_products:p1[]",
-    "pv.term_tens"
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
     "step:aux:pv.term:partial_products:p1[]"
-   ]
-  },
-  {
-   "id": "aux:pv.term:partial_products:fact_or_one,pv.unit_product",
-   "title": "Value of a digit in its place: which inputs, in partial products (the product; the result of \u201cthe place of a product\u201d)",
-   "newUnit": "aux:pv.term:partial_products:fact_or_one,pv.unit_product",
-   "composite": false,
-   "prereqs": [
-    "pv.times_pow10"
-   ],
-   "components": [
-    "aux:pv.term:partial_products:fact_or_one,pv.unit_product",
-    "pv.times_pow10"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.term:partial_products:fact_or_one,pv.unit_product"
    ]
   },
   {
@@ -4999,37 +4432,20 @@
    ]
   },
   {
-   "id": "aux:pv.term_at",
-   "title": "Value of a digit in the place found: choosing the inputs",
-   "newUnit": "aux:pv.term_at",
+   "id": "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
+   "title": "Times ten, a hundred or a thousand: which inputs, in partial products (the product; the place of the product)",
+   "newUnit": "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
    "composite": false,
    "prereqs": [
-    "pv.term_at"
+    "pv.times_pow10"
    ],
    "components": [
-    "aux:pv.term_at",
-    "pv.term_at"
+    "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product",
+    "pv.times_pow10"
    ],
    "status": "provisional",
    "families": [
-    "step:aux:pv.term_at"
-   ]
-  },
-  {
-   "id": "aux:pv.term_thousands",
-   "title": "Value of the thousands: choosing the inputs",
-   "newUnit": "aux:pv.term_thousands",
-   "composite": false,
-   "prereqs": [
-    "pv.term_thousands"
-   ],
-   "components": [
-    "aux:pv.term_thousands",
-    "pv.term_thousands"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:pv.term_thousands"
+    "step:aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product"
    ]
   },
   {
@@ -5272,7 +4688,7 @@
   },
   {
    "id": "aux:test.divides:factor_pairs:fac.one#0,p0",
-   "title": "In the times table: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); the number)",
+   "title": "In the times table: which inputs, in finding factor pairs (the number tried; the number)",
    "newUnit": "aux:test.divides:factor_pairs:fac.one#0,p0",
    "composite": false,
    "prereqs": [
@@ -5285,23 +4701,6 @@
    "status": "provisional",
    "families": [
     "step:aux:test.divides:factor_pairs:fac.one#0,p0"
-   ]
-  },
-  {
-   "id": "aux:test.divides:factor_pairs:fac.one#0,p0[]",
-   "title": "In the times table: which inputs, in finding factor pairs (the result of \u201c1 is a factor\u201d (part 1); a digit of the number)",
-   "newUnit": "aux:test.divides:factor_pairs:fac.one#0,p0[]",
-   "composite": false,
-   "prereqs": [
-    "test.divides"
-   ],
-   "components": [
-    "aux:test.divides:factor_pairs:fac.one#0,p0[]",
-    "test.divides"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:test.divides:factor_pairs:fac.one#0,p0[]"
    ]
   },
   {
@@ -5373,23 +4772,6 @@
    ]
   },
   {
-   "id": "aux:unit.compare:insert_all:p0",
-   "title": "Which unit is longer: which inputs, in ordering by inserting (the numbers ordered)",
-   "newUnit": "aux:unit.compare:insert_all:p0",
-   "composite": false,
-   "prereqs": [
-    "unit.compare"
-   ],
-   "components": [
-    "aux:unit.compare:insert_all:p0",
-    "unit.compare"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:unit.compare:insert_all:p0"
-   ]
-  },
-  {
    "id": "aux:unit.factor",
    "title": "Small units in one big unit: choosing the inputs",
    "newUnit": "aux:unit.factor",
@@ -5409,7 +4791,7 @@
  ],
  "notes": [
   "1 families are readings only, with no step to teach: problems of the domain, not skills",
-  "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:add.fact:mixed_add:p0,p2, aux:add.fact:mixed_add:p1,p3, aux:add.fact:mixed_sub:frac.whole_as#0,p1, aux:add.fact:round_half:as_number,pv.half_unit, aux:add.fact:to_improper:p1,whole_as#0, aux:cmp.digits:against_half:mul.double,p1, aux:cnt.choose, aux:cnt.decide_keep, aux:cnt.next:mixed_add:add_any, aux:cnt.prev:mixed_sub:p0, aux:copy:round_half:p0[], aux:div.fact:frac_compare:p0,p2, aux:fac.decide_go_on, aux:frac.decide_num_same:frac_compare:p0,p2, aux:frac.via_benchmark:frac_compare:against_half, aux:frac.via_benchmark:frac_compare:against_one, aux:frac.via_gap:frac_compare:frac.via_numerators, aux:frac.via_numerators:frac_compare:missing_part_fact,p1,p3, aux:frac.via_numerators:frac_compare:multiply, aux:frac.via_numerators:frac_compare:multiply,p0,p1, aux:frac.via_numerators:frac_compare:multiply,p2,p3, aux:frac.via_numerators:frac_compare:p0,p1,p2,p3, aux:geo.is_square, aux:geo.side_count, aux:mix.decide_keep:mixed_add:add_any,p4, aux:mix.decide_no_trade:mixed_sub:p1,p3, aux:mul.double:against_half:p0, aux:mul.fact:frac_compare:p0,p2, aux:mul.fact:frac_compare:p0,p3, aux:mul.fact:frac_compare:p0,quotient, aux:mul.fact:frac_compare:p1,p2, aux:mul.fact:frac_compare:p1,quotient, aux:mul.fact:frac_compare:p2,quotient, aux:mul.fact:frac_compare:p3,quotient, aux:ord.by_digit:line_up:p0[], aux:ord.by_places:line_up:count_places, aux:ord.decide_next_place:line_up:ord.by_digit, aux:ord.decide_next_place:line_up:ord.by_places, aux:ord.next:line_up:ord.by_digit,ord.by_places,p0, aux:pv.compose:missing_part_of:column_sub, aux:pv.compose:round_half:column_add_many, aux:pv.compose:round_half:row, aux:pv.count_places:line_up:p0, aux:pv.hundredths_as_tenths, aux:pv.split:factor_pairs:p0, aux:pv.split:round_half:p0, aux:pv.tenths_as_hundredths, aux:pv.zero_out:round_half:p0[], aux:rel.same_count, aux:rnd.decide_down_half:round_half:compare, aux:sub.fact:frac_compare:p0,p1, aux:sub.fact:frac_compare:p2,p3, aux:sub.fact:mixed_add:add_any,p4, aux:sub.fact:mixed_sub:add_any,p3, aux:sub.fact:mixed_sub:p0,p2, aux:sub.fact:mixed_sub:p1,p3, aux:sub.fact:sub_many:p0,p1, aux:test.ends_0_or_5, aux:test.ends_0_or_5:factor_pairs:p0[], aux:test.even:factor_pairs:p0[], cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5, test.even",
-  "116 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
+  "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:add.fact:mixed_sub:frac.whole_as#0,p1, aux:add.fact:round_half:as_number,pv.half_unit, aux:add.fact:to_improper:p1,whole_as#0, aux:cmp.digits:against_half:mul.double,p1, aux:cnt.choose, aux:cnt.decide_keep, aux:cnt.next:mixed_add:add_any, aux:copy:round_half:p0[], aux:fac.decide_go_on, aux:frac.via_benchmark:frac_compare:against_half, aux:frac.via_benchmark:frac_compare:against_one, aux:frac.via_gap:frac_compare:frac.via_numerators, aux:frac.via_numerators:frac_compare:missing_part_fact,p1,p3, aux:frac.via_numerators:frac_compare:multiply, aux:frac.via_numerators:frac_compare:multiply,p0,p1, aux:frac.via_numerators:frac_compare:multiply,p2,p3, aux:geo.is_square, aux:geo.side_count, aux:mix.decide_keep:mixed_add:add_any,p4, aux:mul.fact:frac_compare:p0,quotient, aux:mul.fact:frac_compare:p1,quotient, aux:mul.fact:frac_compare:p2,quotient, aux:mul.fact:frac_compare:p3,quotient, aux:ord.by_digit:line_up:p0[], aux:ord.by_places:line_up:count_places, aux:ord.decide_next_place:line_up:ord.by_digit, aux:ord.decide_next_place:line_up:ord.by_places, aux:ord.next:line_up:ord.by_digit,ord.by_places,p0, aux:pv.compose:round_half:row, aux:pv.compose:sub_many:column_sub, aux:pv.hundredths_as_tenths, aux:pv.tenths_as_hundredths, aux:pv.zero_out:round_half:p0[], aux:rel.same_count, aux:rnd.decide_down_half:round_half:compare, aux:sub.fact:missing_part_of:add_many,p0, aux:sub.fact:mixed_add:add_any,p4, aux:sub.fact:mixed_sub:add_any,p3, aux:test.ends_0_or_5, aux:test.ends_0_or_5:factor_pairs:p0[], aux:test.even:factor_pairs:p0[], cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5, test.even",
+  "115 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }

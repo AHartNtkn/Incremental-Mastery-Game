@@ -78,11 +78,7 @@
      "feature": "the first fraction's parts are fewer than the second's",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "mixed_sub:p1,p3",
-      "op": "mix.decide_no_trade"
-     }
+     ]
     },
     {
      "id": "s4",
@@ -95,11 +91,7 @@
      "reason": "take the wholes known from the wholes: 6 − 2",
      "after": [
       "step:s3"
-     ],
-     "aux": {
-      "key": "mixed_sub:p0,p2",
-      "op": "sub.fact"
-     }
+     ]
     },
     {
      "id": "s5",
@@ -109,11 +101,7 @@
       "step:s1#4"
      ],
      "result": 2,
-     "reason": "take the parts known from the parts: 3 − 1",
-     "aux": {
-      "key": "mixed_sub:p1,p3",
-      "op": "sub.fact"
-     }
+     "reason": "take the parts known from the parts: 3 − 1"
     },
     {
      "id": "s6",
@@ -269,11 +257,7 @@
       7,
       2
      ],
-     "reason": "write the parts in all, 27, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the parts in all, 27, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -284,11 +268,7 @@
      "result": [
       9
      ],
-     "reason": "write the parts known, 9, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the parts known, 9, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -385,7 +365,7 @@
      "reason": "nothing else in the tens: bring the 1 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -398,6 +378,7 @@
      "result": 18,
      "reason": "read the difference off the chart: 18",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -415,11 +396,7 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "make_wholes:p0,p1",
-      "op": "mix.decide_keep"
-     }
+     "feature": "the parts make at least one whole"
     },
     {
      "id": "s18",
@@ -462,11 +439,7 @@
       6,
       1
      ],
-     "reason": "write what is used, 16, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write what is used, 16, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",

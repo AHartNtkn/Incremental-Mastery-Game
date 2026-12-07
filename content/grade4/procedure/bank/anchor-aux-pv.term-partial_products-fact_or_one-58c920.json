@@ -1,21 +1,36 @@
 {
  "id": "anchor-aux-pv.term-partial_products-fact_or_one-58c920",
  "family": "step:aux:pv.term:partial_products:fact_or_one",
- "numbers": "sampled (the work of mul_tens_by_ones.dd8c7055 before step s3)",
+ "numbers": "sampled (the work of frac_compare_model.b5ccfcc2 before step s9)",
  "params": {
   "inputs": [
-   "given:s2"
+   "given:s8",
+   "place:1"
   ],
-  "rule": "pv.term_tens"
+  "rule": "pv.term"
  },
  "givens": {
-  "x": 50,
-  "y": 8,
-  "s1": [
-   0,
-   5
+  "models": [
+   [
+    12,
+    7
+   ],
+   [
+    4,
+    3
+   ]
   ],
-  "s2": 40
+  "s1": 12,
+  "s2": 7,
+  "s3": 4,
+  "s4": 3,
+  "s5": "use the product of the numerators",
+  "s6": 21,
+  "s7": [
+   2,
+   1
+  ],
+  "s8": 3
  },
  "traces": [
   {
@@ -24,12 +39,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "given:s2"
+      "given:s8",
+      "place:1"
      ],
-     "result": 400,
-     "reason": "5 tens × 8 = 40 tens, which is 400",
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30",
      "aux": {
       "key": "partial_products:fact_or_one",
       "op": "pv.term"

@@ -37,5 +37,6 @@ problem whose methods all work, and no written anchor poses it.
 C4's two reasons are kept where they apply: Split sees a real method
 choice as a step, and conformance matches the routes by their acts. On
 Book I every plan step listed only stored methods, so all are dropped and
-the `plan` anchor goes; grade 4's method choices have options its problems
-do not admit, and are unchanged.
+the `plan` anchor goes; grade 4's method choices are dropped too: at every
+menu over its bank each option offered works (`tools/build.py`
+`free_choices`), so none is a step and no `meth.*` unit is in its DAG.

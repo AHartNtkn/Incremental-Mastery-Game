@@ -38,9 +38,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:1"
      ],
      "result": 50,
      "reason": "1 ten × 5 = 5 tens, which is 50",
@@ -73,11 +74,7 @@
       0,
       5
      ],
-     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -89,11 +86,7 @@
       5,
       4
      ],
-     "reason": "write the second of the partial products, 45, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -106,7 +99,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -155,7 +148,7 @@
       "step:s9"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

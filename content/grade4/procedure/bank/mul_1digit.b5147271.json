@@ -38,9 +38,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:1"
      ],
      "result": 320,
      "reason": "4 tens × 8 = 32 tens, which is 320",
@@ -74,11 +75,7 @@
       2,
       3
      ],
-     "reason": "write the first of the partial products, 320, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 320, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -90,11 +87,7 @@
       6,
       5
      ],
-     "reason": "write the second of the partial products, 56, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 56, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -107,7 +100,7 @@
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -156,7 +149,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -170,7 +163,7 @@
      "result": 376,
      "reason": "read the sum off the chart: 376",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

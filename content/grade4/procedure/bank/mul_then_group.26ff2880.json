@@ -64,11 +64,7 @@
       1,
       1
      ],
-     "reason": "write the rows, 11, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the rows, 11, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -80,11 +76,7 @@
       2,
       1
      ],
-     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the plants in a row, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -102,9 +94,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2#1"
+      "step:s2#1",
+      "place:1"
      ],
      "result": 10,
      "reason": "1 ten is 10",
@@ -115,9 +108,10 @@
     },
     {
      "id": "s6",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s3#1"
+      "step:s3#1",
+      "place:1"
      ],
      "result": 10,
      "reason": "1 ten is 10",
@@ -151,7 +145,7 @@
      "reason": "1 hundred: 10 × 10 = 100",
      "aux": {
       "key": "partial_products:fact_or_one,pv.unit_product",
-      "op": "pv.term"
+      "op": "pv.times_pow10"
      }
     },
     {
@@ -170,9 +164,10 @@
     },
     {
      "id": "s10",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s9"
+      "step:s9",
+      "place:1"
      ],
      "result": 20,
      "reason": "1 ten × 2 = 2 tens, which is 20",
@@ -197,9 +192,10 @@
     },
     {
      "id": "s12",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s11"
+      "step:s11",
+      "place:1"
      ],
      "result": 10,
      "reason": "1 × 1 ten = 1 ten, which is 10",
@@ -233,11 +229,7 @@
       0,
       1
      ],
-     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -249,11 +241,7 @@
       0,
       2
      ],
-     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",
@@ -265,11 +253,7 @@
       0,
       1
      ],
-     "reason": "write one of the partial products, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -280,11 +264,7 @@
      "result": [
       2
      ],
-     "reason": "write one of the partial products, 2, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 2, in the place-value chart, one digit per place"
     },
     {
      "id": "s18",
@@ -299,7 +279,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -348,7 +328,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -362,7 +342,7 @@
      "result": 132,
      "reason": "read the sum off the chart: 132",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -395,11 +375,7 @@
       3,
       1
      ],
-     "reason": "write the plants, 132, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the plants, 132, in the place-value chart, one digit per place"
     },
     {
      "id": "s25",
@@ -434,7 +410,7 @@
       "step:s25"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -513,7 +489,7 @@
      "result": 42,
      "reason": "4 tens left and 2 ones make 42 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -578,11 +554,7 @@
       6,
       3
      ],
-     "reason": "write the ones used, 36, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s36",

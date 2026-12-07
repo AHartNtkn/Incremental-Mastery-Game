@@ -115,11 +115,7 @@
       "step:s4#2"
      ],
      "result": 10,
-     "reason": "add the next of the sides: 7 + 3",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the sides: 7 + 3"
     },
     {
      "id": "s6",
@@ -129,11 +125,7 @@
       "step:s4#3"
      ],
      "result": 17,
-     "reason": "add the next of the sides: 10 + 7",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the sides: 10 + 7"
     },
     {
      "id": "s7",
@@ -143,11 +135,7 @@
       "step:s4#4"
      ],
      "result": 20,
-     "reason": "add the next of the sides: 17 + 3",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the sides: 17 + 3"
     },
     {
      "id": "s8",
@@ -391,11 +379,7 @@
       0,
       1
      ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -408,7 +392,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -457,6 +441,7 @@
       "step:s9"
      ],
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },

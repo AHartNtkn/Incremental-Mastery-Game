@@ -163,7 +163,7 @@
      "result": 13,
      "reason": "1 ten left and 3 ones make 13 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -228,11 +228,7 @@
       0,
       1
      ],
-     "reason": "write the ones used, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -244,8 +240,8 @@
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {

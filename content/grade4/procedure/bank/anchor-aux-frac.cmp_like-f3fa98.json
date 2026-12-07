@@ -1,26 +1,47 @@
 {
  "id": "anchor-aux-frac.cmp_like-f3fa98",
  "family": "step:aux:frac.cmp_like",
- "numbers": "sampled (the work of dec_less_model.4b0db178 before step s4)",
+ "numbers": "sampled (the work of W-dec_compare-gate before step s16)",
  "params": {
   "inputs": [
-   "given:s3",
+   "given:s14",
    "given:s1#1",
    "given:s1#1"
   ],
   "rule": "frac.cmp_like"
  },
  "givens": {
-  "model": [
-   100,
-   9
-  ],
+  "x": "6.08",
+  "y": "6.8",
   "s1": [
-   9,
+   608,
    100
   ],
-  "s2": 4,
-  "s3": "<"
+  "s2": [
+   68,
+   10
+  ],
+  "s3": "scale one fraction",
+  "s4": 10,
+  "s5": 680,
+  "s6": [
+   8,
+   0,
+   6
+  ],
+  "s7": 3,
+  "s8": [
+   0,
+   8,
+   6
+  ],
+  "s9": 3,
+  "s10": "=",
+  "s11": "line up the places",
+  "s12": "=",
+  "s13": "compare the next place",
+  "s14": "<",
+  "s15": "settled"
  },
  "traces": [
   {
@@ -31,12 +52,12 @@
      "id": "s1",
      "rule": "frac.cmp_like",
      "inputs": [
-      "given:s3",
+      "given:s14",
       "given:s1#1",
       "given:s1#1"
      ],
      "result": "<",
-     "reason": "same-size parts: 4 < 9, so the fractions compare the same way",
+     "reason": "same-size parts: 608 < 680, so the fractions compare the same way",
      "aux": {
       "op": "frac.cmp_like"
      }

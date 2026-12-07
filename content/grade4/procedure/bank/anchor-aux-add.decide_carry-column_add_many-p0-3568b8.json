@@ -1,69 +1,37 @@
 {
  "id": "anchor-aux-add.decide_carry-column_add_many-p0-3568b8",
  "family": "step:aux:add.decide_carry:column_add_many:p0[]",
- "numbers": "sampled (the work of W-area_perimeter-gate before step s9)",
+ "numbers": "sampled (the work of mixed_add.4459b3d1 before step s10)",
  "params": {
   "inputs": [
-   "given:s8"
+   "given:s9"
   ],
   "rule": "add.decide_carry"
  },
  "givens": {
-  "l": 7,
-  "w": 3,
-  "story": [
-   {
-    "text": "A rectangle is 7 units long and 3 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
-    "asks": [
-     {
-      "situation": "area",
-      "q": [
-       7,
-       3
-      ]
-     },
-     {
-      "situation": "perimeter",
-      "q": [
-       7,
-       3,
-       7,
-       3
-      ]
-     }
-    ]
-   }
+  "w1": 3,
+  "n1": 4,
+  "w2": 2,
+  "n2": 3,
+  "d": 6,
+  "s1": "already the same",
+  "s2": [
+   6,
+   6
   ],
-  "s1": [
-   "×",
-   7,
-   3
+  "s3": 18,
+  "s4": 22,
+  "s5": 12,
+  "s6": 15,
+  "s7": [
+   2,
+   2
   ],
-  "s2": 21,
-  "s3": [
-   7,
-   3,
-   7,
-   3
-  ],
-  "s4": [
-   "+",
-   7,
-   3,
-   7,
-   3
-  ],
-  "s5": 10,
-  "s6": [
-   0,
+  "s8": [
+   5,
    1
   ],
-  "s7": 0,
-  "s8": 2
+  "s9": 7
  },
  "traces": [
   {
@@ -74,10 +42,10 @@
      "id": "s1",
      "rule": "add.decide_carry",
      "inputs": [
-      "given:s8"
+      "given:s9"
      ],
      "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
+     "reason": "7 is less than 10: it stays in the ones",
      "kind": "decision",
      "options": [
       "carry",

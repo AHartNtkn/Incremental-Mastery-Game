@@ -309,11 +309,7 @@
       "step:s1"
      ],
      "result": 5,
-     "reason": "count the places of the number: 5",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the number: 5"
     },
     {
      "id": "s12",
@@ -328,11 +324,7 @@
       5,
       4
      ],
-     "reason": "write the halfway number, 45,000, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the halfway number, 45,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -341,11 +333,7 @@
       "step:s12"
      ],
      "result": 5,
-     "reason": "count the places of the halfway number: 5",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the halfway number: 5"
     },
     {
      "id": "s14",
@@ -503,7 +491,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -517,7 +505,7 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -531,7 +519,7 @@
      "reason": "every digit in the hundreds is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -545,7 +533,7 @@
      "reason": "every digit in the thousands is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -597,7 +585,7 @@
       "step:s27"
      ],
      "aux": {
-      "key": "round_half:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },

@@ -50,9 +50,10 @@
     },
     {
      "id": "s4",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s1#1"
+      "step:s1#1",
+      "place:1"
      ],
      "result": 30,
      "reason": "3 tens is 30",
@@ -63,9 +64,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2#1"
+      "step:s2#1",
+      "place:1"
      ],
      "result": 20,
      "reason": "2 tens is 20",
@@ -99,7 +101,7 @@
      "reason": "6 hundreds: 30 × 20 = 600",
      "aux": {
       "key": "partial_products:fact_or_one,pv.unit_product",
-      "op": "pv.term"
+      "op": "pv.times_pow10"
      }
     },
     {
@@ -118,9 +120,10 @@
     },
     {
      "id": "s9",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s8"
+      "step:s8",
+      "place:1"
      ],
      "result": 120,
      "reason": "3 tens × 4 = 12 tens, which is 120",
@@ -145,9 +148,10 @@
     },
     {
      "id": "s11",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s10"
+      "step:s10",
+      "place:1"
      ],
      "result": 120,
      "reason": "6 × 2 tens = 12 tens, which is 120",
@@ -181,11 +185,7 @@
       0,
       6
      ],
-     "reason": "write one of the partial products, 600, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 600, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -198,11 +198,7 @@
       2,
       1
      ],
-     "reason": "write one of the partial products, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -215,11 +211,7 @@
       2,
       1
      ],
-     "reason": "write one of the partial products, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",
@@ -231,11 +223,7 @@
       4,
       2
      ],
-     "reason": "write one of the partial products, 24, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 24, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -250,7 +238,7 @@
      "reason": "4 and only 0s in the ones: bring the 4 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -364,7 +352,7 @@
       "step:s23"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

@@ -190,3 +190,10 @@ CHECKERS = {
         f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}"),
 }
 
+
+# Families that are one task (note 67 C5: declared, never inferred), each with its reason. They name sampled
+# families, so they are kept here with the checkers, off the problem side.
+SAME_TASK = {
+    "mul_tens_by_ones": ("mul_1digit", "a multiple of ten times a digit is a number times a digit, done by the "
+                                       "same partial products: each executes the other's whole contract"),
+}

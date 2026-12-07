@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -32,6 +32,25 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fourths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
      "rule": "div.fact",
      "inputs": [
       "given:c_d",
@@ -40,15 +59,15 @@
      "result": 2,
      "reason": "8 ÷ 4: 4 × 2 = 8",
      "after": [
-      "step:s1"
+      "step:s2"
      ]
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s2"
+      "step:s3"
      ],
      "result": 10,
      "reason": "multiply the numerator by the scale: 5 × 2",
@@ -58,36 +77,28 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": [
       0,
       1
      ],
-     "reason": "write one number, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s5",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write one number, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
       "given:c_n"
@@ -99,24 +110,20 @@
      "reason": "write the other number, 10, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5",
-      "step:s7"
+      "step:s6",
+      "step:s8"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -126,10 +133,10 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s8"
+      "step:s9"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -145,16 +152,16 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s4#1",
-      "step:s6#1"
+      "step:s5#1",
+      "step:s7#1"
      ],
      "result": "=",
      "reason": "compare the tens: 1 and 1",
      "after": [
-      "step:s9"
+      "step:s10"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -162,10 +169,10 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s10"
+      "step:s11"
      ],
      "result": "compare the next place",
      "reason": "the tens are equal: go to the next place",
@@ -181,16 +188,16 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s4#0",
-      "step:s6#0"
+      "step:s5#0",
+      "step:s7#0"
      ],
      "result": "=",
      "reason": "compare the ones: 0 and 0",
      "after": [
-      "step:s11"
+      "step:s12"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -198,25 +205,25 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s12",
+      "step:s13",
       "given:c_d",
       "given:c_d"
      ],
      "result": "=",
      "reason": "same-size parts: 10 = 10, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "test.relation",
      "inputs": [
-      "step:s13",
+      "step:s14",
       "given:stated"
      ],
      "result": true,

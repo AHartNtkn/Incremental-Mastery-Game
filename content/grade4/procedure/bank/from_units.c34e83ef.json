@@ -14,18 +14,20 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.term_thousands",
+     "rule": "pv.times_pow10",
      "inputs": [
-      "given:c1"
+      "given:c1",
+      "given:u1"
      ],
      "result": 4000,
      "reason": "4 1,000s is 4,000"
     },
     {
      "id": "s2",
-     "rule": "pv.term_tens",
+     "rule": "pv.times_pow10",
      "inputs": [
-      "given:c2"
+      "given:c2",
+      "given:u2"
      ],
      "result": 300,
      "reason": "30 10s is 300"

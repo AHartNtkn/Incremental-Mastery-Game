@@ -1,42 +1,43 @@
 {
  "id": "anchor-aux-cmp.digits-compare_big-p0-e790ed",
  "family": "step:aux:cmp.digits:compare_big:p0[]",
- "numbers": "sampled (the work of W-dec_compare-gate before step s12)",
+ "numbers": "sampled (the work of between_units.cc504a6a before step s11)",
  "params": {
   "inputs": [
-   "given:s6#2",
-   "given:s8#2"
+   "given:s5#3",
+   "given:s7#3"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
-  "x": "6.08",
-  "y": "6.8",
-  "s1": [
-   608,
-   100
-  ],
+  "q": 8,
+  "low": 7900,
+  "from": "kg",
+  "to": "g",
+  "s1": 1000,
   "s2": [
-   68,
-   10
-  ],
-  "s3": "scale one fraction",
-  "s4": 10,
-  "s5": 680,
-  "s6": [
+   "×",
    8,
-   0,
-   6
+   1000
   ],
-  "s7": 3,
-  "s8": [
+  "s3": 8000,
+  "s4": 7901,
+  "s5": [
+   1,
    0,
-   8,
-   6
+   9,
+   7
   ],
-  "s9": 3,
-  "s10": "=",
-  "s11": "line up the places"
+  "s6": 4,
+  "s7": [
+   0,
+   0,
+   0,
+   8
+  ],
+  "s8": 4,
+  "s9": "=",
+  "s10": "line up the places"
  },
  "traces": [
   {
@@ -47,11 +48,11 @@
      "id": "s1",
      "rule": "cmp.digits",
      "inputs": [
-      "given:s6#2",
-      "given:s8#2"
+      "given:s5#3",
+      "given:s7#3"
      ],
-     "result": "=",
-     "reason": "compare the hundreds: 6 and 6",
+     "result": "<",
+     "reason": "compare the thousands: 7 and 8",
      "aux": {
       "key": "compare_big:p0[]",
       "op": "cmp.digits"

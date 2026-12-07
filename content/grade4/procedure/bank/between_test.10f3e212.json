@@ -32,11 +32,7 @@
       "given:mid#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 2 and 2"
     },
     {
      "id": "s2",
@@ -75,11 +71,7 @@
      "feature": "the denominators are equal, or one is a multiple of the other",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     ]
     },
     {
      "id": "s4",
@@ -92,11 +84,7 @@
      "reason": "multiply the first denominator by the second denominator: 4 × 3",
      "after": [
       "step:s3"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "mul.fact"
-     }
+     ]
     },
     {
      "id": "s5",
@@ -106,11 +94,7 @@
       "given:lo#1"
      ],
      "result": 3,
-     "reason": "1 × 3 is 3",
-     "aux": {
-      "key": "common_scale:p0,p3",
-      "op": "mul.fact"
-     }
+     "reason": "1 × 3 is 3"
     },
     {
      "id": "s6",
@@ -120,11 +104,7 @@
       "given:lo#2"
      ],
      "result": 8,
-     "reason": "multiply the second numerator by the first denominator: 2 × 4",
-     "aux": {
-      "key": "common_scale:p1,p2",
-      "op": "mul.fact"
-     }
+     "reason": "multiply the second numerator by the first denominator: 2 × 4"
     },
     {
      "id": "s7",
@@ -151,7 +131,7 @@
      "result": "<",
      "reason": "same-size parts: 3 < 8, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },
@@ -176,11 +156,7 @@
       "given:hi#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 2 and 3",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 2 and 3"
     },
     {
      "id": "s11",
@@ -244,11 +220,7 @@
       "given:mid#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 2 and 2"
     },
     {
      "id": "s2",
@@ -279,11 +251,7 @@
      "reason": "the first fraction against one half: double its 1 part, 1 × 2",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "against_half:p0",
-      "op": "mul.double"
-     }
+     ]
     },
     {
      "id": "s4",
@@ -306,11 +274,7 @@
       "given:mid#1"
      ],
      "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
-     "aux": {
-      "key": "against_half:p0",
-      "op": "mul.double"
-     }
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
     },
     {
      "id": "s6",
@@ -361,11 +325,7 @@
       "given:hi#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 2 and 3",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 2 and 3"
     },
     {
      "id": "s10",

@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -31,6 +31,25 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
      "rule": "div.fact",
      "inputs": [
       "given:c_d",
@@ -39,15 +58,15 @@
      "result": 2,
      "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
-      "step:s1"
+      "step:s2"
      ]
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s2"
+      "step:s3"
      ],
      "result": 6,
      "reason": "multiply the numerator by the scale: 3 × 2",
@@ -57,10 +76,10 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:c_n"
      ],
      "result": ">",
@@ -71,17 +90,17 @@
      }
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:c_d",
       "given:c_d"
      ],
      "result": ">",
      "reason": "same-size parts: 6 > 4, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     }
@@ -204,11 +223,7 @@
      "result": [
       8
      ],
-     "reason": "write one number, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 8, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -217,11 +232,7 @@
       "step:s4"
      ],
      "result": 1,
-     "reason": "count the places of one number: 1",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 1"
     },
     {
      "id": "s6",
@@ -242,11 +253,7 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s8",

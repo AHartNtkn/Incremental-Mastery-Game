@@ -1,0 +1,72 @@
+{
+ "id": "anchor-aux-pv.compose-column_sub-row-e68cdf",
+ "family": "step:aux:pv.compose:column_sub:row",
+ "numbers": "sampled (the work of angle_missing.eb5b0266 before step s8)",
+ "params": {
+  "inputs": [
+   "given:s7",
+   "given:s5"
+  ],
+  "rule": "pv.compose"
+ },
+ "givens": {
+  "whole": 87,
+  "known": [
+   64
+  ],
+  "story": [
+   {
+    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       87,
+       64
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   87,
+   64
+  ],
+  "s2": [
+   7,
+   8
+  ],
+  "s3": [
+   4,
+   6
+  ],
+  "s4": "no regroup",
+  "s5": 3,
+  "s6": "no regroup",
+  "s7": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s7",
+      "given:s5"
+     ],
+     "result": 23,
+     "reason": "read the difference off the chart: 23",
+     "aux": {
+      "key": "column_sub:row",
+      "op": "pv.compose"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:column_sub:row"
+}

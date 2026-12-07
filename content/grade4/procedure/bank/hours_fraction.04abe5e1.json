@@ -50,11 +50,7 @@
       0,
       6
      ],
-     "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -72,9 +68,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:1"
      ],
      "result": 120,
      "reason": "6 tens × 2 = 12 tens, which is 120",
@@ -110,11 +107,7 @@
       0,
       6
      ],
-     "reason": "write the minutes in an hour, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the minutes in an hour, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -191,7 +184,7 @@
      "result": 20,
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -301,11 +294,7 @@
       5,
       1
      ],
-     "reason": "write the minutes in one part, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the minutes in one part, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s20",
@@ -323,9 +312,10 @@
     },
     {
      "id": "s21",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s20"
+      "step:s20",
+      "place:1"
      ],
      "result": 30,
      "reason": "1 ten × 3 = 3 tens, which is 30",
@@ -358,11 +348,7 @@
       0,
       3
      ],
-     "reason": "write the first of the partial products, 30, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 30, in the place-value chart, one digit per place"
     },
     {
      "id": "s24",
@@ -374,11 +360,7 @@
       5,
       1
      ],
-     "reason": "write the second of the partial products, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s25",
@@ -391,7 +373,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -440,7 +422,7 @@
       "step:s27"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -455,11 +437,7 @@
       2,
       1
      ],
-     "reason": "write the minutes in the whole hours, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the minutes in the whole hours, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s30",
@@ -471,11 +449,7 @@
       5,
       4
      ],
-     "reason": "write the minutes in the part of an hour, 45, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the minutes in the part of an hour, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s31",
@@ -488,7 +462,7 @@
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -537,7 +511,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -551,6 +525,7 @@
      "result": 165,
      "reason": "read the sum off the chart: 165",
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

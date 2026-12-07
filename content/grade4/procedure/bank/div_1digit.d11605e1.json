@@ -57,7 +57,7 @@
       "step:s2"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -136,7 +136,7 @@
      "result": 3,
      "reason": "nothing left over, so the tens are just the 3 tens",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -187,7 +187,7 @@
      "result": 31,
      "reason": "3 tens left and 1 one make 31 ones",
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -252,11 +252,7 @@
       8,
       2
      ],
-     "reason": "write the ones used, 28, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the ones used, 28, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",

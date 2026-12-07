@@ -49,11 +49,7 @@
       1,
       5
      ],
-     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -130,7 +126,7 @@
      "result": 11,
      "reason": "1 thousand left and 1 hundred make 11 hundreds",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -209,7 +205,7 @@
      "result": 37,
      "reason": "3 hundreds left and 7 tens make 37 tens",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -274,11 +270,7 @@
       6,
       3
      ],
-     "reason": "write the tens used, 36, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the tens used, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -364,7 +356,7 @@
      "result": 12,
      "reason": "1 ten left and 2 ones make 12 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },

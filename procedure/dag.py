@@ -237,6 +237,8 @@ def method_of(problem, trace):
                     c = args[int(name)]
                 elif kref == "fig" and fig is not None:
                     c = f"fig{fig}:{name}"
+                elif kref == "place" and name.isdigit():
+                    c = f"place:{name}"        # a column heading of a displayed layout (check.py)
                 else:
                     raise DagError([f"{problem['id']}: input {ref} cannot be wired"])
                 src = c[8:].split("#")[0] if c.startswith("product:") else (scope if c.startswith("fig") else None)
@@ -348,6 +350,8 @@ def _where_title(v, types, methods=None, helpers=None):
             return f"a digit of {what}" if m.group(2) else what
         if p == "row":
             return "the row it wrote"
+        if p.replace("[]", "") in helpers:
+            return helpers[p.replace("[]", "")] + (", a digit of it" if p.endswith("[]") else "")
         base, _, comp = p.partition("#")
         base = base.replace("[]", "")
         said = helpers.get(base) or (f"the result of “{types.get(base, base)}”" if "." in base else f"what {base.replace('_', ' ')} gave")

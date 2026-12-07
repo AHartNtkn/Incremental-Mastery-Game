@@ -1,25 +1,53 @@
 {
  "id": "anchor-aux-cnt.next-round_digit-p0-c0f725",
  "family": "step:aux:cnt.next:round_digit:p0[]",
- "numbers": "sampled (the work of round.c9b466b6 before step s4)",
+ "numbers": "sampled (the work of estimate_total.5e616103 before step s11)",
  "params": {
   "inputs": [
-   "given:s1#3"
+   "given:s8#2"
   ],
   "rule": "cnt.next"
  },
  "givens": {
-  "n": 88678,
-  "unit": 1000,
+  "nums": [
+   648,
+   352,
+   715
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       600,
+       400,
+       700
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
    8,
-   7,
-   6,
-   8,
-   8
+   4,
+   6
   ],
-  "s2": 3,
-  "s3": "round up"
+  "s2": 2,
+  "s3": "round down",
+  "s4": 0,
+  "s5": 0,
+  "s6": 6,
+  "s7": 600,
+  "s8": [
+   2,
+   5,
+   3
+  ],
+  "s9": 2,
+  "s10": "round up"
  },
  "traces": [
   {
@@ -30,10 +58,10 @@
      "id": "s1",
      "rule": "cnt.next",
      "inputs": [
-      "given:s1#3"
+      "given:s8#2"
      ],
-     "result": 9,
-     "reason": "one more in the thousands: 8 becomes 9",
+     "result": 4,
+     "reason": "one more in the hundreds: 3 becomes 4",
      "aux": {
       "key": "round_digit:p0[]",
       "op": "cnt.next"

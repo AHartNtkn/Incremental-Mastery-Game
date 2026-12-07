@@ -257,12 +257,6 @@ def _numerators_apply(an, ad, cn, cd):
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
-def _term(k):
-    """A count of one place's units written as a number: 36 tens is 360 (place k). Where the place was
-    found by a step, the place found is an input too (LOG items 36, 70)."""
-    return dict(role="execute", arity=None, run=lambda v: v[0] * 10 ** k,
-                in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999 and (len(v) == 1 or len(v) == 2 and v[1] in (k, 10 ** k)))
-
 def _add_fact(a, b):
     """An addition fact: two digits (a larger number and a digit is `add.digit_on`, P.canonical)."""
     return _int(a, b) and 0 <= a <= 9 and 0 <= b <= 9
@@ -345,14 +339,12 @@ def canonical(rule, v):
     `add.digit_on`, numbers whose places differ `pv.combine`. Two names for one schema take the one name:
     the tens in a number, carried or not, are `pv.tens_count`; one taken from a place, lent or not, is
     `cnt.prev` (what lending adds is where the one goes, a separate step); one more, in a place or in a count,
-    is `cnt.next`; a count times a place value found as an input is `pv.times_pow10`. Every other name is the move the
+    is `cnt.next`. Every other name is the move the
     solution writer made, never re-typed by a bound. A relation read from two quantities rather than a
     clause is QTY_RELATION's."""
     if rule in QTY_RELATION and v and not _part(v[0]):
         return QTY_RELATION[rule]
     rule = RENAMED.get(rule, rule)
-    if rule.startswith("pv.term_") and len(v) == 2 and _int(*v) and _pow10(v[1]):
-        return "pv.times_pow10"     # a count times a place's value, the place found as an input
     if rule == "add.fact" and _int(*v) and max(v) >= 10 and min(v) >= 1:
         rule = "add.digit_on"
     if rule == "add.digit_on" and _int(*v) and _disjoint(v):
@@ -404,8 +396,13 @@ PRODUCTIONS = {
     # unit: 3 hundreds left and 6 tens are 36 tens); a 0 in front reads as nothing
     "pv.compose": dict(role="execute", arity=None, run=lambda v: int("".join(str(d) for d in v)),
                        in_bounds=lambda v: 1 <= len(v) <= 7 and _digit(*v)),
-    "pv.term_tens": _term(1), "pv.term_hundreds": _term(2), "pv.term_thousands": _term(3),
-    "pv.term_ten_thousands": _term(4), "pv.term_hundred_thousands": _term(5),
+    # a digit, or a count of one place's units, written as a number from its place (inputs: the count and the
+    # place, counted from the ones, read off the chart's column or found by a step): one schema whatever the
+    # place (P §7.3; LOG item 70). 36 tens is 360.
+    "pv.term": dict(role="execute", arity=2, run=lambda v: v[0] * 10 ** v[1],
+                    in_bounds=lambda v: _int(*v) and 0 <= v[0] <= 999 and 1 <= v[1] <= 6),
+    # a count of thousands read from a number name ("four thousand"): the word, not a column, names the place
+    "name.thousand": dict(role="execute", arity=1, run=lambda v: v[0] * 1000, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 999),
     "pv.decide_term": _decision(lambda v: "write a term" if v[0] else "no term", "write a term", 1, lambda v: _digit(v[0])),
     "pv.decide_no_term": _decision(lambda v: "write a term" if v[0] else "no term", "no term", 1, lambda v: _digit(v[0])),
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
@@ -426,10 +423,6 @@ PRODUCTIONS = {
     "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
                            in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999 and _pow10(v[1])),
-    # a digit's value from the place a step found it in (inputs: the digit and the place, counted from the ones):
-    # one schema of two inputs, whatever the place (LOG item 70)
-    "pv.term_at": dict(role="execute", arity=2, run=lambda v: v[0] * 10 ** v[1],
-                       in_bounds=lambda v: _digit(v[0]) and _int(v[1]) and 1 <= v[1] <= 6),
     # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
     "pv.unit_product": dict(role="infer", arity=2, run=lambda v: 10 ** (_zeros(v[0]) + _zeros(v[1])),
                             in_bounds=lambda v: _int(*v) and all(x >= 10 and len(str(x).rstrip("0")) == 1 for x in v)),
@@ -571,6 +564,12 @@ PRODUCTIONS = {
     "frac.decide_same": _decision(lambda v: _scale(v), "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_scale_one": _decision(lambda v: _scale(v), "scale one fraction", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_scale_both": _decision(lambda v: _scale(v), "use the product of the denominators", 2, lambda v: _int(*v) and min(v) >= 1),
+    # which fraction is rewritten when one denominator is a multiple of the other: the one in the larger parts
+    # (inputs: the two denominators; read off the values, so a decision, note 151 §5)
+    "frac.decide_scale_first": _decision(lambda v: "scale the first" if v[1] % v[0] == 0 else "scale the second", "scale the first", 2,
+                                         lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1] and (v[1] % v[0] == 0 or v[0] % v[1] == 0)),
+    "frac.decide_scale_second": _decision(lambda v: "scale the first" if v[1] % v[0] == 0 else "scale the second", "scale the second", 2,
+                                          lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1] and (v[1] % v[0] == 0 or v[0] % v[1] == 0)),
     # one whole cut into d equal parts is d/d (the result is the fraction, not the d it is read from)
     "frac.whole_as": dict(role="execute", arity=1, run=lambda v: [v[0], v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
     "mix.decide_trade": _decision(lambda v: "trade a whole" if v[0] < v[1] else "subtract as is", "trade a whole", 2, lambda v: _int(*v)),
@@ -832,7 +831,9 @@ def _where_step(name):
     operation on it gives what it gives on the inputs the method chooses (the problem's params)."""
 
     def value(g, ref):
-        _, _, rest = ref.partition(":")
+        kind, _, rest = ref.partition(":")
+        if kind == "place":         # a column heading: its place
+            return int(rest)
         k, _, comp = rest.partition("#")
         return g[k][int(comp)] if comp else g[k]
 
@@ -873,6 +874,7 @@ ONE_DECISION = {
     'fac.decide_stop': ['fac.decide_stop', 'fac.decide_try'],
     'frac.decide_num_same': ['frac.decide_num_same', 'frac.decide_num_scale', 'frac.decide_num_scale_both'],
     'frac.decide_same': ['frac.decide_same', 'frac.decide_scale_both', 'frac.decide_scale_one'],
+    'frac.decide_scale_first': ['frac.decide_scale_first', 'frac.decide_scale_second'],
     'ins.decide_here': ['ins.decide_here', 'ins.decide_lower'],
     'mix.decide_keep': ['mix.decide_keep', 'mix.decide_make_whole'],
     'mix.decide_no_trade': ['mix.decide_no_trade', 'mix.decide_trade'],
@@ -916,10 +918,6 @@ for _rule, (_carrier, _arity) in {
 #   a digit: the digit cleared, tested for even, read for rounding, or moved up a place as ten more
 for _rule in ("pv.zero_out", "test.even", "rnd.decide_down", "pv.add_ten"):
     PRODUCTIONS[_rule]["domain"] = [[d] for d in range(10) if PRODUCTIONS[_rule]["in_bounds"]([d])]
-#   the digit lent from: a place's digit, or the 10 a place holds after it was lent to
-#   the hundred-thousands term is written for the digit in that place, and only a digit that is not zero
-#   (a zero writes no term); a count of ten or more is a million or more, written as a millions term
-PRODUCTIONS["pv.term_hundred_thousands"]["domain"] = [[d] for d in range(1, 10)]
 #   a double recalled as a fact: a digit, as mul.fact's operands are (a larger number is not doubled from memory, LOG item 82)
 PRODUCTIONS["mul.double"]["domain"] = [[n] for n in range(10)]
 #   a square fact recalled: the squares of the times table, 1 × 1 to 10 × 10
@@ -1033,6 +1031,8 @@ PORTS = {
     'frac.decide_num_scale': [["number", "number"]],
     'frac.decide_num_scale_both': [["number", "number"]],
     'frac.decide_same': [["number", "number"]],
+    'frac.decide_scale_first': [["number", "number"]],
+    'frac.decide_scale_second': [["number", "number"]],
     'frac.decide_scale_both': [["number", "number"]],
     'frac.decide_scale_one': [["number", "number"]],
     'frac.meth_common': [["number", "number", "number", "number"]],
@@ -1101,16 +1101,12 @@ PORTS = {
     'pv.place_ratio': [["number", "number"]],
     'pv.split': [["number"]],
     'pv.tens_count': [["number"]],
-    'pv.term_hundred_thousands': [["number*"]],
-    'pv.term_tens': [["number*"]],
     'pv.place_of_unit': [["number"]],
-    'pv.term_hundreds': [["number*"]],
-    'pv.term_ten_thousands': [["number*"]],
-    'pv.term_thousands': [["number*"]],
     'pv.tenths_as_hundredths': [["number"]],
     'pv.hundredths_as_tenths': [["number"]],
     'pv.times_pow10': [["number", "number"]],
-    'pv.term_at': [["number", "number"]],
+    'pv.term': [["number", "number"]],
+    'name.thousand': [["number"]],
     'pv.unit_product': [["number", "number"]],
     'pv.units_in': [["number", "number"]],
     'pv.zero_out': [["number"]],

@@ -1,21 +1,23 @@
 {
  "id": "anchor-aux-pv.term-expanded-p0-f6ff80",
  "family": "step:aux:pv.term:expanded:p0[]",
- "numbers": "sampled (the work of expanded.1ee617ae before step s3)",
+ "numbers": "sampled (the work of expanded.1c84b6d5 before step s3)",
  "params": {
   "inputs": [
-   "given:s1#4"
+   "given:s1#5",
+   "place:5"
   ],
-  "rule": "pv.term_ten_thousands"
+  "rule": "pv.term"
  },
  "givens": {
-  "n": 58306,
+  "n": 210634,
   "s1": [
+   4,
+   3,
    6,
    0,
-   3,
-   8,
-   5
+   1,
+   2
   ],
   "s2": "write a term"
  },
@@ -26,12 +28,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.term_ten_thousands",
+     "rule": "pv.term",
      "inputs": [
-      "given:s1#4"
+      "given:s1#5",
+      "place:5"
      ],
-     "result": 50000,
-     "reason": "5 ten-thousands is 50,000",
+     "result": 200000,
+     "reason": "2 hundred-thousands is 200,000",
      "aux": {
       "key": "expanded:p0[]",
       "op": "pv.term"

@@ -49,11 +49,7 @@
       2,
       3
      ],
-     "reason": "write the sum, 3,215, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the sum, 3,215, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -66,11 +62,7 @@
       7,
       4
      ],
-     "reason": "write the addend given, 476, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the addend given, 476, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -337,7 +329,7 @@
      "reason": "nothing else in the thousands: bring the 2 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -352,6 +344,7 @@
      "result": 2739,
      "reason": "read the missing number off the chart: 2739",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     }

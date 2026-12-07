@@ -1,25 +1,60 @@
 {
  "id": "anchor-aux-cnt.decide_keep-7e58f6",
  "family": "step:aux:cnt.decide_keep",
- "numbers": "sampled (the work of dec_less_model.4b0db178 before step s5)",
+ "numbers": "sampled (the work of between_units.cc504a6a before step s23)",
  "params": {
   "inputs": [
-   "given:s4"
+   "given:s15",
+   "given:s21"
   ],
   "rule": "cnt.decide_keep"
  },
  "givens": {
-  "model": [
-   100,
-   9
+  "q": 8,
+  "low": 7900,
+  "from": "kg",
+  "to": "g",
+  "s1": 1000,
+  "s2": [
+   "×",
+   8,
+   1000
   ],
-  "s1": [
+  "s3": 8000,
+  "s4": 7950,
+  "s5": [
+   0,
+   5,
    9,
-   100
+   7
   ],
-  "s2": 4,
-  "s3": "<",
-  "s4": "<"
+  "s6": 4,
+  "s7": [
+   0,
+   0,
+   9,
+   7
+  ],
+  "s8": 4,
+  "s9": "=",
+  "s10": "line up the places",
+  "s11": "=",
+  "s12": "compare the next place",
+  "s13": "=",
+  "s14": "compare the next place",
+  "s15": ">",
+  "s16": "settled",
+  "s17": [
+   0,
+   0,
+   0,
+   8
+  ],
+  "s18": 4,
+  "s19": "=",
+  "s20": "line up the places",
+  "s21": "<",
+  "s22": "settled"
  },
  "traces": [
   {
@@ -30,10 +65,11 @@
      "id": "s1",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "given:s4"
+      "given:s15",
+      "given:s21"
      ],
      "result": "keep it",
-     "reason": "4 is inside the range: keep it",
+     "reason": "7,950 is inside the range: keep it",
      "kind": "decision",
      "options": [
       "keep it",

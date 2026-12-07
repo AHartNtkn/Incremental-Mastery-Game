@@ -56,11 +56,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s4",
@@ -75,11 +71,7 @@
      "reason": "write one number, 18, in the place-value chart, one digit per place",
      "after": [
       "step:s3"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s5",
@@ -88,11 +80,7 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s6",
@@ -113,11 +101,7 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s8",
@@ -216,7 +200,7 @@
      "result": "=",
      "reason": "same-size parts: 18 = 18, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },

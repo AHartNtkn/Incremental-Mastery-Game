@@ -60,11 +60,7 @@
       0,
       1
      ],
-     "reason": "write what is left so far, 1,004, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write what is left so far, 1,004, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -76,11 +72,7 @@
       6,
       6
      ],
-     "reason": "write the next of the pieces put in, 66, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the next of the pieces put in, 66, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -310,7 +302,7 @@
      "reason": "nothing else in the hundreds: bring the 9 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -323,11 +315,7 @@
       2,
       5
      ],
-     "reason": "write the next of the pieces put in, 52, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the next of the pieces put in, 52, in the place-value chart, one digit per place"
     },
     {
      "id": "s19",
@@ -461,7 +449,7 @@
      "reason": "nothing else in the hundreds: bring the 8 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -490,11 +478,7 @@
       5,
       8
      ],
-     "reason": "write one number, 850, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 850, in the place-value chart, one digit per place"
     },
     {
      "id": "s29",
@@ -503,11 +487,7 @@
       "step:s28"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s30",
@@ -520,11 +500,7 @@
       8,
       8
      ],
-     "reason": "write the other number, 886, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 886, in the place-value chart, one digit per place"
     },
     {
      "id": "s31",
@@ -533,11 +509,7 @@
       "step:s30"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s32",
@@ -678,8 +650,8 @@
       "step:s38"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -766,6 +738,7 @@
      "result": 36,
      "reason": "read the difference off the chart: 36",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -780,11 +753,7 @@
       0,
       9
      ],
-     "reason": "write one number, 900, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 900, in the place-value chart, one digit per place"
     },
     {
      "id": "s46",
@@ -793,11 +762,7 @@
       "step:s45"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s47",
@@ -1109,6 +1074,7 @@
      "result": 14,
      "reason": "read the difference off the chart: 14",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -1122,11 +1088,7 @@
       4,
       1
      ],
-     "reason": "write one number, 14, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 14, in the place-value chart, one digit per place"
     },
     {
      "id": "s66",
@@ -1135,11 +1097,7 @@
       "step:s65"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s67",
@@ -1151,11 +1109,7 @@
       6,
       3
      ],
-     "reason": "write the other number, 36, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s68",
@@ -1164,11 +1118,7 @@
       "step:s67"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s69",
@@ -1275,11 +1225,7 @@
      "reason": "write one number, 1,000, in the place-value chart, one digit per place",
      "after": [
       "step:s73"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s75",
@@ -1288,11 +1234,7 @@
       "step:s74"
      ],
      "result": 4,
-     "reason": "count the places of one number: 4",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 4"
     },
     {
      "id": "s76",
@@ -1617,6 +1559,7 @@
      "result": 114,
      "reason": "read the difference off the chart: 114",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -1631,11 +1574,7 @@
       1,
       1
      ],
-     "reason": "write one number, 114, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 114, in the place-value chart, one digit per place"
     },
     {
      "id": "s96",
@@ -1644,11 +1583,7 @@
       "step:s95"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s97",
@@ -1719,11 +1654,7 @@
      "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
      "after": [
       "step:s99"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s101",
@@ -1732,11 +1663,7 @@
       "step:s100"
      ],
      "result": 4,
-     "reason": "count the places of the candidate: 4",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the candidate: 4"
     },
     {
      "id": "s102",
@@ -2061,6 +1988,7 @@
      "result": 214,
      "reason": "read the difference off the chart: 214",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -2075,11 +2003,7 @@
       1,
       2
      ],
-     "reason": "write one number, 214, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 214, in the place-value chart, one digit per place"
     },
     {
      "id": "s122",
@@ -2088,11 +2012,7 @@
       "step:s121"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s123",
@@ -2193,11 +2113,7 @@
       6,
       6
      ],
-     "reason": "write the first of the pieces put in, 66, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the pieces put in, 66, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -2209,11 +2125,7 @@
       2,
       5
      ],
-     "reason": "write the second of the pieces put in, 52, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the pieces put in, 52, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -2337,7 +2249,7 @@
      "result": 118,
      "reason": "read the sum off the chart: 118",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -2353,11 +2265,7 @@
       0,
       1
      ],
-     "reason": "write the whole, 1,004, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the whole, 1,004, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -2625,7 +2533,7 @@
      "result": 886,
      "reason": "read the difference off the chart: 886",
      "aux": {
-      "key": "missing_part_of:column_sub",
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -2640,11 +2548,7 @@
       5,
       8
      ],
-     "reason": "write one number, 850, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 850, in the place-value chart, one digit per place"
     },
     {
      "id": "s30",
@@ -2653,11 +2557,7 @@
       "step:s29"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s31",
@@ -2670,11 +2570,7 @@
       8,
       8
      ],
-     "reason": "write the other number, 886, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 886, in the place-value chart, one digit per place"
     },
     {
      "id": "s32",
@@ -2683,11 +2579,7 @@
       "step:s31"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 3"
     },
     {
      "id": "s33",
@@ -2828,8 +2720,8 @@
       "step:s39"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -2916,6 +2808,7 @@
      "result": 36,
      "reason": "read the difference off the chart: 36",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -2930,11 +2823,7 @@
       0,
       9
      ],
-     "reason": "write one number, 900, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 900, in the place-value chart, one digit per place"
     },
     {
      "id": "s47",
@@ -2943,11 +2832,7 @@
       "step:s46"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s48",
@@ -3259,6 +3144,7 @@
      "result": 14,
      "reason": "read the difference off the chart: 14",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -3272,11 +3158,7 @@
       4,
       1
      ],
-     "reason": "write one number, 14, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 14, in the place-value chart, one digit per place"
     },
     {
      "id": "s67",
@@ -3285,11 +3167,7 @@
       "step:s66"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s68",
@@ -3301,11 +3179,7 @@
       6,
       3
      ],
-     "reason": "write the other number, 36, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s69",
@@ -3314,11 +3188,7 @@
       "step:s68"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s70",
@@ -3425,11 +3295,7 @@
      "reason": "write one number, 1,000, in the place-value chart, one digit per place",
      "after": [
       "step:s74"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s76",
@@ -3438,11 +3304,7 @@
       "step:s75"
      ],
      "result": 4,
-     "reason": "count the places of one number: 4",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 4"
     },
     {
      "id": "s77",
@@ -3767,6 +3629,7 @@
      "result": 114,
      "reason": "read the difference off the chart: 114",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -3781,11 +3644,7 @@
       1,
       1
      ],
-     "reason": "write one number, 114, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 114, in the place-value chart, one digit per place"
     },
     {
      "id": "s97",
@@ -3794,11 +3653,7 @@
       "step:s96"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s98",
@@ -3869,11 +3724,7 @@
      "reason": "write the candidate, 1,100, in the place-value chart, one digit per place",
      "after": [
       "step:s100"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s102",
@@ -3882,11 +3733,7 @@
       "step:s101"
      ],
      "result": 4,
-     "reason": "count the places of the candidate: 4",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the candidate: 4"
     },
     {
      "id": "s103",
@@ -4211,6 +4058,7 @@
      "result": 214,
      "reason": "read the difference off the chart: 214",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -4225,11 +4073,7 @@
       1,
       2
      ],
-     "reason": "write one number, 214, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one number, 214, in the place-value chart, one digit per place"
     },
     {
      "id": "s123",
@@ -4238,11 +4082,7 @@
       "step:s122"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 3"
     },
     {
      "id": "s124",

@@ -51,7 +51,7 @@
      "reason": "1 and a 0 in the ones: bring the 1 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -65,7 +65,7 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -79,7 +79,7 @@
      "reason": "2 and a 0 in the hundreds: bring the 2 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -190,7 +190,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -207,6 +207,7 @@
      "result": 170201,
      "reason": "read the sum off the chart: 170201",
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

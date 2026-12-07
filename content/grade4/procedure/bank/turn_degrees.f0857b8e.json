@@ -48,11 +48,7 @@
       6,
       3
      ],
-     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -129,7 +125,7 @@
      "result": 6,
      "reason": "nothing left over, so the tens are just the 6 tens",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -208,7 +204,7 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -269,11 +265,7 @@
       2,
       1
      ],
-     "reason": "write the degrees in each, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the degrees in each, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s18",
@@ -291,9 +283,10 @@
     },
     {
      "id": "s19",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term",
      "inputs": [
-      "step:s18"
+      "step:s18",
+      "place:2"
      ],
      "result": 200,
      "reason": "1 hundred × 2 = 2 hundreds, which is 200",
@@ -318,9 +311,10 @@
     },
     {
      "id": "s21",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s20"
+      "step:s20",
+      "place:1"
      ],
      "result": 40,
      "reason": "2 tens × 2 = 4 tens, which is 40",
@@ -337,11 +331,7 @@
       "step:s21"
      ],
      "result": 240,
-     "reason": "add the first of the partial products and the second of the partial products: 200 + 40",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the first of the partial products and the second of the partial products: 200 + 40"
     }
    ]
   }

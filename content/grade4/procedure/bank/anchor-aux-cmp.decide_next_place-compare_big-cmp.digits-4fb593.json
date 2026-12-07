@@ -1,42 +1,43 @@
 {
  "id": "anchor-aux-cmp.decide_next_place-compare_big-cmp.digits-4fb593",
  "family": "step:aux:cmp.decide_next_place:compare_big:cmp.digits",
- "numbers": "sampled (the work of W-dec_compare-gate before step s13)",
+ "numbers": "sampled (the work of between_units.cc504a6a before step s12)",
  "params": {
   "inputs": [
-   "given:s12"
+   "given:s11"
   ],
   "rule": "cmp.decide_next_place"
  },
  "givens": {
-  "x": "6.08",
-  "y": "6.8",
-  "s1": [
-   608,
-   100
-  ],
+  "q": 8,
+  "low": 7900,
+  "from": "kg",
+  "to": "g",
+  "s1": 1000,
   "s2": [
-   68,
-   10
-  ],
-  "s3": "scale one fraction",
-  "s4": 10,
-  "s5": 680,
-  "s6": [
+   "×",
    8,
-   0,
-   6
+   1000
   ],
-  "s7": 3,
-  "s8": [
+  "s3": 8000,
+  "s4": 7901,
+  "s5": [
+   1,
    0,
-   8,
-   6
+   9,
+   7
   ],
-  "s9": 3,
-  "s10": "=",
-  "s11": "line up the places",
-  "s12": "="
+  "s6": 4,
+  "s7": [
+   0,
+   0,
+   0,
+   8
+  ],
+  "s8": 4,
+  "s9": "=",
+  "s10": "line up the places",
+  "s11": "<"
  },
  "traces": [
   {
@@ -47,10 +48,10 @@
      "id": "s1",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "given:s12"
+      "given:s11"
      ],
-     "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
      "kind": "decision",
      "options": [
       "compare the next place",

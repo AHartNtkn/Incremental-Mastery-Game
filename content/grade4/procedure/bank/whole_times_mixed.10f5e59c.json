@@ -66,11 +66,7 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "make_wholes:p0,p1",
-      "op": "mix.decide_keep"
-     }
+     "feature": "the parts make at least one whole"
     },
     {
      "id": "s4",
@@ -113,11 +109,7 @@
       5,
       3
      ],
-     "reason": "write what there is, 35, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.split"
-     }
+     "reason": "write what there is, 35, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -129,11 +121,7 @@
       0,
       3
      ],
-     "reason": "write what is used, 30, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write what is used, 30, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -145,8 +133,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {

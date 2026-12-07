@@ -1,22 +1,26 @@
 {
  "id": "anchor-aux-cnt.choose-08ff21",
  "family": "step:aux:cnt.choose",
- "numbers": "sampled (the work of dec_less_model.4b0db178 before step s2)",
+ "numbers": "sampled (the work of between_units.cc504a6a before step s4)",
  "params": {
   "inputs": [
-   "given:s1#0"
+   "given:low",
+   "given:s3"
   ],
   "rule": "cnt.choose"
  },
  "givens": {
-  "model": [
-   100,
-   9
+  "q": 8,
+  "low": 7900,
+  "from": "kg",
+  "to": "g",
+  "s1": 1000,
+  "s2": [
+   "×",
+   8,
+   1000
   ],
-  "s1": [
-   9,
-   100
-  ]
+  "s3": 8000
  },
  "traces": [
   {
@@ -27,10 +31,11 @@
      "id": "s1",
      "rule": "cnt.choose",
      "inputs": [
-      "given:s1#0"
+      "given:low",
+      "given:s3"
      ],
-     "result": 4,
-     "reason": "try 4",
+     "result": 7950,
+     "reason": "try 7,950 g",
      "aux": {
       "op": "cnt.choose"
      }

@@ -1,69 +1,37 @@
 {
  "id": "anchor-aux-add.fact-column_add_many-p0-da484d",
  "family": "step:aux:add.fact:column_add_many:p0[]",
- "numbers": "sampled (the work of W-area_perimeter-gate before step s8)",
+ "numbers": "sampled (the work of mixed_add.4459b3d1 before step s9)",
  "params": {
   "inputs": [
-   "given:s6#1",
-   "given:s6#1"
+   "given:s7#0",
+   "given:s8#0"
   ],
   "rule": "add.fact"
  },
  "givens": {
-  "l": 7,
-  "w": 3,
-  "story": [
-   {
-    "text": "A rectangle is 7 units long and 3 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
-    "asks": [
-     {
-      "situation": "area",
-      "q": [
-       7,
-       3
-      ]
-     },
-     {
-      "situation": "perimeter",
-      "q": [
-       7,
-       3,
-       7,
-       3
-      ]
-     }
-    ]
-   }
+  "w1": 3,
+  "n1": 4,
+  "w2": 2,
+  "n2": 3,
+  "d": 6,
+  "s1": "already the same",
+  "s2": [
+   6,
+   6
   ],
-  "s1": [
-   "×",
-   7,
-   3
+  "s3": 18,
+  "s4": 22,
+  "s5": 12,
+  "s6": 15,
+  "s7": [
+   2,
+   2
   ],
-  "s2": 21,
-  "s3": [
-   7,
-   3,
-   7,
-   3
-  ],
-  "s4": [
-   "+",
-   7,
-   3,
-   7,
-   3
-  ],
-  "s5": 10,
-  "s6": [
-   0,
+  "s8": [
+   5,
    1
-  ],
-  "s7": 0
+  ]
  },
  "traces": [
   {
@@ -74,11 +42,11 @@
      "id": "s1",
      "rule": "add.fact",
      "inputs": [
-      "given:s6#1",
-      "given:s6#1"
+      "given:s7#0",
+      "given:s8#0"
      ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1",
+     "result": 7,
+     "reason": "add the ones digits: 2 + 5",
      "aux": {
       "key": "column_add_many:p0[]",
       "op": "add.fact"

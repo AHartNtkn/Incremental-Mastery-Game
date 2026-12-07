@@ -95,11 +95,7 @@
       "given:w2"
      ],
      "result": 4,
-     "reason": "take the wholes taken away from the wholes: 7 − 3",
-     "aux": {
-      "key": "mixed_sub:p0,p2",
-      "op": "sub.fact"
-     }
+     "reason": "take the wholes taken away from the wholes: 7 − 3"
     },
     {
      "id": "s7",
@@ -254,11 +250,7 @@
       3,
       8
      ],
-     "reason": "write the first number's parts, 83, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first number's parts, 83, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -270,11 +262,7 @@
       7,
       3
      ],
-     "reason": "write the parts taken away, 37, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the parts taken away, 37, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -408,6 +396,7 @@
      "result": 46,
      "reason": "read the difference off the chart: 46",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -425,11 +414,7 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "make_wholes:p0,p1",
-      "op": "mix.decide_keep"
-     }
+     "feature": "the parts make at least one whole"
     },
     {
      "id": "s18",
@@ -441,11 +426,7 @@
      "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left",
      "after": [
       "step:s17"
-     ],
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.tens_count"
-     }
+     ]
     },
     {
      "id": "s19",

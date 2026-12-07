@@ -48,11 +48,7 @@
       6,
       3
      ],
-     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -87,7 +83,7 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -166,7 +162,7 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -225,11 +221,7 @@
       0,
       6
      ],
-     "reason": "write the degrees in each, 60, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the degrees in each, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
@@ -247,9 +239,10 @@
     },
     {
      "id": "s16",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s15"
+      "step:s15",
+      "place:1"
      ],
      "result": 300,
      "reason": "6 tens × 5 = 30 tens, which is 300",

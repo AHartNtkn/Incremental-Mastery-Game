@@ -1,25 +1,63 @@
 {
  "id": "anchor-aux-pv.zero_out-round_half-p0-6f5992",
  "family": "step:aux:pv.zero_out:round_half:p0[]",
- "numbers": "sampled (the work of round.fd6a37fc before step s3)",
+ "numbers": "sampled (the work of estimate_total.5e616103 before step s17)",
  "params": {
   "inputs": [
-   "given:s1#0"
+   "given:s15#0"
   ],
   "rule": "pv.zero_out"
  },
  "givens": {
-  "n": 231198,
-  "unit": 1000,
+  "nums": [
+   648,
+   352,
+   715
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       600,
+       400,
+       700
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
    8,
-   9,
-   1,
-   1,
-   3,
-   2
+   4,
+   6
   ],
-  "s2": 3
+  "s2": 2,
+  "s3": "round down",
+  "s4": 0,
+  "s5": 0,
+  "s6": 6,
+  "s7": 600,
+  "s8": [
+   2,
+   5,
+   3
+  ],
+  "s9": 2,
+  "s10": "round up",
+  "s11": 4,
+  "s12": 0,
+  "s13": 0,
+  "s14": 400,
+  "s15": [
+   5,
+   1,
+   7
+  ],
+  "s16": 2
  },
  "traces": [
   {
@@ -30,7 +68,7 @@
      "id": "s1",
      "rule": "pv.zero_out",
      "inputs": [
-      "given:s1#0"
+      "given:s15#0"
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",

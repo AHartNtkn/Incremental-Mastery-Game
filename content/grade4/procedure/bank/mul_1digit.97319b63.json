@@ -40,9 +40,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:3"
      ],
      "result": 6000,
      "reason": "2 thousands × 3 = 6 thousands, which is 6,000",
@@ -67,9 +68,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:2"
      ],
      "result": 1200,
      "reason": "4 hundreds × 3 = 12 hundreds, which is 1,200",
@@ -94,9 +96,10 @@
     },
     {
      "id": "s7",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s6"
+      "step:s6",
+      "place:1"
      ],
      "result": 210,
      "reason": "7 tens × 3 = 21 tens, which is 210",
@@ -117,11 +120,7 @@
       0,
       6
      ],
-     "reason": "write one of the partial products, 6,000, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 6,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -135,11 +134,7 @@
       2,
       1
      ],
-     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -152,11 +147,7 @@
       1,
       2
      ],
-     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -170,7 +161,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -185,7 +176,7 @@
      "reason": "1 and only 0s in the tens: bring the 1 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -272,7 +263,7 @@
       "step:s16"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

@@ -70,11 +70,7 @@
       6,
       3
      ],
-     "reason": "write one of the books, 3,618, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the books, 3,618, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -88,11 +84,7 @@
       4,
       2
      ],
-     "reason": "write one of the books, 2,475, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the books, 2,475, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -106,11 +98,7 @@
       9,
       1
      ],
-     "reason": "write one of the books, 1,907, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the books, 1,907, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -430,7 +418,7 @@
       "step:s24"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -464,11 +452,7 @@
       0,
       8
      ],
-     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s28",
@@ -482,11 +466,7 @@
       2,
       4
      ],
-     "reason": "write the books given away, 4,290, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the books given away, 4,290, in the place-value chart, one digit per place"
     },
     {
      "id": "s29",
@@ -498,8 +478,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -721,6 +701,7 @@
      "result": 3710,
      "reason": "read the difference off the chart: 3710",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     }

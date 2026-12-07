@@ -342,11 +342,7 @@
       "step:s1"
      ],
      "result": 6,
-     "reason": "count the places of the number: 6",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the number: 6"
     },
     {
      "id": "s13",
@@ -362,11 +358,7 @@
       4,
       1
      ],
-     "reason": "write the halfway number, 142,500, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the halfway number, 142,500, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -375,11 +367,7 @@
       "step:s13"
      ],
      "result": 6,
-     "reason": "count the places of the halfway number: 6",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the halfway number: 6"
     },
     {
      "id": "s15",
@@ -608,7 +596,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -622,7 +610,7 @@
      "reason": "every digit in the tens is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -636,7 +624,7 @@
      "reason": "every digit in the hundreds is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -685,7 +673,7 @@
      ],
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -698,7 +686,7 @@
      "reason": "nothing else in the hundred-thousands: bring the 1 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -715,7 +703,7 @@
      "result": 143000,
      "reason": "read the sum off the chart: 143000",
      "aux": {
-      "key": "round_half:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },

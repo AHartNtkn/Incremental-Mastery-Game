@@ -120,11 +120,11 @@ SAY = {
     "pv.combine": lambda v, r: f"put the parts together: {' + '.join(f'{x:,}' for x in v)} = {r:,}",
     "pv.bring_down": lambda v, r: f"only one of {', '.join(f'{x:,}' for x in v)} is not 0: the total is {r:,}",
     "pv.tens_count": lambda v, r: f"{v[0]:,} holds {r:,} whole tens",
-    "pv.term_at": lambda v, r: f"a {v[0]} in the place {v[1]} to the left of the ones is worth {r:,}",
-    "pv.term_tens": lambda v, r: f"{v[0]:,} tens is {r:,}",
-    "pv.term_hundreds": lambda v, r: f"{v[0]:,} hundreds is {r:,}",
-    "pv.term_thousands": lambda v, r: f"{v[0]:,} thousands is {r:,}",
     "test.relation": lambda v, r: f"the numbers compare {v[0]}, and the statement says {v[1]}: {'it holds' if r else 'it does not hold'}",
+    "pv.term": lambda v, r: f"{v[0]} in the place {v[1]} to the left of the ones: {v[0]} × {10 ** v[1]:,} = {r:,}",
+    "name.thousand": lambda v, r: f"{v[0]} thousand is {r:,}",
+    "frac.decide_scale_first": lambda v, r: f"{v[1]} is a multiple of {v[0]}: the first fraction is in the larger parts, rewrite it",
+    "frac.decide_scale_second": lambda v, r: f"{v[0]} is a multiple of {v[1]}: the second fraction is in the larger parts, rewrite it",
     "test.even": lambda v, r: f"the ones digit is {v[0]}: {'even, so the number is even' if r else 'odd, so the number is odd'}",
     "test.ends_0_or_5": lambda v, r: f"the ones digit is {v[0]}: {'0 or 5, so 5 divides the number' if r else 'not 0 or 5, so 5 does not divide the number'}",
 }
@@ -147,6 +147,9 @@ def single_step(key, st, bank):
     for i, ref in enumerate(st["inputs"]):
         ref, _, comp = ref.partition("#")
         kind, _, name = ref.partition(":")
+        if kind == "place":         # a column's place: its number, handed over like any input
+            givens[f"in{i}"] = int(name)
+            continue
         v = q["givens"][name] if kind == "given" else res[name]
         if comp:
             v = v[int(comp)]

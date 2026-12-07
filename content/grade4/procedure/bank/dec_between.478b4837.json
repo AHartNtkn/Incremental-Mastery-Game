@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s16",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -49,14 +49,29 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s4",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in tenths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
      "rule": "pv.div10",
      "inputs": [
       "step:s2#1",
@@ -65,19 +80,15 @@
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
-      "step:s3"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "div.fact"
-     }
+      "step:s4"
+     ]
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.times_pow10",
      "inputs": [
       "step:s1#0",
-      "step:s4"
+      "step:s5"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up",
@@ -87,10 +98,10 @@
      }
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "cnt.next",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": 31,
      "reason": "one more: 31",
@@ -99,36 +110,28 @@
      }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": [
       1,
       3
      ],
-     "reason": "write one number, 31, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s8",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write one number, 31, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
       "step:s2#0"
@@ -137,31 +140,23 @@
       5,
       4
      ],
-     "reason": "write the other number, 45, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write the other number, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s12",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s8",
-      "step:s10"
+      "step:s9",
+      "step:s11"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -171,10 +166,10 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -190,16 +185,16 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s7#1",
-      "step:s9#1"
+      "step:s8#1",
+      "step:s10#1"
      ],
      "result": "<",
      "reason": "compare the tens: 3 and 4",
      "after": [
-      "step:s12"
+      "step:s13"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -207,10 +202,10 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
@@ -226,27 +221,27 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s13",
+      "step:s14",
       "step:s2#1",
       "step:s2#1"
      ],
      "result": "<",
      "reason": "same-size parts: 31 < 45, so the fractions compare the same way",
      "after": [
-      "step:s14"
+      "step:s15"
      ],
      "aux": {
       "op": "frac.cmp_like"
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "dec.write",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "step:s2#1"
      ],
      "result": "0.31",
@@ -259,7 +254,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s25",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -300,14 +295,29 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s4",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in tenths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
      "rule": "pv.div10",
      "inputs": [
       "step:s2#1",
@@ -316,19 +326,15 @@
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
-      "step:s3"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "div.fact"
-     }
+      "step:s4"
+     ]
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.times_pow10",
      "inputs": [
       "step:s1#0",
-      "step:s4"
+      "step:s5"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up",
@@ -338,10 +344,10 @@
      }
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "cnt.choose",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "step:s2#0"
      ],
      "result": 37,
@@ -351,69 +357,53 @@
      }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": [
       7,
       3
      ],
-     "reason": "write one number, 37, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s8",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write one number, 37, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2"
+    },
+    {
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": [
       0,
       3
      ],
-     "reason": "write the other number, 30, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write the other number, 30, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s12",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s8",
-      "step:s10"
+      "step:s9",
+      "step:s11"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -423,10 +413,10 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -442,16 +432,16 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s7#1",
-      "step:s9#1"
+      "step:s8#1",
+      "step:s10#1"
      ],
      "result": "=",
      "reason": "compare the tens: 3 and 3",
      "after": [
-      "step:s12"
+      "step:s13"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -459,10 +449,10 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": "compare the next place",
      "reason": "the tens are equal: go to the next place",
@@ -478,16 +468,16 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s7#0",
-      "step:s9#0"
+      "step:s8#0",
+      "step:s10#0"
      ],
      "result": ">",
      "reason": "compare the ones: 7 and 0",
      "after": [
-      "step:s14"
+      "step:s15"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -495,10 +485,10 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s15",
+      "step:s16",
       "step:s2#1",
       "step:s2#1"
      ],
@@ -509,7 +499,7 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "pv.split",
      "inputs": [
       "step:s2#0"
@@ -518,31 +508,23 @@
       5,
       4
      ],
-     "reason": "write the other number, 45, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
-    },
-    {
-     "id": "s18",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "write the other number, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s19",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2"
+    },
+    {
+     "id": "s20",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s8",
-      "step:s18"
+      "step:s9",
+      "step:s19"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -552,10 +534,10 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s19"
+      "step:s20"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -571,16 +553,16 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s7#1",
-      "step:s17#1"
+      "step:s8#1",
+      "step:s18#1"
      ],
      "result": "<",
      "reason": "compare the tens: 3 and 4",
      "after": [
-      "step:s20"
+      "step:s21"
      ],
      "aux": {
       "key": "compare_big:p0[]",
@@ -588,10 +570,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s21"
+      "step:s22"
      ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
@@ -607,28 +589,28 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s21",
+      "step:s22",
       "step:s2#1",
       "step:s2#1"
      ],
      "result": "<",
      "reason": "same-size parts: 37 < 45, so the fractions compare the same way",
      "after": [
-      "step:s22"
+      "step:s23"
      ],
      "aux": {
       "op": "frac.cmp_like"
      }
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s16",
-      "step:s23"
+      "step:s17",
+      "step:s24"
      ],
      "result": "keep it",
      "reason": "37 is inside the range: keep it",
@@ -643,16 +625,16 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "dec.write",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "step:s2#1"
      ],
      "result": "0.37",
      "reason": "37 hundredths as a decimal",
      "after": [
-      "step:s24"
+      "step:s25"
      ],
      "aux": {
       "op": "dec.write"

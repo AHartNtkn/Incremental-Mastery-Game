@@ -69,11 +69,7 @@
      "reason": "write the total hundredths, 28, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s4",
@@ -84,11 +80,7 @@
      "result": [
       8
      ],
-     "reason": "write the hundredths given, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the hundredths given, 8, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -137,7 +129,7 @@
      "reason": "nothing else in the tens: bring the 2 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -150,6 +142,7 @@
      "result": 20,
      "reason": "read the difference off the chart: 20",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },
@@ -245,11 +238,7 @@
      "reason": "write the total hundredths, 28, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s4",
@@ -260,11 +249,7 @@
      "result": [
       8
      ],
-     "reason": "write the hundredths given, 8, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the hundredths given, 8, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -313,7 +298,7 @@
      "reason": "nothing else in the tens: bring the 2 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -326,6 +311,7 @@
      "result": 20,
      "reason": "read the difference off the chart: 20",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },

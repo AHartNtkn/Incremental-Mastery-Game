@@ -26,7 +26,7 @@ import itertools
 from teacher import (Ref, cmp_like, insert_all, line_up, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, compare, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as, combine)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, missing_part_fact, whole_as, combine)
 
 FAMILIES = {}
 
@@ -66,7 +66,7 @@ def step_signatures(steps, table=None):
     made, out = {}, set()
     for s in steps:
         def res(x):
-            if x.startswith("given:"):
+            if x.startswith(("given:", "place:")):
                 return x
             sid, _, i = x[len("step:"):].partition("#")
             return [made[sid], i]
@@ -182,13 +182,13 @@ def leftover(t, part, q, rem):
 @family("add_multi", ["a", "b"], "the sum a + b", "sum")
 class AddMulti:
     def solve(t):
-        return ans(t, [as_number(t, column_add(t, t.g("a"), t.g("b")), "the sum")])
+        return ans(t, [column_add(t, t.g("a"), t.g("b"), read="the sum")])
 
 
 @family("sub_multi", ["a", "b"], "the difference a − b", "difference")
 class SubMulti:
     def solve(t):
-        return ans(t, [as_number(t, column_sub(t, t.g("a"), t.g("b")), "the difference")])
+        return ans(t, [column_sub(t, t.g("a"), t.g("b"), read="the difference")])
 
 
 @family("add_missing", ["a", "s", "story"], "the missing addend: a + ? = s, shown as an equation", "missing_addend")
@@ -199,7 +199,7 @@ class AddMissing:
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
-        n = unknown(t, o.value, xs, lambda w, k: as_number(t, column_sub(t, w, k, "the sum", "the addend given"), "the missing number"))
+        n = unknown(t, o.value, xs, lambda w, k: column_sub(t, w, k, "the sum", "the addend given", read="the missing number"))
         return ans(t, [n])
 
 
@@ -344,7 +344,7 @@ def digit_value(t, n, digit, what):
     # the place was found by a step, so it is an input of one term step (LOG item 70); in the ones the digit is its value
     if k.value == 0:
         return cell
-    return t.step("pv.term_at", [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
+    return t.step("pv.term", [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
 
 
 def digit_ratio(t):
@@ -383,9 +383,9 @@ class RegroupUnits:
 @family("from_units", ["c1", "u1", "c2", "u2"], "the number made of c1 u1s and c2 u2s, in standard form", "from_units")
 class FromUnits:
     def solve(t):
-        # a count of one place's units is that place's term key, as everywhere (LOG item 70; review 14 M-3)
-        a = term(t, t.g("c1"), len(str(t.givens["u1"])) - 1, f"{t.givens['c1']} {t.givens['u1']:,}s is {t.givens['c1'] * t.givens['u1']:,}")
-        b = term(t, t.g("c2"), len(str(t.givens["u2"])) - 1, f"{t.givens['c2']} {t.givens['u2']}s is {t.givens['c2'] * t.givens['u2']:,}")
+        # a count of a unit shown as a number (1,000s): the count times the unit (LOG item 70; review 14 M-3)
+        a = t.step("pv.times_pow10", [t.g("c1"), t.g("u1")], f"{t.givens['c1']} {t.givens['u1']:,}s is {t.givens['c1'] * t.givens['u1']:,}")
+        b = t.step("pv.times_pow10", [t.g("c2"), t.g("u2")], f"{t.givens['c2']} {t.givens['u2']}s is {t.givens['c2'] * t.givens['u2']:,}")
         return ans(t, [add_any(t, a, b, "the thousands", "the tens")])
 
 
@@ -1756,7 +1756,7 @@ def from_words(t, w):
     parts = []
     if per.value[0]:
         th = t.step("name.read", [per[0]], f"read the thousands: “{per.value[0]}”")
-        parts.append(t.step("pv.term_thousands", [th], f"{th.value} thousand is {th.value * 1000:,}"))
+        parts.append(t.step("name.thousand", [th], f"{th.value} thousand is {th.value * 1000:,}"))
     if per.value[1]:
         parts.append(t.step("name.read", [per[1]], f"read the rest: “{per.value[1]}”"))
     return parts[0] if len(parts) == 1 else add_any(t, parts[0], parts[1], "the thousands", "the rest")

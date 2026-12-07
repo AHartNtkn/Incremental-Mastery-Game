@@ -40,9 +40,10 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term",
      "inputs": [
-      "step:s2"
+      "step:s2",
+      "place:3"
      ],
      "result": 18000,
      "reason": "3 thousands × 6 = 18 thousands, which is 18,000",
@@ -67,9 +68,10 @@
     },
     {
      "id": "s5",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "place:2"
      ],
      "result": 4800,
      "reason": "8 hundreds × 6 = 48 hundreds, which is 4,800",
@@ -105,11 +107,7 @@
       8,
       1
      ],
-     "reason": "write one of the partial products, 18,000, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 18,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -123,11 +121,7 @@
       8,
       4
      ],
-     "reason": "write one of the partial products, 4,800, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 4,800, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -139,11 +133,7 @@
       2,
       4
      ],
-     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write one of the partial products, 42, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -157,7 +147,7 @@
      "reason": "2 and only 0s in the ones: bring the 2 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -172,7 +162,7 @@
      "reason": "4 and only 0s in the tens: bring the 4 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -186,7 +176,7 @@
      "reason": "8 and a 0 in the hundreds: bring the 8 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -300,7 +290,7 @@
       "step:s18"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     }

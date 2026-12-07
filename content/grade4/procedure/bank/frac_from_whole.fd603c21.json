@@ -55,11 +55,7 @@
      "reason": "write what is left so far, 12, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s4",
@@ -70,11 +66,7 @@
      "result": [
       2
      ],
-     "reason": "write the next of the parts taken away, 2, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the next of the parts taken away, 2, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -123,7 +115,7 @@
      "reason": "nothing else in the tens: bring the 1 down",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -135,11 +127,7 @@
      "result": [
       7
      ],
-     "reason": "write the next of the parts taken away, 7, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the next of the parts taken away, 7, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -288,11 +276,7 @@
      "reason": "add the second of the parts taken away and the first of the parts taken away: 7 + 2",
      "after": [
       "step:s2"
-     ],
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     ]
     },
     {
      "id": "s4",

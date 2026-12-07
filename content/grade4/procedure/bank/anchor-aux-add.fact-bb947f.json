@@ -1,29 +1,63 @@
 {
  "id": "anchor-aux-add.fact-bb947f",
  "family": "step:aux:add.fact",
- "numbers": "sampled (the work of mixed_sum_test.7bdfda94 before step s7)",
+ "numbers": "sampled (the work of W-area_perimeter-gate before step s5)",
  "params": {
   "inputs": [
-   "given:wholes",
-   "given:s4"
+   "given:s4#1",
+   "given:s4#1"
   ],
   "rule": "add.fact"
  },
  "givens": {
-  "wholes": 1,
-  "nums": [
-   2,
+  "l": 7,
+  "w": 3,
+  "story": [
+   {
+    "text": "A rectangle is 7 units long and 3 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       7,
+       3
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       7,
+       3,
+       7,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   7,
    3
   ],
-  "d": 5,
-  "t_w": 2,
-  "t_n": 0,
-  "s1": "already the same",
-  "s2": 5,
-  "s3": "make a whole",
-  "s4": 1,
-  "s5": 5,
-  "s6": 0
+  "s2": 21,
+  "s3": [
+   7,
+   3,
+   7,
+   3
+  ],
+  "s4": [
+   "+",
+   7,
+   3,
+   7,
+   3
+  ]
  },
  "traces": [
   {
@@ -34,11 +68,11 @@
      "id": "s1",
      "rule": "add.fact",
      "inputs": [
-      "given:wholes",
-      "given:s4"
+      "given:s4#1",
+      "given:s4#1"
      ],
-     "result": 2,
-     "reason": "add the whole given and the wholes the parts make: 1 + 1",
+     "result": 14,
+     "reason": "add the length and the same again: 7 + 7",
      "aux": {
       "op": "add.fact"
      }

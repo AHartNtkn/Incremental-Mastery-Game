@@ -65,11 +65,7 @@
       3,
       1
      ],
-     "reason": "write the whole, 135, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the whole, 135, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -81,11 +77,7 @@
       0,
       9
      ],
-     "reason": "write the known part, 90, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the known part, 90, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -97,8 +89,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -196,6 +188,7 @@
      "result": 45,
      "reason": "read the difference off the chart: 45",
      "aux": {
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     },

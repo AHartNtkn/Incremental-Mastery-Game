@@ -63,11 +63,7 @@
       5,
       1
      ],
-     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "partial_products:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -85,9 +81,10 @@
     },
     {
      "id": "s4",
-     "rule": "pv.term_tens",
+     "rule": "pv.term",
      "inputs": [
-      "step:s3"
+      "step:s3",
+      "place:1"
      ],
      "result": 80,
      "reason": "1 ten × 8 = 8 tens, which is 80",
@@ -120,11 +117,7 @@
       0,
       8
      ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -136,11 +129,7 @@
       0,
       4
      ],
-     "reason": "write the second of the partial products, 40, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the partial products, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -153,7 +142,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -242,7 +231,7 @@
      "result": 120,
      "reason": "read the sum off the chart: 120",
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -275,11 +264,7 @@
       2,
       1
      ],
-     "reason": "write the pencils, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the pencils, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -314,7 +299,7 @@
       "step:s17"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -393,7 +378,7 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },

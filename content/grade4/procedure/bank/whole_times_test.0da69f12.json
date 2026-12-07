@@ -82,11 +82,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s6",
@@ -101,11 +97,7 @@
      "reason": "write one number, 45, in the place-value chart, one digit per place",
      "after": [
       "step:s5"
-     ],
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     ]
     },
     {
      "id": "s7",
@@ -114,11 +106,7 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of one number: 2"
     },
     {
      "id": "s8",
@@ -130,11 +118,7 @@
       5,
       4
      ],
-     "reason": "write the other number, 45, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the other number, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -143,11 +127,7 @@
       "step:s8"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 2"
     },
     {
      "id": "s10",
@@ -246,7 +226,7 @@
      "result": "=",
      "reason": "same-size parts: 45 = 45, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },

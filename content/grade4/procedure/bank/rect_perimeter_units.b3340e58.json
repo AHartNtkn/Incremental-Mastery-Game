@@ -69,11 +69,7 @@
       "step:s2#2"
      ],
      "result": 12,
-     "reason": "add the next of the sides: 7 + 5",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the sides: 7 + 5"
     },
     {
      "id": "s4",
@@ -83,11 +79,7 @@
       "step:s2#3"
      ],
      "result": 19,
-     "reason": "add the next of the sides: 12 + 7",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the sides: 12 + 7"
     },
     {
      "id": "s5",
@@ -97,11 +89,7 @@
       "step:s2#4"
      ],
      "result": 24,
-     "reason": "add the next of the sides: 19 + 5",
-     "aux": {
-      "key": "add_many:p0",
-      "op": "add.fact"
-     }
+     "reason": "add the next of the sides: 19 + 5"
     },
     {
      "id": "s6",
@@ -203,11 +191,7 @@
       4,
       1
      ],
-     "reason": "write two lengths, 14, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write two lengths, 14, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -219,11 +203,7 @@
       0,
       1
      ],
-     "reason": "write two widths, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write two widths, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -236,7 +216,7 @@
      "reason": "4 and a 0 in the ones: bring the 4 down",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -285,6 +265,7 @@
       "step:s9"
      ],
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -375,11 +356,7 @@
       2,
       1
      ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -463,6 +440,7 @@
       "step:s8"
      ],
      "aux": {
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },

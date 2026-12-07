@@ -37,14 +37,14 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_thousands",
+     "rule": "name.thousand",
      "inputs": [
       "step:s2"
      ],
      "result": 13000,
      "reason": "13 thousand is 13,000",
      "aux": {
-      "op": "pv.term_thousands"
+      "op": "name.thousand"
      }
     },
     {
@@ -85,11 +85,7 @@
       3,
       1
      ],
-     "reason": "write the number named, 13,831, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the number named, 13,831, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -98,11 +94,7 @@
       "step:s6"
      ],
      "result": 5,
-     "reason": "count the places of the number named: 5",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the number named: 5"
     },
     {
      "id": "s8",
@@ -126,11 +118,7 @@
       "step:s8"
      ],
      "result": 5,
-     "reason": "count the places of the other number: 5",
-     "aux": {
-      "key": "compare_big:p0",
-      "op": "pv.count_places"
-     }
+     "reason": "count the places of the other number: 5"
     },
     {
      "id": "s10",

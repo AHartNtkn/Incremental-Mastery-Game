@@ -1,21 +1,23 @@
 {
  "id": "anchor-aux-mul.fact-common_scale-p0-quotient-62a3a4",
  "family": "step:aux:mul.fact:common_scale:p0,quotient",
- "numbers": "sampled (the work of frac_compare_half.6568f063 before step s3)",
+ "numbers": "sampled (the work of equiv_test.f740124d before step s4)",
  "params": {
   "inputs": [
    "given:a_n",
-   "given:s2"
+   "given:s3"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "a_n": 3,
-  "a_d": 5,
-  "c_n": 4,
-  "c_d": 10,
+  "a_n": 5,
+  "a_d": 4,
+  "c_n": 10,
+  "c_d": 8,
+  "stated": "=",
   "s1": "scale one fraction",
-  "s2": 2
+  "s2": "scale the first",
+  "s3": 2
  },
  "traces": [
   {
@@ -27,10 +29,10 @@
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "given:s2"
+      "given:s3"
      ],
-     "result": 6,
-     "reason": "multiply the numerator by the scale: 3 × 2",
+     "result": 10,
+     "reason": "multiply the numerator by the scale: 5 × 2",
      "aux": {
       "key": "common_scale:p0,quotient",
       "op": "mul.fact"

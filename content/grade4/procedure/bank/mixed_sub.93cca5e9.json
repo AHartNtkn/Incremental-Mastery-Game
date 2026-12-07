@@ -95,11 +95,7 @@
       "given:w2"
      ],
      "result": 1,
-     "reason": "take the wholes taken away from the wholes: 3 − 2",
-     "aux": {
-      "key": "mixed_sub:p0,p2",
-      "op": "sub.fact"
-     }
+     "reason": "take the wholes taken away from the wholes: 3 − 2"
     },
     {
      "id": "s7",
@@ -254,11 +250,7 @@
       7,
       1
      ],
-     "reason": "write the first number's parts, 17, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first number's parts, 17, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -270,11 +262,7 @@
       0,
       1
      ],
-     "reason": "write the parts taken away, 10, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the parts taken away, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -286,8 +274,8 @@
      "result": 7,
      "reason": "7 and a 0 in the ones: bring the 7 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -341,11 +329,7 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "make_wholes:p0,p1",
-      "op": "mix.decide_keep"
-     }
+     "feature": "the parts make at least one whole"
     },
     {
      "id": "s13",

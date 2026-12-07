@@ -61,11 +61,7 @@
       2,
       1
      ],
-     "reason": "write the perimeter, 120, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "divide:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the perimeter, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -100,7 +96,7 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[]",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },
@@ -179,7 +175,7 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any",
+      "key": "divide:left,p0[]",
       "op": "pv.compose"
      }
     },

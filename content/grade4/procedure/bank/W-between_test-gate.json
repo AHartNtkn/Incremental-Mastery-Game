@@ -24,7 +24,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -34,11 +34,7 @@
       "given:mid#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 1 and 2",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 1 and 2"
     },
     {
      "id": "s2",
@@ -83,11 +79,7 @@
       "given:hi#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 2 and 2"
     },
     {
      "id": "s5",
@@ -126,14 +118,29 @@
      "feature": "the denominators are equal, or one is a multiple of the other",
      "after": [
       "step:s5"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "frac.decide_same"
-     }
+     ]
     },
     {
      "id": "s7",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:mid#2",
+      "given:hi#2"
+     ],
+     "result": "scale the second",
+     "reason": "the second fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
      "rule": "div.fact",
      "inputs": [
       "given:mid#2",
@@ -142,33 +149,29 @@
      "result": 4,
      "reason": "8 ÷ 2: 2 × 4 = 8",
      "after": [
-      "step:s6"
-     ],
-     "aux": {
-      "key": "common_scale:p1,p3",
-      "op": "div.fact"
-     }
+      "step:s7"
+     ]
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "mul.one",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:hi#1"
      ],
      "result": 4,
      "reason": "1 × 4 is 4",
      "aux": {
-      "key": "common_scale:p2,quotient",
+      "key": "common_scale:p0,quotient",
       "op": "mul.fact"
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "cmp.digits",
      "inputs": [
       "given:mid#1",
-      "step:s8"
+      "step:s9"
      ],
      "result": "<",
      "reason": "both in eighths: compare how many, 3 and 4",
@@ -178,25 +181,25 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s9",
+      "step:s10",
       "given:mid#2",
       "given:mid#2"
      ],
      "result": "<",
      "reason": "same-size parts: 3 < 4, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale",
+      "key": "frac_compare:common_scale,compare",
       "op": "frac.cmp_like"
      }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "test.relation",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "given:stated"
      ],
      "result": true,
@@ -206,11 +209,11 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "logic.and",
      "inputs": [
       "step:s3",
-      "step:s11"
+      "step:s12"
      ],
      "result": true,
      "reason": "between means both",
@@ -232,11 +235,7 @@
       "given:mid#0"
      ],
      "result": "<",
-     "reason": "compare the wholes: 1 and 2",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 1 and 2"
     },
     {
      "id": "s2",
@@ -281,11 +280,7 @@
       "given:hi#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 2 and 2",
-     "aux": {
-      "key": "compare_mixed:p0,p1",
-      "op": "cmp.digits"
-     }
+     "reason": "compare the wholes: 2 and 2"
     },
     {
      "id": "s5",
@@ -316,11 +311,7 @@
      "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
      "after": [
       "step:s5"
-     ],
-     "aux": {
-      "key": "against_half:p0",
-      "op": "mul.double"
-     }
+     ]
     },
     {
      "id": "s7",
@@ -343,11 +334,7 @@
       "given:hi#1"
      ],
      "result": 2,
-     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
-     "aux": {
-      "key": "against_half:p0",
-      "op": "mul.double"
-     }
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
     },
     {
      "id": "s9",

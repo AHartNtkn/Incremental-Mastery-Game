@@ -53,11 +53,7 @@
       0,
       1
      ],
-     "reason": "write what is left so far, 108, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write what is left so far, 108, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -69,11 +65,7 @@
       0,
       4
      ],
-     "reason": "write the next of the known parts, 40, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the next of the known parts, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -85,8 +77,8 @@
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -184,11 +176,7 @@
       0,
       2
      ],
-     "reason": "write the next of the known parts, 20, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p1",
-      "op": "pv.split"
-     }
+     "reason": "write the next of the known parts, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
@@ -200,8 +188,8 @@
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -285,11 +273,7 @@
       0,
       4
      ],
-     "reason": "write the first of the known parts, 40, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the first of the known parts, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -301,11 +285,7 @@
       0,
       2
      ],
-     "reason": "write the second of the known parts, 20, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_add_many:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the second of the known parts, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -318,7 +298,7 @@
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "add.fact"
+      "op": "pv.bring_down"
      }
     },
     {
@@ -367,7 +347,7 @@
       "step:s6"
      ],
      "aux": {
-      "key": "add_many:column_add_many",
+      "key": "column_add_many:row",
       "op": "pv.compose"
      }
     },
@@ -382,11 +362,7 @@
       0,
       1
      ],
-     "reason": "write the whole, 108, in the place-value chart, one digit per place",
-     "aux": {
-      "key": "column_sub:p0",
-      "op": "pv.split"
-     }
+     "reason": "write the whole, 108, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -398,8 +374,8 @@
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
+      "key": "column_sub:p0[]",
+      "op": "pv.bring_down"
      }
     },
     {
@@ -497,7 +473,7 @@
      "result": 48,
      "reason": "read the difference off the chart: 48",
      "aux": {
-      "key": "missing_part_of:column_sub",
+      "key": "column_sub:row",
       "op": "pv.compose"
      }
     }
