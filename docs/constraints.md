@@ -214,100 +214,122 @@ up our own design to compensate" (12-07 02:26).
 
 ## Coins
 
-These items are being reworded with the thread that derives the coin
-numbers; their wording is unchanged for now.
+Two quantities the coin items use: **T_end**, the day a player's last
+skill is first mastered (its first review rated medium or easy, the
+locked mastery section); and **E(t)**, the coins the player has earned by
+day t. **C** is the total price of every upgrade and monument.
 
-**C1. Coins arrive in real time with no harvest, and never from lessons
-or reviews.** *Agreed.* "it would make sense not to use bubbles and
-harvesting for the secondary currency ... You can just have a real-time
-game" (11-26 19:26); "The secondary currency has nothing to do with
-lessons" (12-01 20:24).
+**C1. Constraint. Coins accrue continuously in real time; there is no
+harvest, and no lesson or review pays coins directly.** Town income is
+F·Σ (each building's coin rate), F from Z2. Whether reviews may change a
+building's coin rate (C11) is with him (batch 2). *Agreed.* "it would
+make sense not to use bubbles and harvesting for the secondary currency
+... You can just have a real-time game" (11-26 19:26); "The secondary
+currency has nothing to do with lessons" (12-01 20:24).
 
-**C2. Learning caps coin growth and amplifies it.** *Agreed.* "ensure
-that all upgrades related to this secondary currency always end up
-bottoming out at some point, requiring learning or reviewing in order to
-get past that threshold" (11-26 19:00); "having it be tied to something
-that amplifies upgrades, that makes more sense ... I approve of it"
-(11-26 19:49).
+**C2. Constraint. A building's next upgrade level opens only once its
+skill passes a learning threshold, reached by a lesson or a review; and
+learning multiplies coin income.** The threshold's form is open (ask
+126). *Agreed.* "ensure that all upgrades related to this secondary
+currency always end up bottoming out at some point, requiring learning
+or reviewing in order to get past that threshold" (11-26 19:00); "having
+it be tied to something that amplifies upgrades, that makes more sense
+... I approve of it" (11-26 19:49).
 
-**C3. About a dozen upgrades per building, bought in any order.**
-*Agreed.* "a dozen minor upgrades per building is reasonable?" (11-27
-00:33); "it's the number of upgrades that matter, mechanically" (11-27
-00:36).
+**C3. Constraint. 12 upgrade levels per building, bought in any order.**
+"About a dozen" read as 12. *Agreed.* "a dozen minor upgrades per
+building is reasonable?" (11-27 00:33); "it's the number of upgrades that
+matter, mechanically" (11-27 00:36).
 
-**C4. One town-wide multiplier makes each upgrade dearer than the last,
-with new buildings cheap to catch up.** *Agreed.* "a uniform cost
+**C4. Constraint. The j-th upgrade bought costs θ·g^U, U the number of
+upgrades bought town-wide before it, one g for the town** (monuments are
+priced by Z3). Whether "several" upgrades of a new building must be
+affordable at once is with him (batch 2). *Agreed.* "a uniform cost
 multiplier for subsequent upgrades based on what's already been
 purchased" (11-26 22:07); "when I buy a new building, I should be able
 to immediately buy several of its upgrades" (11-26 22:20).
 
-**C5. Everything is bought about when the content ends, and not long
-before.** *Agreed.* "around the time that the player finishes mastering
-all of the skills ... it shouldn't take that long to finish buying all
-of the upgrades" (11-26 22:20); "you generally cannot purchase everything
-before them, not without waiting an exceptionally long period of time"
-(11-27 00:20).
+**C5. Constraint. Every player who masters every skill and completes every
+puzzle can buy everything soon after T_end, and no player can before T_end
+without an unreasonable wait:** C ≤ E(T_end + w), with w the completion
+window (7 days is our reading; with him, batch 2), and the second half
+the C6 kind of wait. *Agreed.* "around the time that the player finishes
+mastering all of the skills ... it shouldn't take that long to finish
+buying all of the upgrades" (11-26 22:20); "you generally cannot purchase
+everything before them, not without waiting an exceptionally long period
+of time" (11-27 00:20).
 
-**C6. Leaving out one puzzle or one skill is not enough for everything,
-short of an unreasonable wait; the wall is the wait.** *Agreed.*
-"Completing every puzzle but [one] and mastering every skill but one
-shouldn't be sufficient for everything (without waiting an unreasonable
-amount of time)" (11-27 00:31); "We're not looking for a hard wall.
-We're looking for an unreasonable wall" (12-03 01:59).
+**C6. Constraint. A player who leaves out one puzzle or one skill cannot
+buy everything without an unreasonable wait:** (1 − δ_p)·E(T_end + W) < C,
+W the unreasonable wait, set by a defined method (note 148). A missing
+skill bites through its building's top level (C2). **Example:** a month
+(12-07 00:06). *Agreed.* "Completing every puzzle but [one] and mastering
+every skill but one shouldn't be sufficient for everything (without
+waiting an unreasonable amount of time)" (11-27 00:31); "We're not
+looking for a hard wall. We're looking for an unreasonable wall" (12-03
+01:59).
 
-**C7. In the limit the minor upgrades matter as much as the puzzles; the
-last few add little.** *Agreed.* "the minor upgrades are of equal
+**C7. Constraint. In the limit the upgrades multiply income as much as
+the puzzles: k¹¹ = F_max, with k the factor per level; the last few
+levels add little.** *Agreed.* "the minor upgrades are of equal
 importance to the puzzles" (11-27 00:20); "The last few can contribute
 marginally" (11-27 00:33).
 
-**C8. There is always a reason to build up.** *Agreed.* "there's always
-some incentive to build them up ... regardless of what state they might
-be in" (11-26 21:42).
+**C8. Constraint. In every state, some purchase, affordable now or
+later, raises coin income.** *Agreed.* "there's always some incentive to
+build them up ... regardless of what state they might be in" (11-26
+21:42).
 
-**C9. Absences of up to seven days are served.** *Agreed.* "if you can
-guarantee at least 7 days, that's better than I would actually ask for"
-(11-27 00:12).
+**C9. Constraint. The coin rules hold for a player who returns at least
+every 7 days.** Whether such a player must also lose nothing is with him
+(batch 2). *Agreed.* "if you can guarantee at least 7 days, that's better
+than I would actually ask for" (11-27 00:12).
 
-**C10. Coin numbers are computed from the course, never from a stand-in
-player.** *Agreed.* "the coin economy ... has to be calculated from the
-town data model" (11-30 18:03); "there is no reference anywhere. That
-completely undermines the entire philosophy here" (12-02 00:25).
+**C10. Constraint. Every coin number is a function of the course data
+alone, never of a stand-in player.** *Agreed.* "the coin economy ... has
+to be calculated from the town data model" (11-30 18:03); "there is no
+reference anywhere. That completely undermines the entire philosophy
+here" (12-02 00:25).
 
-**C11. Reviews earn: a passed review raises its building's rate for
-good, and a poor one lowers it.** *Agreed.* "it is actually important
-that reviews earn something. And what they earn it makes sense that it
-would be permanent upgrades to the rate at which a building earns. And
-at the same time, if you do poorly, it should punish that rate, right?
-That is actually an intended mechanic" (12-06 23:57).
+**C11. Constraint. A passed review permanently raises its building's
+rate, and a poor one lowers it.** Which rate is with him (batch 2).
+*Agreed.* "it is actually important that reviews earn something. And
+what they earn it makes sense that it would be permanent upgrades to the
+rate at which a building earns. And at the same time, if you do poorly,
+it should punish that rate, right? That is actually an intended
+mechanic" (12-06 23:57).
 
 ## Puzzles and monuments
 
-**Z1. A puzzle pays by the region its solutions dominate, shown as a
-radial chart.** *Agreed.* "I'm actually perfectly fine with that. That's
-intuitive and fairly easily viewable" (12-01 20:02).
+**Z1. Constraint. A puzzle's bonus B_p is computed from the region its
+solutions dominate, shown as a radial chart.** *Agreed.* "I'm actually
+perfectly fine with that. That's intuitive and fairly easily viewable"
+(12-01 20:02).
 
-**Z2. Puzzle bonuses add up into one multiplier on all coin income.**
-*Agreed.* "the multipliers from all of the different problems add
-together, but it's a fixed multiplier over the coin economy ... We want
-them to be the best upgrades possible" (11-26 22:10).
+**Z2. Constraint. F = 1 + Σ B_p multiplies all coin income.** Ours, not
+his: the equal shares B̄_p = (F_max − 1)/P. *Agreed.* "the multipliers
+from all of the different problems add together, but it's a fixed
+multiplier over the coin economy ... We want them to be the best
+upgrades possible" (11-26 22:10).
 
-**Z3. One puzzle per monument; a monument costs more than an upgrade, and
-a player can afford about one per session.** *Agreed.* "'it's puzzles'
-should be one per monument" (11-27 00:43); "It should be more expensive
-than a basic upgrade ... the player should be able to get one per
-gameplay session, if they desire. But it should be a meaningful cost"
-(11-27 01:09). A session is one return to the game. **Example:** "one
-day's income" as its size: he picked it on 12-07 02:49 and then said
-"'a days income' was a gut estimate, not a constraint" (02:49). The
-monument's price comes from a defined method (note 148 §5).
+**Z3. Constraint. One puzzle per monument; a monument costs more than any
+upgrade open when it opens, and at most what one return earns.** A
+return is one visit to the game; what one return earns is open (note 148
+§5). **Example:** one day's income: he picked it on 12-07 02:49 and then
+said "'a days income' was a gut estimate, not a constraint" (02:49).
+*Agreed.* "'it's puzzles' should be one per monument" (11-27 00:43); "It
+should be more expensive than a basic upgrade ... the player should be
+able to get one per gameplay session, if they desire. But it should be a
+meaningful cost" (11-27 01:09).
 
-**Z4. Puzzles are generated until there are enough distinct, good ones,
-with no cap.** *Agreed.* "It's to generate puzzles until you have enough
-distinct and high quality puzzles" (12-03 01:38).
+**Z4. Constraint. Puzzles are generated, with no cap on attempts, until
+there are P distinct, good ones.** *Agreed.* "It's to generate puzzles
+until you have enough distinct and high quality puzzles" (12-03 01:38).
 
-**Z5. The number of puzzles follows from the course.** *Agreed.* "The
-number of puzzles should be set by the total number of skills. Like
-that's already determined from past constraints" (12-06 23:09).
+**Z5. Constraint. P is a function of the course.** Ours: P is the most
+the leave-one-out wall (C6) allows (note 142). *Agreed.* "The number of
+puzzles should be set by the total number of skills. Like that's already
+determined from past constraints" (12-06 23:09).
 
 ## The engine
 
