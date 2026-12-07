@@ -223,7 +223,7 @@ def screened(srows, irows, fams):
                 "licence": "Public domain (published before 1930); the requested result stored in our words",
             })
     for path in sorted(sc.glob("*.tsv")):
-        if path.name == "forms.tsv":
+        if path.name in ("forms.tsv", "choices.tsv"):   # choices.tsv: the sketches at the grain of choices
             continue
         with open(path, newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):

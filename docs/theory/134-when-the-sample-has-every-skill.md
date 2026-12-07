@@ -119,17 +119,18 @@ the choosing rule alone (note 151 §4). A sketch that lists the productions
 names neither directly, so C3 as first applied screened production keys
 only.
 
-**C5. The vocabulary.** On Book I the choosing rules are the 5 gestures,
-the 4 readings that `tools/purposes.py` counts as choices, and the 60
-propositions, taught constructions and lemmas, so |V_aux| = 69. The traces
+**C5. The vocabulary.** On Book I the choosing rules are the 5 gestures and
+the 60 propositions, taught constructions and lemmas, so |V_aux| = 65 (a
+reading chooses nothing: a production reads the positions it needs off the
+figure, note 147 §4). The traces
 use 49 (2026-12-07). C2 cannot stop the screen yet.
 
 **C6. How an untraced item's keys are found, and the bound.** A sketch S
 that lists productions bounds the item's where-to-apply keys by
 
-  B(S) = { aux:g : g a gesture, or a reading S lists } ∪ { aux:c : c ∈ S proposition-level, S having another proposition-level step },
+  B(S) = { aux:g : g a gesture } ∪ { aux:c : c ∈ S proposition-level, S having another proposition-level step },
 
-because every choosing step is a gesture, a reading or a production of S,
+because every choosing step is a gesture or a production of S,
 and a proposition-level step chooses only when a later one reaches it. An
 item whose B(S) holds no key that a trace or a witness has not already
 found adds no key. Otherwise it gets a sketch at the grain of its choices:
@@ -148,10 +149,8 @@ any other.
 trace has: aux:I.14, I.19, I.20, I.24, I.25, I.32.cor1, I.37, I.39, I.41,
 c.I22, c.I42 and c.I45. The one part whose bound held aux:I.7 is sketched,
 and there I.7 is a final step, so I.7 is no key. The bound now clears all
-but 198 in-D parts: the 67 of C9, and 131 whose bound holds aux:I.21 or
-aux:I.35, both unfound, or one of the readings rec.between, rec.inside and
-rec.ray, which `tools/purposes.py` counts as choosing steps though no trace
-has them as one. On a first read of those parts I.21 concludes inside a
+but 149 in-D parts: the 67 of C9, and 82 whose bound holds aux:I.21 or
+aux:I.35, both unfound. On a first read of those parts I.21 concludes inside a
 reductio or feeds only an inequality the axioms combine, and I.35 concludes
 an equality the axioms combine; each part is sketched before either key is
 declared absent.

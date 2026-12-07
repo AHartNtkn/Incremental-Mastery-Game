@@ -69,9 +69,9 @@ def productions():
     return P
 
 
-# the steps that choose where they apply (note 147 §4; tools/purposes.py CONSTRUCTIONS)
-GESTURES = ("g.join", "g.produce", "g.circle", "g.point", "g.mark",
-            "rec.between", "rec.side", "rec.inside", "rec.ray")
+# the gestures, which choose where they apply (note 147 §4; tools/purposes.py CONSTRUCTIONS); a reading
+# chooses nothing: a production reads the positions it needs off the figure
+GESTURES = ("g.join", "g.produce", "g.circle", "g.point", "g.mark")
 
 
 def sketch_keys(r):
@@ -91,10 +91,10 @@ def bound(keys, P):
     """note 134 C6: every where-to-apply key a solution applying these productions could have. A key is
     the choosing rule alone (note 151 §4); a proposition-level step chooses only when a later
     proposition-level step reaches it (note 147 §4), so only when the sketch has another one. The
-    gestures are always possible; a reading the sketch lists is too."""
+    gestures are always possible."""
     keys = [x for k in keys for x in ([r for r in P.PRODUCTIONS if r.startswith(k + ".")] or [k])]
     pl = {k for k in keys if P.PURPOSEFUL(k)}
-    out = {f"aux:{g}" for g in GESTURES if g.startswith("g.") or g in keys}
+    out = {f"aux:{g}" for g in GESTURES}
     return out | {f"aux:{c}" for c in pl if pl - {c}}
 
 
