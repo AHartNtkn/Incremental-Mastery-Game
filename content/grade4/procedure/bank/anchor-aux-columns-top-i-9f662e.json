@@ -1,37 +1,114 @@
 {
  "id": "anchor-aux-columns-top-i-9f662e",
  "family": "step:aux:columns:top[i]",
- "numbers": "sampled (the work of sub_multi.08c1557b before step s10)",
+ "numbers": "sampled (the work of add_sub_story.2d688d0c before step s34)",
  "params": {
   "inputs": [
-   "given:s1#1"
+   "given:s27#2"
   ],
   "rule": "pv.add_ten"
  },
  "givens": {
-  "a": 25000,
-  "b": 13476,
+  "nums": [
+   3618,
+   2475,
+   1907
+  ],
+  "used": 4290,
+  "story": [
+   {
+    "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       3618,
+       2475,
+       1907
+      ]
+     }
+    ]
+   },
+   {
+    "text": "They give away 4,290 books. How many books do they have left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       8000,
+       4290
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
-   0,
-   0,
-   0,
-   5,
-   2
+   "+",
+   3618,
+   2475,
+   1907
   ],
   "s2": [
+   8,
+   1,
    6,
+   3
+  ],
+  "s3": [
+   5,
    7,
    4,
-   3,
+   2
+  ],
+  "s4": [
+   7,
+   0,
+   9,
    1
   ],
-  "s3": "regroup",
-  "s4": "look further left",
-  "s5": "look further left",
-  "s6": "take one here",
-  "s7": 4,
-  "s8": 10,
-  "s9": 9
+  "s5": 13,
+  "s6": 20,
+  "s7": "carry",
+  "s8": 0,
+  "s9": 2,
+  "s10": 8,
+  "s11": 10,
+  "s12": "carry",
+  "s13": 0,
+  "s14": 1,
+  "s15": 10,
+  "s16": 19,
+  "s17": 20,
+  "s18": "carry",
+  "s19": 0,
+  "s20": 2,
+  "s21": 5,
+  "s22": 6,
+  "s23": 8,
+  "s24": "no carry",
+  "s25": 8000,
+  "s26": [
+   "−",
+   8000,
+   4290
+  ],
+  "s27": [
+   0,
+   0,
+   0,
+   8
+  ],
+  "s28": [
+   0,
+   9,
+   2,
+   4
+  ],
+  "s29": 0,
+  "s30": "regroup",
+  "s31": "look further left",
+  "s32": "take one here",
+  "s33": 7
  },
  "traces": [
   {
@@ -42,10 +119,10 @@
      "id": "s1",
      "rule": "pv.add_ten",
      "inputs": [
-      "given:s1#1"
+      "given:s27#2"
      ],
      "result": 10,
-     "reason": "that one is ten tens: 0 becomes 10",
+     "reason": "that one is ten hundreds: 0 becomes 10",
      "aux": [
       {
        "key": "columns:top[i]",

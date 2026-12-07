@@ -1,61 +1,43 @@
 {
  "id": "anchor-aux-divide-a-used-b32430",
  "family": "step:aux:divide:a,used",
- "numbers": "sampled (the work of mixed_add_story.f547245e before step s9)",
+ "numbers": "sampled (the work of mixed_sub.93cca5e9 before step s15)",
  "params": {
   "inputs": [
-   "given:s5",
-   "given:s8"
+   "given:s9",
+   "given:s14"
   ],
   "rule": "sub.fact"
  },
  "givens": {
-  "w1": 1,
-  "n1": 3,
-  "w2": 0,
-  "n2": 3,
+  "w1": 4,
+  "n1": 1,
+  "w2": 2,
+  "n2": 2,
   "d": 4,
-  "story": [
-   {
-    "text": "Rosa mixes 1 3/4 gallons of one juice with 3/4 gallon of another. How many gallons of juice does she make?",
-    "asks": [
-     {
-      "situation": "join",
-      "q": [
-       [
-        1,
-        3
-       ],
-       [
-        0,
-        3
-       ]
-      ]
-     }
-    ]
-   }
-  ],
-  "s1": [
-   "+",
-   [
-    1,
-    3
-   ],
-   [
-    0,
-    3
-   ]
-  ],
-  "s2": "already the same",
-  "s3": [
+  "s1": "already the same",
+  "s2": [
    4,
    4
   ],
-  "s4": 7,
-  "s5": 10,
-  "s6": "make a whole",
-  "s7": 2,
-  "s8": 8
+  "s3": 16,
+  "s4": 17,
+  "s5": 8,
+  "s6": 10,
+  "s7": [
+   7,
+   1
+  ],
+  "s8": [
+   0,
+   1
+  ],
+  "s9": 7,
+  "s10": "no regroup",
+  "s11": 0,
+  "s12": "make a whole",
+  "s13": 1,
+  "s14": 4
  },
  "traces": [
   {
@@ -66,11 +48,11 @@
      "id": "s1",
      "rule": "sub.fact",
      "inputs": [
-      "given:s5",
-      "given:s8"
+      "given:s9",
+      "given:s14"
      ],
-     "result": 2,
-     "reason": "take what is used from what there is: 10 − 8",
+     "result": 3,
+     "reason": "take what is used from what there is: 7 − 4",
      "aux": [
       {
        "key": "divide:a,used",

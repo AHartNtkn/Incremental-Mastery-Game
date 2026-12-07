@@ -1,50 +1,183 @@
 {
  "id": "anchor-aux-columns-db-top-k-7b0683",
  "family": "step:aux:columns:db,top[k]",
- "numbers": "sampled (the work of mixed_add.4459b3d1 before step s19)",
+ "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s96)",
  "params": {
   "inputs": [
-   "given:s9",
-   "given:s17#0"
+   "given:s89#0",
+   "given:s44#0"
   ],
-  "rule": "sub.fact"
+  "rule": "sub.decide_no_regroup"
  },
  "givens": {
-  "w1": 3,
-  "n1": 4,
-  "w2": 2,
-  "n2": 3,
-  "d": 6,
-  "s1": "already the same",
-  "s2": [
-   6,
-   6
+  "goal": 750,
+  "done1": 252,
+  "done2": 155,
+  "cands": [
+   250,
+   300,
+   350,
+   400
   ],
-  "s3": 18,
-  "s4": 22,
-  "s5": 12,
-  "s6": 15,
-  "s7": [
+  "story": [
+   {
+    "text": "A puzzle has 750 pieces. 252 pieces are put in on the first day and 155 on the second. Which is closest to the number of pieces still to put in: 250, 300, 350 or 400?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       750,
+       252,
+       155
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   750,
+   252,
+   155
+  ],
+  "s2": [
+   0,
+   5,
+   7
+  ],
+  "s3": [
    2,
+   5,
    2
   ],
-  "s8": [
+  "s4": "regroup",
+  "s5": "take one here",
+  "s6": 4,
+  "s7": 10,
+  "s8": 8,
+  "s9": "regroup",
+  "s10": "take one here",
+  "s11": 6,
+  "s12": 14,
+  "s13": 9,
+  "s14": "no regroup",
+  "s15": 4,
+  "s16": [
+   5,
    5,
    1
   ],
-  "s9": 7,
-  "s10": "no carry",
-  "s11": 3,
-  "s12": "no carry",
-  "s13": 37,
-  "s14": "make a whole",
-  "s15": 6,
-  "s16": 36,
-  "s17": [
-   6,
+  "s17": "no regroup",
+  "s18": 3,
+  "s19": "no regroup",
+  "s20": 4,
+  "s21": "no regroup",
+  "s22": 3,
+  "s23": 343,
+  "s24": [
+   0,
+   5,
+   2
+  ],
+  "s25": 3,
+  "s26": [
+   3,
+   4,
    3
   ],
-  "s18": "no regroup"
+  "s27": 3,
+  "s28": "=",
+  "s29": "line up the places",
+  "s30": "<",
+  "s31": "settled",
+  "s32": "take it from the number",
+  "s33": 3,
+  "s34": "regroup",
+  "s35": "take one here",
+  "s36": 2,
+  "s37": 14,
+  "s38": 9,
+  "s39": "no regroup",
+  "s40": 0,
+  "s41": 93,
+  "s42": [
+   0,
+   0,
+   3
+  ],
+  "s43": 3,
+  "s44": [
+   3,
+   4,
+   3
+  ],
+  "s45": "=",
+  "s46": "line up the places",
+  "s47": "=",
+  "s48": "compare the next place",
+  "s49": "<",
+  "s50": "settled",
+  "s51": "take it from the number",
+  "s52": 3,
+  "s53": 4,
+  "s54": "no regroup",
+  "s55": 0,
+  "s56": 43,
+  "s57": [
+   3,
+   4
+  ],
+  "s58": 2,
+  "s59": [
+   3,
+   9
+  ],
+  "s60": 2,
+  "s61": "=",
+  "s62": "line up the places",
+  "s63": "<",
+  "s64": "settled",
+  "s65": "take the new one",
+  "s66": [
+   0,
+   5,
+   3
+  ],
+  "s67": 3,
+  "s68": "=",
+  "s69": "line up the places",
+  "s70": "=",
+  "s71": "compare the next place",
+  "s72": ">",
+  "s73": "settled",
+  "s74": "take the number from it",
+  "s75": "regroup",
+  "s76": "take one here",
+  "s77": 4,
+  "s78": 10,
+  "s79": 7,
+  "s80": "no regroup",
+  "s81": 0,
+  "s82": "no regroup",
+  "s83": 0,
+  "s84": [
+   7
+  ],
+  "s85": 1,
+  "s86": "<",
+  "s87": "more places wins",
+  "s88": "take the new one",
+  "s89": [
+   0,
+   0,
+   4
+  ],
+  "s90": 3,
+  "s91": "=",
+  "s92": "line up the places",
+  "s93": ">",
+  "s94": "settled",
+  "s95": "take the number from it"
  },
  "traces": [
   {
@@ -53,17 +186,23 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "sub.fact",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "given:s9",
-      "given:s17#0"
+      "given:s89#0",
+      "given:s44#0"
      ],
-     "result": 1,
-     "reason": "subtract the ones digits: 7 − 6",
+     "result": "regroup",
+     "reason": "0 is less than 3, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
      "aux": [
       {
        "key": "columns:db,top[k]",
-       "op": "sub.fact"
+       "op": "sub.decide_no_regroup"
       }
      ]
     }

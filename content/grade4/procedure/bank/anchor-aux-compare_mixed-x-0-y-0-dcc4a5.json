@@ -1,11 +1,11 @@
 {
  "id": "anchor-aux-compare_mixed-x-0-y-0-dcc4a5",
  "family": "step:aux:compare_mixed:x[0],y[0]",
- "numbers": "sampled (the work of between_test.10f3e212 before step s10)",
+ "numbers": "sampled (the work of between_test.10f3e212 before step s1)",
  "params": {
   "inputs": [
-   "given:mid#0",
-   "given:hi#0"
+   "given:lo#0",
+   "given:mid#0"
   ],
   "rule": "cmp.digits"
  },
@@ -25,16 +25,7 @@
    1,
    6
   ],
-  "stated": "<",
-  "s1": "=",
-  "s2": "compare the fractions",
-  "s3": "use the product of the denominators",
-  "s4": 12,
-  "s5": 3,
-  "s6": 8,
-  "s7": "<",
-  "s8": "<",
-  "s9": true
+  "stated": "<"
  },
  "traces": [
   {
@@ -45,11 +36,11 @@
      "id": "s1",
      "rule": "cmp.digits",
      "inputs": [
-      "given:mid#0",
-      "given:hi#0"
+      "given:lo#0",
+      "given:mid#0"
      ],
-     "result": "<",
-     "reason": "compare the wholes: 2 and 3",
+     "result": "=",
+     "reason": "compare the wholes: 2 and 2",
      "aux": [
       {
        "key": "compare_mixed:x[0],y[0]",

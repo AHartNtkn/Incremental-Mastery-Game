@@ -1,20 +1,19 @@
 {
  "id": "anchor-aux-dec.read-8fd28a",
  "family": "step:aux:dec.read",
- "numbers": "sampled (the work of dec_compare_test.7b2fd65f before step s2)",
+ "numbers": "sampled (the work of dec_closest.45a3c9a0 before step s1)",
  "params": {
   "inputs": [
-   "given:y"
+   "given:x"
   ],
   "rule": "dec.read"
  },
  "givens": {
-  "x": "0.6",
-  "y": "0.60",
-  "op": "=",
-  "s1": [
-   6,
-   10
+  "x": "0.24",
+  "cands": [
+   "0.30",
+   "0.19",
+   "0.40"
   ]
  },
  "traces": [
@@ -26,13 +25,13 @@
      "id": "s1",
      "rule": "dec.read",
      "inputs": [
-      "given:y"
+      "given:x"
      ],
      "result": [
-      60,
+      24,
       100
      ],
-     "reason": "0.60: 60 hundredths",
+     "reason": "0.24: 24 hundredths",
      "aux": [
       {
        "op": "dec.read"

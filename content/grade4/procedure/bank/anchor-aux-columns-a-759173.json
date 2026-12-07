@@ -1,51 +1,64 @@
 {
  "id": "anchor-aux-columns-a-759173",
  "family": "step:aux:columns:a",
- "numbers": "sampled (the work of dec_plot.3945a21a before step s13)",
+ "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s14)",
  "params": {
   "inputs": [
-   "given:s1#0"
+   "given:s1#1"
   ],
   "rule": "pv.split"
  },
  "givens": {
-  "x": "0.25",
-  "start": "0.20",
-  "end": "0.30",
-  "line": {
-   "intervals": 2
-  },
+  "goal": 750,
+  "done1": 252,
+  "done2": 155,
+  "cands": [
+   250,
+   300,
+   350,
+   400
+  ],
+  "story": [
+   {
+    "text": "A puzzle has 750 pieces. 252 pieces are put in on the first day and 155 on the second. Which is closest to the number of pieces still to put in: 250, 300, 350 or 400?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       750,
+       252,
+       155
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
-   25,
-   100
+   "−",
+   750,
+   252,
+   155
   ],
   "s2": [
-   20,
-   100
+   2,
+   5,
+   2
   ],
   "s3": [
-   30,
-   100
+   5,
+   5,
+   1
   ],
-  "s4": [
-   0,
-   3
-  ],
-  "s5": [
-   0,
-   2
-  ],
-  "s6": 0,
-  "s7": "no regroup",
-  "s8": 1,
-  "s9": 10,
-  "s10": 2,
-  "s11": [
-   "÷",
-   10,
-   2
-  ],
-  "s12": 5
+  "s4": 7,
+  "s5": "no carry",
+  "s6": 10,
+  "s7": "carry",
+  "s8": 0,
+  "s9": 1,
+  "s10": 3,
+  "s11": 4,
+  "s12": "no carry",
+  "s13": 407
  },
  "traces": [
   {
@@ -56,13 +69,14 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s1#0"
+      "given:s1#1"
      ],
      "result": [
+      0,
       5,
-      2
+      7
      ],
-     "reason": "write the hundredths of the number, 25, in the place-value chart, one digit per place",
+     "reason": "write the whole, 750, in the place-value chart, one digit per place",
      "aux": [
       {
        "key": "columns:a",

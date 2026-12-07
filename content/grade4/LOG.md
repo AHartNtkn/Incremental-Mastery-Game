@@ -1296,10 +1296,12 @@ failed the translation on one high finding and three medium ones.
       `pv.hundredths_as_tenths`, item 78); a count of tens as a number is
       `pv.term_tens`; `pv.times10` is gone.
     - *Nodes titled from families and anchored by sampled problems.* Every
-      one-step atom's anchor is a problem written for its step alone
-      (`construct.anchor_order`, note 147 C5); a where-step's anchor is its
-      step on the sampled work it came from (item 90), which stays on the
-      skill side. A node is titled by its step's name.
+      one-step atom's anchor poses its step alone, on the inputs it had on
+      the sampled work it came from (`construct.anchor_order`, note 147
+      C5), and a where-step's anchor is its step on that work with the
+      earlier steps done (item 90). Both stay on the skill side: what
+      crosses is the step's definition, never the anchor (`skills.json`;
+      twelfth review: "written for its step" read as new inputs). A node is titled by its step's name.
     - *A declared family equivalence with a false reason.* Removed:
       under ruling 10 no family is a node.
     - *A sampled trace's chart crossing as a step's layout.* Grade 4 has
@@ -1471,11 +1473,20 @@ failed the translation on one high finding and three medium ones.
       numbers compared is no choice however the chart came to be written.
       A where-step's checker refuses inputs its operation does not apply
       to (`productions.where_ok`). "Take one from" covers the places
-      looked at on the way. Titles of an operation's choice say "what to use";
+      looked at on the way. *Twelfth review:* reading the ones digit to
+      test 2, 5 or 10 is a taught method (`by_ones_digit`), so which digit
+      is read is a choice (the method is not taught: another method of
+      each problem needs fewer units); a where-step's anchor is, among the
+      occurrences above, the one where the fewest other ways to take the
+      inputs pass its checker (`split_anchor.passing`); either factor 1 is
+      `mul.one`. Kept: a result-judged choice still passes some wrong
+      inputs that give the same result (a comparison has three results);
+      grouping problems until a guess passes at most MAX_GUESS is the
+      problem side's (design A5), and the anchor is not posed. Titles of an operation's choice say "what to use";
       nine anchors' reasons now say what they show.
-    The bag, on 364 problems: 221 skills (120 one-step, 101 where-steps,
-    57 of them `aux:<operation>`) and 157 edges, 2 deep. Four unit sets
-    of 221 tie on units; steps pick one (5,489 steps over the bank
-    against 5,498 to 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
+    The bag, on 364 problems: 221 skills (119 one-step, 102 where-steps,
+    58 of them `aux:<operation>`) and 158 edges, 2 deep. Two unit sets
+    of 221 tie on units; steps pick one (5,561 steps over the bank
+    against 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is
     named generally, "multiply", from `names.json` `ops`).

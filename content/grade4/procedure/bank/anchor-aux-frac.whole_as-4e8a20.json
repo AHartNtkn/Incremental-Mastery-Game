@@ -1,7 +1,7 @@
 {
  "id": "anchor-aux-frac.whole_as-4e8a20",
  "family": "step:aux:frac.whole_as",
- "numbers": "sampled (the work of frac_from_whole.17e9c416 before step s1)",
+ "numbers": "sampled (the work of mixed_sum_test.7a41b80b before step s2)",
  "params": {
   "inputs": [
    "given:d"
@@ -9,11 +9,15 @@
   "rule": "frac.whole_as"
  },
  "givens": {
+  "wholes": 1,
   "nums": [
-   5,
-   1
+   4,
+   3
   ],
-  "d": 8
+  "d": 8,
+  "t_w": 1,
+  "t_n": 7,
+  "s1": "already the same"
  },
  "traces": [
   {
@@ -30,7 +34,7 @@
       8,
       8
      ],
-     "reason": "one whole is 8/8",
+     "reason": "a whole is 8/8",
      "aux": [
       {
        "op": "frac.whole_as"

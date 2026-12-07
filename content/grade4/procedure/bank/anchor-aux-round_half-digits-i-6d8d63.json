@@ -1,27 +1,106 @@
 {
  "id": "anchor-aux-round_half-digits-i-6d8d63",
  "family": "step:aux:round_half:digits[i]",
- "numbers": "sampled (the work of round_test.4a3f8387 before step s5)",
+ "numbers": "sampled (the work of estimate_total.5e616103 before step s48)",
  "params": {
   "inputs": [
-   "given:s1#2"
+   "given:s44#2"
   ],
   "rule": "copy"
  },
  "givens": {
-  "n": 32974,
-  "unit": 10,
-  "target": 32970,
+  "nums": [
+   648,
+   352,
+   715
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       600,
+       400,
+       700
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
+   8,
    4,
-   7,
-   9,
+   6
+  ],
+  "s2": 2,
+  "s3": 0,
+  "s4": 0,
+  "s5": 6,
+  "s6": 600,
+  "s7": 50,
+  "s8": 650,
+  "s9": 3,
+  "s10": [
+   0,
+   5,
+   6
+  ],
+  "s11": 3,
+  "s12": "=",
+  "s13": "line up the places",
+  "s14": "=",
+  "s15": "compare the next place",
+  "s16": "<",
+  "s17": "settled",
+  "s18": "round down",
+  "s19": [
    2,
+   5,
    3
   ],
-  "s2": 1,
-  "s3": 0,
-  "s4": 7
+  "s20": 2,
+  "s21": 0,
+  "s22": 0,
+  "s23": 3,
+  "s24": 300,
+  "s25": 50,
+  "s26": 350,
+  "s27": 3,
+  "s28": [
+   0,
+   5,
+   3
+  ],
+  "s29": 3,
+  "s30": "=",
+  "s31": "line up the places",
+  "s32": "=",
+  "s33": "compare the next place",
+  "s34": "=",
+  "s35": "compare the next place",
+  "s36": ">",
+  "s37": "round up",
+  "s38": [
+   0,
+   0,
+   1
+  ],
+  "s39": 0,
+  "s40": 0,
+  "s41": 4,
+  "s42": "no carry",
+  "s43": 400,
+  "s44": [
+   5,
+   1,
+   7
+  ],
+  "s45": 2,
+  "s46": 0,
+  "s47": 0
  },
  "traces": [
   {
@@ -32,10 +111,10 @@
      "id": "s1",
      "rule": "copy",
      "inputs": [
-      "given:s1#2"
+      "given:s44#2"
      ],
-     "result": 9,
-     "reason": "the multiple below: the hundreds stay 9",
+     "result": 7,
+     "reason": "the multiple below: the hundreds stay 7",
      "aux": [
       {
        "key": "round_half:digits[i]",

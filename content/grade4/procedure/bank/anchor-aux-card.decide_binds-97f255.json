@@ -1,69 +1,74 @@
 {
  "id": "anchor-aux-card.decide_binds-97f255",
  "family": "step:aux:card.decide_binds",
- "numbers": "sampled (the work of round_cards.99f4ada2 before step s28)",
+ "numbers": "sampled (the work of round_cards.d1981499 before step s35)",
  "params": {
   "inputs": [
-   "given:s24"
+   "given:s30"
   ],
   "rule": "card.decide_binds"
  },
  "givens": {
   "cards": [
    9,
-   6,
-   7,
-   2
+   3,
+   8,
+   5
   ],
-  "target": 9700,
-  "unit": 100,
-  "want": "any",
-  "s1": 50,
+  "target": 4000,
+  "unit": 1000,
+  "want": "greatest",
+  "s1": 500,
   "s2": [
    0,
    0,
-   7,
-   9
+   0,
+   4
   ],
   "s3": [
+   0,
    0,
    5
   ],
   "s4": 0,
-  "s5": "regroup",
-  "s6": "take one here",
-  "s7": 6,
-  "s8": 10,
-  "s9": 5,
-  "s10": 6,
-  "s11": 9,
-  "s12": 9750,
-  "s13": 9749,
+  "s5": 0,
+  "s6": "regroup",
+  "s7": "take one here",
+  "s8": 3,
+  "s9": 10,
+  "s10": 5,
+  "s11": 3,
+  "s12": 4500,
+  "s13": 4499,
   "s14": [
    9,
-   4,
-   7,
-   9
-  ],
-  "s15": "=",
-  "s16": "it fits",
-  "s17": "=",
-  "s18": "it fits",
-  "s19": [
    9,
+   4,
+   4
+  ],
+  "s15": 9,
+  "s16": ">",
+  "s17": "it fits",
+  "s18": ">",
+  "s19": "too big",
+  "s20": 8,
+  "s21": ">",
+  "s22": "it fits",
+  "s23": ">",
+  "s24": "too big",
+  "s25": 5,
+  "s26": ">",
+  "s27": "it fits",
+  "s28": ">",
+  "s29": "too big",
+  "s30": "=",
+  "s31": "it fits",
+  "s32": "<",
+  "s33": "it fits",
+  "s34": [
+   3,
    3
-  ],
-  "s20": "still binds",
-  "s21": "still binds",
-  "s22": "=",
-  "s23": "it fits",
-  "s24": "<",
-  "s25": "it fits",
-  "s26": [
-   6,
-   2
-  ],
-  "s27": "still binds"
+  ]
  },
  "traces": [
   {
@@ -74,10 +79,10 @@
      "id": "s1",
      "rule": "card.decide_binds",
      "inputs": [
-      "given:s24"
+      "given:s30"
      ],
-     "result": "no longer binds",
-     "reason": "6 is less than 7: the number is below 9,749 whatever comes next",
+     "result": "still binds",
+     "reason": "3 equals 3: the least number still limits the next place",
      "kind": "decision",
      "options": [
       "still binds",

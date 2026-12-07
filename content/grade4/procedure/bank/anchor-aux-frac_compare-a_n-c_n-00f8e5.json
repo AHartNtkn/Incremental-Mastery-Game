@@ -1,34 +1,27 @@
 {
  "id": "anchor-aux-frac_compare-a_n-c_n-00f8e5",
  "family": "step:aux:frac_compare:a_n,c_n",
- "numbers": "sampled (the work of order_fractions.27af9b0d before step s8)",
+ "numbers": "sampled (the work of whole_times_test.173ddda0 before step s3)",
  "params": {
   "inputs": [
-   "given:f3#0",
-   "given:f1#0"
+   "given:s2#0",
+   "given:c_n"
   ],
   "rule": "frac.decide_num_same"
  },
  "givens": {
-  "f1": [
-   2,
-   3
-  ],
-  "f2": [
-   3,
-   8
-  ],
-  "f3": [
-   5,
-   6
-  ],
-  "s1": "use the product of the numerators",
-  "s2": 6,
-  "s3": 16,
-  "s4": 9,
-  "s5": "<",
-  "s6": "go lower",
-  "s7": 0
+  "k": 5,
+  "a_n": 3,
+  "a_d": 4,
+  "m": 1,
+  "c_n": 15,
+  "c_d": 20,
+  "stated": "=",
+  "s1": 15,
+  "s2": [
+   15,
+   4
+  ]
  },
  "traces": [
   {
@@ -39,11 +32,11 @@
      "id": "s1",
      "rule": "frac.decide_num_same",
      "inputs": [
-      "given:f3#0",
-      "given:f1#0"
+      "given:s2#0",
+      "given:c_n"
      ],
-     "result": "use the product of the numerators",
-     "reason": "neither 5 nor 2 is a multiple of the other: use 5 × 2",
+     "result": "already the same",
+     "reason": "both have 15 parts: the numerators are already the same",
      "kind": "decision",
      "options": [
       "already the same",

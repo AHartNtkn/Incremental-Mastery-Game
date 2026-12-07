@@ -1,24 +1,64 @@
 {
  "id": "anchor-aux-dec.write-fa9952",
  "family": "step:aux:dec.write",
- "numbers": "sampled (the work of dec_less_model.4b0db178 before step s3)",
+ "numbers": "sampled (the work of dec_between.37d12e80 before step s30)",
  "params": {
   "inputs": [
-   "given:s2",
-   "given:s1#1"
+   "given:s7",
+   "given:s2#1"
   ],
   "rule": "dec.write"
  },
  "givens": {
-  "model": [
-   100,
-   9
-  ],
+  "x": "1.2",
+  "y": "1.35",
   "s1": [
-   9,
+   12,
+   10
+  ],
+  "s2": [
+   135,
    100
   ],
-  "s2": 8
+  "s3": "scale one fraction",
+  "s4": "scale the first",
+  "s5": 10,
+  "s6": 120,
+  "s7": 127,
+  "s8": [
+   7,
+   2,
+   1
+  ],
+  "s9": 3,
+  "s10": [
+   0,
+   2,
+   1
+  ],
+  "s11": 3,
+  "s12": "=",
+  "s13": "line up the places",
+  "s14": "=",
+  "s15": "compare the next place",
+  "s16": "=",
+  "s17": "compare the next place",
+  "s18": ">",
+  "s19": ">",
+  "s20": [
+   5,
+   3,
+   1
+  ],
+  "s21": 3,
+  "s22": "=",
+  "s23": "line up the places",
+  "s24": "=",
+  "s25": "compare the next place",
+  "s26": "<",
+  "s27": "settled",
+  "s28": "<",
+  "s29": "keep it"
  },
  "traces": [
   {
@@ -29,11 +69,11 @@
      "id": "s1",
      "rule": "dec.write",
      "inputs": [
-      "given:s2",
-      "given:s1#1"
+      "given:s7",
+      "given:s2#1"
      ],
-     "result": "0.08",
-     "reason": "8 hundredths as a decimal",
+     "result": "1.27",
+     "reason": "127 hundredths as a decimal",
      "aux": [
       {
        "op": "dec.write"

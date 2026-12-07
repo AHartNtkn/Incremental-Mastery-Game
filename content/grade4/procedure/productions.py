@@ -352,8 +352,8 @@ def canonical(rule, v):
         return "pv.combine"
     if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
         rule = "div.fact"
-    if rule == "mul.fact" and _int(*v) and v[1] == 1:
-        return "mul.one"
+    if rule == "mul.fact" and _int(*v) and 1 in v[:2]:
+        return "mul.one"        # either factor 1 (twelfth review: 1 × 5 was a fact, 5 × 1 not)
     if rule == "div.fact" and _int(*v) and v[1] == 1:
         return "div.one"
     if rule == "div.fact" and _int(*v) and v[0] == v[1] >= 1:
@@ -511,9 +511,9 @@ PRODUCTIONS = {
     # 1 group of a number is the number (inputs: the number, 1)
     "div.one": dict(role="infer", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[1] == 1),
     "div.self": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 1),
-    "mul.one": dict(role="infer", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[1] == 1),
+    "mul.one": dict(role="infer", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _int(*v) and 1 in v and 0 <= v[0] * v[1] <= 9_999_999),
     # whether a place of a factor takes part in the partial products
-    "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v) and v[1] != 1),
+    "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v) and 1 not in v),
     "div.fact": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                      in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 9 and 0 <= v[0] <= 9 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],

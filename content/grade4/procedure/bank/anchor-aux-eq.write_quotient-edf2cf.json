@@ -1,27 +1,40 @@
 {
  "id": "anchor-aux-eq.write_quotient-edf2cf",
  "family": "step:aux:eq.write_quotient",
- "numbers": "sampled (the work of equation_div.737cf918 before step s2)",
+ "numbers": "sampled (the work of equations_mul_div.fba311f4 before step s14)",
  "params": {
   "inputs": [
-   "given:s1#1",
-   "given:s1#2",
+   "given:s13#1",
+   "given:s13#2",
    "given:letter"
   ],
   "rule": "eq.write_quotient"
  },
  "givens": {
-  "total": 36,
-  "each": 4,
-  "letter": "b",
+  "a": 6,
+  "b": 12,
+  "c": 4,
+  "letter": "c",
   "story": [
    {
-    "text": "Pens cost $4 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+    "text": "Sam buys 6 packs with 12 cards in each,",
     "asks": [
      {
-      "situation": "how_many_groups",
+      "situation": "equal_groups_total",
       "q": [
-       36,
+       6,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and shares all the cards equally among 4 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       72,
        4
       ]
      }
@@ -29,8 +42,33 @@
    }
   ],
   "s1": [
+   "×",
+   6,
+   12
+  ],
+  "s2": [
+   2,
+   1
+  ],
+  "s3": 6,
+  "s4": 60,
+  "s5": 12,
+  "s6": [
+   0,
+   6
+  ],
+  "s7": [
+   2,
+   1
+  ],
+  "s8": 2,
+  "s9": 7,
+  "s10": "no carry",
+  "s11": 72,
+  "s12": "6 × 12 = 72",
+  "s13": [
    "÷",
-   36,
+   72,
    4
   ]
  },
@@ -43,12 +81,12 @@
      "id": "s1",
      "rule": "eq.write_quotient",
      "inputs": [
-      "given:s1#1",
-      "given:s1#2",
+      "given:s13#1",
+      "given:s13#2",
       "given:letter"
      ],
-     "result": "36 ÷ 4 = b",
-     "reason": "write the equation, with the letter b for the number of pens",
+     "result": "72 ÷ 4 = c",
+     "reason": "write the equation, with the letter c for each friend's cards",
      "aux": [
       {
        "op": "eq.write_quotient"

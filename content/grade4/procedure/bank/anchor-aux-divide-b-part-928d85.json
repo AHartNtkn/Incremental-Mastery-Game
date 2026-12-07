@@ -1,25 +1,92 @@
 {
  "id": "anchor-aux-divide-b-part-928d85",
  "family": "step:aux:divide:b,part",
- "numbers": "sampled (the work of div_1digit.10b45cab before step s4)",
+ "numbers": "sampled (the work of W-factors_story-test.ends_0_or_5 before step s55)",
  "params": {
   "inputs": [
-   "given:s3",
-   "given:b"
+   "given:s5#1",
+   "given:s51"
   ],
   "rule": "div.decide_divide"
  },
  "givens": {
-  "a": 2659,
-  "b": 8,
-  "s1": [
-   9,
-   5,
-   6,
+  "n": 70,
+  "story": [
+   {
+    "text": "70 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+    "asks": [
+     {
+      "situation": "arrays",
+      "q": [
+       70
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": 70,
+  "s2": [
+   1,
+   70
+  ],
+  "s3": 2,
+  "s4": "try it",
+  "s5": [
+   0,
+   7
+  ],
+  "s6": true,
+  "s7": "write the pair",
+  "s8": "divide",
+  "s9": 3,
+  "s10": 6,
+  "s11": 1,
+  "s12": 10,
+  "s13": "divide",
+  "s14": 5,
+  "s15": 10,
+  "s16": 0,
+  "s17": 35,
+  "s18": 3,
+  "s19": "try it",
+  "s20": "divide",
+  "s21": 2,
+  "s22": 6,
+  "s23": 1,
+  "s24": 10,
+  "s25": "divide",
+  "s26": 3,
+  "s27": 9,
+  "s28": 1,
+  "s29": false,
+  "s30": "go on",
+  "s31": 4,
+  "s32": "try it",
+  "s33": "divide",
+  "s34": 1,
+  "s35": 4,
+  "s36": 3,
+  "s37": 30,
+  "s38": "divide",
+  "s39": 7,
+  "s40": 28,
+  "s41": [
+   8,
    2
   ],
-  "s2": "zero in this place",
-  "s3": 26
+  "s42": "regroup",
+  "s43": "take one here",
+  "s44": 2,
+  "s45": 10,
+  "s46": 2,
+  "s47": "no regroup",
+  "s48": 0,
+  "s49": false,
+  "s50": "go on",
+  "s51": 5,
+  "s52": "try it",
+  "s53": true,
+  "s54": "write the pair"
  },
  "traces": [
   {
@@ -30,11 +97,11 @@
      "id": "s1",
      "rule": "div.decide_divide",
      "inputs": [
-      "given:s3",
-      "given:b"
+      "given:s5#1",
+      "given:s51"
      ],
      "result": "divide",
-     "reason": "26 hundreds is at least 8: make groups of 8",
+     "reason": "7 tens is at least 5: make groups of 5",
      "kind": "decision",
      "options": [
       "divide",

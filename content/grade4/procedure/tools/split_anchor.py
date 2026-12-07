@@ -57,7 +57,9 @@ def main():
             # for most often on the traces, so the skill is taught where it is mostly used; then one that does that
             # operation in its own form (a fact, where the values gave the call one); then one the method's text
             # reached after making the same choice before (a later column, the next number tried), so the work on
-            # the page holds wrong inputs to take; the first such in the bank's order
+            # the page holds wrong inputs to take; between those, the one where the fewest of the other ways to take
+            # the inputs pass (`passing`, twelfth review: a comparison's result passed most wrong choices); the first
+            # such in the bank's order
             occ = [(b, t["method"], s, k) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
                    for k, s in enumerate(t["steps"]) if rule in construct.aux_keys(s)]
@@ -75,7 +77,7 @@ def main():
                 op = op_of(s)
                 steps = next(t for t in b["traces"] if t["method"] == m)["steps"]
                 again = any(rule in construct.aux_keys(x) for x in steps[:k])
-                return (-uses[op], s["rule"] != op, not again)
+                return (-uses[op], s["rule"] != op, passing(b, steps, k, s), not again)
             q_, m_, st, _ = min(occ, key=score)
             a = where_step(q_, m_, st, rule)
         else:
@@ -122,6 +124,56 @@ def main():
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
     print(f"{len(spl['atoms'])} atoms, {sum(1 for a in an['anchors'] if not any(q['id'] == an['anchors'][a] for q in written))} anchored by sampled problems, "
           f"{len(written)} single-step problems written")
+
+
+def passing(b, steps, k, s):
+    """The share of the ways to take a choice's inputs from its page (the givens and the results before step k,
+    each whole and each part, of the sort each input takes) that its checker accepts, among those its operation
+    applies to (productions.where_ok, where_applies). 1 where they cannot be counted."""
+    import itertools
+    key = lambda v: json.dumps(v, sort_keys=True, default=str)
+    seen = {}
+    for v in list(b["givens"].values()) + [x["result"] for x in steps[:k]]:
+        for x in [v] + (list(v) if isinstance(v, (list, tuple)) else []):
+            seen.setdefault(key(x), x)
+    S, R = P.SORTS, getattr(P, "REFINE", {})
+
+    def fit(tk, v):
+        try:
+            return S[tk[0]](v) and (tk[1] is None or R[tk[0]](v) in tk[1])
+        except Exception:
+            return False
+
+    def value(ref):
+        kind, _, rest = ref.partition(":")
+        name, _, comp = rest.partition("#")
+        if kind == "place":
+            return int(name)
+        v = b["givens"][name] if kind == "given" else next(x["result"] for x in steps if x["id"] == name)
+        for c in comp.split("#") if comp else []:
+            v = v[int(c)]
+        return v
+    best = 1.0
+    for ax in s.get("aux") or []:
+        c = ax.get("call")
+        if c and c.get("out") is None:
+            continue
+        rule, ins, res = (ax["op"], c["inputs"], value(c["out"])) if c else (s["rule"], s["inputs"], s["result"])
+        vals = [value(r) for r in ins]
+        for ps in P.PORTS.get(rule, []):
+            toks = [construct.parse_token(x) for x in ps]
+            if len(toks) != len(vals) or not all(t[2] == t[3] == 1 and fit(t, v) for t, v in zip(toks, vals)):
+                continue
+            pools = [[v for v in seen.values() if fit(t, v)] for t in toks]
+            size = 1
+            for pl in pools:
+                size *= len(pl)
+            if size > 20_000:
+                continue
+            ok = [x for x in itertools.product(*pools) if P.where_applies(rule, list(x))]
+            if ok:
+                best = min(best, sum(P.where_ok(rule, list(x), res) for x in ok) / len(ok))
+    return best
 
 
 def where_step(q, method, st, atom):

@@ -1,110 +1,47 @@
 {
  "id": "anchor-aux-round_half-mid-n-0a2ad0",
  "family": "step:aux:round_half:mid,n",
- "numbers": "sampled (the work of estimate_total.5e616103 before step s41)",
+ "numbers": "sampled (the work of round.c9b466b6 before step s11)",
  "params": {
   "inputs": [
-   "given:nums#2",
-   "given:s40"
+   "given:n",
+   "given:s10"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
-  "nums": [
-   648,
-   352,
-   715
-  ],
-  "unit": 100,
-  "story": [
-   {
-    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-    "asks": [
-     {
-      "situation": "join",
-      "q": [
-       600,
-       400,
-       700
-      ]
-     }
-    ]
-   }
-  ],
+  "n": 88678,
+  "unit": 1000,
   "s1": [
    8,
-   4,
-   6
+   7,
+   6,
+   8,
+   8
   ],
-  "s2": 2,
-  "s3": "round down",
+  "s2": 3,
+  "s3": 0,
   "s4": 0,
   "s5": 0,
-  "s6": 6,
-  "s7": 600,
-  "s8": [
-   2,
-   5,
-   3
-  ],
-  "s9": 2,
-  "s10": 0,
-  "s11": 0,
-  "s12": 3,
-  "s13": 300,
-  "s14": 50,
-  "s15": 350,
-  "s16": 3,
-  "s17": [
-   0,
-   5,
-   3
-  ],
-  "s18": 3,
-  "s19": "=",
-  "s20": "line up the places",
-  "s21": "=",
-  "s22": "compare the next place",
-  "s23": "=",
-  "s24": "compare the next place",
-  "s25": ">",
-  "s26": "round up",
-  "s27": [
-   0,
-   0,
-   1
-  ],
-  "s28": 0,
-  "s29": 0,
-  "s30": 4,
-  "s31": "no carry",
-  "s32": 400,
-  "s33": [
-   5,
-   1,
-   7
-  ],
-  "s34": 2,
-  "s35": 0,
-  "s36": 0,
-  "s37": 7,
-  "s38": 700,
-  "s39": 50,
-  "s40": 750
+  "s6": 8,
+  "s7": 8,
+  "s8": 88000,
+  "s9": 500,
+  "s10": 88500
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
      "rule": "pv.count_places",
      "inputs": [
-      "given:s33"
+      "given:s1"
      ],
-     "result": 3,
-     "reason": "count the places of the number of books: 3",
+     "result": 5,
+     "reason": "count the places of the number: 5",
      "aux": [
       {
        "key": "round_half:mid,n",
@@ -116,14 +53,16 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "given:s40"
+      "given:s10"
      ],
      "result": [
       0,
+      0,
       5,
-      7
+      8,
+      8
      ],
-     "reason": "write the halfway number, 750, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 88,500, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -131,8 +70,8 @@
      "inputs": [
       "step:s2"
      ],
-     "result": 3,
-     "reason": "count the places of the halfway number: 3"
+     "result": 5,
+     "reason": "count the places of the halfway number: 5"
     },
     {
      "id": "s4",
@@ -142,7 +81,7 @@
       "step:s3"
      ],
      "result": "=",
-     "reason": "3 places and 3 places",
+     "reason": "5 places and 5 places",
      "aux": [
       {
        "key": "compare_big:na,nb",
@@ -169,11 +108,11 @@
      "id": "s6",
      "rule": "cmp.digits",
      "inputs": [
-      "given:s33#2",
-      "step:s2#2"
+      "given:s1#4",
+      "step:s2#4"
      ],
      "result": "=",
-     "reason": "compare the hundreds: 7 and 7",
+     "reason": "compare the ten-thousands: 8 and 8",
      "after": [
       "step:s5"
      ],
@@ -191,7 +130,7 @@
       "step:s6"
      ],
      "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -203,13 +142,47 @@
      "id": "s8",
      "rule": "cmp.digits",
      "inputs": [
-      "given:s33#1",
-      "step:s2#1"
+      "given:s1#3",
+      "step:s2#3"
      ],
-     "result": "<",
-     "reason": "compare the tens: 1 and 5",
+     "result": "=",
+     "reason": "compare the thousands: 8 and 8",
      "after": [
       "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s1#2",
+      "step:s2#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 6 and 5",
+     "after": [
+      "step:s9"
      ],
      "aux": [
       {

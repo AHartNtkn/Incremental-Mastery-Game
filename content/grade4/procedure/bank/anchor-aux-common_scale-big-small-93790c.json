@@ -1,26 +1,47 @@
 {
  "id": "anchor-aux-common_scale-big-small-93790c",
  "family": "step:aux:common_scale:big,small",
- "numbers": "sampled (the work of equiv_test_model.1632b366 before step s5)",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s16)",
  "params": {
   "inputs": [
-   "given:s1",
-   "given:a_d"
+   "given:f3#1",
+   "given:f1#1"
   ],
   "rule": "div.fact"
  },
  "givens": {
-  "a_n": 1,
-  "a_d": 2,
-  "model": [
-   4,
-   2
+  "f1": [
+   2,
+   3
   ],
-  "stated": "=",
-  "s1": 4,
-  "s2": 2,
-  "s3": "scale one fraction",
-  "s4": "scale the first"
+  "f2": [
+   3,
+   8
+  ],
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the denominators",
+  "s2": 24,
+  "s3": 9,
+  "s4": 16,
+  "s5": [
+   9
+  ],
+  "s6": 1,
+  "s7": [
+   6,
+   1
+  ],
+  "s8": 2,
+  "s9": "<",
+  "s10": "more places wins",
+  "s11": "<",
+  "s12": "go lower",
+  "s13": 0,
+  "s14": "scale one fraction",
+  "s15": "scale the second"
  },
  "traces": [
   {
@@ -31,11 +52,11 @@
      "id": "s1",
      "rule": "div.fact",
      "inputs": [
-      "given:s1",
-      "given:a_d"
+      "given:f3#1",
+      "given:f1#1"
      ],
      "result": 2,
-     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "reason": "6 ÷ 3: 3 × 2 = 6",
      "aux": [
       {
        "key": "common_scale:big,small",

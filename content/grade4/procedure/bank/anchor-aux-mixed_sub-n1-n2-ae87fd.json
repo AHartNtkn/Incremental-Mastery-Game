@@ -1,68 +1,29 @@
 {
  "id": "anchor-aux-mixed_sub-n1-n2-ae87fd",
  "family": "step:aux:mixed_sub:n1,n2",
- "numbers": "sampled (the work of mixed_add_sub.fdf5f89c before step s9)",
+ "numbers": "sampled (the work of mixed_sub.bf3e0b57 before step s7)",
  "params": {
   "inputs": [
    "given:s5",
-   "given:s2#2"
+   "given:n2"
   ],
   "rule": "sub.fact"
  },
  "givens": {
-  "w1": 3,
-  "n1": 2,
-  "w2": 4,
-  "n2": 5,
-  "w3": 2,
-  "n3": 4,
-  "d": 8,
-  "story": [
-   {
-    "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
-    "asks": [
-     {
-      "situation": "join",
-      "q": [
-       3,
-       2,
-       4,
-       5
-      ]
-     }
-    ]
-   },
-   {
-    "text": "The baker uses 2 4/8 cups. How many cups of flour are left?",
-    "asks": [
-     {
-      "situation": "take_away",
-      "q": [
-       2,
-       4
-      ]
-     }
-    ]
-   }
+  "w1": 8,
+  "n1": 3,
+  "w2": 3,
+  "n2": 7,
+  "d": 10,
+  "s1": "already the same",
+  "s2": "trade a whole",
+  "s3": 7,
+  "s4": [
+   10,
+   10
   ],
-  "s1": [
-   "+",
-   3,
-   2,
-   4,
-   5
-  ],
-  "s2": [
-   "−",
-   2,
-   4
-  ],
-  "s3": "already the same",
-  "s4": 7,
-  "s5": 7,
-  "s6": "keep the fraction",
-  "s7": "subtract as is",
-  "s8": 5
+  "s5": 13,
+  "s6": 4
  },
  "traces": [
   {
@@ -74,10 +35,10 @@
      "rule": "sub.fact",
      "inputs": [
       "given:s5",
-      "given:s2#2"
+      "given:n2"
      ],
-     "result": 3,
-     "reason": "take the parts taken away from the parts: 7 − 4",
+     "result": 6,
+     "reason": "take the parts taken away from the parts: 13 − 7",
      "aux": [
       {
        "key": "mixed_sub:n1,n2",

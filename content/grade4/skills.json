@@ -1136,6 +1136,11 @@
    "kind": "domain",
    "weight": 0.0
   },
+  "D92bb7b368904": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "D92cb1dd9ecc9": {
    "in_scope": false,
    "kind": "domain",
@@ -1697,6 +1702,11 @@
    "weight": 0.0
   },
   "Ddbffe92bc9cb": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
+  "Ddc960471c043": {
    "in_scope": false,
    "kind": "domain",
    "weight": 0.0
@@ -2869,9 +2879,15 @@
    "step": {
     "aux": {
      "key": "columns:db,top[k]",
-     "op": "sub.fact"
+     "op": "sub.decide_no_regroup"
     },
-    "rule": "sub.fact"
+    "feature": "the top digit is smaller than the digit taken away",
+    "kind": "decision",
+    "options": [
+     "regroup",
+     "no regroup"
+    ],
+    "rule": "sub.decide_no_regroup"
    }
   },
   "aux:columns:s_": {
@@ -3133,6 +3149,14 @@
      "op": "pv.term"
     },
     "rule": "pv.term"
+   }
+  },
+  "aux:fac.is_prime": {
+   "step": {
+    "aux": {
+     "op": "fac.is_prime"
+    },
+    "rule": "fac.is_prime"
    }
   },
   "aux:fac.one": {
@@ -4266,11 +4290,6 @@
   "test.equal": {
    "step": {
     "rule": "test.equal"
-   }
-  },
-  "test.even": {
-   "step": {
-    "rule": "test.even"
    }
   },
   "test.relation": {

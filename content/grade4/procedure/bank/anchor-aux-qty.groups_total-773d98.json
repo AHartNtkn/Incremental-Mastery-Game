@@ -1,51 +1,64 @@
 {
  "id": "anchor-aux-qty.groups_total-773d98",
  "family": "step:aux:qty.groups_total",
- "numbers": "sampled (the work of hours_fraction.04abe5e1 before step s18)",
+ "numbers": "sampled (the work of order_lengths.c150836f before step s19)",
  "params": {
   "inputs": [
-   "given:n",
-   "given:s17"
+   "given:qs#2",
+   "given:s4"
   ],
   "rule": "qty.groups_total"
  },
  "givens": {
-  "w": 2,
-  "n": 3,
-  "d": 4,
-  "to": "min",
-  "from": "h",
-  "s1": 60,
+  "qs": [
+   120,
+   3,
+   8,
+   100
+  ],
+  "units": [
+   "in",
+   "yd",
+   "ft",
+   "in"
+  ],
+  "small": "in",
+  "mid": "ft",
+  "s1": 3,
   "s2": [
    "×",
-   2,
-   60
+   3,
+   3
   ],
-  "s3": [
-   0,
-   6
-  ],
+  "s3": 9,
   "s4": 12,
-  "s5": 120,
+  "s5": [
+   "×",
+   9,
+   12
+  ],
   "s6": [
-   "÷",
-   60,
-   4
+   2,
+   1
   ],
-  "s7": [
+  "s7": 9,
+  "s8": 90,
+  "s9": 18,
+  "s10": [
    0,
-   6
+   9
   ],
-  "s8": "divide",
-  "s9": 1,
-  "s10": 4,
-  "s11": 2,
-  "s12": 20,
-  "s13": "divide",
-  "s14": 5,
-  "s15": 20,
-  "s16": 0,
-  "s17": 15
+  "s11": [
+   8,
+   1
+  ],
+  "s12": 8,
+  "s13": 10,
+  "s14": "carry",
+  "s15": 0,
+  "s16": 1,
+  "s17": 1,
+  "s18": 108
  },
  "traces": [
   {
@@ -56,15 +69,15 @@
      "id": "s1",
      "rule": "qty.groups_total",
      "inputs": [
-      "given:n",
-      "given:s17"
+      "given:qs#2",
+      "given:s4"
      ],
      "result": [
       "×",
-      3,
-      15
+      8,
+      12
      ],
-     "reason": "3 of those parts",
+     "reason": "8 of the large unit is 8 groups of 12 of the small unit",
      "aux": [
       {
        "op": "qty.groups_total"

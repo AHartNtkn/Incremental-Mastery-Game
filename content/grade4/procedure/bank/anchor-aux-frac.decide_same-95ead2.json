@@ -1,42 +1,25 @@
 {
  "id": "anchor-aux-frac.decide_same-95ead2",
  "family": "step:aux:frac.decide_same",
- "numbers": "sampled (the work of model_product.29cb9eb5 before step s6)",
+ "numbers": "sampled (the work of dec_compare.1bcf4a83 before step s3)",
  "params": {
   "inputs": [
-   "given:s5",
-   "given:s2"
+   "given:s1#1",
+   "given:s2#1"
   ],
   "rule": "frac.decide_same"
  },
  "givens": {
-  "shapes": [
-   [
-    6,
-    1
-   ],
-   [
-    6,
-    1
-   ],
-   [
-    6,
-    1
-   ],
-   [
-    6,
-    1
-   ],
-   [
-    6,
-    1
-   ]
+  "x": "3.48",
+  "y": "3.4",
+  "s1": [
+   348,
+   100
   ],
-  "s1": 5,
-  "s2": 6,
-  "s3": 6,
-  "s4": "already the same",
-  "s5": 6
+  "s2": [
+   34,
+   10
+  ]
  },
  "traces": [
   {
@@ -47,11 +30,11 @@
      "id": "s1",
      "rule": "frac.decide_same",
      "inputs": [
-      "given:s5",
-      "given:s2"
+      "given:s1#1",
+      "given:s2#1"
      ],
-     "result": "already the same",
-     "reason": "shape 3 is cut into 6 parts too: the parts are the same size",
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
      "kind": "decision",
      "options": [
       "already the same",

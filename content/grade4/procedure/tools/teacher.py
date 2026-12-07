@@ -839,6 +839,18 @@ def quotient(t, a, b, what="the number being divided"):
     return q
 
 
+@taught
+def by_ones_digit(t, n, k, what):
+    """Whether 2, 5 or 10 divides n, read off n's ones digit: which digit is read is the method's choice
+    (twelfth review: reading the tens digit is a mistake a learner can make)."""
+    ones = chart(t, n, what)[0]
+    rule = {2: "test.even", 5: "test.ends_0_or_5", 10: "test.ends_0"}[k.value]
+    why = {2: "a number is a multiple of 2 when its ones digit is even",
+           5: "a number is a multiple of 5 when its ones digit is 0 or 5",
+           10: "a number is a multiple of 10 when its ones digit is 0"}[k.value]
+    return t.step(rule, [ones], f"the ones digit is {ones.value}: {why}")
+
+
 @helper("test.divides")
 def divides(t, n, k, what="the number"):
     """Whether k divides n: a fact when n is in k's facts; otherwise divide and look at what is left, or,
@@ -847,12 +859,7 @@ def divides(t, n, k, what="the number"):
     if P.PRODUCTIONS["test.divides"]["in_bounds"]([n.value, k.value]):
         return t.step("test.divides", [n, k], f"is {n.value} in the {k.value}s facts?")
     if k.value in (2, 5, 10) and t.pick(f"divides/{n.ref}", ["the ones digit", "divide"], f"whether {k.value} divides {n.value:,}") == "the ones digit":
-        ones = chart(t, n, what)[0]
-        rule = {2: "test.even", 5: "test.ends_0_or_5", 10: "test.ends_0"}[k.value]
-        why = {2: "a number is a multiple of 2 when its ones digit is even",
-               5: "a number is a multiple of 5 when its ones digit is 0 or 5",
-               10: "a number is a multiple of 10 when its ones digit is 0"}[k.value]
-        return t.step(rule, [ones], f"the ones digit is {ones.value}: {why}")
+        return by_ones_digit(t, n, k, what)
     q, r = divide(t, n, k, what, need_q=False)
     t.last_quotient = q
     return t.step("test.zero", [r], f"{r.value} left over: {'nothing left, so it divides' if r.value == 0 else 'it does not divide'}")

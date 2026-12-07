@@ -1,36 +1,40 @@
 {
  "id": "anchor-aux-common_scale-a_d-c_n-9f8b55",
  "family": "step:aux:common_scale:a_d,c_n",
- "numbers": "sampled (the work of between_test.10f3e212 before step s6)",
+ "numbers": "sampled (the work of frac_compare_test.4e86833b before step s12)",
  "params": {
   "inputs": [
-   "given:mid#1",
-   "given:lo#2"
+   "given:a_n",
+   "given:c_d"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "lo": [
+  "a_n": 5,
+  "a_d": 12,
+  "op": "<",
+  "c_n": 4,
+  "c_d": 8,
+  "s1": "use the product of the denominators",
+  "s2": [
    2,
-   1,
-   4
+   1
   ],
-  "mid": [
-   2,
-   2,
-   3
+  "s3": 8,
+  "s4": 80,
+  "s5": 16,
+  "s6": [
+   0,
+   8
   ],
-  "hi": [
-   3,
-   1,
-   6
+  "s7": [
+   6,
+   1
   ],
-  "stated": "<",
-  "s1": "=",
-  "s2": "compare the fractions",
-  "s3": "use the product of the denominators",
-  "s4": 12,
-  "s5": 3
+  "s8": 6,
+  "s9": 9,
+  "s10": "no carry",
+  "s11": 96
  },
  "traces": [
   {
@@ -41,11 +45,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:mid#1",
-      "given:lo#2"
+      "given:a_n",
+      "given:c_d"
      ],
-     "result": 8,
-     "reason": "multiply the second numerator by the first denominator: 2 × 4",
+     "result": 40,
+     "reason": "multiply the first numerator by the second denominator: 5 × 8",
      "aux": [
       {
        "key": "common_scale:a_d,c_n",

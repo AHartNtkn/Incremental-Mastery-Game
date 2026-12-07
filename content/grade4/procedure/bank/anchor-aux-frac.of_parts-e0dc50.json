@@ -1,33 +1,107 @@
 {
  "id": "anchor-aux-frac.of_parts-e0dc50",
  "family": "step:aux:frac.of_parts",
- "numbers": "sampled (the work of fracs_from_models.af97970d before step s6)",
+ "numbers": "sampled (the work of mixed_add_sub.fdf5f89c before step s33)",
  "params": {
   "inputs": [
-   "given:s4",
-   "given:s3"
+   "given:s30",
+   "given:d"
   ],
   "rule": "frac.of_parts"
  },
  "givens": {
-  "models": [
-   [
-    3,
-    2
-   ],
-   [
-    8,
-    7
-   ]
+  "w1": 3,
+  "n1": 2,
+  "w2": 4,
+  "n2": 5,
+  "w3": 2,
+  "n3": 4,
+  "d": 8,
+  "story": [
+   {
+    "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       3,
+       2,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The baker uses 2 4/8 cups. How many cups of flour are left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       2,
+       4
+      ]
+     }
+    ]
+   }
   ],
-  "s1": 3,
-  "s2": 2,
-  "s3": 8,
-  "s4": 7,
-  "s5": [
+  "s1": [
+   "+",
+   3,
    2,
+   4,
+   5
+  ],
+  "s2": [
+   "−",
+   2,
+   4
+  ],
+  "s3": "already the same",
+  "s4": [
+   8,
+   8
+  ],
+  "s5": 24,
+  "s6": 26,
+  "s7": 32,
+  "s8": 37,
+  "s9": 16,
+  "s10": 20,
+  "s11": [
+   7,
    3
-  ]
+  ],
+  "s12": [
+   6,
+   2
+  ],
+  "s13": 13,
+  "s14": "carry",
+  "s15": 3,
+  "s16": 1,
+  "s17": 5,
+  "s18": 6,
+  "s19": "no carry",
+  "s20": 63,
+  "s21": [
+   0,
+   2
+  ],
+  "s22": 3,
+  "s23": "no regroup",
+  "s24": 4,
+  "s25": 43,
+  "s26": "make a whole",
+  "s27": 5,
+  "s28": 40,
+  "s29": [
+   0,
+   4
+  ],
+  "s30": 3,
+  "s31": "no regroup",
+  "s32": 0
  },
  "traces": [
   {
@@ -38,14 +112,14 @@
      "id": "s1",
      "rule": "frac.of_parts",
      "inputs": [
-      "given:s4",
-      "given:s3"
+      "given:s30",
+      "given:d"
      ],
      "result": [
-      7,
+      3,
       8
      ],
-     "reason": "7 parts of size 1/8 is 7/8",
+     "reason": "the 3 parts over, of size 1/8, are 3/8",
      "aux": [
       {
        "op": "frac.of_parts"

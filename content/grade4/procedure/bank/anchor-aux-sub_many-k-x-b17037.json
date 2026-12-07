@@ -1,26 +1,47 @@
 {
  "id": "anchor-aux-sub_many-k-x-b17037",
  "family": "step:aux:sub_many:k,x",
- "numbers": "sampled (the work of frac_from_whole.17e9c416 before step s4)",
+ "numbers": "sampled (the work of frac_from_whole_story.b43ba649 before step s5)",
  "params": {
   "inputs": [
-   "given:s3",
-   "given:nums#1"
+   "given:s4",
+   "given:s3#3"
   ],
   "rule": "sub.fact"
  },
  "givens": {
   "nums": [
-   5,
-   1
+   1,
+   4
   ],
-  "d": 8,
+  "d": 10,
+  "story": [
+   {
+    "text": "A bag holds 1 pound of flour. A baker uses 1/10 pound and then 4/10 pound. How much flour is left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       10,
+       1,
+       4
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
-   8,
-   8
+   10,
+   10
   ],
   "s2": "already the same",
-  "s3": 3
+  "s3": [
+   "−",
+   10,
+   1,
+   4
+  ],
+  "s4": 9
  },
  "traces": [
   {
@@ -31,11 +52,11 @@
      "id": "s1",
      "rule": "sub.fact",
      "inputs": [
-      "given:s3",
-      "given:nums#1"
+      "given:s4",
+      "given:s3#3"
      ],
-     "result": 2,
-     "reason": "take the next of the parts taken away from what is left: 3 − 1",
+     "result": 5,
+     "reason": "take the next of the parts used from what is left: 9 − 4",
      "aux": [
       {
        "key": "sub_many:k,x",

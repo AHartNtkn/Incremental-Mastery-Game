@@ -1,18 +1,23 @@
 {
  "id": "anchor-aux-mul.fact-63bdf4",
  "family": "step:aux:mul.fact",
- "numbers": "sampled (the work of whole_times.1fcc9649 before step s1)",
+ "numbers": "sampled (the work of equiv_numerator_model.a057173e before step s3)",
  "params": {
   "inputs": [
-   "given:k",
-   "given:a_n"
+   "given:a_n",
+   "given:s2"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "k": 3,
-  "a_n": 2,
-  "a_d": 5
+  "a_n": 3,
+  "a_d": 4,
+  "model": [
+   12,
+   0
+  ],
+  "s1": 12,
+  "s2": 3
  },
  "traces": [
   {
@@ -23,11 +28,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:k",
-      "given:a_n"
+      "given:a_n",
+      "given:s2"
      ],
-     "result": 6,
-     "reason": "multiply the number of groups by the parts in each: 3 × 2",
+     "result": 9,
+     "reason": "multiply the numerator by the parts in each part: 3 × 3",
      "aux": [
       {
        "op": "mul.fact"

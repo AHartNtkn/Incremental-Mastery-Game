@@ -1,56 +1,34 @@
 {
  "id": "anchor-aux-partial_products-da-db-30674e",
  "family": "step:aux:partial_products:da,db",
- "numbers": "sampled (the work of equations_mul_div.c56f8d8c before step s5)",
+ "numbers": "sampled (the work of mul_2by2.3d9b2c59 before step s12)",
  "params": {
   "inputs": [
-   "given:s2#0",
-   "given:s1#1"
+   "given:s1#0",
+   "given:s2#0"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "a": 4,
-  "b": 12,
-  "c": 3,
-  "letter": "c",
-  "story": [
-   {
-    "text": "Sam buys 4 packs with 12 cards in each,",
-    "asks": [
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       4,
-       12
-      ]
-     }
-    ]
-   },
-   {
-    "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
-    "asks": [
-     {
-      "situation": "share_equally",
-      "q": [
-       48,
-       3
-      ]
-     }
-    ]
-   }
-  ],
+  "a": 95,
+  "b": 48,
   "s1": [
-   "×",
-   4,
-   12
+   5,
+   9
   ],
   "s2": [
-   2,
-   1
+   8,
+   4
   ],
-  "s3": 4,
-  "s4": 40
+  "s3": 36,
+  "s4": 90,
+  "s5": 40,
+  "s6": 100,
+  "s7": 3600,
+  "s8": 72,
+  "s9": 720,
+  "s10": 20,
+  "s11": 200
  },
  "traces": [
   {
@@ -61,11 +39,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:s2#0",
-      "given:s1#1"
+      "given:s1#0",
+      "given:s2#0"
      ],
-     "result": 8,
-     "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 4 = 8",
+     "result": 40,
+     "reason": "the ones digit of the first factor times the ones digit of the second factor: 5 × 8 = 40",
      "aux": [
       {
        "key": "partial_products:da,db",

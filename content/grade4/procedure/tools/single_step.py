@@ -20,6 +20,8 @@ def _amount(x):
     return f"{x[0]}/{x[1]}" if isinstance(x, (list, tuple)) and len(x) == 2 else str(x)
 
 SAY = {
+    "fac.one": lambda v, r: f"1 × {v[0]:,} = {v[0]:,}: 1 and {v[0]:,} are a factor pair",
+    "frac.as_whole": lambda v, r: f"{v[0]}/{v[1]} is every part of the whole: {r} whole",
     "test.equal": lambda v, r: f"{_amount(v[0])} and {_amount(v[1])}: {'the same' if r else 'not the same'}",
     "unit.compare": lambda v, r: f"a {v[0]} is {'bigger' if r == '>' else 'smaller' if r == '<' else 'the same'} than a {v[1]}",
     "sub.self": lambda v, r: f"{v[0]:,} take away {v[1]:,} leaves nothing: 0",

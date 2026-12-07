@@ -1,53 +1,104 @@
 {
  "id": "anchor-aux-divide-part-used-89397e",
  "family": "step:aux:divide:part,used",
- "numbers": "sampled (the work of W-factors-test.ends_0_or_5 before step s29)",
+ "numbers": "sampled (the work of mul_then_group.26ff2880 before step s30)",
  "params": {
   "inputs": [
-   "given:s4#1",
-   "given:s28"
+   "given:s26",
+   "given:s29"
   ],
   "rule": "sub.fact"
  },
  "givens": {
-  "n": 77,
+  "rows": 11,
+  "per_row": 12,
+  "size": 9,
+  "story": [
+   {
+    "text": "A garden has 11 rows of 12 plants.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       11,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many trays of 9 are needed to hold every plant?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       132,
+       9
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   }
+  ],
   "s1": [
+   "×",
+   11,
+   12
+  ],
+  "s2": [
    1,
-   77
-  ],
-  "s2": 2,
-  "s3": "try it",
-  "s4": [
-   7,
-   7
-  ],
-  "s5": false,
-  "s6": "go on",
-  "s7": 3,
-  "s8": "try it",
-  "s9": "divide",
-  "s10": 2,
-  "s11": 6,
-  "s12": 1,
-  "s13": 17,
-  "s14": "divide",
-  "s15": 5,
-  "s16": 15,
-  "s17": [
-   5,
    1
   ],
-  "s18": "no regroup",
-  "s19": 2,
-  "s20": "no regroup",
-  "s21": 0,
-  "s22": false,
-  "s23": "go on",
-  "s24": 4,
-  "s25": "try it",
-  "s26": "divide",
-  "s27": 1,
-  "s28": 4
+  "s3": [
+   2,
+   1
+  ],
+  "s4": 1,
+  "s5": 10,
+  "s6": 10,
+  "s7": 100,
+  "s8": 100,
+  "s9": 2,
+  "s10": 20,
+  "s11": 1,
+  "s12": 10,
+  "s13": 2,
+  "s14": [
+   0,
+   0,
+   1
+  ],
+  "s15": [
+   0,
+   2
+  ],
+  "s16": [
+   0,
+   1
+  ],
+  "s17": [
+   2
+  ],
+  "s18": 2,
+  "s19": 3,
+  "s20": "no carry",
+  "s21": 1,
+  "s22": 132,
+  "s23": [
+   "÷",
+   132,
+   9
+  ],
+  "s24": [
+   2,
+   3,
+   1
+  ],
+  "s25": "zero in this place",
+  "s26": 13,
+  "s27": "divide",
+  "s28": 1,
+  "s29": 9
  },
  "traces": [
   {
@@ -58,11 +109,11 @@
      "id": "s1",
      "rule": "sub.fact",
      "inputs": [
-      "given:s4#1",
-      "given:s28"
+      "given:s26",
+      "given:s29"
      ],
-     "result": 3,
-     "reason": "take the tens used from the tens there are: 7 − 4",
+     "result": 4,
+     "reason": "take the tens used from the tens there are: 13 − 9",
      "aux": [
       {
        "key": "divide:part,used",

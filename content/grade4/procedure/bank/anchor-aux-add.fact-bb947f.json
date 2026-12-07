@@ -1,64 +1,43 @@
 {
  "id": "anchor-aux-add.fact-bb947f",
  "family": "step:aux:add.fact",
- "numbers": "sampled (the work of area_perimeter.af6baa64 before step s6)",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s19)",
  "params": {
   "inputs": [
-   "given:s4#2",
-   "given:s4#2"
+   "given:s18#1",
+   "given:s18#0"
   ],
   "rule": "add.fact"
  },
  "givens": {
-  "l": 9,
-  "w": 5,
-  "story": [
-   {
-    "text": "A rectangle is 9 units long and 5 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
-    "asks": [
-     {
-      "situation": "area",
-      "q": [
-       9,
-       5
-      ]
-     },
-     {
-      "situation": "perimeter",
-      "q": [
-       9,
-       5,
-       9,
-       5
-      ]
-     }
-    ]
-   }
-  ],
-  "s1": [
-   "×",
-   9,
-   5
-  ],
-  "s2": 45,
+  "A": 36,
+  "l": 4,
+  "s1": 9,
+  "s2": 2,
   "s3": [
-   9,
-   5,
-   9,
-   5
+   6,
+   3
   ],
-  "s4": [
-   "+",
+  "s4": "divide",
+  "s5": 1,
+  "s6": 2,
+  "s7": 1,
+  "s8": 16,
+  "s9": "divide",
+  "s10": 8,
+  "s11": 16,
+  "s12": 0,
+  "s13": 18,
+  "s14": true,
+  "s15": "write the pair",
+  "s16": false,
+  "s17": false,
+  "s18": [
+   4,
    9,
-   5,
-   9,
-   5
-  ],
-  "s5": 18
+   4,
+   9
+  ]
  },
  "traces": [
   {
@@ -69,11 +48,11 @@
      "id": "s1",
      "rule": "add.fact",
      "inputs": [
-      "given:s4#2",
-      "given:s4#2"
+      "given:s18#1",
+      "given:s18#0"
      ],
-     "result": 10,
-     "reason": "add the width and the same again: 5 + 5",
+     "result": 13,
+     "reason": "add the width and the length: 9 + 4",
      "aux": [
       {
        "op": "add.fact"

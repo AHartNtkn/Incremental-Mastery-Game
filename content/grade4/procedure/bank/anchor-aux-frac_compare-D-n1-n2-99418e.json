@@ -1,49 +1,28 @@
 {
  "id": "anchor-aux-frac_compare-D-n1-n2-99418e",
  "family": "step:aux:frac_compare:D,n1,n2",
- "numbers": "sampled (the work of order_fractions.27af9b0d before step s18)",
+ "numbers": "sampled (the work of equiv_test_model.7f18d0a9 before step s7)",
  "params": {
   "inputs": [
-   "given:f3#0",
-   "given:s17"
+   "given:s6",
+   "given:s2"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
-  "f1": [
-   2,
-   3
-  ],
-  "f2": [
-   3,
+  "a_n": 2,
+  "a_d": 3,
+  "model": [
+   12,
    8
   ],
-  "f3": [
-   5,
-   6
-  ],
-  "s1": "use the product of the denominators",
-  "s2": 24,
-  "s3": 9,
-  "s4": 16,
-  "s5": [
-   9
-  ],
-  "s6": 1,
-  "s7": [
-   6,
-   1
-  ],
-  "s8": 2,
-  "s9": "<",
-  "s10": "more places wins",
-  "s11": "<",
-  "s12": "go lower",
-  "s13": 0,
-  "s14": "scale one fraction",
-  "s15": "scale the second",
-  "s16": 2,
-  "s17": 4
+  "stated": "=",
+  "s1": 12,
+  "s2": 8,
+  "s3": "scale one fraction",
+  "s4": "scale the first",
+  "s5": 4,
+  "s6": 8
  },
  "traces": [
   {
@@ -54,11 +33,11 @@
      "id": "s1",
      "rule": "cmp.digits",
      "inputs": [
-      "given:f3#0",
-      "given:s17"
+      "given:s6",
+      "given:s2"
      ],
-     "result": ">",
-     "reason": "both in sixths: compare how many, 5 and 4",
+     "result": "=",
+     "reason": "both in twelfths: compare how many, 8 and 8",
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",

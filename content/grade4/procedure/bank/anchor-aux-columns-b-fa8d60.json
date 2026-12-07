@@ -1,41 +1,88 @@
 {
  "id": "anchor-aux-columns-b-fa8d60",
  "family": "step:aux:columns:b",
- "numbers": "sampled (the work of angle_missing.eb5b0266 before step s3)",
+ "numbers": "sampled (the work of mixed_add_sub.fdf5f89c before step s21)",
  "params": {
   "inputs": [
-   "given:s1#2"
+   "given:s10"
   ],
   "rule": "pv.split"
  },
  "givens": {
-  "whole": 87,
-  "known": [
-   64
-  ],
+  "w1": 3,
+  "n1": 2,
+  "w2": 4,
+  "n2": 5,
+  "w3": 2,
+  "n3": 4,
+  "d": 8,
   "story": [
    {
-    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
+    "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
     "asks": [
      {
-      "situation": "missing_part",
+      "situation": "join",
       "q": [
-       87,
-       64
+       3,
+       2,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The baker uses 2 4/8 cups. How many cups of flour are left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       2,
+       4
       ]
      }
     ]
    }
   ],
   "s1": [
-   "−",
-   87,
-   64
+   "+",
+   3,
+   2,
+   4,
+   5
   ],
   "s2": [
-   7,
+   "−",
+   2,
+   4
+  ],
+  "s3": "already the same",
+  "s4": [
+   8,
    8
-  ]
+  ],
+  "s5": 24,
+  "s6": 26,
+  "s7": 32,
+  "s8": 37,
+  "s9": 16,
+  "s10": 20,
+  "s11": [
+   7,
+   3
+  ],
+  "s12": [
+   6,
+   2
+  ],
+  "s13": 13,
+  "s14": "carry",
+  "s15": 3,
+  "s16": 1,
+  "s17": 5,
+  "s18": 6,
+  "s19": "no carry",
+  "s20": 63
  },
  "traces": [
   {
@@ -46,13 +93,13 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s1#2"
+      "given:s10"
      ],
      "result": [
-      4,
-      6
+      0,
+      2
      ],
-     "reason": "write the known part, 64, in the place-value chart, one digit per place",
+     "reason": "write the parts taken away, 20, in the place-value chart, one digit per place",
      "aux": [
       {
        "key": "columns:b",

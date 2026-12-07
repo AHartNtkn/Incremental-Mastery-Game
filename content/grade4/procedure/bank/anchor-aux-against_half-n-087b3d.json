@@ -1,34 +1,36 @@
 {
  "id": "anchor-aux-against_half-n-087b3d",
  "family": "step:aux:against_half:n",
- "numbers": "sampled (the work of between_test.10f3e212 before step s5)",
+ "numbers": "sampled (the work of order_fractions.eb80f902 before step s11)",
  "params": {
   "inputs": [
-   "given:mid#1"
+   "given:f1#0"
   ],
   "rule": "mul.double"
  },
  "givens": {
-  "lo": [
-   2,
+  "f1": [
    1,
-   4
+   2
   ],
-  "mid": [
-   2,
-   2,
-   3
+  "f2": [
+   4,
+   10
   ],
-  "hi": [
+  "f3": [
    3,
-   1,
-   6
+   5
   ],
-  "stated": "<",
-  "s1": "=",
-  "s2": "compare the fractions",
-  "s3": 2,
-  "s4": "<"
+  "s1": "scale one fraction",
+  "s2": "scale the second",
+  "s3": 5,
+  "s4": 5,
+  "s5": "<",
+  "s6": "<",
+  "s7": "go lower",
+  "s8": 0,
+  "s9": 6,
+  "s10": ">"
  },
  "traces": [
   {
@@ -39,10 +41,10 @@
      "id": "s1",
      "rule": "mul.double",
      "inputs": [
-      "given:mid#1"
+      "given:f1#0"
      ],
-     "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2",
      "aux": [
       {
        "key": "against_half:n",

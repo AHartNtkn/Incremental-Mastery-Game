@@ -1,46 +1,38 @@
 {
  "id": "anchor-aux-frac_compare-r1-r2-613817",
  "family": "step:aux:frac_compare:r1,r2",
- "numbers": "sampled (the work of order_fractions.eb80f902 before step s15)",
+ "numbers": "sampled (the work of frac_compare_test.4e86833b before step s13)",
  "params": {
   "inputs": [
-   "given:s14",
-   "given:s9"
+   "given:s10",
+   "given:s12"
   ],
   "rule": "frac.via_benchmark"
  },
  "givens": {
-  "f1": [
-   1,
-   2
-  ],
-  "f2": [
-   4,
-   10
-  ],
-  "f3": [
-   3,
-   5
-  ],
-  "s1": 8,
+  "a_n": 5,
+  "a_d": 12,
+  "op": "<",
+  "c_n": 4,
+  "c_d": 8,
+  "s1": 10,
   "s2": [
-   8
-  ],
-  "s3": 1,
-  "s4": [
    0,
    1
   ],
+  "s3": 2,
+  "s4": [
+   2,
+   1
+  ],
   "s5": 2,
-  "s6": "<",
-  "s7": "more places wins",
-  "s8": 2,
-  "s9": "=",
+  "s6": "=",
+  "s7": "line up the places",
+  "s8": "=",
+  "s9": "compare the next place",
   "s10": "<",
-  "s11": "go lower",
-  "s12": 0,
-  "s13": 6,
-  "s14": ">"
+  "s11": 8,
+  "s12": "="
  },
  "traces": [
   {
@@ -51,10 +43,10 @@
      "id": "s1",
      "rule": "frac.via_benchmark",
      "inputs": [
-      "given:s14",
-      "given:s9"
+      "given:s10",
+      "given:s12"
      ],
-     "result": ">",
+     "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": [
       {

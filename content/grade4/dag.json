@@ -227,6 +227,10 @@
    "title": "writing a number in expanded form: this place's digit",
    "role": "where"
   },
+  "aux:fac.is_prime": {
+   "title": "prime from the factors written: what to use",
+   "role": "where"
+  },
   "aux:fac.one": {
    "title": "1 is a factor: what to use",
    "role": "where"
@@ -861,10 +865,6 @@
   },
   "test.equal": {
    "title": "the same number",
-   "role": "infer"
-  },
-  "test.even": {
-   "title": "even",
    "role": "infer"
   },
   "test.relation": {
@@ -1706,6 +1706,20 @@
    ]
   },
   {
+   "id": "fac.is_prime",
+   "title": "Prime from the factors written",
+   "newUnit": "fac.is_prime",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "fac.is_prime"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:fac.is_prime"
+   ]
+  },
+  {
    "id": "fac.one",
    "title": "1 is a factor",
    "newUnit": "fac.one",
@@ -2378,31 +2392,17 @@
    ]
   },
   {
-   "id": "fac.is_prime",
-   "title": "Prime from the factors written",
-   "newUnit": "fac.is_prime",
+   "id": "test.zero",
+   "title": "Nothing left",
+   "newUnit": "test.zero",
    "composite": false,
    "prereqs": [],
    "components": [
-    "fac.is_prime"
+    "test.zero"
    ],
    "status": "provisional",
    "families": [
-    "step:fac.is_prime"
-   ]
-  },
-  {
-   "id": "test.even",
-   "title": "Even",
-   "newUnit": "test.even",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.even"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:test.even"
+    "step:test.zero"
    ]
   },
   {
@@ -2487,20 +2487,6 @@
    "status": "provisional",
    "families": [
     "step:mix.decide_keep"
-   ]
-  },
-  {
-   "id": "test.zero",
-   "title": "Nothing left",
-   "newUnit": "test.zero",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.zero"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:test.zero"
    ]
   },
   {
@@ -2812,6 +2798,24 @@
    ]
   },
   {
+   "id": "aux:columns:db,top[k]",
+   "title": "Adding or subtracting in columns: this column's top and bottom digits",
+   "newUnit": "aux:columns:db,top[k]",
+   "composite": false,
+   "prereqs": [
+    "pv.split",
+    "sub.decide_no_regroup"
+   ],
+   "components": [
+    "aux:columns:db,top[k]",
+    "sub.decide_no_regroup"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:columns:db,top[k]"
+   ]
+  },
+  {
    "id": "aux:columns:top[j]",
    "title": "Adding or subtracting in columns: a place to the left of this column, to look at or take one from",
    "newUnit": "aux:columns:top[j]",
@@ -2829,24 +2833,6 @@
    "status": "provisional",
    "families": [
     "step:aux:columns:top[j]"
-   ]
-  },
-  {
-   "id": "aux:columns:db,top[k]",
-   "title": "Adding or subtracting in columns: this column's top and bottom digits",
-   "newUnit": "aux:columns:db,top[k]",
-   "composite": false,
-   "prereqs": [
-    "pv.split",
-    "sub.fact"
-   ],
-   "components": [
-    "aux:columns:db,top[k]",
-    "sub.fact"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:aux:columns:db,top[k]"
    ]
   },
   {
@@ -3687,6 +3673,23 @@
    ]
   },
   {
+   "id": "aux:fac.is_prime",
+   "title": "Prime from the factors written: what to use",
+   "newUnit": "aux:fac.is_prime",
+   "composite": false,
+   "prereqs": [
+    "fac.is_prime"
+   ],
+   "components": [
+    "aux:fac.is_prime",
+    "fac.is_prime"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:aux:fac.is_prime"
+   ]
+  },
+  {
    "id": "aux:fac.one",
    "title": "1 is a factor: what to use",
    "newUnit": "aux:fac.one",
@@ -4346,7 +4349,7 @@
  ],
  "notes": [
   "1 families are readings only, with no step to teach: problems of the domain, not skills",
-  "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:against_half:d,dbl, aux:against_half:n, aux:cnt.decide_keep, aux:fac.is_prime, aux:fac.recall_pair, aux:frac_compare:a_d,a_n, aux:frac_compare:a_d,a_n,c_d,c_n, aux:frac_compare:a_d,a_n0, aux:frac_compare:a_d,c_d,g1,g2, aux:frac_compare:a_d,c_n, aux:frac_compare:a_d,k, aux:frac_compare:a_n,c_n, aux:frac_compare:a_n,k, aux:frac_compare:big,small, aux:frac_compare:r1,r2, aux:line_up:*out[i + 1:],*why[x.ref],x, aux:line_up:cnt, aux:line_up:groups[key], aux:mix.decide_keep, aux:mixed_add:d,n, aux:mixed_add:n1,n2, aux:mixed_add:w, aux:mixed_add:w1,w2, aux:mixed_sub:d, aux:mixed_sub:n1,n2, aux:mixed_sub:n1,one, aux:mixed_sub:w1, aux:mixed_sub:w1,w2, aux:pv.hundredths_as_tenths, aux:pv.tenths_as_hundredths, aux:rel.same_count, aux:round_half:digits[i], aux:round_half:half,low, aux:round_half:low,unit, aux:round_half:mid,n, aux:round_half:n, aux:round_half:rel, aux:sub_many:k,x, aux:test.zero, cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.decide_num_scale_first, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5",
+  "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:against_half:d,dbl, aux:against_half:n, aux:by_ones_digit:n, aux:by_ones_digit:ones, aux:cnt.decide_keep, aux:fac.recall_pair, aux:frac_compare:a_d,a_n, aux:frac_compare:a_d,a_n,c_d,c_n, aux:frac_compare:a_d,a_n0, aux:frac_compare:a_d,c_d,g1,g2, aux:frac_compare:a_d,c_n, aux:frac_compare:a_d,k, aux:frac_compare:a_n,c_n, aux:frac_compare:a_n,k, aux:frac_compare:big,small, aux:frac_compare:r1,r2, aux:line_up:*out[i + 1:],*why[x.ref],x, aux:line_up:cnt, aux:line_up:groups[key], aux:mix.decide_keep, aux:mixed_add:d,n, aux:mixed_add:n1,n2, aux:mixed_add:w, aux:mixed_add:w1,w2, aux:mixed_sub:d, aux:mixed_sub:n1,n2, aux:mixed_sub:n1,one, aux:mixed_sub:w1, aux:mixed_sub:w1,w2, aux:pv.hundredths_as_tenths, aux:pv.tenths_as_hundredths, aux:rel.same_count, aux:round_half:digits[i], aux:round_half:half,low, aux:round_half:low,unit, aux:round_half:mid,n, aux:round_half:n, aux:round_half:rel, aux:sub_many:k,x, aux:test.zero, cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.decide_num_scale_first, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5, test.even",
   "117 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }

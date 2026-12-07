@@ -1,23 +1,48 @@
 {
  "id": "anchor-aux-common_scale-a_n-k-4b698a",
  "family": "step:aux:common_scale:a_n,k",
- "numbers": "sampled (the work of equiv_test.f740124d before step s4)",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s17)",
  "params": {
   "inputs": [
-   "given:a_n",
-   "given:s3"
+   "given:f1#0",
+   "given:s16"
   ],
   "rule": "mul.fact"
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 4,
-  "c_n": 10,
-  "c_d": 8,
-  "stated": "=",
-  "s1": "scale one fraction",
-  "s2": "scale the first",
-  "s3": 2
+  "f1": [
+   2,
+   3
+  ],
+  "f2": [
+   3,
+   8
+  ],
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the denominators",
+  "s2": 24,
+  "s3": 9,
+  "s4": 16,
+  "s5": [
+   9
+  ],
+  "s6": 1,
+  "s7": [
+   6,
+   1
+  ],
+  "s8": 2,
+  "s9": "<",
+  "s10": "more places wins",
+  "s11": "<",
+  "s12": "go lower",
+  "s13": 0,
+  "s14": "scale one fraction",
+  "s15": "scale the second",
+  "s16": 2
  },
  "traces": [
   {
@@ -28,11 +53,11 @@
      "id": "s1",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_n",
-      "given:s3"
+      "given:f1#0",
+      "given:s16"
      ],
-     "result": 10,
-     "reason": "multiply the numerator by the scale: 5 × 2",
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
      "aux": [
       {
        "key": "common_scale:a_n,k",
