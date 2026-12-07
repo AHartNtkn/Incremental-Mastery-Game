@@ -95,6 +95,8 @@
 
 **Which problem comes up.** Each time you're tested on a skill, you get one of its problems you haven't seen yet. Once you've seen them all, you get the one you're least likely to remember.
 
+**When reviews come up.** The game uses FSRS-6, a model of how memory fades (the one Anki uses), to decide when each skill's next review is due, and it adds no scheduling rules of its own. Every review that's due is offered.
+
 ### A8. Coins
 
 **What coins buy.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. An upgrade's price depends both on how many upgrades you've bought in total and on how many its own building already has. So a building's 11th upgrade can cost more than a new building's first, and late in the game you may be able to buy a new building's early upgrades relatively cheaply.
@@ -112,32 +114,6 @@
 ### A11. The demo and the release
 
 **The demo and the release.** The demo is a browser game covering part of fourth-grade math, enough to show how the game plays. Book I of Euclid is for the release game, and it gets its own town, buildings and upgrade art once its skill graph is finished, never fourth grade's. In the long run, the game is meant to be a desktop companion, like Rusty's Retirement: it sits at the edge of the screen while you do other things.
-
----
-
-## Part R. The research the design rests on
-
-Each row is a resolved result that settles part of the design within the
-goals of Part A. The notes are in [`theory/`](theory/); the researchers'
-answers are in [`theory/archive/`](theory/archive/). Where Part A states a
-specific mechanism and a result here computes a different one from his
-goals, the result governs.
-The full list of researched answers per governing question, in force or
-not, is [`questions.md` "Research behind each question"](questions.md#research-behind-each-question);
-this table is the summary by area and must agree with it.
-
-| Area | Result | What it settles |
-|---|---|---|
-| Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-skill gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
-| Scheduler | [Note 153](theory/153-scheduling-is-fsrs6s-own.md); constraints K3 | FSRS-6's own schedule at its default desired retention 0.9: a unit is due when its interval runs out, and the day's reviews cover every due unit. No objective of ours over it (the project lead 12-07 02:32). Notes 01–10 are the research behind the earlier planner. |
-| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Not in use since 12-07: the scheduler has no objective of ours, and lessons are offered with no order. Kept as research. |
-| Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled, the pass rule now the locked mastery section's, with no cost ratio (note 154). Note 44's durations were set aside on 12-01; the planned durations in use are in Part B. |
-| Credit assignment | Note [25](theory/archive/25-interface-composition-answer.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
-| Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
-| Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
-| Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
-| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); the project lead 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered harvests 10⁹. "Mastered" has the meaning the locked mastery philosophy gives it (approved 12-07 00:30): a problem solved correctly, unaided and rated medium or easy, on a review on a later day or in a lesson whose teaching was skipped, and no review failed since; the 10-year stability is not mastery (12-06 23:30: "10 years is an INSANE requirement for mastery"). So that day every unit holds the stability of a skill just mastered from its taught lesson, S_M: S₀ (note 146), then its first review at Good, planned at the target recall but no sooner than the next day, S_M ≈ 2.72 days (`S_MASTERED`). Each is reviewed once per interval, its stability but at least a day since reviews are planned by the day: s·q^N·m_M·Σr_i/max(S_M, 1) = 10⁹ with s·q·m·L₋ = 1, so q^(N−1) = 10⁹·L₋·m·max(S_M, 1)/(m_M·Σr_i), m = ln(1 + S₀), m_M = ln(1 + S_M), L₋ the shortest lesson. A real player's earlier skills have grown by then, so it harvests somewhat less that day; the state with every skill just mastered is the one "everything is mastered" names with nothing added, and the stability cap plays no part ([note 143](theory/143-mastery-in-other-systems.md) surveys how other systems define mastery; Khan Academy and ALEKS also confirm it after a delay). One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. Buying a skill starts its first lesson (the project lead 12-02 02:42), so a player holds at most one paid lesson not yet taken and buys nothing else until it is taken; a paid skill stays paid, and its later attempts are free. Under that rule the chain theorem applies, and a fork's several ready skills never need paying for at once (eq. I.11's batch history cannot happen). A player who outruns their ripe credit waits for it, at most one window. Grade 4 (129 skills in the current bag): q ≈ 1.139, P₁ ≈ 0.77, fund ≈ 8.5 first prices. `game/src/core/economy.ts` `skillEconomy`. q is computed from the planned durations L₋ and Σr_i, which are in Part B, and "the first 5 or so" is read as six skills from the starting fund. |
-| Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count (its coin conditions wait on ask 126, Part D item 3); how puzzles are generated, measured (M1 to M5) and chosen, with openings counted in lessons on the DAG. |
 
 ---
 
