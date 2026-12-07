@@ -34,6 +34,8 @@
 
 **Play time doesn't matter.** These rules hold whether a player studies 15 minutes a day or several hours.
 
+**Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
+
 **Numbers are computed.** Every price and rate is worked out from the economy's constraints, these principles among them, not chosen.
 
 ## Philosophy: puzzles

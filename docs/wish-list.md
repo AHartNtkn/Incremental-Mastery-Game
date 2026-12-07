@@ -11,3 +11,5 @@ groundwork is.
   who holds a skill skips to the items that count; placement is dominated on
   grade 4". Until then a player who knows a skill uses a lesson's "Skip to
   the ones that count".
+
+**Showing the graph in the town.** Roads could join each building to the buildings it builds on, so the town quietly shows which skills lead to which. Parts of the town could stay unexplored until the player reaches them, so each new area is a surprise.

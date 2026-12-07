@@ -19,3 +19,5 @@
 **Hands, not reading.** Every step is a move on the screen, and the state of the pieces shows what happened. Text explains only what the pieces can't.
 
 **The example uses the same tools.** The worked example is shown in the same interface as the problems: the player walks the solution with their own hands instead of watching it. During practice, a button reopens the worked example. During scored problems, there is no such button.
+
+**After a failed problem.** When the player gets a problem wrong, they walk through the intended solution with their own hands, the same way they walk the worked example. Each step appears as soon as they finish the one before, with no waiting. The walkthrough spells out only the steps the problem is about. Steps that use skills the player already has are left for them to do without instructions.
