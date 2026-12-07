@@ -1,0 +1,181 @@
+{
+ "id": "anchor.aux:g.produce:c.I10",
+ "family": "anchor.aux:g.produce:c.I10",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:c.I10",
+ "taken_from": "harv1901sep_3",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "AC"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.35,
+    0.384529946
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.55,
+    0.730940108
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.475,
+    0.601036297
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "seg": "AC"
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.6,
+    0.384529946
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "l1": [
+   "line",
+   "AFC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "C"
+      ]
+     },
+     "reason": "produce AC beyond C, so that: bisect BE at L",
+     "aux": {
+      "for": "c.I10",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.circle",
+     "inputs": [
+      "given:F",
+      "given:A"
+     ],
+     "result": {
+      "circle": [
+       "F",
+       "A"
+      ]
+     },
+     "reason": "with centre F and radius FA describe a circle, so that: bisect BE at L"
+    },
+    {
+     "id": "s3",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "given:F",
+      "given:A",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.6,
+       0.817542648
+      ],
+      "on": [
+       {
+        "circle": [
+         "F",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "A",
+         "C"
+        ]
+       }
+      ]
+     },
+     "reason": "mark E where it meets AC produced"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join BE, so that: bisect BE at L"
+    },
+    {
+     "id": "s5",
+     "rule": "c.I10",
+     "inputs": [
+      "given:B",
+      "step:s3"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       0.6,
+       0.601036297
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BL"
+        ],
+        [
+         "s:EL"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect BE at L"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "anchor.aux:g.join:I.32.sum",
+ "family": "anchor.aux:g.join:I.32.sum",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:I.32.sum",
+ "taken_from": "ont1875_5",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.19,
+    0.2
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.89,
+    0.6
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.74,
+    0.15
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AN"
+  },
+  "d4": {
+   "seg": "BO"
+  },
+  "N": {
+   "pt": "N",
+   "at": [
+    1.190909827,
+    0.109008198
+   ],
+   "on": [
+    {
+     "ray": [
+      "A",
+      "B"
+     ]
+    }
+   ]
+  },
+  "l1": [
+   "line",
+   "ABN"
+  ],
+  "O": {
+   "pt": "O",
+   "at": [
+    1.033178211,
+    1.029534632
+   ],
+   "on": [
+    {
+     "ray": [
+      "B",
+      "C"
+     ]
+    }
+   ]
+  },
+  "l2": [
+   "line",
+   "BCO"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join the diagonal AC, so that: the three angles of the triangle ABC together equal two right angles",
+     "free": "the diagonals from any one corner: the same argument with the letters moved round",
+     "aux": {
+      "for": "I.32.sum",
+      "at": "s22"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ACB",
+       "a:BAC"
+      ]
+     ],
+     "reason": "the three angles of the triangle ABC together equal two right angles"
+    }
+   ]
+  }
+ ]
+}

@@ -4,37 +4,37 @@
  "item": null,
  "anchor_of": "c.I1",
  "written_anchor": "c.I1",
- "taken_from": "csc1873may_5",
+ "taken_from": "lonsel1860_82_14",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
     0.3,
-    0.55
+    0.6
    ]
   },
-  "C": {
-   "pt": "C",
+  "E": {
+   "pt": "E",
    "at": [
-    0.72,
-    0.4
+    0.018386648646,
+    0.524541929927
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:BC"
+     ]
+    ]
    ]
   },
   "d1": {
-   "seg": "AC"
-  },
-  "O": {
-   "pt": "O",
-   "at": [
-    0.51,
-    0.475
-   ]
-  },
-  "l1": [
-   "line",
-   "AOC"
-  ]
+   "seg": "AE"
+  }
  },
  "traces": [
   {
@@ -45,19 +45,19 @@
      "rule": "c.I1",
      "inputs": [
       "given:A",
-      "given:C"
+      "given:E"
      ],
      "result": {
       "pt": "F",
       "at": [
-       0.639903810568,
-       0.838730669589
+       0.224541929927,
+       0.318386648646
       ],
       "facts": [
        [
         "=",
         [
-         "s:AC"
+         "s:AE"
         ],
         [
          "s:AF"
@@ -66,19 +66,31 @@
        [
         "=",
         [
-         "s:AC"
+         "s:AE"
         ],
         [
-         "s:CF"
+         "s:EF"
         ]
        ]
       ]
      },
-     "reason": "on AC describe the equilateral triangle AFC",
-     "free": "either side of AC: the same argument"
+     "reason": "on AE describe the equilateral triangle AEF",
+     "free": "either side of AE: the same argument"
     },
     {
      "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "EF"
+     },
+     "reason": "join EF"
+    },
+    {
+     "id": "s3",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -88,18 +100,6 @@
       "seg": "AF"
      },
      "reason": "join AF"
-    },
-    {
-     "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:C",
-      "step:s1"
-     ],
-     "result": {
-      "seg": "CF"
-     },
-     "reason": "join CF"
     }
    ]
   }

@@ -1,0 +1,113 @@
+{
+ "id": "anchor.aux:g.produce:I.13",
+ "family": "anchor.aux:g.produce:I.13",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:I.13",
+ "taken_from": "cop1888_3b_about",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "AB"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.795859173,
+    0.55445851
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.500416847,
+    0.502364057
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.5525113,
+    0.797806383
+   ]
+  },
+  "d1": {
+   "seg": "BE"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "B"
+      ]
+     },
+     "reason": "produce AB beyond B, so that: BE stands on the straight line AD: the angles ABE and EBD together equal two right angles",
+     "free": "any one of the straight lines from B: the same argument with the letters moved round",
+     "aux": {
+      "for": "I.13",
+      "at": "s4"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.point",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.204974521,
+       0.450269604
+      ],
+      "on": [
+       {
+        "ray": [
+         "A",
+         "B"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point D on AB produced, so that: BE stands on the straight line AD: the angles ABE and EBD together equal two right angles"
+    },
+    {
+     "id": "s3",
+     "rule": "I.13",
+     "inputs": [
+      "given:E",
+      "given:B",
+      "given:A",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABE",
+       "a:DBE"
+      ]
+     ],
+     "reason": "BE stands on the straight line AD: the angles ABE and EBD together equal two right angles"
+    }
+   ]
+  }
+ ]
+}

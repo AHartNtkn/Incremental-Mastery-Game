@@ -1,0 +1,233 @@
+{
+ "id": "anchor.aux:g.produce:I.15",
+ "family": "anchor.aux:g.produce:I.15",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:I.15",
+ "taken_from": "trip1856_I34",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "KO"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.759807622,
+    0.85
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:DOK"
+     ]
+    ]
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.175,
+    0.370096189
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.675,
+    0.370096189
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.629903811
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.708613847,
+    0.781034274
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    },
+    {
+     "seg": "KO"
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.825,
+    0.629903811
+   ]
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "d5": {
+   "seg": "BF"
+  },
+  "d6": {
+   "seg": "DF"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ],
+  "l3": [
+   "line",
+   "KFO"
+  ],
+  "d7": {
+   "seg": "BC"
+  },
+  "d8": {
+   "seg": "CD"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:K",
+      "given:O"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "O"
+      ]
+     },
+     "reason": "produce KO beyond O, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal",
+     "aux": {
+      "for": "I.15",
+      "at": "s33"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o2",
+      "step:s1",
+      "given:O",
+      "given:A",
+      "given:K",
+      "given:O"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.291386153,
+       0.218965726
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "K",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark E where the circle meets the straight line through O at right angles to BD"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join EB, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DE"
+     },
+     "reason": "join ED, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s5",
+     "rule": "I.15",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "step:s2",
+      "given:F",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:DOF"
+      ]
+     ],
+     "reason": "BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    }
+   ]
+  }
+ ]
+}

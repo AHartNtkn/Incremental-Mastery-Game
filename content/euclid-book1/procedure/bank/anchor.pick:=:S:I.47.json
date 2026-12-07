@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "I.47",
  "written_anchor": "pick:=:S:I.47",
- "taken_from": "csc1874jan_6",
+ "taken_from": "cop1889_9",
  "params": {},
  "givens": {
   "h1": [
@@ -13,100 +13,60 @@
     "R"
    ],
    [
-    "a:AEP"
+    "a:EBF"
    ]
   ],
-  "A": {
-   "pt": "A",
+  "B": {
+   "pt": "B",
    "at": [
-    0.247,
-    0.288
+    0.799008361,
+    0.391169857
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.412,
-    0.288
-   ],
-   "on": [
-    {
-     "ray": [
-      "K",
-      "P"
-     ]
-    },
-    {
-     "seg": "AB"
-    }
+    0.595089109,
+    0.296080748
    ]
   },
-  "P": {
-   "pt": "P",
+  "F": {
+   "pt": "F",
    "at": [
-    0.412,
-    0.548
+    0.703919252,
+    0.595089109
    ]
   },
-  "B": {
-   "pt": "B",
+  "A": {
+   "pt": "A",
    "at": [
-    0.797,
-    0.288
+    0.391169857,
+    0.200991639
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "d2": {
-   "seg": "AP"
-  },
-  "d3": {
-   "seg": "BP"
-  },
-  "K": {
-   "pt": "K",
+  "C": {
+   "pt": "C",
    "at": [
-    0.412,
-    0.948
+    0.608830143,
+    0.799008361
    ]
   },
-  "d4": {
-   "seg": "KP"
+  "d2": {
+   "seg": "BC"
   },
-  "d5": {
-   "seg": "EK"
+  "d3": {
+   "seg": "EF"
   },
   "l1": [
    "line",
-   "EPK"
+   "AEB"
   ],
   "l2": [
    "line",
-   "AEB"
-  ],
-  "G": {
-   "pt": "G",
-   "at": [
-    0.412,
-    0.688
-   ],
-   "on": [
-    {
-     "seg": "KP"
-    },
-    {
-     "seg": "CD"
-    }
-   ]
-  },
-  "l3": [
-   "line",
-   "PGK"
-  ],
-  "l4": [
-   "line",
-   "KGPE"
+   "BFC"
   ]
  },
  "traces": [
@@ -118,25 +78,29 @@
      "rule": "I.47",
      "inputs": [
       "given:h1",
-      "given:A",
+      "given:B",
       "given:E",
-      "given:P"
+      "given:F"
      ],
      "result": [
       "=",
       [
-       "S:AE",
-       "S:EP"
+       "S:BE",
+       "S:BF"
       ],
       [
-       "S:AP"
+       "S:EF"
       ]
      ],
-     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA",
+     "reason": "EBF is right-angled at B: the square on EF equals the squares on BE and BF",
      "pick": {
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
        "lem.sq_of_equal"
       ]
      }

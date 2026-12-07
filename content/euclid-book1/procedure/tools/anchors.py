@@ -25,6 +25,7 @@ Writes bank/anchor.<rule>.json, the anchor families in
 anchor_families.json (kind "anchor", checker "anchor"), split.json and
 anchors.json. Rerun after any change to the bank's traces.
 """
+import copy
 import json
 import pathlib
 import re
@@ -92,6 +93,9 @@ def _usable(vals):
 
 
 def _matches(st, t):
+    if t.startswith("aux:"):
+        ax = st.get("aux")
+        return isinstance(ax, dict) and f"aux:{st.get('rule')}:{ax.get('for')}" == t
     if t.startswith("pick:"):
         pk = st.get("pick")
         return isinstance(pk, dict) and f"pick:{pk.get('goal')}:{st.get('rule')}" == t
@@ -124,8 +128,7 @@ def build(bank, atom, t, o, qid):
 
     def made_points(sts):
         for x in sts:
-            r = x.get("result")
-            if P.is_point(r):
+            for r in P.result_points(x.get("result")):     # each point of a construction that makes several
                 made.setdefault(r["pt"], {k: r[k] for k in ("pt", "at", "on") if k in r})
             made_points(x.get("expansion") or [])
     def holds(sts):
@@ -150,6 +153,11 @@ def build(bank, atom, t, o, qid):
         for k in sorted(points_in(v)):
             if k not in givens and k in where:
                 givens[k] = where[k]
+    # an auxiliary construction is posed with what it is for (note 147 §4); the figure is the one the step it
+    # is for was taken in
+    tail = []
+    if t.startswith("aux:"):
+        tail, drawn = _slice(bank, qid, st, givens, where, holds, drawn)
     # the straight lines and circles drawn on those points when the step
     # was made, so that what the step speaks of is on the figure (§7.16
     # rule 1)
@@ -197,6 +205,17 @@ def build(bank, atom, t, o, qid):
                     nd += 1
                     givens[f"d{nd}"] = o
                 grew = True
+    # a given premise comes with the straight lines it speaks of: in the source they were on the figure when
+    # it was used, drawn there by a given segment or by the construction that made it (a figure a
+    # construction draws whole, such as a square, is no segment of the drawn list)
+    segs = lambda: [("seg", v["seg"][0], v["seg"][-1]) for v in givens.values() if isinstance(v, dict) and "seg" in v]
+    m_ = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+    for v in [v for v in list(givens.values()) if isinstance(v, list)]:
+        for f in P.facts_of(v):
+            for x, y in P._lines_named(f):
+                if x in m_ and y in m_ and not P._covered(m_, segs(), x, y):
+                    nd += 1
+                    givens[f"d{nd}"] = {"seg": x + y}
     # the incidences the source figure holds on those straight lines (a
     # point marked or taken on one, a construction's point on one, a
     # stated line) become stated lines here: the anchor's figure is the
@@ -229,23 +248,30 @@ def build(bank, atom, t, o, qid):
             givens[f"l{nl}"] = ["line", "".join(on)]
             stated.append(set(on))
     step = {"id": "s1", "rule": st["rule"], "inputs": refs, **{k: st[k] for k in ("result", "reason") if k in st}}
-    for k in ("kind", "options", "feature", "pick", "free"):
+    for k in ("kind", "options", "feature", "pick", "free", "aux"):
         if k in st:
             step[k] = st[k]
     if not t.startswith("pick:"):
         step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
-    steps = [step]
+    if not t.startswith("aux:"):
+        step.pop("aux", None)
+    steps = [step] + tail
     # a straight line the step speaks of between two points of the
-    # figure, and not drawn, is joined after it: joining is base, so the
+    # figure, and not drawn, is joined once both its ends are there: joining is base, so the
     # anchor still isolates its one atom (§7.16 rule 1; P step 4)
     res = step.get("result")
     # the points the step makes: one point, or each point of a construction
     # that makes several, which a later step takes as "step:s1#X"
-    made = {x["pt"] for x in P.result_points(res)}
-    several = not P.is_point(res)
+    # (and, in an auxiliary construction's slice, each point a later step makes)
+    maker = {}
+    for x in steps:
+        r = x.get("result")
+        for p in P.result_points(r):
+            maker.setdefault(p["pt"], f"step:{x['id']}" + ("" if P.is_point(r) else "#" + p["pt"]))
+    made = set(maker)
     for _ in range(12):
         pairs = []
-        joined = {"".join(sorted(x["result"]["seg"])) for x in steps[1:]}
+        joined = {"".join(sorted(x["result"]["seg"])) for x in steps[1:] if x["rule"] == "g.join" and "seg" in (x.get("result") or {})}
         for f in P.figure_findings(givens, steps):
             if f.startswith("given "):
                 continue        # a premise's lines come with the figure, above
@@ -258,22 +284,159 @@ def build(bank, atom, t, o, qid):
         if not pairs:
             break
         for pr in pairs:
-            steps.append({"id": f"s{len(steps) + 1}", "rule": "g.join",
-                          "inputs": [f"given:{x}" if x in givens else ("step:s1#" + x if several else "step:s1") for x in pr],
-                          "result": {"seg": pr}, "reason": f"join {pr}"})
+            # drawn as soon as both its ends are on the figure, before any step that speaks of it
+            ins = [f"given:{x}" if x in givens else maker[x] for x in pr]
+            at = max([1] + [1 + next(n for n, z in enumerate(steps) if z["id"] == r.partition("#")[0][5:])
+                            for r in ins if r.startswith("step:")])
+            steps.insert(at, {"id": "new", "rule": "g.join", "inputs": ins, "result": {"seg": pr}, "reason": f"join {pr}"})
+            new = {z["id"]: f"s{n + 1}" for n, z in enumerate(steps) if z["id"] != "new"}
+            for n, z in enumerate(steps):
+                z["inputs"] = [(f"step:{new[r[5:].partition('#')[0]]}" + ("#" + r.partition("#")[2] if "#" in r else ""))
+                               if r.startswith("step:") else r for r in z["inputs"]]
+            for n, z in enumerate(steps):
+                z["id"] = f"s{n + 1}"
+            maker = {k: (f"step:{new[v[5:].partition('#')[0]]}" + ("#" + v.partition("#")[2] if "#" in v else ""))
+                     for k, v in maker.items()}
     aid = f"anchor.{atom}"
     problem = {"id": aid, "family": aid, "item": None, "anchor_of": st["rule"], "written_anchor": atom,
                     "taken_from": qid, "params": {}, "givens": givens,
                     "traces": [{"method": "one_step", "steps": steps}]}
     fam = {"id": aid, "kind": "anchor", "rule": st["rule"], "givens": sorted(givens),
-           "about": f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)",
+           "about": (f"{st['rule']} made for {st['aux']['for']}, with the steps between, on given premises (note 147 §4)"
+                     if t.startswith("aux:") else
+                     f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)"),
            # the player's goal is the step's result as the trace stores it, phrased by the kit's goal()
            # (note 15 §7.18 rule 1); a decision's result is its answer, so its goal is what it decides
            "requested": None,
            "goal": {"decide": step.get("feature") or "", "plan": step["rule"] == "plan"}
-           if step.get("kind") == "decision" else step.get("result"),
-           "params": {}, "constraints": [], "fixed": {}, "checker": "anchor"}
+           if step.get("kind") == "decision" else (tail[-1] if tail else step).get("result"),
+           "params": {}, "constraints": [], "fixed": {}, "checker": "aux" if t.startswith("aux:") else "anchor"}
     return problem, fam
+
+
+def _values(x, givens, byid):
+    """The value of each input of a top-level step (a supposition, which `_walk` enters rather than yields)."""
+    out = []
+    for ref in x["inputs"]:
+        r, _, comp = str(ref).partition("#")
+        kind, _, name = r.partition(":")
+        if kind not in ("given", "step"):
+            raise ValueError("a supposition within a supposition reads its scope's own inputs")
+        v = givens[name] if kind == "given" else byid[name]["result"]
+        out.append((P.component(v, comp) if isinstance(v, dict) else v[int(comp)]) if comp else v)
+    return out
+
+
+def _container(steps, st, scope=()):
+    """The list of steps that holds st, and the path of supposition ids to it."""
+    for x in steps:
+        if x is st:
+            return steps, scope
+        if x.get("expansion"):
+            got = _container(x["expansion"], st, scope + (x["id"],))
+            if got:
+                return got
+    return None
+
+
+def _slice(bank, qid, st, givens, where, holds, drawn):
+    """An auxiliary construction is posed with what it is made for (note 147 §4): the steps of the source from
+    the construction to the step it is for, each one the construction reaches and that step reads, with every
+    other input given. Only the construction carries `aux`; no step keeps a pick (its premises are given)."""
+    trace = next(tr["steps"] for tr in bank[qid]["traces"] if holds(tr["steps"]))
+    occ = {id(x): xv for x, xv, _, _ in _walk(trace, bank[qid]["givens"], {}, None, None, [])}
+    # the steps of the construction's own scope (a construction made inside a supposition is posed on the
+    # supposition's figure, its premises given), and the step it is for among them; a step inside a further
+    # supposition is reached through that supposition, which the slice takes whole
+    src, scope = _container(trace, st)
+    path = st["aux"]["at"].split("/")
+    if path[:len(scope)] != list(scope) or len(path) == len(scope):
+        raise ValueError("the step the construction is for is outside its scope")
+    at = path[len(scope)]
+    byid = {x["id"]: x for x in src}
+    anc, todo = set(), [at]
+    while todo:
+        y = todo.pop()
+        if y in anc or y not in byid:
+            continue
+        anc.add(y)
+        todo += [str(i).partition("#")[0][5:] for i in byid[y].get("inputs") or [] if str(i).startswith("step:")]
+    k = next(n for n, x in enumerate(src) if x is st)
+    ids = {st["id"]: "s1"}
+    steps = [None]
+    nf = sum(1 for g in givens if re.fullmatch(r"h\d+", g))
+    no = sum(1 for g in givens if re.fullmatch(r"o\d+", g))
+    for x in src[k + 1:]:
+        # the steps the purpose reads, and the base drawing on what the slice has made before it (the lines the
+        # purpose speaks of through the construction's points, drawn as the source drew them)
+        drawing = x["rule"] in P.BASE and any(str(i).partition("#")[0][5:] in ids
+                                              for i in x.get("inputs") or [] if str(i).startswith("step:"))
+        if x["id"] not in anc and not drawing:
+            continue
+        ins = []
+        for ref, v in zip(x["inputs"], occ[id(x)] if id(x) in occ else _values(x, bank[qid]["givens"], byid)):
+            r, _, comp = str(ref).partition("#")
+            if r.startswith("step:") and r[5:] in ids:
+                ins.append(f"step:{ids[r[5:]]}" + (f"#{comp}" if comp else ""))
+                continue
+            if isinstance(v, dict) and "pt" in v:
+                name = v["pt"]
+                v = {q: v[q] for q in ("pt", "at", "on") if q in v}
+            elif isinstance(v, dict):
+                no += 1
+                name = f"o{no}"
+            else:
+                nf += 1
+                name = f"h{nf}"
+            givens.setdefault(name, v)
+            ins.append(f"given:{name}")
+            # the points a given fact speaks of are on the figure, so the lines it speaks of can be drawn there
+            spoken = set(re.findall(r"[A-Z]", json.dumps(v))) if isinstance(v, list) else set()
+            for p in sorted(points_in(v) | spoken):
+                if p not in givens and p in where:
+                    givens[p] = where[p]
+        sid = f"s{len(steps) + 1}"
+        ids[x["id"]] = sid
+        y = {"id": sid, "rule": x["rule"], "inputs": ins, **{q: x[q] for q in ("result", "reason") if q in x}}
+        for q in ("kind", "options", "feature", "free", "supposed", "figure"):
+            if q in x:
+                y[q] = copy.deepcopy(x[q])
+        if x.get("expansion"):
+            # the scope's own steps read the problem's givens by name: each comes in under this figure's name
+            def rename(sts):
+                nonlocal nf, no
+                for z in sts:
+                    for n_, ref in enumerate(z.get("inputs") or []):
+                        r, _, comp = str(ref).partition("#")
+                        if not r.startswith("given:"):
+                            continue
+                        v = bank[qid]["givens"][r[6:]]
+                        if P.is_point(v):
+                            name = v["pt"]
+                            v = {q: v[q] for q in ("pt", "at", "on") if q in v}
+                        else:
+                            name = next((k for k, w in givens.items() if w == v), None)
+                            if name is None:
+                                if isinstance(v, dict):
+                                    no += 1
+                                    name = f"o{no}"
+                                else:
+                                    nf += 1
+                                    name = f"h{nf}"
+                        givens.setdefault(name, v)
+                        z["inputs"][n_] = f"given:{name}" + (f"#{comp}" if comp else "")
+                    rename(z.get("expansion") or [])
+            y["expansion"] = copy.deepcopy(x["expansion"])
+            rename(y["expansion"])
+        steps.append(y)
+        if x["id"] == at:
+            # what was drawn before the step it is for, less what the slice itself draws
+            # and less anything through a point the slice makes, which would give that point away
+            made = [st.get("result")] + [z.get("result") for z in steps[1:]]
+            pts = {p["pt"] for r in made for p in P.result_points(r)}
+            before = drawn + [z["result"] for z in src[k:src.index(x)] if _is_drawn(z.get("result"))]
+            return steps[1:], [d for d in before if d not in made and not points_in(d) & pts]
+    raise ValueError("the step the construction is for is not after it")
 
 
 def main():
@@ -301,13 +464,19 @@ def main():
         # the first occurrence whose anchor replays cleanly on its own figure
         # (at its own scale a reading the source made can fall within the
         # margin); the first one otherwise, for the check to report
-        built = None
+        built, first = None, None
         for k, o in cands:
-            built = build(bank, atom, t, o, k)
+            try:
+                built = build(bank, atom, t, o, k)
+            except ValueError:
+                continue        # an occurrence that cannot be posed alone (a construction inside a scope)
+            first = first or built
             if not _findings(built[0]):
                 break
         else:
-            built = build(bank, atom, t, cands[0][1], cands[0][0])
+            built = first
+        if built is None:
+            return None
         fams.append(built[1])
         return built[0]
 

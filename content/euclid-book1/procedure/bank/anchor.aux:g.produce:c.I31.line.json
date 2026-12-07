@@ -1,0 +1,230 @@
+{
+ "id": "anchor.aux:g.produce:c.I31.line",
+ "family": "anchor.aux:g.produce:c.I31.line",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:c.I31.line",
+ "taken_from": "shef1904_09_7b",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "NP"
+  },
+  "N": {
+   "pt": "N",
+   "at": [
+    0.506001313,
+    0.446011527
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ANP"
+     ]
+    ]
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.506001313,
+    0.58696542
+   ]
+  },
+  "o2": {
+   "seg": "BE"
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.754698292,
+    0.446011527
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.454698292,
+    0.746011527
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    },
+    {
+     "seg": "KO"
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.154698292,
+    0.446011527
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AP"
+  },
+  "d3": {
+   "seg": "BP"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.454698292,
+    0.446011527
+   ]
+  },
+  "d4": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d5": {
+   "seg": "AE"
+  },
+  "l1": [
+   "line",
+   "AOB"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.454698292,
+    1.046011527
+   ]
+  },
+  "l2": [
+   "line",
+   "OEK"
+  ],
+  "l3": [
+   "line",
+   "ANB"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.584602103,
+    0.446011527
+   ]
+  },
+  "l4": [
+   "line",
+   "AMB"
+  ],
+  "d6": {
+   "seg": "KO"
+  },
+  "l5": [
+   "line",
+   "AONMB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:N",
+      "given:P"
+     ],
+     "result": {
+      "ray": [
+       "N",
+       "P"
+      ]
+     },
+     "reason": "produce NP beyond P, towards EB, so that: through F draw FV parallel to AB",
+     "aux": {
+      "for": "c.I31.line",
+      "at": "s48"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "given:o2",
+      "given:N",
+      "given:P",
+      "given:E",
+      "given:B"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.506001313,
+       0.694708506
+      ],
+      "on": [
+       {
+        "ray": [
+         "N",
+         "P"
+        ]
+       },
+       {
+        "seg": "BE"
+       }
+      ]
+     },
+     "reason": "mark F where it meets EB"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I31.line",
+     "inputs": [
+      "step:s2",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "V",
+      "at": [
+       1.106001313,
+       0.694708506
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "FV"
+       ]
+      ]
+     },
+     "reason": "through F draw FV parallel to AB"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "FV"
+     },
+     "reason": "join FV"
+    }
+   ]
+  }
+ ]
+}

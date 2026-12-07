@@ -4,27 +4,32 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:t:ax.trans",
- "taken_from": "harv1901sep_3",
+ "taken_from": "mad1861_6",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "t:ABP"
+    "t:ABC"
    ],
    [
-    "t:AEL",
-    "t:ELP"
+    "t:BDE",
+    "t:BDE",
+    "t:CDE",
+    "t:CDE"
    ]
   ],
   "h2": [
    "=",
    [
-    "t:AEL",
-    "t:ELP"
+    "t:BCD",
+    "t:BCD"
    ],
    [
-    "t:AEP"
+    "t:BDE",
+    "t:BDE",
+    "t:CDE",
+    "t:CDE"
    ]
   ]
  },
@@ -42,13 +47,14 @@
      "result": [
       "=",
       [
-       "t:ABP"
+       "t:ABC"
       ],
       [
-       "t:AEP"
+       "t:BCD",
+       "t:BCD"
       ]
      ],
-     "reason": "both are AEL with ELP: the triangles ABP and AEP are equal",
+     "reason": "both are twice DBE with twice DEC: the triangle ABC is double the triangle DBC",
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -57,7 +63,9 @@
        "ax.add",
        "ax.common_figure",
        "ax.doubles",
+       "ax.halves",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "fig.area_split",
        "fig.area_split_tri"

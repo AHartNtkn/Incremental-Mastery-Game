@@ -1,0 +1,152 @@
+{
+ "id": "anchor.aux:g.circle:I.20",
+ "family": "anchor.aux:g.circle:I.20",
+ "item": null,
+ "anchor_of": "g.circle",
+ "written_anchor": "aux:g.circle:I.20",
+ "taken_from": "hulme1882_154",
+ "params": {},
+ "givens": {
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.63,
+    0.5
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.5,
+    0.5
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:MX"
+     ],
+     [
+      "s:MY"
+     ]
+    ]
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.37,
+    0.5
+   ]
+  },
+  "d1": {
+   "seg": "XY"
+  },
+  "d2": {
+   "circle": [
+    "X",
+    "M"
+   ]
+  },
+  "l1": [
+   "line",
+   "YMX"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.circle",
+     "inputs": [
+      "given:Y",
+      "given:M"
+     ],
+     "result": {
+      "circle": [
+       "Y",
+       "M"
+      ]
+     },
+     "reason": "with centre Y and distance YM describe a circle, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.point",
+     "inputs": [
+      "step:s1",
+      "given:Y",
+      "given:M"
+     ],
+     "result": {
+      "pt": "U",
+      "at": [
+       0.585537381,
+       0.377839959
+      ],
+      "on": [
+       {
+        "circle": [
+         "Y",
+         "M"
+        ]
+       }
+      ]
+     },
+     "reason": "take any point U of the circle with centre Y other than M, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "free": "any point of the circle but M: the same argument (on the straight line XY produced, XU is XY and YU together, greater still)"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:X",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "UX"
+     },
+     "reason": "join XU, so that: the two sides XU, UY of the triangle XUY are together greater than XY"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:Y",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "UY"
+     },
+     "reason": "join YU, so that: the two sides XU, UY of the triangle XUY are together greater than XY"
+    },
+    {
+     "id": "s5",
+     "rule": "I.20",
+     "inputs": [
+      "given:X",
+      "step:s2",
+      "given:Y"
+     ],
+     "result": [
+      ">",
+      [
+       "s:UX",
+       "s:UY"
+      ],
+      [
+       "s:XY"
+      ]
+     ],
+     "reason": "the two sides XU, UY of the triangle XUY are together greater than XY"
+    }
+   ]
+  }
+ ]
+}

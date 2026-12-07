@@ -4,18 +4,22 @@
  "item": null,
  "anchor_of": "ax.halves",
  "written_anchor": "pick:=:s:ax.halves",
- "taken_from": "hulme1882_154",
+ "taken_from": "potts_shc_I128",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:MX",
-    "s:MX"
+    "s:AB",
+    "s:AB",
+    "s:AD",
+    "s:AD"
    ],
    [
-    "s:NX",
-    "s:NX"
+    "s:AE",
+    "s:AE",
+    "s:AG",
+    "s:AG"
    ]
   ]
  },
@@ -32,16 +36,20 @@
      "result": [
       "=",
       [
-       "s:MX"
+       "s:AB",
+       "s:AD"
       ],
       [
-       "s:NX"
+       "s:AE",
+       "s:AG"
       ]
      ],
-     "reason": "halves of equals are equal: XN equals XM",
+     "reason": "halves of equals are equal: AB and AD together equal AE and AG together",
      "pick": {
       "goal": "=:s",
       "menu": [
+       "I.34",
+       "I.4",
        "ax.add",
        "ax.common",
        "ax.doubles",

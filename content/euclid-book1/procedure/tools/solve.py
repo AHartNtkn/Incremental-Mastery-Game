@@ -26,6 +26,11 @@ of four kinds, and each is on the trace:
 - Which method. Where an item admits several methods, each has its own
   trace, and every one begins (or, where they part later, parts) with the
   same `plan` decision whose options are the methods (note 54 C4).
+- Where to construct, and what for. Every join, production, circle and
+  point taken is made for a later step; tools/purposes.py (run as each
+  problem is written) finds the first proposition, taught construction or
+  lemma its objects reach, stores it as the step's `aux` and says it in the
+  step's reason: the unit aux:<construction>:<rule> (note 147 §4).
 - Which of equivalent witnesses (which letter to give a point, which of two
   marked meetings to name first): a free pick, with no decision.
 """
@@ -37,6 +42,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from trace import P, Ref, Trace, pt  # noqa: E402
+import purposes  # noqa: E402
 
 E, eq, gt, seg, ang, tri = P.E, P.eq, P.gt, P.seg, P.ang, P.tri
 
@@ -2574,6 +2580,8 @@ def main(ids=None):
         q = {"id": qid, "family": fid, "params": spec["params"], "givens": givens,
              "traces": [{"method": m, **({"case": t.case} if getattr(t, "case", None) else {}), "steps": t.steps}
                         for m, t in traces]}
+        # what each auxiliary construction is for: a step of its own (P §7.15 item 6; note 147 §4)
+        purposes.annotate(q)
         (outdir / f"{qid}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
     print(f"wrote {n} bank problems; computing the menus at inference sites")

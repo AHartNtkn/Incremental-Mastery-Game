@@ -1,0 +1,145 @@
+{
+ "id": "anchor.aux:g.join:c.I11",
+ "family": "anchor.aux:g.join:c.I11",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:c.I11",
+ "taken_from": "wool1898_11_6a",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.598480775,
+    0.517364818
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.401519225,
+    0.482635182
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:O"
+     ],
+     "result": {
+      "seg": "AO"
+     },
+     "reason": "join AO, so that: at the centre O draw OE at right angles to AC",
+     "aux": {
+      "for": "c.I11",
+      "at": "s4"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:O"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "O"
+      ]
+     },
+     "reason": "produce AO beyond O, so that: at the centre O draw OE at right angles to AC"
+    },
+    {
+     "id": "s3",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "step:s2",
+      "given:O",
+      "given:A",
+      "given:A",
+      "given:O"
+     ],
+     "result": {
+      "pt": "C",
+      "at": [
+       0.204557675,
+       0.447905546
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "A",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark C where AO produced meets the circle again: AC is a diameter"
+    },
+    {
+     "id": "s4",
+     "rule": "c.I11",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "step:s3"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.470978497,
+       0.088712082
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AOE"
+        ]
+       ]
+      ]
+     },
+     "reason": "at the centre O draw OE at right angles to AC",
+     "free": "either side of AC: the same construction"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s4",
+      "given:O"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join EO"
+    }
+   ]
+  }
+ ]
+}

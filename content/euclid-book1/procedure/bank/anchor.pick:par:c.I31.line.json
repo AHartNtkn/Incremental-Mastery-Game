@@ -4,38 +4,89 @@
  "item": null,
  "anchor_of": "c.I31.line",
  "written_anchor": "pick:par:c.I31.line",
- "taken_from": "ocsb1911_6b",
+ "taken_from": "lonm1895_2b",
  "params": {},
  "givens": {
-  "P": {
-   "pt": "P",
+  "E": {
+   "pt": "E",
    "at": [
-    0.681510451,
-    0.460349034
+    0.484558824,
+    0.582352941
    ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.258088235,
+    0.323529412
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.808088235,
+    0.323529412
+   ]
+  },
+  "d1": {
+   "seg": "BC"
   },
   "A": {
    "pt": "A",
    "at": [
-    0.114948075,
-    0.317605558
+    0.308088235,
+    0.723529412
    ]
-  },
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.562864466,
-    0.634813283
-   ]
-  },
-  "d1": {
-   "seg": "AP"
   },
   "d2": {
-   "seg": "AQ"
+   "seg": "AC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.608088235,
+    0.723529412
+   ]
   },
   "d3": {
-   "seg": "PQ"
+   "seg": "BD"
+  },
+  "l1": [
+   "line",
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "BED"
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.533088235,
+    0.323529412
+   ]
+  },
+  "l3": [
+   "line",
+   "BFC"
+  ],
+  "d4": {
+   "seg": "AB"
+  },
+  "d5": {
+   "seg": "CD"
+  },
+  "d6": {
+   "seg": "AD"
+  },
+  "d7": {
+   "seg": "EF"
+  },
+  "d8": {
+   "seg": "AF"
+  },
+  "d9": {
+   "seg": "DF"
   }
  },
  "traces": [
@@ -46,31 +97,31 @@
      "id": "s1",
      "rule": "c.I31.line",
      "inputs": [
-      "given:P",
-      "given:A",
-      "given:Q"
+      "given:E",
+      "given:B",
+      "given:C"
      ],
      "result": {
       "pt": "K",
       "at": [
-       1.129426842,
-       0.777556759
+       1.034558824,
+       0.582352941
       ],
       "facts": [
        [
         "par",
-        "AQ",
-        "KP"
+        "BC",
+        "EK"
        ]
       ]
      },
-     "reason": "through P draw a straight line parallel to AQ",
+     "reason": "through E draw a straight line parallel to BC, so that EBF and EFC lie between the same parallels",
      "pick": {
       "goal": "par",
       "menu": [
        "I.39",
+       "I.40",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
@@ -79,13 +130,13 @@
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "step:s1",
-      "given:P"
+      "given:E",
+      "step:s1"
      ],
      "result": {
-      "seg": "KP"
+      "seg": "EK"
      },
-     "reason": "join KP"
+     "reason": "join EK"
     }
    ]
   }

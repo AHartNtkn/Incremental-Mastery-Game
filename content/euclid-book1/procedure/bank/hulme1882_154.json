@@ -991,7 +991,11 @@
        "M"
       ]
      },
-     "reason": "with centre X and distance XM, half the given diameter, describe a circle"
+     "reason": "with centre X and distance XM, half the given diameter, describe a circle, so that: XN equals XM, the radius: N is on the circle with centre X",
+     "aux": {
+      "for": "def.circle",
+      "at": "s32"
+     }
     },
     {
      "id": "s30",
@@ -1006,7 +1010,11 @@
        "M"
       ]
      },
-     "reason": "with centre Y and distance YM describe a circle"
+     "reason": "with centre Y and distance YM describe a circle, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     }
     },
     {
      "id": "s31",
@@ -1021,7 +1029,11 @@
        "N"
       ]
      },
-     "reason": "with centre Z and distance ZN describe a circle"
+     "reason": "with centre Z and distance ZN describe a circle, so that: the two sides XV, VZ of the triangle XVZ are together greater than XZ",
+     "aux": {
+      "for": "I.20",
+      "at": "s48"
+     }
     },
     {
      "id": "s32",
@@ -1097,8 +1109,12 @@
        }
       ]
      },
-     "reason": "take any point U of the circle with centre Y other than M",
-     "free": "any point of the circle but M: the same argument (on the straight line XY produced, XU is XY and YU together, greater still)"
+     "reason": "take any point U of the circle with centre Y other than M, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "free": "any point of the circle but M: the same argument (on the straight line XY produced, XU is XY and YU together, greater still)",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     }
     },
     {
      "id": "s36",
@@ -1110,7 +1126,11 @@
      "result": {
       "seg": "UX"
      },
-     "reason": "join XU"
+     "reason": "join XU, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     }
     },
     {
      "id": "s37",
@@ -1122,7 +1142,11 @@
      "result": {
       "seg": "UY"
      },
-     "reason": "join YU"
+     "reason": "join YU, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     }
     },
     {
      "id": "s38",
@@ -1352,8 +1376,12 @@
        }
       ]
      },
-     "reason": "take any point V of the circle with centre Z other than N",
-     "free": "any point of the circle but N: the same argument (on the straight line XZ produced, XV is XZ and ZV together, greater still)"
+     "reason": "take any point V of the circle with centre Z other than N, so that: the two sides XV, VZ of the triangle XVZ are together greater than XZ",
+     "free": "any point of the circle but N: the same argument (on the straight line XZ produced, XV is XZ and ZV together, greater still)",
+     "aux": {
+      "for": "I.20",
+      "at": "s48"
+     }
     },
     {
      "id": "s46",
@@ -1365,7 +1393,11 @@
      "result": {
       "seg": "VX"
      },
-     "reason": "join XV"
+     "reason": "join XV, so that: the two sides XV, VZ of the triangle XVZ are together greater than XZ",
+     "aux": {
+      "for": "I.20",
+      "at": "s48"
+     }
     },
     {
      "id": "s47",
@@ -1377,7 +1409,11 @@
      "result": {
       "seg": "VZ"
      },
-     "reason": "join ZV"
+     "reason": "join ZV, so that: the two sides XV, VZ of the triangle XVZ are together greater than XZ",
+     "aux": {
+      "for": "I.20",
+      "at": "s48"
+     }
     },
     {
      "id": "s48",
@@ -1650,8 +1686,12 @@
        }
       ]
      },
-     "reason": "take any point W of the circle with centre Z other than L",
-     "free": "any point of the circle but L: the same argument (on the straight line YZ produced, YW is YZ and ZW together, greater still)"
+     "reason": "take any point W of the circle with centre Z other than L, so that: the two sides YW, WZ of the triangle YWZ are together greater than YZ",
+     "free": "any point of the circle but L: the same argument (on the straight line YZ produced, YW is YZ and ZW together, greater still)",
+     "aux": {
+      "for": "I.20",
+      "at": "s59"
+     }
     },
     {
      "id": "s57",
@@ -1663,7 +1703,11 @@
      "result": {
       "seg": "WY"
      },
-     "reason": "join YW"
+     "reason": "join YW, so that: the two sides YW, WZ of the triangle YWZ are together greater than YZ",
+     "aux": {
+      "for": "I.20",
+      "at": "s59"
+     }
     },
     {
      "id": "s58",
@@ -1675,7 +1719,11 @@
      "result": {
       "seg": "WZ"
      },
-     "reason": "join ZW"
+     "reason": "join ZW, so that: the two sides YW, WZ of the triangle YWZ are together greater than YZ",
+     "aux": {
+      "for": "I.20",
+      "at": "s59"
+     }
     },
     {
      "id": "s59",

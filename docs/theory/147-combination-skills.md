@@ -84,14 +84,60 @@ definition, so no sampled problem's statement crosses to the problem side.
 - **Grade 4** applies C1 and C2 the same way; whether any of its composites carries an integrative
   step is read from its traces.
 
-## 4. Open: the key of a construction choice
+## 4. The key of a construction choice
 
-A construction choice is a `decision` whose result is the construction made. §7.9 rule 3 types a
-decision by (role `choose`, its goal, its feature schema). Its goal is what the construction is for:
-the first inference whose binding uses the new object. Its feature is what that inference lacks in
-the figure as given (a side, a triangle, a point of a line, a parallel). The options are the
-placements the palette allows at that point. To be worked out here before the traces change: (i) the
-goal read from the figure, since constructions are referred to by the figure's names and not by step
-inputs (233 of the 384 constructions have no step input that cites them); (ii) whether the key is the
-consumer production, or its premise pattern that the construction completes; (iii) the skill-free
-rate of posing the choice (note 136), since the options are many.
+A construction choice is the step "make this object here, for that". §7.9 rule 3 types a decision
+by (role `choose`, its goal, its feature schema). Its goal is what the construction is for. Its
+feature is what that step lacks in the figure as it stands.
+
+**What it is for.** Take the first later step that the construction's objects reach and that is a
+proposition, a taught construction or a lemma.
+
+- A step is *reached* when it takes as an input the construction's product, or the product of a step
+  already reached.
+- A straight line that has been joined is also reached by any step that takes both of its ends.
+- The search passes through base steps (marking a meeting) and through restatements: definitions,
+  axioms, readings of the figure and recognitions. These only say what the construction already made,
+  so nobody makes a construction for one of them alone.
+- A step inside a supposition is reached through what the supposition takes in, so a construction
+  made for the proposition a reductio applies is for that proposition.
+- A construction that reaches no proposition-level step is for the first non-base step it reaches.
+- One that reaches nothing is not a choice.
+- A join that draws a straight line the taught construction making one of its ends states (the
+  perpendicular it drops, the parallel it draws, a side of the square it describes) carries that
+  construction out. It is not a choice either.
+
+Nothing here is particular to geometry. The operation is any step that chooses where to apply
+itself: which objects it takes, or where its product goes (§7.15 item 6: "Choosing where to apply an
+operation is a separate step"). A choice that a method determines is still a choice for the learner:
+atoms are posed with their inputs given, so what fixes the inputs (the next column, the digit pair, the
+place the product is written) is exactly what a learner holding every atom still lacks, and it is where
+the familiar errors are made with every fact right. Its feature is the method's rule. A subject's trace
+records the choice wherever it is made, and its unit is keyed the same way, by the operation and the
+step it is for; what counts as base and as proposition-level is each subject's own declaration of its
+productions (Book I: `productions.PURPOSEFUL`).
+
+This is computed, never typed. Book I's `tools/purposes.py` runs as each worked solution is written,
+stores `aux: {for, at}` on the step and puts the purpose into the step's reason (§7.16 rule 1: "what
+the step is for").
+
+**The key.** The unit is `aux:<construction>:<rule it is for>`. This is the key at the grain where a
+learner can know one and not the other: knowing to join two points to get the triangle one statement
+needs is separate from knowing what another statement needs.
+
+**Its anchor.** A choice cannot be posed apart from what it is for, so its written anchor is the slice
+of the source from the construction to that step. The slice holds the construction, each reached step
+that the purpose reads, and the purpose step, taken whole with its scope when it lies inside a
+supposition. Every other input is given, with the straight lines it speaks of drawn; anything drawn
+through a point the slice makes is left out, so the figure never gives that point away. Its goal is
+the purpose step's statement, which can name a point the player has yet to make; the problem side poses
+such a point by what it is, never by a letter that is not yet on the figure. Its other atoms are earlier
+ones, so `construct.anchor_order` places it once they are placed. `dag.py` takes a written anchor as
+the gate of its atom (P §7.3 step 4).
+
+**Edges.** The step it is for, and the readings in between, come before it. The construction itself is
+base.
+
+**Guessing.** Any pair of points can be joined, and any line produced, so the options are far more than
+twenty. Random play is held well within 0.05 (note 136), and the problem side measures this on each
+posing.

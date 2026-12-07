@@ -1,0 +1,145 @@
+"""What each auxiliary construction of a stored worked solution is for (note 147 §4; P §7.15 item 6).
+
+    import purposes; purposes.annotate(q)      # tools/solve.py runs it on every bank problem it writes
+
+Choosing where to apply a construction is a step of its own (P §7.15 item 6; the base productions'
+declarations: "which points to join is a separate step"), and in a rider it is the step beyond its parts
+that makes the combination a skill (the project lead, 12-07 00:18; note 147 C1). A base construction
+(joining, producing, describing a circle, taking a point) is made for the first step its objects reach
+that is a proposition, a taught construction or a lemma (productions.py PURPOSEFUL): a definition, an
+axiom, a reading of the figure or a recognition only restates what the construction made, so the
+search passes through them, as it passes through the base steps (marking a meeting) the construction
+feeds. A construction reaches a step when the step takes its product, or the product of a step it
+reached, as an input; a straight line joined is reached by a step that takes both its ends.
+
+The step gets `aux: {"for": <that rule>, "at": <that step's path of ids>}` (a step inside a supposition is
+reached through what the supposition takes in) and its reason says what it is for:
+the unit `aux:<construction>:<rule>` (construct.step_types). A construction that reaches no such step
+gets the first non-base step it reaches; one that reaches nothing is not a choice and gets no field.
+A join that draws a straight line the taught construction making one of its ends
+states (the perpendicular it drops, the parallel it draws, a side of the square it describes) carries
+that construction out and is no choice either.
+Nothing here is typed by hand: rerun the trace stage.
+"""
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from trace import P  # noqa: E402
+
+CONSTRUCTIONS = ("g.join", "g.produce", "g.circle", "g.point")
+
+
+def _nodes(steps, givens, scope=(), outer=None, args=None):
+    """Every step of a trace, scopes included, in order, as (key, step, what it reads): the key is its path of
+    step ids (a scope's steps restart their ids), and what it reads is the set of step keys and the set of
+    point names its inputs come from. Inside a supposition `arg:0` is the supposition itself, `arg:k` the
+    scope's k-th input, and `fig:X` the point X of its figure."""
+    out = []
+    outer = {} if outer is None else outer
+    for st in steps:
+        key = scope + (st["id"],)
+        keys, pts = set(), set()
+        for i in st.get("inputs") or []:
+            r, _, comp = str(i).partition("#")
+            kind, _, name = r.partition(":")
+            if kind == "given":
+                if P.is_point(givens.get(name)):
+                    pts.add(name)
+            elif kind == "step":
+                k = scope + (name,)
+                keys.add(k)
+                res = outer.get(k)
+                pt = P.component(res, comp) if comp and isinstance(res, dict) else (None if comp else res)
+                if P.is_point(pt):
+                    pts.add(pt["pt"])
+            elif kind == "arg" and args is not None:
+                a = args[int(name)]
+                keys |= a[0]
+                pts |= a[1]
+            elif kind == "fig" and len(name) == 1 and name.isupper():
+                pts.add(name)
+        out.append((key, st, keys, pts))
+        outer[key] = st.get("result")
+        if st.get("expansion"):
+            # each input of the scope, apart: arg:k reads only what the scope's k-th input reads
+            sub = [({key}, set())]
+            for i in st.get("inputs") or []:
+                one = _nodes([{"id": "_", "rule": "_", "inputs": [i]}], givens, scope, outer, args)[0]
+                sub.append((one[2], one[3]))
+            out += _nodes(st["expansion"], givens, key, outer, sub)
+    return out
+
+
+def _step_refs(st):
+    return {str(i).partition("#")[0].partition(":")[2] for i in st.get("inputs") or [] if str(i).startswith("step:")}
+
+
+def purpose(nodes, n):
+    """(rule, key) the construction nodes[n] is made for, or None."""
+    ck, c, _, _ = nodes[n]
+    reached = {ck}
+    ends = set(c["result"]["seg"]) if c["rule"] == "g.join" and isinstance(c.get("result"), dict) and "seg" in c["result"] else None
+    first = None
+    for key, t, keys, pts in nodes[n + 1:]:
+        if not (keys & reached or (ends and ends <= pts)):
+            continue
+        if t["rule"] in P.BASE or not P.PURPOSEFUL(t["rule"]):
+            reached.add(key)
+            if first is None and t["rule"] not in P.BASE and t["rule"] != "suppose":
+                first = (t["rule"], key)
+            continue
+        return t["rule"], key
+    return first
+
+
+FIGURES = ("sq", "pg", "rh")
+
+
+def _named(f):
+    """The straight lines (as point pairs) a fact speaks of."""
+    if not isinstance(f, list) or not f:
+        return []
+    if f[0] in FIGURES and len(f) == 2 and isinstance(f[1], str):
+        v = f[1]
+        return [(v[i], v[(i + 1) % len(v)]) for i in range(len(v))]
+    if f[0] == "par" and all(isinstance(x, str) for x in f[1:]):
+        return [(x[0], x[-1]) for x in f[1:]]
+    return P._lines_named(f)
+
+
+def _draws_its_figure(c, byid):  # byid: the results of the steps of c's own scope
+    """Whether the join c draws a straight line that the construction making one of its ends states (the
+    perpendicular it drops, the parallel it draws, a side of the square it describes): that carries out the
+    taught construction, whose lines are drawn by joining, and is not a choice."""
+    if c["rule"] != "g.join" or not isinstance(c.get("result"), dict) or "seg" not in c["result"]:
+        return False
+    x, y = c["result"]["seg"]
+    for r in _step_refs(c):
+        for f in P.facts_of((byid.get(r) or {}).get("result")) or []:
+            if any({a, b} == {x, y} for a, b in _named(f)):
+                return True
+    return False
+
+
+def annotate(q):
+    """Give every auxiliary construction of q's traces its `aux` field and its reason's purpose."""
+    for tr in q["traces"]:
+        nodes = _nodes(tr["steps"], q["givens"])
+        bykey = {key: st for key, st, _, _ in nodes}
+        for n, (key, s, _, _) in enumerate(nodes):
+            if s["rule"] not in CONSTRUCTIONS:
+                continue
+            got = purpose(nodes, n)
+            s.pop("aux", None)
+            byid = {k[-1]: v for k, v in bykey.items() if k[:-1] == key[:-1]}
+            if got is None or _draws_its_figure(s, byid):
+                continue
+            rule, at = got
+            # the step it is for, by its path of ids ("s6/s2": step s2 of the scope s6)
+            s["aux"] = {"for": rule, "at": "/".join(at)}
+            why = bykey[at].get("reason") or rule
+            if " so that: " not in s["reason"]:
+                s["reason"] = f"{s['reason']}, so that: {why}"
+    return q

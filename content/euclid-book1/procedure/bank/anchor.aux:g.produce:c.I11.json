@@ -1,0 +1,136 @@
+{
+ "id": "anchor.aux:g.produce:c.I11",
+ "family": "anchor.aux:g.produce:c.I11",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:c.I11",
+ "taken_from": "wool1898_11_6a",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "AO"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.598480775,
+    0.517364818
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.401519225,
+    0.482635182
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:A",
+      "given:O"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "O"
+      ]
+     },
+     "reason": "produce AO beyond O, so that: at the centre O draw OE at right angles to AC",
+     "aux": {
+      "for": "c.I11",
+      "at": "s4"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o2",
+      "step:s1",
+      "given:O",
+      "given:A",
+      "given:A",
+      "given:O"
+     ],
+     "result": {
+      "pt": "C",
+      "at": [
+       0.204557675,
+       0.447905546
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "A",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark C where AO produced meets the circle again: AC is a diameter"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I11",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "step:s2"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.470978497,
+       0.088712082
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AOE"
+        ]
+       ]
+      ]
+     },
+     "reason": "at the centre O draw OE at right angles to AC",
+     "free": "either side of AC: the same construction"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3",
+      "given:O"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join EO"
+    }
+   ]
+  }
+ ]
+}

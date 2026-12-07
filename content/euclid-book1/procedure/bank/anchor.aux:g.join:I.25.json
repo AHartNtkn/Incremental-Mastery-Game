@@ -1,0 +1,300 @@
+{
+ "id": "anchor.aux:g.join:I.25",
+ "family": "anchor.aux:g.join:I.25",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:I.25",
+ "taken_from": "shef1892_06_2a",
+ "params": {},
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.534252772,
+    0.518847313
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.784252772,
+    0.518847313
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.659252772,
+    0.735353664
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.288050834,
+    0.562259358
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "o3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.342741662,
+    0.358150411
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "o4": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.534252772,
+    0.268847313
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "EF"
+  },
+  "d3": {
+   "seg": "BO"
+  },
+  "d4": {
+   "seg": "CO"
+  },
+  "d5": {
+   "seg": "EO"
+  },
+  "d6": {
+   "seg": "FO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AO"
+     },
+     "reason": "join OA, so that: the triangles BOC, EOF have OB, OC equal to OE, OF, and the base BC greater than the base EF: the angle BOC is greater than the angle EOF",
+     "aux": {
+      "for": "I.25",
+      "at": "s12"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "B is on the circle: OB equals OA"
+    },
+    {
+     "id": "s3",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o2",
+      "given:O",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "C is on the circle: OC equals OA"
+    },
+    {
+     "id": "s4",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o3",
+      "given:O",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "E is on the circle: OE equals OA"
+    },
+    {
+     "id": "s5",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o4",
+      "given:O",
+      "given:A",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "F is on the circle: OF equals OA"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OB and OE both equal OA: they are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "OC and OF both equal OA: they are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "I.25",
+     "inputs": [
+      "step:s6",
+      "step:s7",
+      "given:h1",
+      "given:B",
+      "given:O",
+      "given:C",
+      "given:E",
+      "given:O",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:EOF"
+      ]
+     ],
+     "reason": "the triangles BOC, EOF have OB, OC equal to OE, OF, and the base BC greater than the base EF: the angle BOC is greater than the angle EOF"
+    }
+   ]
+  }
+ ]
+}

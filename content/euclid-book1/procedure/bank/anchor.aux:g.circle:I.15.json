@@ -1,0 +1,267 @@
+{
+ "id": "anchor.aux:g.circle:I.15",
+ "family": "anchor.aux:g.circle:I.15",
+ "item": null,
+ "anchor_of": "g.circle",
+ "written_anchor": "aux:g.circle:I.15",
+ "taken_from": "trip1856_I34",
+ "params": {},
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.175,
+    0.370096189
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.759807622,
+    0.85
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.675,
+    0.370096189
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.629903811
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.825,
+    0.629903811
+   ]
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ],
+  "d5": {
+   "seg": "BC"
+  },
+  "d6": {
+   "seg": "CD"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.circle",
+     "inputs": [
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "circle": [
+       "O",
+       "A"
+      ]
+     },
+     "reason": "with centre O and radius OA describe a circle, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal",
+     "aux": {
+      "for": "I.15",
+      "at": "s33"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:K"
+     ],
+     "result": {
+      "seg": "KO"
+     },
+     "reason": "join OK"
+    },
+    {
+     "id": "s3",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "given:O",
+      "given:A",
+      "given:K",
+      "given:O"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.708613847,
+       0.781034274
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "seg": "KO"
+       }
+      ]
+     },
+     "reason": "mark F where the circle meets the straight line through O at right angles to BD"
+    },
+    {
+     "id": "s4",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s2",
+      "given:K",
+      "given:O"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "O"
+      ]
+     },
+     "reason": "produce KO beyond O, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s5",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "step:s4",
+      "given:O",
+      "given:A",
+      "given:K",
+      "given:O"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.291386153,
+       0.218965726
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "K",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark E where the circle meets the straight line through O at right angles to BD"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "step:s5",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join EB, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "step:s5",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DE"
+     },
+     "reason": "join ED, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BF"
+     },
+     "reason": "join FB, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s9",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DF"
+     },
+     "reason": "join FD, so that: BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    },
+    {
+     "id": "s10",
+     "rule": "I.15",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "step:s5",
+      "step:s3",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:DOF"
+      ]
+     ],
+     "reason": "BD and EF cut at O: the vertical angles BOE and DOF are equal"
+    }
+   ]
+  }
+ ]
+}

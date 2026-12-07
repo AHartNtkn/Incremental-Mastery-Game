@@ -394,6 +394,12 @@ def step_types(steps, P):
             t = f"pick:{s['pick'].get('goal')}:{s.get('rule')}"
             if t not in out:
                 out.append(t)
+        if isinstance(s.get("aux"), dict):
+            # where to make a construction, and what for, is a step of its own (P §7.15 item 6; note 147 §4):
+            # keyed by the construction and the step it is made for
+            t = f"aux:{s.get('rule')}:{s['aux'].get('for')}"
+            if t not in out:
+                out.append(t)
     return out
 
 
@@ -460,7 +466,8 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
     problem for that atom, made from the row with the fewest atoms not yet placed (ties: row
     order), and its first such atom on the trace.
 
-    A written problem whose atoms are not that atom plus atoms already placed is refused.
+    A written problem whose other atoms are not all placed yet waits for a later round; one that does not
+    contain its atom is refused.
 
     An atom that is one computed decision (note 77 rule 3; `inputs` from decision_inputs) is placed by
     three steps. (1) A sampled row anchors it only if support(atom, row, placed) returns the outcomes the
@@ -527,9 +534,12 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
             if got is not None:
                 bad = [b for q in [got] for tr in q.get("traces") or [] for x in step_types(tr.get("steps") or [], P)
                        for b in [aof.get(x)] if b != a and b not in placed]
-                if bad or a not in {aof.get(x) for tr in got.get("traces") or [] for x in step_types(tr.get("steps") or [], P)}:
-                    raise ConstructionError(f"Anchor: the problem written for {a} is not an anchor of it "
-                                            f"(atoms not placed before it: {sorted(set(map(str, bad)))[:5]})")
+                if a not in {aof.get(x) for tr in got.get("traces") or [] for x in step_types(tr.get("steps") or [], P)}:
+                    raise ConstructionError(f"Anchor: the problem written for {a} does not contain it")
+                if bad:
+                    # its other atoms are not placed yet: it is an anchor once they are (a step written with the
+                    # step it is made for, note 147 §4); try the next atom
+                    continue
                 anchors[a] = got["id"]
                 problems.append(got)
                 written.append(a)

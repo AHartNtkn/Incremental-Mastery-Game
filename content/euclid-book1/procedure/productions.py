@@ -4853,6 +4853,14 @@ REFINE = {F: lambda x: fact_kind(one_fact(x)), OB: lambda x: next((k for k in ("
 
 BASE = {k for k, p in PRODUCTIONS.items() if p.get("base")}
 
+
+def PURPOSEFUL(rule):
+    """Whether a step can be what an auxiliary construction is made for (tools/purposes.py; note 147 §4):
+    a proposition, a taught construction or a lemma. A definition, an axiom, a reading of the figure or a
+    recognition restates what the figure or a fact already shows, so a construction is never made for it
+    alone; the purpose is the first proposition-level step the restatement feeds."""
+    return rule.startswith(("I.", "c.", "lem."))
+
 # every taught production is declared (note 57 R2-R3)
 _undeclared = {k for k, p in PRODUCTIONS.items()
                if k not in BASE and p["role"] in ("infer", "recognize", "execute") and not k.startswith("rec.") and k not in DECL}
@@ -5171,7 +5179,30 @@ def _anchor_check(g, params, r, family=None, steps=None):
     return facts <= used and after is not None and all(x.get("rule") in BASE for x in after)
 
 
-CHECKERS = {"family": _family_check, "anchor": _anchor_check}
+def _aux_check(g, params, r, family=None, steps=None):
+    """Note 147 §4: an auxiliary construction's anchor poses the construction with what it is for. Its first
+    step is the construction, carrying `aux`; its last non-base step applies the rule it is for (itself, or
+    within the supposition it takes whole) and states the family's goal; every given fact is an input of some step; no step but the first carries `aux`."""
+    if family is None or not steps:
+        return False
+    first = steps[0]
+    if first.get("rule") != family["rule"] or not isinstance(first.get("aux"), dict):
+        return False
+    taught = [x for x in steps if x.get("rule") not in BASE]
+
+    def applies(x, rule):        # the step, or a supposition whose scope applies the rule (reductio)
+        return x.get("rule") == rule or any(applies(z, rule) for z in x.get("expansion") or [])
+    if not taught or not applies(taught[-1], first["aux"].get("for")) or taught[-1].get("result") != family.get("goal"):
+        return False
+    if any(isinstance(x.get("aux"), dict) for x in steps[1:]):
+        return False
+    used = {str(i).split("#")[0][len("given:"):] for x in steps for i in x.get("inputs") or [] if str(i).startswith("given:")}
+    facts = {k for k, v in g.items() if (is_fact(v) and v[0] not in POSITIONAL_FACTS)
+             or (isinstance(v, list) and v and is_fact(v[0]))}
+    return facts <= used
+
+
+CHECKERS = {"family": _family_check, "anchor": _anchor_check, "aux": _aux_check}
 
 
 # ---------------------------------------------------------------- what is drawn

@@ -1,0 +1,308 @@
+{
+ "id": "anchor.aux:g.produce:I.34",
+ "family": "anchor.aux:g.produce:I.34",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:I.34",
+ "taken_from": "ont1875_6",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "CK"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.6,
+    1.45
+   ],
+   "facts": [
+    [
+     "par",
+     "AB",
+     "CK"
+    ]
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.8
+   ]
+  },
+  "o2": {
+   "seg": "DE"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.275,
+    0.475
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.625,
+    0.475
+   ]
+  },
+  "h1": [
+   "par",
+   "AB",
+   "CK"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.4,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
+   ]
+  },
+  "h2": [
+   "par",
+   "BC",
+   "DE"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "ADB"
+  ],
+  "l2": [
+   "line",
+   "AEC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:K",
+      "given:C"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "C"
+      ]
+     },
+     "reason": "produce KC beyond C, towards DE, so that: the opposite sides of the parallelogram DBCF are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s11"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "seg": "CD"
+     },
+     "reason": "join CD"
+    },
+    {
+     "id": "s3",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o2",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "D",
+       "E"
+      ]
+     },
+     "reason": "produce DE beyond E, so that: the opposite sides of the parallelogram DBCF are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "step:s3",
+      "given:C",
+      "given:K",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.975,
+       0.475
+      ],
+      "on": [
+       {
+        "ray": [
+         "K",
+         "C"
+        ]
+       },
+       {
+        "ray": [
+         "D",
+         "E"
+        ]
+       }
+      ]
+     },
+     "reason": "mark F where it meets DE"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s4"
+     ],
+     "result": {
+      "seg": "BF"
+     },
+     "reason": "join BF"
+    },
+    {
+     "id": "s6",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h1",
+      "given:C",
+      "given:K",
+      "step:s4"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CF"
+     ],
+     "reason": "F is on the parallel through C, so CF is parallel to AB"
+    },
+    {
+     "id": "s7",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h2",
+      "given:D",
+      "given:E",
+      "step:s4"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "DF"
+     ],
+     "reason": "F is on DE produced, so DF is parallel to BC"
+    },
+    {
+     "id": "s8",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "given:C",
+      "step:s4",
+      "step:s6",
+      "step:s7",
+      "given:A"
+     ],
+     "result": [
+      "pg",
+      "BCFD"
+     ],
+     "reason": "DBCF has its opposite sides parallel, so it is a parallelogram"
+    },
+    {
+     "id": "s9",
+     "rule": "I.34",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:DF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BD"
+       ],
+       [
+        "s:CF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:CBD"
+       ],
+       [
+        "a:CFD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCF"
+       ],
+       [
+        "a:BDF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCF"
+       ],
+       [
+        "t:BDF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCD"
+       ],
+       [
+        "t:CDF"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram DBCF are equal"
+    }
+   ]
+  }
+ ]
+}

@@ -4,78 +4,113 @@
  "item": null,
  "anchor_of": "I.4",
  "written_anchor": "pick:=:a:I.4",
- "taken_from": "cop1889_6b",
+ "taken_from": "ont1874_6",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AB"
-   ],
-   [
-    "s:CD"
-   ]
-  ],
-  "h2": [
-   "=",
-   [
-    "s:AD"
+    "s:AC"
    ],
    [
     "s:BC"
    ]
   ],
+  "h2": [
+   "=",
+   [
+    "s:CE"
+   ],
+   [
+    "s:CE"
+   ]
+  ],
   "h3": [
    "=",
    [
-    "a:ABC"
+    "a:ACE"
    ],
    [
-    "a:ADC"
+    "a:BCE"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.297210106,
-    0.210386017
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.789613983,
-    0.297210106
+    0.25,
+    0.2875
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.702789894,
-    0.789613983
+    0.5,
+    0.8875
    ]
   },
-  "D": {
-   "pt": "D",
+  "E": {
+   "pt": "E",
    "at": [
-    0.210386017,
-    0.702789894
+    0.5,
+    0.2875
+   ],
+   "on": [
+    {
+     "ray": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.75,
+    0.2875
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AC"
   },
   "d3": {
-   "seg": "CD"
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.5375
+   ]
   },
   "d4": {
-   "seg": "AD"
+   "seg": "CD"
   },
   "d5": {
-   "seg": "AC"
+   "seg": "CE"
+  },
+  "l1": [
+   "line",
+   "CDE"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "d6": {
+   "seg": "AD"
+  },
+  "d7": {
+   "seg": "BD"
+  },
+  "d8": {
+   "seg": "CE"
   }
  },
  "traces": [
@@ -90,57 +125,61 @@
       "given:h2",
       "given:h3",
       "given:A",
+      "given:C",
+      "given:E",
       "given:B",
       "given:C",
-      "given:A",
-      "given:C",
-      "given:D"
+      "given:E"
      ],
      "result": [
       [
        "=",
        [
-        "s:AC"
+        "s:AE"
        ],
        [
-        "s:AC"
+        "s:BE"
        ]
       ],
       [
        "=",
        [
-        "a:ACD"
+        "a:CAE"
        ],
        [
-        "a:BAC"
+        "a:CBE"
        ]
       ],
       [
        "=",
        [
-        "a:ACB"
+        "a:AEC"
        ],
        [
-        "a:CAD"
+        "a:BEC"
        ]
       ],
       [
        "=",
        [
-        "t:ABC"
+        "t:ACE"
        ],
        [
-        "t:ACD"
+        "t:BCE"
        ]
       ]
      ],
-     "reason": "AB, BC equal CD, DA and contain equal angles: the triangles ABC and CDA are equal in every respect",
+     "reason": "the triangles ACE and BCE have two sides and the included angle equal, so the angles AEC and BEC are equal",
      "pick": {
       "goal": "=:a",
       "menu": [
+       "I.13",
        "I.32.cor1",
+       "I.32.ext",
        "I.32.sum",
        "I.4",
+       "I.5",
+       "I.8",
        "ax.add",
        "ax.common",
        "ax.doubles",
@@ -151,10 +190,9 @@
        "c.I23",
        "c.I42",
        "c.I44",
-       "c.I45",
        "c.I9",
-       "def.square",
-       "fig.ang_sum"
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
      }
     }

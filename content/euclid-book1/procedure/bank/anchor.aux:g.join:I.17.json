@@ -1,0 +1,155 @@
+{
+ "id": "anchor.aux:g.join:I.17",
+ "family": "anchor.aux:g.join:I.17",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:I.17",
+ "taken_from": "bom1879_matric_8",
+ "params": {},
+ "givens": {
+  "F": {
+   "pt": "F",
+   "at": [
+    0.494485258,
+    0.502488055
+   ],
+   "on": [
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "CE"
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.402242629,
+    0.39
+   ],
+   "on": [
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.494485258,
+    0.39
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.31,
+    0.39
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.71,
+    0.39
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.626943542336,
+    0.583253178425
+   ]
+  },
+  "d2": {
+   "seg": "BD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.380915642441,
+    0.561765787076
+   ]
+  },
+  "d3": {
+   "seg": "CE"
+  },
+  "d4": {
+   "seg": "FG"
+  },
+  "d5": {
+   "circle": [
+    "F",
+    "G"
+   ]
+  },
+  "l1": [
+   "line",
+   "BFD"
+  ],
+  "l2": [
+   "line",
+   "CFE"
+  ],
+  "l3": [
+   "line",
+   "BGC"
+  ],
+  "l4": [
+   "line",
+   "BXC"
+  ],
+  "l5": [
+   "line",
+   "BXGC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:F",
+      "given:X"
+     ],
+     "result": {
+      "seg": "FX"
+     },
+     "reason": "join FX, so that: the angles FGX and FXG of the triangle FGX are together less than two right angles",
+     "aux": {
+      "for": "I.17",
+      "at": "s51"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.17",
+     "inputs": [
+      "given:F",
+      "given:G",
+      "given:X"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:FGX",
+       "a:FXG"
+      ]
+     ],
+     "reason": "the angles FGX and FXG of the triangle FGX are together less than two right angles"
+    }
+   ]
+  }
+ ]
+}

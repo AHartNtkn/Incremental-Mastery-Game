@@ -1,0 +1,362 @@
+{
+ "id": "anchor.aux:g.join:I.24",
+ "family": "anchor.aux:g.join:I.24",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:I.24",
+ "taken_from": "csdock1889_3b",
+ "params": {},
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.595940648,
+    0.424456702
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.648470215,
+    0.659743626
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.775255694,
+    0.440144736
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.476397284,
+    0.413998013
+   ]
+  },
+  "S": {
+   "pt": "S",
+   "at": [
+    0.326397284,
+    0.673805634
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
+   ]
+  },
+  "o1": {
+   "circle": [
+    "C",
+    "A"
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.177538875,
+    0.38785129
+   ]
+  },
+  "o2": {
+   "circle": [
+    "C",
+    "A"
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "CR"
+  },
+  "d3": {
+   "seg": "CS"
+  },
+  "d4": {
+   "seg": "OS"
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ],
+  "l2": [
+   "line",
+   "BOC"
+  ],
+  "l3": [
+   "line",
+   "ACOB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:R"
+     ],
+     "result": {
+      "seg": "OR"
+     },
+     "reason": "join OR, so that: the two sides OC, CS equal the two sides OC, CR each to each, and the angle OCS is greater than the angle OCR: so the base OS is greater than the base OR",
+     "aux": {
+      "for": "I.24",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:S",
+      "given:R"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCR",
+       "a:RCS"
+      ],
+      [
+       "a:BCS"
+      ]
+     ],
+     "reason": "the angle ACR is greater than ACS, so CS falls within the angle ACR and CR within the angle BCS: the angle BCS is the angles BCR, RCS together"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "a:BCS"
+       ],
+       [
+        "a:BCR"
+       ]
+      ],
+      [
+       ">",
+       [
+        "a:BCS"
+       ],
+       [
+        "a:RCS"
+       ]
+      ]
+     ],
+     "reason": "the whole is greater than its part: the angle BCS is greater than the angle BCR"
+    },
+    {
+     "id": "s4",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:S",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCS"
+      ],
+      [
+       "a:OCS"
+      ]
+     ],
+     "reason": "O is on CB, so the angle BCS is the angle OCS"
+    },
+    {
+     "id": "s5",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:R",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCR"
+      ],
+      [
+       "a:OCR"
+      ]
+     ],
+     "reason": "O is on CB, so the angle BCR is the angle OCR"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3#0",
+      "step:s4"
+     ],
+     "result": [
+      ">",
+      [
+       "a:OCS"
+      ],
+      [
+       "a:BCR"
+      ]
+     ],
+     "reason": "so the angle OCS is greater than the angle BCR"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": [
+      ">",
+      [
+       "a:OCS"
+      ],
+      [
+       "a:OCR"
+      ]
+     ],
+     "reason": "and the angle BCR is the angle OCR: the angle OCS is greater than the angle OCR"
+    },
+    {
+     "id": "s8",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o1",
+      "given:C",
+      "given:A",
+      "given:R"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:CR"
+      ]
+     ],
+     "reason": "R is on the circle with centre C, so CR equals CA"
+    },
+    {
+     "id": "s9",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o2",
+      "given:C",
+      "given:A",
+      "given:S"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:CS"
+      ]
+     ],
+     "reason": "S is on the circle with centre C, so CS equals CA"
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CR"
+      ],
+      [
+       "s:CS"
+      ]
+     ],
+     "reason": "so CR equals CS"
+    },
+    {
+     "id": "s11",
+     "rule": "ax.common",
+     "inputs": [
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "CO is common to the triangles OCR and OCS"
+    },
+    {
+     "id": "s12",
+     "rule": "I.24",
+     "inputs": [
+      "step:s11",
+      "step:s10",
+      "step:s7",
+      "given:O",
+      "given:C",
+      "given:S",
+      "given:O",
+      "given:C",
+      "given:R"
+     ],
+     "result": [
+      ">",
+      [
+       "s:OS"
+      ],
+      [
+       "s:OR"
+      ]
+     ],
+     "reason": "the two sides OC, CS equal the two sides OC, CR each to each, and the angle OCS is greater than the angle OCR: so the base OS is greater than the base OR"
+    }
+   ]
+  }
+ ]
+}

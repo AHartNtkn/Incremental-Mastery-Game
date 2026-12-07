@@ -82,8 +82,12 @@
        }
       ]
      },
-     "reason": "take any point C on the circle",
-     "free": "any point of the circumference: the same construction"
+     "reason": "take any point C on the circle, so that: at the point C of CA construct the angle ACF equal to the given angle XYZ, on the side of CA towards the centre",
+     "free": "any point of the circumference: the same construction",
+     "aux": {
+      "for": "c.I23",
+      "at": "s3"
+     }
     },
     {
      "id": "s2",
@@ -95,7 +99,11 @@
      "result": {
       "seg": "AC"
      },
-     "reason": "join CA"
+     "reason": "join CA, so that: at the point C of CA construct the angle ACF equal to the given angle XYZ, on the side of CA towards the centre",
+     "aux": {
+      "for": "c.I23",
+      "at": "s3"
+     }
     },
     {
      "id": "s3",
@@ -197,7 +205,11 @@
      "result": {
       "seg": "AB"
      },
-     "reason": "join AB"
+     "reason": "join AB, so that: B is on CF, so the angle ACB is the angle ACF",
+     "aux": {
+      "for": "fig.same_angle",
+      "at": "s7"
+     }
     },
     {
      "id": "s7",

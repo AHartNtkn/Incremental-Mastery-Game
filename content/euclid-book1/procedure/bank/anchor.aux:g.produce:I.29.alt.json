@@ -1,0 +1,234 @@
+{
+ "id": "anchor.aux:g.produce:I.29.alt",
+ "family": "anchor.aux:g.produce:I.29.alt",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:I.29.alt",
+ "taken_from": "ont1873b_7",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "EO"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.46141659,
+    0.588818163
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5096458525,
+    0.477795459
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
+   ]
+  },
+  "o2": {
+   "seg": "AB"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.185687657,
+    0.319191596
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.685687657,
+    0.319191596
+   ]
+  },
+  "o3": {
+   "seg": "EO"
+  },
+  "o4": {
+   "seg": "CD"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.833604048,
+    0.636399322
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.333604048,
+    0.636399322
+   ]
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ],
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:E",
+      "given:O"
+     ],
+     "result": {
+      "ray": [
+       "E",
+       "O"
+      ]
+     },
+     "reason": "produce EO beyond O, towards AB, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal",
+     "aux": {
+      "for": "I.29.alt",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "given:o2",
+      "given:E",
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "X",
+      "at": [
+       0.578544799,
+       0.319191596
+      ],
+      "on": [
+       {
+        "ray": [
+         "E",
+         "O"
+        ]
+       },
+       {
+        "seg": "AB"
+       }
+      ]
+     },
+     "reason": "mark X where it meets AB"
+    },
+    {
+     "id": "s3",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o3",
+      "given:O",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "O",
+       "E"
+      ]
+     },
+     "reason": "produce OE beyond E, towards CD, so that: AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s3",
+      "given:o4",
+      "given:E",
+      "given:O",
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "pt": "Y",
+      "at": [
+       0.440746906,
+       0.636399322
+      ],
+      "on": [
+       {
+        "ray": [
+         "O",
+         "E"
+        ]
+       },
+       {
+        "seg": "CD"
+       }
+      ]
+     },
+     "reason": "mark Y where it meets CD"
+    },
+    {
+     "id": "s5",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "AB is parallel to DC, the opposite side"
+    },
+    {
+     "id": "s6",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s5",
+      "step:s2",
+      "given:B",
+      "given:D",
+      "step:s4",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACY"
+      ],
+      [
+       "a:CAX"
+      ]
+     ],
+     "reason": "AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal"
+    }
+   ]
+  }
+ ]
+}

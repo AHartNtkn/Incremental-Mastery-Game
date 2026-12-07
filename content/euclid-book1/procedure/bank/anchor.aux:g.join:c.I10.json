@@ -1,0 +1,76 @@
+{
+ "id": "anchor.aux:g.join:c.I10",
+ "family": "anchor.aux:g.join:c.I10",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:c.I10",
+ "taken_from": "ont1873b_7",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.185687657,
+    0.319191596
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.833604048,
+    0.636399322
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join a diagonal, AC, so that: bisect the diagonal AC at O",
+     "free": "either diagonal: AC or BD, the same argument with B, D for A, C",
+     "aux": {
+      "for": "c.I10",
+      "at": "s3"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.5096458525,
+       0.477795459
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:CO"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect the diagonal AC at O"
+    }
+   ]
+  }
+ ]
+}

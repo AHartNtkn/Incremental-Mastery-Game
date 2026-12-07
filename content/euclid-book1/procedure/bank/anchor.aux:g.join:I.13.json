@@ -1,0 +1,119 @@
+{
+ "id": "anchor.aux:g.join:I.13",
+ "family": "anchor.aux:g.join:I.13",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:I.13",
+ "taken_from": "shef1902_06_2a",
+ "params": {},
+ "givens": {
+  "F": {
+   "pt": "F",
+   "at": [
+    0.51,
+    0.495757576
+   ],
+   "on": [
+    {
+     "seg": "DK"
+    },
+    {
+     "ray": [
+      "L",
+      "E"
+     ]
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.48,
+    0.72
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.395,
+    0.555
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.31,
+    0.39
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.725,
+    0.385
+   ]
+  },
+  "d2": {
+   "seg": "DK"
+  },
+  "d3": {
+   "seg": "BF"
+  },
+  "l1": [
+   "line",
+   "ADB"
+  ],
+  "l2": [
+   "line",
+   "DFK"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:F",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "join FA, so that: FD stands on AB: the angles FDA and FDB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.13",
+     "inputs": [
+      "given:F",
+      "given:D",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADF",
+       "a:BDF"
+      ]
+     ],
+     "reason": "FD stands on AB: the angles FDA and FDB together equal two right angles"
+    }
+   ]
+  }
+ ]
+}

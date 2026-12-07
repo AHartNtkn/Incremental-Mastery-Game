@@ -1,0 +1,223 @@
+{
+ "id": "anchor.aux:g.produce:I.29.int",
+ "family": "anchor.aux:g.produce:I.29.int",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:I.29.int",
+ "taken_from": "csc1874jan_6",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "KP"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.412,
+    0.948
+   ],
+   "facts": [
+    [
+     "par",
+     "AD",
+     "KP"
+    ]
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.412,
+    0.548
+   ]
+  },
+  "o2": {
+   "seg": "AB"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.247,
+    0.288
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.797,
+    0.288
+   ]
+  },
+  "h1": [
+   "par",
+   "AD",
+   "KP"
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.247,
+    0.688
+   ]
+  },
+  "o3": {
+   "seg": "KP"
+  },
+  "o4": {
+   "seg": "CD"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.797,
+    0.688
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "d3": {
+   "seg": "AP"
+  },
+  "d4": {
+   "seg": "BP"
+  },
+  "d5": {
+   "seg": "CP"
+  },
+  "d6": {
+   "seg": "DP"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:K",
+      "given:P"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "P"
+      ]
+     },
+     "reason": "produce KP beyond P, towards AB, so that: AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s18"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "given:o2",
+      "given:P",
+      "given:K",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.412,
+       0.288
+      ],
+      "on": [
+       {
+        "ray": [
+         "K",
+         "P"
+        ]
+       },
+       {
+        "seg": "AB"
+       }
+      ]
+     },
+     "reason": "mark E where it meets AB"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h1",
+      "given:P",
+      "given:K",
+      "step:s2"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "EP"
+     ],
+     "reason": "E is on the parallel through P, so PE is parallel to AD"
+    },
+    {
+     "id": "s4",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o3",
+      "given:o4",
+      "given:P",
+      "given:K",
+      "given:D",
+      "given:C"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.412,
+       0.688
+      ],
+      "on": [
+       {
+        "seg": "KP"
+       },
+       {
+        "seg": "CD"
+       }
+      ]
+     },
+     "reason": "mark G where it meets DC"
+    },
+    {
+     "id": "s5",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s3",
+      "given:A",
+      "given:D",
+      "step:s2",
+      "step:s4",
+      "given:A",
+      "step:s2",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEG",
+       "a:DAE"
+      ]
+     ],
+     "reason": "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles"
+    }
+   ]
+  }
+ ]
+}

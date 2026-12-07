@@ -1,0 +1,236 @@
+{
+ "id": "anchor.aux:g.produce:c.I12",
+ "family": "anchor.aux:g.produce:c.I12",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:c.I12",
+ "taken_from": "harv1901sep_3",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "AL"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.35,
+    0.384529946
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.6,
+    0.601036297
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:BL"
+     ],
+     [
+      "s:EL"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.6,
+    0.384529946
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6,
+    0.817542648
+   ],
+   "on": [
+    {
+     "circle": [
+      "F",
+      "A"
+     ]
+    },
+    {
+     "ray": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  },
+  "d3": {
+   "seg": "BE"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.55,
+    0.730940108
+   ]
+  },
+  "l1": [
+   "line",
+   "ACE"
+  ],
+  "l2": [
+   "line",
+   "BLE"
+  ],
+  "d4": {
+   "seg": "AC"
+  },
+  "d5": {
+   "seg": "AE"
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.475,
+    0.601036297
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "seg": "AC"
+    }
+   ]
+  },
+  "d6": {
+   "circle": [
+    "F",
+    "A"
+   ]
+  },
+  "l3": [
+   "line",
+   "AFC"
+  ],
+  "l4": [
+   "line",
+   "AFCE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:A",
+      "given:L"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "L"
+      ]
+     },
+     "reason": "produce AL beyond L, so that: from P draw PM perpendicular to AB",
+     "aux": {
+      "for": "c.I12",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.point",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:L"
+     ],
+     "result": {
+      "pt": "P",
+      "at": [
+       0.7,
+       0.687638837
+      ],
+      "on": [
+       {
+        "ray": [
+         "A",
+         "L"
+        ]
+       }
+      ]
+     },
+     "reason": "take any point P on AL produced, so that: from P draw PM perpendicular to AB"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I12",
+     "inputs": [
+      "step:s2",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.7,
+       0.384529946
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AMP"
+        ]
+       ]
+      ]
+     },
+     "reason": "from P draw PM perpendicular to AB"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s3",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "MP"
+     },
+     "reason": "join MP"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "AM"
+     },
+     "reason": "join AM"
+    }
+   ]
+  }
+ ]
+}

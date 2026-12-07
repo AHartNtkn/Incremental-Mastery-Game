@@ -1,0 +1,238 @@
+{
+ "id": "anchor.aux:g.produce:I.30",
+ "family": "anchor.aux:g.produce:I.30",
+ "item": null,
+ "anchor_of": "g.produce",
+ "written_anchor": "aux:g.produce:I.30",
+ "taken_from": "bom1888_matric_2b",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "KP"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    1.077583033,
+    0.454894754
+   ],
+   "facts": [
+    [
+     "par",
+     "AB",
+     "KP"
+    ]
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.527583033,
+    0.454894754
+   ]
+  },
+  "o2": {
+   "seg": "AD"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.149700213,
+    0.323337787
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.28650827,
+    0.699214836
+   ]
+  },
+  "h1": [
+   "par",
+   "AB",
+   "KP"
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.699700213,
+    0.323337787
+   ]
+  },
+  "o3": {
+   "seg": "KP"
+  },
+  "o4": {
+   "seg": "BC"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.83650827,
+    0.699214836
+   ]
+  },
+  "h2": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "CD"
+  },
+  "d3": {
+   "seg": "AP"
+  },
+  "d4": {
+   "seg": "BP"
+  },
+  "d5": {
+   "seg": "CP"
+  },
+  "d6": {
+   "seg": "DP"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:o1",
+      "given:K",
+      "given:P"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "P"
+      ]
+     },
+     "reason": "produce KP beyond P, towards AD, so that: EF and DC are both parallel to AB, so they are parallel to one another",
+     "aux": {
+      "for": "I.30",
+      "at": "s16"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s1",
+      "given:o2",
+      "given:P",
+      "given:K",
+      "given:A",
+      "given:D"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.197583033,
+       0.454894754
+      ],
+      "on": [
+       {
+        "ray": [
+         "K",
+         "P"
+        ]
+       },
+       {
+        "seg": "AD"
+       }
+      ]
+     },
+     "reason": "mark E where it meets AD"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h1",
+      "given:P",
+      "given:K",
+      "step:s2"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "EP"
+     ],
+     "reason": "E is on the parallel through P, so PE is parallel to AB"
+    },
+    {
+     "id": "s4",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o3",
+      "given:o4",
+      "given:P",
+      "given:K",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.747583033,
+       0.454894754
+      ],
+      "on": [
+       {
+        "seg": "KP"
+       },
+       {
+        "seg": "BC"
+       }
+      ]
+     },
+     "reason": "mark F where it meets BC"
+    },
+    {
+     "id": "s5",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s3",
+      "step:s2",
+      "given:P",
+      "step:s4"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "EF"
+     ],
+     "reason": "F is on EP produced, so EF is parallel to AB"
+    },
+    {
+     "id": "s6",
+     "rule": "I.30",
+     "inputs": [
+      "step:s5",
+      "given:h2",
+      "given:A",
+      "given:B",
+      "step:s2",
+      "step:s4",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "par",
+      "CD",
+      "EF"
+     ],
+     "reason": "EF and DC are both parallel to AB, so they are parallel to one another"
+    }
+   ]
+  }
+ ]
+}

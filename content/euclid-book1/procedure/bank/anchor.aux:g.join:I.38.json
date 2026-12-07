@@ -1,0 +1,139 @@
+{
+ "id": "anchor.aux:g.join:I.38",
+ "family": "anchor.aux:g.join:I.38",
+ "item": null,
+ "anchor_of": "g.join",
+ "written_anchor": "aux:g.join:I.38",
+ "taken_from": "hulme1882_300b",
+ "params": {},
+ "givens": {
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.9,
+    0.8
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.483333333333,
+    0.991666666667
+   ]
+  },
+  "h1": [
+   "pg",
+   "MPYX"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.6,
+    0.8
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.3,
+    0.8
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.183333333333,
+    0.991666666667
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "s:MP"
+   ],
+   [
+    "s:MQ"
+   ]
+  ],
+  "d1": {
+   "seg": "PQ"
+  },
+  "d2": {
+   "seg": "MX"
+  },
+  "d3": {
+   "seg": "XY"
+  },
+  "d4": {
+   "seg": "PY"
+  },
+  "d5": {
+   "seg": "PX"
+  },
+  "l1": [
+   "line",
+   "PMQ"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:Q",
+      "given:X"
+     ],
+     "result": {
+      "seg": "QX"
+     },
+     "reason": "join QX, so that: the triangles PMX and MQX are on the equal bases PM and MQ in one straight line and between the same parallels: they are equal",
+     "aux": {
+      "for": "I.38",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "MP",
+      "XY"
+     ],
+     "reason": "the opposite sides PM and XY of the parallelogram are parallel"
+    },
+    {
+     "id": "s3",
+     "rule": "I.38",
+     "inputs": [
+      "given:h2",
+      "step:s2",
+      "given:P",
+      "given:M",
+      "given:M",
+      "given:Q",
+      "given:X",
+      "given:X",
+      "given:Y"
+     ],
+     "result": [
+      "=",
+      [
+       "t:MPX"
+      ],
+      [
+       "t:MQX"
+      ]
+     ],
+     "reason": "the triangles PMX and MQX are on the equal bases PM and MQ in one straight line and between the same parallels: they are equal"
+    }
+   ]
+  }
+ ]
+}

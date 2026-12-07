@@ -78,6 +78,9 @@ def route_of(method):
         # the same inputs: the choice is a unit of its own, the inference its predecessor (P §7.15 item 13)
         if s.get("pick"):
             out.append((s["sig"] + "#pick", s["pick"], "pick", list(s.get("inputs") or []), deps))
+        # where to make a construction, and what for, is its own step type on the same inputs (note 147 §4)
+        if s.get("aux"):
+            out.append((s["sig"] + "#aux", s["aux"], "aux", list(s.get("inputs") or []), deps))
     return out
 
 
@@ -235,6 +238,8 @@ def method_of(problem, trace):
                 row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
                 if st.get("pick"):
                     row["pick"] = f"pick:{st['pick']['goal']}:{st['rule']}"
+                if st.get("aux"):
+                    row["aux"] = f"aux:{st['rule']}:{st['aux']['for']}"
                 out.append(row)
             sig_of[st["id"]] = sig
 
@@ -249,7 +254,8 @@ def traced_problems(trace_dir):
     items = {}
     for f in sorted(pathlib.Path(trace_dir).glob("*.json")):
         q = json.loads(f.read_text())
-        items[q["id"]] = {"family": q["family"], "methods": [method_of(q, t) for t in q["traces"]]}
+        items[q["id"]] = {"family": q["family"], "methods": [method_of(q, t) for t in q["traces"]],
+                          **({"anchor": q["written_anchor"]} if q.get("written_anchor") else {})}
     return {"items": items}
 
 
@@ -422,6 +428,12 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             picks = {aof[t] for rt in routes[i] for _, t, kind, *_ in rt if kind == "pick"}
             alone = len(picks) == 1 and all(u == us for u in U[i]) and len(us) == 2 and \
                 all(aof.get(t) in us for rt in routes[i] for _, t, kind, *_ in rt if kind != "pick" and t not in base)
+            # a written anchor isolates its atom on top of earlier ones by construction (P §7.3 step 4), so it is
+            # that atom's gate, whatever else its steps execute (an auxiliary construction's anchor executes the
+            # step it is made for, note 147 §4)
+            anchored = aof.get(items[i].get("anchor")) if items[i].get("anchor") in aof else None
+            if anchored is not None and anchored in us:
+                alone, picks = True, {anchored}
             if alone or (all(len(u) == 1 for u in U[i]) and len(us) == 1):
                 x = next(iter(picks)) if alone else next(iter(U[i][0]))
                 n = nodes.setdefault(x, {"kind": "step", "unit": x, "items": [], "generated": False, "families": []})

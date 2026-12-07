@@ -130,7 +130,11 @@
      "result": {
       "seg": "BC"
      },
-     "reason": "join BC"
+     "reason": "join BC, so that: the three angles of the triangle ABC together equal two right angles",
+     "aux": {
+      "for": "I.32.sum",
+      "at": "s5"
+     }
     },
     {
      "id": "s2",
@@ -142,7 +146,11 @@
      "result": {
       "seg": "BO"
      },
-     "reason": "join OB"
+     "reason": "join OB, so that: OA, OB equal OB, OC, and the bases AB, BC are equal: the angles AOB and BOC are equal",
+     "aux": {
+      "for": "I.8",
+      "at": "s19"
+     }
     },
     {
      "id": "s3",
@@ -154,7 +162,11 @@
      "result": {
       "seg": "CO"
      },
-     "reason": "join OC"
+     "reason": "join OC, so that: OA, OB equal OB, OC, and the bases AB, BC are equal: the angles AOB and BOC are equal",
+     "aux": {
+      "for": "I.8",
+      "at": "s19"
+     }
     },
     {
      "id": "s4",
@@ -920,8 +932,12 @@
        }
       ]
      },
-     "reason": "take any point X on the arc AB that does not contain C",
-     "free": "any point of the arc: the same argument"
+     "reason": "take any point X on the arc AB that does not contain C, so that: apply the circle to itself so that the angle AOB falls on the equal angle BOC: the arms coincide and so do the arcs: the arc AXB equals the arc BDC",
+     "free": "any point of the arc: the same argument",
+     "aux": {
+      "for": "def.III.1.arc",
+      "at": "s23"
+     }
     },
     {
      "id": "s22",
@@ -946,8 +962,12 @@
        }
       ]
      },
-     "reason": "take any point Z on the arc CA that does not contain B",
-     "free": "any point of the arc: the same argument"
+     "reason": "take any point Z on the arc CA that does not contain B, so that: and the angle BOC equals the angle COA: the arc BDC equals the arc CZA",
+     "free": "any point of the arc: the same argument",
+     "aux": {
+      "for": "def.III.1.arc",
+      "at": "s24"
+     }
     },
     {
      "id": "s23",
