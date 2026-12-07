@@ -34,11 +34,9 @@ game/content/<subject>/town/
   with no file yet shows its icon at the next of the building's `spots`
   (from `building.json`, else the defaults').
 - **Every building has the same number of upgrades.** Their names and art
-  are each building's own, but the count is ℓ_max, which the coin schedule
-  prices per building (note 88 §4b: twelve levels, the first opening the
-  workshop, the rest picked in any order). The coin-schedule stage reads
-  it from the building files, and the game and the stage refuse a town
-  whose buildings differ.
+  are each building's own, but the count is the same for every building
+  (design.md A8, "Twelve upgrades per building"), and the game refuses a
+  town whose buildings differ.
 - **Layout is one file of its own.** Positions are a whole-town composition,
   decided by looking at the whole town, and they change for different reasons
   than art. It is small (a point per node) and keyed by node id, so a change

@@ -3,7 +3,6 @@ import { Catalog } from "../../../interfaces/src/engine/session";
 import { normalize, type Monument } from "./schema";
 import { builtDays, monumentNeeds, monumentOpen, puzzleUnits } from "./monuments";
 import { DAY_MS, latticeMs } from "../core/game";
-import { openingOn } from "../../tools/reference_path";
 import { CATALOG } from "./stub";
 import { STUB } from "./stub-package";
 
@@ -30,7 +29,7 @@ describe("a monument opens when the units its puzzle's moves use are learned (no
     expect(() => puzzleUnits(puz([]), CATALOG)).toThrow(/no moves/);
     expect(() => monumentNeeds(mon, {}, CATALOG, nodes)).toThrow(/not among the subject's puzzles/);
   });
-  it("is open from the lattice day after the last building it needs first stood (the reference path's rule)", () => {
+  it("is open once every building it needs stands", () => {
     const day = 20000, t = (d: number, h: number) => (latticeMs(d) + h * 3_600_000) / DAY_MS;
     const built = builtDays([
       { t: t(day, 9), kind: "lesson", node: "add", ok: true },
@@ -39,14 +38,9 @@ describe("a monument opens when the units its puzzle's moves use are learned (no
       { t: t(day + 5, 1), kind: "lesson", node: "add", ok: true },
     ]);
     expect(built).toEqual({ add: day, sub: day + 3 });
-    expect(monumentOpen(["add", "sub"], built, day + 3)).toBe(false);
-    expect(monumentOpen(["add", "sub"], built, day + 4)).toBe(true);
+    expect(monumentOpen(["add", "sub"], built, day + 2)).toBe(false);
+    expect(monumentOpen(["add", "sub"], built, day + 3)).toBe(true);
     expect(monumentOpen(["mult1"], built, day + 9)).toBe(false);
     expect(monumentOpen([], built, day)).toBe(true);
-  });
-  it("opens on the same return as the reference run's openingOn, start by start", () => {
-    const run = { start: 3, order: ["add", "multf", "sub"], at: [0, 2, 5] } as never;
-    const built = { add: 3, multf: 5, sub: 8 };
-    for (let j = 0; j < 10; j++) expect(monumentOpen(["sub", "multf"], built, 3 + j)).toBe(openingOn(run, ["sub", "multf"]) <= j);
   });
 });

@@ -15,7 +15,7 @@ import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setUpgrades, works
 import { canBuy, canBuyMonument, coinsShown, setCoinSchedule, setPuzzles, type CoinItem } from "../core/coins";
 import { gap } from "../core/puzzles";
 import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
-import { coinSchedule } from "../core/coin-schedule";
+import { noSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, researchBar } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -39,8 +39,8 @@ const ICON = { research: "🔬", build: "🔨", day: "☀", harvest: "🌾" } as
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
 export function App({ pkg }: { pkg: ContentPackage }) {
-  // The coin schedule comes with the package, computed at build time (note 85; the coin-schedule stage),
-  // before anything reads a price. Without one, coinSchedule({}) offers the openings and names what is missing.
+  // The coin schedule comes with the package when one is derived (docs/theory/161), before anything reads a
+  // price. Without one, only the openings are offered and the coin side stays hidden.
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   // The town is the subject's town file, with the stopgap for what it leaves out (src/content/town.ts).
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
@@ -49,7 +49,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, pkg.catalog, nodes, pkg.dag.local)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
   useMemo(() => {
     setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
-    setCoinSchedule(pkg.schedule ?? coinSchedule({}));
+    setCoinSchedule(pkg.schedule ?? noSchedule());
     setSkillEconomy(skillEconomy(nodes));
     // Each monument's puzzle, with what its bonus reads: its metrics' bounds, the curated gap g_best and ε (puzzles.ts).
     setPuzzles(Object.fromEntries(town.monuments.map((m) => {

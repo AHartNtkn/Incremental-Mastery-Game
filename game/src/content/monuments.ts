@@ -53,8 +53,8 @@ export function builtDays(events: Event[]): Record<string, number> {
   return out;
 }
 
-/** Whether the monument is open on lattice day `today`, by the reference path's rule (tools/reference_path.ts
- *  openingOn, which the coin schedule prices on): from the first return after the last node it needs is built,
- *  so from the lattice day after that building's day. A monument that needs no node is open from the start. */
+/** Whether the monument is open on lattice day `today`: once the player has learned every skill its puzzle's
+ *  moves use (design.md, "Harder than a skill problem, using only what's learned"), that is once each building it
+ *  needs stands. A monument that needs no node is open from the start. */
 export const monumentOpen = (needs: string[], built: Record<string, number>, today: number) =>
-  needs.every((id) => built[id] !== undefined && built[id] < today);
+  needs.every((id) => built[id] !== undefined && built[id] <= today);

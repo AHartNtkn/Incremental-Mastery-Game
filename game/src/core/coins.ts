@@ -21,7 +21,7 @@
 // - Nothing here touches inspiration, prices of buildings, memory or the planner (D1).
 
 import { COIN_BASE_PRODUCTION } from "./constants.generated";
-import { coinSchedule, type CoinSchedule } from "./coin-schedule";
+import { noSchedule, type CoinSchedule } from "./coin-schedule";
 import { TARGET, recall, recallIntegral, type Memory } from "./memory";
 import { nodeDayFlat } from "./value";
 import { addSolution, gap, puzzleBonus, type MetricBounds } from "./puzzles";
@@ -62,7 +62,7 @@ export const setPuzzles = (p: Record<string, PuzzleTerms>) => { puzzles = p; };
 export type CoinItem = { node: string; level: number; look?: number };
 
 /** The schedule in force: computed from the content package's coin inputs when it loads. */
-let schedule: CoinSchedule = coinSchedule({});
+let schedule: CoinSchedule = noSchedule();
 
 /** Put the content's computed schedule in force (once, when a content package loads). */
 export const setCoinSchedule = (s: CoinSchedule) => { schedule = s; };

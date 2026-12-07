@@ -16,40 +16,6 @@
    ]
   },
   {
-   "id": "reference-path",
-   "governs": "note 90 Rule R; note 88 §4; note 85 'The reference player'; decision 2026-11-30 'The coin stages run for every subject with a DAG'; decision 2026-11-30 'A monument opens when the units its puzzle's moves use are learned'; decision 2026-11-30 'The game's path stages declare their tools' whole import closure'",
-   "run": [
-    [
-     "npx",
-     "tsx",
-     "tools/reference_path.ts"
-    ]
-   ],
-   "requires": [
-    "npx"
-   ],
-   "outputs": [
-    "content/*/reference.json"
-   ]
-  },
-  {
-   "id": "coin-schedule",
-   "governs": "note 85 Rules S and B; note 88 §4 (Rule M″, §4b ℓ_max as content, §4d); decision 2026-11-30 'The coin stages run for every subject with a DAG'; decision 2026-11-30 'The game's path stages declare their tools' whole import closure'",
-   "run": [
-    [
-     "npx",
-     "tsx",
-     "tools/coin_schedule.ts"
-    ]
-   ],
-   "requires": [
-    "npx"
-   ],
-   "outputs": [
-    "content/*/coin-schedule.json"
-   ]
-  },
-  {
    "id": "literals",
    "governs": "CLAUDE.md rule 12; decision 'Research certificates and game constants are written by stages': no numeric literal in a core module except a generated constant or an allowlisted one with its reason",
    "run": [

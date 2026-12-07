@@ -82,15 +82,15 @@ describe("the town is read from the town file (design.md, the player's screen: t
 
 describe("a subject's package is assembled from data alone", () => {
   it("takes a schedule only when it is this subject's, and says when no town is authored", () => {
-    const other = { ...STUB.schedule!, subject: "elsewhere" };
+    const other = { levels: [{ price: 0, gate: 0 }], bonuses: {}, monuments: {}, notes: [], missing: [], subject: "elsewhere" };
     const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, undefined, other);
     expect(pkg.town).toBeUndefined();
     expect(pkg.schedule).toBeUndefined();
     expect(notes.join(" ")).toMatch(/No town is authored/);
-    expect(notes.join(" ")).toMatch(/No coin schedule/);
+    expect(notes.join(" ")).toMatch(/No coin prices/);
   });
   it("says how many buildings the town file does not place yet", () => {
-    const { notes } = assemble("stub", STUB.dag, STUB_MODULE, file({ [nodes[0].id]: { x: 0, y: 300 } }), STUB.schedule as never);
+    const { notes } = assemble("stub", STUB.dag, STUB_MODULE, file({ [nodes[0].id]: { x: 0, y: 300 } }));
     expect(notes.join(" ")).toContain(`${nodes.length - 1} of ${nodes.length} buildings`);
   });
 });

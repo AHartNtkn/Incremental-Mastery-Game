@@ -6,8 +6,8 @@ import { recall, S0, TARGET, type Memory } from "./memory";
 import {
   accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins, currentSchedule,
 } from "./coins";
-import { coinSchedule, inflation, referenceRun, ruleS, type CoinSchedule, type ReferencePath } from "./coin-schedule";
-import { COIN_BASE_PRODUCTION, COIN_RETURN_DAYS } from "./constants.generated";
+import { noSchedule, type CoinSchedule } from "./coin-schedule";
+import { COIN_BASE_PRODUCTION } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
@@ -16,15 +16,14 @@ const one = [{ ...normalize(STUB)[0], prereqs: [] }].map((n) => ({ ...n, compone
 const n = one[0];
 const built = () => true;
 
-// A schedule from Rule S on a synthetic reference path at a test level factor K (the game's k comes out of
-// note 88 Prop. 4; these tests are about what a schedule does, whatever its k).
+// A test schedule: these tests are about what a schedule does, whatever its numbers (no course's coin prices are
+// derived yet, docs/theory/161).
 const K = 1.5;
 const MAX_LEVEL = 8;
-const path: ReferencePath = { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] };
-const fixture = (): CoinSchedule => {
-  const run = referenceRun(path, K, {}, COIN_RETURN_DAYS, MAX_LEVEL);
-  return { levels: ruleS(path, run), inflation: inflation(path, run, K, {}, COIN_RETURN_DAYS, MAX_LEVEL), k: K, bonuses: {}, monuments: {}, notes: [], missing: [] };
-};
+const fixture = (): CoinSchedule => ({
+  levels: Array.from({ length: MAX_LEVEL }, (_, l) => ({ price: l === 0 ? 0 : 50 * l, gate: l === 0 ? 0 : l })),
+  inflation: { theta: 0.9, g: 1.01, lambda: 0.8, J: 10 }, k: K, bonuses: {}, monuments: {}, notes: [], missing: [],
+});
 beforeAll(() => setCoinSchedule(fixture()));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
@@ -57,15 +56,15 @@ describe("coin production", () => {
   it("produces at the schedule's top level for levels a town holds beyond it, e.g. after the schedule refuses (game review 18 F2)", () => {
     const mem: Memory = { [n.unit]: { s: S0, last: 1, mastered: false } };
     const c: Coins = { ...newCoins(0), levels: { [n.id]: 7 } };
-    setCoinSchedule(coinSchedule({}));
+    setCoinSchedule(noSchedule());
     expect(buildingIncome(c, mem, n, 2)).toBe(buildingIncome({ ...c, levels: { [n.id]: 1 } }, mem, n, 2));
     setCoinSchedule(fixture());
   });
 });
 
-describe("levels (Rule S)", () => {
+describe("levels", () => {
   it("offers only the free opening while the schedule's inputs are missing", () => {
-    setCoinSchedule(coinSchedule({}));
+    setCoinSchedule(noSchedule());
     expect(maxLevel()).toBe(1);
     expect(coinsShown()).toBe(false);
     expect(canBuy({ ...newCoins(0), levels: {} }, n.id)).toBe(true);
@@ -75,7 +74,7 @@ describe("levels (Rule S)", () => {
     expect(coinsShown()).toBe(true);
   });
 
-  it("opens every workshop free (p(1) = δ₋ · Y_ref(t₁) = 0) with no knowledge needed", () => {
+  it("opens every workshop free with no knowledge needed", () => {
     expect(price({ node: n.id, level: 1 }, newCoins(0))).toBe(0);
     expect(threshold({ node: n.id, level: 1 })).toBe(0);
     expect(buyItem(newCoins(0), { node: n.id, level: 1 }, built).levels[n.id]).toBe(1);
@@ -114,7 +113,7 @@ describe("levels (Rule S)", () => {
     expect(Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }, g.coins))).toEqual(before);
   });
 
-  it("each paid upgrade multiplies every later price by g, and none is above Rule S's (rule II.19)", () => {
+  it("each paid upgrade multiplies every later price by g", () => {
     const q = currentSchedule().inflation;
     if (!q) return;
     const item = { node: n.id, level: 2, look: 1 };
