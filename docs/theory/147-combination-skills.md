@@ -130,15 +130,11 @@ records the choice wherever it is made, and its unit is keyed the same way, by t
 step it is for; what counts as base and as proposition-level is each subject's own declaration of its
 productions (Book I: `productions.PURPOSEFUL`).
 
-Whether keying by the step it is for gives one key per move of a method when the operation is not base is open: on grade 4's column methods it gives one move several keys by column ([note 151](151-binding-skills.md) §3), so grade 4 records no where-steps until note 151 settles it.
-
 This is computed, never typed. Book I's `tools/purposes.py` runs as each worked solution is written,
 stores `aux: {for, at}` on the step and puts the purpose into the step's reason (§7.16 rule 1: "what
 the step is for").
 
-**The key.** The unit is `aux:<step's rule>:<rule it is for>`. This is the key at the grain where a
-learner can know one and not the other: knowing to join two points to get the triangle one statement
-needs is separate from knowing what another statement needs.
+**The key** is [note 151](151-binding-skills.md) §4's: two choices are one skill when one rule makes both. A construction or application that no taught method fixes completes what the step it is for needs, one rule whose argument is that step, so its key is the operation alone, `aux:<step's rule>`; the purpose found above goes into the reason and the anchor, not the key. (Keying by the purpose made one key per pair of choosing step and target, which never saturates; note 151 §4, Q4.)
 
 **Its anchor.** A choice cannot be posed apart from what it is for, so its written anchor is the slice
 of a source from the step to what it is for. Between the two, occurrences differ, and the unit comes

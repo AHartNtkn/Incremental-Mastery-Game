@@ -41,13 +41,29 @@ Here it fails R2. Take a method that processes two tuples position by position, 
 
 None of A, B, C meets R2 and R4 together. A rule we could write by hand for each method (the method's own statement of where each input comes from) would, but the methods are not stored, and a rule typed per method is exactly what the project forbids: keys must be computed from the solutions.
 
-## 4. Σ: the definition of "the same choice" (ours)
+## 4. Where a choice's rule comes from
 
-A binding skill is held when the learner can make every choice it covers. So two choices can be one skill only if one rule makes both, and the rule can use only what the learner has: what is on the screen and where they are in the method. It cannot use values (a rule that looks at the digits would be a different step, a decision, which the model already types separately). This fixes Σ as the class of selection rules over the visible work: for each input slot, which earlier object (by the production that made it, or a given), whole or which component, with a component's index fixed or set relative to an earlier slot of the same step or to the same slot at the previous use of the same rule, and "the most recent such object". R4 then asks for the fewest rules in Σ that cover every binding occurrence, which is computed from the solutions.
+A binding skill is held when the learner can make every choice it covers. So two choices are one skill exactly when one rule makes both, and a rule can use only what the learner has: the work on the screen, the method they are running, and the skills they hold. It cannot look at values: a rule that does is a decision, which the model types already. There are two places such a rule can come from, and they give the two kinds of key.
 
-## 5. What is left to derive here
+**(a) A taught method fixes the inputs.** In a column method the inputs are fixed by where the step stands in the method's layout: the two digits of the current column, the carry from the column to the right, the next digit brought down. The rule is the method's own, so it is part of the key, and so is the position the rule picks, because one method has several rules for one operation (the column's digits and the carry are both added, by different rules, and the carry is the one learners forget). The test set shows that neither half can be dropped:
 
-- Whether Σ as stated covers every binding occurrence of the grade 4 solutions; any occurrence it cannot cover shows what the visible work must also record (for example where a sub-method's call begins and ends).
-- The covering itself: the fewest rules, with the canonical tie order, and a check that one more run of a loop adds no rule (R2).
-- Whether the purpose (§3 A) adds anything once the selection rule is the key: a pair of occurrences with one rule and different purposes that a learner could know one of and not the other.
-- Until this is done, grade 4 has no binding skills and the gap is reported, not filled by a guess.
+- Positions alone (which earlier object, whole or which component, a component's index equal to another input's or not) split one rule wherever the value in a cell was changed in place (a regrouped digit is made by another production than the digit it replaces): 554 keys. Following each in-place change back to its cell joins those (`sub.fact` on the current column's two cells becomes one key whether or not the top was regrouped) but still gives 543, because two methods with the same positions are one key and one method's positions differ where its layout does.
+- The method alone joins rules that learners hold separately (the column's digits and the carry).
+
+So the key is `aux:<operation>:<method>:<positions>`: the method whose run made the step, recorded on the step when the solution is written (the solution writer knows which taught method it is running; nothing about it is inferred), and the positions of the inputs in that method's layout, with in-place changes followed back to their cell and a variable number of inputs read as one position class. A loop that goes round once more repeats the same (method, positions), so it adds no key (R2), and the keys are bounded by the taught methods' rules, whatever problems are sampled.
+
+**(b) No method fixes the inputs: they complete what the step they are for needs.** A construction in a proof, and the choice of which objects a proposition is applied to, are fixed by no method: the learner picks the objects that make the premises of the step they are aiming at hold. That is one rule for every target, whose argument is the target, so the key is the operation alone, `aux:<operation>`. What varies with the target is held elsewhere: knowing a proposition's premises is the proposition's own skill, recognising where in a figure a proposition applies is that proposition's binding (`aux:<proposition>`, by this same rule), and choosing which of several applicable steps to aim at is a pick (keyed by goal and card, note 149).
+
+**Q4, whether the purpose adds anything.** It does not. In (a) the method fixes what the step is for, so the purpose is a function of the method and the positions. In (b) the purpose is the rule's argument, supplied by skills held separately. Book I's test pair, the same join of two points made for I.4 in one solution and for I.8 in another, is one skill, `aux:g.join`. A learner who can make the join for I.4 and not for I.8 is missing either where I.8 applies (`aux:I.8`) or the pick that aims at I.8, both of which are units of their own. Keying by the purpose, as note 147 §4 did, made one key for every (choosing step, target) pair, which is why Book I's keys did not saturate (note 134 C7: about 1.2 new keys per problem traced, against 60 of 69 choosing rules already traced when keyed by the rule).
+
+**Which kind an occurrence is.** It is (a) when a taught method made it, which the solution writer records; otherwise (b). A step inside a taught construction's expansion is (a), with the construction as its method; a call is one step (P §7.16 rule 8) and has no inside.
+
+## 5. What each subject does
+
+- **The shared code.** `construct.step_types` keys a step's `aux` field as `aux:<rule>:<aux.key>` where the field gives a key, and `aux:<rule>` where it does not.
+- **Grade 4.** The solution writer records, on each step a method made whose inputs are not all whole givens, `aux: {method, positions}`. Its anchor poses the operation inside a run of its method, with every earlier step done and the step's inputs to be chosen, and is accepted when the inputs chosen are the method's.
+- **Book I.** Construction and application choices are keyed `aux:<operation>`. The anchor poses the step it is for with its premises not yet complete, as now; the key no longer names that step.
+
+## 6. Status
+
+The rule is settled here. Its implementation for grade 4 is the next work in the grade 4 bag thread; Book I re-keys in its own thread.
