@@ -152,8 +152,7 @@ other 49 are sketched at the grain of their choices in `choices.tsv`.
 
 - **Keys found.** The witnesses find 10 keys that no trace had: aux:I.19,
   I.20, I.24, I.32.cor1, I.37, I.39, I.41, c.I22, c.I42 and c.I45. Full
-  traces have confirmed seven of them (all but aux:I.37, c.I42 and
-  c.I45).
+  traces have confirmed eight of them (all but aux:I.37 and c.I42).
 - **Choosing rules shown not to be keys.** I.7, I.14, I.21, I.25 and I.35
   are none. Every part whose bound held one of them is sketched, and in each
   the step concludes, sits inside a reductio, or is not on the shortest
@@ -177,7 +176,7 @@ notions combine only like magnitudes, so a restatement keeps a statement's
 magnitude, and an inequality stays an inequality outside a reductio.
 
 Left for where-to-apply keys: the 67 parts of C9, and the traces of the
-three unconfirmed witnesses.
+two unconfirmed witnesses.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
