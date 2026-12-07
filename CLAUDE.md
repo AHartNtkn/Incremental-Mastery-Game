@@ -118,26 +118,7 @@ is a pointer to it.
 1. **Research, procedures and decisions are binding.** Find what governs a
    piece of work and follow it exactly. Never substitute a shortcut, a
    familiar convention or an invention, however standard it is elsewhere.
-2. **Theory is a standing research programme that Claude runs.**
-   `docs/theory/` is where the mathematical theory needed for any part of
-   the project is developed, and the outbox where well-defined problems go
-   to the outside researchers and where their answers are posted. Always
-   be actively searching for "ambitious research questions whose solutions
-   would reduce ambiguity for any part of the project. It's not for
-   getting unstuck, its for making things absolutely perfect when it's not
-   clear what perfection looks like yet" (2026-11-30). Ask "the most
-   ambitious/ideally resolvable conjecture that would most benefit the
-   project" (2026-11-23), not the most optimistic one. An ask is
-   well-defined enough that any answer is useful, and asks for
-   procedure only (rule 9); write it and say it is there. Orchestrate the research as a programme of many notes,
-   not one note at a time (2026-11-30). How the AI work is coordinated is
-   itself such a programme for the researchers ([note 92](docs/theory/92-coordination-research-program.md)).
-   Keep the standing search in [`docs/research-candidates.md`](docs/research-candidates.md).
-   Theory was never a rulebook: operating rules don't belong in notes
-   (2026-11-30). The finished mastery, credit-assignment and scheduling
-   research is a result to build on, not the project's ongoing
-   description.
-   See [How to settle an open question](#how-to-settle-an-open-question).
+2. **Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold mathematics and research only. Rules for how the work is done don't go in them.
 3. **Done means the governing procedure produced the work** and you
    checked it against the governing documents yourself. No review
    requirement exists. Ask another thread for a read only when you have a
