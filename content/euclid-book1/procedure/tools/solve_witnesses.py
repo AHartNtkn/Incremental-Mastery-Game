@@ -944,3 +944,100 @@ def equilateral_sides_produced_angles(params):
     t.step("g.state", [k1, k2, u1, w1, u2, w2, u3],
            "so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal")
     return g, [("under_the_base", t)]
+
+
+# ---------------------------------------------------------------- quadrilateral_longest_opposite_shortest (aux:I.18)
+
+@solver("quadrilateral_longest_opposite_shortest")
+def quadrilateral_longest_opposite_shortest(params):
+    """ABCD a four-sided figure, AD its longest side and BC its shortest: the angle ABC exceeds ADC, and BCD
+    exceeds BAD. Join BD: in the triangle ABD the greater side AD has the greater angle ABD opposite it, and
+    in BCD the greater side CD has the greater angle CBD (I.18); added, the angle ABC exceeds ADC. Join AC
+    for the other pair the same way. Each I.18 is applied where several sides are known unequal, so which
+    triangle and which pair it takes is chosen for the sum the goal needs."""
+    ad, ab, cd = 1.0, params["AB_over_AD"], params["CD_over_AD"]
+    al, de = math.radians(params["angle_A_deg"]), math.radians(params["angle_D_deg"])
+    A0, D0 = (0.0, 0.0), (ad, 0.0)
+    B0 = (ab * math.cos(al), ab * math.sin(al))
+    C0 = (ad - cd * math.cos(de), cd * math.sin(de))
+    bc = math.dist(B0, C0)
+    quad = [A0, B0, C0, D0]
+    turns = [(quad[(i + 1) % 4][0] - quad[i][0]) * (quad[(i + 2) % 4][1] - quad[(i + 1) % 4][1])
+             - (quad[(i + 1) % 4][1] - quad[i][1]) * (quad[(i + 2) % 4][0] - quad[(i + 1) % 4][0]) for i in range(4)]
+    if not (bc < ab and bc < cd and (all(x > 0 for x in turns) or all(x < 0 for x in turns))):
+        raise OutsideBox("BC is not the shortest side, or the figure has a re-entrant angle")
+    s = params["AD"]
+    sc = lambda p: (p[0] * s, p[1] * s)
+    g = place([("A", sc(A0)), ("B", sc(B0)), ("C", sc(C0)), ("D", sc(D0))], params["turn_deg"])
+    g.update(segs("AB", "BC", "CD", "DA"))
+    g.update(h1=gt([seg("A", "D")], [seg("A", "B")]), h2=gt([seg("A", "D")], [seg("C", "D")]),
+             h3=gt([seg("A", "D")], [seg("B", "C")]), h4=gt([seg("A", "B")], [seg("B", "C")]),
+             h5=gt([seg("C", "D")], [seg("B", "C")]))
+    t, (A, B, C, D) = setup(g, *"ABCD")
+    t.step("g.join", [B, D], "join BD, cutting the figure into the triangles ABD and BCD")
+    k1 = t.step("I.18", [t.g("h1")], "in the triangle ABD the side AD is greater than AB, so the angle ABD is greater than ADB")
+    k2 = t.step("I.18", [t.g("h5")], "in the triangle BCD the side CD is greater than BC, so the angle CBD is greater than CDB")
+    s1 = t.step("ax.add_unequal", [k1, k2], "add the greater to the greater: ABD and CBD together exceed ADB and CDB together")
+    wB = t.step("fig.ang_sum", [A, B, C, D], "BD lies inside the angle ABC, so that angle is made up of ABD and DBC")
+    wD = t.step("fig.ang_sum", [A, D, C, B], "DB lies inside the angle ADC, so that angle is made up of ADB and BDC")
+    s1 = t.step("ax.subst", [s1, wB], "put the angle ABC for ABD and DBC together", out=ang("A", "B", "D"))
+    r1 = t.step("ax.subst", [s1, wD], "and the angle ADC for ADB and BDC: the angle ABC is greater than ADC", out=ang("A", "D", "B"))
+    t.step("g.join", [A, C], "join AC, cutting the figure into the triangles ABC and ACD")
+    k3 = t.step("I.18", [t.g("h4")], "in the triangle ABC the side AB is greater than BC, so the angle BCA is greater than BAC")
+    k4 = t.step("I.18", [t.g("h2")], "in the triangle ACD the side AD is greater than CD, so the angle DCA is greater than DAC")
+    s2 = t.step("ax.add_unequal", [k3, k4], "add the greater to the greater: BCA and DCA together exceed BAC and DAC together")
+    wC = t.step("fig.ang_sum", [B, C, D, A], "CA lies inside the angle BCD, so that angle is made up of BCA and ACD")
+    wA = t.step("fig.ang_sum", [B, A, D, C], "AC lies inside the angle BAD, so that angle is made up of BAC and CAD")
+    s2 = t.step("ax.subst", [s2, wC], "put the angle BCD for BCA and ACD together", out=ang("B", "C", "A"))
+    r2 = t.step("ax.subst", [s2, wA], "and the angle BAD for BAC and CAD: the angle BCD is greater than BAD", out=ang("B", "A", "C"))
+    t.step("g.state", [r1, r2], "so the angles ABC and BCD next to the shortest side exceed the angles ADC and BAD next to the longest")
+    return g, [("join_the_diagonals", t)]
+
+
+# ---------------------------------------------------------------- lines_from_a_point_within (aux:I.24)
+
+@solver("lines_from_a_point_within")
+def lines_from_a_point_within(params):
+    """F a point within a circle with centre E, not at it, on the diameter AD, with A on the far side of E;
+    B, C, G on the circumference on one side of AD, the angles BEF, CEF, GEF in that order of size. Of the
+    lines from F: FA, through the centre, is greater than FB; FB than FC; FC than FG; FG than FD, the rest of
+    the diameter. FA: BE, EF together exceed BF (I.20), and BE equals AE. Between two of the lines: the
+    triangles on EF and the radii have two sides equal and the angles at E unequal (I.24), applied where two
+    such inequalities are known, so which pair it takes is chosen for the comparison wanted. FD: GF, FE
+    together exceed GE, which equals ED, made up of EF and FD; take EF away."""
+    r, ef = params["EA"], params["EF_over_EA"] * params["EA"]
+    pol = lambda d: (r * math.cos(math.radians(d)), r * math.sin(math.radians(d)))
+    circ = {"circle": ["E", "A"]}
+    g = place([("E", (0.0, 0.0)), ("A", (-r, 0.0)), ("D", (r, 0.0)), ("F", (ef, 0.0)),
+               ("B", pol(params["B_deg"])), ("C", pol(params["C_deg"])), ("G", pol(params["G_deg"]))], params["turn_deg"])
+    for x in "DBCG":
+        g[x] = dict(g[x], on=[circ])
+    g.update(segs("AD", "FB", "FC", "FG", "EB", "EC", "EG"))
+    g.update(k=circ, h1=gt([ang("B", "E", "F")], [ang("C", "E", "F")]), h2=gt([ang("C", "E", "F")], [ang("G", "E", "F")]))
+    t, (E, A, D, F, B, C, G) = setup(g, *"EADFBCG")
+    eB = t.step("def.circle", [t.g("k"), E, A, B], "B is on the circle with centre E, so EB equals EA")
+    eC = t.step("def.circle", [t.g("k"), E, A, C], "C is on the circle, so EC equals EA")
+    eG = t.step("def.circle", [t.g("k"), E, A, G], "G is on the circle, so EG equals EA")
+    eD = t.step("def.circle", [t.g("k"), E, A, D], "D is on the circle, so ED equals EA")
+    # the greatest
+    s = t.step("I.20", [B, E, F], "in the triangle BEF the sides BE, EF together are greater than BF")
+    s = t.step("ax.subst", [s, eB], "put EA for its equal EB: AE, EF together are greater than BF", out=seg("B", "E"))
+    wA = t.step("fig.seg_sum", [A, E, F], "E is on AF: AF is AE and EF together")
+    r1 = t.step("ax.subst", [s, wA], "so FA is greater than FB", out=seg("A", "E"))
+    # the order
+    cEF = t.step("ax.common", [E, F], "EF is common to the triangles on it")
+    eBC = t.step("ax.trans", [eB, eC], "EB and EC each equal EA, so EB equals EC")
+    eCG = t.step("ax.trans", [eC, eG], "EC and EG each equal EA, so EC equals EG")
+    r2 = t.step("I.24", [cEF, eBC, t.g("h1")],
+                "the triangles BEF and CEF have EF common and EB equal to EC, and the angle BEF greater than CEF: so FB is greater than FC")
+    r3 = t.step("I.24", [cEF, eCG, t.g("h2")],
+                "the triangles CEF and GEF have EF common and EC equal to EG, and the angle CEF greater than GEF: so FC is greater than FG")
+    # the least
+    s = t.step("I.20", [G, F, E], "in the triangle GFE the sides GF, FE together are greater than GE")
+    eGD = t.step("ax.trans", [eG, eD], "EG and ED each equal EA, so EG equals ED")
+    s = t.step("ax.subst", [s, eGD], "put ED for its equal EG: GF, FE together are greater than ED", out=seg("E", "G"))
+    wD = t.step("fig.seg_sum", [E, F, D], "F is on ED: ED is EF and FD together")
+    s = t.step("ax.subst", [s, wD], "so GF, FE together are greater than EF, FD together", out=seg("D", "E"))
+    r4 = t.step("ax.subtract_unequal", [s, cEF], "take the common EF away: FG is greater than FD")
+    t.step("g.state", [r1, r2, r3, r4], "so FA is the greatest, FD the least, and of the others the nearer to FA is the greater")
+    return g, [("radii_and_two_sides", t)]

@@ -12803,5 +12803,294 @@
     "K"
    ]
   }
+ },
+ {
+  "id": "quadrilateral_longest_opposite_shortest",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "ABCD a four-sided figure, AD its longest side and BC its shortest: the angle ABC exceeds ADC, and the angle BCD exceeds BAD",
+  "params": {
+   "AD": {
+    "range": [
+     0.4,
+     0.6
+    ],
+    "real": true
+   },
+   "AB_over_AD": {
+    "range": [
+     0.5,
+     0.8
+    ],
+    "real": true
+   },
+   "CD_over_AD": {
+    "range": [
+     0.5,
+     0.8
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     50,
+     80
+    ],
+    "real": true
+   },
+   "angle_D_deg": {
+    "range": [
+     50,
+     80
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "A at (0, 0), D at (AD, 0); B from A at angle_A_deg and C from D at angle_D_deg, on the same side, at AB_over_AD and CD_over_AD of AD; the box keeps only figures in which BC is shorter than AB and CD and the figure has no re-entrant angle (AD is longest and BC shortest, the figure four-sided)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    ">",
+    [
+     "s:AD"
+    ],
+    [
+     "s:AB"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:AD"
+    ],
+    [
+     "s:CD"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:AD"
+    ],
+    [
+     "s:BC"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:AB"
+    ],
+    [
+     "s:BC"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:CD"
+    ],
+    [
+     "s:BC"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:ADC"
+    ]
+   ],
+   [
+    ">",
+    [
+     "a:BCD"
+    ],
+    [
+     "a:BAD"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "lines_from_a_point_within",
+  "kind": "proof",
+  "givens": [
+   "E",
+   "A",
+   "D",
+   "F",
+   "B",
+   "C",
+   "G"
+  ],
+  "requested": "F a point within a circle with centre E, on the diameter AD beyond E from A; B, C, G on the circumference on one side of AD, the angle BEF greater than CEF and CEF than GEF: FA is greater than FB, FB than FC, FC than FG, and FG than FD",
+  "params": {
+   "EA": {
+    "range": [
+     0.25,
+     0.4
+    ],
+    "real": true
+   },
+   "EF_over_EA": {
+    "range": [
+     0.25,
+     0.7
+    ],
+    "real": true
+   },
+   "B_deg": {
+    "range": [
+     125,
+     165
+    ],
+    "real": true
+   },
+   "C_deg": {
+    "range": [
+     75,
+     105
+    ],
+    "real": true
+   },
+   "G_deg": {
+    "range": [
+     20,
+     55
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "E at (0, 0), A at (-EA, 0), D at (EA, 0), F at (EF_over_EA * EA, 0); B, C, G on the circle at B_deg, C_deg, G_deg from ED, joined to E and to F, so the angles BEF, CEF, GEF are those, in that order",
+   "R_deg and S_deg place R and S on one side of AB; R_deg less than S_deg makes the angle ACR the greater (the item's datum)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     ">",
+     [
+      "a:BEF"
+     ],
+     [
+      "a:CEF"
+     ]
+    ],
+    [
+     ">",
+     [
+      "a:CEF"
+     ],
+     [
+      "a:FEG"
+     ]
+    ]
+   ],
+   "lines": [
+    "AEF",
+    "EFD"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "s:AF"
+    ],
+    [
+     "s:BF"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:BF"
+    ],
+    [
+     "s:CF"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:CF"
+    ],
+    [
+     "s:FG"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:FG"
+    ],
+    [
+     "s:DF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "BEF",
+    "CEF",
+    "FEG"
+   ]
+  }
  }
 ]
