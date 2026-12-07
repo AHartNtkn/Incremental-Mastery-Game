@@ -165,8 +165,10 @@ found on grade 4's column methods; whether it is the right grain for Book I
 is the same open question. For comparison only: if the key were the
 choosing rule alone, 60 of the 69 choosing rules are traced (the 9 not are
 four propositions, one taught construction and the four readings made base
-on 2026-12-07), and the bound would clear 6,060 of the 6,508 in-D parts,
-leaving 448 to sketch. Under the current grain all 6,508 are sketched.
+on 2026-12-07), and the bound would clear 6,060 of the 6,508 in-D parts.
+The other 448 are the 67 of the model test and 381 whose sketches use one
+of the five untraced propositions or taught constructions; once each of
+those five has a witness that uses it as a choice, the 381 clear too. Under the current grain all 6,508 are sketched.
 Note 151's answer decides which screen is run; the screen at the current
 grain proceeds meanwhile, since its sketches record each choosing step and
 the step it is for, from which the keys at any coarser grain are read.
