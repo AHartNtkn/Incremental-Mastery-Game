@@ -3528,9 +3528,10 @@
    "C",
    "D",
    "E",
-   "O",
-   "X",
-   "Y",
+   "F",
+   "G",
+   "H",
+   "K",
    "d1",
    "d2",
    "d3",
@@ -3539,43 +3540,87 @@
    "d6",
    "d7",
    "d8",
+   "d9",
    "h1",
    "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
    "l1",
    "l2",
    "l3",
    "l4",
    "l5",
-   "l6"
+   "l6",
+   "l7",
+   "l8",
+   "l9"
   ],
-  "about": "I.15 made for I.26.asa, with the steps between, on given premises (note 147 §4)",
+  "about": "I.15 made for goal, with the steps between, on given premises (note 147 §4)",
   "requested": null,
   "goal": [
    [
     "=",
     [
-     "s:OX"
+     "a:DAK"
     ],
     [
-     "s:OY"
+     "a:EBF"
     ]
    ],
    [
     "=",
     [
-     "s:AX"
+     "a:EBF"
     ],
     [
-     "s:CY"
+     "a:GCH"
     ]
    ],
    [
     "=",
     [
-     "a:AXO"
+     "a:ACG"
     ],
     [
-     "a:CYO"
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BAK"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:BAK"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:CBE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BCH"
+    ],
+    [
+     "a:CBE"
     ]
    ]
   ],
@@ -4877,26 +4922,106 @@
    "A",
    "B",
    "C",
-   "Q",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K",
    "d1",
    "d2",
    "d3",
    "d4",
    "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
    "h1",
+   "h10",
    "h2",
    "h3",
-   "l1"
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
   ],
-  "about": "I.5 made for I.19, with the steps between, on given premises (note 147 §4)",
+  "about": "I.5 made for goal, with the steps between, on given premises (note 147 §4)",
   "requested": null,
   "goal": [
-   ">",
    [
-    "s:BQ"
+    "=",
+    [
+     "a:DAK"
+    ],
+    [
+     "a:EBF"
+    ]
    ],
    [
-    "s:AQ"
+    "=",
+    [
+     "a:EBF"
+    ],
+    [
+     "a:GCH"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ACG"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BAK"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:BAK"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:CBE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BCH"
+    ],
+    [
+     "a:CBE"
+    ]
    ]
   ],
   "params": {},
@@ -5385,6 +5510,218 @@
   "constraints": [],
   "fixed": {},
   "checker": "anchor"
+ },
+ {
+  "id": "anchor.I.5.under",
+  "kind": "anchor",
+  "rule": "I.5.under",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of I.5.under on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "a:ACG"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:I.5.under",
+  "kind": "anchor",
+  "rule": "I.5.under",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of I.5.under on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "a:ACG"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:I.5.under",
+  "kind": "anchor",
+  "rule": "I.5.under",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "I.5.under made for goal, with the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": [
+   [
+    "=",
+    [
+     "a:DAK"
+    ],
+    [
+     "a:EBF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:EBF"
+    ],
+    [
+     "a:GCH"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ACG"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BAK"
+    ],
+    [
+     "a:CAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:BAK"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:CBE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BCH"
+    ],
+    [
+     "a:CBE"
+    ]
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
  },
  {
   "id": "anchor.aux:I.25",

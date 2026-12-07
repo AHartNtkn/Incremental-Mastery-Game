@@ -4,163 +4,188 @@
  "item": null,
  "anchor_of": "I.15",
  "written_anchor": "aux:I.15",
- "taken_from": "bisect_parallelogram_from_point",
+ "taken_from": "equilateral_sides_produced_angles",
  "params": {},
  "givens": {
-  "X": {
-   "pt": "X",
+  "D": {
+   "pt": "D",
    "at": [
-    0.578544799,
-    0.319191596
-   ],
-   "on": [
-    {
-     "ray": [
-      "E",
-      "O"
-     ]
-    },
-    {
-     "seg": "AB"
-    }
+    0.223560324,
+    0.257754823
    ]
   },
-  "Y": {
-   "pt": "Y",
+  "B": {
+   "pt": "B",
    "at": [
-    0.440746906,
-    0.636399322
-   ],
-   "on": [
-    {
-     "ray": [
-      "O",
-      "E"
-     ]
-    },
-    {
-     "seg": "CD"
-    }
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.185687657,
-    0.319191596
+    0.699371912,
+    0.47962941
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.833604048,
-    0.636399322
+    0.412668697,
+    0.680381163
    ]
   },
-  "O": {
-   "pt": "O",
+  "K": {
+   "pt": "K",
    "at": [
-    0.5096458525,
-    0.477795459
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AO"
-     ],
-     [
-      "s:CO"
-     ]
-    ]
+    0.371487608,
+    0.209679168
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.382164187,
+    0.331713018
    ]
   },
   "h1": [
    "=",
    [
-    "a:OAX"
+    "a:DAK"
    ],
    [
-    "a:OCY"
+    "a:EBF"
    ]
   ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.826255003,
+    0.538795967
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.871393842,
+    0.359178358
+   ]
+  },
   "h2": [
    "=",
    [
-    "s:AO"
+    "a:EBF"
    ],
    [
-    "s:CO"
+    "a:GCH"
    ]
   ],
-  "B": {
-   "pt": "B",
+  "G": {
+   "pt": "G",
    "at": [
-    0.685687657,
-    0.319191596
+    0.28365225,
+    0.770719451
    ]
   },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.429446177,
+    0.872148642
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "a:ACG"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "a:ABF"
+   ],
+   [
+    "a:BAK"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "a:ABF"
+   ],
+   [
+    "a:CBE"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:BCH"
+   ],
+   [
+    "a:CBE"
+   ]
+  ],
   "d1": {
    "seg": "AB"
   },
   "d2": {
    "seg": "BC"
   },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.333604048,
-    0.636399322
-   ]
-  },
   "d3": {
-   "seg": "CD"
+   "seg": "AC"
   },
   "d4": {
    "seg": "AD"
   },
   "d5": {
-   "seg": "AC"
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.46141659,
-    0.588818163
-   ]
+   "seg": "BE"
   },
   "d6": {
-   "seg": "EO"
+   "seg": "BF"
   },
   "d7": {
-   "seg": "EX"
+   "seg": "CG"
   },
   "d8": {
-   "seg": "OY"
+   "seg": "CH"
+  },
+  "d9": {
+   "seg": "AK"
   },
   "l1": [
    "line",
-   "AOC"
+   "DAB"
   ],
   "l2": [
    "line",
-   "EOX"
+   "ABE"
   ],
   "l3": [
    "line",
-   "AXB"
+   "FBC"
   ],
   "l4": [
    "line",
-   "YEO"
+   "BCG"
   ],
   "l5": [
    "line",
-   "CYD"
+   "HCA"
   ],
   "l6": [
    "line",
-   "YEOX"
+   "CAK"
+  ],
+  "l7": [
+   "line",
+   "DABE"
+  ],
+  "l8": [
+   "line",
+   "FBCG"
+  ],
+  "l9": [
+   "line",
+   "KACH"
   ]
  },
  "traces": [
@@ -171,76 +196,107 @@
      "id": "s1",
      "rule": "I.15",
      "inputs": [
-      "given:X",
-      "given:Y",
-      "given:A",
+      "given:D",
+      "given:B",
       "given:C",
-      "given:O"
+      "given:K",
+      "given:A"
      ],
      "result": [
       "=",
       [
-       "a:AOX"
+       "a:BAK"
       ],
       [
-       "a:COY"
+       "a:CAD"
       ]
      ],
-     "reason": "XY and AC cut at O: the vertical angles XOA and YOC are equal, so that: the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY",
+     "reason": "DB and CK cut at A: the vertical angles DAC and BAK are equal, so that: so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal",
      "aux": {
-      "for": "I.26.asa",
-      "at": "s19"
+      "for": "goal",
+      "at": "s17"
      }
     },
     {
      "id": "s2",
-     "rule": "I.26.asa",
+     "rule": "g.state",
      "inputs": [
       "given:h1",
-      "step:s1",
       "given:h2",
-      "given:A",
-      "given:O",
-      "given:X",
-      "given:C",
-      "given:O",
-      "given:Y"
+      "given:h3",
+      "step:s1",
+      "given:h4",
+      "given:h5",
+      "given:h6"
      ],
      "result": [
       [
        "=",
        [
-        "s:OX"
+        "a:DAK"
        ],
        [
-        "s:OY"
+        "a:EBF"
        ]
       ],
       [
        "=",
        [
-        "s:AX"
+        "a:EBF"
        ],
        [
-        "s:CY"
+        "a:GCH"
        ]
       ],
       [
        "=",
        [
-        "a:AXO"
+        "a:ACG"
        ],
        [
-        "a:CYO"
+        "a:CAD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAK"
+       ],
+       [
+        "a:CAD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABF"
+       ],
+       [
+        "a:BAK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABF"
+       ],
+       [
+        "a:CBE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCH"
+       ],
+       [
+        "a:CBE"
        ]
       ]
      ],
-     "reason": "the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY, so that: AO, OX equal CO, OY and contain equal angles: the triangles AOX and COY are equal"
+     "reason": "so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal"
     }
    ]
   }
- ],
- "beyond": [
-  "I.26.asa"
  ]
 }

@@ -4,13 +4,13 @@
  "item": null,
  "anchor_of": "I.5",
  "written_anchor": "aux:I.5",
- "taken_from": "equilateral_side_produced",
+ "taken_from": "equilateral_sides_produced_angles",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AC"
+    "s:AB"
    ],
    [
     "s:BC"
@@ -19,47 +19,145 @@
   "A": {
    "pt": "A",
    "at": [
-    0.356404105,
-    0.738495742
+    0.382164187,
+    0.331713018
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.219596047,
-    0.362618694
+    0.699371912,
+    0.47962941
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.613519149,
-    0.432077965
+    0.412668697,
+    0.680381163
    ]
   },
   "h2": [
-   ">",
-   [
-    "a:BAQ"
-   ],
+   "=",
    [
     "a:BAC"
+   ],
+   [
+    "a:DAK"
    ]
   ],
-  "Q": {
-   "pt": "Q",
+  "D": {
+   "pt": "D",
    "at": [
-    0.810480699,
-    0.4668076
+    0.223560324,
+    0.257754823
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.371487608,
+    0.209679168
    ]
   },
   "h3": [
    "=",
    [
-    "a:ABC"
+    "a:ACB"
    ],
    [
-    "a:ABQ"
+    "a:GCH"
+   ]
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.28365225,
+    0.770719451
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.429446177,
+    0.872148642
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "a:DAK"
+   ],
+   [
+    "a:EBF"
+   ]
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.826255003,
+    0.538795967
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.871393842,
+    0.359178358
+   ]
+  },
+  "h5": [
+   "=",
+   [
+    "a:DAK"
+   ],
+   [
+    "a:EBF"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:ACG"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
+  "h7": [
+   "=",
+   [
+    "a:BAK"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
+  "h8": [
+   "=",
+   [
+    "a:ABF"
+   ],
+   [
+    "a:BAK"
+   ]
+  ],
+  "h9": [
+   "=",
+   [
+    "a:ABF"
+   ],
+   [
+    "a:CBE"
+   ]
+  ],
+  "h10": [
+   "=",
+   [
+    "a:BCH"
+   ],
+   [
+    "a:CBE"
    ]
   ],
   "d1": {
@@ -72,14 +170,58 @@
    "seg": "AC"
   },
   "d4": {
-   "seg": "CQ"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "AQ"
+   "seg": "BE"
+  },
+  "d6": {
+   "seg": "BF"
+  },
+  "d7": {
+   "seg": "CG"
+  },
+  "d8": {
+   "seg": "CH"
+  },
+  "d9": {
+   "seg": "AK"
   },
   "l1": [
    "line",
-   "BCQ"
+   "DAB"
+  ],
+  "l2": [
+   "line",
+   "ABE"
+  ],
+  "l3": [
+   "line",
+   "FBC"
+  ],
+  "l4": [
+   "line",
+   "BCG"
+  ],
+  "l5": [
+   "line",
+   "HCA"
+  ],
+  "l6": [
+   "line",
+   "CAK"
+  ],
+  "l7": [
+   "line",
+   "DABE"
+  ],
+  "l8": [
+   "line",
+   "FBCG"
+  ],
+  "l9": [
+   "line",
+   "KACH"
   ]
  },
  "traces": [
@@ -98,79 +240,155 @@
      "result": [
       "=",
       [
-       "a:ABC"
+       "a:ACB"
       ],
       [
        "a:BAC"
       ]
      ],
-     "reason": "CA equals CB, so the angles CAB and CBA are equal, so that: in the triangle ABQ the greater angle BAQ has the greater side QB opposite it: Q is nearer to A than to B",
+     "reason": "BA equals BC, so the angles BAC and BCA at the base are equal, so that: so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal",
      "aux": {
-      "for": "I.19",
-      "at": "s7"
+      "for": "goal",
+      "at": "s17"
      }
     },
     {
      "id": "s2",
-     "rule": "ax.subst",
+     "rule": "ax.trans",
      "inputs": [
       "given:h2",
       "step:s1"
      ],
      "result": [
-      ">",
+      "=",
       [
-       "a:BAQ"
+       "a:ACB"
       ],
       [
-       "a:ABC"
+       "a:DAK"
       ]
      ],
-     "reason": "put the angle CBA for its equal BAC: the angle BAQ is greater than CBA"
+     "reason": "the angle DAK also equals the angle BCA"
     },
     {
      "id": "s3",
-     "rule": "ax.subst",
+     "rule": "ax.trans",
      "inputs": [
       "step:s2",
       "given:h3"
      ],
      "result": [
-      ">",
+      "=",
       [
-       "a:BAQ"
+       "a:DAK"
       ],
       [
-       "a:ABQ"
+       "a:GCH"
       ]
      ],
-     "reason": "so the angle BAQ is greater than the angle QBA"
+     "reason": "and so equals the angle GCH"
     },
     {
      "id": "s4",
-     "rule": "I.19",
+     "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "given:A",
-      "given:B",
-      "given:Q"
+      "given:h4",
+      "step:s3"
      ],
      "result": [
-      ">",
+      "=",
       [
-       "s:BQ"
+       "a:EBF"
       ],
       [
-       "s:AQ"
+       "a:GCH"
       ]
      ],
-     "reason": "in the triangle ABQ the greater angle BAQ has the greater side QB opposite it: Q is nearer to A than to B"
+     "reason": "so the angle EBF equals the angle GCH"
+    },
+    {
+     "id": "s5",
+     "rule": "g.state",
+     "inputs": [
+      "given:h5",
+      "step:s4",
+      "given:h6",
+      "given:h7",
+      "given:h8",
+      "given:h9",
+      "given:h10"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "a:DAK"
+       ],
+       [
+        "a:EBF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:EBF"
+       ],
+       [
+        "a:GCH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACG"
+       ],
+       [
+        "a:CAD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAK"
+       ],
+       [
+        "a:CAD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABF"
+       ],
+       [
+        "a:BAK"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABF"
+       ],
+       [
+        "a:CBE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCH"
+       ],
+       [
+        "a:CBE"
+       ]
+      ]
+     ],
+     "reason": "so the outer acute angles DAK, EBF, GCH are equal, and the obtuse angles ACG, CAD, BAK, ABF, EBC, BCH are equal"
     }
    ]
   }
  ],
  "beyond": [
-  "I.19",
-  "ax.subst"
+  "ax.trans"
  ]
 }
