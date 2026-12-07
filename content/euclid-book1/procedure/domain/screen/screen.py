@@ -122,6 +122,28 @@ def _takes(rule, kind, P):
     return False
 
 
+# A sketch's rec.meets may read a meeting beyond both drawn lines, which note 157 R1-R2 proves by Postulate 5
+# instead, by the route of tools/solve.py post5_meets: a transversal joined, I.29 on the parallel, the
+# whole-and-part inequality added and the common angle cancelled, then post.5. A sketch does not say where
+# its meetings fall, nor (R3) whether its requested meeting is drawn across, so its rec.meets stands for both.
+MEETS_BY_POST5 = ["post.5", "I.29.int", "ax.whole_part_ang", "ax.add_unequal", "ax.cancel"]
+
+
+def expand(keys, P):
+    """The productions a sketch's keys may stand for: every reading of a production (I.26: I.26.asa,
+    I.26.aas; c.I3: c.I3, c.I3.on; I.5: I.5, I.5.under), since a sketch does not say which reading its
+    trace will use; c.I42 for c.I45 (c.I45 takes four or more corners, and a sketch does not say whether its
+    figure has three); and note 157's Postulate 5 route for rec.meets."""
+    out = []
+    for k in keys:
+        for x in (([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")] or [k]):
+            if x not in out:
+                out.append(x)
+    out += [x for x in (["c.I42"] if "c.I45" in out else []) + (MEETS_BY_POST5 if "rec.meets" in out else [])
+            if x not in out]
+    return out
+
+
 def bound(keys, P):
     """note 134 C6: every where-to-apply key a solution applying these productions could have. A key is
     the choosing rule alone (note 151 §4). A proposition-level step chooses unless the goal of its scope
@@ -129,13 +151,7 @@ def bound(keys, P):
     later proposition-level step reaches, is combined with other results, or refutes a supposition
     chooses, a hypothesis read beside its result counting as a result. So it chooses whenever the sketch
     has some other step than a reading of the figure. The gestures are always possible."""
-    # a sketch's key names its production and every reading of it (I.26: I.26.asa, I.26.aas; c.I3: c.I3,
-    # c.I3.on; I.5: I.5, I.5.under), since a sketch does not say which reading its trace will use
-    keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
-            or [k]]
-    # c.I45 takes four or more corners; a sketch does not say whether its figure has three, where c.I42 is
-    # the card, so a sketch's c.I45 also stands for c.I42
-    keys += ["c.I42"] if "c.I45" in keys else []
+    keys = expand(keys, P)
     pl = {k for k in keys if P.PURPOSEFUL(k)}
     # a step that combines the result with other results or with a hypothesis read beside it (note 147
     # §4 as amended): any production but a reading of the figure
@@ -176,8 +192,7 @@ def pick_bound(keys, P, several):
     whose menu holds a rival gets one: pick:any:<card> where the application concludes one kind or the
     card is a construction, else pick:<kind>:<card> for each kind of its conclusion a later step uses.
     The bound leaves out only which steps have a rival, so it holds every key a trace can have."""
-    keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
-            or [k]]
+    keys = expand(keys, P)
     out = set()
     reductio = "suppose" in keys
     for k in keys:
@@ -273,7 +288,7 @@ def main():
     used = Counter()
     for r in rs:
         if r["verdict"].startswith("D:"):
-            for k in sketch_keys(r):
+            for k in expand(sketch_keys(r), P):
                 used[k] += 1
     new = {k: n for k, n in used.items() if not covered(k, have, P)}
     print(f"{len(used)} production keys in D sketches; {len(new)} not covered by a full trace:")
@@ -354,7 +369,7 @@ def record():
         pid = fam or "u" + hashlib.sha256(r["result"].encode()).hexdigest()[:10]
         sk = sketch_keys(r)
         key = (r["doc"], r["form"], r["item"], r["part"])
-        e = {"id": pid, "sketch": sk}
+        e = {"id": pid, "sketch": expand(sk, P) if sk else sk}
         if not sk:
             e["aux"] = e["pick"] = None
         else:

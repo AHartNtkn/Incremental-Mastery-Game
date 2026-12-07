@@ -199,6 +199,15 @@ key the split lacks, apart from aux:I.25 and aux:I.43 (below).
 - **First reads corrected.** Nine first reads of choice sketches were
   wrong, and each is corrected in `choices.tsv` with its reason (four fed
   no later step, four had shorter routes, one cited no line I.14 proves).
+- **Meetings and Postulate 5** (note 157). A sketch's rec.meets does not
+  say whether its meeting falls on a drawn line or beyond both, nor
+  whether a requested meeting is drawn across, so the screen reads it as
+  also standing for Postulate 5's route (a transversal, I.29, the
+  whole-and-part inequality, post.5). 1,546 parts' sketches carry it;
+  every production of the route is traced, and none adds a key. No
+  sampled part was found whose shortest solution needs Definition 23
+  (def.I.23: two lines held parallel cannot share a point), so it is not a
+  unit.
 - **c.I45 on a triangle.** c.I45 takes four or more corners, and sketches
   often wrote it where the figure is a triangle, where c.I42 is the card.
   The bound reads a sketch's c.I45 as c.I42 too.
