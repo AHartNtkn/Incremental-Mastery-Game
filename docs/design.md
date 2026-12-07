@@ -197,61 +197,6 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Which problem comes up.** Each time you're tested on a skill, you get one of its problems you haven't seen yet. Once you've seen them all, you get the one you're least likely to remember.
 
-### A7. Interfaces, lessons, tests and puzzles
-
-Governed by [`vision/interfaces-in-the-project-leads-words.md`](vision/interfaces-in-the-project-leads-words.md),
-which is part of this file. In short: one library of declarative-dragging
-components for every lesson, test and puzzle; every item a playground where
-any valid route counts, wrong moves are kept and cost only time, and undo is
-free; no step a skill covers is ever done for the player; components nest;
-the intended solution is a guide the player walks with their own hands, at
-their own pace; problems are hands-on, not textbook word problems; and the
-common-sense test, "Would you be proud of this?" (11-26 20:17).
-
-- **Practice may look back at the worked example.** "For the look back, I
-  guess it can be fine. The question is how it would be accessed. I guess
-  there could be a button in the problem-solving interface" (12-02 03:01).
-  A "See the example" button in a practice problem; none in a scored item,
-  which note 42 Q2 scores unaided.
-
-- **Every input is a drag; no text input.** "I'm going to be against text
-  input ... in the long run ... what we really want are, like, formula
-  builders" (12-01 18:18). No typing does not mean one construction for
-  every answer: each answer is built by the dragging method that fits its
-  skill (a tree or expression builder, tiles, or another structure),
-  chosen per skill, never a default for all.
-- **Random play must rarely pass.** "how likely is randomized input
-  actually going to solve the problem? And if it has a very high
-  likelihood ... the interactable ... needs to be redesigned" (12-01 18:18).
-- **Extra pieces, not multiple choice.** "adding additional things to the
-  dragging interface, which are themselves interactable, but aren't
-  actually useful for solving the problem, that could actually be fine ...
-  as long as ... it's kept reasonable", never "distractors in a multiple
-  choice quiz" (12-01 18:20).
-- **Problem generators are a tool, not a rule.** They suit some problems
-  and help explore the space "so that you could select exceptional and
-  distinct problems so that the problems feel maximally different", "but it
-  doesn't make sense to mandate them" (12-01 18:10). A skill's problems are
-  a stored, checked set picked from what was explored, "10 or so per
-  skill, with the selected one being random" (11-24 19:55); nothing is
-  generated during play: "Why are you generating problems on the fly?"
-  (12-02 14:25), and "I would like you to actually think critically about
-  what problems randomly generating problems can cause. and importantly,
-  whether it is necessary that those problems can arise" (14:26). The rule this sets is ours: each skill has a finite, complete set of
-  problems, every one of which we have looked at before release. Nothing
-  is posed that nobody has seen. How the set is made is up to us, and any
-  tool may help. A set that is too small is reported short. Problems
-  examined to find skills, external or written under note 39 S6, are
-  never posed: finding skills and making the game's problems are
-  unrelated procedures.
-- **Copying is skill-free only where what is copied is not the skill.**
-  G4 bounds how often a player without a skill passes by copying the
-  worked example. Where what is copied is the skill itself, copying is
-  holding it ([note 135](theory/135-constant-answer-steps.md), from note
-  42), and G4 computes this for every skill from its own problems; every
-  other G4 check stays. A decision card of 12-02 19:52 UTC, which he
-  answered "Yes", asked this for one case of it.
-
 ### A8. Coins: the real-time secondary currency
 
 Everything the project lead said about coins, puzzles and monuments, whole and
