@@ -75,8 +75,9 @@ def goal_of(rule):
     if not w:
         raise SystemExit(f"names.json has no words for {rule}: write its name there")
     return w[0].upper() + w[1:] + "."
-POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
-                              (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
+_CONST = (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()
+POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);", _CONST).group(1))
+MAX_GUESS = float(re.search(r"export const MAX_GUESS = ([\d.]+);", _CONST).group(1))
 
 
 class Refused(Exception):
@@ -327,7 +328,13 @@ def build(nid, nodes, base):
                     a = w["answer"](arg)
                 except Exception:
                     a = None
-                if a is not None and passes(a):
+                if isinstance(a, W.Any):
+                    # a wrong method that leaves a choice open, each way equally likely: it passes as often as
+                    # its ways that pass, and may do so no more often than guessing may (MAX_GUESS)
+                    hit = sum(1 for x in a.ways if passes(x)) / max(1, len(a.ways))
+                    if hit > MAX_GUESS:
+                        raise Refused(f"the wrong method '{w['name']}' passes it {hit:.3g} of the time, above {MAX_GUESS}")
+                elif a is not None and passes(a):
                     raise Refused(f"the wrong method '{w['name']}' passes it (answer {a!r})")
             seen.add(k)
             seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", ""),

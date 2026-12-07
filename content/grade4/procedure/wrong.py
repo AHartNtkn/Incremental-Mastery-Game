@@ -53,6 +53,12 @@ def whole_column_sums(xs):
     return int("".join(str(c) for c in reversed(_columns(xs))))
 
 
+class Any:
+    """The answers a wrong method gives where it leaves a choice open, each equally likely."""
+    def __init__(self, ways):
+        self.ways = list(ways)
+
+
 def _story_numbers(v):
     """The numbers written in a story's clauses, in the order they appear."""
     import re
@@ -66,10 +72,25 @@ def keyword_times(v):
     return ["×", *nums] if "times" in text and nums else None
 
 
+def keyword_times_pair(v):
+    """Direct translation [HMM95] where more numbers are shown than the operation takes: the number written
+    before "times", multiplied by one of the other numbers shown, taken at random."""
+    import re
+    nums, text = _story_numbers(v)
+    m = re.search(r"(\d[\d,]*)\s+times", text)
+    if not m:
+        return None
+    k = int(m.group(1).replace(",", ""))
+    others = [x for x in dict.fromkeys(nums) if x != k]
+    return Any(["×", k, x] for x in others) if others else None
+
+
 WRONG = {
     "rel.times_as_many": [
         {"name": "multiplying the numbers shown because the statement says \"times\"", "source": "[HMM95]",
          "answer": keyword_times},
+        {"name": "the number before \"times\" multiplied by another number shown, taken at random", "source": "[HMM95]",
+         "answer": keyword_times_pair},
     ],
     "add.fact": [
         {"name": "counting on from the first number, counted with it", "source": "[F92]",
