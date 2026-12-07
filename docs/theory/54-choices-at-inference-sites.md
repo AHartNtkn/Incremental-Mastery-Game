@@ -2,7 +2,7 @@
 
 2026-11-26. Claude's research. Procedure only: no subject content. It settles
 how a stored worked solution records the choices of note 15 §7.12 item 3,
-§7.15 item 13 and §7.11 item 3. The step format of `procedure/README.md`
+§7.15 item 13 and §7.11 item 3. The step format of the procedure README (removed 2026-12-07; see git history)
 has a `decision` kind whose result is one of its options. Two kinds of
 choice do not fit it.
 
@@ -69,6 +69,6 @@ so conformance (§7.16 rule 5) can match the decision event to each route.
 
 ## What this changes
 
-`procedure/README.md` (step format); `procedure/check.py` checks the form
+the procedure README (removed 2026-12-07; see git history) (step format); `procedure/check.py` checks the form
 of `pick` (at least two options, the step's rule among them, a goal) and
 counts `pick:<goal>:<rule>` among the problem's step types.

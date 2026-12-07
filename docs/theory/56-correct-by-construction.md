@@ -4,7 +4,7 @@
 [`decisions.md`](../decisions.md) ("The workflow is correct by
 construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/construct.py`](../../procedure/construct.py),
-[`procedure/README.md`](../../procedure/README.md) and
+the procedure README (removed 2026-12-07; see git history) and
 [`interfaces/src/engine/compile.ts`](../../interfaces/src/engine/compile.ts).
 
 > **Amended by note 115** (decision 2026-12-01 "No byte-for-byte checks"). Where this note says files are reproduced byte for byte, that was a measurement at the time; no check compares bytes now. `check.py`'s reproduction compares the parsed values a construction computes (note 115 §7).

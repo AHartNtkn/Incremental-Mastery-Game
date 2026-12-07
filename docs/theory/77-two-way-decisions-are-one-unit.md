@@ -5,7 +5,7 @@
 2026-11-26. Claude's research. Procedure only: no subject content beyond
 the grade 4 rule names used as measurements.
 
-**The question.** A `decision` step (procedure/README.md: `kind:
+**The question.** A `decision` step (the procedure README (removed 2026-12-07; see git history): `kind:
 "decision"`, `options`, `feature`) whose correct option is computed from
 its inputs by one test: for example "is the column sum 10 or more?",
 with options "carry" and "no carry". Is that one step type, or one per

@@ -78,7 +78,7 @@ own inputs; N1 reuses that machinery with one more kind of input.
 ## What this changes
 
 `procedure/check.py` accepts steps of kind `suppose` under N1–N4 and
-`procedure/README.md` documents the kind. A subject that needs indirect
+the procedure README (removed 2026-12-07; see git history) documents the kind. A subject that needs indirect
 proofs registers its contradiction rules (with `contradiction=True`) and
 its rules for combining negations. Interfaces for such a step must show
 the supposed figure; that belongs to translation (§7.18) and is not

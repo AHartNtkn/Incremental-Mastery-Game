@@ -247,7 +247,7 @@ export interface Item<S> {
   problem?: string;
 }
 
-/** A worked-solution step as stored by procedure P (note 15 §7.16 rules 1, 8–12; procedure/README.md). */
+/** A worked-solution step as stored by procedure P (note 15 §7.16 rules 1, 8–12; the procedure README (removed 2026-12-07; see git history)). */
 export type TraceStep = {
   id: string;
   rule: string;

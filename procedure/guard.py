@@ -22,7 +22,7 @@ def require_procedure_p(subject):
     errs = Checker(subject, published=False).run()   # the DAG about to be rebuilt is not an input
     if errs:
         print(f"Refusing to build {subject}: its units were not produced by procedure P "
-              f"(decision 2026-11-25; procedure/README.md). {len(errs)} findings:", file=sys.stderr)
+              f"(decision 2026-11-25; the procedure README (removed 2026-12-07; see git history)). {len(errs)} findings:", file=sys.stderr)
         for e in errs:
             print("  -", e, file=sys.stderr)
         sys.exit(1)

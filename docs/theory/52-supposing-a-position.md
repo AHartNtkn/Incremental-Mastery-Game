@@ -61,6 +61,6 @@ exception adds one premise and no unchecked inference.
 
 ## What this changes
 
-`procedure/check.py` (P4) and its test; `procedure/README.md` under
+`procedure/check.py` (P4) and its test; the procedure README (removed 2026-12-07; see git history) under
 `kind: "suppose"`. The subject declares its positional kinds beside its
 productions.

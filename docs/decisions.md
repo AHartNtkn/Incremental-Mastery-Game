@@ -291,7 +291,7 @@ build rules; details in
   never from topic lists, standards, headings or names (note 15 §§7.1–7.2;
   note 18 Q7(d) proves that a proposer answering only naming queries
   cannot tell a block from its refinement). Enforced by
-  `procedure/check.py` (see `procedure/README.md`): a build whose units do
+  `procedure/check.py` (see the procedure README (removed 2026-12-07; see git history)): a build whose units do
   not trace to P's records fails.
 - **Problems** the game poses are hands-on tasks in the game's interfaces,
   not textbook exercises with an answer field. Source exercises only
@@ -1208,7 +1208,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Why.** Decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit" puts note 91 §5 rules 1-5 in force and governs check.py's evidence check, but names no file on a Licenses line. Before this change check.py refused every type whose least e over all commits was not positive, so the 8 of 34 Book I families whose commits include free ones (7.5 of 25.0 units of sampled in-scope weight, note 91 §3) could not pass. Rules 2-5 (unscored display, unit observation, which commits stay required, certification over Θ by the record stage) belong to the record and item tools, not this check.
 
-**Governs:** note 15 §7.18 rules 8, 11; note 91 §5 rule 1; procedure/README.md
+**Governs:** note 15 §7.18 rules 8, 11; note 91 §5 rule 1; the procedure README (removed 2026-12-07; see git history)
 
 ## 2026-11-30. A course's puzzles are a maximal feasible set (note 95)
 
