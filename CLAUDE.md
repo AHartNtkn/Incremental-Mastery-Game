@@ -63,6 +63,8 @@
 
 **One thing at a time.** Every piece of the game's content is made on its own: each problem for a skill, each building, each upgrade and each piece of art. Whoever makes a piece has that one piece as their whole job, and nothing is made in batches. When a job covers many pieces, it is split so that each piece goes to its own agent, one at a time. Tools and the shared component library help, but they never stand in for the attention each piece gets. Each piece takes as long as it takes, and ends with the last step for everything: look at the whole of it, and fix anything you aren't proud of.
 
+**Makers focus; the orchestrator keeps the library.** An agent making one piece may design new components and add them to the library whenever its piece needs them. It thinks only about its own piece, not about how the library fits together, so it may add components that duplicate others or leave things untidy, and cleaning that up isn't its job. Keeping the library in order is the job of whoever hands out the pieces. Each time a piece comes back, that agent looks at the library as a whole, asks whether it's built the way it should be and whether it's proud of it, and fixes what it isn't.
+
 **Process has to earn its place.** Every check, review or required step has a cost each time it's used. We add one only for a failure that has actually happened, and only if it would have caught that failure at a cost well below what the failure cost. Process that can't show this is removed.
 
 **Build, don't type.** Anything a rule determines is produced by the code that implements the rule, never written by hand.
