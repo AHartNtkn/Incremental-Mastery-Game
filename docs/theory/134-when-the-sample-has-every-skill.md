@@ -144,13 +144,17 @@ production keys only, so it is sketched at the grain of its choices like
 any other.
 
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
-`screen.py` reports it). Witnesses in `choices.tsv` find 9 keys that no
-trace has: aux:I.14, I.19, I.20, I.24, I.37, I.39, I.41, c.I22 and c.I45.
-With them, the bound clears 6,187 of the 6,508 in-D parts. The other 306 are
-the 67 of C9 and 239 parts whose bound still holds one of 9 unfound keys:
-aux:I.21, I.25, I.32.cor1, I.35, I.7 and c.I42, and the three readings
-rec.between, rec.inside and rec.ray. Each of those keys is found by one
-witness or shown absent by sketching every part whose bound holds it.
+`screen.py` reports it). Witnesses in `choices.tsv` find 12 keys that no
+trace has: aux:I.14, I.19, I.20, I.24, I.25, I.32.cor1, I.37, I.39, I.41,
+c.I22, c.I42 and c.I45. The one part whose bound held aux:I.7 is sketched,
+and there I.7 is a final step, so I.7 is no key. The bound now clears all
+but 199 in-D parts: the 67 of C9, and 132 whose bound holds aux:I.21 or
+aux:I.35, both unfound, or one of the readings rec.between, rec.inside and
+rec.ray, which `tools/purposes.py` counts as choosing steps though no trace
+has them as one. On a first read of those parts I.21 concludes inside a
+reductio or feeds only an inequality the axioms combine, and I.35 concludes
+an equality the axioms combine; each part is sketched before either key is
+declared absent.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
