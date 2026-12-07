@@ -67,15 +67,17 @@ class Search(unittest.TestCase):
         self.assertEqual(r["status"], "separated")
         self.assertEqual(r["repeated"][0]["rule"], "copy")
 
-    def test_moves_on_no_new_values_are_not_the_skill_repeated(self):
-        # every instance is the gate's own problem: nothing shows the moves on new values
-        self.assertEqual(self._zero([{"a": 7, "b": 0}] * 3)["status"], "shortcut")
+    def test_one_answer_on_the_whole_evidence_is_the_skill(self):
+        # every instance is the gate's own problem: the skill's answer is one value on its evidence, and holding
+        # it is holding the skill there (note 135 §2)
+        self.assertEqual(self._zero([{"a": 7, "b": 0}] * 3)["status"], "separated")
 
-    def test_moves_that_pass_some_instances_are_a_shortcut(self):
-        # copying a is right where b is 0 (half the instances): a wrong method past the guess bound
+    def test_a_route_that_fails_some_instances_is_left_to_the_posing(self):
+        # copying a is right where b is 0 (half the instances): a group of problems holds it under the bound
+        # (note 136), so it is reported, not a shortcut of the gate
         r = self._zero([{"a": k, "b": k % 2} for k in range(1, 12)])
-        self.assertEqual(r["status"], "shortcut")
-        self.assertNotIn("repeated", r)
+        self.assertEqual(r["status"], "separated")
+        self.assertEqual(r["partial"]["passes"], [6, 12])
 
     def _split(self, extra_prods, allowed, made_by, unit_run, others, givens):
         prods = {**P.PRODUCTIONS, "split": {"role": "execute", "arity": 1, "run": lambda v: [v[0] // 10, v[0] % 10],
@@ -142,18 +144,14 @@ class Search(unittest.TestCase):
         self.assertEqual(r["status"], "shortcut")
         self.assertEqual(r["route"][-1]["rule"], "ans")
 
-    def test_a_coincidence_of_one_problem_is_not_a_shortcut(self):
-        # on 3 + 4, double 3 then one more is 7; on other sums the same steps fail. Passing 1 of 12 instances is
-        # within the guess bound (1 in 10); passing 1 of 2 is not
+    def test_a_coincidence_is_not_a_shortcut(self):
+        # on 3 + 4, double 3 then one more is 7; on other sums the same steps fail, so a posing's group holds it
         P2 = types.SimpleNamespace(**{**vars(P), "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
-        lib = routes.Library(P2, BANK)
-        many = [{"a": 2, "b": k} for k in range(5, 9)] + [{"a": 1, "b": k} for k in range(5, 9)] + [{"a": 4, "b": k} for k in range(1, 4)]
-        r = routes.separation(lib, P2, None, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "sum"},
-                              {"copy", "ans", "dbl", "inc"}, {"add"}, others=many)
-        self.assertNotEqual(r["status"], "shortcut")
-        r = routes.separation(lib, P2, None, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "sum"},
-                              {"copy", "ans", "dbl", "inc"}, {"add"}, others=[{"a": 2, "b": 5}])
-        self.assertEqual(r["status"], "shortcut")
+        r = routes.separation(routes.Library(P2, BANK), P2, None, problem({"a": 3, "b": 4}, ADD),
+                              {"id": "F", "checker": "sum"}, {"copy", "ans", "dbl", "inc"}, {"add"},
+                              others=[{"a": 2, "b": 5}])
+        self.assertEqual(r["status"], "separated")
+        self.assertIn("partial", r)
 
     def test_a_route_on_every_instance_is_a_shortcut(self):
         # where the two addends are always equal, a + a by doubling passes every instance without `add`
@@ -167,11 +165,13 @@ class Search(unittest.TestCase):
         self.assertEqual(r["status"], "shortcut")
         self.assertEqual(r["route"][-1]["rule"], "twice")
 
-    def test_one_answer_on_every_instance_is_a_shortcut(self):
-        # every instance's answer is 7: a route making 7 passes all of them (an answer sheet does too, note 136)
-        r = routes.separation(self.lib, P, None, problem({"a": 3, "b": 4}, ADD), {"id": "F", "checker": "is7"},
-                              {"copy", "ans", "inc"}, {"add"}, others=[{"a": 2, "b": 5}, {"a": 6, "b": 1}])
-        self.assertEqual(r["status"], "shortcut")
+    def test_one_answer_on_every_instance_is_the_skill(self):
+        # every instance's answer is 7: a route writing 7 on every one is the skill on its evidence (note 135 §2),
+        # however it is made (here by copying the 7 on the page)
+        r = routes.separation(self.lib, P, None, problem({"a": 3, "b": 4, "c": 7}, ADD), {"id": "F", "checker": "is7"},
+                              {"copy", "ans", "inc"}, {"add"}, others=[{"a": 2, "b": 5, "c": 7}, {"a": 6, "b": 1, "c": 7}])
+        self.assertEqual(r["status"], "separated")
+        self.assertIn("repeated", r)
 
     def test_a_chosen_result_is_replayed_as_the_same_choice(self):
         # a step that accepts any of several results (a number to try) chooses one; replayed, it chooses the same

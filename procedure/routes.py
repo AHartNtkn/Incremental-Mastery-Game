@@ -18,9 +18,10 @@ Q-FORCING, "Answers removed").
 What it is run for (`separation`, from dag.py for every node): a route of the node's gate, under the gate's
 mask (the base, what a player holds when the gate is posed, and the node's unit; P §7.15 item 10), that never
 makes the node's new unit and passes is a shortcut (§7.16 rule 11) when, as a skill-free strategy (the same
-steps on the same places of whatever problem is posed), it passes more of the skill's instances than the guess
-bound allows (MAX_GUESS; a step posed alone is replayed on its production's other stored applications), unless
-it is moves alone that pass every instance on new values, the skill repeated (skill_repeated). A gate item's route set is certified when that search finishes with none over every
+steps on the same places of whatever problem is posed), it passes every instance of the skill (a step posed alone
+is replayed on its production's stored applications and declared domain) and is not the skill itself
+(skill_repeated); one that fails on some instances is bounded by the posing's group (note 136) and is reported
+as `partial`. A gate item's route set is certified when that search finishes with none over every
 valid derivation (note 158 §3). Each route found is returned in the
 stored trace format, so it can be checked against the stored traces; the search never supplies a trace.
 
@@ -537,15 +538,16 @@ def is_move(vals, r):
 
 
 def skill_repeated(lib, route, anchor, ends):
-    """Is the route the worked example's moves repeated on new values (P, "It must take the skill to pass": they
-    may pass "unless repeating those moves on new values is exactly what the skill is"; note 158 §3 item 2)?
-    It is when it passes every instance, the gate's own problem and at least one other whose givens differ, and
-    what it writes is made by moves (is_move, on every instance) from givens or from parts (`#k` cells) of what
-    held steps make: the held steps are the skill's parts, and the moves beyond them, the same on every instance,
-    are what the skill adds (the project lead's ruling of 12-07 00:18: a combination's skill is the step beyond
-    its parts). A route whose answer is the whole result of a computing step is not: that step alone gives the
-    skill's results on its evidence."""
-    if not any(_key(g) != _key(anchor[0]) for g, _ in ends):
+    """Is the route the skill itself on its evidence, not a way around it (note 158 §3 item 2)? It must pass
+    every instance, the gate's own problem and the others (`ends`, at least one), and either
+    - write the same answer on every one: the skill's answer is one value on its domain's estimate, and holding
+      it is holding the skill there (note 135 §2); or
+    - make what it writes by moves (is_move, on every instance) from givens or from parts (`#k` cells) of what
+      held steps make: the worked example's moves repeated on new values, which is exactly what the skill is
+      (P, "It must take the skill to pass"); the held steps are its parts and the moves beyond them, the same
+      on every instance, are what it adds (the project lead's ruling of 12-07 00:18). A route that writes a
+      computing step's whole result is not: that step alone gives the skill's results on its evidence."""
+    if not ends:
         return False
     steps = {st["id"]: st for st in route}
     paths = []
@@ -554,6 +556,8 @@ def skill_repeated(lib, route, anchor, ends):
         if path is None:
             return False
         paths.append(path)
+    if len({_key(p[-1][1]) for p in paths}) == 1:
+        return True
     moves = {k for k, st in enumerate(route) if all(is_move(*p[k]) for p in paths)}
 
     def made_by_moves(ref):
@@ -576,8 +580,10 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, oth
               `passes`, the instances it passes of those there are),
               "stopped" (the limit came first), "unsearched" (`why`)
       moves   the moves tried
-      repeated  where present, a route of moves that passes every instance: the skill repeated, which does
-                not count (skill_repeated)."""
+      repeated  where present, a route that is the skill itself on its evidence, which does not count
+                (skill_repeated)
+      partial   where present, the route passing the most instances short of all, with its `passes`: a
+                strategy the posing's group bounds (note 136), not the gate"""
     passes, why = end_state(P, hook, family, problem)
     if passes is None:
         return {"status": "unsearched", "why": why, "moves": 0}
@@ -606,38 +612,40 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, oth
                f"the stored ones")
     cl = Closure(lib, problem.get("givens", {}), set(allowed) - set(made_by), limit, answer_boxes(problem),
                  seeds_of(problem))
-    # the skill's other instances (its step's other stored applications): a route found is a skill-free strategy,
-    # the same steps on the same places of whatever problem is posed, and it is a shortcut when it passes more of
-    # the instances than the guess bound allows a player without the skill (decision 2026-12-07 "The guess bound
-    # is FSRS's own 1 in 10"; note 158 §3). With no other instance, a route that passes is a shortcut of the gate
-    # as posed.
+    # the skill's other instances (its step's stored applications and declared domain, note 77 rule 2). A route
+    # found is a skill-free strategy, the same steps on the same places of whatever problem is posed. A posing
+    # is a group of problems drawn from the skill's classes and passed only when every member is (note 136), so
+    # a strategy that fails on some instances is held to the guess bound by the posing's size, like an answer
+    # sheet, and is the problem side's to bound (it is reported as `partial`); only a route that passes every
+    # instance cannot be posed away, and it is a shortcut unless it is the skill itself (skill_repeated). Such a
+    # route is held back until the search ends: where the skill itself is found too, the two write the skill's
+    # answer on every instance and the gate, which judges the end state, cannot tell them apart. With no other
+    # instance, a route that passes is a shortcut of the gate as posed (note 158 §3).
     ends = []
     for g in others:
         f = end_state(P, hook, family, {**problem, "givens": g})[0]
         if f is not None:
             ends.append((g, f))
-
-    # A route of moves that passes every instance is the skill repeated, not a strategy around it: it does not
-    # count, and is reported beside the result (skill_repeated).
-    # A route that passes every instance otherwise is held back until the search ends: where the skill repeated
-    # passes every instance too, the two write the skill's answer on every instance, so they are one strategy at
-    # the gate, which judges the end state (note 158 §3 item 2); where it does not, the route is a shortcut.
-    repeated, full = [], []
+    repeated, full, partial = [], [], []
 
     def holds(rt):
         if skill_repeated(lib, rt, (problem.get("givens", {}), passes), ends):
             repeated.append(rt)
             return False
         hits = 1 + sum(1 for g, f in ends if replay(lib, rt, g, f))     # the gate's own problem passes
-        if hits == 1 + len(ends) and len(ends) and any(_key(g) != _key(problem.get("givens", {})) for g, _ in ends):
-            full.append(rt)
+        if hits < 1 + len(ends):
+            if not partial or hits > partial[0][1]:
+                partial[:] = [(rt, hits)]
             return False
-        return hits / (1 + len(ends)) > construct.guess_bound()
+        full.append(rt)
+        return False
     holds = holds if ends else None
     status, route = cl.run(passes, holds)
     if status != "passed" and full and not repeated:
         status, route = "passed", full[0]
     extra = {"repeated": repeated[0]} if repeated else {}
+    if partial:
+        extra["partial"] = {"route": partial[0][0], "passes": [partial[0][1], 1 + len(ends)]}
     if status == "passed":
         # how many of the instances the route passes (the gate's own problem first)
         hits = 1 + sum(1 for g, f in ends if replay(lib, route, g, f))

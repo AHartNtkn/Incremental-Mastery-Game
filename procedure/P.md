@@ -1439,20 +1439,20 @@ rules that close them:
     the step builder completes, no production whose results it cannot
     list); a node is certified when all its gate items are. A shortcut
     is a skill-free strategy (the route's steps on the same places of
-    whatever problem is posed) that passes more of the skill's instances
-    than the guess bound allows: for a step posed alone, its own problem
-    and its production's other stored applications, the route replayed on
-    each, its instances being its stored applications and its declared
-    input domain; where a gate has no other instance, its own problem. A
-    route that passes every instance, on at least one whose givens differ
-    from the gate's, and whose answer is made by moves (a result that is
-    one of its inputs, or its inputs written as a list) from givens or from
-    parts of what held steps make, is the worked example's moves repeated
-    on new values, which is exactly what the skill is (the locked "It must
-    take the skill to pass"), so it is not a shortcut, and nor is any other
-    route that then passes every instance, since it writes the same end
-    states; a move in any other route is a step like any other, and a
-    where-step is searched like any other unit (note 158 §3). A shortcut found is reported in the subject's
+    whatever problem is posed) that passes every instance of the skill
+    (for a step posed alone, its own problem, its production's other
+    stored applications and its declared input domain, the route replayed
+    on each; where a gate has no other instance, its own problem) and is
+    not the skill itself: a route writing one answer on every instance is
+    the skill on its evidence (note 135), and so is one whose answer is
+    made by moves (a result that is one of its inputs, or its inputs as a
+    list) from givens or parts of held steps' results, the worked
+    example's moves repeated on new values, which is exactly what the
+    skill is (the locked "It must take the skill to pass"); any other route
+    passing every instance then writes the same end states. A route that
+    passes only some instances is bounded by the posing's group (note 136)
+    and reported as `partial`. A move is otherwise a step like any other,
+    and a where-step is searched like any other unit (note 158 §3). A shortcut found is reported in the subject's
     `procedure/routes.json`.
 14. **A statement is one production per separable case** (2026-12-07,
     from the locked "a skill is anything a learner can get wrong on its

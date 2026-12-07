@@ -170,6 +170,12 @@ one.
 - **Strategies the model does not list.** For a composite skill, a player
   holding every component could try likely orders of them; that is not an
   answer sheet, and only G14 bounds it.
+  More generally, any route over the step library that a player without the
+  skill can take (copying the card in one fixed place, a held step whose
+  result is right on some problems) passes a share of the classes; the route
+  search finds them on the skill side and reports the one passing the most as
+  `partial` (note 158 §3 item 1). Its share of the posable classes belongs in
+  mᵢ beside the answer sheet's; `memberRate` does not include it yet.
 - **What the group size shows.** When a class runs out, the size of the
   group depends on the classes drawn, and a player who knew the pool's
   make-up could read something from it. The model's player does not know
