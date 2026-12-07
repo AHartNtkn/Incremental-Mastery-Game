@@ -200,16 +200,29 @@ def pick_bound(keys, P, several):
 
 # productions whose conclusion kinds are not declared, and what they can conclude, from their code: the
 # common notions an equality or an inequality (P.RELATION names which, where it is one); ax.not_not the fact
-# inside a denied denial, so any kind but the impossible, and only once a reductio has denied its supposition; a reading
+# inside a denied denial, so only a kind a shortest solution can prove by reductio (_proved_by_reductio); a reading
 # (rec.*) a placement of a point, which is no fact, so never a rival to a step that concludes one
+def _proved_by_reductio(kind, P):
+    """Can a shortest solution prove a statement of this kind by reductio, leaving a denied denial for
+    ax.not_not? Only if some step other than ax.absurd can use the supposed denial: otherwise the reductio
+    reaches the impossible only by deriving the statement itself inside it, from steps that never read the
+    supposition, which prove it outside at less cost. The common notions read only equalities and
+    inequalities and their denials (their code); the fact* readers read only equalities, right angles,
+    incidences and touchings (def.square_from, def.IV.3-6); a typed port names the kinds it takes."""
+    if kind.startswith(("=:", ">:")):
+        return True
+    return any(f"not:{kind}" in t.split(":", 1)[1].split("|")
+               for k, (sigs, _) in P.DECL.items() if k not in ("ax.absurd", "ax.not_not")
+               for sig in sigs for t in sig if t.startswith("fact:"))
+
+
 def _rival(kind, card, reductio, P):
     for o, w in P.PRODUCTIONS.items():
         if o == card or o in P.BASE or w["role"] not in ("infer", "recognize", "execute") or o.startswith("rec."):
             continue
         oc = w.get("concludes")
         if o == "ax.not_not":
-            # a reductio supposes the denial of a statement, never of the impossible
-            if reductio and kind != "absurd":
+            if reductio and _proved_by_reductio(kind, P):
                 return True
         elif oc is None:
             rel = P.RELATION.get(o)

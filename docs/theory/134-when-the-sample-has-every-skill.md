@@ -203,16 +203,7 @@ Their production keys are units whatever the solution, but which step each
 choice of theirs is for depends on the solution, so at either grain their
 where-to-apply keys stay unscreened until each has a written Book-I-only
 solution, its intended one being the shortest (C4). Until then the screen
-is complete over the other 6,441 parts only, and says so. Under the current grain all 6,508 are sketched.
-Note 151's answer decides which screen is run; the screen at the current
-grain proceeds meanwhile, since its sketches record each choosing step and
-the step it is for, from which the keys at any coarser grain are read.
-
-*Where the tool and the rule differ.* `tools/purposes.py` gives a
-proposition-level step that reaches no later proposition-level step the
-first non-base step it reaches, and 75 of the 300 traced where-to-apply
-keys are such pairs; note 147 §4 says such a step has none, since its
-instance is the goal's and its pick tests it. The screen follows the rule.
+is complete over the other 6,441 parts only, and says so.
 
 **C10. Picks.** A pick key is `pick:any:<card>` where one application of
 the card concludes statements of one kind, or the card is a construction,
@@ -226,27 +217,39 @@ family's palette that can conclude a statement of a kind its goal has.
 key of every card the sketch applies, keeping a key only when some kind it
 concludes has a possible rival anywhere in Book I. The rivals are read from
 the productions: a declared production rivals the kinds it declares; the
-common notions conclude only equalities and inequalities (their code); ax.not_not
-concludes the fact inside a denied denial, so any kind but the impossible,
-and only after a reductio; a reading (rec.*) is a figure-case decision,
-whose choice is its options and not a menu, and is on no palette. Kinds no
-other production concludes (a segment, an angle in a segment, a sector, a
-circle about or in a figure, a figure in a figure, the line I.14 proves)
-have a rival only through ax.not_not, so only in a sketch with a reductio.
+common notions conclude only equalities and inequalities (their code); a
+reading (rec.*) is a figure-case decision, whose choice is its options and
+not a menu, and is on no palette; ax.not_not concludes the fact inside a
+denied denial, so it rivals a kind only in a sketch with a reductio, and
+only for a kind a shortest solution can prove by reductio. That is an
+equality, an inequality, or a kind whose denial some step other than
+ax.absurd takes (a typed port names it; the fact* readers read only
+equalities, right angles, incidences and touchings). For any other kind,
+a reductio from its denial reaches the impossible only by deriving the
+statement itself inside it, by steps that never read the supposition, and
+those steps prove it outside at less cost. So a segment, an angle in a
+segment, a sector, a circle about or in a figure, and the line I.14 proves
+have no rival, and their cards no pick.
 
 On Book I (101 traced pick keys) the bound clears 2,872 of the 6,441
-sketched parts. The other 3,569 hold one or more of 14 keys no trace has:
-pick:any:c.I46 (1,459 parts, rival def.square_from), pick:=:a:I.26.asa
-(1,426), pick:any:ax.absurd (1,368, rival I.7), pick:any:def.III.3 (324,
-rival def.III.2), pick:any:def.III.8 (319), pick:any:c.I45 (171),
-pick:any:def.III.6 (129), pick:any:def.IV.4 (47), pick:>:a:I.21 (43),
-pick:any:def.IV.5 (42), pick:any:I.14 (25), pick:any:def.II.2 (4),
-pick:any:def.III.10 (4) and pick:any:I.7 (3). Whether each occurs depends
-on whether a rival has a binding on the figure at the step, which a
-production sketch does not record. Each key is settled by a traced witness
-(the menus are computed on the trace) or by an argument that its rival
-never binds where the card is on a shortest route. I.26.asa's angle and
-I.21's angle are concluded in many solutions where an angle rival
-(I.4, I.5, I.8, I.16, ...) applies, so witnesses are sought first for those.
+sketched parts. The other 3,569 hold one or more of 8 keys no trace has:
 
-Left for picks: the 14 keys above.
+| key | parts | rival |
+|---|---|---|
+| pick:any:c.I46 | 1,459 | def.square_from, which needs three side equalities and four right angles of one quadrilateral accessible; 46 of these sketches read a square (def.square), one proves one (def.square_from) |
+| pick:=:a:I.26.asa | 1,426 | the angle cards (I.4, I.5, I.8, I.13, I.15, I.29, I.32, ...) and the common notions |
+| pick:any:ax.absurd | 1,368 | I.7 |
+| pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it) |
+| pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes |
+| pick:>:a:I.21 | 43 | I.16, I.18, I.25 and the common notions of inequality |
+| pick:any:def.II.2 | 4 | the common notions (a gnomon equal to a gnomon) |
+| pick:any:I.7 | 3 | ax.absurd |
+
+Whether each occurs depends on whether a rival has a binding on the figure
+at the step, which a production sketch does not record. Each key is
+settled by a traced witness (the menus are computed on the trace) or by an
+argument that its rival never binds where the card is on a shortest route.
+I.26.asa's angle and I.21's angle are concluded in many solutions where an
+angle rival applies, so witnesses are sought first for those.
+
+Left for picks: the 8 keys above.
