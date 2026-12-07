@@ -10,6 +10,8 @@
 
 **What research questions may contain.** A question sent to the outside researchers is about how we build the game and its content, such as how to set prices or how to find a subject's skills. It never asks about the subject matter itself, never asks for experiments or player data, and is worded so the answer is a rule we can apply ourselves.
 
+**Researchers' answers.** Answers from the outside researchers are kept exactly as they arrived, in `docs/theory/archive/`. They are not documentation. When an answer settles something, what it settles is written as a paragraph for the project lead to accept, and that paragraph can cite the answer.
+
 ## Philosophy: quality standards
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
@@ -51,14 +53,6 @@
 **Documents say what's true now.** When something changes, the old text is rewritten or deleted, not kept alongside the new. The repository's history keeps the past.
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
-
-## The research archive (read first)
-
-Documents say what is true now ("Documents say what's true now"). The one
-exception: external researchers' responses are kept in
-`docs/theory/archive/`, cited by the documents that use them, and are never
-themselves documentation. An answer still in force is rewritten into the
-current docs before its old text goes.
 
 ## Process has to earn its place (read first)
 
