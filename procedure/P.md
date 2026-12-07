@@ -51,7 +51,7 @@
 
 **Step 2: write out a full solution to every problem.** For each problem collected in step 1, write the solution a careful teacher would show a student, with every step a student actually takes. That includes the easy steps and every point where the student must choose between methods. The later steps find the skills by comparing these steps, so a step left out is a skill that may never be found. Each step records what it works on (what the problem gives, or the results of earlier steps), the one rule it applies, what it produces, and why it's done. A choice records the options and what about the problem decides between them. Each step is checked by applying its rule to what it works on, and the solution must actually reach the answer, so a solution that only states the answer can't be stored. Steps the subject assumes every student can already do stay in the solution; they just aren't taught. Where a step uses another skill as a whole, it counts as one step, with that skill's own solution written out beneath it.
 
-**Which methods are included.** A method is a skill of the subject when the material about the subject teaches it, even if another method already solves the same problems. A digit-sum test for divisibility by three is a skill of a course that teaches it, though long division answers the same question. Methods the material doesn't teach aren't sought out. Where a subject has little written material, the honest judgment described in "What a DAG covers" decides instead. Skills are found only from the worked solutions, so every method the material teaches must be used in at least one of them. If the material teaches a method that none of the collected problems' solutions use, add a problem whose solution uses it.
+**Which skills are included.** A skill belongs to the subject when the material about the subject teaches it, even if other skills already solve the same problems. A digit-sum test for divisibility by three is a skill of a course that teaches it, though long division answers the same question. Skills the material doesn't teach aren't sought out. Where a subject has little written material, the honest judgment described in "What a DAG covers" decides instead. Skills are found only from the worked solutions, so every skill the material teaches must be used in at least one of them. If the material teaches a skill that none of the collected problems' solutions use, add a problem whose solution uses it.
 
 **Step 3: sort the steps into skills.** Group the steps of all the solutions by the rule each one applies, and count each kind of choice between methods as its own rule. Each rule is a skill. Two rules become one skill only if it can be shown that no problem could ever need one without the other. It isn't enough that none of the collected problems separates them, because a problem outside the collection might. Every step of every solution is then labelled with its skill. Steps the subject assumes every student can already do aren't skills and get no label.
 
@@ -353,92 +353,9 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
 
 ### 7.13 Edges are containment in execution
 
-Decision 2026-11-25 (the project lead): the DAG is fixed from content and never
-from data. It restores the rule established at the start of the project:
-sub-skills are read off an example execution. Each skill has one
-interface; when its execution needs a sub-skill's result, the player
-fills that hole through the sub-skill's interface, so a problem's
-components are its call tree (decision 2026-11-24). Gates and targets are
-whole problems with no supplied work (decision 2026-11-24).
-
-Why the earlier sections lost the edges: §7.9 item 1 computed the
-requirement order over all admitted formats, and with free supply (any
-step supplied, single decisions probed alone) every step type can be
-practised alone, which leaves no order. §7.10 item 1 then correctly found
-that *learning gates* (whether learning b is easier once a is known, a
-learner fact) are not in the traces, and the edge decision fell back on a
-uniform prior, which makes the order arbitrary (note 33). But an edge here
-is a *requirement*, not a learning gate: b's gate cannot be passed until a
-can be executed, because a's execution is part of b's. That is a fact
-about the content, decidable from the call tree, and being able to
-practise a alone in a lesson does not change it.
-
-The rule:
-
-1. **Nodes.** One node per gate problem class (a skill with its own whole
-   problem) that adds a unit over the nodes it calls; a class that adds
-   none is a problem of D, not a node ([note 147](../docs/theory/147-combination-skills.md)). Generate eligible gates from the registry’s whole-task grammar
-   and select canonical feasible representatives. A tool is the node of
-   the problem that provides it. Give a step a dedicated whole gate when
-   it can certify the step with only base and declared earlier context.
-   Otherwise its teaching home is the smallest gate requiring it on every
-   route, if one exists. Count a use elsewhere as execution of that host
-   only with a witness for the host’s whole skill. Other uses are local
-   practice. [Construction, host test and proofs](../docs/theory/archive/35-containment-gate-answer.md)
 4. **Lessons may supply work.** Partly worked examples and single-step
    practice are lesson formats. They change what a lesson costs, never the
    edges.
-### 7.14 Choosing the gates, and what a gate certifies
-
-> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): item 2's required-method gates (forcing a method by a cap) and item 5 (pricing the open choices) are withdrawn. Edges are the calls common to the routes the bounded search finds.
-
-[Note 33](../docs/theory/archive/33-content-blind-pricing-ask.md) asked what §7.13 leaves
-open; [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md) and
-[note 35](../docs/theory/archive/35-containment-gate-answer.md) answer. The rules:
-
-1. **Generate the gate bank from the registry.** One candidate class per
-   registered whole task (root production or registered plan, with its
-   whole-interface goal), plus a dedicated gate for each step where one
-   exists (item 3). Rank realizations by constructor count, then by a
-   canonical encoding; keep candidates that replay as whole tasks, have a
-   success and certify their claim on every scored success; take the
-   least feasible tuple in stable class order. Adding practice items never
-   changes the DAG; changing the registry, the checker's routes or the
-   interface contract does. Over an infinite grammar, nonexistence needs
-   an exhaustion argument or a domain proof, not a search cutoff.
-2. **Edges come from validated calls.** For each route of gate v, S_r is
-   the set of other whole nodes called on it; a sub-call counts as node u
-   only if that execution fulfils u's whole contract. Edges are
-   ∩_r S_r; publish the reduction. What the gate certifies depends on its
-   scored claim: a whole-outcome gate certifies the outcome and the common
-   calls; a required-method gate must force its method (d₊ ≤ k < d₋, or
-   d₋ = ∞ uncapped); split into method nodes only when each method has its
-   own scoreable whole gate.
-3. **A step gets a dedicated gate iff one exists, and otherwise stays
-   local.** x has a dedicated gate iff some unsupplied whole item has a
-   success, every success executes x in its declared role, and every
-   success's work lies within x and its frozen context. If none exists,
-   give x a teaching home in the smallest gate that executes it on every
-   route (only if x is that gate's one new unit, §7.15 item 1), but count an occurrence elsewhere as a call of that home only if
-   it fulfils the home's whole contract; otherwise it is local work of the
-   gate where it occurs. A merge is sound iff per-route called sets,
-   intersected per gate, are unchanged by it.
-4. **Every lesson must be available when it opens.** For the chosen lesson
-   option of v (anchor, practice, a promised witness route), every other
-   node it needs must precede v in the containment order: the least order
-   of those requirements must be contained in G. With alternative routes,
-   common-only edges can open a gate before any route is doable; then
-   choose another realization or report that the gate cannot ship on this
-   graph. Data flow, co-occurrence, citation and presentation order give
-   no precedence.
-5. **Price only the open choices, without guessing learner numbers.**
-   Embedded practice credits review of earlier atoms (s_t = Σ_u min(due,
-   served)), so a richer anchor can pay for its edge. Measure time in
-   interface actions and review opportunities. Keep designs that are not
-   dominated over the whole declared range of prices and that win
-   somewhere; among them ship the fewest strict pairs, then the first in
-   registry order. Omitted speculative learning gates are charged nothing.
-
 ### 7.15 Rules from the first independent review
 
 An independent review of the trial DAG found gaps in §§7.13–7.14. The
