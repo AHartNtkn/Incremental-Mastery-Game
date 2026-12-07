@@ -141,7 +141,7 @@ def bound(keys, P):
     # §4 as amended): any production but a reading of the figure
     more = {k for k in keys if k == "suppose" or (k in P.PRODUCTIONS and k not in P.BASE and not k.startswith("rec."))}
     out = {f"aux:{g}" for g in GESTURES}
-    for c in pl - NEVER_REACHED:
+    for c in pl - NEVER_REACHED - no_choice(P):
         if more - {c}:
             out.add(f"aux:{c}")
     return out
@@ -327,6 +327,12 @@ def main():
     return 1 if bad or unknown else 0
 
 
+def no_choice(P):
+    """Proposition-level rules that never choose (note 147 §4: a step chooses only where another binding
+    brings about something else): every application concludes the same statement, the impossible (I.7)."""
+    return {k for k, v in P.PRODUCTIONS.items() if P.PURPOSEFUL(k) and v.get("concludes") == frozenset({"absurd"})}
+
+
 def record():
     """domain/screen.json: the screen as the skill side may read it (procedure/tasks.md rows 1-2; note 134
     C7, C10). One entry per in-scope part, by the id statements.json gives its problem (its family, or the
@@ -358,7 +364,7 @@ def record():
         out.append(e)
     out.sort(key=lambda e: (e["id"], json.dumps(e, sort_keys=True)))
     doc = {"about": " ".join(record.__doc__.split()),
-           "absent": {"pick": sorted(ABSENT), "aux": sorted(f"aux:{k}" for k in NEVER_REACHED)},
+           "absent": {"pick": sorted(ABSENT), "aux": sorted(f"aux:{k}" for k in NEVER_REACHED | no_choice(P))},
            "parts": out}
     (HERE.parent / "screen.json").write_text(json.dumps(doc, indent=0) + "\n")
     print(f"wrote domain/screen.json: {len(out)} in-scope parts")

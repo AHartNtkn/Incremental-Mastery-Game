@@ -122,8 +122,8 @@ only.
 **C5. The vocabulary.** On Book I the choosing rules are the 5 gestures and
 the 58 propositions, taught constructions and lemmas, so |V_aux| = 63 (a
 reading chooses nothing: a production reads the positions it needs off the
-figure, note 147 §4). The traces use 62 (2026-12-07); the other is
-aux:I.14, never a key (C7). C2 cannot stop the
+figure, note 147 §4). aux:I.7 and aux:I.14 are never keys
+(C7). C2 cannot stop the
 screen, so it runs part by part (C6, C7).
 
 **C6. How an untraced item's keys are found, and the bound.** A sketch S
@@ -155,7 +155,7 @@ any other.
 the skill side). Every one of the 6,441 sketched in-D parts is screened for
 where-to-apply keys. The bound clears 6,392 of them, and the other 49 are
 sketched at the grain of their choices in `choices.tsv`. No part holds a
-key the split lacks.
+key the split lacks, apart from aux:I.25 and aux:I.43 (below).
 
 - **Keys found.** The witnesses found 10 keys that no trace had, and each
   is in the split from a full trace: aux:I.19, I.20, I.24, I.37, I.39,
@@ -169,6 +169,17 @@ key the split lacks.
   pick:any:I.5.under. One part needs it on its shortest route (the angles
   outside an equilateral triangle whose sides are produced); its trace
   put I.5.under, aux:I.5.under and pick:any:I.5.under in the split.
+- **A step chooses only where it has a choice** (note 147 §4 as
+  sharpened): only where, at that point, another binding of its rule
+  brings about something else. The traces had I.7, I.18, I.24, I.25 and
+  I.43 only where they had one binding, so those keys left the split and
+  need witnesses with a second binding; a sketch cannot see bindings, so
+  the bound keeps them. aux:I.18 and aux:I.24 are witnessed (a quadrilateral
+  with its longest side opposite its shortest; lines from a point within a
+  circle to its circumference). aux:I.7 is never a key: every application
+  concludes the same statement, the impossible, so no two bindings bring
+  about different things (`screen.py` no_choice; `screen.json` "absent").
+  aux:I.25 and aux:I.43 are open.
 - **I.14 is never a key**, since its inputs are two drawn straight lines
   through a point: the line it proves is a reading of the figure, posed
   only when the statement states it (note 65 K1), and then the goal is its
@@ -185,7 +196,8 @@ key the split lacks.
 The bound reads a sketch's key as every reading of its production (`c.I3`
 for I.3 on a ray or on a line; I.5 as I.5 and I.5.under).
 
-Left for where-to-apply keys: the 67 parts of C9.
+Left for where-to-apply keys: witnesses for aux:I.25 and aux:I.43, and
+the 67 parts of C9.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
