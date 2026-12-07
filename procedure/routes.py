@@ -17,8 +17,13 @@ Q-FORCING, "Answers removed").
 
 What it is run for (`separation`, from dag.py for every node): a route of the node's gate, under the gate's
 mask (the base, what a player holds when the gate is posed, and the node's unit; P §7.15 item 10), that never
-makes the node's new unit and passes is a shortcut (§7.16 rule 11). A gate item's route set is certified when
-that search finishes with none over every valid derivation (note 158 §3). Each route found is returned in the
+makes the node's new unit and passes is a shortcut (§7.16 rule 11), when it derives its answer: a move (an act
+whose result is one of its inputs) computes nothing, so an answer picked out of what the page shows is a guess,
+G14's (P §7.18 rule 9); a step posed alone is replayed on its other stored instances, and a route that fails on
+one is a coincidence of the anchor's numbers, as is one ending on the one value every instance has; a
+where-step's gate is its operation done on a choice, which no route without the operation reaches (note 158
+§1). A gate item's route set is certified when that search finishes with none over every valid derivation
+(note 158 §3). Each route found is returned in the
 stored trace format, so it can be checked against the stored traces; the search never supplies a trace.
 
 The seeds (P §7.3, "the route search over the step library that P §7.3 seeds with the traces"): the stored
@@ -130,6 +135,11 @@ class Library:
                     for ax in (s["aux"] if isinstance(s.get("aux"), list) else [s.get("aux")]):
                         if not isinstance(ax, dict) or not ax.get("op") or ax["op"] == s.get("rule"):
                             continue
+                        # a call the operation did in one step on the operands it chose: that step is a form of
+                        # it (the method's text picks the form by the values, as `canonical` does for a name)
+                        c = ax.get("call") or {}
+                        if c.get("span") == 1 and c.get("inputs") == s.get("inputs"):
+                            self.forms.setdefault(ax["op"], set()).add(s["rule"])
                         try:
                             if callable(canon) and vals is not None and canon(ax["op"], vals) == s.get("rule"):
                                 self.forms.setdefault(ax["op"], set()).add(s["rule"])
@@ -225,6 +235,8 @@ class Closure:
         self.lib, self.limit = lib, limit
         self.boxes, self.seeds = boxes, seeds or {}
         ends = {r for r in allowed if lib.prods[r].get("ends")}
+        self.may = set(allowed)
+        self.canon = getattr(lib.P, "canonical", None)
         self.allowed = sorted(set(allowed) - ends)
         self.ends = sorted(ends)
         self.vals, self.prov, self.keys, self.sorts_at = [], [], {}, []
@@ -246,12 +258,22 @@ class Closure:
                 self._add(x, ("cell", j, c))
         return j
 
+    def _type(self, rule, vals):
+        """The step type of an act (the subject's `canonical`, P §7.9 rule 3: a quotient that fits exactly is the
+        fact, whichever name the act was made under): an act whose type is not allowed is not in the closure."""
+        if not callable(self.canon):
+            return rule
+        try:
+            return self.canon(rule, vals)
+        except Exception:
+            return rule
+
     def _fits_at(self, j, srts):
         return srts is None or bool(self.sorts_at[j] & srts)
 
-    def run(self, passes):
-        """Grow the closure. ("passed", route) when a route passes, ("finished", None) when the closure is
-        complete with none, ("stopped", None) at the limit."""
+    def run(self, passes, holds=None):
+        """Grow the closure. ("passed", route) when a route passes (and `holds(route)`, where given), ("finished",
+        None) when the closure is complete with none, ("stopped", None) at the limit."""
         j = 0
         while j < len(self.vals):
             for rule in self.allowed + self.ends:
@@ -268,12 +290,21 @@ class Closure:
                             return "stopped", None
                         self.tried += 1
                         vals = [self.vals[t] for t in tup]
-                        for r in self.lib.results(rule, vals, self.vals, self.seeds):
-                            # judged as the last step of a route, whether or not the value is already on the page
+                        if self._type(rule, vals) not in self.may:
+                            continue
+                        rs = self.lib.results(rule, vals, self.vals, self.seeds)
+                        # several results on the same inputs: the step chooses one (a number to try, an order)
+                        chosen = len(rs) > 1 and not all(passes(x) for x in rs)
+                        for r in rs:
+                            # judged as the last step of a route, whether or not the value is already on the page;
+                            # a route whose answer is chosen, not derived, is a guess (note 158 §3)
                             if passes(r):
-                                return "passed", self._route(rule, tup, r)
+                                if not chosen and not self._guess(rule, tup, r):
+                                    route = self._route(rule, tup, r)
+                                    if holds is None or holds(route):
+                                        return "passed", route
                             if not last:
-                                self._add(r, ("step", rule, tup))
+                                self._add(r, ("step", rule, tup, len(rs) > 1))
             j += 1
         return "finished", None
 
@@ -287,6 +318,48 @@ class Closure:
                 continue
             pools = [lower[i] for i in range(p)] + [[j]] + [upto[i] for i in range(p + 1, n)]
             yield from itertools.product(*pools)
+
+    def _moves(self, rule, vals, r):
+        """True for an application whose result is one of its inputs, or its inputs written out in order: it
+        hands on a value already there and makes none (a copy; an answer written from the page; a digit brought
+        down past a 0; a number divided by 1). Which value it hands on is a choice, not something it computes."""
+        k = _key(r)
+        return any(k == _key(x) for x in vals) or k == _key(list(vals))
+
+    def _computed(self, j):
+        """True when carrier j is the whole result of a step that is not a move and gives that one result on its
+        inputs, or a move of such a result: a value derived, not chosen. A given, a cell of anything (one part
+        picked out of a value), one of several results a step accepts (a number to try) and a move of any of
+        them are chosen."""
+        while True:
+            pv = self.prov[j]
+            if pv[0] != "step" or pv[3]:      # a given, a cell, or one of several results the step chose among
+                return False
+            ins = [self.vals[t] for t in pv[2]]
+            if not self._moves(pv[1], ins, self.vals[j]):
+                return True
+            k = _key(self.vals[j])
+            same = [t for t in pv[2] if _key(self.vals[t]) == k]
+            if not same:        # the inputs written out together: derived when one of them is
+                return any(self._computed(t) for t in pv[2])
+            j = same[0]
+
+    def _guess(self, rule, tup, r):
+        """True when the route ending in r (a step of `rule` on carriers tup) does not derive r. A move computes
+        nothing: what it writes is chosen (copy's own declaration: "which value and where are separate
+        steps"). So a route derives its answer when the answer is the result of a step that is not a move, or a
+        move of such a result, or (an answer of several parts) the parts written together with at least one of
+        them derived. Otherwise the answer is picked out of what the page shows (a given, a part of a value),
+        which is a guess among them, not a derivation; how often a guess passes is gate G14's (P §7.18 rule 9),
+        and the search is over derivations (note 158 §3)."""
+        vals = [self.vals[t] for t in tup]
+        if not self._moves(rule, vals, r):
+            return False
+        k = _key(r)
+        same = [t for t in tup if _key(self.vals[t]) == k]
+        if same:
+            return not self._computed(same[0])
+        return not any(self._computed(t) for t in tup)
 
     def _route(self, rule, tup, r):
         """The route ending in a step of `rule` on carriers tup (an answer step, not kept as a carrier)."""
@@ -381,6 +454,35 @@ def answer_boxes(problem):
     return out
 
 
+def instances(bank):
+    """{rule: [givens]}: each stored application of a production on the sampled problems, its inputs as the
+    givens `in0`, `in1`, ... of a problem that poses that step alone (a column's place as its number)."""
+    out, seen = {}, set()
+    for q in bank:
+        if q.get("written_anchor"):
+            continue
+        for t in q.get("traces") or []:
+            res = {}
+            for s in t.get("steps") or []:
+                vals = []
+                for ref in s.get("inputs") or []:
+                    base, _, comp = str(ref).partition("#")
+                    kind, _, name = base.partition(":")
+                    v = (int(name) if kind == "place" else q.get("givens", {}).get(name) if kind == "given"
+                         else res.get(name) if kind == "step" else None)
+                    if v is not None and comp:
+                        v = dict(components(v)).get(comp)
+                    vals.append(v)
+                res[s.get("id")] = s.get("result")
+                if s.get("kind") in SCOPED or not s.get("rule") or any(v is None for v in vals):
+                    continue
+                k = _key([s["rule"], vals])
+                if k not in seen:
+                    seen.add(k)
+                    out.setdefault(s["rule"], []).append({f"in{i}": v for i, v in enumerate(vals)})
+    return out
+
+
 def _resolved(steps, givens):
     """(step, its input values or None) through a trace's top level, reading `given:`, `step:` and one `#k`."""
     res = {}
@@ -422,7 +524,35 @@ def unit_steps(unit, split, gate_steps, forms=None):
     return {unit}
 
 
-def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT):
+def replay(lib, route, givens, passes):
+    """Does the route, its steps on the same places, pass on another problem's givens? A step that gives several
+    results tries each."""
+    def val(ref, res):
+        base, _, comp = str(ref).partition("#")
+        kind, _, name = base.partition(":")
+        v = givens.get(name) if kind == "given" else res.get(name)
+        for c in comp.split("#") if comp else []:
+            v = dict(components(v)).get(c) if v is not None else None
+        return v
+
+    def go(k, res):
+        if k == len(route):
+            return False
+        st = route[k]
+        vals = [val(r, res) for r in st["inputs"]]
+        if any(v is None for v in vals):
+            return False
+        for r in lib.results(st["rule"], vals, []):
+            if k == len(route) - 1:
+                if passes(r):
+                    return True
+            elif go(k + 1, {**res, st["id"]: r}):
+                return True
+        return False
+    return go(0, {})
+
+
+def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, others=()):
     """Does the gate problem separate its unit? Searches for a route under `allowed` (the gate's mask, P §7.15
     item 10) that never applies a production in `made_by` and passes. Returns a dict:
       status  "separated" (the closure finished with no such route), "shortcut" (one found: `route`),
@@ -456,7 +586,22 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT):
                f"the stored ones")
     cl = Closure(lib, problem.get("givens", {}), set(allowed) - set(made_by), limit, answer_boxes(problem),
                  seeds_of(problem))
-    status, route = cl.run(passes)
+    # the skill's other instances (its step's other stored applications): a route is a shortcut when it passes
+    # on each of them too, a way to pass without the unit and not a coincidence of this problem's numbers; how
+    # often a coincidence passes is gate G14's, as a guess's is. Where the answer it ends on is right on every
+    # instance (the skill's answer is one value, as 0 ÷ n is 0), making that value is no more than writing it:
+    # a guess of the one value (note 158 §3)
+    ends = []
+    for g in others:
+        f = end_state(P, hook, family, {**problem, "givens": g})[0]
+        if f is not None:
+            ends.append((g, f))
+
+    def holds(rt):
+        r = rt[-1]["result"]
+        return not all(f(r) for _, f in ends) and all(replay(lib, rt, g, f) for g, f in ends)
+    holds = holds if ends else None
+    status, route = cl.run(passes, holds)
     if status == "passed":
         return {"status": "shortcut", "route": route, "moves": cl.tried}
     if status == "finished":
@@ -487,6 +632,13 @@ def _job(job):
     fam = c["families"].get(q.get("family")) or {"id": q.get("family"), "checker": q.get("family")}
     gate_steps = (q.get("traces") or [{}])[0].get("steps") or []
     made_by = unit_steps(unit, c["split"], gate_steps, c["lib"].forms)
+    if unit.startswith("aux:") and made_by:
+        # a where-step's end state is its operation done on a choice of inputs, the choice judged by what the
+        # operation gives on it (note 151 §5): a route that never does the operation makes no choice and does
+        # not reach it, whatever value it ends on. How often a wrong choice passes is the anchor's `passing` and
+        # gate G14's, not a route's.
+        return (v, i), {"status": "separated", "moves": 0, "made_by": sorted(made_by),
+                        "why": "a choice of the operation's inputs: no route without the operation reaches it"}
     if not made_by:
         return (v, i), {"status": "unsearched", "why": f"no production makes the unit {unit} on the gate's trace", "moves": 0}
     aof, P = c["aof"], c["P"]
@@ -495,7 +647,13 @@ def _job(job):
     # withholds its productions as well
     masked = set((fam.get("palette") or {}).get("mask") or []) if isinstance(fam.get("palette"), dict) else set()
     allowed = {p for p in P.PRODUCTIONS if (p in P.BASE or aof.get(p) in hold) and p not in masked}
-    r = separation(c["lib"], P, c["hook"], q, fam, allowed, made_by)
+    # a step posed alone (`step:<production>`): its other instances are the production's other stored
+    # applications with as many inputs
+    others = []
+    if str(q.get("family", "")).startswith("step:") and not unit.startswith(("aux:", "pick:")):
+        rule = q["family"][5:]
+        others = [g for g in c["inst"].get(rule, []) if len(g) == len(q.get("givens") or {})]
+    r = separation(c["lib"], P, c["hook"], q, fam, allowed, made_by, others=others)
     r["made_by"] = sorted(made_by)
     if r.get("route"):
         r["stored"] = stored(r["route"], q)
@@ -514,7 +672,7 @@ def separate_all(proc, P, split, jobs, workers=None):
         if f.exists():
             fams.update({x["id"]: x for x in json.loads(f.read_text())})
     hook = load_hook(proc)
-    _CTX.update(P=P, hook=hook, lib=Library(P, bank, hook), split=split, aof=construct.atom_of(split),
+    _CTX.update(P=P, hook=hook, lib=Library(P, bank, hook), split=split, aof=construct.atom_of(split), inst=instances(bank),
                 problems={q["id"]: q for q in bank}, families=fams)
     n = workers or min(len(jobs), os.cpu_count() or 1) or 1
     if n <= 1 or "fork" not in mp.get_all_start_methods():

@@ -154,6 +154,8 @@ Problem-side rows (4–7, 9) exclude, for each subject:
 `content/<subject>/DOMAIN.md`, `content/<subject>/LOG.md`, and in
 `content/<subject>/procedure/`: `domain/`, `bank/`, `extend.json`,
 `split.json`, `anchors.json`, `anchor_families.json`, `defined_by.json`,
+`routes.json` (the route search's record, which holds the anchors' routes
+with their values), `families.md` (the traced families, by sampled item id),
 and the skill side's tools (`tools/build.py`, `tools/split_anchor.py`,
 Book I's `tools/definitions_hook.py` and `tools/test_menus.py`, which
 replays the bank). What they read from the skill side is

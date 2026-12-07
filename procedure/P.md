@@ -1438,7 +1438,15 @@ rules that close them:
     is every valid derivation (no scope the search does not open, no step
     the step builder completes, no production whose results it cannot
     list); a node is certified when all its gate items are. A shortcut
-    found is reported in the subject's `procedure/routes.json`.
+    is a derivation, a way to pass without the unit: its answer is
+    computed, not picked out of what the page shows (a move, an act whose
+    result is one of its inputs, computes nothing), it passes on every
+    stored instance of a step posed alone, not only on the anchor's
+    numbers, and it is not the one value every instance has; a
+    where-step's gate is its operation done on a choice, which no route
+    without the operation reaches. How often a guess passes is G14's
+    (note 158 §3). A shortcut found is reported in the subject's
+    `procedure/routes.json`.
 14. **A statement is one production per separable case** (2026-12-07,
     from the locked "a skill is anything a learner can get wrong on its
     own"). A statement whose cases differ in their hypotheses (two triangles

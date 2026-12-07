@@ -3194,7 +3194,13 @@
      "key": "factor_pairs:K,n",
      "op": "div.fact"
     },
-    "rule": "pv.compose"
+    "feature": "the number of these units is less than the divisor",
+    "kind": "decision",
+    "options": [
+     "divide",
+     "zero in this place"
+    ],
+    "rule": "div.decide_divide"
    }
   },
   "aux:frac.cmp_like": {

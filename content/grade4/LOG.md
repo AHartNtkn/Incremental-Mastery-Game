@@ -1512,3 +1512,22 @@ failed the translation on one high finding and three medium ones.
     against 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is
     named generally, "multiply", from `names.json` `ops`).
+
+93. **The route search on the bag** (2026-12-07; note 158, P §7.15 item 12).
+    Its first run certified 127 of 223 nodes and reported 66 shortcuts and
+    12 unsearched gates. Most of the 66 were the search's own misreadings,
+    fixed in `procedure/routes.py` (note 158 §1): an answer copied off the
+    page is a guess, not a derivation; a where-step's gate is its operation
+    done on a choice; a route must pass on every stored instance of a step
+    posed alone, not only on the anchor's numbers; one value every instance
+    has is a guess of it; an act is typed as `canonical` types it. Two were
+    records: `teacher.partner` recorded a choice of operands where it read
+    a quotient already found (it divides nothing there), and a division
+    done by moving digits was not counted as a form of the division the
+    choice was for. The 12 recognitions now list their results
+    (`options`), and a yes or no no longer passes as the number 1
+    (`productions.same`). The anchor chooser (`tools/split_anchor.py`)
+    takes, for a step posed alone, the first stored application the search
+    finds no shortcut for; on this bag that is the one it took before.
+    Now 212 nodes are certified, 10 searches stop at the limit and none
+    finds a shortcut. The bag is unchanged: 223 skills, 238 edges.

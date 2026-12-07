@@ -867,17 +867,26 @@ def divides(t, n, k, what="the number"):
 
 
 # ------------------------------------------------------------------ factors
-@helper("div.fact")
 def partner(t, n, K):
-    """The other factor of a pair, once K is known to divide n: a fact, or the quotient already found."""
+    """The other factor of a pair, once K is known to divide n: a fact, or the quotient already found. Reading
+    the quotient the test found divides nothing, so it chooses no operands to divide (no where-step)."""
+    q = getattr(t, "last_quotient", None)
+    if (q is None or P.PRODUCTIONS["div.fact"]["in_bounds"]([n.value, K.value])
+            or P.PRODUCTIONS["pv.place_ratio"]["in_bounds"]([n.value, K.value])):
+        return _partner(t, n, K)
+    if isinstance(q, list):
+        return compose(t, q, "the quotient: the partner")
+    return q
+
+
+@helper("div.fact")
+def _partner(t, n, K):
+    """The other factor by dividing n by K: a fact, or the digits moved, or the quotient."""
     if P.PRODUCTIONS["div.fact"]["in_bounds"]([n.value, K.value]):
         return t.step("div.fact", [n, K], f"{K.value} × what is {n.value}? {n.value // K.value}")
     if P.PRODUCTIONS["pv.place_ratio"]["in_bounds"]([n.value, K.value]):
         return t.step("pv.place_ratio", [n, K], f"{n.value:,} is {K.value:,} with its digits moved left: {K.value:,} × {n.value // K.value:,} = {n.value:,}")
-    q = getattr(t, "last_quotient", None)
-    if isinstance(q, list):
-        return compose(t, q, "the quotient: the partner")
-    return q if q is not None else quotient(t, n, K)
+    return quotient(t, n, K)
 
 
 def pair_decision(t, d, K):

@@ -255,6 +255,9 @@ def _numerators_apply(an, ad, cn, cd):
         return PRODUCTIONS["div.fact"]["in_bounds"]([hi, lo]) or lo == 10
     return True
 
+# the sides fac.pick_side tries: any whole number from 2 to 9
+_SIDE = (2, 9)
+
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
@@ -313,7 +316,14 @@ def _relation(sit):
     clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
     def check(v, r):
         return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r[1:] or x == r[1:] for x in v[1:])
-    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=check)
+
+    def options(v):
+        # every result the check accepts: the operation, then the clause's known quantities in each order it takes
+        pat = PATTERN[sit]
+        out = [[INVERSE[pat], *o] for a in v[0]["asks"] if a["situation"] == sit
+               for o in (itertools.permutations(a["q"]) if pat in ("product", "sum") else [a["q"]])]
+        return [r for r in out if check(v, r)]
+    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=check, options=options)
 
 # A relation read from quantities already found, not from a clause (a part of a full turn, a tick's worth,
 # units converted; review 13 S-2). Its premises are two numbers and what they count, not a clause, so it is
@@ -710,10 +720,12 @@ PRODUCTIONS = {
     # and the number where it has no other (theory/128 §4)
     "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
                             pick=lambda v: next(([a, v[0] // a] for a in [*range(2, 11), 1] if v[0] % a == 0 and a <= v[0] // a <= 10), None),
-                            check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
+                            check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0],
+                            options=lambda v: [[a, v[0] // a] for a in range(1, 11) if v[0] % a == 0 and a <= v[0] // a <= 10]),
     # a side chosen to try (input: the area): any whole number from 2 to 9
     "fac.pick_side": dict(role="recognize", arity=1, in_bounds=lambda v: _int(*v),
-                          check=lambda v, r: _int(r) and 2 <= r <= 9, accepted_runs=lambda v: [[2, 9]]),
+                          check=lambda v, r: _int(r) and _SIDE[0] <= r <= _SIDE[1], accepted_runs=lambda v: [list(_SIDE)],
+                          options=lambda v: list(range(_SIDE[0], _SIDE[1] + 1))),
     "fac.decide_pair": _decision(lambda v: "write the pair" if v[0] else "go on", "write the pair", 1, lambda v: isinstance(v[0], bool)),
     "fac.decide_go_on": _decision(lambda v: "write the pair" if v[0] else "go on", "go on", 1, lambda v: isinstance(v[0], bool)),
     # inputs: the number to try next and the partner of the last pair found; stop when it reaches that
@@ -728,9 +740,9 @@ PRODUCTIONS = {
     # factor or part, the letter). Any correct form is the step: `total ÷ k = x` and `k × x = total` take the
     # same inputs to an equation of the same relation, so they are one schema (P §7.3 "Ingredients"; LOG item 89)
     "eq.write_quotient": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                              check=lambda v, r: r in prod_forms(v[0], v[1], v[2])),
+                              check=lambda v, r: r in prod_forms(v[0], v[1], v[2]), options=lambda v: prod_forms(v[0], v[1], v[2])),
     "eq.write_difference": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                                check=lambda v, r: r in sum_forms(v[0], v[1], v[2])),
+                                check=lambda v, r: r in sum_forms(v[0], v[1], v[2]), options=lambda v: sum_forms(v[0], v[1], v[2])),
     # … or a product with its value found: `a × b = p`
     # … or a product with a letter for its value: `a × b = n` (inputs: a, b, the letter)
     "eq.write_total": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
@@ -799,7 +811,8 @@ PRODUCTIONS["meth.each_then_add"] = dict(role="choose", arity=3, picks="multiply
 PRODUCTIONS["meth.combine_first"] = dict(role="choose", arity=3, picks="add the prices, then multiply once", in_bounds=_TWO,
                                          check=lambda v, r: r == "add the prices, then multiply once" and _same_count(v))
 PRODUCTIONS["rel.same_count"] = dict(role="recognize", arity=3, in_bounds=_TWO,
-                                     check=lambda v, r: _same_count(v) and r == [v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]])
+                                     check=lambda v, r: _same_count(v) and r == [v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]],
+                                     options=lambda v: [[v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]]] if _same_count(v) else [])
 # the same number of times several amounts (inputs: the count and the amounts): add the amounts and
 # multiply once, or multiply each and add (the distributive property; LOG item 54)
 PRODUCTIONS["meth.sum_first"] = dict(role="choose", arity=None, picks="add them, then multiply", in_bounds=lambda v: len(v) >= 3 and _part(v[0]) and _int(*v[1:]),
@@ -811,17 +824,21 @@ PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line th
                                        check=lambda v, r: r == "line them up")
 PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert them one by one", in_bounds=lambda v: len(v) >= 2 and _int(*v),
                                       check=lambda v, r: r == "insert them one by one")
-PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
+PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides,
+                                     options=lambda v: [list(o) for a in v[0]["asks"] for o in itertools.permutations(a["q"])
+                                                        if _rect_sides(v, list(o))])
 # a rectangle's four sides from a length and a width already found (review 12 M-3): two of each
 PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
                                           run=lambda v: [v[0], v[1], v[0], v[1]])
 for _q in PATTERN_OF_QTY:
     PRODUCTIONS[_q] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
-                           check=lambda v, r, _q=_q: r == [INVERSE[PATTERN_OF_QTY[_q]], *v])
+                           check=lambda v, r, _q=_q: r == [INVERSE[PATTERN_OF_QTY[_q]], *v],
+                           options=lambda v, _q=_q: [[INVERSE[PATTERN_OF_QTY[_q]], *v]])
 # equal rows of a number with none left over (input: the clause): the number of rows and the number in each
 # row are a factor pair of it, so the row sizes are its factors (review 12 M-2)
 PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
                                  check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]),
+                                 options=lambda v: [a["q"][0] for a in v[0]["asks"] if a["situation"] == "arrays"],
                                  accepted_runs=lambda v: [[a["q"][0], a["q"][0]] for a in v[0]["asks"] if a["situation"] == "arrays" and _int(a["q"][0])])
 # accepted_runs: a check type with whole-number responses states the whole numbers its check accepts, as runs
 # [lo, hi] (hi None: no end), so a field's accepted count over its whole language is exact (note 15 §7.18 rule 8;
@@ -847,7 +864,16 @@ def gives(prod, vals, r):
     either order, thirteenth review), else its run's result, else its check."""
     if "accepts" in prod:
         return bool(prod["accepts"](vals, r))
-    return prod["run"](vals) == r if "run" in prod else bool(prod["check"](vals, r))
+    return same(prod["run"](vals), r) if "run" in prod else bool(prod["check"](vals, r))
+
+
+def same(a, b):
+    """Equal as responses: a yes or no is not a number (Python's True == 1 is not the learner's), at any depth."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    return a == b
 
 
 def _one_step(prod):
@@ -921,7 +947,7 @@ def where_ok(rule, vals, r):
     a formula would return on them (eleventh review)."""
     if rule in OPERATIONS:          # an operation in whatever form the values give it
         applies, result = OPERATIONS[rule]
-        return len(vals) == 2 and applies(vals) and result(vals) == r
+        return len(vals) == 2 and applies(vals) and same(result(vals), r)
     try:
         rule = canonical(rule, vals)
         prod = PRODUCTIONS.get(rule)

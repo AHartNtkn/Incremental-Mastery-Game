@@ -32,6 +32,7 @@ import teacher
 from single_step import single_step  # noqa: E402
 sys.path.insert(0, str(PROC.parents[2] / "procedure"))
 import construct  # noqa: E402
+import routes  # noqa: E402
 
 P = teacher.P
 
@@ -47,6 +48,45 @@ def main():
     bank = [json.loads(f.read_text()) for f in sorted(bdir.glob("*.json"))]
     R = construct.rows(bank, P)
     spl = construct.split(R, P)
+    lib = routes.Library(P, bank, routes.load_hook(PROC))
+    inst = routes.instances(bank)
+    order = {"separated": 0, "stopped": 1, "unsearched": 1, "shortcut": 2}
+
+    aof = construct.atom_of(spl)
+    # the units on every worked solution a unit is used on: what a player who meets the unit holds is among
+    # them (the DAG's edges are read off the same uses, note 156: a unit's predecessors are on all of them)
+    holds = {}
+    for b in bank:
+        for t in b.get("traces") or []:
+            us = {aof.get(x) for s in t["steps"] for x in construct.step_types([s], P)} - {None}
+            for u in us:
+                holds[u] = holds[u] & (us - {u}) if u in holds else us - {u}
+
+    def search(a, unit):
+        """How the route search judges the anchor a for unit (P §7.15 items 10, 12; note 158): 0 separated, 1 not
+        settled, 2 a shortcut. The mask is the base and the units on every worked solution the unit is used on
+        but its own (`holds`). The gate's own mask (dag.py M(v)) is searched again by the dag stage, which
+        reports what is left (routes.json)."""
+        made = routes.unit_steps(unit, spl, a["traces"][0]["steps"], lib.forms)
+        if not made:
+            return 1
+        allowed = {r for r in P.PRODUCTIONS if r in P.BASE or aof.get(r) in holds.get(unit, set())}
+        others = [g for g in inst.get(a["family"][5:], []) if len(g) == len(a["givens"])]
+        r = routes.separation(lib, P, lib.hook, a, {"id": a["family"], "checker": a["family"]}, allowed, made,
+                              others=others)
+        return order[r["status"]]
+
+    def first_separated(cands, make, unit):
+        """The first candidate, in the order given, whose anchor the search finds no shortcut for (§7.16 rule 11:
+        a shortcut is fixed by choosing the problem; a search that stops finds nothing wrong, P §7.15 item
+        12); where every one has a shortcut, the first."""
+        first = None
+        for c in cands:
+            a = make(c)
+            if search(a, unit) < 2:
+                return a
+            first = first or a
+        return first
 
     def write(atom, row, rule):
         qid, method = row.split("/", 1)
@@ -78,12 +118,19 @@ def main():
                 steps = next(t for t in b["traces"] if t["method"] == m)["steps"]
                 again = any(rule in construct.aux_keys(x) for x in steps[:k])
                 return (passing(b, steps, k, s), -uses[op], s["rule"] != op, not again)
+            # (its gate is passed only by doing the operation on a choice, so no route without the operation
+            # passes it and the route search has nothing to choose between: routes.py `_job`)
             q_, m_, st, _ = min(occ, key=score)
             a = where_step(q_, m_, st, rule)
         else:
             st = next((s for s in steps if s["rule"] == rule), None)
             assert st, (atom, row, rule, [s["rule"] for s in steps])
-            a = single_step((qid, method), st, bank)
+            # the step where the row's problem makes it first, then every other stored application of it in the
+            # bank's order, each posed alone with its own inputs
+            occ = [((qid, method), st)] + [((b["id"], t["method"]), x) for b in bank if not b.get("written_anchor")
+                                           for t in b.get("traces") or [] for x in t["steps"]
+                                           if x["rule"] == rule and x is not st]
+            a = first_separated(occ, lambda o: single_step(o[0], o[1], bank), atom)
         a["written_anchor"] = atom
         return a
 

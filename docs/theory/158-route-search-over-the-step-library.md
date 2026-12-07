@@ -70,7 +70,9 @@ and the closure it finished is every valid derivation under the mask. It is not,
 - the step builder completes a step beyond its inputs (`extras`: Book I supplies a triangle's vertices and
   the points a parallel is written with, and runs each production under the figure's readings) and the
   subject's hook gives no `apply` that does the same;
-- a production in the mask checks a result it does not compute and declares no results (§1 item 2).
+- a production in the mask checks a result it does not compute and declares no results (§1 item 2). Grade 4's
+  recognitions declare theirs (`options`: a clause's relation in each order its check accepts, a rectangle's
+  sides, an equation's forms); its `cnt.choose` accepts any whole number from 1 and cannot list them.
 - a production in the mask is one the subject's hook names as giving only some of its results: `FREE`, a
   step that takes a place from a continuum (Book I's point taken anywhere, and constructions whose place the
   method chooses), and `CHOICES`, a choice its `apply` gives nothing for.
@@ -83,20 +85,53 @@ LIMIT is 20,000 moves (a move is a production on a tuple of carriers its ports t
 recorded under Q-ROUTES ("Bounded search, default 20,000 states"), not a derived number; a state of the
 closure is reached by a move, so moves are what the limit counts.
 
-The search is over derivations. A guess that writes a right answer without a step is not a route, and how
-often one passes is gate G14's (P §7.18 rule 9), on the problem side.
+The search is over derivations, and a derivation is a way to pass without the unit, not a lucky reading of
+one problem. Four things are therefore not shortcuts; each was counted as one by the first search of grade 4,
+and none can be fixed by choosing the problem.
+
+1. **A move computes nothing.** An act whose result is one of its inputs, or its inputs written out in order
+   (grade 4's `copy` and `ans.state`; a digit brought down past a 0), hands on a value already there, and
+   which value it hands on is a choice: grade 4's `copy` declares it ("which value and where are separate
+   steps"). So a route derives its answer only when the answer is the result of an act that is not a move,
+   or a move of such a result, or (an answer of several parts) the parts written together with at least one
+   of them derived. An answer picked out of what the page shows (a given, a part of a value, a part of a
+   step's result) is a guess among them. So is a result a step chooses: where a production accepts several
+   results on the same inputs (a number to try) and not all of them pass, the one written is chosen. How often
+   a guess passes is gate G14's (P §7.18 rule 9). (52 of the first search's 66: `× 1` passing by copying the
+   number, a where-step passing by copying the value it chooses.)
+2. **A where-step's gate is its operation done on a choice of inputs**, the choice judged by what the
+   operation gives on it (note 151 §5). A route that never does the operation makes no choice and does not
+   reach that end state, whatever value it ends on, so a where-step's gate is separated by what it is; how
+   often a wrong choice passes is its anchor's `passing` and G14's.
+3. **A route must pass on every instance of the skill.** A step posed alone (a family `step:<production>`)
+   has other instances: the production's other stored applications. A route that passes the anchor is
+   replayed, its steps on the same places, on each of them; one that fails anywhere is a coincidence of the
+   anchor's numbers (3 + 4 as double 3 plus 1), not a way to pass without the unit. Where the answer the
+   route ends on is right on every instance (the skill's answer is one value: 0 ÷ n is 0), making that value
+   is no more than writing it, a guess of it.
+4. **An act is typed as the subject types it** (P §7.9 rule 3, grade 4's `canonical`): a "largest that fits"
+   whose share fits exactly is the division fact, so it is not in the closure when the fact is the unit.
+
+**Choosing the problem.** The anchor chooser (grade 4's `tools/split_anchor.py`) takes, among the stored
+applications of a step in its existing order, the first whose anchor the search finds no shortcut for, under
+the units on every worked solution the step is used on (a superset of what the gate's mask holds, since the
+DAG's edges are read off the same uses, note 156); the dag stage then searches every gate under its own mask
+and reports what is left.
 
 ## 4. What it found (2026-12-07)
 
-Grade 4, 222 searched gate items (one node's gate is generated): 127 separated, 66 shortcuts, 17 stopped,
-12 unsearched (a `rel.*` or `geo.rect_sides` recognition in the mask checks results it does not compute).
-So 127 of 223 nodes are certified. Of the shortcuts, 52 use base steps only: the answer is already on the
-page or is the givens rearranged (a written anchor whose result equals an input, `mul.one`, `pv.bring_down`;
-a where-step's anchor whose earlier work shows the value it asks for), and 12 compute it with a step the
-player holds (`card.decide_fits_low` answers `card.decide_fits_high`'s anchor). Two where-steps' anchors are
-shortcuts by their own stored step: the step's rule is not a form of the operation its `aux` names. Each is
-fixed by choosing the problem (§7.16 rule 11) or the record, on the skill side; they are listed in
-`content/grade4/procedure/routes.json`.
+Grade 4, 222 searched gate items (one node's gate is generated). The first search: 127 separated, 66
+shortcuts, 17 stopped, 12 unsearched. Of the shortcuts, 52 by its own count were answers read off the page
+(§3 item 1); the rest were where-steps judged by their value alone (item 2), coincidences of one problem's
+numbers (item 3), and two records. The records: a where-step on division whose step was the division in its
+"digits moved" form, which the search did not count as a form of the operation (a call the operation makes in
+one step on the operands it chose is now a form of it), and a factor's partner read off a quotient already
+found, which divides nothing and so chooses nothing (grade 4's `teacher.partner` no longer records a choice
+there). The 12 unsearched were recognitions that listed no results; they now declare them (§3).
+Now: 212 separated, 10 stopped (provisional, not failures: `add.decide_carry`, `card.put`, `div.zero`,
+`eq.write_product`, `fac.decide_stop`, `fac.is_prime`, `pv.div10`, `pv.ones`, `rem.decide_drop`,
+`test.zero`), no shortcut. So 212 of 223 nodes are certified. No anchor changed for the search: the chooser
+keeps the first stored application, which separates wherever the gate's own search finishes.
 
 Book I, 275 gate items: 270 stopped, 5 finished but unsearched (Book I's traces open suppositions), no
 shortcut within the limit. No Book I node is certified, and none can be until its hook gives `apply` and the
