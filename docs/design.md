@@ -183,72 +183,14 @@ tied to learning that way" (11-26 19:47). Learning still dominates:
 "actually learning material and reviewing material, when those options are
 available, they should dominate the other options" (11-26 18:58).
 
-### A3. Inspiration: built up and harvested
+### A3. Where inspiration comes from
 
-- **It grows over time and is harvested.** "The way that reviews work, the
-  way that we agreed they worked, is that you would have a grow and harvest
-  mechanism. If you skipped reviews, the only thing that would lead to is
-  something being harvestable for a long period of time. You wouldn't get
-  anything from that. In fact, you would be losing in opportunity cost if
-  you delayed reviews" (11-26 19:41). Reviews work as a capped grow-and-harvest, sized by the time until
-  the next review.
-- **Study sets how long the town works; knowledge sets how fast; the
-  player returns to harvest it.** The project lead accepted (11-24 17:35) the
-  proposal "Study sets how long the town works, and what you know sets how
-  fast it earns. That work is then paid out over the next day": "A capped
-  harvest is a very good compromise. It prevents runaway from just waiting.
-  ... Having a cap so that the player has to return to harvest negates
-  that. ... the maximum size of the harvest and the rate at which money
-  accumulates can still be visible during gameplay." What bounds it is that
-  study funds it: waiting longer never grows it. This is his answer to the
-  15-minute and hour-a-day question (11-24 16:51): paid by study time, the
-  gap per skill falls from 6–8× (calendar time) to about 1.2–1.5×. It is
-  built up and harvested, not a payment for finishing a lesson ("inspiration
-  currency doesn't come from lessons either. It's built up and harvested",
-  12-01 20:24).
-- **No storage cap: exponential prices do that job.** "why would there be a
-  cap? The student has to play the game to do the harvest, so they will see
-  the available lessons. The exponential curve should be what discourages
-  idle behavior; if they idled long enough to harvest enough to pay for all
-  available lessons, the price on all the other lessons would jump after
-  the first purchase so they are no longer all affordable. ... idling
-  without buying anything costs a LOT in terms of opportunity cost" (12-01
-  20:47).
-- **Its size is tied to each building's time until its next review.** "I
-  think the amount you get per harvest should be explicitly tied to the
-  amount of time until the next review. So that the longer the time, the
-  more you harvest. I think that that link is really necessary for the
-  system to be coherent as a whole" (11-24 17:39). The rate is
-  **g(I) = log(1 + I)**, I the time until the skill's next review in days
-  (the project lead's pick on a decision card, 11-24 18:37).
-- **Reviews are its upgrades.** "reviews should be treated as kind of
-  upgrades that increase the rate at which you gain things from a harvest.
-  Failed reviews could actually do the opposite ... they shorten the time
-  until the next review, obviously, but they might also decrease the amount
-  you get per harvest" (11-24 17:39). So performing well raises income and
-  performing badly lowers it, honestly in both directions: "you can set it
-  in such a way that a fast player does actually have 3 times the rate as
-  the slow player" (11-24 16:47). The three times was an illustration:
-  "We want a multiplier, but the size of that multiplier needs to come
-  from outside constraints" (12-07 00:06).
-- **Daily play time is not a quantity to design around.** "I have no clue
-  how you would relate a play time in minutes to the metrics that actually
-  matter, here. I'm starting to think asking about daily play time in the
-  first place was a mistake since it's impossible to even know how much a
-  player can accomplish in that time" (12-02 00:56).
-- **It ripens on a timer over about a day.** The project lead accepted one town-wide ripening
-  window of about a day (11-24 17:39, "I'll accept your recommendation").
-  Each award comes in over the window from the moment it is earned, on its
-  own timer: "Ripening is based on a timer, not based on when visits
-  happen. There's no guarantee harvests will be synced" (12-07 03:00).
+**Where inspiration comes from.** Every skill you've learned is a building. Each time you pass its lesson or review it, the game schedules the next review, and until then the building slowly fills with inspiration for you to collect. The better you did, the later the next review and the more the building makes. When the review comes due, the building stops filling until you do the review, so putting it off gains nothing. Failing a review brings the next one sooner, so the building makes less. The exact amount for a given wait is worked out from the economy's rules, not picked by hand.
+
 - **A building stops being worth wringing.** "as you get more and more
   boosts ... the research bar fills up slower and slower. And so
   intrinsically, you have to move on to new things in order to get more
   number" (11-23 20:48).
-- **Failed lessons earn nothing.** "whether failed lessons earn harvest
-  credit ... intuitively, I would expect them not to" (11-24 19:24); "We can
-  accept that as a design decision" (19:40). A building whose first lesson
-  has not passed is not built, so it grows nothing.
 
 ### A4. Buying skills: buildings and lessons
 
