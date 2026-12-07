@@ -148,7 +148,7 @@ any other.
 trace has: aux:I.14, I.19, I.20, I.24, I.25, I.32.cor1, I.37, I.39, I.41,
 c.I22, c.I42 and c.I45. The one part whose bound held aux:I.7 is sketched,
 and there I.7 is a final step, so I.7 is no key. The bound now clears all
-but 199 in-D parts: the 67 of C9, and 132 whose bound holds aux:I.21 or
+but 198 in-D parts: the 67 of C9, and 131 whose bound holds aux:I.21 or
 aux:I.35, both unfound, or one of the readings rec.between, rec.inside and
 rec.ray, which `tools/purposes.py` counts as choosing steps though no trace
 has them as one. On a first read of those parts I.21 concludes inside a
