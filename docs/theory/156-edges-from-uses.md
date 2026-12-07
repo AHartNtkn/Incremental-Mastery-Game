@@ -38,11 +38,72 @@ reading of the text's dataflow would make it exact by construction.
 (b) **Every other unit** (one-step skills, choices keyed by their operation). Its inputs can be any
 value of their sort that some problem of D states or computes, so for most B some use reads only
 givens and Inv is empty: E holds no edge into B beyond, for a choice, the operation it is made on.
-This is what the graph keeps now. Whether D contains such a use for every B is not shown: a skill
-whose inputs only ever arise inside one method (a column sum to carry from) may have none.
+This is what the graph keeps now. On grade 4, D contains no such use for most choices and for about
+half the other one-step skills (§4).
 
 ## 3. Open
 
 Is there a use of each one-step skill in D whose inputs are all stated (so no edge enters it), and if
 not, how is Inv computed from the methods' text instead of the bank? The answer decides whether
-one-step skills like the carry decision come after the operation that produces their input.
+one-step skills like the carry decision come after the operation that produces their input. Grade 4's
+first part is answered by §4; the second part, and what E should be when the answer is no, stay open.
+
+## 4. Grade 4: every admitted item screened (2026-12-07)
+
+**The screen is the whole support, not a sample.** Grade 4's D is the in-scope rows of its item table
+(`content/grade4/procedure/domain/README.md`, "Scope"), and every in-scope item part is a sampled
+problem in `domain/statements.json` with a stored, step-checked worked solution in `bank/`. So note 134
+C1's demand (every admitted item screened) is met at the grain of the full trace, beyond C3's sketch,
+and the uses the bank holds of a skill are all its uses in D's support: U_n(B) = Use(B), and the bank
+intersection of §1 is E itself for grade 4 as its D is declared, not a superset of it. The one
+exception is where a release did not show an item's numbers and they were written from its
+description: a number can change only which branch of a taught method runs, never where a branch's
+inputs come from, so a use on givens alone stays one whatever the numbers, and each "every use involves"
+below is taken over all problems, which can only make it smaller.
+
+`content/grade4/procedure/domain/screen.py` computes Inv as `procedure/dag.py` does (the units of the
+steps whose products a use reads, back to the givens, and for a choice the step it is made on), over
+the methods dag.py keeps, leaving out written anchors and the problems written to extend the bank. Its
+`--choices` rows, for the 22 choice steps that in-scope problems use:
+
+| unit | choice | uses | problems | families | uses on givens only | every use involves |
+|---|---|---|---|---|---|---|
+| add.decide_carry | yes | 109 | 50 | 23 | 0 | add.fact, pv.split |
+| ang.decide_inner | yes | 11 | 11 | 1 | 11 (angle_measure) | nothing |
+| card.decide_binds | yes | 16 | 4 | 1 | 0 | cmp.digits, pv.split |
+| card.decide_fits_high | yes | 10 | 4 | 1 | 0 | card.decide_fits_low, cmp.digits, cnt.prev, pv.combine, pv.half_unit, pv.split |
+| card.decide_fits_low | yes | 13 | 4 | 1 | 0 | cmp.digits, pv.split |
+| cmp.decide_keep | yes | 9 | 4 | 2 | 0 | cmp.digits, pv.add_ten, pv.split, sub.fact |
+| cmp.decide_more_places | yes | 93 | 55 | 21 | 0 | cmp.digits, pv.count_places, pv.split |
+| cmp.decide_next_place | yes | 119 | 52 | 20 | 0 | cmp.decide_more_places, cmp.digits, pv.count_places, pv.split |
+| dist.decide_from_candidate | yes | 13 | 4 | 2 | 0 | cmp.decide_more_places, cmp.decide_next_place, cmp.digits, pv.count_places, pv.split |
+| div.decide_divide | yes | 125 | 40 | 16 | 0 | pv.split |
+| fac.decide_go_on | yes | 42 | 8 | 3 | 0 | cnt.next, fac.decide_stop, fac.one |
+| fac.decide_stop | yes | 49 | 8 | 3 | 0 | cnt.next, fac.one |
+| frac.decide_same | yes | 114 | 102 | 33 | 57 (equiv_test, frac_add_equation, frac_add_like, frac_compare_half, frac_compare_test, frac_from_whole, frac_from_whole_story, frac_sum_test, mixed_add, mixed_add_story, mixed_add_sub, mixed_missing, mixed_missing_eq, mixed_sub, mixed_sum_test, order_fractions, sum_times, th_expr, th_missing, whole_times_missing) | nothing |
+| frac.decide_scale_first | yes | 26 | 26 | 9 | 0 | frac.decide_same |
+| ins.decide_here | yes | 39 | 8 | 5 | 0 | nothing |
+| mix.decide_keep | yes | 17 | 17 | 11 | 1 (to_mixed) | nothing |
+| mix.decide_wholes_differ | yes | 2 | 1 | 1 | 0 | cmp.digits |
+| pv.decide_no_term | yes | 52 | 8 | 2 | 0 | pv.split |
+| rem.decide_drop | yes | 8 | 8 | 5 | 0 | mul.fact, pv.split, rel.how_many_groups |
+| rnd.decide_down | yes | 15 | 13 | 3 | 0 | pv.split |
+| sub.decide_lend_here | yes | 76 | 39 | 15 | 0 | pv.split, sub.decide_no_regroup |
+| sub.decide_no_regroup | yes | 198 | 68 | 28 | 0 | pv.split |
+
+**Answer per choice step.** Three choices have uses that read only givens, so no edge enters them
+from D: `ang.decide_inner`, `frac.decide_same` and `mix.decide_keep`. `ins.decide_here` has no use on
+givens alone, but its uses share no unit (it is made on comparisons of fractions, of numbers and of
+units), so it has no edge from D either. Every other choice always comes after the units in its last
+column, in every in-scope problem: the carry decision after the fact that makes the column sum (and the
+digit reading under it), the regroup and divide decisions after the digit reading, and so on.
+
+Several of these rest on few problems (the card choices on one family, `mix.decide_wholes_differ` on one
+problem), but over D as declared that is what "always" is: no in-scope problem is unscreened. Whether D
+also holds problems that pose a skill on inputs no in-scope item states is §2 (b)'s premise, and the
+screen does not decide it. `card.decide_places_free` has no in-scope use; it occurs only in a problem written to
+extend the bank.
+
+**The other one-step skills.** Of the 96 one-step skills that are not choices or method choices, 49
+have a use on givens alone and 47 do not (`screen.py` without `--choices` lists each). No witness is
+left to trace: every in-scope problem is already traced.

@@ -76,3 +76,17 @@ items); only the facts used are recorded here.
       differ is their comparison (2018-14: a place-by-place comparison
       step was refused in LOG items 51 and 77); a term asked for its
       definition is the family whose items use the term (2023-36).
+
+## Note 156's screen (2026-12-07)
+
+`screen.py` reads every in-scope problem's kept worked solution and, for each unit, intersects what
+its uses read back to the givens (note 156 §4). Transcribed numbers (item 4) can change which branch
+of a method runs, so it also intersects over the items whose release shows their numbers and prints
+every unit whose answer grows when the transcribed ones are left out. For the choice steps, three
+grow (`cmp.decide_keep`, `dist.decide_from_candidate`, `rem.decide_drop`); none changes whether a
+choice has a use on givens alone, and the answer recorded in note 156 is the one over all problems,
+the smaller. Of the givens-only witnesses, `mix.decide_keep`'s one problem and 2 of
+`ang.decide_inner`'s 11 show their numbers in the release; the rest read the givens at the same step
+whatever the numbers. The screen takes each item's givens as `mapping.py` records them and does
+not re-read the releases: an item whose statement supplies a result its family's method computes
+would be a use this screen misses, and would show up only as a mapping error.
