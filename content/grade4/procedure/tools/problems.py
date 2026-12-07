@@ -61,6 +61,17 @@ SRC = PROC / "problems"
 # the skill side's handoff (procedure/definitions.py): the families, each step posed alone, the sampled digests
 DEFS = json.loads((PROC.parent / "skills.json").read_text())
 OUT = PROC / "solved"
+# the player-facing words for each step type (../names.json, chosen inputs written by hand): one step posed
+# alone states its goal in them, since a posing of one step has no family whose statement could say it
+NAMES = json.loads((PROC.parent / "names.json").read_text())
+
+
+def goal_of(rule):
+    """The prompt of one step posed alone: its type's name as a sentence."""
+    w = NAMES["types"].get(rule)
+    if not w:
+        raise SystemExit(f"names.json has no words for {rule}: write its name there")
+    return w[0].upper() + w[1:] + "."
 POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
                               (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
 
@@ -325,7 +336,8 @@ def build(nid, nodes, base, sampled):
                 if a is not None and passes(a):
                     raise Refused(f"the wrong method '{w['name']}' passes it (answer {a!r})")
             seen.add(k)
-            seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", ""), **({"needs": needs} if needs else {})})
+            seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", ""),
+                          **({"posed": {"requested": goal_of(node["newUnit"])}} if step else {}), **({"needs": needs} if needs else {})})
         except Refused as e:
             refused.append(f"problem {i} {json.dumps(p.get('inputs', p.get('givens')), ensure_ascii=False)}: {e}")
     # the worked example (seed 1) is the problem that shows the most of the skill: the most of its units and
