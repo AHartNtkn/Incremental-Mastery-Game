@@ -88,11 +88,6 @@ done.
 2. **Buying a skill starts its lesson. Practice retries pose a new
    problem. Practice has a "See the example" button. A lesson's harvest
    funds the next skill (option B)** (A4, A5, A7, Part R "Skill prices").
-4. **Book I gets its own town.** The demo can finish before Book I does, and Book I
-    gets its own town, building and upgrade art once its content is
-    finished, never grade 4's (A11, 12-03 00:54). A missing Book I skill is
-    not acceptable; questions should outnumber skills about tenfold (A11,
-    12-02 17:04).
 5. **Coin walls are unreasonable waits, not hard walls.** "We're not
     looking for a hard wall. We're looking for an unreasonable wall ... the
     fact that they do have to wait for an extreme amount of time is the

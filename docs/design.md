@@ -211,46 +211,9 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Content is data.** The skill graph, the town's layout and the art for every building and upgrade are stored as data, separate from the game's code, with each building and each upgrade in its own files. The game reads them when it loads. So a subject can grow without changing the code, and a saved town holds only the player's progress.
 
-### A11. Saves and scope
+### A11. The demo and the release
 
-- **No backwards compatibility** for mechanic changes; content growth keeps
-  progress because the design is data-driven (11-26 19:19, 19:20).
-- **First prototype:** 4th-grade math with a dev fast-forward, playtested
-  by the project lead, to validate the outer loop; then a subject he doesn't know
-  (Euclid Book I) to test real learning (11-24 19:55, 20:38). "the grade 4
-  DAG only exists for demo purposes. That's the demo DAG. There isn't
-  another demo DAG. And the dev version is supposed to be integrated with
-  the grade 4 skills" (12-01 18:08).
-- **The grade 4 demo's scope is the part already built.** Asked "Should
-  the grade 4 demo cover all of grade 4 math?", he chose "Keep the current
-  part" (12-02 16:58), and added: "The grade 4 choice comes from me
-  feeling its adequate in size. If this was intended for real release, I
-  would have picked the other option." A release would cover all of
-  grade 4.
-- **Euclid Book I is for release, with every skill.** The project lead, 12-02
-  17:04 UTC: "The euclid stuff does actually need to be ready for
-  release. If there are skills missing that shouldn't be, that's not
-  acceptable. I also don't understand why the number of exam questions
-  matters. There should be like an order of magnitude more questions than
-  there are skills." So Book I's skill set is complete only by note 134's
-  criterion (every admitted item screened, or the vocabulary covered),
-  and its problem sets are sized by the skills, not by how many exam
-  questions were found.
-- **The subjects test the workflow; they are not the point.** The project lead,
-  12-03 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc." So grade 4 and Book I are the first content the
-  workflow makes and the means of testing it; the repo's goal is the game
-  and the workflow that builds any subject's content.
-- **The demo is grade 4 alone; Book I belongs to the release game.**
-  The project lead, 12-03 00:54 UTC: "Euclid is not part of the demo, it's going
-  to be part of the release game. The demo just has grade 4 content, and
-  can finish before the euclid content is finished. In particular, after
-  the euclid content is finished, the town art, along with building and
-  upgrade art, will need to be made as we cannot reuse the grade 4 math
-  art." So the demo is finished when grade 4 is, whatever Book I's state;
-  Book I's town, buildings and upgrades get art of their own, made after
-  its content (its DAG) is finished.
-- **Not in this version:** placement ("we're not implementing placement for
-  this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
+**The demo and the release.** The demo is a browser game covering part of fourth-grade math, enough to show how the game plays. Book I of Euclid is for the release game, and it gets its own town, buildings and upgrade art once its skill graph is finished, never fourth grade's. In the long run, the game is meant to be a desktop companion, like Rusty's Retirement: it sits at the edge of the screen while you do other things.
 
 ---
 
