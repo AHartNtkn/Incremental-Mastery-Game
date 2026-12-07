@@ -11030,5 +11030,430 @@
   },
   "reading": "the diagonal of the square: EX, the square EHXY on EH described in the figure; less than that of the rectangle: EX less than BD",
   "figure": {}
+ },
+ {
+  "id": "medial_triangle_equiangular",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "with D, E, F the middle points of the sides BC, CA, AB of the triangle ABC, the triangle DEF is equiangular to ABC: the angle EDF equals the angle BAC, DEF equals ABC, and DFE equals ACB",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   }
+  },
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:BD"
+     ],
+     [
+      "s:CD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:CE"
+     ],
+     [
+      "s:AE"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AF"
+     ],
+     [
+      "s:BF"
+     ]
+    ]
+   ],
+   "lines": [
+    "BDC",
+    "CEA",
+    "AFB"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "a:EDF"
+    ],
+    [
+     "a:BAC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:DEF"
+    ],
+    [
+     "a:ABC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:DFE"
+    ],
+    [
+     "a:ACB"
+    ]
+   ]
+  ],
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "on_lines": [
+    "D",
+    "E",
+    "F"
+   ]
+  },
+  "constraints": [
+   "triangle(A,B,C)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 83 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "fixed": {},
+  "bounds": [],
+  "kind": "proof",
+  "checker": "family",
+  "method": null
+ },
+ {
+  "id": "incentre_divides_bisector",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "O"
+  ],
+  "requested": "O, the centre of the circle inscribed in the triangle ABC, is where the bisectors of the angles at A and B meet; AO produced meets BC at D: AO is greater than OD",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   }
+  },
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "a:BAO"
+     ],
+     [
+      "a:CAO"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:ABO"
+     ],
+     [
+      "a:CBO"
+     ]
+    ]
+   ],
+   "lines": [
+    "AOD",
+    "BDC"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "s:AO"
+    ],
+    [
+     "s:DO"
+    ]
+   ]
+  ],
+  "constraints": [
+   "triangle(A,B,C)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 83 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "on_lines": [
+    "D"
+   ]
+  },
+  "kind": "proof",
+  "checker": "family",
+  "method": null,
+  "fixed": {},
+  "bounds": [],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
+ },
+ {
+  "id": "triangle_on_three_sides_perpendiculars",
+  "kind": "construction",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "F",
+   "G"
+  ],
+  "requested": "out of three given straight lines FG, AB, CD, any two of which are together greater than the third, a triangle FGK on FG with FK equal to AB and GK equal to CD, and from each of its corners the perpendicular on the opposite side (produced if need be): KL on FG, FM on GK, GN on FK",
+  "params": {
+   "FG": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "CD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "hyp": [
+   [
+    ">",
+    [
+     "s:AB",
+     "s:FG"
+    ],
+    [
+     "s:CD"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:CD",
+     "s:FG"
+    ],
+    [
+     "s:AB"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:AB",
+     "s:CD"
+    ],
+    [
+     "s:FG"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:FK"
+    ],
+    [
+     "s:AB"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:GK"
+    ],
+    [
+     "s:CD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:FLK"
+    ],
+    [
+     "R"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:FMG"
+    ],
+    [
+     "R"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:FNG"
+    ],
+    [
+     "R"
+    ]
+   ]
+  ],
+  "construct": {
+   "K": [
+    "made"
+   ],
+   "L": [
+    "made"
+   ],
+   "M": [
+    "made"
+   ],
+   "N": [
+    "made"
+   ]
+  },
+  "constraints": [
+   "any two of FG, AB, CD together greater than the third, and the triangle on them 1° short of a degenerate figure and of a right angle (the box leaves out what is within the margin: a foot of a perpendicular at a corner)",
+   "the given straight lines laid apart below FG, the triangle above it",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "collapse": [],
+  "figure": {},
+  "checker": "family",
+  "method": null,
+  "fixed": {},
+  "bounds": [],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  }
 ]
