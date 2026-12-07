@@ -6,6 +6,8 @@
 
 **The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
 
+**Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold mathematics and research only. Rules for how the work is done don't go in them.
+
 **What research questions may contain.** A question sent to the outside researchers is about how we build the game and its content, such as how to set prices or how to find a subject's skills. It never asks about the subject matter itself, never asks for experiments or player data, and is worded so the answer is a rule we can apply ourselves.
 
 The locked philosophy sections govern all work: three are below, and
@@ -109,44 +111,6 @@ shows it. A hypothetical failure can justify any amount of process, so
 it justifies none. A trial with a removal test keeps a procedure that
 turned out useless from staying just because nobody went back to check.
 
-## The binding rules
-
-These come from [`docs/decisions.md`](docs/decisions.md) (2026-11-25
-entries unless dated otherwise). The decision text is the authority; this
-is a pointer to it.
-
-2. **Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold mathematics and research only. Rules for how the work is done don't go in them.
-12. **Construct, don't check** ([note 56](docs/theory/56-correct-by-construction.md)).
-    A value a rule determines is computed by the function that implements
-    the rule (`procedure/construct.py`, the subject step builders,
-    `interfaces/src/engine/compile.ts`) and never typed by hand. A
-    refusal is fixed in the inputs. Changing a constructor or a check
-    needs a reason in the commit message, nothing more.
-13. **Derived files are written by their scripts.** Run a subject's stages
-    with `python3 procedure/pipeline.py run <subject> <stage>|all`
-    (`status` lists them). Change the inputs and rerun; don't hand-edit
-    outputs, since the next run overwrites them. Nothing is recorded:
-    git says what changed. A stage with no tool yet means build the tool
-    and declare it in the pipeline's `pipeline.json`.
-14. **No backwards compatibility** (2026-11-26, the project lead's standing rule,
-    until the game is more or less final). A mechanic change assumes every
-    town is deleted and play starts from scratch. Never write save
-    migration or conversion, save version fields or checks, legacy
-    fallbacks for an older save shape, or tests for them; change the state
-    and let old towns be erased. Content growth (new DAG nodes, items,
-    buildings) keeps a town's progress because the design is data-driven:
-    the save holds only progress keyed by ids and the content is read from
-    the package on load, so no code handles that case either. This holds
-    only for growth that keeps every existing node id, unit id and node's
-    components: a rename or re-split of the DAG is a mechanic change and
-    needs a new town. Keep it data-driven: put nothing in the save that can
-    be derived from the content, except the current day's plan (`day`),
-    which fixes the day's work and is replanned each day.
-
-15. **No byte-for-byte checks** (decision 2026-12-01). Nothing compares
-    bytes or stored digests to decide staleness or reuse; git records what
-    changed.
-
 ## Find what governs your task
 
 Before starting, read every document in the row for your task, then the
@@ -190,7 +154,7 @@ is [`docs/theory/README.md`](docs/theory/README.md).
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
    (it takes the next free number and writes the index row), stating the question and working it out
    from the existing results and literature. If a well-defined question
-   can clear it up, it goes to the outside researchers (rule 2). Do not settle by your own design what a
+   can clear it up, it goes to the outside researchers ("Research" at the top of this file). Do not settle by your own design what a
    researcher can settle by a well-defined question; if it rests on
    several decisions, open a program index note (note 92 is the pattern).
 4. When the result settles a rule, update the note's index row and carry the rule into
@@ -206,7 +170,7 @@ Each step is done by the thread type that
 inputs its row allows: start a new thread rather than hand a thread a
 task whose row excludes something it has already seen.
 Each subject's `procedure/pipeline.json` declares these steps as stages,
-and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
+and `python3 procedure/pipeline.py status <subject>` walks them.
 
 1. **Sample** the domain (note 39) into `content/<subject>/procedure/domain/`.
 2. **Trace** every bank problem as a stored worked solution, step-checked.
