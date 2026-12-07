@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **159**.
+Next free number: **160**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -74,6 +74,7 @@ Next free number: **159**.
 | [156](156-edges-from-uses.md) | Rule (Claude) | Settled for grade 4 by its domain screen (§4) | procedure/dag.py edges read off uses (C5); P §7.13 item 2 |
 | [157](157-meetings-and-postulate-five.md) | Claude's research | In progress | rec.meets reads a meeting only on one of its two finite straight lines; a meeting beyond both is Postulate 5's (post.5), as in Euclid's I.44; Book I's Π holds Post. 5 and Def. I.23 |
 | [158](158-route-search-over-the-step-library.md) | Claude's research | Rule (P §7.15 item 12) | procedure/routes.py; node status in procedure/dag.py (P §7.15 items 7, 10, 12; §7.16 rule 11) |
+| [159](159-recall-of-a-solved-problem.md) | Claude's research | Open | POOL_PROBLEMS (note 129 §3) under A5's 1-in-10 bound |
 
 ## Interfaces
 
