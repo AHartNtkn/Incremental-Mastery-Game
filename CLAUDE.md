@@ -1,5 +1,7 @@
 # Working in this repo
 
+**Documentation.** Documentation should consist only of paragraphs whose exact wording the project lead was shown and explicitly accepted. Any change to a paragraph's wording needs the same acceptance.
+
 The locked philosophy sections govern all work: three are below, and
 "Philosophy sections are locked" lists where the rest are. This file
 then says which documents govern each task and how to follow them.
