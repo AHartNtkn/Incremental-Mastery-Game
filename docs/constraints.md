@@ -44,13 +44,6 @@ likely than not.
 
 ## Inspiration (the learning currency)
 
-**I1. Constraint. Each building accrues inspiration, which the player
-must collect by returning; accrual stops at a cap.** Study (lessons and
-reviews) sets the rate (I2, I3). *Agreed.* "you would have a grow and
-harvest mechanism" (11-26 19:41); "A capped harvest is a very good
-compromise. It prevents runaway from just waiting ... Having a cap so
-that the player has to return to harvest negates that" (11-24 17:35).
-
 **I2. Constraint. A building's rate is proportional to ln(1 + I),** I the
 days until its next review as FSRS-6 schedules it (K3). *Agreed.* "the
 amount you get per harvest should be explicitly tied to the amount of
@@ -59,13 +52,6 @@ harvest" (11-24 17:39); log(1 + I) was his pick on a decision card (11-24
 18:37); I is the interval the game actually schedules: "Yes? I don't know
 what the alternative interpretation would be" (12-06 23:21). The code
 still uses ln(1 + S) (design.md Part D item 8).
-
-**I3. Constraint. A review rated better raises its building's rate, and a
-failed review lowers it.** *Agreed.* "reviews should be treated
-as kind of upgrades that increase the rate ... Failed reviews could
-actually do the opposite" (11-24 17:39). **Example:** "a fast player does
-actually have 3 times the rate as the slow player" (11-24 16:47), an
-illustration of the effect, not a ratio to meet.
 
 **I4. Constraint. Inspiration ripens on a timer, not on the player's
 visits.** What a lesson or review earns comes in at a steady rate over one
@@ -76,56 +62,6 @@ I1). W = 1 day (`ripenDays`). His correction, 12-07 03:00: "Ripening is
 based on a timer, not based on when visits happen. There's no guarantee
 harvests will be synced." *Agreed.* "I'll accept your recommendation" (11-24 17:39), on one
 town-wide window of about a day.
-
-**I5. Constraint. A failed lesson earns no inspiration.** *Agreed.* "We
-can accept that as a design decision" (11-24 19:40).
-
-**I6. Constraint. The player buys skills and chooses which; when several
-are available, not all need be affordable.** When one is affordable is
-I10's rule, which replaced his 11-23 wording ("This quote has been
-superseded by many conversations", 12-07 03:00). *Agreed.* "it is
-actually important that players have to purchase the topics" (11-23
-21:00); "Them picking what to build when there are multiple options is
-natural" (11-24 19:55); "if they idled long enough to harvest enough to
-pay for all available lessons, the price on all the other lessons would
-jump after the first purchase so they are no longer all affordable"
-(12-01 20:47).
-
-**I7. Constraint. After n skills bought, the next costs P₁·qⁿ, one
-multiplier q for the whole town; banked inspiration has no cap.**
-*Agreed.* "The exponential curve should be what discourages idle behavior
-... idling without buying anything costs a LOT in terms of opportunity
-cost" (12-01 20:47).
-
-**I8. Constraint. q is computed from the course, so prices span the same
-range (I9) whether it has tens or thousands of skills.** *Agreed.* "there
-will be hundreds of buildings for full games, maybe even thousands.
-1.5^200 is ALREADY more than 10^35. So this would simply grow way too
-fast" (12-02 00:49), answered in the same message by I9's fixed range.
-
-**I9. Constraint. The first lesson earns 1, and the day after every skill
-is mastered harvests 10⁹** (`END_HARVEST`). "Mastered" is the locked
-mastery section's: a problem solved correctly, unaided and rated medium or
-easy, on a review on a later day (or in a lesson whose teaching was
-skipped), with no review failed since. *Agreed.* "What if we set a
-specific rate by the time the game ends? Like ~a billion inspiration per
-day?" (12-02 00:49); "Let's make the first be 1. Let's use the full scale
-... Assuming everything is mastered, what would you harvest the next
-day?" (12-02 00:56); "10 years is an INSANE requirement for mastery"
-(12-06 23:30).
-
-**I11. Constraint. A failed first attempt refunds nothing.** *Agreed.*
-"None. The player should feel the cost" (12-02 00:49).
-
-**I12. Constraint. No mechanism takes the player's daily playtime as an
-input.** Prices, rates, schedules and walls are the same function of what
-the player has done whether they play 15 minutes or hours a day.
-*Agreed.* "how do we make sure that it doesn't matter if the person
-spends 15 minutes or an hour or more each day?" (12-01 20:18); "asking
-about daily play time in the first place was a mistake" (12-02 00:56);
-"This is entirely player choice, and if a player wants to handicap
-themselves by not reviewing everything, I don't see why we need to fuck
-up our own design to compensate" (12-07 02:26).
 
 ## Coins
 

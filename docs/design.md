@@ -38,6 +38,8 @@
 
 **The start.** The first lesson is free, and the player starts with enough inspiration to keep buying skills until their first reviews come due. From then on, the usual rule in A4 applies.
 
+**The scale.** Each subject has an end point: a round, easy-to-read number for one day's harvest once every skill is mastered. It's chosen for that subject with its number of skills in mind, so that every new skill still adds a noticeable amount and the numbers never grow absurdly large. For grade 4 and Book I it's a billion. The first lesson earns 1, and every price and rate in between is worked out to fit that range. The end point is a judgment call, and it can be adjusted subject by subject.
+
 **Numbers are computed.** Every price and rate is worked out from the economy's constraints, these principles among them, not chosen.
 
 ## Philosophy: puzzles
