@@ -1,0 +1,261 @@
+{
+ "id": "anchor.aux:I.18",
+ "family": "anchor.aux:I.18",
+ "item": null,
+ "anchor_of": "I.18",
+ "written_anchor": "aux:I.18",
+ "taken_from": "quadrilateral_longest_opposite_shortest",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:AD"
+   ],
+   [
+    "s:AB"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.315447867,
+    0.276101719
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.343773483,
+    0.599864996
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.785294177,
+    0.447111791
+   ]
+  },
+  "h2": [
+   ">",
+   [
+    "s:AD"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h3": [
+   ">",
+   [
+    "s:AD"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h4": [
+   ">",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h5": [
+   ">",
+   [
+    "s:CD"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.555484473,
+    0.676921495
+   ]
+  },
+  "h6": [
+   ">",
+   [
+    "a:CBD"
+   ],
+   [
+    "a:BDC"
+   ]
+  ],
+  "h7": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:ABD",
+    "a:CBD"
+   ]
+  ],
+  "h8": [
+   "=",
+   [
+    "a:ADB",
+    "a:BDC"
+   ],
+   [
+    "a:ADC"
+   ]
+  ],
+  "h9": [
+   ">",
+   [
+    "a:BCD"
+   ],
+   [
+    "a:BAD"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "BD"
+  },
+  "d6": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.18",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:ADB"
+      ]
+     ],
+     "reason": "in the triangle ABD the side AD is greater than AB, so the angle ABD is greater than ADB, so that: so the angles ABC and BCD next to the shortest side exceed the angles ADC and BAD next to the longest",
+     "aux": {
+      "for": "goal",
+      "at": "s5"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s1",
+      "given:h6"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ABD",
+       "a:CBD"
+      ],
+      [
+       "a:ADB",
+       "a:BDC"
+      ]
+     ],
+     "reason": "add the greater to the greater: ABD and CBD together exceed ADB and CDB together"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2",
+      "given:h7"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADB",
+       "a:BDC"
+      ]
+     ],
+     "reason": "put the angle ABC for ABD and DBC together"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "given:h8"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "and the angle ADC for ADB and BDC: the angle ABC is greater than ADC"
+    },
+    {
+     "id": "s5",
+     "rule": "g.state",
+     "inputs": [
+      "step:s4",
+      "given:h9"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       ">",
+       [
+        "a:BCD"
+       ],
+       [
+        "a:BAD"
+       ]
+      ]
+     ],
+     "reason": "so the angles ABC and BCD next to the shortest side exceed the angles ADC and BAD next to the longest"
+    }
+   ]
+  }
+ ],
+ "beyond": [
+  "ax.add_unequal",
+  "ax.subst"
+ ]
+}

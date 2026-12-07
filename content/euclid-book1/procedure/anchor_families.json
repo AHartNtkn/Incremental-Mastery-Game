@@ -2489,6 +2489,130 @@
   "checker": "aux"
  },
  {
+  "id": "anchor.I.18",
+  "kind": "anchor",
+  "rule": "I.18",
+  "givens": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "H",
+   "d1",
+   "d2",
+   "d3",
+   "h1",
+   "l1",
+   "l2"
+  ],
+  "about": "one application of I.18 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "a:CHD"
+   ],
+   [
+    "a:DCH"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:I.18",
+  "kind": "anchor",
+  "rule": "I.18",
+  "givens": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "H",
+   "d1",
+   "d2",
+   "d3",
+   "h1",
+   "l1",
+   "l2"
+  ],
+  "about": "one application of I.18 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "a:CHD"
+   ],
+   [
+    "a:DCH"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:I.18",
+  "kind": "anchor",
+  "rule": "I.18",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9"
+  ],
+  "rival_givens": [
+   "h2",
+   "h3",
+   "h4",
+   "h5"
+  ],
+  "about": "I.18 with what it is made for, and the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": [
+   [
+    ">",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:ADC"
+    ]
+   ],
+   [
+    ">",
+    [
+     "a:BCD"
+    ],
+    [
+     "a:BAD"
+    ]
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
+ },
+ {
   "id": "anchor.ax.subtract_unequal",
   "kind": "anchor",
   "rule": "ax.subtract_unequal",
@@ -2853,42 +2977,35 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.fig.same_angle",
+  "id": "anchor.I.24",
   "kind": "anchor",
-  "rule": "fig.same_angle",
+  "rule": "I.24",
   "givens": [
    "A",
    "B",
    "C",
    "D",
    "E",
-   "O",
-   "X",
-   "Y",
    "d1",
    "d2",
    "d3",
    "d4",
    "d5",
-   "d6",
-   "d7",
-   "d8",
+   "h1",
+   "h2",
+   "h3",
    "l1",
-   "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6"
+   "l2"
   ],
-  "about": "one application of fig.same_angle on given premises (P step 4 anchor, outside the support of D)",
+  "about": "one application of I.24 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
-   "=",
+   ">",
    [
-    "a:CAX"
+    "s:CD"
    ],
    [
-    "a:OAX"
+    "s:BE"
    ]
   ],
   "params": {},
@@ -2897,18 +3014,54 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.pick:any:fig.same_angle",
+  "id": "anchor.pick:any:I.24",
   "kind": "anchor",
-  "rule": "fig.same_angle",
+  "rule": "I.24",
   "givens": [
    "A",
    "B",
    "C",
    "D",
    "E",
-   "O",
-   "X",
-   "Y",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "h1",
+   "h2",
+   "h3",
+   "l1",
+   "l2"
+  ],
+  "about": "one application of I.24 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "s:CD"
+   ],
+   [
+    "s:BE"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:I.24",
+  "kind": "anchor",
+  "rule": "I.24",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
    "d1",
    "d2",
    "d3",
@@ -2917,28 +3070,80 @@
    "d6",
    "d7",
    "d8",
+   "h1",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
    "l1",
    "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6"
+   "l3"
   ],
-  "about": "one application of fig.same_angle on given premises (P step 4 anchor, outside the support of D)",
+  "rival_givens": [
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12"
+  ],
+  "about": "I.24 with what it is made for, and the steps between, on given premises (note 147 §4)",
   "requested": null,
   "goal": [
-   "=",
    [
-    "a:CAX"
+    ">",
+    [
+     "s:AF"
+    ],
+    [
+     "s:BF"
+    ]
    ],
    [
-    "a:OAX"
+    ">",
+    [
+     "s:BF"
+    ],
+    [
+     "s:CF"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:CF"
+    ],
+    [
+     "s:FG"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:FG"
+    ],
+    [
+     "s:DF"
+    ]
    ]
   ],
   "params": {},
   "constraints": [],
   "fixed": {},
-  "checker": "anchor"
+  "checker": "aux"
  },
  {
   "id": "anchor.ax.whole_part_sum",
@@ -3151,35 +3356,42 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.I.24",
+  "id": "anchor.fig.same_angle",
   "kind": "anchor",
-  "rule": "I.24",
+  "rule": "fig.same_angle",
   "givens": [
    "A",
    "B",
    "C",
    "D",
    "E",
+   "O",
+   "X",
+   "Y",
    "d1",
    "d2",
    "d3",
    "d4",
    "d5",
-   "h1",
-   "h2",
-   "h3",
+   "d6",
+   "d7",
+   "d8",
    "l1",
-   "l2"
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6"
   ],
-  "about": "one application of I.24 on given premises (P step 4 anchor, outside the support of D)",
+  "about": "one application of fig.same_angle on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
-   ">",
+   "=",
    [
-    "s:CD"
+    "a:CAX"
    ],
    [
-    "s:BE"
+    "a:OAX"
    ]
   ],
   "params": {},
@@ -3188,35 +3400,42 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.pick:any:I.24",
+  "id": "anchor.pick:any:fig.same_angle",
   "kind": "anchor",
-  "rule": "I.24",
+  "rule": "fig.same_angle",
   "givens": [
    "A",
    "B",
    "C",
    "D",
    "E",
+   "O",
+   "X",
+   "Y",
    "d1",
    "d2",
    "d3",
    "d4",
    "d5",
-   "h1",
-   "h2",
-   "h3",
+   "d6",
+   "d7",
+   "d8",
    "l1",
-   "l2"
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6"
   ],
-  "about": "one application of I.24 on given premises (P step 4 anchor, outside the support of D)",
+  "about": "one application of fig.same_angle on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
-   ">",
+   "=",
    [
-    "s:CD"
+    "a:CAX"
    ],
    [
-    "s:BE"
+    "a:OAX"
    ]
   ],
   "params": {},
@@ -3985,6 +4204,80 @@
   "checker": "aux"
  },
  {
+  "id": "anchor.ax.trans_unequal",
+  "kind": "anchor",
+  "rule": "ax.trans_unequal",
+  "givens": [
+   "h1",
+   "h2"
+  ],
+  "about": "one application of ax.trans_unequal on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "s:FY"
+   ],
+   [
+    "s:FG"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:ax.trans_unequal",
+  "kind": "anchor",
+  "rule": "ax.trans_unequal",
+  "givens": [
+   "h1",
+   "h2"
+  ],
+  "about": "one application of ax.trans_unequal on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "s:FY"
+   ],
+   [
+    "s:FG"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.rec.on_line",
+  "kind": "anchor",
+  "rule": "rec.on_line",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "d1",
+   "d2",
+   "d3",
+   "d4"
+  ],
+  "about": "one application of rec.on_line on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "decide": "whether E lies on a diagonal, and which",
+   "plan": false
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
   "id": "anchor.pick:=:t:I.4",
   "kind": "anchor",
   "rule": "I.4",
@@ -4589,146 +4882,6 @@
   "constraints": [],
   "fixed": {},
   "checker": "aux"
- },
- {
-  "id": "anchor.rec.on_line",
-  "kind": "anchor",
-  "rule": "rec.on_line",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "d1",
-   "d2",
-   "d3",
-   "d4"
-  ],
-  "about": "one application of rec.on_line on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "decide": "whether E lies on a diagonal, and which",
-   "plan": false
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.ax.trans_unequal",
-  "kind": "anchor",
-  "rule": "ax.trans_unequal",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.trans_unequal on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "s:FY"
-   ],
-   [
-    "s:FG"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:ax.trans_unequal",
-  "kind": "anchor",
-  "rule": "ax.trans_unequal",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.trans_unequal on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "s:FY"
-   ],
-   [
-    "s:FG"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.I.18",
-  "kind": "anchor",
-  "rule": "I.18",
-  "givens": [
-   "A",
-   "C",
-   "D",
-   "F",
-   "H",
-   "d1",
-   "d2",
-   "d3",
-   "h1",
-   "l1",
-   "l2"
-  ],
-  "about": "one application of I.18 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "a:CHD"
-   ],
-   [
-    "a:DCH"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:I.18",
-  "kind": "anchor",
-  "rule": "I.18",
-  "givens": [
-   "A",
-   "C",
-   "D",
-   "F",
-   "H",
-   "d1",
-   "d2",
-   "d3",
-   "h1",
-   "l1",
-   "l2"
-  ],
-  "about": "one application of I.18 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "a:CHD"
-   ],
-   [
-    "a:DCH"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
  },
  {
   "id": "anchor.I.8",
