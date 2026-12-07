@@ -11,10 +11,11 @@ const model = new Model(nodes);
 
 function someState(): SimState {
   const st = SimState.from(model, {}, 100);
-  // learn the roots, at different ages
+  // learn and master the roots (each reviewed since its lesson), at different ages
   frontier(model, st).forEach((i, k) => {
     const u = model.own[i];
     st.learned[u] = 1;
+    st.mastered[u] = 1;
     st.s[u] = S0 * (1 + k);
     st.last[u] = 100 - 2 * k;
   });

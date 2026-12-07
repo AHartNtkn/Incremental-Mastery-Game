@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET, W } from "./memory";
+import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
 import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, remediation, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, unstarted, nowMs, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
@@ -128,14 +129,21 @@ describe("lesson offer", () => {
 });
 
 describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
-  // a town with add built; sub fails with add's commit wrong, and add is weak afterwards
-  const failSub = (sAdd: number, days = 1) => {
+  // a town with add built and mastered (its teaching skipped, rated Good); the next day add is researched and
+  // passed, then sub fails with add's commit wrong. Add was practised that day, so the failure is not a review
+  // of it and add stays mastered; add is weak afterwards.
+  const add = byId.get("add")!, sub = byId.get("sub")!;
+  const mastered = (): GameState => {
     let g: GameState = newGame("stub", nodes);
     g = advance({ ...g, purse: { ...g.purse, store: 1e9 } }, nodes, model);
-    const add = byId.get("add")!, sub = byId.get("sub")!;
-    g = finishLesson(buy(g, add), add, { pass: true, units: { add: true } }, nodes).g;
-    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    g = finishLesson(buy(g, add), add, { pass: true, units: { add: true }, items: ["good", "good"], taught: false }, nodes).g;
+    expect(g.mem.add.mastered).toBe(true);
+    return advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+  };
+  const failSub = (sAdd: number, days = 1) => {
+    let g = finishReview(mastered(), add, { pass: true, units: { add: true } }, nodes).g;
     g = finishLesson(buy(g, sub), sub, { pass: false, units: { add: false, sub: false } }, nodes).g;
+    expect(g.mem.add.mastered).toBe(true);
     expect(g.events.filter((e) => e.kind === "lesson").at(-1)!.failed).toEqual(["add"]);
     g = { ...g, mem: { ...g.mem, add: { ...g.mem.add, s: sAdd } } };
     return advance({ ...g, offsetMs: g.offsetMs + days * DAY_MS }, nodes, model);
@@ -157,6 +165,17 @@ describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
       expect(lessonChoices(g, nodes, model).includes("sub")).toBe(!held);
       if (held) expect(pendingReviews(g)).toContain("add");
     }
+  });
+
+  it("a failure on a later day takes the prerequisite's mastery away, and the lesson waits for a Good review of it", () => {
+    let g = finishLesson(buy(mastered(), sub), sub, { pass: false, units: { add: false, sub: false } }, nodes).g;
+    expect(g.mem.add.mastered).toBe(false);
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    expect(lessonChoices(g, nodes, model)).not.toContain("sub");
+    g = finishReview(g, add, { pass: true, units: { add: true } }, nodes).g;
+    expect(g.mem.add.mastered).toBe(true);
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    expect(lessonChoices(g, nodes, model)).toContain("sub");
   });
 
   it("a held lesson waits for the day; after the research the evidence is used up and it comes back", () => {
@@ -200,11 +219,12 @@ describe("skill economy (decision 2026-12-02)", () => {
   it("meets its three rules on the stub course", () => {
     const e = skillEconomy(nodes);
     const m = Math.log1p(S0), L = Math.min(...nodes.map((n) => n.lessonMin));
-    const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S0, 1);
+    const mM = Math.log1p(S_MASTERED), V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S_MASTERED, 1);
     // the first lesson (after one purchase, at the first stability) earns 1
     expect(e.s * e.q * m * L).toBeCloseTo(1, 12);
-    // the day after everything is mastered (every unit just passed, at S₀, reviewed daily) harvests a billion
-    expect(e.s * e.q ** nodes.length * m * V / 1e9).toBeCloseTo(1, 9);
+    // the day after everything is mastered (every unit just mastered, at S_MASTERED, reviewed once per interval)
+    // harvests a billion
+    expect(e.s * e.q ** nodes.length * mM * V / 1e9).toBeCloseTo(1, 9);
     // option B: the shortest lesson's credit buys exactly q next prices' worth (a = q)
     expect((e.s * m * L) / e.P1).toBeCloseTo(e.q, 12);
     // the fund buys six skills back to back, and not a seventh

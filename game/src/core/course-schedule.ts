@@ -43,7 +43,7 @@ export function courseSchedule(m: Model, budget: number): CourseSchedule {
  *  A hold course trains all units at age one, then covers them daily at cap.
  *  A rotating course gives every unit a positive-age review each cycle. */
 export function courseActions(m: Model, st: SimState, schedule: Exclude<CourseSchedule, { regime: "outside" }>): Action[] {
-  const lesson = m.own.findIndex((u, i) => !st.learned[u] && m.PRE[i].every(p => st.learned[m.own[p]]));
+  const lesson = m.own.findIndex((u, i) => !st.learned[u] && m.BELOW[i].every(v => st.mastered[v]));
   if (lesson >= 0) return [{ kind: "lesson", node: lesson }];
   if (schedule.regime === "hold") {
     const fresh = m.own.every(u => st.last[u] === st.t);

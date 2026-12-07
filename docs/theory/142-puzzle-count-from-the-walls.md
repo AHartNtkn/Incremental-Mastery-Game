@@ -8,7 +8,7 @@
 
 - **Leave one out.** "if you have a really good score on all but one of the puzzles, you should not be able to afford everything in a reasonable amount of time ... Some of this should end up being a function of how many upgrades exist" (11-27 00:20). The wall is an unreasonable wait, and a month is his example of one: "Waiting 1 month is exactly ... the sort of wall that we're looking for" (12-03 01:59).
 - **Bonuses add.** "the multipliers from all of the different problems add together" (11-26 22:10). So with P puzzles and budget F_max, missing one removes a share δ_p = (F_max − 1)/(P·F_max) < 1/P of income.
-- **The end.** The content ends when every lesson has passed and every puzzle has a decent score (11-26 22:20; decision 2026-12-06 "Mastered means passed").
+- **The end.** The content ends when every skill is mastered and every puzzle has a decent score (11-26 22:20); a skill is mastered at its first review rated medium or easy, so the end is about a day after the last lesson (decision 2026-12-07 "When a skill is learned and mastered").
 - **Play time doesn't matter** (Q-PLAYTIME; 11-24 16:51): the rules hold for a player who studies 15 minutes a day as for one who studies an hour or more.
 - **Many fewer puzzles than skills**, about 1 to 10, "not a goal" (11-26 19:32).
 

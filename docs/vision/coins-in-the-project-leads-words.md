@@ -300,6 +300,12 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 *Note (ours):* He withdrew his understanding of the 23:55 approval, so what "mastered" means is open until he approves new wording. His direction: mastery is shown by something like a Good rating, in a lesson or in a review. With his 12-06 23:41 ("good" is right for a skill the player already had, "emphatically NOT reasonable for a genuinely new skill"), a lesson's rating counts only when its teaching was skipped.
 
+**2026-12-07 00:29 and 00:30 UTC**, thread on engine values and the memory model (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVHBVCpgveWQiWWdTdGVcMep`, `cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVHh3Z6hsGWDhrJ2Ndoy2U1B`). *Answering (ours):* proposed wording for when a skill is learned and mastered.
+
+> "That has to happen when it tests what they kept" Confusing wording. (00:29)
+
+> I approve. (00:30, approving the wording now in design.md "Philosophy: mastery learning": learned when its lesson is passed, as spelled out there; mastered once a problem is solved correctly, without help and rated medium or easy for time, in a review on a later day or in a lesson whose worked example and practice were skipped; a failed review takes mastery away until the next review rated medium or easy)
+
 
 ### 9. Pace: how long a player plays a day does not matter
 

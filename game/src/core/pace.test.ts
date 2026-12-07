@@ -56,7 +56,7 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     expect(firstStability.easy).toBeGreaterThan(firstStability.good);
     // a new skill's planned lesson (first rating Again, then same-day Goods) leaves less than a recalled Hard
     expect(S0).toBeLessThan(firstStability.hard);
-    const mem: Memory = { u: { s: 10, last: 0 } };
+    const mem: Memory = { u: { s: 10, last: 0, mastered: true } };
     observe(mem, "u", true, 10, "hard");
     expect(mem.u.s).toBeCloseTo(sSuccess(10, 0.9, "hard"));
   });
@@ -64,7 +64,7 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     const node = { id: "n", unit: "b", components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
     let g = newGame("x", [node, { ...node, id: "m" }]);
     const d = latticeDay(nowMs(g));
-    g = { ...g, mem: { a: { s: 10, last: d - 10 } } };
+    g = { ...g, mem: { a: { s: 10, last: d - 10, mastered: true } } };
     const slowB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 60_000)], par);
     const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 6_000)], par);
     const units = { a: true, b: true };

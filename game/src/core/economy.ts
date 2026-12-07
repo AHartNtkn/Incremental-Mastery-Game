@@ -9,7 +9,7 @@
 // - Waiting never brings in more inspiration than the study that funded it, and the store has no capacity.
 
 import type { Memory } from "./memory";
-import { END_HARVEST, FIRST_LESSON_EARNS, RAMP_SKILLS, S0, TUNING } from "./constants.generated";
+import { END_HARVEST, FIRST_LESSON_EARNS, RAMP_SKILLS, S0, S_MASTERED, TUNING } from "./constants.generated";
 
 export { TUNING };
 
@@ -17,19 +17,20 @@ export { TUNING };
 export type SkillEconomy = { q: number; s: number; P1: number; fund: number };
 
 /** The decision's rules on the course: N skills, the shortest lesson L₋, the review minutes r_i.
- *  m is the reward ln(1 + S) at the stability a passed lesson gives. */
+ *  m is the reward ln(1 + S) at the stability a passed lesson gives, m_M at the stability of a skill just mastered. */
 export function skillEconomy(nodes: { lessonMin: number; reviewMin: number }[]): SkillEconomy {
   const N = nodes.length;
   if (N < 1 + 1) throw new Error("a skill economy needs at least two skills");
   const m = Math.log1p(S0);
   const L = Math.min(...nodes.map((n) => n.lessonMin));
-  // The day after everything is mastered: every skill passed and nothing more, so every unit at S₀ (the
-  // stability a new skill's lesson leaves, note 146) and each reviewed once per interval, which is its
-  // stability but at least a day, since reviews are planned by the day. Mastered means a passed lesson kept
-  // by reviews (note 143 §6; the project lead 12-06 23:30 rejected the 10-year cap).
-  const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S0, 1);
-  // s·q·m·L₋ = FIRST_LESSON_EARNS and s·q^N·m·V = END_HARVEST.
-  const q = Math.pow((END_HARVEST * L) / (FIRST_LESSON_EARNS * V), 1 / (N - 1));
+  // The day after everything is mastered: every skill just mastered and nothing more, so every unit at
+  // S_MASTERED (its taught lesson, then its first review rated Good; design.md "Philosophy: mastery learning",
+  // approved 12-07 00:30) and each reviewed once per interval, which is its stability but at least a day, since
+  // reviews are planned by the day. The 10-year cap is not mastery (the project lead 12-06 23:30).
+  const mM = Math.log1p(S_MASTERED);
+  const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / Math.max(S_MASTERED, 1);
+  // s·q·m·L₋ = FIRST_LESSON_EARNS and s·q^N·m_M·V = END_HARVEST.
+  const q = Math.pow((END_HARVEST * L * m) / (FIRST_LESSON_EARNS * mM * V), 1 / (N - 1));
   const s = FIRST_LESSON_EARNS / (q * m * L);
   // Option B: one lesson per ripening window always funded, a = s·m·L₋/P₁ = q (121 answer eq. 8, J = 1, f = 0).
   const P1 = (s * m * L) / q;

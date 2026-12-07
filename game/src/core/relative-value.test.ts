@@ -13,7 +13,7 @@ const schedule = courseSchedule(model, BUDGET) as RotateSchedule;
 
 /** A maintenance state at day t with the given stabilities, every unit last stamped `ago` days before t. */
 function state(t: number, s: number[], ago: number): SimState {
-  const mem = Object.fromEntries(model.units.map((u, k) => [u, { s: s[k % s.length], last: t - ago }]));
+  const mem = Object.fromEntries(model.units.map((u, k) => [u, { s: s[k % s.length], last: t - ago, mastered: true }]));
   return SimState.from(model, mem, t);
 }
 

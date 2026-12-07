@@ -154,6 +154,19 @@ def lesson_stability(w, scored):
     return s
 
 
+def mastered_stability(w, diff, cap, s0, fact, decay):
+    """The stability of a skill just mastered after its taught lesson (design.md "Philosophy: mastery learning"):
+    its first review, planned when recall reaches the target (an interval equal to the stability) but no sooner
+    than the next day, solved at Good: S <- S (1 + e^w8 (11 - D) S^-w9 (e^(w10 (1 - R)) - 1)), R the recall then
+    (memory.ts sSuccess). Irrational: the nearest double is written."""
+    getcontext().prec = 60
+    s = s0 if isinstance(s0, Decimal) else dec(s0)
+    t = max(s, Decimal(1))
+    r = ((1 + (fact if isinstance(fact, Decimal) else dec(fact)) * t / s).ln() * dec(decay)).exp()
+    grow = dec(w[8]).exp() * (11 - dec(diff)) * (s.ln() * -dec(w[9])).exp() * ((dec(w[10]) * (1 - r)).exp() - 1)
+    return min(dec(cap), s * (1 + grow))
+
+
 def recall_window(bound, fact, decay, s):
     """Days after a problem's exposure at stability s until the model's recall of it is bound:
     R(s, t) = (1 + fact t / s)^decay <= bound exactly when t >= (bound^(1/decay) - 1) s / fact."""
@@ -223,6 +236,10 @@ def derive(v, kind):
     put("S0", lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
         "note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review",
         ["W", "LESSON_AGREEING_SCORED"])
+    put("S_MASTERED", mastered_stability(v["W"], v["DIFF"], v["S_MAX"], lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
+                                         fsrs_fact(v["DECAY"]), v["DECAY"]),
+        "design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0",
+        ["W", "DIFF", "S_MAX", "DECAY", "LESSON_AGREEING_SCORED"])
     put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])

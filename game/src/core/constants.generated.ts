@@ -120,6 +120,9 @@ export const TARGET = 0.9;
 /** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
 export const S0 = 0.28420635927589494;
 
+/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, S_MAX, DECAY, LESSON_AGREEING_SCORED. */
+export const S_MASTERED = 2.7157725647516875;
+
 /** derived: FSRS-6 first-Again stability w0. From W. */
 export const S0_AGAIN = 0.212;
 
@@ -152,4 +155,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_LEAVES", "MAX_SCORED", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "POOL_PROBLEMS", "P_STAR", "RECENT_DAYS", "S0", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_LEAVES", "MAX_SCORED", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "POOL_PROBLEMS", "P_STAR", "RECENT_DAYS", "S0", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "S_MASTERED", "TUNING.standardDayMin"] as const;

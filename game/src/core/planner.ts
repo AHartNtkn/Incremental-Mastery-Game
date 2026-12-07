@@ -25,6 +25,9 @@ export class Model {
   readonly K: number[][];
   readonly OLD: number[][];
   readonly PRE: number[][];
+  /** The own units of every skill below each node (its prerequisites, transitively): all must be mastered
+   *  before its lesson is offered (design.md "Philosophy: mastery learning", the frontier). */
+  readonly BELOW: number[][];
   readonly lessonMin: number[];
   readonly reviewMin: number[];
   /** The model at standard minutes, where this one prices a day's scored groups (game.ts withGroups). */
@@ -50,13 +53,18 @@ export class Model {
     this.K = nodes.map((n) => [...new Set([this.unitIdx.get(n.unit)!, ...n.components.map((c) => this.unitIdx.get(c)!)])]);
     this.OLD = this.K.map((k, i) => k.filter((u) => u !== this.own[i]));
     this.PRE = nodes.map((n) => n.prereqs.map((p) => idx.get(p)!));
+    const below: (Set<number> | undefined)[] = [];
+    const visit = (i: number): Set<number> => below[i] ??= new Set(this.PRE[i].flatMap((p) => [this.own[p], ...visit(p)]));
+    this.BELOW = nodes.map((_, i) => [...visit(i)]);
     this.lessonMin = nodes.map((n) => n.lessonMin);
     this.reviewMin = nodes.map((n) => n.reviewMin);
   }
 }
 
 export class SimState {
-  constructor(public learned: Uint8Array, public s: Float64Array, public last: Float64Array, public t: number) {}
+  /** mastered: the unit's skill is mastered (memory.ts SkillMem); the frontier needs every prerequisite mastered. */
+  constructor(public learned: Uint8Array, public s: Float64Array, public last: Float64Array, public t: number,
+    public mastered: Uint8Array = new Uint8Array(learned.length)) {}
   static from(model: Model, mem: Memory, t: number): SimState {
     const U = model.units.length;
     const st = new SimState(new Uint8Array(U), new Float64Array(U).fill(1), new Float64Array(U), t);
@@ -64,6 +72,7 @@ export class SimState {
       const m = mem[u];
       if (m) {
         st.learned[k] = 1;
+        st.mastered[k] = m.mastered ? 1 : 0;
         st.s[k] = m.s;
         st.last[k] = m.last;
       }
@@ -71,7 +80,7 @@ export class SimState {
     return st;
   }
   copy(): SimState {
-    return new SimState(this.learned.slice(), this.s.slice(), this.last.slice(), this.t);
+    return new SimState(this.learned.slice(), this.s.slice(), this.last.slice(), this.t, this.mastered.slice());
   }
   R(t = this.t): Float64Array {
     const r = new Float64Array(this.s.length);
@@ -98,7 +107,7 @@ const score = (m: Model, st: SimState) => skillP(m, st).reduce((a, b) => a + b, 
 
 export function frontier(m: Model, st: SimState): number[] {
   const out: number[] = [];
-  for (let i = 0; i < m.N; i++) if (!nodeLearned(m, st, i) && m.PRE[i].every((p) => nodeLearned(m, st, p))) out.push(i);
+  for (let i = 0; i < m.N; i++) if (!nodeLearned(m, st, i) && m.BELOW[i].every((u) => st.mastered[u] === 1)) out.push(i);
   return out;
 }
 
@@ -134,8 +143,10 @@ export function applyDay(m: Model, st: SimState, actions: Action[], rng: () => n
   }
   for (const u of new Set([...explicit, ...implicit])) {
     if (lessonUnits.has(u) || !st.learned[u] || st.last[u] === t + 1) continue;
-    if (rng() < r[u]) st.s[u] = sSuccess(st.s[u], r[u]);
-    else st.s[u] = Math.min(st.s[u], sLapse(st.s[u], r[u]));
+    // the model's reviews are Good: a success masters, a failure takes mastery away (a lesson is taught, so never)
+    const ok = rng() < r[u];
+    st.s[u] = ok ? sSuccess(st.s[u], r[u]) : Math.min(st.s[u], sLapse(st.s[u], r[u]));
+    st.mastered[u] = ok ? 1 : 0;
     st.last[u] = t + 1;
   }
   st.t = t + 1;

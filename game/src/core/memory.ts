@@ -41,17 +41,23 @@ export const sSameDay = (s: number, grade: Grade) =>
   Math.min(S_MAX, s * Math.max(1, Math.exp(W[17] * (GRADE_NUMBER[grade] - 3 + W[18])) * Math.pow(s, -W[19])));
 
 export type UnitMem = { s: number; last: number };
+/** A learned skill's unit: its memory, and whether the skill is mastered (design.md "Philosophy: mastery
+ *  learning"): solved correctly, unaided and rated medium (Good) or easy on a later day than it was taught,
+ *  or at a lesson whose teaching was skipped, and not failed since. */
+export type SkillMem = UnitMem & { mastered: boolean };
 /** Memory of every learned unit, keyed by unit id. Absent = not learned. */
-export type Memory = Record<string, UnitMem>;
+export type Memory = Record<string, SkillMem>;
 
 export const unitRecall = (m: Memory, u: string, t: number) => (m[u] ? recall(m[u].s, t - m[u].last) : 0);
 
-/** Apply one observed outcome for a learned unit at time t; a success at its grade. */
+/** Apply one observed outcome for a learned unit at time t, on a later day than it was last practised; a
+ *  success at its grade. A success rated Good or Easy masters the skill; a failure takes mastery away. */
 export function observe(m: Memory, u: string, ok: boolean, t: number, grade: Grade = "good"): void {
   const cur = m[u];
   if (!cur) return;
   const r = recall(cur.s, t - cur.last);
-  m[u] = { s: ok ? sSuccess(cur.s, r, grade) : Math.min(cur.s, sLapse(cur.s, r)), last: t };
+  m[u] = ok ? { s: sSuccess(cur.s, r, grade), last: t, mastered: cur.mastered || grade !== "hard" }
+    : { s: Math.min(cur.s, sLapse(cur.s, r)), last: t, mastered: false };
 }
 
 /** ∫_a^b recall(s, age) d(age): the forgetting curve's antiderivative (recall is 1 at ages ≤ 0). */

@@ -23,8 +23,10 @@ describe("course guarantees on the daily model", () => {
       while (!state.learned.every(Boolean)) {
         expect(planDay(model, state, budget, 1, 2, 1).actions.map(a => a.kind)).toEqual(["lesson"]);
         const eligible = model.own.map((u, i) => i).filter(i =>
-          !state.learned[model.own[i]] && model.PRE[i].every(p => state.learned[model.own[p]]));
+          !state.learned[model.own[i]] && model.BELOW[i].every(u => state.mastered[u]));
+        // acquired, and mastered by a review in the 100 days before the next plan
         state.learned[model.own[eligible[eligible.length - 1]]] = 1;
+        state.mastered[model.own[eligible[eligible.length - 1]]] = 1;
         state.t += 100;
       }
       const last = new Map<number, number>();

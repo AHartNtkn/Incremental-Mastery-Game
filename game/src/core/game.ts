@@ -414,13 +414,18 @@ export function lessonStability(out: Outcome): number {
   return s;
 }
 
+/** Whether a passed lesson masters its skill: only when the teaching was skipped and the first scored
+ *  problem, the skill's first rating, was rated Good or Easy (design.md "Philosophy: mastery learning"). */
+export const lessonMasters = (out: Outcome): boolean =>
+  out.pass && out.taught === false && !!out.items?.length && out.items[0] !== "hard";
+
 export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[]): { g: GameState; earned: number } {
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
   const cp = coinPractice(g, nodes, day);
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
   practise(mem, [out], 0, day, n.unit, cp.before);
-  if (out.pass) mem[n.unit] = { s: lessonStability(out), last: day.stamp };
+  if (out.pass) mem[n.unit] = { s: lessonStability(out), last: day.stamp, mastered: lessonMasters(out) };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
   let next: GameState = { ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
   let earned = 0;
@@ -474,7 +479,7 @@ function rewardAfter(g: GameState, mem: Memory, minutes: number, nodes: Node[], 
 }
 
 export function buildReward(g: GameState, n: Node, nodes: Node[]): Reward {
-  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: practiceDay(g).stamp } }, n.lessonMin, nodes, { ...g.sites, [n.id]: "built" });
+  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: practiceDay(g).stamp, mastered: false } }, n.lessonMin, nodes, { ...g.sites, [n.id]: "built" });
 }
 
 export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {

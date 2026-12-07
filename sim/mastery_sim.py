@@ -3,9 +3,11 @@
 Model (docs/theory/01, 04, 06, 09):
 - Each topic introduces one component; a topic's task exercises its component
   set K(T) (own component plus encompassed ones).
-- Per-component memory: FSRS-4.5 (fixed difficulty), lapse cap min(H, 1),
-  stability capped at S_MAX. Outcomes per component are observed.
-- Lessons: a frontier topic (all prerequisite topics learned) succeeds with
+- Per-component memory: FSRS-6 (fixed difficulty), stability capped at
+  S_MAX. Outcomes per component are observed.
+- Lessons: a frontier topic (all prerequisite topics mastered: a review on a
+  later day passed since the last failed one; lessons are taught, so a lesson
+  alone never masters) succeeds with
   probability RHO * prod of recalls of its encompassed components (a strictly
   positive noisy-AND gate). A lesson also exercises those components.
 - Daily time budget B (minutes). Rewards: each day, sum over learned topics of
@@ -119,17 +121,19 @@ def lesson_cost(i):
 
 
 class State:
-    __slots__ = ('learned', 's', 'last', 't')
+    __slots__ = ('learned', 'mastered', 's', 'last', 't')
 
     def __init__(self):
         self.learned = np.zeros(N, bool)
+        # mastered: a later-day review passed since the last failed one (design.md, mastery learning)
+        self.mastered = np.zeros(N, bool)
         self.s = np.ones(N)
         self.last = np.zeros(N)
         self.t = 0
 
     def copy(self):
         c = State.__new__(State)
-        c.learned = self.learned.copy(); c.s = self.s.copy()
+        c.learned = self.learned.copy(); c.mastered = self.mastered.copy(); c.s = self.s.copy()
         c.last = self.last.copy(); c.t = self.t
         return c
 
@@ -143,7 +147,17 @@ class State:
 
     def frontier(self):
         return [i for i in range(N) if not self.learned[i]
-                and all(self.learned[p] for p in PREREQ[i])]
+                and all(self.mastered[p] for p in below(i))]
+
+
+def below(i):
+    """Every topic under i: its prerequisites, transitively."""
+    out, stack = set(), list(PREREQ[i])
+    while stack:
+        p = stack.pop()
+        if p not in out:
+            out.add(p); stack.extend(PREREQ[p])
+    return out
 
 
 def score(st):
@@ -214,6 +228,7 @@ def apply_day(st, actions, rng, L=DEFAULT, obs=None):
             st.s[u] = min(S_MAX, st.s[u] + L.gain * (s_new - st.s[u]))
         else:
             st.s[u] = min(st.s[u], s_lapse(st.s[u], r[u]) * L.lapse)
+        st.mastered[u] = ok
         st.last[u] = t + 1
     st.t = t + 1
     return out
