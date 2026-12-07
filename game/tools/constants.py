@@ -259,9 +259,9 @@ def derive(v, kind):
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
     put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["W"][15], FSRS_TARGET, lesson,
-                                                        v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["MAX_INTERVAL"])),
-        "theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within MAX_INTERVAL days where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation)",
-        ["W", "DIFF", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "MAX_INTERVAL"])
+                                                        v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["POOL_HORIZON_DAYS"])),
+        "theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within POOL_HORIZON_DAYS where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation)",
+        ["W", "DIFF", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
     return out
 
 
@@ -340,16 +340,16 @@ def explain_pool():
 
     def n(bound, horizon):
         return posings_within_recall(w, v["DIFF"], w[15], FSRS_TARGET, lesson, bound, fact, decay, horizon)
-    bound, horizon = v["REMEMBER_BOUND"], v["MAX_INTERVAL"]
+    bound, horizon = v["REMEMBER_BOUND"], v["POOL_HORIZON_DAYS"]
     win = recall_window(bound, fact, decay, w[3])
     used = min(win, float(horizon))
     print("Problems per skill (game/tools/constants.py posings_within_recall)\n")
     print("Standard: a problem comes back only once the memory model's recall of its answer is at most")
-    print(f"REMEMBER_BOUND; where recall stays above that for more than MAX_INTERVAL days, no problem comes back")
-    print("within MAX_INTERVAL days.\n")
+    print(f"REMEMBER_BOUND; where recall stays above that for more than POOL_HORIZON_DAYS, no problem comes back")
+    print("within POOL_HORIZON_DAYS.\n")
     print("Parameters")
     print(f"  REMEMBER_BOUND        {bound}  (constants.inputs.json; decisions.md, 'unlikely' read as less likely than not)")
-    print(f"  MAX_INTERVAL          {horizon} days  (FSRS-6's longest interval: the furthest ahead the scheduler plans)")
+    print(f"  POOL_HORIZON_DAYS     {horizon} days  (constants.inputs.json; the project lead, 12-07: ten years is past any time that matters)")
     print(f"  memory of an answer   FSRS-6 card rated Easy once: stability w3 = {float(w[3])} days, decay w20 = {float(-decay)}")
     print(f"  lesson posings        {lesson} on day 0  (1 + LESSON_WRONG_ANSWERS + MAX_SCORED)")
     print(f"  reviews               all rated Hard (w15 = {float(w[15])}), each at recall {FSRS_TARGET}, at least a day apart")
@@ -361,7 +361,7 @@ def explain_pool():
     print("Other standards")
     print(f"  {'recall bound':>12}  {'horizon':>14}  {'recall reaches the bound after':>32}  problems")
     for b in (Fraction(1, 2), 1 - v["DESIRED_RETENTION"]):
-        for h, name in ((365, "1 year"), (3650, "10 years"), (int(horizon), "MAX_INTERVAL")):
+        for h, name in ((365, "1 year"), (3650, "10 years"), (36500, "100 years")):
             wb = recall_window(b, fact, decay, w[3])
             print(f"  {str(b):>12}  {name:>14}  {wb:>27,.0f} days  {n(b, h):>8}")
 
