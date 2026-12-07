@@ -205,14 +205,7 @@ available, they should dominate the other options" (11-26 18:58).
 
 **How puzzles pay.** Each puzzle earns a bonus that grows with how well it's solved. The bonuses from all puzzles are added together, and the total multiplies the town's whole coin income. So a bit of extra bonus is worth the same whichever puzzle it comes from.
 
-- **Monuments are bought with coins, saved for, at most about one a
-  session.** "Having the monuments with their associated problems
-  purchasable only through the secondary currency, I think makes sense"
-  (11-26 19:29). "It should be more expensive than a basic upgrade. Saving
-  up for sounds right, but the player shouldn't have to save up
-  excessively. Specifically, the player should be able to get one per
-  gameplay session, if they desire. But it should be a meaningful cost"
-  (11-27 01:09).
+**What a monument costs.** Monuments are bought with coins and cost more than ordinary upgrades, so they're something you save up for. Their prices should be set so that a player who keeps playing can buy the last one shortly after mastering the subject's final skill, with roughly the same wait between one monument and the next.
 
 ### A10. The town and the screen
 
