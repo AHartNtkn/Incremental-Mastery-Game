@@ -371,17 +371,6 @@ rules that close them:
    class with no new unit is not a node: a combination is a skill only
    through a step beyond its parts, which is then its new unit (the
    project lead, 12-07 00:18; [note 147](../docs/theory/147-combination-skills.md)).
-2. **A gate is a set of items, each with routes.** It certifies the union
-   over items of the calls common to all of that item's routes. Item 1
-   still applies: a multi-item gate whose items introduce different units
-   must be split into one gate per unit.
-3. **The dedicated-gate test is role-neutral.** Choice and scope steps get
-   dedicated gates by the same test as executions, inferences and
-   recognitions, never by a blanket declaration.
-4. **Calls are matched by contract.** A stretch of a route that matches an
-   admitted route of a provider node counts as a call of that node whether
-   or not the tool token appears. Expanding or contracting a transparent
-   tool must leave every route's call set unchanged.
 5. **Menus are declared; a pick does not grade the rejected options.**
    Declare the menu at each action site; the menu class is part of the
    choice's key. A correct pick grades the choice: recognising that the
@@ -392,23 +381,6 @@ rules that close them:
    only where the interface asks for it as an explicit commit, and it has
    its own key (Boolean answer kind). A unit that no gate's route calls is
    not a DAG node, even if a gate for it can be realized.
-6. **Declare the base by "Where the graph starts" (top of this file).**
-   A production is base only when no player the subject is meant for
-   could plausibly fail it; each base production carries `base`, that
-   reason, and `construct.base_of` reads B from them. Keep a base commit
-   in the worked solution. Choosing where to
-   apply an operation is a separate step. A certified free reading
-   supplies a displayed input (§7.16 item 9). Account for every other
-   active production when splitting and assigning units. Players who
-   already hold units can demonstrate them on the fixed graph.
-   [Base rule and placement guarantees, note 43](../docs/theory/archive/43-declaring-the-base-answer.md)
-7. **Generated gates are provisional until realized.** A gate generated
-   from the registry needs one concrete item that replays, has a success,
-   and passes the dedicated-gate test (and the two-distance test where a
-   shortcut is possible). Until then it and its edges are reported as
-   provisional.
-8. **Replaced by §7.16 item 4:** the trace decides what the interface
-   poses, never the reverse.
 9. **Executions, inferences and recognitions are never merged by
    co-occurrence.** Two such steps that always appear together in the bank
    still get separate gates; co-occurrence in a finite bank is an artefact
