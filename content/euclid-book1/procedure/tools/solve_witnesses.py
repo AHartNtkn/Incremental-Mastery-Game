@@ -343,3 +343,43 @@ def equal_bisectors_isosceles(params):
     e = t.step("ax.not_unequal", [n1, n2], "neither angle is greater than the other: the angles ABC and ACB are equal")
     t.step("I.6", [e], "the angles at B and C of the triangle ABC are equal, so the sides opposite them are equal: AB equals AC")
     return g, [("suppose_one_base_angle_greater", t)]
+
+
+# ---------------------------------------------------------------- bisector_divides_unequally (aux:I.20)
+
+@solver("bisector_divides_unequally")
+def bisector_divides_unequally(params):
+    """AB a diameter of the circle with centre O, BP a chord, Q where the
+    bisector of the angle ABP meets the circle: the triangle ABQ is greater
+    than BPQ. The chord BP is less than the diameter (I.20 in the triangle BOP
+    with the radii summed), so BP can be cut off from BA; the triangle so cut
+    off equals BPQ (I.4) and is a part of ABQ."""
+    r, phi, turn = params["OA"], params["P_deg"], params["turn_deg"]
+    O0 = (0, 0)
+    pts = [("O", O0), ("A", _circ_polar(O0, r, 180)), ("B", _circ_polar(O0, r, 0)),
+           ("P", _circ_polar(O0, r, phi)), ("Q", _circ_polar(O0, r, (180 + phi) / 2))]
+    g = place(pts, turn)
+    for x in "BPQ":
+        g[x] = dict(g[x], on=[_circ_circle_obj("O", "A")])
+    g.update(segs("AB", "BP", "BQ", "AQ", "PQ"))
+    g.update(k=_circ_circle_obj("O", "A"), h1=eq([ang("A", "B", "Q")], [ang("P", "B", "Q")]),
+             goal=gt([tri("A", "B", "Q")], [tri("B", "P", "Q")]))
+    t, (O, A, B, Pp, Q) = setup(g, "O", "A", "B", "P", "Q")
+    k = t.g("k")
+    t.step("g.join", [O, Pp], "join OP, a radius")
+    s1 = t.step("I.20", [B, O, Pp], "in the triangle BOP the sides BO, OP together are greater than BP")
+    r1 = t.step("def.circle", [k, O, A, Pp], "P is on the circle: OP equals OA")
+    s2 = t.step("ax.subst", [s1, r1], "so BO, OA together are greater than BP", out=seg("O", "P"))
+    w = t.step("fig.seg_sum", [A, O, B], "O is on the diameter AB: AB is AO and OB together")
+    s3 = t.step("ax.subst", [s2, w], "so the diameter AB is greater than the chord BP")
+    R = t.tool("c.I3.on", [A, B, B, Pp, s3], "R", "from BA, the greater, cut off BR equal to BP")
+    t.step("g.join", [R, Q], "join RQ")
+    a1 = t.step("fig.same_angle", [A, B, Q, R], "R is on BA: the angle RBQ is the angle ABQ")
+    a2 = t.step("ax.trans", [a1, t.g("h1")], "so the angle RBQ equals the angle PBQ, BQ bisecting the angle ABP")
+    c = t.step("ax.common", [B, Q], "BQ is common to the triangles RBQ and PBQ")
+    e = t.step("I.4", [pick(R, eq([seg("B", "R")], [seg("B", "P")])), c, a2],
+               "the triangles RBQ and PBQ have RB, BQ equal to PB, BQ and the angles between them equal: they are equal")
+    w2 = t.step("fig.area_split_tri", [Q, A, B, R], "R is on AB: the triangle ABQ is made up of ARQ and RBQ")
+    w3 = t.step("ax.whole_part_sum", [w2], "the whole triangle ABQ is greater than its part RBQ")
+    t.step("ax.subst", [pick(w3, gt([tri("A", "B", "Q")], [tri("B", "Q", "R")])), pick(e, eq([tri("B", "P", "Q")], [tri("B", "Q", "R")]))], "and RBQ equals PBQ: the triangle ABQ is greater than the triangle BPQ")
+    return g, [("I.20", t)]

@@ -11770,5 +11770,79 @@
    "full": true,
    "mask": []
   }
+ },
+ {
+  "id": "bisector_divides_unequally",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "P",
+   "Q"
+  ],
+  "requested": "AB a diameter of the circle with centre O, BP a chord, and BQ bisecting the angle ABP with Q on the circle: BQ divides the quadrilateral ABPQ into two unequal triangles, ABQ greater than BPQ",
+  "params": {
+   "OA": {
+    "range": [
+     0.2,
+     0.45
+    ],
+    "real": true
+   },
+   "P_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "a:ABQ"
+     ],
+     [
+      "a:PBQ"
+     ]
+    ]
+   ],
+   "lines": [
+    "AOB"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "t:ABQ"
+    ],
+    [
+     "t:BPQ"
+    ]
+   ]
+  ],
+  "constraints": [
+   "P on the semicircle on one side of AB; Q the middle of the arc AP, where the bisector meets the circle",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "fixed": {},
+  "bounds": [],
+  "kind": "proof",
+  "checker": "family",
+  "method": null
  }
 ]
