@@ -1,6 +1,6 @@
 # 155. Par from a solution trace, and one Easy multiple for every problem
 
-**Status:** research (Claude, 2026-12-07), in progress. §2 settles which procedure computes par; §3 states what fixes r and is open. Until both are built, `game/src/core/pace.ts` keeps the per-item spread (§1), which constraint L1 no longer allows. Governs: par (`procedure/durations.py` `item_par`), the pace bands (`game/src/core/pace.ts`), constraints L1.
+**Status:** research (Claude, 2026-12-07). §2 settles which procedure computes par; §3 derives r ≈ 1.50 from the KLM's published variability, under one proposed goal (a skilled run is rated Easy 90% of the time), put to the project lead. Until both are built, `game/src/core/pace.ts` keeps the per-item spread (§1), which constraint L1 no longer allows. Governs: par (`procedure/durations.py` `item_par`), the pace bands (`game/src/core/pace.ts`), constraints L1.
 
 **The question.** Constraint L1, with the project lead's reading of 12-07 03:00: an item is rated Easy when its time t ≤ r·par, Medium when t ≤ r²·par, and Hard past that, with **one multiple r for every problem**, and par computed from the item's solution trace by **one standard procedure** ("2. B, though there should be a standard procedure for calculating par from a specified solution trace so this is meaningful"). Which procedure, and what is r?
 
@@ -25,13 +25,31 @@ A stored worked solution is exactly such a method: every step is a commit, and e
 
 Building it changes only `durations.py`: the box gives one value per feature instead of a range, and `item_par` writes one number per commit.
 
-## 3. r: open
+## 3. r: worked out from the KLM's own data, given one goal
 
-L1 reads "within a small multiple of that, or better, it's considered easy" as t ≤ r·par. With par the KLM prediction, the reading that follows from his words is: **Easy is a time consistent with skilled, error-free execution of the intended method.** r is then the ratio below which a skilled performer's time falls with the probability the game already uses for "the game may be wrong about the player" (0.9, constraints K3 and L9). That needs the distribution of a skilled performer's single-trial time divided by its KLM prediction. The KLM's published accuracy, about 21% root-mean-square error on task means (Card, Moran and Newell 1980), bounds only the mean. If single trials were lognormal with that spread, r would be e^(1.28 × 0.21) ≈ 1.31. That is an illustration, not a result, because trial-to-trial spread is larger than the error on means.
+L1 reads "within a small multiple of that, or better, it's considered easy" as t ≤ r·par. With par the KLM prediction, the reading that follows from his words is: **Easy is a time consistent with skilled, error-free execution of the intended method.** "Consistent" needs a rate: how often a skilled, error-free run may still be rated below Easy. The number the game already uses for how often it may be wrong about the player is 1 − 0.9, FSRS's desired retention, which he chose for the guess bound (L9, 12-07 02:49). The goal proposed here: **a skilled, error-free run is rated Easy with probability 0.9.**
 
-**What settles it.** A published distribution of skilled users' single-trial execution times relative to their KLM predictions, for pointing-and-dragging tasks. If the literature has none, the number is free, and it goes to him as a goal with its trade-off:
+**The data.** The KLM's validation study (Card, Moran and Newell 1980, *Communications of the ACM* 23(7)), run with skilled users of text editors and graphics systems:
 
-- a smaller r rates more correct runs Hard, which makes FSRS-6 grow their stability more slowly, so reviews come sooner;
-- a larger r rates slow correct runs Easy, which spaces reviews out faster.
+- the prediction's root-mean-square error is 21% of the predicted time for a single task;
+- errors are roughly proportional to duration and evenly spread, with no systematic sign;
+- the coefficient of variation of individual observations of one task is 0.31, "the normal variability for behavior of this duration".
 
-This is the next work in this note.
+**The derivation.** Model a skilled, error-free single run's time t on an item with KLM prediction par as lognormal. Two independent sources of spread, both proportional to duration:
+
+- the item's true mean differs from par by the model's error, σ_m = 0.21 on the log scale;
+- one run differs from the item's mean by trial-to-trial variation, σ_t = √ln(1 + 0.31²) = 0.303.
+
+So ln t ~ N(ln par − σ²/2, σ²) with σ = √(σ_m² + σ_t²) = 0.369, taking par as the mean, which is what the KLM predicts. P(t ≤ r·par) = 0.9 then gives
+
+  ln r = z₀.₉·σ − σ²/2 = 1.2816 × 0.369 − 0.068 = 0.405, so **r ≈ 1.50**, and Medium's edge is r² ≈ 2.25.
+
+| Rate a skilled run is rated Easy | r | Medium up to (r²) |
+|---|---|---|
+| 0.80 | 1.28 | 1.65 |
+| **0.90 (proposed)** | **1.50** | **2.25** |
+| 0.95 | 1.71 | 2.94 |
+
+**What it rests on.** The lognormal shape, which the study's proportional errors support. The 0.31 is from adult skilled users of 1980 systems on keyboard-and-mouse tasks, and is applied here to dragging. The grade 4 box is already flagged for the same reason: no source shows that 9- and 10-year-olds fall inside adult KLM ranges (`durations.json`, "speed"). A child or drag-specific coefficient of variation replaces 0.31 when one is sourced. r moves as e^(1.28σ): a CV of 0.4 gives r ≈ 1.64.
+
+**What changes in play.** A smaller r rates more correct runs Hard, which makes FSRS-6 grow their stability more slowly, so reviews come sooner. A larger r rates slow correct runs Easy, which spaces reviews out faster.
