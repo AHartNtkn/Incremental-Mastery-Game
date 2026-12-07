@@ -4,6 +4,8 @@
 
 **Published isn't proof.** A published number or method is used only when we can say why it applies to this game, never just because it was published.
 
+**The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
+
 The locked philosophy sections govern all work: three are below, and
 "Philosophy sections are locked" lists where the rest are. This file
 then says which documents govern each task and how to follow them.
@@ -209,10 +211,6 @@ is a pointer to it.
    content, no learner data or experiments, phrased so the answer is a rule
    Claude can apply alone. Write them straight into `docs/theory/` at the
    next free number and say they are there; do not ask whether to send.
-10. **The project lead is the future Euclid learner.** Reports to him carry process,
-    procedure and numbers only: no Book I theorems, constructions, proof
-    strategies or problem content. He does not review or playtest Book I
-    content. Subject specifics live beside the content, not in `docs/`.
 11. **A research ask is worked out before it is written.** Notes 48 and
     49 asked questions whose answers were useless because the quantities
     had not been worked out first. So, before writing an ask: state the
