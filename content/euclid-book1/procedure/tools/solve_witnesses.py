@@ -541,6 +541,20 @@ def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
                   out=q(G, F, nP, nQ))
 
 
+def _produce_drawn(t, U, B, reason):
+    """Produce UB beyond B; where UB lies within a drawn straight line OB
+    (U between O and B), that line is the one produced. Returns the produced
+    line's other end and the produce."""
+    m = t.coords
+    u_, b_ = U.value["pt"], B.value["pt"]
+    for kind, x, y, _ in t.objs:
+        if kind == "seg" and b_ in (x, y):
+            o = y if x == b_ else x
+            if o != u_ and P.collinear(m[o], m[b_], m[u_]) and P.between(m[o], m[u_], m[b_]):
+                return t.points[o], t.produce(t.points[o], B, reason)
+    return U, t.produce(U, B, reason)
+
+
 def ii14(t, R, A, B, X, Y, pg, rX, perpA=None, names="FGH"):
     """II.14 on the rectangle ABXY, right-angled at B (pg: it is a
     parallelogram; rX: the angle ABX is right), II.5 proved inline. The
@@ -563,19 +577,19 @@ def ii14(t, R, A, B, X, Y, pg, rX, perpA=None, names="FGH"):
     else:
         U, V = X, A        # produce XB by BA; H on AB produced; the parallel at X is XY
     u_, v_ = U.value["pt"], V.value["pt"]
-    ray = t.produce(U, B, f"produce {u_}{b_} beyond {b_}")
-    F = t.tool("c.I3", [ray, U, B, B, V], nF, f"from {u_}{b_} produced cut off {b_}{nF} equal to {b_}{v_}")
+    O_, ray = _produce_drawn(t, U, B, f"produce {u_}{b_} beyond {b_}")
+    F = t.tool("c.I3", [ray, O_, B, B, V], nF, f"from {u_}{b_} produced cut off {b_}{nF} equal to {b_}{v_}")
     G = t.tool("c.I10", [U, F], nG, f"bisect {u_}{nF} at {nG}")
     R.update({nF: F, nG: G})
     circ = t.step("g.circle", [G, F], f"with centre {nG} and radius {nG}{nF} describe a circle")
-    ray2 = t.produce(V, B, f"produce {v_}{b_} beyond {b_}")
+    O2, ray2 = _produce_drawn(t, V, B, f"produce {v_}{b_} beyond {b_}")
     mm = t.coords
     d = P.sub(mm[b_], mm[v_])
     d = (d[0] / math.hypot(*d), d[1] / math.hypot(*d))
     w = P.sub(mm[b_], mm[nG])
     wd = P.dot(w, d)
     s_ = -wd + math.sqrt(wd * wd - P.dot(w, w) + P.dist(mm[nG], mm[nF]) ** 2)
-    H = t.step("g.mark", [circ, ray2, G, F, V, B], f"mark {nH} where {v_}{b_} produced meets the circle",
+    H = t.step("g.mark", [circ, ray2, G, F, O2, B], f"mark {nH} where {v_}{b_} produced meets the circle",
                result=pt(nH, *P.add_at(mm[b_], d, s_)))
     R[nH] = H
     t.step("g.join", [G, H], f"join {nG}{nH}")
@@ -658,4 +672,64 @@ def square_equal_to_figure(params):
     f3 = t.step("lem.square_figure", [sqf, B, H], f"the figure BH{n1}{n2} is the square on BH")
     e = t.step("ax.trans", [f3, e], f"both equal the square on BH: the square BH{n1}{n2} equals the figure ABCD")
     t.step("g.state", [sqf, e], f"so BH{n1}{n2} is a square, and it is equal to the given rectilineal figure ABCD")
+    return g, [("rectangle_then_square", t)]
+
+
+# ---------------------------------------------------------------- square_equal_to_triangle (aux:c.I42)
+
+@solver("square_equal_to_triangle")
+def square_equal_to_triangle(params):
+    """A square equal to a given triangle ABC: in a right angle, the
+    parallelogram LECM equal to the triangle (I.42 on a side, E its middle),
+    right-angled at its end as at E, then the square equal to it (II.14, ii14,
+    on that end, whose sides produced beyond it run clear of the drawn figure).
+    The side is the method's free choice (note 64 J6): the one whose
+    rectangle keeps its readings furthest from their boundaries, the least of
+    its two sides (the far side read against E) and of half their difference
+    (II.14's middle point read against the corner)."""
+    pts = [(k, (params[k + "x"], params[k + "y"])) for k in "ABC"]
+    g = {k: pt(k, *xy) for k, xy in pts}
+    g.update(segs("AB", "BC", "CA"))
+    t, (A, B, C) = setup(g, *"ABC")
+    R = {"A": A, "B": B, "C": C}
+    m = dict(pts)
+    area = abs((m["B"][0] - m["A"][0]) * (m["C"][1] - m["A"][1]) - (m["C"][0] - m["A"][0]) * (m["B"][1] - m["A"][1])) / 2
+    def clear(o):
+        # the rectangle's sides are half the base and the height; II.14 reads its middle point at half their
+        # difference from the corner, and I.29 reads the far side at the height
+        half = P.dist(m[o[1]], m[o[2]]) / 2
+        h = area / half
+        return min(abs(half - h) / 2, half, h)
+    a_, b_, c_ = max(("ABC", "BCA", "CAB"), key=clear)
+    Ap, Bp, Cp = R[a_], R[b_], R[c_]
+    K = free_point(t, "c.I11", [Bp, Bp, Cp], "K", f"at {b_} draw {b_}K at right angles to {b_}{c_}")
+    t.step("g.join", [Bp, K], f"join {b_}K")
+    r = t.tool("c.I42", [Ap, Bp, Cp, K, Bp, Cp], "ELM",
+               f"in the right angle K{b_}{c_} construct the parallelogram LE{c_}M equal to the triangle {a_}{b_}{c_}, E the middle of {b_}{c_}")
+    E, L, M = t.points["E"], t.points["L"], t.points["M"]
+    for x, y in (("L", "E"), (c_, "M"), ("M", "L")):
+        if not t.drawn(x, y):
+            t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
+    R.update(K=K, E=E, L=L, M=M)
+    pg = pick(r, ["pg", P.fig_name("pg", "LE" + c_ + "M")])
+    rK = pick(K, eq([ang(c_, b_, "K")], ["R"]))
+    rE = t.step("ax.trans", [pick(r, eq([ang(c_, "E", "L")], [ang("K", b_, c_)])), rK],
+                f"its angle {c_}EL equals the right angle K{b_}{c_}, so it is a right angle")
+    p = t.step("def.parallelogram", [pg], f"the opposite sides LE and M{c_} of the parallelogram are parallel",
+               result=P.par("EL", c_ + "M"))
+    s = t.step("I.29.int", [p, E, L, Cp, M, E, Cp], f"E{c_} falls on the parallels EL and {c_}M: the angles LE{c_} and E{c_}M together equal two right angles")
+    s = t.step("ax.subst", [s, rE], f"the angle LE{c_} is a right angle", out=ang("L", "E", c_))
+    rC = t.step("ax.cancel", [s], f"take a right angle from both: the angle E{c_}M is a right angle")
+    H, e = ii14(t, R, E, Cp, M, L, pg, rC)
+    e = t.step("ax.trans", [e, pick(r, eq([P.quad("L", "E", c_, "M")], [P.tri(a_, b_, c_)]))],
+               f"which equals the triangle {a_}{b_}{c_}: the square on {c_}H equals the triangle")
+    n1, n2 = fresh_names(t, 2)
+    sq = t.tool("c.I46", [Cp, H], n1 + n2, f"on {c_}H describe the square {c_}H{n1}{n2}")
+    for x, y in (("H", n1), (n1, n2), (n2, c_)):
+        if not t.drawn(x, y):
+            t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
+    sqf = pick(sq, ["sq", P.fig_name("sq", c_ + "H" + n1 + n2)])
+    f3 = t.step("lem.square_figure", [sqf, Cp, H], f"the figure {c_}H{n1}{n2} is the square on {c_}H")
+    e = t.step("ax.trans", [f3, e], f"both equal the square on {c_}H: the square {c_}H{n1}{n2} equals the triangle ABC")
+    t.step("g.state", [sqf, e], f"so {c_}H{n1}{n2} is a square, and it is equal to the given triangle ABC")
     return g, [("rectangle_then_square", t)]
