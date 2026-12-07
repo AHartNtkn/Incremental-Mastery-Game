@@ -48,3 +48,9 @@ parallelograms), and the method has no free choice that moves it. Note 64 J6 the
 method or another method; triangles_parallel_through_diagonal, parallelograms_on_two_sides and
 square_equal_to_figure were fixed that way (methods through the halves of parallelograms, which construct
 no meeting point near another, and the choice of side).
+
+For the problem side, when it starts on this bag: (1) `procedure/faces.json` came in with the problem
+side's port (7b3d682a) and no tool or stage reads or writes it; declare it in a stage or delete it.
+(2) A pick's definition in `skills.json` carries `rivals`, the step library's cards that can conclude
+the needed kind, in place of the sample's union `menu`, and a where-step's definition no longer lists
+`for` (its range is every step its product can serve); a tool that read the old fields reads these.
