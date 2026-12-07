@@ -2731,8 +2731,10 @@ def _side(v):
     return "opposite"
 
 
-reg("rec.between", "recognize", arity=4, run=_between)
-reg("rec.side", "recognize", arity=4, run=_side)
+reg("rec.between", "recognize", arity=4, run=_between,
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
+reg("rec.side", "recognize", arity=4, run=_side,
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
 
 
 def _inside(v):
@@ -2750,7 +2752,8 @@ def _inside(v):
     return "outside"
 
 
-reg("rec.inside", "recognize", arity=4, run=_inside)
+reg("rec.inside", "recognize", arity=4, run=_inside,
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
 
 
 def _ray(v):
@@ -2764,7 +2767,8 @@ def _ray(v):
     return "same" if on_ray(x, vv, a) else "opposite"
 
 
-reg("rec.ray", "recognize", arity=3, run=_ray)
+reg("rec.ray", "recognize", arity=3, run=_ray,
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
 
 
 def _place_on(at, a, b, A, B, at_a=None, at_b=None, measured=False):

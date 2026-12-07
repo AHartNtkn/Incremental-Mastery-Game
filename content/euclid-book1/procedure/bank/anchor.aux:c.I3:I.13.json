@@ -34,13 +34,29 @@
     0.65
    ]
   },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.1875,
+    0.35
+   ]
+  },
   "d1": {
-   "seg": "BC"
+   "seg": "AC"
   },
   "d2": {
-   "seg": "CD"
+   "seg": "AB"
   },
   "d3": {
+   "seg": "BC"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "CD"
+  },
+  "d6": {
    "seg": "BD"
   }
  },
@@ -108,6 +124,24 @@
     },
     {
      "id": "s4",
+     "rule": "rec.side",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "given:D",
+      "given:A"
+     ],
+     "result": "opposite",
+     "reason": "D is on the other side of the straight line CE from A",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether D lies on the same side of the straight line CE as A, or on the other side"
+    },
+    {
+     "id": "s5",
      "rule": "I.13",
      "inputs": [
       "given:D",

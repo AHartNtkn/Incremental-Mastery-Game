@@ -7581,18 +7581,6 @@
    "rule": "def.square_from",
    "weight": 0.0
   },
-  "anchor.rec.between": {
-   "about": "one application of rec.between on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "rec.between",
-   "weight": 0.0
-  },
   "anchor.rec.foot": {
    "about": "one application of rec.foot on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -7603,18 +7591,6 @@
    "params": {},
    "requested": null,
    "rule": "rec.foot",
-   "weight": 0.0
-  },
-  "anchor.rec.inside": {
-   "about": "one application of rec.inside on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "rec.inside",
    "weight": 0.0
   },
   "anchor.rec.meets": {
@@ -7641,18 +7617,6 @@
    "rule": "rec.on_line",
    "weight": 0.0
   },
-  "anchor.rec.ray": {
-   "about": "one application of rec.ray on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "rec.ray",
-   "weight": 0.0
-  },
   "anchor.rec.sector": {
    "about": "one application of rec.sector on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -7663,18 +7627,6 @@
    "params": {},
    "requested": null,
    "rule": "rec.sector",
-   "weight": 0.0
-  },
-  "anchor.rec.side": {
-   "about": "one application of rec.side on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "rec.side",
    "weight": 0.0
   },
   "anchor.suppose": {
@@ -13344,12 +13296,6 @@
     "rule": "def.square_from"
    }
   },
-  "rec.between": {
-   "step": {
-    "kind": "decision",
-    "rule": "rec.between"
-   }
-  },
   "rec.foot": {
    "step": {
     "feature": "where the perpendicular from A on BC will fall: between B and C, at C, or on BC produced beyond C",
@@ -13364,18 +13310,6 @@
     "rule": "rec.foot"
    }
   },
-  "rec.inside": {
-   "step": {
-    "feature": "whether C lies inside the angle BAP, inside the angle vertically opposite it, or neither",
-    "kind": "decision",
-    "options": [
-     "inside",
-     "opposite",
-     "outside"
-    ],
-    "rule": "rec.inside"
-   }
-  },
   "rec.meets": {
    "step": {
     "kind": "decision",
@@ -13388,30 +13322,10 @@
     "rule": "rec.on_line"
    }
   },
-  "rec.ray": {
-   "step": {
-    "kind": "decision",
-    "options": [
-     "same",
-     "opposite"
-    ],
-    "rule": "rec.ray"
-   }
-  },
   "rec.sector": {
    "step": {
     "kind": "decision",
     "rule": "rec.sector"
-   }
-  },
-  "rec.side": {
-   "step": {
-    "kind": "decision",
-    "options": [
-     "same",
-     "opposite"
-    ],
-    "rule": "rec.side"
    }
   },
   "suppose": {

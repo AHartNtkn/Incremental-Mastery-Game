@@ -144,6 +144,23 @@
     },
     {
      "id": "s3",
+     "rule": "rec.ray",
+     "inputs": [
+      "given:G",
+      "given:B",
+      "step:s1"
+     ],
+     "result": "same",
+     "reason": "X lies on the straight line GB: on the ray GB, or beyond G",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether X lies on the ray from G through B or on the ray opposite"
+    },
+    {
+     "id": "s4",
      "rule": "I.17",
      "inputs": [
       "given:F",

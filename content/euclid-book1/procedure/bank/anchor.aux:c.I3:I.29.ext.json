@@ -34,11 +34,6 @@
     0.65
    ]
   },
-  "h1": [
-   "par",
-   "AC",
-   "BD"
-  ],
   "C": {
    "pt": "C",
    "at": [
@@ -46,6 +41,11 @@
     0.35
    ]
   },
+  "h1": [
+   "par",
+   "AC",
+   "BD"
+  ],
   "d1": {
    "seg": "AC"
   },
@@ -129,6 +129,24 @@
     },
     {
      "id": "s4",
+     "rule": "rec.side",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "given:D",
+      "given:C"
+     ],
+     "result": "same",
+     "reason": "D is on the same side of AE as C: BD lies inside the angle EBC",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether D lies on the same side of the straight line AE as C, or on the other side"
+    },
+    {
+     "id": "s5",
      "rule": "I.29.ext",
      "inputs": [
       "given:h1",

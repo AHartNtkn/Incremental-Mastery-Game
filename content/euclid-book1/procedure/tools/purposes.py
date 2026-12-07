@@ -28,12 +28,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from trace import P  # noqa: E402
 
-CONSTRUCTIONS = ("g.join", "g.produce", "g.circle", "g.point", "g.mark")
+CONSTRUCTIONS = ("g.join", "g.produce", "g.circle", "g.point", "g.mark",
+                 "rec.between", "rec.side", "rec.inside", "rec.ray")   # base gestures and readings
 
 
 def chooses(rule):
-    """Whether a step of this rule chooses where it applies (note 147 §4-§5): a base gesture (which points
-    to join, which meeting to mark), or a proposition, taught construction or lemma (which instance of it
+    """Whether a step of this rule chooses where it applies (note 147 §4): a base gesture or reading (which
+    points to join, which meeting to mark, which configuration to read), or a proposition, taught construction or lemma (which instance of it
     to bring about: its binding). A restatement's instance is fixed by the statement it is wanted for, which
     its pick unit tests (note 149)."""
     return rule in CONSTRUCTIONS or P.PURPOSEFUL(rule)
