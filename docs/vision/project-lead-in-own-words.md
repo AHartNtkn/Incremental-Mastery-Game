@@ -638,6 +638,10 @@ it*):
 >
 > The rest of batch 4 look fine.
 
+**2026-12-07 00:18 UTC**, thread "Finalize the Euclid Book I skill bag" (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVSmjZD6yXbCHFLLQM69hvvZ`, a decision card he answered by tapping). *Answering (ours):* the card's question "When a skill is 'doing several skills together', which combinations did you mean?", with options "Only combinations needing something new" ("A combination is its own skill only when it needs a step beyond its parts, such as deciding how they fit; that step is found and recorded as the skill.") and "Every combination a problem uses" ("Every sampled problem's combination is a skill, plus a chain of smaller combinations under it; the bag then depends on which problems were sampled.").
+
+> Chose "Only combinations needing something new".
+
 **2026-12-07 00:19 UTC**, same thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVGqKWnyJjchEEbyGQ2hGr3V`). *Answering (ours):* the new wording for item 24 (each problem's own prerequisite set).
 
 > 24 is correct, though I suspect this one paragraph has information that should be elsewhere?

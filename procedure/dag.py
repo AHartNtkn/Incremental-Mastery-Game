@@ -13,7 +13,9 @@ templates, gate reports, durations) is read; node minutes are the game side's.
 
 The construction, by note 67's clauses:
   C1 an item's admitted routes are its compiled methods, as step sets with wiring;
-  C2 one class per family; its gate is its least feasible realization;
+  C2 one class per family; its gate is its least feasible realization; a class that adds no unit over the
+     nodes it calls is a problem of D, not a node (note 147: a combination is a skill only when it needs
+     something new, the project lead 12-07 00:18);
   C3 a single-step gate per atom: realized when a family's gate does exactly that step on every
      route (base steps aside), else generated and provisional;
   C4 a route calls node u when the route of one of u's problems (its gate's or any other of its families'),
@@ -572,6 +574,23 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         # (decision 2026-12-01 "Process has to earn its place": a playable DAG now beats none).
         raise DagError([f"family {F}: {tried[F][-1]}" for F in sorted(dead)])
     nodes, gen, pred, topo, closure, K, new = pieces
+    # C2: a combination is a skill only when it needs something new (the project lead, 12-07 00:18; note 147).
+    # A class whose gate adds no unit over the nodes it calls is a problem of D, not a node. Its units are each
+    # taught, and K of such a class lies within its predecessors' units (some route's units are mastered there),
+    # so no other node's new unit changes; a node it preceded inherits its predecessors.
+    gone = {v for v in nodes if nodes[v]["kind"] == "composition" and not new[v]}
+    if gone:
+        for v in topo:
+            if v in pred:
+                ps = set()
+                for u in pred[v]:
+                    ps |= pred[u] if u in gone else {u}
+                pred[v] = ps
+        for v in gone:
+            del nodes[v], pred[v]
+        topo = [v for v in topo if v not in gone]
+        closure = {v: {u for u in closure[v] if u not in gone} for v in topo}
+        notes.append(f"{len(gone)} families add no unit over the skills they call: problems of the domain, not skills (note 147)")
     reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
     out_nodes = []
     for v in topo:

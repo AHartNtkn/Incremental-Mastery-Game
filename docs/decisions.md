@@ -2313,3 +2313,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Who: the project lead approved item 30, 12-07 00:20 UTC, after asking whether the paragraph held information that belonged elsewhere (00:19).
 - What: P's "Made for this skill" keeps only each problem's prerequisite set and what it exercises. "Never posed before the player has learned every skill it needs" moves to the locked mastery section; "a skill's problems don't all have to use the same interface" moves to the locked interfaces section, after "A skill's component goes wherever the skill goes"; "problems examined to find skills are never posed" moves to "Sources are evidence", widened to problems we wrote ourselves.
 - Supersedes: the paragraph as approved 00:19.
+
+## 2026-12-07: A combination is a skill only when it needs something new
+
+- Who: the project lead, 12-07 00:18 UTC, choosing "Only combinations needing something new" on a card asking what "doing several skills together" (P, "The graph") meant (docs/vision/project-lead-in-own-words.md).
+- What: a combination of skills is its own skill only through a step beyond its parts, which the worked solution records and which is then the combination's new unit. A gate problem class that adds no unit over the nodes it calls is a problem of the subject's domain, not a node (note 147; P §7.13 item 1, §7.15 item 1; `procedure/dag.py` C2). In Book I that step is the planning of a rider, starting with the choice of each auxiliary construction, which no trace recorded.
+- Why: an independent review of the Book I bag found every one of its 98 composite nodes adding no unit, each one sampled problem: the bag grew with the sample, the composites' definitions were the sampled problems, and P's step 5 had never been run for them.
+- Supersedes: §7.15 item 1's allowance of "a node with no new unit ... when its gate's scored claim is that combination".

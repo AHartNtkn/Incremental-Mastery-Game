@@ -5,8 +5,10 @@
 Writes content/<subject>/skills.json, the one file the problem side reads from the skill side besides
 dag.json, the step library (productions.py) and the taught methods. It carries no sampled problem:
 
-  families   each family's declaration (families.json, and anchor_families.json where the subject writes
-             one): its givens' names, requested result, checker and the rest of its schema, with its
+  families   each written anchor's family (anchor_families.json; no family of families.json crosses, since
+             no family declaration is a skill's definition, note 147 C5): its givens' names, requested
+             result, checker and the rest of its schema; a family of families.json crosses as its kind
+             "domain", its weight and whether it is in scope, nothing more; each with its
              in-scope weight (domain/statements.json, or domain/items.csv where the subject writes no
              statements) under "weight" and whether an in-scope item names it under
              "in_scope"; "weight_of" is the whole in-scope weight. A written anchor's family is declared
@@ -65,7 +67,10 @@ def hook(proc):
 def build(subject):
     subject = pathlib.Path(subject)
     proc = subject / "procedure"
-    fams = json.loads((proc / "families.json").read_text())
+    # no family declaration is a skill's definition (note 147 C5): a node is a step, defined by its step; a
+    # traced family is a problem of D, and for a subject whose families are single problems its declaration
+    # is that problem. Only the written anchors' families, stripped of their figure, cross (below).
+    fams = []
     # a unit the DAG does not teach (a method no problem needs; dag.py choose_methods, note 144) is no skill:
     # neither its step nor its anchor's family is defined
     dag = subject / "dag.json"
@@ -94,6 +99,11 @@ def build(subject):
     fams = [f for f in fams if not f["id"].startswith("step:") or taught is None or f["id"][5:] in taught]
     families = {f["id"]: {**{k: v for k, v in f.items() if k != "id"}, "weight": weight.get(f["id"], 0.0),
                           "in_scope": f["id"] in in_scope} for f in fams}
+    # a traced family crosses as its weight in D alone, for the accounting of D's mass the problem side
+    # keeps (P §7.18 rule 7(d)); its declaration stays here (note 147 C5)
+    for f in json.loads((proc / "families.json").read_text()):
+        families.setdefault(f["id"], {"kind": "domain", "weight": weight.get(f["id"], 0.0),
+                                      "in_scope": f["id"] in in_scope})
     h = hook(proc)
     steps, sampled = {}, {}
     bank = [json.loads(f.read_text()) for f in sorted((proc / "bank").glob("*.json"))]

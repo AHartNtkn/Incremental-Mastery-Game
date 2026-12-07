@@ -1193,7 +1193,8 @@ practise a alone in a lesson does not change it.
 The rule:
 
 1. **Nodes.** One node per gate problem class (a skill with its own whole
-   problem). Generate eligible gates from the registry’s whole-task grammar
+   problem) that adds a unit over the nodes it calls; a class that adds
+   none is a problem of D, not a node ([note 147](../docs/theory/147-combination-skills.md)). Generate eligible gates from the registry’s whole-task grammar
    and select canonical feasible representatives. A tool is the node of
    the problem that provides it. Give a step a dedicated whole gate when
    it can certify the step with only base and declared earlier context.
@@ -1292,9 +1293,10 @@ rules that close them:
    dedicated gate may be taught in a host only when it is the host's only
    new unit; otherwise realize a gate for it or split the host. This
    replaces the "teaching home" of §7.14 item 3. Build check: count new
-   units per node on its witness route and fail above one. A node with no
-   new unit teaches only the combination of its calls; it is allowed when
-   its gate's scored claim is that combination.
+   units per node on its witness route and fail above one. A gate problem
+   class with no new unit is not a node: a combination is a skill only
+   through a step beyond its parts, which is then its new unit (the
+   project lead, 12-07 00:18; [note 147](../docs/theory/147-combination-skills.md)).
 2. **A gate is a set of items, each with routes.** It certifies the union
    over items of the calls common to all of that item's routes. Item 1
    still applies: a multi-item gate whose items introduce different units

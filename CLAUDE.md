@@ -135,6 +135,12 @@ done.
     scheduler's objective; each published memory-model number goes to him
     case by case with what it is used for and why it applies
     ([`docs/constraints.md`](docs/constraints.md) K3–K5, 12-06 23:21).
+10. **A combination is a skill only when it needs something new.** A
+    problem whose steps are all skills already held, with no step beyond
+    them, is a problem of the subject, not a skill; a combination's skill
+    is the step it needs beyond its parts, found and recorded on the
+    worked solution (design.md "Words used in this file", Skill, 12-07
+    00:18; [note 147](docs/theory/147-combination-skills.md)).
 
 **A ruling is recorded in the turn he gives it.** Whoever receives it
 puts his message, verbatim with the date and time (UTC), in `docs/vision/`,

@@ -111,8 +111,14 @@ result.
   player buys with inspiration, it is one **building** on the map, and it
   has its own memory (its own forgetting curve). A skill is single-step or
   composite (how many of each a subject has is in its `dag.json`); a composite's work calls other
-  skills, and its own memory is for doing them together (P §7.13 rule 1:
-  one node per gate problem class, "a skill with its own whole problem").
+  skills, and its own memory is for doing them together. A combination is a
+  skill only when it needs something new: asked what "doing several skills
+  together" meant, the project lead chose "Only combinations needing something
+  new" (12-07 00:18 UTC), whose card read "A combination is its own skill only
+  when it needs a step beyond its parts, such as deciding how they fit; that
+  step is found and recorded as the skill." So a problem whose steps are all
+  skills already held, with nothing beyond them, is a problem of the subject,
+  not a skill ([note 147](theory/147-combination-skills.md)).
   Where his quotes say "topic" or "lesson" for the thing bought, it means
   a skill.
   The project lead, 12-02 01:11: "Composite skills are perfectly legitimate, as

@@ -1,6 +1,6 @@
 # 147. When a combination is a skill
 
-**Status:** research (Claude, 2026-12-07); in progress. Governs: Which composite nodes a bag teaches; what a composite skill's definition is; P §7.3 steps 5-6, §7.13 item 1, §7.15 item 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4). The project lead was asked once what "doing several skills together" means (12-07); §2 works on the reading recommended to him, and his answer replaces this line.
+**Status:** rule (Claude, 2026-12-07), carried into P §7.13 item 1 and §7.15 item 1 and built in `procedure/dag.py` (C2). The project lead, asked what "doing several skills together" meant, chose "Only combinations needing something new" (12-07 00:18 UTC; design.md "Words used in this file", Skill). Governs: which composite nodes a bag teaches; what a composite skill's definition is. §4 (the key of a construction choice) is worked out in Book I's `tools/purposes.py`.
 
 **The question.** `procedure/dag.py` makes one node per traced family (its clause C2) and gives
 it as components every unit on its route (C6). A family whose route adds no unit over the nodes it

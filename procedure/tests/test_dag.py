@@ -58,25 +58,25 @@ class Build(unittest.TestCase):
         self.assertEqual(n["a"]["defined_by"], ["pa"])                  # realized single-step gate (C3)
         self.assertIn("generated_gate", n["b"])                   # generated, provisional (C3, C9)
         self.assertEqual(n["b"]["status"], "provisional")
-        self.assertEqual(n["FAB"]["prereqs"], ["a", "b"])
-        self.assertEqual(n["FABB"]["prereqs"], ["FAB"])           # transitive reduction (C5)
-        self.assertTrue(n["FABB"]["composite"])                   # composite skill (C7), its own unit
-        self.assertEqual(n["FABB"]["newUnit"], "FABB")
-        self.assertEqual(n["FABB"]["components"], ["a", "b"])
+        # a combination that adds no unit over the skills it calls is a problem of D, not a node (C2; note 147)
+        self.assertNotIn("FAB", n)
+        self.assertNotIn("FABB", n)
+        self.assertTrue(any("note 147" in x for x in d["notes"]))
         self.assertNotIn("c", n)                                  # a unit no route uses is not a node
 
     def test_least_realization_and_practice(self):
         d = self.build({"pab": item("F", AB), "pabb": item("F", ABBS)})
         n = {x["id"]: x for x in d["nodes"]}
-        self.assertEqual(n["F"]["defined_by"], ["pab"])                 # least by constructor count (C2)
+        self.assertNotIn("F", n)                                        # adds no unit (note 147)
+        self.assertEqual(sorted(n), ["a", "b"])
 
     def test_one_method_per_problem(self):
         # a problem with two methods: each is its own way of doing it, and the bag keeps the one whose units the
         # other problems already need (fewest units); the other method's units are not skills (note 144)
         d = self.build({"q": item("F", *TWO), "p": item("G", AB), "pc": item("step:c", [st("c1", "c", ["given:x"], "decision")])})
         n = {x["id"]: x for x in d["nodes"]}
-        self.assertNotIn("anyOf", n["F"])
-        self.assertEqual(n["F"]["prereqs"], ["a", "c"])     # the method needing c alone beside a, not d and e
+        self.assertNotIn("F", n)                            # its kept method adds no unit (note 147)
+        self.assertEqual(sorted(n), ["a", "b", "c"])        # the method needing c alone beside a, not d and e
         self.assertNotIn("d", n)
         self.assertNotIn("e", n)
 
@@ -98,7 +98,9 @@ class Build(unittest.TestCase):
         two = [st("b1", "b", ["given:x", "given:y"]), st("s", "ans", ["product:b1"])]
         three = [st("b1", "b", ["given:x", "given:y", "given:z"]), st("a1", "a", ["product:b1"]), st("s", "ans", ["product:a1"])]
         d = self.build({"pb": item("step:b", two), "q": item("H", three), "pa": item("step:a", A)})
-        self.assertIn("b", {x["id"]: x for x in d["nodes"]}["H"]["prereqs"])
+        # H calls b in its three-input form, so its gate adds no unit and it is not a node (note 147); were the
+        # form not provided, b would be H's new unit and H a node
+        self.assertNotIn("H", {x["id"]: x for x in d["nodes"]})
 
     def test_mutual_containment_is_refused(self):
         # two families with one body: a cycle of distinct nodes, refused (§7.13 item 2; note 35 L1, L2)
@@ -109,10 +111,8 @@ class Build(unittest.TestCase):
     def test_declared_equivalence_is_one_class(self):
         # the subject declares the two families one task: one node, both families on it (note 35 L1; note 67 C5)
         d = self.build({"p": item("F1", AB), "q": item("F2", AB)}, eq={"F2": "F1"})
-        comp = [n for n in d["nodes"] if n.get("families") and "F1" in n["families"]]
-        self.assertEqual(len(comp), 1)
-        self.assertEqual(comp[0]["families"], ["F1", "F2"])
-        self.assertEqual(comp[0]["defined_by"], ["p"])
+        # no cycle is refused; the one class adds no unit, so it is a problem of D (note 147)
+        self.assertEqual(sorted(x["id"] for x in d["nodes"]), ["a", "b"])
 
     def test_bad_equivalence_is_refused(self):
         for eq in ({"F2": "F9"}, {"F2": "F2"}, {"F2": "F1", "F1": "F3"}):
