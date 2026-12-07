@@ -1,5 +1,5 @@
 // Countdowns and forecasts for the screen. Every bar on the screen shows how
-// long until it fills and what happens then (docs/brainstorm/09-the-screen.md,
+// long until it fills and what happens then (a brainstorm note (removed 2026-12-07; see git history),
 // "Every bar counts down"). These read the core state; they change nothing.
 
 import { DAY_MS, latticeMs, nowMs, type GameState } from "../core/game";

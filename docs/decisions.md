@@ -44,7 +44,7 @@ keeps the history.
   drag can reach, and a grader that reads the final state. There is no
   typed input anywhere: every step is a drag (the project lead 2026-12-01 18:18,
   design.md A7). Reasoning:
-  [`brainstorm/06`](brainstorm/06-declarative-dragging-for-skill-tests.md).
+  a brainstorm note (removed 2026-12-07; see git history).
 - **Moves and time are tracked against mastery (the project lead).** Every drop is
   logged as a named move with its time, so wasted or unproductive moves
   (illegal moves, moves undone, moves that don't advance toward the goal) and
@@ -74,7 +74,7 @@ keeps the history.
   do only what the DAG doesn't teach (and what paper and the drawing tools do
   by themselves).
 - **Composition (the project lead's ask; design by Claude in
-  [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md)):** each
+  a brainstorm note (removed 2026-12-07; see git history)):** each
   skill has one interface, used wherever the skill is used. When a parent
   skill's move needs a sub-skill's result, it leaves a hole that the player
   fills through the sub-skill's own interface, opened in place. A problem's
@@ -116,7 +116,7 @@ keeps the history.
   zero until something reads guide timing, and any positive delay shows a
   countdown. See "The game's guide shows each direction at once".)*
 - **Details (Claude, in
-  [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §8):**
+  a brainstorm note (removed 2026-12-07; see git history) §8):**
   default marking comes from the graph (a stage's own and integrative units
   are instructional); a step becomes instructional for a correction when the
   player's error was inside it; annotations live with each skill's interface
@@ -137,7 +137,7 @@ keeps the history.
 - **Consequence (Claude):** the game observes close to the per-component
   outcomes the scheduler results assumed, where a plain game sees one
   right/wrong per problem. Details in
-  [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §4; how to
+  a brainstorm note (removed 2026-12-07; see git history) §4; how to
   turn per-interface times and errors into per-skill evidence is
   [`theory/23`](theory/archive/23-interface-composition-ask.md) C7.
 
@@ -147,7 +147,7 @@ The researchers' answers to
 [`theory/23`](theory/archive/23-interface-composition-ask.md) are in
 [`theory/25`](theory/archive/25-interface-composition-answer.md). Adopted as
 build rules; details in
-[`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §9.
+a brainstorm note (removed 2026-12-07; see git history) §9.
 
 - **Log ownership, never infer it.** Every committing move has a unique id,
   one owning unit and one step label; calls are typed by callee and input;
@@ -246,7 +246,7 @@ build rules; details in
 - **He does not review or playtest Book I** problems, lessons, annotations
   or solutions. Quality of subject content rests on the automated gates
   and independent fresh reviewers
-  ([brainstorm 08](brainstorm/08-building-teaching-interfaces.md) §§4–5).
+  (brainstorm 08 §§4–5).
   Human testing of an interface's feel uses a subject he already knows
   (for example the 4th-grade slice) on the same engine. Subject specifics
   of the interfaces live beside the content (`content/euclid-book1/`),
@@ -838,7 +838,7 @@ Grade 4 writes no such file and is unchanged: its check passes.
 
 **Why.** The project lead, 2026-11-26 16:01, after playing the prototype (the project lead's words (file removed 2026-12-07; see git history)): a filling bar alone doesn't show it is moving or what happens when it fills, and "If the player can't predict what will happen, there's missing indicators."
 
-**Governs:** What the player sees: docs/brainstorm/09-the-screen.md, game/src/ui/
+**Governs:** What the player sees: a brainstorm note (removed 2026-12-07; see git history), game/src/ui/
 
 ## 2026-11-26. The game's guide shows each direction at once
 

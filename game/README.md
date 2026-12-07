@@ -30,7 +30,7 @@ Text is only what is essential, and the test is that the player can always
 predict what happens next ([design.md](../docs/design.md), "Philosophy: the player's screen"): every bar
 shows a ticking countdown and the icon of what comes when it fills. Anything to do shows as a
 bubble over the town; tapping a bubble is the only way into a task. The
-design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-screen.md).
+design is in a brainstorm note (removed 2026-12-07; see git history).
 
 - **Bubbles.** Research over a built building (a review), build over a plot
   (a lesson, showing its price and what it adds), harvest over a building

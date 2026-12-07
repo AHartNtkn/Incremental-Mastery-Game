@@ -62,6 +62,12 @@
 
 **Tasks come to the player.** When a building has something to do, a bubble appears over it, and doing the task clears the bubble. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
 
+**One tap.** A bubble is the whole offer: it shows what it costs and what it brings, and one tap does it, with no confirming step.
+
+**No system words.** Words like "lesson", "review", "mastery" or "scheduler" never appear on screen. The player sees buildings, bubbles and bars, not the machinery's names for them.
+
+**The town grows outward.** An empty plot appears only once its skill can be built. So the town grows as the player learns, and each new building is a surprise.
+
 **The player can always predict what happens next.** Anything coming up shows when it will arrive and what it will bring. A bar that fills over time also shows a countdown, so the player can see it moving. Before buying something or starting a task, the player can see what they will get for it. Nothing makes the player wait without showing why and for how long. If the player can't predict what something will do, an indicator is missing.
 
 **Only essential text.** Text is short and plain, at most two sentences at a time, and written for people. Nothing on screen is there just because the game has it, such as a log or internal numbers.

@@ -1,6 +1,6 @@
 """Does the clock the economy runs on decide whether daily time budgets matter?
 
-Companion to docs/brainstorm/03-fair-progress-across-playtimes.md.
+Companion to a brainstorm note (removed 2026-12-07; see git history)
 Runs the 'ma' scheduler of sim/mastery_sim.py at several daily budgets on the
 same synthetic graph and learner, and for each topic count n reports:
 

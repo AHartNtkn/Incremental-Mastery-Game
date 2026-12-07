@@ -2,7 +2,7 @@
 
 Subject content: the project lead is the learner for this subject and does not read
 this file (decision 2026-11-25). The organization and gates are in
-`docs/brainstorm/08-building-teaching-interfaces.md`; code is in
+a brainstorm note (removed 2026-12-07; see git history); code is in
 `interfaces/`.
 
 ## Workspace and gestures

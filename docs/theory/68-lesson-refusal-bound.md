@@ -15,7 +15,7 @@ at each commit site; the third refusal at a site ends the item**. The
 corrective walk follows. Governs: interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** In a lesson the session refuses a wrong commit with its
-reason and lets the player try again ([brainstorm 07](../brainstorm/07-composing-skill-interfaces.md)
+reason and lets the player try again (brainstorm 07
 §5, ~~adopted by note 25~~: no decision or text of note 25 adopts §5, and the decision 2026-11-24 that adopts note 25 points to brainstorm 07 §9; the lesson's refusal rests on the decision 2026-11-24 "Interfaces never perform a step that is a skill" (Consequences), as [note 110](110-undo-and-test-tries.md) 2.5 reads it); a guided walk refuses any move it did not direct
 (`session.ts`, `guide.ts`). Nothing bounds how many commits one item
 refuses. [Note 44](archive/44-standard-durations-answer.md) item 4 needs every
