@@ -187,10 +187,7 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Where inspiration comes from.** Every skill you've learned is a building. Each time you pass its lesson or review it, the game schedules the next review, and until then the building slowly fills with inspiration for you to collect. The better you did, the later the next review and the more the building makes. When the review comes due, the building stops filling until you do the review, so putting it off gains nothing. Failing a review brings the next one sooner, so the building makes less. The exact amount for a given wait is worked out from the economy's rules, not picked by hand.
 
-- **A building stops being worth wringing.** "as you get more and more
-  boosts ... the research bar fills up slower and slower. And so
-  intrinsically, you have to move on to new things in order to get more
-  number" (11-23 20:48).
+**Reviews grow income.** The better you know a skill, the more inspiration its building makes per day. Each good review raises that rate, and a failed review lowers it.
 
 ### A4. Buying skills: buildings and lessons
 
