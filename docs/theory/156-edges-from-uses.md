@@ -57,7 +57,7 @@ below is taken over all problems, which can only make it smaller.
 
 `content/grade4/procedure/domain/screen.py` computes Inv as `procedure/dag.py` does (the units of the
 steps whose products a use reads, back to the givens, and for a choice the step it is made on), over
-the methods dag.py keeps, leaving out written anchors and the problems written to extend the bank. Its
+the methods dag.py kept when it ran, leaving out written anchors and the problems written to extend the bank (`dag.py` now counts those problems, and the choices on the steps a use reads, §5, so its edges can differ from this table). Its
 `--choices` rows, for the 22 choice steps that in-scope problems use:
 
 | unit | choice | uses | problems | families | uses on givens only | every use involves |
