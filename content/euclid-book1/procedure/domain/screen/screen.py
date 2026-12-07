@@ -87,17 +87,11 @@ def covered(k, have, P):
     return bool(readings) and all(r in have for r in readings)
 
 
-# What a declared input `fact` of these productions is (productions.DECL leaves it generic): the greater
-# side I.18 turns into the greater angle, the greater angle I.19 turns into the greater side; every other
-# generic `fact` input is an equality or a right angle.
-GENERIC_GT = {"I.18": ">:s", "I.19": ">:a"}
-
-
 def _takes_gt(rule, kind, P):
     """Whether a step of `rule` can take an inequality of this kind (`>:s`, `>:a`) as an input."""
     d = P.DECL.get(rule)
     toks = {t for sig in (d[0] if d else []) for t in sig}
-    return GENERIC_GT.get(rule) == kind or any(kind in t.split("|") or t == f"fact:{kind}" for t in toks)
+    return any(kind in t.split("|") or t == f"fact:{kind}" for t in toks)
 
 
 def bound(keys, P):
@@ -106,9 +100,13 @@ def bound(keys, P):
     proposition-level step reaches it (note 147 §4), so only when the sketch has another one that can
     take what it concludes. An inequality stays an inequality of its kind through every restatement
     outside a reductio (and a reductio's inside reaches nothing outside it), so a step concluding only
-    inequalities chooses only when S has a step that takes an inequality of that kind. The gestures are
+    inequalities chooses only when S has a step that takes an inequality of that kind (productions.DECL).
+    The gestures are
     always possible."""
-    keys = [x for k in keys for x in ([r for r in P.PRODUCTIONS if r.startswith(k + ".")] or [k])]
+    # a sketch's key names its production and every reading of it (I.26: I.26.asa, I.26.aas; c.I3: c.I3,
+    # c.I3.on), since a sketch does not say which reading its trace will use
+    keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
+            or [k]]
     pl = {k for k in keys if P.PURPOSEFUL(k)}
     out = {f"aux:{g}" for g in GESTURES}
     for c in pl:
