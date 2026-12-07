@@ -6,6 +6,8 @@
 
 **The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
 
+**What research questions may contain.** A question sent to the outside researchers is about how we build the game and its content, such as how to set prices or how to find a subject's skills. It never asks about the subject matter itself, never asks for experiments or player data, and is worded so the answer is a rule we can apply ourselves.
+
 The locked philosophy sections govern all work: three are below, and
 "Philosophy sections are locked" lists where the rest are. This file
 then says which documents govern each task and how to follow them.
@@ -207,10 +209,6 @@ is a pointer to it.
    of edge. One new unit per lesson.
 8. **Interfaces never perform a step that is a skill** (2026-11-24). The
    player commits every step, base steps included.
-9. **Research asks are about procedure only** (2026-11-24): no subject
-   content, no learner data or experiments, phrased so the answer is a rule
-   Claude can apply alone. Write them straight into `docs/theory/` at the
-   next free number and say they are there; do not ask whether to send.
 11. **A research ask is worked out before it is written.** Notes 48 and
     49 asked questions whose answers were useless because the quantities
     had not been worked out first. So, before writing an ask: state the
