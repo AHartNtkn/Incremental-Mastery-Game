@@ -4,7 +4,7 @@
 
 ## 1. The rule now
 
-The project lead agreed to FSRS-6's published defaults on 12-06 23:28, and its default desired retention is 0.9. On 12-07 (02:26, 02:30, 02:32) he made explicit what that means for the schedule. A unit's review comes due when its recall at the end of a day would fall below 0.9, and that is all. The player decides how many due reviews to do, and nothing depends on their minutes (constraints.md K3, I12). Under this retention, a unit's interval is its stability.
+The project lead agreed to FSRS-6's published defaults on 12-06 23:28, and its default desired retention is 0.9. On 12-07 (02:26, 02:30, 02:32) he made explicit what that means for the schedule. A unit's review comes due when its recall at the end of a day would fall below 0.9, and that is all. The player decides how many due reviews to do, and nothing depends on their minutes (the constraints file (removed 2026-12-07; see git history) K3, I12). Under this retention, a unit's interval is its stability.
 
 We had put a second goal of our own on top of this: note 46's objective (maximise long-run recall, then bias), stated to him as K3 on 12-06. Without a budget, that goal reads as "review every skill every day". That conclusion was an artifact of scoring by time-averaged recall in a model with no cost for over-frequent review. It is not a fact about memory: the spacing effect says over-frequent review hurts durable retention. Our claim is retracted (note 152 §2).
 

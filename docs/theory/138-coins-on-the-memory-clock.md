@@ -6,7 +6,7 @@
 
 ## 0. What each coin value comes from
 
-Every coin value starts from the project lead's constraints in [`docs/constraints.md`](../constraints.md). The memory model enters only where a constraint involves learning or reviews (C2, C11, and C5 through when the content ends).
+Every coin value starts from the project lead's constraints in the constraints file (removed 2026-12-07; see git history). The memory model enters only where a constraint involves learning or reviews (C2, C11, and C5 through when the content ends).
 
 | Value | Constraints | Memory model enters? | Status |
 |---|---|---|---|

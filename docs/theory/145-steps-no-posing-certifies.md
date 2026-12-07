@@ -39,7 +39,7 @@ each later posing. The scheduler (note 42) certifies a verdict from scored votes
 skill-free pass rate is at most g. Over the lesson and the first k reviews, what is the least
 number of posings, and at which times, such that the probability that a player who does not
 hold the table passes every one of them is at most the bound the scheduler's objective requires
-(`docs/constraints.md` K4)? If the answer is finite, the step is certified over its first
+(the constraints file (removed 2026-12-07; see git history) K4)? If the answer is finite, the step is certified over its first
 reviews instead of at its lesson, and the rule is: pose all of V at the lesson and at each of
 the first k reviews, and count the unit mastered only after all of them. If it is not, the
 step cannot be certified apart from the gates that use it, and the locked text needs the

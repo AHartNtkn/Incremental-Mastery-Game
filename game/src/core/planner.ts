@@ -1,4 +1,4 @@
-// The day's plan: FSRS-6's own schedule at its published default desired retention (constraints.md K3;
+// The day's plan: FSRS-6's own schedule at its published default desired retention (the constraints file (removed 2026-12-07; see git history) K3;
 // decisions 2026-12-07 "The schedule does not plan around how long a player studies" and "Scheduling is
 // FSRS-6's own, with nothing of ours over it"; note 153). A unit is due on the day its interval since its last
 // practice runs out (memory.ts nextInterval); the day's reviews retrieve every due unit, and every ready lesson
