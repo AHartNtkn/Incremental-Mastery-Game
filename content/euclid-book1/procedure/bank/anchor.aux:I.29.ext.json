@@ -4,130 +4,128 @@
  "item": null,
  "anchor_of": "I.29.ext",
  "written_anchor": "aux:I.29.ext",
- "taken_from": "isosceles_least_perimeter",
+ "taken_from": "parallel_bisects_other_side",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AC",
-   "BD"
+   "AB",
+   "EF"
   ],
-  "B": {
-   "pt": "B",
+  "E": {
+   "pt": "E",
    "at": [
-    0.4375,
-    0.65
+    0.625,
+    0.475
    ]
   },
-  "D": {
-   "pt": "D",
+  "F": {
+   "pt": "F",
    "at": [
-    0.6875,
-    0.65
+    0.5,
+    0.8
+   ],
+   "on": [
+    {
+     "seg": "EK"
+    },
+    {
+     "seg": "BC"
+    }
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.1875,
-    0.35
+    0.4,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.6875,
-    0.35
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.6875,
-    0.95
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AB"
-     ],
-     [
-      "s:BE"
-     ]
-    ]
+    0.85,
+    0.8
    ]
   },
   "h2": [
    "=",
    [
-    "a:ACB"
+    "a:BAE"
    ],
    [
-    "a:BAC"
+    "a:DAE"
    ]
   ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.275,
+    0.475
+   ]
+  },
   "h3": [
    "=",
    [
-    "a:ACB"
+    "a:ADE"
    ],
    [
-    "a:CBD"
+    "a:CFE"
    ]
   ],
   "h4": [
    "=",
    [
-    "s:BC"
+    "s:AD"
    ],
    [
-    "s:BE"
-   ]
-  ],
-  "h5": [
-   "=",
-   [
-    "s:BD"
-   ],
-   [
-    "s:BD"
+    "s:EF"
    ]
   ],
   "d1": {
-   "seg": "AC"
-  },
-  "d2": {
    "seg": "AB"
   },
-  "d3": {
+  "d2": {
    "seg": "BC"
   },
+  "d3": {
+   "seg": "AC"
+  },
   "d4": {
-   "seg": "AD"
+   "seg": "DE"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.375,
+    1.125
+   ]
   },
   "d5": {
-   "seg": "CD"
-  },
-  "d6": {
-   "seg": "BD"
-  },
-  "d7": {
-   "seg": "AE"
-  },
-  "d8": {
-   "seg": "DE"
+   "seg": "EK"
   },
   "l1": [
    "line",
-   "ABE"
+   "ADB"
   ],
-  "d9": {
-   "seg": "BE"
-  },
   "l2": [
    "line",
-   "CDE"
+   "AEC"
+  ],
+  "l3": [
+   "line",
+   "EFK"
+  ],
+  "l4": [
+   "line",
+   "BFC"
   ]
  },
  "traces": [
@@ -139,27 +137,27 @@
      "rule": "I.29.ext",
      "inputs": [
       "given:h1",
-      "given:B",
-      "given:D",
+      "given:E",
+      "given:F",
       "given:A",
-      "given:C",
       "given:B",
+      "given:E",
       "given:A",
-      "given:E"
+      "given:C"
      ],
      "result": [
       "=",
       [
-       "a:BAC"
+       "a:BAE"
       ],
       [
-       "a:DBE"
+       "a:CEF"
       ]
      ],
-     "reason": "BD is parallel to AC and AE falls on them: the exterior angle EBD equals the interior opposite angle BAC, so that: the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC",
+     "reason": "EF is parallel to AB and AC falls on them: the exterior angle CEF equals the interior opposite angle EAB, so that: the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC",
      "aux": {
-      "for": "I.4",
-      "at": "s13"
+      "for": "I.26.asa",
+      "at": "s20"
      }
     },
     {
@@ -172,51 +170,33 @@
      "result": [
       "=",
       [
-       "a:ACB"
+       "a:CEF"
       ],
       [
-       "a:DBE"
+       "a:DAE"
       ]
      ],
-     "reason": "so the angle EBD equals the angle BCA"
+     "reason": "so the angle CEF equals the angle DAE"
     },
     {
      "id": "s3",
-     "rule": "ax.trans",
+     "rule": "I.26.asa",
      "inputs": [
       "step:s2",
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "a:CBD"
-      ],
-      [
-       "a:DBE"
-      ]
-     ],
-     "reason": "and so the angle EBD equals the angle DBC"
-    },
-    {
-     "id": "s4",
-     "rule": "I.4",
-     "inputs": [
+      "given:h3",
       "given:h4",
-      "given:h5",
-      "step:s3",
-      "given:B",
-      "given:C",
+      "given:A",
       "given:D",
-      "given:B",
-      "given:D",
-      "given:E"
+      "given:E",
+      "given:E",
+      "given:F",
+      "given:C"
      ],
      "result": [
       [
        "=",
        [
-        "s:CD"
+        "s:CF"
        ],
        [
         "s:DE"
@@ -225,32 +205,23 @@
       [
        "=",
        [
-        "a:BCD"
+        "s:AE"
        ],
        [
-        "a:BED"
+        "s:CE"
        ]
       ],
       [
        "=",
        [
-        "a:BDC"
+        "a:AED"
        ],
        [
-        "a:BDE"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BCD"
-       ],
-       [
-        "t:BDE"
+        "a:ECF"
        ]
       ]
      ],
-     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC"
+     "reason": "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC"
     }
    ]
   }

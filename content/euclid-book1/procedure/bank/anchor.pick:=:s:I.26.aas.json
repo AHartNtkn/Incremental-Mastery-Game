@@ -4,77 +4,99 @@
  "item": null,
  "anchor_of": "I.26.aas",
  "written_anchor": "pick:=:s:I.26.aas",
- "taken_from": "isosceles_perpendiculars_sum",
+ "taken_from": "circle_in_a_triangle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:AED"
+    "a:FBG"
    ],
    [
-    "a:AHD"
+    "a:FBK"
    ]
   ],
   "h2": [
    "=",
    [
-    "a:ADH"
+    "a:BGF"
    ],
    [
-    "a:DAE"
+    "a:BKF"
    ]
   ],
   "h3": [
    "=",
    [
-    "s:AD"
+    "s:BF"
    ],
    [
-    "s:AD"
+    "s:BF"
    ]
   ],
-  "D": {
-   "pt": "D",
+  "F": {
+   "pt": "F",
    "at": [
-    0.413159597,
-    0.381607969
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.292377784,
-    0.466180304
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.233159597,
-    0.381607969
-   ]
-  },
-  "H": {
-   "pt": "H",
-   "at": [
-    0.35394141,
-    0.466180305
+    0.494485258,
+    0.502488055
    ],
    "on": [
     {
-     "seg": "DK"
+     "seg": "BD"
     },
     {
-     "seg": "AG"
+     "seg": "CE"
     }
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.833159597,
-    0.381607969
+    0.31,
+    0.39
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.39448623978,
+    0.55400270075
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AKF"
+     ]
+    ]
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.494485258,
+    0.39
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BGF"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.48,
+    0.72
    ]
   },
   "d1": {
@@ -83,77 +105,72 @@
   "C": {
    "pt": "C",
    "at": [
-    0.533159597,
-    0.810052371
+    0.71,
+    0.39
    ]
   },
   "d2": {
-   "seg": "AC"
-  },
-  "d3": {
    "seg": "BC"
   },
-  "d4": {
-   "seg": "DE"
+  "d3": {
+   "seg": "AC"
   },
-  "K": {
-   "pt": "K",
+  "D": {
+   "pt": "D",
    "at": [
-    0.113159597,
-    0.810052371
+    0.626943542336,
+    0.583253178425
+   ]
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.380915642441,
+    0.561765787076
    ]
   },
   "d5": {
-   "seg": "DK"
-  },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.635765639984,
-    0.663515755241
-   ]
+   "seg": "CE"
   },
   "d6": {
-   "seg": "AG"
+   "seg": "FG"
+  },
+  "d7": {
+   "seg": "FK"
   },
   "l1": [
    "line",
-   "ADB"
+   "BFD"
   ],
   "l2": [
    "line",
-   "AEC"
+   "CFE"
   ],
-  "F": {
-   "pt": "F",
-   "at": [
-    0.694983827,
-    0.578943419
-   ]
-  },
   "l3": [
-   "line",
-   "BFC"
-  ],
-  "l4": [
    "line",
    "BGC"
   ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.586770252001,
+    0.566807899303
+   ]
+  },
+  "l4": [
+   "line",
+   "AHC"
+  ],
   "l5": [
    "line",
-   "DHK"
+   "AKB"
   ],
-  "l6": [
-   "line",
-   "AHG"
-  ],
-  "d7": {
-   "seg": "DF"
-  },
-  "l7": [
-   "line",
-   "BFGC"
-  ]
+  "d8": {
+   "seg": "FH"
+  }
  },
  "traces": [
   {
@@ -166,48 +183,47 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:D",
-      "given:E",
-      "given:A",
-      "given:A",
-      "given:H",
-      "given:D"
+      "given:F",
+      "given:B",
+      "given:K",
+      "given:F",
+      "given:B",
+      "given:G"
      ],
      "result": [
       [
        "=",
        [
-        "s:AH"
+        "s:BG"
        ],
        [
-        "s:DE"
+        "s:BK"
        ]
       ],
       [
        "=",
        [
-        "s:AE"
+        "s:FG"
        ],
        [
-        "s:DH"
+        "s:FK"
        ]
       ],
       [
        "=",
        [
-        "a:ADE"
+        "a:BFG"
        ],
        [
-        "a:DAH"
+        "a:BFK"
        ]
       ]
      ],
-     "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH",
+     "reason": "two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG",
      "pick": {
       "goal": "=:s",
       "menu": [
        "I.26.aas",
-       "I.6",
        "ax.add",
        "ax.common",
        "ax.doubles",

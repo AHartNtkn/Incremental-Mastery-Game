@@ -4,82 +4,117 @@
  "item": null,
  "anchor_of": "def.III.6",
  "written_anchor": "def.III.6",
- "taken_from": "segment_containing_angle",
+ "taken_from": "segment_and_sector_on_a_chord",
  "params": {},
  "givens": {
   "o1": {
    "circle": [
     "O",
-    "A"
+    "X"
    ]
   },
-  "A": {
-   "pt": "A",
+  "X": {
+   "pt": "X",
    "at": [
-    0.402486373,
-    0.586361579
+    0.3405,
+    0.5935
    ]
   },
-  "C": {
-   "pt": "C",
+  "W": {
+   "pt": "W",
    "at": [
-    0.056299557,
-    0.766575029
+    0.621135764,
+    0.54677676
    ],
    "on": [
     {
      "circle": [
       "O",
-      "A"
+      "X"
      ]
     }
    ]
   },
-  "B": {
-   "pt": "B",
+  "Y": {
+   "pt": "Y",
    "at": [
-    0.107241942,
-    0.379629202
-   ],
-   "on": [
-    {
-     "seg": "CF"
-    },
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
+    0.6805,
+    0.5935
    ]
   },
+  "h1": [
+   "on",
+   "Y",
+   "OX"
+  ],
   "O": {
    "pt": "O",
    "at": [
-    0.182486373,
-    0.586361579
+    0.5105,
+    0.748419334
+   ],
+   "on": [
+    {
+     "circle": [
+      "X",
+      "Z"
+     ]
+    },
+    {
+     "seg": "KM"
+    }
    ]
   },
   "d1": {
-   "seg": "AC"
+   "seg": "XY"
   },
-  "F": {
-   "pt": "F",
+  "Z": {
+   "pt": "Z",
    "at": [
-    0.125071776813,
-    0.244198162538
+    0.123955217289,
+    0.671013592876
    ]
   },
   "d2": {
-   "seg": "CF"
+   "circle": [
+    "X",
+    "Z"
+   ]
   },
   "d3": {
-   "seg": "AB"
+   "seg": "OX"
+  },
+  "d4": {
+   "seg": "OY"
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.5105,
+    0.5935
+   ]
   },
   "l1": [
    "line",
-   "FBC"
-  ]
+   "XMY"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.5105,
+    0.9335
+   ]
+  },
+  "l2": [
+   "line",
+   "KOM"
+  ],
+  "d5": {
+   "seg": "XZ"
+  },
+  "d6": {
+   "seg": "KM"
+  }
  },
  "traces": [
   {
@@ -90,16 +125,17 @@
      "rule": "def.III.6",
      "inputs": [
       "given:o1",
-      "given:A",
-      "given:C",
-      "given:B"
+      "given:X",
+      "given:W",
+      "given:Y",
+      "given:h1"
      ],
      "result": [
       "segment",
-      "OA",
-      "ACB"
+      "OX",
+      "XWY"
      ],
-     "reason": "the straight line AB and the circumference through C contain a segment of the circle"
+     "reason": "the chord XY and the circumference XWY contain a segment of the circle"
     }
    ]
   }

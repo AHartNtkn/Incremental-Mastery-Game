@@ -195,6 +195,14 @@
    "title": "aux:I.18",
    "role": null
   },
+  "aux:I.19": {
+   "title": "aux:I.19",
+   "role": null
+  },
+  "aux:I.24": {
+   "title": "aux:I.24",
+   "role": null
+  },
   "aux:I.26.aas": {
    "title": "aux:I.26.aas",
    "role": null
@@ -231,6 +239,10 @@
    "title": "aux:I.30",
    "role": null
   },
+  "aux:I.32.cor1": {
+   "title": "aux:I.32.cor1",
+   "role": null
+  },
   "aux:I.32.ext": {
    "title": "aux:I.32.ext",
    "role": null
@@ -255,12 +267,20 @@
    "title": "aux:I.38",
    "role": null
   },
+  "aux:I.39": {
+   "title": "aux:I.39",
+   "role": null
+  },
   "aux:I.4": {
    "title": "aux:I.4",
    "role": null
   },
   "aux:I.40": {
    "title": "aux:I.40",
+   "role": null
+  },
+  "aux:I.41": {
+   "title": "aux:I.41",
    "role": null
   },
   "aux:I.43": {
@@ -305,6 +325,10 @@
   },
   "aux:c.I2": {
    "title": "aux:c.I2",
+   "role": null
+  },
+  "aux:c.I22": {
+   "title": "aux:c.I22",
    "role": null
   },
   "aux:c.I23": {
@@ -2068,6 +2092,20 @@
    ]
   },
   {
+   "id": "c.I3.on",
+   "title": "c.I3.on",
+   "newUnit": "c.I3.on",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "c.I3.on"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.c.I3.on"
+   ]
+  },
+  {
    "id": "ax.trans",
    "title": "ax.trans",
    "newUnit": "ax.trans",
@@ -2093,6 +2131,20 @@
    "status": "provisional",
    "families": [
     "anchor.def.parallelogram_from"
+   ]
+  },
+  {
+   "id": "ax.halves",
+   "title": "ax.halves",
+   "newUnit": "ax.halves",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "ax.halves"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.ax.halves"
    ]
   },
   {
@@ -2194,6 +2246,20 @@
    ]
   },
   {
+   "id": "c.I22",
+   "title": "c.I22",
+   "newUnit": "c.I22",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "c.I22"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.c.I22"
+   ]
+  },
+  {
    "id": "c.I23",
    "title": "c.I23",
    "newUnit": "c.I23",
@@ -2247,20 +2313,6 @@
    "status": "provisional",
    "families": [
     "anchor.c.I3"
-   ]
-  },
-  {
-   "id": "c.I3.on",
-   "title": "c.I3.on",
-   "newUnit": "c.I3.on",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "c.I3.on"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.c.I3.on"
    ]
   },
   {
@@ -2345,20 +2397,6 @@
    "status": "provisional",
    "families": [
     "anchor.c.I9"
-   ]
-  },
-  {
-   "id": "ax.halves",
-   "title": "ax.halves",
-   "newUnit": "ax.halves",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ax.halves"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.ax.halves"
    ]
   },
   {
@@ -2555,20 +2593,6 @@
    "status": "provisional",
    "families": [
     "anchor.rec.on_line"
-   ]
-  },
-  {
-   "id": "c.I22",
-   "title": "c.I22",
-   "newUnit": "c.I22",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "c.I22"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.c.I22"
    ]
   },
   {
@@ -4210,6 +4234,27 @@
    ]
   },
   {
+   "id": "aux:I.24",
+   "title": "aux:I.24",
+   "newUnit": "aux:I.24",
+   "composite": false,
+   "prereqs": [
+    "I.18",
+    "I.24",
+    "ax.subst"
+   ],
+   "components": [
+    "I.18",
+    "I.24",
+    "aux:I.24",
+    "ax.subst"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.24"
+   ]
+  },
+  {
    "id": "aux:I.29.int",
    "title": "aux:I.29.int",
    "newUnit": "aux:I.29.int",
@@ -5047,6 +5092,61 @@
    ]
   },
   {
+   "id": "aux:I.19",
+   "title": "aux:I.19",
+   "newUnit": "aux:I.19",
+   "composite": false,
+   "prereqs": [
+    "I.19",
+    "c.I3.on"
+   ],
+   "components": [
+    "I.19",
+    "aux:I.19",
+    "c.I3.on"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.19"
+   ]
+  },
+  {
+   "id": "aux:c.I3.on",
+   "title": "aux:c.I3.on",
+   "newUnit": "aux:c.I3.on",
+   "composite": false,
+   "prereqs": [
+    "I.5",
+    "c.I3.on"
+   ],
+   "components": [
+    "I.5",
+    "aux:c.I3.on",
+    "c.I3.on"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:c.I3.on"
+   ]
+  },
+  {
+   "id": "pick:=:s:c.I3.on",
+   "title": "pick:=:s:c.I3.on",
+   "newUnit": "pick:=:s:c.I3.on",
+   "composite": false,
+   "prereqs": [
+    "c.I3.on"
+   ],
+   "components": [
+    "c.I3.on",
+    "pick:=:s:c.I3.on"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:s:c.I3.on"
+   ]
+  },
+  {
    "id": "aux:I.26.aas",
    "title": "aux:I.26.aas",
    "newUnit": "aux:I.26.aas",
@@ -5094,13 +5194,13 @@
    "newUnit": "aux:I.29.ext",
    "composite": false,
    "prereqs": [
+    "I.26.asa",
     "I.29.ext",
-    "I.4",
     "ax.trans"
    ],
    "components": [
+    "I.26.asa",
     "I.29.ext",
-    "I.4",
     "aux:I.29.ext",
     "ax.trans"
    ],
@@ -5368,6 +5468,27 @@
    ]
   },
   {
+   "id": "aux:I.39",
+   "title": "aux:I.39",
+   "newUnit": "aux:I.39",
+   "composite": false,
+   "prereqs": [
+    "I.34",
+    "I.39",
+    "def.parallelogram_from"
+   ],
+   "components": [
+    "I.34",
+    "I.39",
+    "aux:I.39",
+    "def.parallelogram_from"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.39"
+   ]
+  },
+  {
    "id": "aux:I.40",
    "title": "aux:I.40",
    "newUnit": "aux:I.40",
@@ -5403,6 +5524,122 @@
    "status": "provisional",
    "families": [
     "anchor.pick:pg:def.parallelogram_from"
+   ]
+  },
+  {
+   "id": "aux:I.32.cor1",
+   "title": "aux:I.32.cor1",
+   "newUnit": "aux:I.32.cor1",
+   "composite": false,
+   "prereqs": [
+    "I.28.int",
+    "I.32.cor1",
+    "ax.cancel",
+    "ax.halves",
+    "ax.subst"
+   ],
+   "components": [
+    "I.28.int",
+    "I.32.cor1",
+    "aux:I.32.cor1",
+    "ax.cancel",
+    "ax.halves",
+    "ax.subst"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.32.cor1"
+   ]
+  },
+  {
+   "id": "aux:I.41",
+   "title": "aux:I.41",
+   "newUnit": "aux:I.41",
+   "composite": false,
+   "prereqs": [
+    "I.39",
+    "I.41",
+    "ax.halves",
+    "ax.trans"
+   ],
+   "components": [
+    "I.39",
+    "I.41",
+    "aux:I.41",
+    "ax.halves",
+    "ax.trans"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.41"
+   ]
+  },
+  {
+   "id": "pick:=:S:ax.halves",
+   "title": "pick:=:S:ax.halves",
+   "newUnit": "pick:=:S:ax.halves",
+   "composite": false,
+   "prereqs": [
+    "ax.halves"
+   ],
+   "components": [
+    "ax.halves",
+    "pick:=:S:ax.halves"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:S:ax.halves"
+   ]
+  },
+  {
+   "id": "pick:=:a:ax.halves",
+   "title": "pick:=:a:ax.halves",
+   "newUnit": "pick:=:a:ax.halves",
+   "composite": false,
+   "prereqs": [
+    "ax.halves"
+   ],
+   "components": [
+    "ax.halves",
+    "pick:=:a:ax.halves"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:a:ax.halves"
+   ]
+  },
+  {
+   "id": "pick:=:s:ax.halves",
+   "title": "pick:=:s:ax.halves",
+   "newUnit": "pick:=:s:ax.halves",
+   "composite": false,
+   "prereqs": [
+    "ax.halves"
+   ],
+   "components": [
+    "ax.halves",
+    "pick:=:s:ax.halves"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:s:ax.halves"
+   ]
+  },
+  {
+   "id": "pick:=:t:ax.halves",
+   "title": "pick:=:t:ax.halves",
+   "newUnit": "pick:=:t:ax.halves",
+   "composite": false,
+   "prereqs": [
+    "ax.halves"
+   ],
+   "components": [
+    "ax.halves",
+    "pick:=:t:ax.halves"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:t:ax.halves"
    ]
   },
   {
@@ -5713,6 +5950,42 @@
    ]
   },
   {
+   "id": "aux:c.I22",
+   "title": "aux:c.I22",
+   "newUnit": "aux:c.I22",
+   "composite": false,
+   "prereqs": [
+    "c.I12",
+    "c.I22"
+   ],
+   "components": [
+    "aux:c.I22",
+    "c.I12",
+    "c.I22"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:c.I22"
+   ]
+  },
+  {
+   "id": "pick:=:s:c.I22",
+   "title": "pick:=:s:c.I22",
+   "newUnit": "pick:=:s:c.I22",
+   "composite": false,
+   "prereqs": [
+    "c.I22"
+   ],
+   "components": [
+    "c.I22",
+    "pick:=:s:c.I22"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:s:c.I22"
+   ]
+  },
+  {
    "id": "pick:=:a:c.I23",
    "title": "pick:=:a:c.I23",
    "newUnit": "pick:=:a:c.I23",
@@ -5856,42 +6129,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:=:s:c.I3"
-   ]
-  },
-  {
-   "id": "aux:c.I3.on",
-   "title": "aux:c.I3.on",
-   "newUnit": "aux:c.I3.on",
-   "composite": false,
-   "prereqs": [
-    "I.5",
-    "c.I3.on"
-   ],
-   "components": [
-    "I.5",
-    "aux:c.I3.on",
-    "c.I3.on"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:c.I3.on"
-   ]
-  },
-  {
-   "id": "pick:=:s:c.I3.on",
-   "title": "pick:=:s:c.I3.on",
-   "newUnit": "pick:=:s:c.I3.on",
-   "composite": false,
-   "prereqs": [
-    "c.I3.on"
-   ],
-   "components": [
-    "c.I3.on",
-    "pick:=:s:c.I3.on"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:s:c.I3.on"
    ]
   },
   {
@@ -6046,12 +6283,12 @@
    "newUnit": "aux:c.I9",
    "composite": false,
    "prereqs": [
-    "c.I12",
+    "I.32.sum",
     "c.I9"
    ],
    "components": [
+    "I.32.sum",
     "aux:c.I9",
-    "c.I12",
     "c.I9"
    ],
    "status": "provisional",
@@ -6074,74 +6311,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:=:a:c.I9"
-   ]
-  },
-  {
-   "id": "pick:=:S:ax.halves",
-   "title": "pick:=:S:ax.halves",
-   "newUnit": "pick:=:S:ax.halves",
-   "composite": false,
-   "prereqs": [
-    "ax.halves"
-   ],
-   "components": [
-    "ax.halves",
-    "pick:=:S:ax.halves"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:S:ax.halves"
-   ]
-  },
-  {
-   "id": "pick:=:a:ax.halves",
-   "title": "pick:=:a:ax.halves",
-   "newUnit": "pick:=:a:ax.halves",
-   "composite": false,
-   "prereqs": [
-    "ax.halves"
-   ],
-   "components": [
-    "ax.halves",
-    "pick:=:a:ax.halves"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:a:ax.halves"
-   ]
-  },
-  {
-   "id": "pick:=:s:ax.halves",
-   "title": "pick:=:s:ax.halves",
-   "newUnit": "pick:=:s:ax.halves",
-   "composite": false,
-   "prereqs": [
-    "ax.halves"
-   ],
-   "components": [
-    "ax.halves",
-    "pick:=:s:ax.halves"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:s:ax.halves"
-   ]
-  },
-  {
-   "id": "pick:=:t:ax.halves",
-   "title": "pick:=:t:ax.halves",
-   "newUnit": "pick:=:t:ax.halves",
-   "composite": false,
-   "prereqs": [
-    "ax.halves"
-   ],
-   "components": [
-    "ax.halves",
-    "pick:=:t:ax.halves"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:t:ax.halves"
    ]
   },
   {
@@ -6620,23 +6789,6 @@
    ]
   },
   {
-   "id": "pick:=:s:c.I22",
-   "title": "pick:=:s:c.I22",
-   "newUnit": "pick:=:s:c.I22",
-   "composite": false,
-   "prereqs": [
-    "c.I22"
-   ],
-   "components": [
-    "c.I22",
-    "pick:=:s:c.I22"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:s:c.I22"
-   ]
-  },
-  {
    "id": "pick:=:a+=:qt+pg:c.I42",
    "title": "pick:=:a+=:qt+pg:c.I42",
    "newUnit": "pick:=:a+=:qt+pg:c.I42",
@@ -6995,6 +7147,6 @@
   }
  ],
  "notes": [
-  "98 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
+  "104 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }

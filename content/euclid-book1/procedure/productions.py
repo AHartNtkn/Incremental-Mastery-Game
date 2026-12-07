@@ -4518,12 +4518,12 @@ DECL = {
     "def.parallelogram": ([[PG]], {"par"}),
     "def.parallelogram_from": ([_P4 + [PAR, PAR]], {"pg"}),
     "def.rhombus": ([["fact:rh|sq"]], {"=:s"}),
-    "def.right": ([[F] + _P4], {"=:a"}),
+    "def.right": ([["fact:=:a"] + _P4], {"=:a"}),
     "I.4": ([["fact:=:s", "fact:=:s", "fact:=:a"]], {"=:s", "=:a", "=:t"}),
-    "I.5": ([[F]], {"=:a"}),
-    "I.6": ([[F]], {"=:s"}),
+    "I.5": ([["fact:=:s"]], {"=:a"}),
+    "I.6": ([["fact:=:a"]], {"=:s"}),
     "I.8": ([["fact:=:s", "fact:=:s", "fact:=:s"]], {"=:a"}),
-    "I.13": ([_P4, _P4 + [F]], {"=:a"}),
+    "I.13": ([_P4, _P4 + ["fact:line"]], {"=:a"}),
     "I.15": ([_P5], {"=:a"}),
     "I.16": ([_P4], {">:a"}),
     "I.17": ([_P3], {">:a"}),
@@ -4532,7 +4532,7 @@ DECL = {
     "I.20": ([_P3], {">:s"}),
     **{r: ([["fact:=:a", "fact:=:a", "fact:=:s"] + _P6], {"=:s", "=:a"}) for r in ("I.26.asa", "I.26.aas")},
     "I.27": ([["fact:=:a"] + _P6], {"par"}),
-    "I.28.int": ([[F] + _P6], {"par"}),
+    "I.28.int": ([["fact:=:a"] + _P6], {"par"}),
     "I.28.ext": ([["fact:=:a"] + _P7], {"par"}),
     "I.29.alt": ([[PAR] + _P6], {"=:a"}),
     "I.29.int": ([[PAR] + _P6], {"=:a"}),
@@ -4549,10 +4549,10 @@ DECL = {
     "I.38": ([["fact:=:s", PAR] + _P6], {"=:t"}),
     "I.39": ([["fact:=:t", "fact:=:t"] + _P6], {"par"}),
     "I.40": ([["fact:=:t", "fact:=:t|=:s"] + _P6], {"par"}),
-    "I.47": ([[F]], {"=:S"}),
+    "I.47": ([["fact:=:a"]], {"=:S"}),
     "I.48": ([["fact:=:S"]], {"=:a"}),
-    "lem.equal_squares": ([[F]], {"=:s"}),
-    "lem.sq_of_equal": ([[F]], {"=:S"}),
+    "lem.equal_squares": ([["fact:=:S"]], {"=:s"}),
+    "lem.sq_of_equal": ([["fact:=:s"]], {"=:S"}),
     "lem.square_figure": ([["fact:sq", PT, PT]], {"=:Sq"}),
     "g.state": ([["fact*"]], None),
     "c.I1": ([[PT, PT]], {"=:s"}),
@@ -4604,7 +4604,7 @@ DECL = {
     # --- area: Book II Defs. 1, 2
     "def.II.1": ([[PG, "fact:=:a"]], {"=:qr"}),
     "def.II.2": ([[PG, PG, PG] + [PT] * 9], {"=:nq"}),
-    "lem.rect_of_equal": ([[F, F]], {"=:r"}),
+    "lem.rect_of_equal": ([["fact:=:s", "fact:=:s"]], {"=:r"}),
     # --- quad: the common figure, the denial of a denial
     "ax.common_figure": ([_P3, _P4], {"=:t", "=:q"}),
     "ax.not_not": ([[F]], None),
@@ -4654,7 +4654,9 @@ def port_ok(tok, x):
     tok = tok.split("{")[0].rstrip("*")       # a count is the signature's, not the carrier's
     if not tok.startswith("fact:"):
         return True
-    f = None if is_point(x) else one_fact(x)
+    # a point a construction made carries the construction's fact, and stands
+    # for it where a production takes that fact (I.5 on the point cut off)
+    f = one_fact(x)
     return f is not None and fact_kind(f) in tok[5:].split("|")
 
 

@@ -4,77 +4,58 @@
  "item": null,
  "anchor_of": "c.I12",
  "written_anchor": "c.I12",
- "taken_from": "isosceles_perpendiculars_sum",
+ "taken_from": "triangle_on_three_sides_perpendiculars",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
+  "K": {
+   "pt": "K",
    "at": [
-    0.233159597,
-    0.381607969
+    0.392,
+    1.002726522961
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:FK"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:CD"
+     ],
+     [
+      "s:GK"
+     ]
+    ]
    ]
   },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.833159597,
-    0.381607969
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.533159597,
-    0.810052371
-   ]
-  },
-  "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "AC"
-  },
-  "d3": {
-   "seg": "BC"
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.413159597,
-    0.381607969
-   ]
-  },
-  "l1": [
-   "line",
-   "ADB"
-  ],
-  "E": {
-   "pt": "E",
-   "at": [
-    0.292377784,
-    0.466180304
-   ]
-  },
-  "l2": [
-   "line",
-   "AEC"
-  ],
   "F": {
    "pt": "F",
    "at": [
-    0.694983827,
-    0.578943419
+    0.32,
+    0.65
    ]
   },
-  "l3": [
-   "line",
-   "BFC"
-  ],
-  "d4": {
-   "seg": "DE"
+  "G": {
+   "pt": "G",
+   "at": [
+    0.62,
+    0.65
+   ]
   },
-  "d5": {
-   "seg": "DF"
+  "d1": {
+   "seg": "FG"
+  },
+  "d2": {
+   "seg": "FK"
+  },
+  "d3": {
+   "seg": "GK"
   }
  },
  "traces": [
@@ -85,15 +66,15 @@
      "id": "s1",
      "rule": "c.I12",
      "inputs": [
-      "given:A",
-      "given:B",
-      "given:C"
+      "given:K",
+      "given:F",
+      "given:G"
      ],
      "result": {
-      "pt": "G",
+      "pt": "L",
       "at": [
-       0.635765639984,
-       0.663515755241
+       0.392,
+       0.65
       ],
       "facts": [
        [
@@ -102,25 +83,24 @@
          "R"
         ],
         [
-         "a:AGB"
+         "a:FLK"
         ]
        ]
       ]
      },
-     "reason": "from A let fall AG perpendicular to BC, so that: AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB",
-     "free": "either extremity of the base: from A to BC, or from B to AC"
+     "reason": "from K let fall the perpendicular KL on FG"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:K",
       "step:s1"
      ],
      "result": {
-      "seg": "AG"
+      "seg": "KL"
      },
-     "reason": "join AG"
+     "reason": "join KL"
     }
    ]
   }

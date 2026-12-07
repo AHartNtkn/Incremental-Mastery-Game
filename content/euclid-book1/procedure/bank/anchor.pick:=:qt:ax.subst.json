@@ -4,28 +4,26 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:=:qt:ax.subst",
- "taken_from": "trapezium_midline_halves",
+ "taken_from": "parallelograms_two_sides_and_angle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "t:ADM",
-    "t:DMN"
+    "q:ABCD"
    ],
    [
-    "t:BCM",
-    "t:CMN"
+    "t:ABD",
+    "t:BCD"
    ]
   ],
   "h2": [
    "=",
    [
-    "q:ADNM"
+    "t:ABD"
    ],
    [
-    "t:ADM",
-    "t:DMN"
+    "t:BCD"
    ]
   ]
  },
@@ -43,21 +41,21 @@
      "result": [
       "=",
       [
-       "q:ADNM"
+       "q:ABCD"
       ],
       [
-       "t:BCM",
-       "t:CMN"
+       "t:ABD",
+       "t:ABD"
       ]
      ],
-     "reason": "AMD and MND together make AMND",
+     "reason": "the triangle BCD equals ABD: ABCD is twice the triangle ABD",
      "pick": {
       "goal": "=:qt",
       "menu": [
+       "I.41",
        "ax.add",
        "ax.doubles",
        "ax.subst",
-       "ax.trans",
        "c.I42",
        "c.I44",
        "fig.area_split"

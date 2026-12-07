@@ -1,0 +1,835 @@
+{
+ "id": "parallels_through_diagonal_joins_parallel",
+ "family": "parallels_through_diagonal_joins_parallel",
+ "params": {
+  "AB": 0.5,
+  "AD": 0.35,
+  "angle_A_deg": 65,
+  "K_frac": 0.35,
+  "turn_deg": 10
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.237654256,
+    0.308795842
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.730058132,
+    0.395619931
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.820644798,
+    0.73369397
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.328240922,
+    0.646869882
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.269359589,
+    0.427121756
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.441700946,
+    0.457510187
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.761763465,
+    0.513945845
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.409995613,
+    0.339184273
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.500582279,
+    0.677258313
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "sAC": {
+   "seg": "AC"
+  },
+  "sHL": {
+   "seg": "HL"
+  },
+  "sEF": {
+   "seg": "EF"
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ],
+  "h2": [
+   "par",
+   "AB",
+   "HL"
+  ],
+  "h3": [
+   "par",
+   "AD",
+   "EF"
+  ],
+  "l1": [
+   "line",
+   "AHD"
+  ],
+  "l2": [
+   "line",
+   "AKC"
+  ],
+  "l3": [
+   "line",
+   "BLC"
+  ],
+  "l4": [
+   "line",
+   "HKL"
+  ],
+  "l5": [
+   "line",
+   "AEB"
+  ],
+  "l6": [
+   "line",
+   "DFC"
+  ],
+  "l7": [
+   "line",
+   "EKF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "complements",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "the opposite sides AD and BC of the parallelogram are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "the opposite sides AB and DC of the parallelogram are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h3",
+      "given:E",
+      "given:F",
+      "given:K"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "EK"
+     ],
+     "reason": "K is on EF, so EK is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "I.30",
+     "inputs": [
+      "step:s3",
+      "step:s1",
+      "given:A",
+      "given:D",
+      "given:E",
+      "given:K",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "EK"
+     ],
+     "reason": "EK and BC are both parallel to AD, so they are parallel to one another, so that: AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal",
+     "aux": {
+      "for": "I.43",
+      "at": "s10"
+     },
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "I.30",
+     "inputs": [
+      "given:h2",
+      "step:s2",
+      "given:A",
+      "given:B",
+      "given:H",
+      "given:L",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "par",
+      "CD",
+      "HL"
+     ],
+     "reason": "HL and DC are both parallel to AB, so they are parallel to one another, so that: AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal",
+     "aux": {
+      "for": "I.43",
+      "at": "s10"
+     },
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:K",
+      "given:H",
+      "given:h2",
+      "step:s3",
+      "given:B",
+      "given:L",
+      "given:D"
+     ],
+     "result": [
+      "pg",
+      "AEKH"
+     ],
+     "reason": "AE is parallel to HK and AH to EK: AEKH is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:K",
+      "given:L",
+      "given:C",
+      "given:F",
+      "step:s5",
+      "step:s4",
+      "given:D",
+      "given:H",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "pg",
+      "CFKL"
+     ],
+     "reason": "KL is parallel to FC and KF to LC: KLCF is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:L",
+      "given:H",
+      "given:h2",
+      "step:s1",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "ABLH"
+     ],
+     "reason": "AB is parallel to HL and AH to BL: ABLH is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:D",
+      "step:s2",
+      "given:h3",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "ADFE"
+     ],
+     "reason": "AE is parallel to DF and AD to EF: AEFD is a parallelogram",
+     "pick": {
+      "goal": "pg",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "def.parallelogram_from"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "I.43",
+     "inputs": [
+      "given:h1",
+      "step:s6",
+      "step:s7",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:E",
+      "given:L",
+      "given:F",
+      "given:H",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BEKL"
+      ],
+      [
+       "q:DFKH"
+      ]
+     ],
+     "reason": "AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal, so that: the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL",
+     "aux": {
+      "for": "I.39",
+      "at": "s24"
+     },
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.43",
+       "ax.common_figure",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:L",
+      "given:H",
+      "given:E",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABLH"
+      ],
+      [
+       "q:AEKH",
+       "q:BEKL"
+      ]
+     ],
+     "reason": "EK cuts ABLH into AEKH and EBLK",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:D",
+      "given:K",
+      "given:H"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADFE"
+      ],
+      [
+       "q:AEKH",
+       "q:DFKH"
+      ]
+     ],
+     "reason": "HK cuts AEFD into AEKH and HKFD",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABLH"
+      ],
+      [
+       "q:AEKH",
+       "q:DFKH"
+      ]
+     ],
+     "reason": "put HKFD for its equal EBLK: ABLH is AEKH with HKFD",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s13",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABLH"
+      ],
+      [
+       "q:ADFE"
+      ]
+     ],
+     "reason": "both are AEKH with HKFD: the parallelograms ABLH and AEFD are equal",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "given:H"
+     ],
+     "result": {
+      "seg": "EH"
+     },
+     "reason": "join EH, so that: the parallelogram HLBA and the triangle HLE are on the same base HL and between the same parallels HL and AB: the parallelogram is double of the triangle",
+     "aux": {
+      "for": "I.41",
+      "at": "s18"
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "given:L"
+     ],
+     "result": {
+      "seg": "EL"
+     },
+     "reason": "join EL, so that: the parallelogram HLBA and the triangle HLE are on the same base HL and between the same parallels HL and AB: the parallelogram is double of the triangle",
+     "aux": {
+      "for": "I.41",
+      "at": "s18"
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "g.join",
+     "inputs": [
+      "given:H",
+      "given:F"
+     ],
+     "result": {
+      "seg": "FH"
+     },
+     "reason": "join HF, so that: the parallelogram EFDA and the triangle EFH are on the same base EF and between the same parallels EF and AD: the parallelogram is double of the triangle",
+     "aux": {
+      "for": "I.41",
+      "at": "s19"
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "I.41",
+     "inputs": [
+      "given:h2",
+      "step:s8",
+      "given:H",
+      "given:L",
+      "given:B",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABLH"
+      ],
+      [
+       "t:EHL",
+       "t:EHL"
+      ]
+     ],
+     "reason": "the parallelogram HLBA and the triangle HLE are on the same base HL and between the same parallels HL and AB: the parallelogram is double of the triangle, so that: the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL",
+     "aux": {
+      "for": "I.39",
+      "at": "s24"
+     },
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "I.41",
+     "inputs": [
+      "given:h3",
+      "step:s9",
+      "given:E",
+      "given:F",
+      "given:D",
+      "given:A",
+      "given:H"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADFE"
+      ],
+      [
+       "t:EFH",
+       "t:EFH"
+      ]
+     ],
+     "reason": "the parallelogram EFDA and the triangle EFH are on the same base EF and between the same parallels EF and AD: the parallelogram is double of the triangle, so that: the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL",
+     "aux": {
+      "for": "I.39",
+      "at": "s24"
+     },
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s18",
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADFE"
+      ],
+      [
+       "t:EHL",
+       "t:EHL"
+      ]
+     ],
+     "reason": "so the triangle HLE twice equals the parallelogram AEFD",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s20",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "t:EFH",
+       "t:EFH"
+      ],
+      [
+       "t:EHL",
+       "t:EHL"
+      ]
+     ],
+     "reason": "which is the triangle EFH twice",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "ax.common_figure",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "t:EFH"
+      ],
+      [
+       "t:EHL"
+      ]
+     ],
+     "reason": "halves of equals are equal: the triangle HLE equals the triangle EFH",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "g.join",
+     "inputs": [
+      "given:F",
+      "given:L"
+     ],
+     "result": {
+      "seg": "FL"
+     },
+     "reason": "join FL, so that: the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL",
+     "aux": {
+      "for": "I.39",
+      "at": "s24"
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "I.39",
+     "inputs": [
+      "step:s22",
+      "step:s22",
+      "given:H",
+      "given:E",
+      "given:H",
+      "given:E",
+      "given:F",
+      "given:L"
+     ],
+     "result": [
+      "par",
+      "EH",
+      "FL"
+     ],
+     "reason": "the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.30",
+       "I.39",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

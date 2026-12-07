@@ -9,14 +9,14 @@
  "givens": {
   "o1": {
    "ray": [
-    "C",
+    "A",
     "B"
    ]
   },
-  "C": {
-   "pt": "C",
+  "A": {
+   "pt": "A",
    "at": [
-    0.6875,
+    0.1875,
     0.35
    ]
   },
@@ -28,7 +28,7 @@
    ]
   },
   "d1": {
-   "seg": "BC"
+   "seg": "AB"
   }
  },
  "traces": [
@@ -40,22 +40,22 @@
      "rule": "c.I3",
      "inputs": [
       "given:o1",
-      "given:C",
+      "given:A",
       "given:B",
-      "given:C",
+      "given:A",
       "given:B"
      ],
      "result": {
       "pt": "E",
       "at": [
-       0.1875,
+       0.6875,
        0.95
       ],
       "facts": [
        [
         "=",
         [
-         "s:BC"
+         "s:AB"
         ],
         [
          "s:BE"
@@ -63,7 +63,7 @@
        ]
       ]
      },
-     "reason": "from CB produced cut off BE equal to CB, so that: DB stands on the straight line CE: the angles DBE, DBC together equal two right angles",
+     "reason": "from AB produced cut off BE equal to AB, so that: BD is parallel to AC and AE falls on them: the exterior angle EBD equals the interior opposite angle BAC",
      "pick": {
       "goal": "=:s",
       "menu": [

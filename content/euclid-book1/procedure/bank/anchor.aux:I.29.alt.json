@@ -4,130 +4,104 @@
  "item": null,
  "anchor_of": "I.29.alt",
  "written_anchor": "aux:I.29.alt",
- "taken_from": "bisect_parallelogram_from_point",
+ "taken_from": "parallel_bisects_other_side",
  "params": {},
  "givens": {
   "h1": [
    "par",
    "AB",
-   "CD"
+   "CF"
   ],
-  "X": {
-   "pt": "X",
-   "at": [
-    0.578544799,
-    0.319191596
-   ],
-   "on": [
-    {
-     "ray": [
-      "E",
-      "O"
-     ]
-    },
-    {
-     "seg": "AB"
-    }
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.685687657,
-    0.319191596
+    0.15,
+    0.8
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.333604048,
-    0.636399322
+    0.275,
+    0.475
    ]
   },
-  "Y": {
-   "pt": "Y",
+  "C": {
+   "pt": "C",
    "at": [
-    0.440746906,
-    0.636399322
+    0.85,
+    0.8
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.975,
+    0.475
    ],
    "on": [
     {
      "ray": [
-      "O",
-      "E"
+      "K",
+      "C"
      ]
     },
     {
-     "seg": "CD"
+     "ray": [
+      "D",
+      "E"
+     ]
     }
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.185687657,
-    0.319191596
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.833604048,
-    0.636399322
+    0.4,
+    0.15
    ]
   },
   "h2": [
    "=",
    [
-    "a:CAX"
+    "a:BAC"
    ],
    [
-    "a:OAX"
+    "a:DAE"
    ]
   ],
-  "O": {
-   "pt": "O",
+  "E": {
+   "pt": "E",
    "at": [
-    0.5096458525,
-    0.477795459
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AO"
-     ],
-     [
-      "s:CO"
-     ]
-    ]
+    0.625,
+    0.475
    ]
   },
   "h3": [
    "=",
    [
-    "a:ACY"
+    "a:ACF"
    ],
    [
-    "a:OCY"
+    "a:ECF"
    ]
   ],
   "h4": [
    "=",
    [
-    "a:AOX"
+    "a:ADE"
    ],
    [
-    "a:COY"
+    "a:CFE"
    ]
   ],
   "h5": [
    "=",
    [
-    "s:AO"
+    "s:AD"
    ],
    [
-    "s:CO"
+    "s:CF"
    ]
   ],
   "d1": {
@@ -137,60 +111,49 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "CD"
-  },
-  "d4": {
-   "seg": "AD"
-  },
-  "d5": {
    "seg": "AC"
   },
-  "E": {
-   "pt": "E",
+  "d4": {
+   "seg": "DE"
+  },
+  "K": {
+   "pt": "K",
    "at": [
-    0.46141659,
-    0.588818163
+    0.6,
+    1.45
    ]
   },
+  "d5": {
+   "seg": "CK"
+  },
   "d6": {
-   "seg": "EO"
+   "seg": "FK"
   },
   "d7": {
-   "seg": "EX"
-  },
-  "d8": {
-   "seg": "OY"
+   "seg": "DF"
   },
   "l1": [
    "line",
-   "AOC"
+   "ADB"
   ],
   "l2": [
    "line",
-   "EOX"
+   "AEC"
   ],
   "l3": [
    "line",
-   "AXB"
+   "FCK"
   ],
   "l4": [
    "line",
-   "YEO"
+   "DEF"
   ],
-  "l5": [
-   "line",
-   "CYD"
-  ],
+  "d8": {
+   "seg": "CF"
+  },
   "d9": {
-   "seg": "OX"
-  },
-  "d10": {
-   "seg": "OY"
-  },
-  "l6": [
-   "line",
-   "YEOX"
-  ]
+   "seg": "FE"
+  }
  },
  "traces": [
   {
@@ -201,26 +164,26 @@
      "rule": "I.29.alt",
      "inputs": [
       "given:h1",
-      "given:X",
       "given:B",
       "given:D",
-      "given:Y",
+      "given:C",
+      "given:F",
       "given:A",
       "given:C"
      ],
      "result": [
       "=",
       [
-       "a:ACY"
+       "a:ACF"
       ],
       [
-       "a:CAX"
+       "a:BAC"
       ]
      ],
-     "reason": "AC falls on the parallels AB and CD: the alternate angles XAC and ACY are equal, so that: the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY",
+     "reason": "AC falls on the parallels AB and CF: the alternate angles BAC and ACF are equal, so that: the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE",
      "aux": {
       "for": "I.26.asa",
-      "at": "s19"
+      "at": "s25"
      }
     },
     {
@@ -233,13 +196,13 @@
      "result": [
       "=",
       [
-       "a:ACY"
+       "a:ACF"
       ],
       [
-       "a:OAX"
+       "a:DAE"
       ]
      ],
-     "reason": "so the angle XAO equals the angle ACY"
+     "reason": "and so equals the angle ACF"
     },
     {
      "id": "s3",
@@ -251,13 +214,13 @@
      "result": [
       "=",
       [
-       "a:OAX"
+       "a:DAE"
       ],
       [
-       "a:OCY"
+       "a:ECF"
       ]
      ],
-     "reason": "and so equals the angle YCO"
+     "reason": "and so equals the angle ECF"
     },
     {
      "id": "s4",
@@ -267,42 +230,42 @@
       "given:h4",
       "given:h5",
       "given:A",
-      "given:O",
-      "given:X",
+      "given:D",
+      "given:E",
       "given:C",
-      "given:O",
-      "given:Y"
+      "given:F",
+      "given:E"
      ],
      "result": [
       [
        "=",
        [
-        "s:OX"
+        "s:DE"
        ],
        [
-        "s:OY"
+        "s:EF"
        ]
       ],
       [
        "=",
        [
-        "s:AX"
+        "s:AE"
        ],
        [
-        "s:CY"
+        "s:CE"
        ]
       ],
       [
        "=",
        [
-        "a:AXO"
+        "a:AED"
        ],
        [
-        "a:CYO"
+        "a:CEF"
        ]
       ]
      ],
-     "reason": "the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY, so that: AO, OX equal CO, OY and contain equal angles: the triangles AOX and COY are equal"
+     "reason": "the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE"
     }
    ]
   }

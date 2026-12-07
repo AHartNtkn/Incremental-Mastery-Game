@@ -1,0 +1,139 @@
+{
+ "id": "anchor.aux:I.19",
+ "family": "anchor.aux:I.19",
+ "item": null,
+ "anchor_of": "I.19",
+ "written_anchor": "aux:I.19",
+ "taken_from": "incentre_divides_bisector",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "a:ADB"
+   ],
+   [
+    "a:BAD"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.35,
+    0.9
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.15
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.468133537,
+    0.199084472
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.25
+   ]
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.430375137,
+    0.423114409
+   ]
+  },
+  "l1": [
+   "line",
+   "AOD"
+  ],
+  "l2": [
+   "line",
+   "BDC"
+  ],
+  "d5": {
+   "seg": "BO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.19",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "in the triangle ABD the greater angle ADB has the greater side AB opposite it: BA is greater than BD, so that: from BA cut off BE equal to BD",
+     "aux": {
+      "for": "c.I3.on",
+      "at": "s8"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I3.on",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:B",
+      "given:D",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.217444278897,
+       0.50233283669
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BD"
+        ],
+        [
+         "s:BE"
+        ]
+       ]
+      ]
+     },
+     "reason": "from BA cut off BE equal to BD, so that: the triangles EBO and DBO have EB, BO equal to DB, BO and the angles between them equal: OE equals OD, and the angle BEO equals the angle BDO"
+    }
+   ]
+  }
+ ]
+}

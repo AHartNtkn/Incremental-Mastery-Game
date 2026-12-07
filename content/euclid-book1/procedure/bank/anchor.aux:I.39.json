@@ -1,0 +1,229 @@
+{
+ "id": "anchor.aux:I.39",
+ "family": "anchor.aux:I.39",
+ "item": null,
+ "anchor_of": "I.39",
+ "written_anchor": "aux:I.39",
+ "taken_from": "medial_triangle_equiangular",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "t:BEF"
+   ],
+   [
+    "t:CEF"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "t:BEF"
+   ],
+   [
+    "t:CEF"
+   ]
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.2,
+    0.525
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6,
+    0.575
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.2
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.9,
+    0.3
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.25
+   ]
+  },
+  "h3": [
+   "par",
+   "AB",
+   "DE"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.85
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "DE"
+  },
+  "d5": {
+   "seg": "EF"
+  },
+  "d6": {
+   "seg": "DF"
+  },
+  "d7": {
+   "seg": "BE"
+  },
+  "d8": {
+   "seg": "CF"
+  },
+  "d9": {
+   "seg": "AD"
+  },
+  "l1": [
+   "line",
+   "BDC"
+  ],
+  "l2": [
+   "line",
+   "CEA"
+  ],
+  "l3": [
+   "line",
+   "AFB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.39",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:F",
+      "given:E",
+      "given:F",
+      "given:E",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "EF"
+     ],
+     "reason": "the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC, so that: the opposite angles of the parallelogram BDEF are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s35"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "given:E",
+      "given:F",
+      "step:s1",
+      "given:h3",
+      "given:C",
+      "given:A"
+     ],
+     "result": [
+      "pg",
+      "BDEF"
+     ],
+     "reason": "BDEF has its opposite sides parallel, so it is a parallelogram"
+    },
+    {
+     "id": "s3",
+     "rule": "I.34",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BD"
+       ],
+       [
+        "s:EF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BF"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DBF"
+       ],
+       [
+        "a:DEF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BDE"
+       ],
+       [
+        "a:BFE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BDE"
+       ],
+       [
+        "t:BEF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BDF"
+       ],
+       [
+        "t:DEF"
+       ]
+      ]
+     ],
+     "reason": "the opposite angles of the parallelogram BDEF are equal"
+    }
+   ]
+  }
+ ]
+}
