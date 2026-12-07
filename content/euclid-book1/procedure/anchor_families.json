@@ -10800,9 +10800,11 @@
   "kind": "anchor",
   "rule": "ax.not_not",
   "givens": [
-   "h1"
+   "h1",
+   "h2",
+   "h3"
   ],
-  "about": "one application of ax.not_not on given premises (P step 4 anchor, outside the support of D)",
+  "about": "one application of ax.not_not on the supposition that brings its premise (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    "line",
@@ -10811,6 +10813,7 @@
   "params": {},
   "constraints": [],
   "fixed": {},
+  "after": "suppose",
   "checker": "anchor"
  },
  {
@@ -11422,28 +11425,29 @@
   "kind": "anchor",
   "rule": "c.I46",
   "givens": [
+   "A",
    "B",
-   "D",
-   "G",
-   "d1"
+   "C",
+   "d1",
+   "l1"
   ],
   "about": "one application of c.I46 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": {
    "points": {
-    "P": [
-     0.462134681,
-     0.125014723
+    "E": [
+     0.72,
+     0.68
     ],
-    "Q": [
-     0.8159870995,
-     0.1874084515
+    "D": [
+     0.54,
+     0.68
     ]
    },
    "facts": [
     [
      "sq",
-     "BGPQ"
+     "BCDE"
     ]
    ]
   },

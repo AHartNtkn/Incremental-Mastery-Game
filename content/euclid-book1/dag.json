@@ -1,7 +1,7 @@
 {
  "schema": "mastery-dag/1",
  "subject": "euclid-book1",
- "build": "procedure/dag.py (note 15 \u00a7\u00a77.13-7.15; note 67 \u00a73)",
+ "build": "procedure/dag.py (note 15 \u00a7\u00a77.13-7.15; note 67 \u00a73; routes: procedure/routes.py, note 158)",
  "base": [
   "g.circle",
   "g.join",
@@ -2189,20 +2189,6 @@
    ]
   },
   {
-   "id": "ax.not_not",
-   "title": "ax.not_not",
-   "newUnit": "ax.not_not",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ax.not_not"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.ax.not_not"
-   ]
-  },
-  {
    "id": "ax.subtract",
    "title": "ax.subtract",
    "newUnit": "ax.subtract",
@@ -4182,6 +4168,48 @@
    ]
   },
   {
+   "id": "ax.not_not",
+   "title": "ax.not_not",
+   "newUnit": "ax.not_not",
+   "composite": false,
+   "prereqs": [
+    "suppose"
+   ],
+   "components": [
+    "I.30",
+    "I.43",
+    "aux:I.30",
+    "aux:c.I31.line",
+    "aux:g.join",
+    "aux:g.mark",
+    "aux:g.produce",
+    "ax.absurd",
+    "ax.not_not",
+    "ax.subst",
+    "ax.whole_part_sum",
+    "c.I31.line",
+    "def.parallelogram",
+    "def.parallelogram_from",
+    "fig.area_split",
+    "fig.par_on_line",
+    "pick:any:I.30",
+    "pick:any:I.43",
+    "pick:any:ax.subst",
+    "pick:any:ax.whole_part_sum",
+    "pick:any:c.I31.line",
+    "pick:any:def.parallelogram",
+    "pick:any:def.parallelogram_from",
+    "pick:any:fig.area_split",
+    "pick:any:fig.par_on_line",
+    "rec.meets",
+    "suppose"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.ax.not_not"
+   ]
+  },
+  {
    "id": "aux:I.8",
    "title": "I.8: what to use",
    "newUnit": "aux:I.8",
@@ -5513,11 +5541,11 @@
  ],
  "notes": [
   "113 families add no unit over the skills they call: problems of the domain, not skills (note 147)",
-  "edges: 157 published, the gates' own (a lower bound); 943 before reduction if every use in the bank's solutions were always so (an upper bound); the domain is not traced whole, so the edges between are undecided (P \u00a77.13 item 2; note 156 \u00a74, \u00a75)",
-  "275 of 275 nodes are provisional, not certified: the route search over the step library that P \u00a77.3 seeds with the traces is not built (ROUTES_SEARCHED), so no gate is shown to separate its unit on every route; a generated gate stays provisional until an item realizes it (P \u00a77.15 item 7)",
-  "not complete: 7 keys the domain screen bounds are neither units nor shown absent (open_keys, with the parts holding each; note 134 \u00a73)",
+  "edges: 158 published, the gates' own (a lower bound); 943 before reduction if every use in the bank's solutions were always so (an upper bound); the domain is not traced whole, so the edges between are undecided (P \u00a77.13 item 2; note 156 \u00a74, \u00a75)",
+  "275 of 275 nodes are provisional, not certified (P \u00a77.15 items 7, 12; note 158): 275 gate items: the search reached its limit before its closure was complete; a generated gate stays provisional until an item realizes it",
+  "not complete: 10 keys the domain screen bounds are neither units nor shown absent (open_keys, with the parts holding each; note 134 \u00a73)",
   "not complete: 67 of the screen's 6508 parts have no bound on their pick and where-to-apply keys (unscreened_parts; note 134 C9), so the bag is screened over the other 6441 only",
-  "2 productions of the signature are applied by no trace and no sketch, so they are not skills (unused_productions; note 134 \u00a73 step 5)"
+  "1 productions of the signature are applied by no trace and no sketch written against them, so they are not skills (unused_productions; note 134 \u00a73 step 5)"
  ],
  "complete": false,
  "open_keys": {
@@ -5527,6 +5555,9 @@
   "aux:I.43": {
    "parts": 1455
   },
+  "def.I.23": {
+   "parts": 10
+  },
   "pick:>:a:I.21": {
    "parts": 43
   },
@@ -5534,10 +5565,16 @@
    "parts": 3
   },
   "pick:any:ax.absurd": {
-   "parts": 1368
+   "parts": 1383
+  },
+  "pick:any:ax.not_not": {
+   "parts": 1392
   },
   "pick:any:c.I45": {
    "parts": 171
+  },
+  "pick:any:def.I.23": {
+   "parts": 10
   },
   "pick:any:def.III.3": {
    "parts": 324
@@ -5545,7 +5582,7 @@
  },
  "unscreened_parts": 67,
  "unused_productions": [
-  "ax.whole_part_seg",
-  "def.I.23"
- ]
+  "ax.whole_part_seg"
+ ],
+ "unscreened_productions": []
 }

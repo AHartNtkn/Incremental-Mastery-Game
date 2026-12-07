@@ -13092,5 +13092,98 @@
     "FEG"
    ]
   }
+ },
+ {
+  "id": "perpendicular_off_the_middle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "Y",
+   "P",
+   "X"
+  ],
+  "requested": "YP at right angles to AB at Y, Y not the middle of AB, and X any point of YP: XA is not equal to XB (no point of YP is as far from A as from B)",
+  "params": {
+   "AB": {
+    "range": [
+     0.4,
+     0.6
+    ],
+    "real": true
+   },
+   "Y_at": {
+    "range": [
+     0.12,
+     0.38
+    ],
+    "real": true
+   },
+   "YP": {
+    "range": [
+     0.3,
+     0.5
+    ],
+    "real": true
+   },
+   "X_at": {
+    "range": [
+     0.3,
+     0.8
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "A at (0, 0), B at (AB, 0), Y at (Y_at * AB, 0), P at (Y_at * AB, YP), X at (Y_at * AB, X_at * YP): YP at right angles to AB, Y nearer A than the middle, X on YP between Y and P",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BYP"
+     ]
+    ]
+   ],
+   "lines": [
+    "AYB",
+    "YXP"
+   ]
+  },
+  "goal": [
+   [
+    "not",
+    [
+     "=",
+     [
+      "s:AX"
+     ],
+     [
+      "s:BX"
+     ]
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
  }
 ]

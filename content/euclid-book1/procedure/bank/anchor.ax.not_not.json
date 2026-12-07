@@ -2,19 +2,27 @@
  "id": "anchor.ax.not_not",
  "family": "anchor.ax.not_not",
  "item": null,
- "anchor_of": "ax.not_not",
+ "anchor_of": "suppose",
  "written_anchor": "ax.not_not",
  "taken_from": "equal_rectangles_common_angle",
  "params": {},
  "givens": {
   "h1": [
-   "not",
+   "pg",
+   "ADHE"
+  ],
+  "h2": [
+   "par",
+   "AD",
+   "BC"
+  ],
+  "h3": [
+   "=",
    [
-    "not",
-    [
-     "line",
-     "AKH"
-    ]
+    "q:BEFK"
+   ],
+   [
+    "q:CDGK"
    ]
   ]
  },
@@ -24,9 +32,921 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "suppose",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3"
+     ],
+     "result": [
+      "not",
+      [
+       "not",
+       [
+        "line",
+        "AKH"
+       ]
+      ]
+     ],
+     "reason": "suppose K were not on the diameter AH; let AH meet BC at M (if it met GF instead, the same argument holds with BC and GF exchanged)",
+     "kind": "suppose",
+     "supposed": [
+      "not",
+      [
+       "line",
+       "AKH"
+      ]
+     ],
+     "figure": {
+      "A": {
+       "pt": "A",
+       "at": [
+        0,
+        0
+       ]
+      },
+      "E": {
+       "pt": "E",
+       "at": [
+        1,
+        0
+       ]
+      },
+      "H": {
+       "pt": "H",
+       "at": [
+        1,
+        1
+       ]
+      },
+      "D": {
+       "pt": "D",
+       "at": [
+        0,
+        1
+       ]
+      },
+      "B": {
+       "pt": "B",
+       "at": [
+        0.4,
+        0
+       ]
+      },
+      "C": {
+       "pt": "C",
+       "at": [
+        0.4,
+        1
+       ]
+      },
+      "G": {
+       "pt": "G",
+       "at": [
+        0,
+        0.3
+       ]
+      },
+      "F": {
+       "pt": "F",
+       "at": [
+        1,
+        0.3
+       ]
+      },
+      "K": {
+       "pt": "K",
+       "at": [
+        0.4,
+        0.3
+       ]
+      },
+      "sAE": {
+       "seg": "AE"
+      },
+      "sEH": {
+       "seg": "EH"
+      },
+      "sHD": {
+       "seg": "DH"
+      },
+      "sDA": {
+       "seg": "AD"
+      },
+      "sBC": {
+       "seg": "BC"
+      },
+      "sGF": {
+       "seg": "FG"
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "rec.meets",
+       "inputs": [
+        "fig:A",
+        "fig:H",
+        "fig:B",
+        "fig:C"
+       ],
+       "result": "between A and H, between B and C",
+       "reason": "the straight line AH meets BC between A and H, between B and C",
+       "kind": "decision",
+       "options": [
+        "between A and H, between B and C",
+        "between A and H, beyond C",
+        "between A and H, beyond B",
+        "between A and H, at B",
+        "between A and H, at C",
+        "beyond H, between B and C",
+        "beyond H, beyond C",
+        "beyond H, beyond B",
+        "beyond H, at B",
+        "beyond H, at C",
+        "beyond A, between B and C",
+        "beyond A, beyond C",
+        "beyond A, beyond B",
+        "beyond A, at B",
+        "beyond A, at C",
+        "at A, between B and C",
+        "at A, beyond C",
+        "at A, beyond B",
+        "at H, between B and C",
+        "at H, beyond C",
+        "at H, beyond B"
+       ],
+       "feature": "where the straight line AH meets the straight line BC: between A and H, beyond H, beyond A or at either, and between B and C, beyond either end or at either"
+      },
+      {
+       "id": "s2",
+       "rule": "g.join",
+       "inputs": [
+        "fig:A",
+        "fig:H"
+       ],
+       "result": {
+        "seg": "AH"
+       },
+       "reason": "join AH",
+       "aux": {
+        "for": "c.I31.line",
+        "at": "s14/s4"
+       }
+      },
+      {
+       "id": "s3",
+       "rule": "g.mark",
+       "inputs": [
+        "step:s2",
+        "fig:sBC",
+        "fig:A",
+        "fig:H",
+        "fig:B",
+        "fig:C"
+       ],
+       "result": {
+        "pt": "M",
+        "at": [
+         0.4,
+         0.4
+        ],
+        "on": [
+         {
+          "seg": "AH"
+         },
+         {
+          "seg": "BC"
+         }
+        ]
+       },
+       "reason": "mark M where it meets BC",
+       "aux": {
+        "for": "c.I31.line",
+        "at": "s14/s4"
+       }
+      },
+      {
+       "id": "s4",
+       "rule": "c.I31.line",
+       "inputs": [
+        "step:s3",
+        "fig:A",
+        "fig:E"
+       ],
+       "result": {
+        "pt": "X",
+        "at": [
+         1.4,
+         0.4
+        ],
+        "facts": [
+         [
+          "par",
+          "AE",
+          "MX"
+         ]
+        ]
+       },
+       "reason": "through M draw a straight line parallel to AE",
+       "aux": {
+        "for": "I.30",
+        "at": "s14/s18"
+       },
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s5",
+       "rule": "rec.meets",
+       "inputs": [
+        "step:s3",
+        "step:s4",
+        "fig:A",
+        "fig:D"
+       ],
+       "result": "beyond M, between A and D",
+       "reason": "the straight line MX meets AD beyond M, between A and D",
+       "kind": "decision",
+       "options": [
+        "between M and X, between A and D",
+        "between M and X, beyond D",
+        "between M and X, beyond A",
+        "between M and X, at A",
+        "between M and X, at D",
+        "beyond X, between A and D",
+        "beyond X, beyond D",
+        "beyond X, beyond A",
+        "beyond X, at A",
+        "beyond X, at D",
+        "beyond M, between A and D",
+        "beyond M, beyond D",
+        "beyond M, beyond A",
+        "beyond M, at A",
+        "beyond M, at D",
+        "at M, between A and D",
+        "at M, beyond D",
+        "at M, beyond A",
+        "at X, between A and D",
+        "at X, beyond D",
+        "at X, beyond A"
+       ],
+       "feature": "where the straight line MX meets the straight line AD: between M and X, beyond X, beyond M or at either, and between A and D, beyond either end or at either"
+      },
+      {
+       "id": "s6",
+       "rule": "g.join",
+       "inputs": [
+        "step:s4",
+        "step:s3"
+       ],
+       "result": {
+        "seg": "MX"
+       },
+       "reason": "join XM"
+      },
+      {
+       "id": "s7",
+       "rule": "g.produce",
+       "inputs": [
+        "step:s6",
+        "step:s4",
+        "step:s3"
+       ],
+       "result": {
+        "ray": [
+         "X",
+         "M"
+        ]
+       },
+       "reason": "produce XM beyond M, towards AD",
+       "aux": {
+        "for": "I.43",
+        "at": "s14/s21"
+       }
+      },
+      {
+       "id": "s8",
+       "rule": "g.mark",
+       "inputs": [
+        "step:s7",
+        "fig:sDA",
+        "step:s3",
+        "step:s4",
+        "fig:A",
+        "fig:D"
+       ],
+       "result": {
+        "pt": "N",
+        "at": [
+         0.0,
+         0.4
+        ],
+        "on": [
+         {
+          "ray": [
+           "X",
+           "M"
+          ]
+         },
+         {
+          "seg": "AD"
+         }
+        ]
+       },
+       "reason": "mark N where it meets AD",
+       "aux": {
+        "for": "I.43",
+        "at": "s14/s21"
+       }
+      },
+      {
+       "id": "s9",
+       "rule": "rec.meets",
+       "inputs": [
+        "step:s3",
+        "step:s4",
+        "fig:E",
+        "fig:H"
+       ],
+       "result": "between M and X, between E and H",
+       "reason": "the straight line MX meets EH between M and X, between E and H",
+       "kind": "decision",
+       "options": [
+        "between M and X, between E and H",
+        "between M and X, beyond H",
+        "between M and X, beyond E",
+        "between M and X, at E",
+        "between M and X, at H",
+        "beyond X, between E and H",
+        "beyond X, beyond H",
+        "beyond X, beyond E",
+        "beyond X, at E",
+        "beyond X, at H",
+        "beyond M, between E and H",
+        "beyond M, beyond H",
+        "beyond M, beyond E",
+        "beyond M, at E",
+        "beyond M, at H",
+        "at M, between E and H",
+        "at M, beyond H",
+        "at M, beyond E",
+        "at X, between E and H",
+        "at X, beyond H",
+        "at X, beyond E"
+       ],
+       "feature": "where the straight line MX meets the straight line EH: between M and X, beyond X, beyond M or at either, and between E and H, beyond either end or at either"
+      },
+      {
+       "id": "s10",
+       "rule": "g.mark",
+       "inputs": [
+        "step:s6",
+        "fig:sEH",
+        "step:s3",
+        "step:s4",
+        "fig:E",
+        "fig:H"
+       ],
+       "result": {
+        "pt": "P",
+        "at": [
+         1.0,
+         0.4
+        ],
+        "on": [
+         {
+          "seg": "MX"
+         },
+         {
+          "seg": "EH"
+         }
+        ]
+       },
+       "reason": "mark P where it meets EH",
+       "aux": {
+        "for": "I.30",
+        "at": "s14/s18"
+       }
+      },
+      {
+       "id": "s11",
+       "rule": "def.parallelogram",
+       "inputs": [
+        "arg:1"
+       ],
+       "result": [
+        "par",
+        "AE",
+        "DH"
+       ],
+       "reason": "the opposite sides AE and DH of the parallelogram are parallel",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s12",
+       "rule": "def.parallelogram",
+       "inputs": [
+        "arg:1"
+       ],
+       "result": [
+        "par",
+        "AD",
+        "EH"
+       ],
+       "reason": "and AD and EH are parallel",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s13",
+       "rule": "fig.par_on_line",
+       "inputs": [
+        "step:s4#0",
+        "step:s3",
+        "step:s4",
+        "step:s8"
+       ],
+       "result": [
+        "par",
+        "AE",
+        "MN"
+       ],
+       "reason": "N is on the parallel through M, so MN is parallel to AE",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s14",
+       "rule": "fig.par_on_line",
+       "inputs": [
+        "arg:2",
+        "fig:A",
+        "fig:D",
+        "step:s8"
+       ],
+       "result": [
+        "par",
+        "AN",
+        "BC"
+       ],
+       "reason": "N is on AD, so AN is parallel to BC",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s15",
+       "rule": "fig.par_on_line",
+       "inputs": [
+        "step:s14",
+        "fig:B",
+        "fig:C",
+        "step:s3"
+       ],
+       "result": [
+        "par",
+        "AN",
+        "BM"
+       ],
+       "reason": "M is on BC, so BM is parallel to AN",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s16",
+       "rule": "def.parallelogram_from",
+       "inputs": [
+        "fig:A",
+        "fig:B",
+        "step:s3",
+        "step:s8",
+        "step:s13",
+        "step:s15",
+        "fig:E"
+       ],
+       "result": [
+        "pg",
+        "ABMN"
+       ],
+       "reason": "AB is parallel to NM and AN to BM: ABMN is a parallelogram",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "def.parallelogram_from"
+        ]
+       }
+      },
+      {
+       "id": "s17",
+       "rule": "fig.par_on_line",
+       "inputs": [
+        "step:s4#0",
+        "step:s3",
+        "step:s4",
+        "step:s10"
+       ],
+       "result": [
+        "par",
+        "AE",
+        "MP"
+       ],
+       "reason": "P is on the parallel through M, so MP is parallel to AE",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s18",
+       "rule": "I.30",
+       "inputs": [
+        "step:s17",
+        "step:s11",
+        "fig:A",
+        "fig:E",
+        "step:s3",
+        "step:s10",
+        "fig:D",
+        "fig:H"
+       ],
+       "result": [
+        "par",
+        "DH",
+        "MP"
+       ],
+       "reason": "MP and DH are both parallel to AE, so they are parallel to one another",
+       "aux": {
+        "for": "I.43",
+        "at": "s14/s21"
+       },
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s19",
+       "rule": "I.30",
+       "inputs": [
+        "arg:2",
+        "step:s12",
+        "fig:A",
+        "fig:D",
+        "fig:B",
+        "fig:C",
+        "fig:E",
+        "fig:H"
+       ],
+       "result": [
+        "par",
+        "BC",
+        "EH"
+       ],
+       "reason": "BC and EH are both parallel to AD, so they are parallel to one another",
+       "aux": {
+        "for": "I.43",
+        "at": "s14/s21"
+       },
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.30",
+         "c.I31.line",
+         "def.parallelogram",
+         "fig.par_on_line"
+        ]
+       }
+      },
+      {
+       "id": "s20",
+       "rule": "def.parallelogram_from",
+       "inputs": [
+        "step:s3",
+        "step:s10",
+        "fig:H",
+        "fig:C",
+        "step:s18",
+        "step:s19",
+        "fig:D",
+        "fig:B",
+        "fig:E"
+       ],
+       "result": [
+        "pg",
+        "CHPM"
+       ],
+       "reason": "MP is parallel to CH and MC to PH: MPHC is a parallelogram",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "def.parallelogram_from"
+        ]
+       }
+      },
+      {
+       "id": "s21",
+       "rule": "I.43",
+       "inputs": [
+        "arg:1",
+        "step:s16",
+        "step:s20",
+        "fig:A",
+        "fig:E",
+        "fig:H",
+        "fig:D",
+        "fig:B",
+        "step:s10",
+        "fig:C",
+        "step:s8",
+        "step:s3"
+       ],
+       "result": [
+        "=",
+        [
+         "q:BEPM"
+        ],
+        [
+         "q:CDNM"
+        ]
+       ],
+       "reason": "ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.43",
+         "ax.add",
+         "ax.common_figure",
+         "ax.doubles",
+         "c.I45",
+         "fig.area_split"
+        ]
+       }
+      },
+      {
+       "id": "s22",
+       "rule": "fig.area_split",
+       "inputs": [
+        "fig:G",
+        "fig:K",
+        "fig:C",
+        "fig:D",
+        "step:s8",
+        "step:s3"
+       ],
+       "result": [
+        "=",
+        [
+         "q:CDGK"
+        ],
+        [
+         "q:CDNM",
+         "q:GKMN"
+        ]
+       ],
+       "reason": "NM cuts GKCD into GKMN and NMCD",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.43",
+         "ax.add",
+         "ax.common_figure",
+         "ax.doubles",
+         "c.I45",
+         "fig.area_split"
+        ]
+       }
+      },
+      {
+       "id": "s23",
+       "rule": "ax.whole_part_sum",
+       "inputs": [
+        "step:s22"
+       ],
+       "result": [
+        [
+         ">",
+         [
+          "q:CDGK"
+         ],
+         [
+          "q:CDNM"
+         ]
+        ],
+        [
+         ">",
+         [
+          "q:CDGK"
+         ],
+         [
+          "q:GKMN"
+         ]
+        ]
+       ],
+       "reason": "the whole GKCD is greater than its part NMCD"
+      },
+      {
+       "id": "s24",
+       "rule": "fig.area_split",
+       "inputs": [
+        "fig:B",
+        "fig:E",
+        "step:s10",
+        "step:s3",
+        "fig:K",
+        "fig:F"
+       ],
+       "result": [
+        "=",
+        [
+         "q:BEFK",
+         "q:FKMP"
+        ],
+        [
+         "q:BEPM"
+        ]
+       ],
+       "reason": "KF cuts BEPM into BEFK and KFPM",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "I.43",
+         "ax.add",
+         "ax.common_figure",
+         "ax.doubles",
+         "ax.subst",
+         "ax.trans",
+         "c.I45",
+         "fig.area_split"
+        ]
+       }
+      },
+      {
+       "id": "s25",
+       "rule": "ax.whole_part_sum",
+       "inputs": [
+        "step:s24"
+       ],
+       "result": [
+        [
+         ">",
+         [
+          "q:BEPM"
+         ],
+         [
+          "q:BEFK"
+         ]
+        ],
+        [
+         ">",
+         [
+          "q:BEPM"
+         ],
+         [
+          "q:FKMP"
+         ]
+        ]
+       ],
+       "reason": "the whole BEPM is greater than its part BEFK",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_sum"
+        ]
+       }
+      },
+      {
+       "id": "s26",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s25#0",
+        "step:s21"
+       ],
+       "result": [
+        ">",
+        [
+         "q:CDNM"
+        ],
+        [
+         "q:BEFK"
+        ]
+       ],
+       "reason": "put NMCD for its equal BEPM: NMCD is greater than BEFK",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_sum"
+        ]
+       }
+      },
+      {
+       "id": "s27",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s26",
+        "arg:3"
+       ],
+       "result": [
+        ">",
+        [
+         "q:CDNM"
+        ],
+        [
+         "q:CDGK"
+        ]
+       ],
+       "reason": "put GKCD for its equal BEFK: NMCD is greater than GKCD",
+       "pick": {
+        "goal": "any",
+        "menu": [
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_sum"
+        ]
+       }
+      },
+      {
+       "id": "s28",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s27",
+        "step:s23#0"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "the part NMCD greater than the whole GKCD, which is impossible"
+      }
+     ]
+    },
+    {
+     "id": "s2",
      "rule": "ax.not_not",
      "inputs": [
-      "given:h1"
+      "step:s1"
      ],
      "result": [
       "line",
@@ -36,5 +956,32 @@
     }
    ]
   }
+ ],
+ "beyond": [
+  "I.30",
+  "I.43",
+  "aux:I.30",
+  "aux:c.I31.line",
+  "aux:g.join",
+  "aux:g.mark",
+  "aux:g.produce",
+  "ax.absurd",
+  "ax.subst",
+  "ax.whole_part_sum",
+  "c.I31.line",
+  "def.parallelogram",
+  "def.parallelogram_from",
+  "fig.area_split",
+  "fig.par_on_line",
+  "pick:any:I.30",
+  "pick:any:I.43",
+  "pick:any:ax.subst",
+  "pick:any:ax.whole_part_sum",
+  "pick:any:c.I31.line",
+  "pick:any:def.parallelogram",
+  "pick:any:def.parallelogram_from",
+  "pick:any:fig.area_split",
+  "pick:any:fig.par_on_line",
+  "rec.meets"
  ]
 }

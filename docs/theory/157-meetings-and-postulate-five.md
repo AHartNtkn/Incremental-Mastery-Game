@@ -44,8 +44,11 @@ straight lines are both produced to meet (I.44).
 - **R3.** A problem whose requested result is a meeting is not discharged by reading it: under R1 the
   figure never shows the meeting of two lines that are not drawn across each other, which is what
   such a problem asks.
-- **R4.** Def. 23 is in Π as `def.I.23`: a point stated on both of two straight lines held parallel
-  is impossible. Π now holds every postulate (1–3 as the base gestures, 4 in the single term for a
+- **R4.** Def. 23 is in Π as `def.I.23`: a point on both of two straight lines held parallel is
+  impossible. The point lies on a line by its letters or as the figure shows it, read as every other
+  incidence is (exact, so outside a supposition the replay refuses it unless a datum or a
+  construction puts the point there; note 61 F1-F2). It takes no stated line as an input, since
+  inside a supposition positions are read and never taken as inputs (note 52). Π now holds every postulate (1–3 as the base gestures, 4 in the single term for a
   right angle that every right angle is written as, 5 as `post.5`) and every definition a solution
   can apply as a statement.
 

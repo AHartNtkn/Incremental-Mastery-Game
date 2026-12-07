@@ -160,6 +160,24 @@ def build(bank, atom, t, o, qid, extra=()):
         drawn = [v for v in bank[qid]["givens"].values() if _is_drawn(v)] + \
             [x["result"] for x in trace[:k0] if _is_drawn(x.get("result"))]
         inner, st, fig = st, S, None
+    after = None
+    if inner is None and not t.startswith(("aux:", "pick:")):
+        # a step whose premise is a denial of a denial reads what only a supposition brings (no statement of the
+        # domain states a double denial; the supposition of a denial concludes one): it is posed after the
+        # supposition, taken whole, so supposing comes before it as in every use (round-7 review F2)
+        trace = next(tr["steps"] for tr in bank[qid]["traces"] if _holds(tr["steps"], st))
+        _, scope = _container(trace, st)
+        src = trace if not scope else None
+        prem = [str(i).partition("#")[0][5:] for i in st.get("inputs") or [] if str(i).startswith("step:")]
+        S = next((x for x in (src or []) if x["id"] in prem and x.get("kind") == "suppose"
+                  and P.is_fact(x.get("result")) and x["result"][0] == "not" and P.is_fact(x["result"][1])
+                  and x["result"][1][0] == "not"), None)
+        if S is not None and len(st.get("inputs") or []) == 1:
+            k0 = trace.index(S)
+            vals = _values(S, bank[qid]["givens"], {x["id"]: x for x in trace[:k0]})
+            drawn = [v for v in bank[qid]["givens"].values() if _is_drawn(v)] + \
+                [x["result"] for x in trace[:k0] if _is_drawn(x.get("result"))]
+            after, st, fig = st, S, None
     made = {}
 
     def made_points(sts):
@@ -338,6 +356,9 @@ def build(bank, atom, t, o, qid, extra=()):
         step["pick"] = dict(step["pick"], goal=t[len("pick:"):].rsplit(":", 1)[0])
     if not t.startswith("aux:"):
         step.pop("aux", None)
+    if after is not None:
+        tail = [{"id": "s2", "rule": after["rule"], "inputs": ["step:s1"],
+                 **{k: after[k] for k in ("result", "reason") if k in after}}]
     steps = [step] + tail
     # a straight line the step speaks of between two points of the
     # figure, and not drawn, is joined once both its ends are there: joining is base, so the
@@ -385,10 +406,12 @@ def build(bank, atom, t, o, qid, extra=()):
                     "taken_from": qid, "params": {}, "givens": givens,
                     "traces": [{"method": "one_step", "steps": steps}]}
     _own_text(steps, givens)
-    fam = {"id": aid, "kind": "anchor", "rule": (inner or st)["rule"], "givens": sorted(givens),
+    fam = {"id": aid, "kind": "anchor", "rule": (inner or after or st)["rule"], "givens": sorted(givens),
            **({"rival_givens": [k for k, v in givens.items() if any(v is e for e in extra)]} if extra else {}),
            "about": (f"{(inner or st)['rule']} with what it is made for, and the steps between, on given premises "
                      f"(note 147 §4)" if t.startswith("aux:") else
+                     f"one application of {after['rule']} on the supposition that brings its premise (P step 4 anchor, "
+                     f"outside the support of D)" if after is not None else
                      f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)"),
            # the player's goal is the step's result as the trace stores it, phrased by the kit's goal()
            # (note 15 §7.18 rule 1); a decision's result is its answer, so its goal is what it decides
@@ -397,6 +420,7 @@ def build(bank, atom, t, o, qid, extra=()):
            if step.get("kind") == "decision" else (tail[-1] if tail else step).get("result"),
            "params": {}, "constraints": [], "fixed": {},
            **({"within": "suppose"} if inner is not None and not t.startswith("aux:") else {}),
+           **({"after": "suppose"} if after is not None else {}),
            "checker": "aux" if t.startswith("aux:") else "suppose" if t == "suppose" else "anchor"}
     return problem, fam
 
@@ -780,9 +804,9 @@ def main():
             beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - own)
             if beyond:
                 built[0]["beyond"] = beyond
-        if built[1].get("within"):
-            # posed inside the supposition it closes: the supposition comes before it (doing it always involves
-            # supposing), and the argument's other steps are this problem's own prerequisites, not edges
+        if built[1].get("within") or built[1].get("after"):
+            # posed inside the supposition it closes, or after the supposition that brings its premise: the
+            # supposition comes before it (doing it always involves supposing), and the argument's other steps are this problem's own prerequisites, not edges
             beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - {t, "suppose"})
             if beyond:
                 built[0]["beyond"] = beyond

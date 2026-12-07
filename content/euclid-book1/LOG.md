@@ -40,17 +40,39 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
 7. **A meeting of two straight lines beyond both drawn lines is Postulate 5's.** The figure shows a
    meeting only where it falls on one of the two finite straight lines; beyond both, the order of the
    drawn points does not imply it, so it is proved by `post.5` as Euclid proves it in I.44 (note 157).
-   Π holds Postulate 5 and Definition 23; Definition 23 and `ax.whole_part_seg` are applied by no
-   trace or sketch, so they are not skills (`dag.json` `unused_productions`).
+   Π holds Postulate 5 and Definition 23. `ax.whole_part_seg` is applied by no trace or sketch, so it
+   is not a skill (`dag.json` `unused_productions`). Definition 23 closes ten of the screen's sketches;
+   the family `perpendicular_off_the_middle` traces it, and is a skill once the sampled statements name
+   that family for its part (until then `def.I.23` is an open key). It reads the point on each parallel
+   as every incidence is read, and takes no stated line, since a supposition's steps read positions and
+   never take them as inputs (note 157 R4).
+
+8. **A step on a denied denial is posed after the supposition that brings it** (anchor family `after`):
+   no statement of the domain states a double denial, so every use of `ax.not_not` follows the
+   supposition of a denial, and its anchor is that supposition taken whole and then the step. Supposing
+   is its prerequisite, as it is for a step posed inside the supposition it closes (item 5).
+
+9. **A construction's given straight lines are drawn before it** (`productions.GIVEN_LINES`, read by the
+   figure check and the step builder's replay): Euclid's enunciations speak of a given finite straight
+   line, given straight lines, a given angle and a given figure, so the construction speaks of them and
+   they are on the figure (§7.16 rule 1). The route search found its first candidate here (`c.I10` on
+   two points with no line between them); no stored trace breaks the rule.
+
+10. **The route search runs on Book I** (note 158; `tools/routes_hook.py`): its `apply` applies a
+    production as the step builder does, reading with no margin, so its results include every result the
+    builder gives (it reproduces each of the bank's top-level stored steps). Each of the 275 gates'
+    searches reaches the limit of 20,000 moves with no shortcut, so every node stays provisional
+    (`procedure/routes.json`). A finished search would still certify nothing while a gate's mask allows a
+    step that takes a place from a continuum (`FREE`) or the traces open suppositions, which the search
+    does not.
 
 Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage
-writes into dag.json (`open_keys`, with `complete` false while any remain): five picks note 134 C10
-discusses, and two where-steps, I.25 and I.43, whose every traced use has only the one binding where it
+writes into dag.json (`open_keys`, with `complete` false while any remain): the five picks note 134 C10
+discusses; `ax.not_not`'s pick, open until a trace concludes through a double denial a kind with a rival;
+Definition 23 and its pick (item 7); and two where-steps, I.25 and I.43, whose every traced use has only the one binding where it
 is made, so no trace yet shows the choice (note 147 §4; I.43's witness to trace is the sampled statement
 note 134 C7 names). The 67 parts the model test admits have no bound on their pick and where-to-apply
-keys until each has a written solution (note 134 C9; `dag.json` `unscreened_parts`). The domain
-screen's sketches predate `post.5`: a sketch whose meeting falls beyond both drawn lines, or whose
-requested result is a meeting, names it on the screen's next run (note 157 §3). Whether a supposition and
+keys until each has a written solution (note 134 C9; `dag.json` `unscreened_parts`). Whether a supposition and
 the steps that close it can be ordered as the uses rule says is open (note 156 §3). Ten solvers fail on
 some figures near their boxes' edges (`tools/sweep.py`, n = 20; `sweep.json`): equilateral_parallelogram_greatest,
 isosceles_equal_to_triangle, parallelogram_inner_triangle_less, parallelogram_rectangle_base_altitude,

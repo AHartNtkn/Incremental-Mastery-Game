@@ -1041,3 +1041,47 @@ def lines_from_a_point_within(params):
     r4 = t.step("ax.subtract_unequal", [s, cEF], "take the common EF away: FG is greater than FD")
     t.step("g.state", [r1, r2, r3, r4], "so FA is the greatest, FD the least, and of the others the nearer to FA is the greater")
     return g, [("radii_and_two_sides", t)]
+
+
+# ---------------------------------------------------------------- perpendicular_off_the_middle (def.I.23)
+
+@solver("perpendicular_off_the_middle")
+def perpendicular_off_the_middle(params):
+    """A straight line YP at right angles to AB at Y, Y not its middle: no point X of YP is as far from A as
+    from B. Bisect AB at M. Were XA equal to XB, the triangles AMX, BMX would have their sides equal each to
+    each, so the angles at M equal (I.8) and right (Def. 10); MX and YP, falling on AB with the interior
+    angles on one side two right angles, would be parallel (I.28), and X on both of them, which parallels
+    never have (Def. 23)."""
+    L, u, h, x, turn = (params[k] for k in ("AB", "Y_at", "YP", "X_at", "turn_deg"))
+    g = place([("A", (0.0, 0.0)), ("B", (L, 0.0)), ("Y", (u * L, 0.0)), ("P", (u * L, h)), ("X", (u * L, x * h))], turn)
+    g.update(segs("AB", "YP"))
+    g.update(h1=eq([ang("B", "Y", "P")], ["R"]), l1=P.norm(["line", "AYB"]), l2=P.norm(["line", "YXP"]))
+    t, (A, B, Y, Pp, X) = setup(g, *"ABYPX")
+    t.step("g.join", [A, X], "join AX")
+    t.step("g.join", [B, X], "join BX")
+    M = t.tool("c.I10", [A, B], "M", "bisect AB at M")
+    hM = pick(M, P.facts_of(M.value)[0])
+    m = t.coords
+    fig = {k: pt(k, *m[k]) for k in "ABYPXM"}
+    fig.update(segs("AB", "YP", "AX", "BX"))
+
+    def argue(sub, s_, args):
+        A_, B_, Y_, P_, X_, M_ = (sub.g(k) for k in "ABYPXM")
+        sub.step("g.join", [X_, M_], "join XM")
+        c = sub.step("ax.common", [M_, X_], "MX is common to the triangles AMX and BMX")
+        e = sub.step("I.8", [args[0], c, s_],
+                     "AM equals MB, MX is common, and XA would equal XB: the angles AMX and BMX would be equal")
+        r = sub.step("def.right", [e, A_, M_, B_, X_], "equal adjacent angles: each would be a right angle")
+        a1 = sub.step("fig.same_angle", [A_, M_, X_, Y_], "Y is on MA: the angle XMY is the angle XMA")
+        a1 = sub.step("ax.trans", [a1, pick(r, P.facts_of(r.value)[0])], "so the angle XMY would be right")
+        a2 = sub.step("fig.same_angle", [B_, Y_, P_, M_], "M is on YB: the angle MYP is the angle BYP")
+        a2 = sub.step("ax.trans", [a2, args[1]], "so the angle MYP is right")
+        s2 = sub.step("ax.add", [a1, a2], "the angles XMY and MYP together would be two right angles",
+                      result=eq([ang("X", "M", "Y"), ang("M", "Y", "P")], ["R", "R"]))
+        pr = sub.step("I.28", [s2, M_, X_, Y_, P_, M_, Y_],
+                      "MY falls on MX and YP making the interior angles on one side two right angles: MX would be parallel to YP")
+        sub.step("def.I.23", [pr, X_, Y_, P_],
+                 "and X would be on both of them, which parallel straight lines never are: impossible")
+    t.suppose(eq([seg("A", "X")], [seg("B", "X")]), fig, [hM, t.g("h1")],
+              "suppose XA were equal to XB", argue)
+    return g, [("parallel_to_the_bisector", t)]

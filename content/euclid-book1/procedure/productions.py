@@ -2933,27 +2933,25 @@ reg("post.5", "recognize", arity=5, run=_post5)
 
 
 def _def_I23(v):
-    """Def. I.23: parallel straight lines, produced indefinitely, do not meet. Inputs: the parallel AB, CD,
-    then X, A, B, C, D, then two facts stating X on the straight line AB and on CD (a supposition's or a
-    statement's); result: the impossible."""
+    """Def. I.23: parallel straight lines, produced indefinitely, do not meet. Inputs: the parallel, the point
+    X, then the two ends of each straight line the parallel names that X is not written with, in its order; result: the
+    impossible. X lies on such a line as the figure shows it, read as on_ray reads it: the incidence is exact,
+    so the replay refuses it unless a datum or a construction puts X there (note 61 F1-F2)."""
     f = one_fact(v[0])
     assert f is not None and f[0] == "par"
-    data = v[6:]
-    # the facts first, then each point against them, so that a binding that fails is refused early
-    assert all(is_fact(g) and g[0] == "line" for g in data) and len(data) == 2
-    on = set(f[1] + f[2])
-    for x in v[2:6]:
-        assert is_point(x) and x["pt"] in on
-    assert is_point(v[1]) and all(v[1]["pt"] in g[1] for g in data)
-    X, A, B, C, D = names(v[1:6])
-    assert f == par(A + B, C + D)
-    assert all(is_fact(g) and g[0] == "line" for g in data) and len(data) == 2
-    assert any({X, A, B} <= set(g[1]) for g in data) and any({X, C, D} <= set(g[1]) for g in data), \
-        "the point is not stated on both straight lines"
+    X, *ends = v[1:]
+    off = [L for L in (f[1], f[2]) if X["pt"] not in L]
+    assert len(ends) == 2 * len(off), "two ends for each straight line X is not written with"
+    pairs = list(zip(ends[::2], ends[1::2]))
+    for L, (a, b) in zip(off, pairs):
+        # the ends of each such line, in the parallel's order, read by name so a search binds only them
+        named_seq([a, b], set(L))
+    for a, b in pairs:
+        assert collinear(xy(a), xy(b), xy(X), ask=2), "the point is not on both straight lines"
     return ["absurd"]
 
 
-reg("def.I.23", "infer", arity=8, run=_def_I23, contradiction=True)
+reg("def.I.23", "infer", arity=None, run=_def_I23, contradiction=True)
 
 
 def _foot_place(v):
@@ -3253,6 +3251,24 @@ def _want_I23(v, n):
 # construction names them, and a later step takes one of them as the step's
 # component "#X" (`component`). The count each makes:
 MAKES = {"c.I42": 3, "c.I44": 2, "c.I45": 2, "c.I46": 2}
+
+# The straight lines each construction is given, as pairs of input positions (Euclid's enunciations: the
+# given finite straight line, the given straight lines, the arms of the given angle, the sides of the given
+# triangle or rectilineal figure). A function of the number of inputs, for c.I45's figure of any size.
+def _figure_sides(k, n):
+    return [(k + i, k + (i + 1) % (n - k)) for i in range(n - k)] if n > k else []
+
+
+GIVEN_LINES = {
+    "c.I1": lambda n: [(0, 1)], "c.I10": lambda n: [(0, 1)], "c.I46": lambda n: [(0, 1)],
+    "c.I2": lambda n: [(1, 2)], "c.I11": lambda n: [(1, 2)], "c.I12": lambda n: [(1, 2)],
+    "c.I31.line": lambda n: [(1, 2)], "c.I3": lambda n: [(3, 4)], "c.I3.on": lambda n: [(0, 1), (2, 3)],
+    "c.I9": lambda n: [(1, 0), (1, 2)], "c.I22": lambda n: [(0, 1), (2, 3), (4, 5)],
+    "c.I23": lambda n: [(0, 1), (3, 2), (3, 4)],
+    "c.I42": lambda n: _figure_sides(0, 3) + [(4, 3), (4, 5)],
+    "c.I44": lambda n: [(0, 1), (3, 2), (3, 4)] + _figure_sides(5, 8),
+    "c.I45": lambda n: [(0, 1), (3, 2), (3, 4)] + _figure_sides(5, n),
+}
 
 
 def _new_names(ns, k):
@@ -4612,7 +4628,7 @@ DECL = {
     "c.I31.line": ([_P3], {"par"}),
     "I.7": ([["fact:=:s", "fact:=:s"] + _P4], {"absurd"}),
     "post.5": ([["fact:>:a"] + _P4], set()),
-    "def.I.23": ([[PAR] + _P5 + ["fact:line", "fact:line"]], {"absurd"}),
+    "def.I.23": ([[PAR, PT, PT, PT], [PAR, PT, PT, PT, PT, PT]], {"absurd"}),
     "I.14": ([["fact:=:a"] + _P4], {"line"}),
     "I.21": ([_P4], {">:s", ">:a"}),
     "I.24": ([["fact:=:s", "fact:=:s", "fact:>:a"]], {">:s"}),
@@ -5224,7 +5240,8 @@ def read_by_check(family, params, r, g=None, steps=None):
 
 def _anchor_check(g, params, r, family=None, steps=None):
     """P step 4: an anchor problem isolates one atom (or, for a step concluding the impossible about a figure,
-    poses it inside the supposition it closes: family "within"). Its declared rule is the
+    poses it inside the supposition it closes: family "within"; for a step on a denied denial, poses it after
+    the supposition that brings it: family "after"). Its declared rule is the
     only non-base step (scopes included), every input of that step is a given,
     every given fact other than a stated straight line is an input of it
     (nothing else is supposed), and only base steps follow it."""
@@ -5237,6 +5254,14 @@ def _anchor_check(g, params, r, family=None, steps=None):
         return (len(top) == 1 and top[0].get("kind") == "suppose" and bool(top[0].get("expansion"))
                 and top[0]["expansion"][-1].get("rule") == family["rule"]
                 and all(str(i).split("#")[0].startswith("given:") for i in top[0]["inputs"]))
+    if family.get("after") == "suppose":
+        # a step whose premise is a denied denial, posed after the supposition that brings it: the supposition,
+        # its inputs given, then the step on the supposition's conclusion, and only base steps after
+        top = [x for x in steps if x.get("kind") == "suppose" or x.get("rule") not in BASE]
+        return (len(top) == 2 and top[0].get("kind") == "suppose" and bool(top[0].get("expansion"))
+                and all(str(i).split("#")[0].startswith("given:") for i in top[0]["inputs"])
+                and top[1].get("rule") == family["rule"]
+                and [str(i).split("#")[0] for i in top[1]["inputs"]] == [f"step:{top[0]['id']}"])
     def walk(sts):
         out = []
         for st in sts:
@@ -5454,6 +5479,19 @@ def _figure_findings(givens, steps):
                 for x, y in ((a, b), (b, c), (c, a)):
                     if not _covered(m, objs, x, y):
                         out.append(f"step {st['id']} ({st['rule']}) speaks of the triangle {a}{b}{c}, whose side {x}{y} is not drawn")
+        if st["rule"] in GIVEN_LINES:
+            # a construction speaks of the straight lines it is given (Euclid's "a given finite straight
+            # line", "a given angle", "a given triangle"): they are drawn before it is made (§7.16 rule 1)
+            names_ = []
+            for ref in st["inputs"]:
+                kind, _, name = str(ref).partition(":")
+                name, _, comp = name.partition("#")
+                v = givens.get(name) if kind == "given" else (component(res[name], comp) if comp else res.get(name))
+                names_.append(v["pt"] if is_point(v) else None)
+            for i, j in GIVEN_LINES[st["rule"]](len(names_)):
+                x, y = names_[i], names_[j]
+                if x and y and x != y and x in m and y in m and not _covered(m, objs, x, y):
+                    out.append(f"step {st['id']} ({st['rule']}) is given the straight line {x}{y}, which is not drawn")
         r = st["result"]
         if st["rule"] == "g.join" and isinstance(r, dict) and "seg" in r and _covered(m, objs, *r["seg"]):
             # a step a learner does not take (trace review 5 S1, review 6 M3)
