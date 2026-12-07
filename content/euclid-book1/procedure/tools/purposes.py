@@ -89,7 +89,7 @@ def _step_refs(st):
     return {str(i).partition("#")[0].partition(":")[2] for i in st.get("inputs") or [] if str(i).startswith("step:")}
 
 
-def purpose(nodes, n):
+def purpose(nodes, n, givens=None):
     """(rule, key) the construction nodes[n] is made for, or None."""
     ck, c, _, _ = nodes[n]
     reached = {ck}
@@ -98,8 +98,9 @@ def purpose(nodes, n):
     # a base gesture made for nothing proposition-level is for the first taught step it reaches; a
     # proposition-level step whose result no later one reaches concludes for the goal, and its pick tests it
     base = c["rule"] in CONSTRUCTIONS
+    results = {k: st.get("result") for k, st, _, _ in nodes}
     for key, t, keys, pts in nodes[n + 1:]:
-        if not (keys & reached or (ends and ends <= pts)):
+        if not (keys & reached or (ends and ends <= pts and _uses_line(t, keys, results, ends, givens or {}))):
             continue
         if t["rule"] in P.BASE or not P.PURPOSEFUL(t["rule"]):
             reached.add(key)
@@ -108,6 +109,53 @@ def purpose(nodes, n):
             continue
         return t["rule"], key
     return first
+
+
+def _facts(r):
+    if isinstance(r, list) and r and P.is_fact(r):
+        return [r]
+    if isinstance(r, list):
+        return [f for f in r if P.is_fact(f)]
+    if isinstance(r, dict):
+        return [f for f in r.get("facts") or [] if P.is_fact(f)]
+    return []
+
+
+def _uses_line(t, keys, results, ends, givens):
+    """Whether step t, which takes both ends of a joined straight line, uses that line: a fact it
+    states or reads speaks of a straight line lying along it (a segment, an arm, a side, one of two
+    parallels), or it takes a given line along it. Taking both points is not enough: a parallel drawn
+    through one of them to another line takes both and never uses the line between them."""
+    at = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+    for r in results.values():
+        if isinstance(r, dict) and P.is_point(r):
+            at[r["pt"]] = tuple(r["at"])
+        elif isinstance(r, dict) and isinstance(r.get("points"), dict):
+            at.update({k: tuple(v) for k, v in r["points"].items()})
+    a, b = sorted(ends)
+    if a not in at or b not in at:
+        return True                      # nothing to read the line by: keep the reach
+    along = lambda x: x in ends or (x in at and P.collinear(at[a], at[b], at[x]))
+    facts = _facts(t.get("result"))
+    for k in keys:
+        facts += _facts(results.get(k))
+    for i in t.get("inputs") or []:
+        i = str(i)
+        if i.startswith("given:"):
+            v = givens.get(i[6:].partition("#")[0])
+            facts += _facts(v)
+            if isinstance(v, dict) and "seg" in v:
+                facts.append(["line", "".join(v["seg"])])
+    def squares(x):
+        # a square on a line (S:XY) speaks of that line for this purpose: the square is described on it
+        if isinstance(x, str):
+            return [(x[2], x[3])] if len(x) == 4 and x[:2] in ("S:", "s:") else []
+        return [p_ for y in x for p_ in squares(y)] if isinstance(x, list) else []
+    for f in facts:
+        pairs = _named(f) + squares(f) + ([(f[1][0], f[1][-1])] if f[0] == "line" and isinstance(f[1], str) else [])
+        if any(along(x) and along(y) and x != y for x, y in pairs):
+            return True
+    return False
 
 
 FIGURES = ("sq", "pg", "rh")
@@ -147,7 +195,7 @@ def annotate(q):
         for n, (key, s, _, _) in enumerate(nodes):
             if not chooses(s["rule"]):
                 continue
-            got = purpose(nodes, n)
+            got = purpose(nodes, n, q["givens"])
             s.pop("aux", None)
             byid = {k[-1]: v for k, v in bykey.items() if k[:-1] == key[:-1]}
             if got is None or _draws_its_figure(s, byid):
