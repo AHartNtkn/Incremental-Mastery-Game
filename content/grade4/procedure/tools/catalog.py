@@ -1842,11 +1842,12 @@ class RoundCards:
             return sorted(left, reverse=(want == "greatest"))
 
         def place(k, picked, tight_lo, tight_hi, free=()):
-            """Fill place k (0 = thousands). Returns the cards placed from here on, or None if stuck."""
+            """Fill place k (0 = the highest place the cards fill, len(cards) - 1 from the ones). Returns the
+            cards placed from here on, or None if stuck."""
             left = list(cards)
             for p_ in picked:
                 left.remove(p_.value)
-            pk = 3 - k
+            pk = len(cards) - 1 - k
             where = f"the {PLACE[pk]}"
             tried = []
             for c in order(left, k):
@@ -1872,7 +1873,7 @@ class RoundCards:
                         continue
                     lic.append(t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts))
                 # the checks here, and the decisions that freed the bounds, let the card go here (review 9 L-2)
-                if k == 3:
+                if pk == 0:
                     # the last card left is the only one that can go here: no rival, no step (LOG items 26, 81)
                     return [cref]
                 lrefs = [t.g("cards")[cards.index(x)] for x in left]

@@ -1123,7 +1123,7 @@ PORTS = {
     'cnt.prev': [["number"]],
     'cnt.shaded': [["figure"]],
     'copy': [["number"]],
-    'dec.in_units': [["number", "number"]],
+    'dec.in_units': [["decimal", "number"], ["number", "number"]],
     'dec.read': [["decimal"]],
     'dec.read_model': [["figure"]],
     'dec.write': [["number", "number"]],
