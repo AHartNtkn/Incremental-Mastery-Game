@@ -2732,9 +2732,9 @@ def _side(v):
 
 
 reg("rec.between", "recognize", arity=4, run=_between,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
 reg("rec.side", "recognize", arity=4, run=_side,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
 
 
 def _inside(v):
@@ -2753,7 +2753,7 @@ def _inside(v):
 
 
 reg("rec.inside", "recognize", arity=4, run=_inside,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
 
 
 def _ray(v):
@@ -2768,7 +2768,7 @@ def _ray(v):
 
 
 reg("rec.ray", "recognize", arity=3, run=_ray,
-    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is a separate step")
+    base="reading where drawn points lie, which the drawn figure shows; which reading a step needs is what that step's premises are, its own skill (note 151 §4)")
 
 
 def _place_on(at, a, b, A, B, at_a=None, at_b=None, measured=False):
