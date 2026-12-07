@@ -4,6 +4,24 @@
 
 **The question.** The project lead's coin rules ([`coins-in-the-project-leads-words.md`](../vision/coins-in-the-project-leads-words.md), "What his words settle" items 5, 7, 11 to 15) ask for prices in what has been bought, and two walls. Everything is bought about when the content ends, and not before. A player with every puzzle but one cannot buy everything without an unreasonable wait, such as a month (12-03 01:59). How long a player plays each day must not matter (Q-PLAYTIME), and there is no reference player. The content ends when the player "finishes mastering all of the skills and has decent scores on all of the problems" (11-26 22:20), and a skill is mastered once the player solves one of its problems correctly, unaided and rated medium or easy for time, in a review on a later day or in a lesson taken without the example and practice (approved 12-07 00:30, after "10 years is an INSANE requirement for mastery", 12-06 23:30). So the content ends at the last skill's first good rating, at its lesson or its first review, about a day after it on the memory model (FSRS-6, S₀ = 0.28 days). This note finds what those rules allow.
 
+## 0. What each coin value comes from
+
+Every coin value starts from the project lead's constraints in [`docs/constraints.md`](../constraints.md). The memory model enters only where a constraint involves learning or reviews (C2, C11, and C5 through when the content ends).
+
+| Value | Constraints | Memory model enters? | Status |
+|---|---|---|---|
+| A building's income, its form | C1 (real time, never paid per lesson or review), C2 (learning caps and amplifies), C11 (passed reviews raise the rate for good, poor ones lower it) | Yes: the rate follows the skill's review record | Form open: which function of the review record (ask 126) |
+| Levels per building: 12 | C3 | No | Settled |
+| Level gates | C2 (upgrades bottom out until learning or reviewing passes a threshold) | Yes | Open with the income form |
+| Level factor k | C7 (in the limit, levels weigh as much as puzzles: k¹¹ = F_max) | No | Follows from F_max |
+| Puzzle budget F_max | Z2 (bonuses add, and are "the best upgrades possible"), C7 | No | A free knob (N2): Z2 gives a floor and nothing gives a ceiling yet |
+| Each puzzle's bonus | Z2, and equal shares (ours) | No | (F_max − 1)/P |
+| The total price C | C5 (everything bought about when the content ends), C10 (from the course, no stand-in), I12 (playtime does not matter) | Only through when the content ends: the last skill's first good rating | Derivable once the income form is fixed. "Within 7 days of the end" is our reading of C5's "shouldn't take that long", using C9's seven days |
+| The price multiplier and how C is split across purchases | C4 (one town-wide multiplier; a new building's first upgrades cheap), C8 (always a reason to build up), C9 (absences up to 7 days) | Only through the gates | Open (ask 126) |
+| The puzzle count | Z5 (follows from the course), C6 (leaving one out costs an unreasonable wait), I12 | No | **Gap:** C6 gives no method for how long an unreasonable wait is ([note 148](148-unreasonable-wait.md)) |
+| How long buying runs past the last lesson | C5, C6, C11 | Yes: reviews pay for it | Follows from the wall's length |
+| A monument's price | Z3 (more than an upgrade; about one a session) | No | **Gap:** no constraint says what a session is, in time or in earnings |
+
 ## 1. Prices in what has been bought fix the total
 
 The j-th purchase costs a function of the course, the item and the purchases before it (rule II.19's θ·g^U·b_ℓ is one such function). Every player who buys everything buys the same items: every level of every building, and every monument. So the total C is a number of the course alone, the same for every player. For the walls, only C matters; the shape of the prices matters only mid-course (§6).

@@ -257,6 +257,13 @@ player.** *Agreed.* "the coin economy ... has to be calculated from the
 town data model" (11-30 18:03); "there is no reference anywhere. That
 completely undermines the entire philosophy here" (12-02 00:25).
 
+**C11. Reviews earn: a passed review raises its building's rate for
+good, and a poor one lowers it.** *Agreed.* "it is actually important
+that reviews earn something. And what they earn it makes sense that it
+would be permanent upgrades to the rate at which a building earns. And
+at the same time, if you do poorly, it should punish that rate, right?
+That is actually an intended mechanic" (12-06 23:57).
+
 ## Puzzles and monuments
 
 **Z1. A puzzle pays by the region its solutions dominate, shown as a
