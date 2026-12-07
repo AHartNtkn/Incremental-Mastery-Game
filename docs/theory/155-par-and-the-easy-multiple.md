@@ -53,3 +53,10 @@ So ln t ~ N(ln par − σ²/2, σ²) with σ = √(σ_m² + σ_t²) = 0.369, tak
 **What it rests on.** The lognormal shape, which the study's proportional errors support. The 0.31 is from adult skilled users of 1980 systems on keyboard-and-mouse tasks, and is applied here to dragging. The grade 4 box is already flagged for the same reason: no source shows that 9- and 10-year-olds fall inside adult KLM ranges (`durations.json`, "speed"). A child or drag-specific coefficient of variation replaces 0.31 when one is sourced. r moves as e^(1.28σ): a CV of 0.4 gives r ≈ 1.64.
 
 **What changes in play.** A smaller r rates more correct runs Hard, which makes FSRS-6 grow their stability more slowly, so reviews come sooner. A larger r rates slow correct runs Easy, which spaces reviews out faster.
+
+## 4. What the build changes
+
+- `durations.json` (each subject): beside the box's ranges, one KLM standard time per feature. Drag commit M P B P B = 3.75 s; Done M P BB = 2.65 s; extra options 0, since the KLM has no operator for them; reading by words at the subject's median rate rather than by lines, because a line has no standard reading time. This needs the item record to count words.
+- `durations.py` `item_par`: one number per unit's commit, plus the prompt's reading, from those times.
+- `game`: `Par` becomes one number, and `gradeOf` rates Easy at t ≤ r·par and Medium at t ≤ r²·par. r is computed in `game/tools/constants.py` from the KLM's sourced CV, the model error and the chosen rate (`statistics.NormalDist`), never typed.
+- Grade 4 has no compiled items while its bag is rebuilt, and Book I's are in flux. The build is checked on the first compiled items, by rating a recorded run against the new par.
