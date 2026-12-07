@@ -209,40 +209,28 @@ def triangles_through_diagonal(params):
     g.update(h1=["pg", P.fig_name("pg", "ABCD")], h2=P.par("AB", "HL"))
     t, refs = setup(g, *"ABCDHKL")
     A, B, C, D, H, K, L = refs
-    m = t.coords
     pAD = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AD and BC of the parallelogram are parallel", result=P.par("AD", "BC"))
     pAB = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AB and DC of the parallelogram are parallel", result=P.par("AB", "CD"))
-    # through K the parallel to AD, meeting AB at E and DC at F
-    hits = [_line_meet(m["K"], P.add_at(m["K"], P.sub(m["D"], m["A"]), 1.0), m[x], m[y])[0] for x, y in (("A", "B"), ("D", "C"))]
-    M = free_point(t, "c.I31.line", [K, A, D], "M", "through K draw KM parallel to AD", avoid=hits,
-                   avoid_lines=[(m["A"], m["B"]), (m["D"], m["C"])])
-    E = line_meet(t, K, M, A, B, "E")
-    F = line_meet(t, K, M, D, C, "F")
-    pKM = pick(M, P.par("KM", "AD"))
-    pEK = t.step("fig.par_on_line", [pKM, K, M, E], "E is on the parallel through K, so EK is parallel to AD")
-    pEF = t.step("fig.par_on_line", [pEK, E, K, F], "F is on EK produced, so EF is parallel to AD")
-    pEB = t.step("I.30", i30(t, pEK, pAD), "EK and BC are both parallel to AD, so they are parallel to one another")
     pHD = t.step("I.30", i30(t, t.g("h2"), pAB), "HL and DC are both parallel to AB, so they are parallel to one another")
-    q1 = t.step("def.parallelogram_from", [A, E, K, H, t.g("h2"), pEK], "AE is parallel to HK and AH to EK: AEKH is a parallelogram")
-    q2 = t.step("def.parallelogram_from", [K, L, C, F, pHD, pEB], "KL is parallel to FC and KF to LC: KLCF is a parallelogram")
     q3 = t.step("def.parallelogram_from", [A, B, L, H, t.g("h2"), pAD], "AB is parallel to HL and AH to BL: ABLH is a parallelogram")
-    q4 = t.step("def.parallelogram_from", [A, E, F, D, pAB, pEF], "AE is parallel to DF and AD to EF: AEFD is a parallelogram")
-    c = t.step("I.43", [t.g("h1"), q1, q2, A, B, C, D, E, L, F, H, K],
-               "AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal")
-    w1 = t.step("fig.area_split", [A, B, L, H, E, K], "EK cuts ABLH into AEKH and EBLK")
-    w2 = t.step("fig.area_split", [A, E, F, D, K, H], "HK cuts AEFD into AEKH and HKFD")
-    w = t.step("ax.subst", [w1, c], "put HKFD for its equal EBLK: ABLH is AEKH with HKFD", out=P.quad(*"EBLK"))
-    w = t.step("ax.trans", [w, w2], "both are AEKH with HKFD: the parallelograms ABLH and AEFD are equal")
-    d1 = t.step("I.41", [pAD, q3, H, A, B, L, L],
-                "the parallelogram HABL and the triangle HAL are on the same base HA and between the same parallels AD and BC: the parallelogram is double of the triangle")
-    d2 = t.step("I.41", [pEF, q4, D, A, E, F, K],
-                "the parallelogram DAEF and the triangle DAK are on the same base DA and between the same parallels AD and EF: the parallelogram is double of the triangle")
+    q5 = t.step("def.parallelogram_from", [D, C, L, H, pHD, pAD], "DC is parallel to HL and DH to CL: DCLH is a parallelogram")
     t.step("g.join", [A, L], "join AL")
     t.step("g.join", [D, K], "join DK")
-    w = t.step("ax.trans", [d1, w], "so the triangle AHL twice equals the parallelogram AEFD")
-    w = t.step("ax.trans", [w, d2], "which is the triangle AKD twice")
-    t.step("ax.halves", [w], "halves of equals are equal: the triangle AHL equals the triangle AKD")
-    return g, [("complements", t)]
+    d0 = t.step("I.41", [pAB, t.g("h1"), D, C, B, A, A],
+                "the parallelogram DCBA and the triangle DCA are on the same base DC and between the same parallels AB and DC: the parallelogram is double of the triangle")
+    d1 = t.step("I.41", [pAD, q3, H, A, B, L, L],
+                "the parallelogram HABL and the triangle HAL are on the same base HA and between the same parallels AD and BC: the parallelogram is double of the triangle")
+    d2 = t.step("I.41", [pHD, q5, D, C, L, H, K],
+                "the parallelogram DCLH and the triangle DCK are on the same base DC and between the same parallels DC and HL: the parallelogram is double of the triangle")
+    w = t.step("fig.area_split", [B, C, D, A, L, H], "HL cuts the parallelogram ABCD into ABLH and HLCD")
+    w = t.step("ax.subst", [w, d1], "ABLH is the triangle AHL twice", out=P.quad(*"ABLH"))
+    w = t.step("ax.subst", [w, d2], "and HLCD the triangle DKC twice: ABCD is AHL twice with DKC twice", out=P.quad(*"HLCD"))
+    w = t.step("ax.trans", [d0, w], "ABCD is also the triangle ACD twice: so ACD twice equals AHL twice with DKC twice")
+    w = t.step("ax.halves", [w], "halves of equals are equal: the triangle ACD equals AHL and DKC together")
+    s1 = t.step("fig.area_split_tri", [D, A, C, K], "K is on AC: the triangle ACD is made up of AKD and DKC")
+    w = t.step("ax.trans", [s1, w], "so AKD with DKC equals AHL with DKC")
+    t.step("ax.cancel", [w], "take the common triangle DKC from both: the triangle AHL equals the triangle AKD")
+    return g, [("halves_of_parallelograms", t)]
 
 
 # ---------------------------------------------------------------- right_angle_from_mean_rectangle

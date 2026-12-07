@@ -34,5 +34,12 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    so every trace that needs them carries the proof (`tools/solve.py` `greater_square`, and
    `greater_line` by supposing the contrary).
 
-Open: picks the sample is known to hold that no trace has yet (note 134 C10, seven keys at the last
-count), and solvers that fail near their boxes' edges (`tools/sweep.py` over every family).
+Open: the pick keys the screen bounds and no trace or argument has settled (note 134 C10 lists them
+and the part that would witness each), and seven solvers that fail near their boxes' edges
+(`tools/sweep.py`, n = 20): equilateral_parallelogram_greatest, parallelogram_inner_triangle_less,
+parallelogram_rectangle_base_altitude, parallelograms_on_two_sides, rhombus_greatest_given_diagonals,
+squares_sum_constant_circle and two_triangles_half_parallelogram. In each, a point the method must
+construct falls within the margin of another point or line in figures the box keeps (most are near-flat
+parallelograms), and the method has no free choice that moves it. Note 64 J6 then asks for a case of the
+method or another method; triangles_parallel_through_diagonal and square_equal_to_figure were fixed that
+way (a method that constructs nothing, and the choice of side).

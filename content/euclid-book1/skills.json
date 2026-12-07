@@ -201,6 +201,11 @@
    "kind": "domain",
    "weight": 1.0
   },
+  "D6eb3c3936c92": {
+   "in_scope": true,
+   "kind": "domain",
+   "weight": 1.0
+  },
   "D6ec3ff862a17": {
    "in_scope": true,
    "kind": "domain",
@@ -280,6 +285,11 @@
    "in_scope": true,
    "kind": "domain",
    "weight": 0.5
+  },
+  "D859ed1792a47": {
+   "in_scope": true,
+   "kind": "domain",
+   "weight": 1.0
   },
   "D8683db09ef1c": {
    "in_scope": true,
@@ -2591,6 +2601,18 @@
    "rule": "I.26.aas",
    "weight": 0.0
   },
+  "anchor.pick:=:a:I.26.asa": {
+   "about": "one application of I.26.asa on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "I.26.asa",
+   "weight": 0.0
+  },
   "anchor.pick:=:a:I.34": {
    "about": "one application of I.34 on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -3997,6 +4019,9 @@
   "D6cf962f2b384": [
    "8d7dee6aa8d0ad0547aac442c81e940339969f622619dea3916046daf8b5caff"
   ],
+  "D6eb3c3936c92": [
+   "1679c3aec048578bb21976bd147b8840803028c3a6c85eb31f5baf5806e408bb"
+  ],
   "D6ec3ff862a17": [
    "5ed3435c1c63b2d39370b4386c344b8a15e999cc933ccb0ff8ff97e6b16a9eea"
   ],
@@ -4044,6 +4069,9 @@
   ],
   "D8573132e4077": [
    "453d431bdad0b98e440884a940cfc0cf25354d885c11991cb268f80d3b6a427a"
+  ],
+  "D859ed1792a47": [
+   "8b6b0a4d8bdbbed43f3a6b5a27032bbc84408a3ef26c3f72d79d2ff5daf161ab"
   ],
   "D8683db09ef1c": [
    "af01f24d432b5061d29110fae7690273d12991d42f29f0c82be418a1fa9b8302"
@@ -4986,6 +5014,7 @@
     "for": [
      "I.14",
      "I.26.aas",
+     "I.26.asa",
      "I.27",
      "I.4",
      "I.47",
@@ -5857,6 +5886,20 @@
    },
    "step": {
     "rule": "I.26.aas"
+   }
+  },
+  "pick:=:a:I.26.asa": {
+   "menu": [
+    "I.26.asa",
+    "I.4"
+   ],
+   "outcomes": {
+    "applies": "I.26.asa, on some binding, concludes the statement of kind =:a that is needed; the player commits I.26.asa with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
+    "does_not_apply": "I.26.asa has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.26.asa is not the card (the production pick.not, its step carrying pick.card = I.26.asa)"
+   },
+   "step": {
+    "rule": "I.26.asa"
    }
   },
   "pick:=:a:I.34": {
@@ -8363,6 +8406,7 @@
   },
   "pick:any:def.parallelogram": {
    "menu": [
+    "I.27",
     "I.28.int",
     "I.30",
     "I.33",

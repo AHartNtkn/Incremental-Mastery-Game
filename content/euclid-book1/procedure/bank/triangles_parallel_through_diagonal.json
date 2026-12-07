@@ -104,7 +104,7 @@
  },
  "traces": [
   {
-   "method": "complements",
+   "method": "halves_of_parallelograms",
    "steps": [
     {
      "id": "s1",
@@ -150,299 +150,6 @@
     },
     {
      "id": "s3",
-     "rule": "c.I31.line",
-     "inputs": [
-      "given:K",
-      "given:A",
-      "given:D"
-     ],
-     "result": {
-      "pt": "M",
-      "at": [
-       0.596606884,
-       0.79908157
-      ],
-      "facts": [
-       [
-        "par",
-        "AD",
-        "KM"
-       ]
-      ]
-     },
-     "reason": "through K draw KM parallel to AD, so that: EK and BC are both parallel to AD, so they are parallel to one another",
-     "aux": {
-      "for": "I.30",
-      "at": "s12"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s4",
-     "rule": "rec.meets",
-     "inputs": [
-      "given:K",
-      "step:s3",
-      "given:A",
-      "given:B"
-     ],
-     "result": "beyond K, between A and B",
-     "reason": "the straight line KM meets AB beyond K, between A and B",
-     "kind": "decision",
-     "options": [
-      "between K and M, between A and B",
-      "between K and M, beyond B",
-      "between K and M, beyond A",
-      "between K and M, at A",
-      "between K and M, at B",
-      "beyond M, between A and B",
-      "beyond M, beyond B",
-      "beyond M, beyond A",
-      "beyond M, at A",
-      "beyond M, at B",
-      "beyond K, between A and B",
-      "beyond K, beyond B",
-      "beyond K, beyond A",
-      "beyond K, at A",
-      "beyond K, at B",
-      "at K, between A and B",
-      "at K, beyond B",
-      "at K, beyond A",
-      "at M, between A and B",
-      "at M, beyond B",
-      "at M, beyond A"
-     ],
-     "feature": "where the straight line KM meets the straight line AB: between K and M, beyond M, beyond K or at either, and between A and B, beyond either end or at either"
-    },
-    {
-     "id": "s5",
-     "rule": "g.join",
-     "inputs": [
-      "step:s3",
-      "given:K"
-     ],
-     "result": {
-      "seg": "KM"
-     },
-     "reason": "join MK"
-    },
-    {
-     "id": "s6",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s5",
-      "step:s3",
-      "given:K"
-     ],
-     "result": {
-      "ray": [
-       "M",
-       "K"
-      ]
-     },
-     "reason": "produce MK beyond K, towards AB, so that: EK and BC are both parallel to AD, so they are parallel to one another",
-     "aux": {
-      "for": "I.30",
-      "at": "s12"
-     }
-    },
-    {
-     "id": "s7",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s6",
-      "given:sAB",
-      "given:K",
-      "step:s3",
-      "given:A",
-      "given:B"
-     ],
-     "result": {
-      "pt": "E",
-      "at": [
-       0.389523935,
-       0.354990754
-      ],
-      "on": [
-       {
-        "ray": [
-         "M",
-         "K"
-        ]
-       },
-       {
-        "seg": "AB"
-       }
-      ]
-     },
-     "reason": "mark E where it meets AB, so that: EK and BC are both parallel to AD, so they are parallel to one another",
-     "aux": {
-      "for": "I.30",
-      "at": "s12"
-     }
-    },
-    {
-     "id": "s8",
-     "rule": "rec.meets",
-     "inputs": [
-      "given:K",
-      "step:s3",
-      "given:D",
-      "given:C"
-     ],
-     "result": "between K and M, between D and C",
-     "reason": "the straight line KM meets DC between K and M, between D and C",
-     "kind": "decision",
-     "options": [
-      "between K and M, between D and C",
-      "between K and M, beyond C",
-      "between K and M, beyond D",
-      "between K and M, at D",
-      "between K and M, at C",
-      "beyond M, between D and C",
-      "beyond M, beyond C",
-      "beyond M, beyond D",
-      "beyond M, at D",
-      "beyond M, at C",
-      "beyond K, between D and C",
-      "beyond K, beyond C",
-      "beyond K, beyond D",
-      "beyond K, at D",
-      "beyond K, at C",
-      "at K, between D and C",
-      "at K, beyond C",
-      "at K, beyond D",
-      "at M, between D and C",
-      "at M, beyond C",
-      "at M, beyond D"
-     ],
-     "feature": "where the straight line KM meets the straight line DC: between K and M, beyond M, beyond K or at either, and between D and C, beyond either end or at either"
-    },
-    {
-     "id": "s9",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s5",
-      "given:sCD",
-      "given:K",
-      "step:s3",
-      "given:D",
-      "given:C"
-     ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.537440327,
-       0.67219848
-      ],
-      "on": [
-       {
-        "seg": "KM"
-       },
-       {
-        "seg": "CD"
-       }
-      ]
-     },
-     "reason": "mark F where it meets DC, so that: AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal",
-     "aux": {
-      "for": "I.43",
-      "at": "s18"
-     }
-    },
-    {
-     "id": "s10",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s3#0",
-      "given:K",
-      "step:s3",
-      "step:s7"
-     ],
-     "result": [
-      "par",
-      "AD",
-      "EK"
-     ],
-     "reason": "E is on the parallel through K, so EK is parallel to AD",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s11",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s10",
-      "step:s7",
-      "given:K",
-      "step:s9"
-     ],
-     "result": [
-      "par",
-      "AD",
-      "EF"
-     ],
-     "reason": "F is on EK produced, so EF is parallel to AD",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s12",
-     "rule": "I.30",
-     "inputs": [
-      "step:s10",
-      "step:s1",
-      "given:A",
-      "given:D",
-      "step:s7",
-      "given:K",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "EK"
-     ],
-     "reason": "EK and BC are both parallel to AD, so they are parallel to one another, so that: AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal",
-     "aux": {
-      "for": "I.43",
-      "at": "s18"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.30",
-       "c.I31.line",
-       "def.parallelogram",
-       "fig.par_on_line"
-      ]
-     }
-    },
-    {
-     "id": "s13",
      "rule": "I.30",
      "inputs": [
       "given:h2",
@@ -459,10 +166,10 @@
       "CD",
       "HL"
      ],
-     "reason": "HL and DC are both parallel to AB, so they are parallel to one another, so that: AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal",
+     "reason": "HL and DC are both parallel to AB, so they are parallel to one another, so that: the parallelogram DCLH and the triangle DCK are on the same base DC and between the same parallels DC and HL: the parallelogram is double of the triangle",
      "aux": {
-      "for": "I.43",
-      "at": "s18"
+      "for": "I.41",
+      "at": "s10"
      },
      "pick": {
       "goal": "any",
@@ -475,66 +182,7 @@
      }
     },
     {
-     "id": "s14",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:A",
-      "step:s7",
-      "given:K",
-      "given:H",
-      "given:h2",
-      "step:s10",
-      "given:B",
-      "given:L",
-      "given:D"
-     ],
-     "result": [
-      "pg",
-      "AEKH"
-     ],
-     "reason": "AE is parallel to HK and AH to EK: AEKH is a parallelogram",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "def.parallelogram_from"
-      ]
-     }
-    },
-    {
-     "id": "s15",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:K",
-      "given:L",
-      "given:C",
-      "step:s9",
-      "step:s13",
-      "step:s12",
-      "given:D",
-      "given:H",
-      "given:B",
-      "step:s7"
-     ],
-     "result": [
-      "pg",
-      "CFKL"
-     ],
-     "reason": "KL is parallel to FC and KF to LC: KLCF is a parallelogram",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "def.parallelogram_from"
-      ]
-     }
-    },
-    {
-     "id": "s16",
+     "id": "s4",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
@@ -562,23 +210,23 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s5",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "given:A",
-      "step:s7",
-      "step:s9",
       "given:D",
-      "step:s2",
-      "step:s11",
-      "given:B",
-      "given:C"
+      "given:C",
+      "given:L",
+      "given:H",
+      "step:s3",
+      "step:s1",
+      "given:A",
+      "given:B"
      ],
      "result": [
       "pg",
-      "ADFE"
+      "CDHL"
      ],
-     "reason": "AE is parallel to DF and AD to EF: AEFD is a parallelogram",
+     "reason": "DC is parallel to HL and DH to CL: DCLH is a parallelogram",
      "pick": {
       "goal": "any",
       "menu": [
@@ -590,179 +238,76 @@
      }
     },
     {
-     "id": "s18",
-     "rule": "I.43",
+     "id": "s6",
+     "rule": "g.join",
      "inputs": [
+      "given:A",
+      "given:L"
+     ],
+     "result": {
+      "seg": "AL"
+     },
+     "reason": "join AL, so that: the parallelogram HABL and the triangle HAL are on the same base HA and between the same parallels AD and BC: the parallelogram is double of the triangle",
+     "aux": {
+      "for": "I.41",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "given:K"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "join DK, so that: the parallelogram DCLH and the triangle DCK are on the same base DC and between the same parallels DC and HL: the parallelogram is double of the triangle",
+     "aux": {
+      "for": "I.41",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "I.41",
+     "inputs": [
+      "step:s2",
       "given:h1",
-      "step:s14",
-      "step:s15",
-      "given:A",
-      "given:B",
+      "given:D",
       "given:C",
-      "given:D",
-      "step:s7",
-      "given:L",
-      "step:s9",
-      "given:H",
-      "given:K"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BEKL"
-      ],
-      [
-       "q:DFKH"
-      ]
-     ],
-     "reason": "AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.43",
-       "ax.common_figure",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s19",
-     "rule": "fig.area_split",
-     "inputs": [
-      "given:A",
       "given:B",
-      "given:L",
-      "given:H",
-      "step:s7",
-      "given:K"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABLH"
-      ],
-      [
-       "q:AEKH",
-       "q:BEKL"
-      ]
-     ],
-     "reason": "EK cuts ABLH into AEKH and EBLK",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s20",
-     "rule": "fig.area_split",
-     "inputs": [
       "given:A",
-      "step:s7",
-      "step:s9",
-      "given:D",
-      "given:K",
-      "given:H"
+      "given:A"
      ],
      "result": [
       "=",
       [
-       "q:ADFE"
+       "q:ABCD"
       ],
       [
-       "q:AEKH",
-       "q:DFKH"
+       "t:ACD",
+       "t:ACD"
       ]
      ],
-     "reason": "HK cuts AEFD into AEKH and HKFD",
+     "reason": "the parallelogram DCBA and the triangle DCA are on the same base DC and between the same parallels AB and DC: the parallelogram is double of the triangle",
      "pick": {
       "goal": "any",
       "menu": [
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "c.I45",
+       "I.41",
+       "c.I42",
+       "c.I44",
        "fig.area_split"
       ]
      }
     },
     {
-     "id": "s21",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s19",
-      "step:s18"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABLH"
-      ],
-      [
-       "q:AEKH",
-       "q:DFKH"
-      ]
-     ],
-     "reason": "put HKFD for its equal EBLK: ABLH is AEKH with HKFD",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s22",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s21",
-      "step:s20"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABLH"
-      ],
-      [
-       "q:ADFE"
-      ]
-     ],
-     "reason": "both are AEKH with HKFD: the parallelograms ABLH and AEFD are equal",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s23",
+     "id": "s9",
      "rule": "I.41",
      "inputs": [
       "step:s1",
-      "step:s16",
+      "step:s4",
       "given:H",
       "given:A",
       "given:B",
@@ -786,6 +331,8 @@
       "goal": "any",
       "menu": [
        "I.41",
+       "ax.add",
+       "ax.doubles",
        "c.I42",
        "c.I44",
        "fig.area_split"
@@ -793,28 +340,90 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s10",
      "rule": "I.41",
      "inputs": [
+      "step:s3",
+      "step:s5",
+      "given:D",
+      "given:C",
+      "given:L",
+      "given:H",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "q:CDHL"
+      ],
+      [
+       "t:CDK",
+       "t:CDK"
+      ]
+     ],
+     "reason": "the parallelogram DCLH and the triangle DCK are on the same base DC and between the same parallels DC and HL: the parallelogram is double of the triangle",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:A",
+      "given:L",
+      "given:H"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:ABLH",
+       "q:CDHL"
+      ]
+     ],
+     "reason": "HL cuts the parallelogram ABCD into ABLH and HLCD",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.common_figure",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.subst",
+     "inputs": [
       "step:s11",
-      "step:s17",
-      "given:D",
-      "given:A",
-      "step:s7",
-      "step:s9",
-      "given:K"
+      "step:s9"
      ],
      "result": [
       "=",
       [
-       "q:ADFE"
+       "q:ABCD"
       ],
       [
-       "t:ADK",
-       "t:ADK"
+       "q:CDHL",
+       "t:AHL",
+       "t:AHL"
       ]
      ],
-     "reason": "the parallelogram DAEF and the triangle DAK are on the same base DA and between the same parallels AD and EF: the parallelogram is double of the triangle",
+     "reason": "ABLH is the triangle AHL twice",
      "pick": {
       "goal": "any",
       "menu": [
@@ -830,47 +439,25 @@
      }
     },
     {
-     "id": "s25",
-     "rule": "g.join",
+     "id": "s13",
+     "rule": "ax.subst",
      "inputs": [
-      "given:A",
-      "given:L"
-     ],
-     "result": {
-      "seg": "AL"
-     },
-     "reason": "join AL"
-    },
-    {
-     "id": "s26",
-     "rule": "g.join",
-     "inputs": [
-      "given:D",
-      "given:K"
-     ],
-     "result": {
-      "seg": "DK"
-     },
-     "reason": "join DK"
-    },
-    {
-     "id": "s27",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s23",
-      "step:s22"
+      "step:s12",
+      "step:s10"
      ],
      "result": [
       "=",
       [
-       "q:ADFE"
+       "q:ABCD"
       ],
       [
        "t:AHL",
-       "t:AHL"
+       "t:AHL",
+       "t:CDK",
+       "t:CDK"
       ]
      ],
-     "reason": "so the triangle AHL twice equals the parallelogram AEFD",
+     "reason": "and HLCD the triangle DKC twice: ABCD is AHL twice with DKC twice",
      "pick": {
       "goal": "any",
       "menu": [
@@ -886,24 +473,26 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s14",
      "rule": "ax.trans",
      "inputs": [
-      "step:s27",
-      "step:s24"
+      "step:s8",
+      "step:s13"
      ],
      "result": [
       "=",
       [
-       "t:ADK",
-       "t:ADK"
+       "t:ACD",
+       "t:ACD"
       ],
       [
        "t:AHL",
-       "t:AHL"
+       "t:AHL",
+       "t:CDK",
+       "t:CDK"
       ]
      ],
-     "reason": "which is the triangle AKD twice",
+     "reason": "ABCD is also the triangle ACD twice: so ACD twice equals AHL twice with DKC twice",
      "pick": {
       "goal": "any",
       "menu": [
@@ -918,21 +507,22 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s15",
      "rule": "ax.halves",
      "inputs": [
-      "step:s28"
+      "step:s14"
      ],
      "result": [
       "=",
       [
-       "t:ADK"
+       "t:ACD"
       ],
       [
-       "t:AHL"
+       "t:AHL",
+       "t:CDK"
       ]
      ],
-     "reason": "halves of equals are equal: the triangle AHL equals the triangle AKD",
+     "reason": "halves of equals are equal: the triangle ACD equals AHL and DKC together",
      "pick": {
       "goal": "any",
       "menu": [
@@ -943,6 +533,113 @@
        "ax.doubles",
        "ax.halves",
        "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACD"
+      ],
+      [
+       "t:ADK",
+       "t:CDK"
+      ]
+     ],
+     "reason": "K is on AC: the triangle ACD is made up of AKD and DKC",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.34",
+       "I.37",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s16",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADK",
+       "t:CDK"
+      ],
+      [
+       "t:AHL",
+       "t:CDK"
+      ]
+     ],
+     "reason": "so AKD with DKC equals AHL with DKC",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.34",
+       "I.37",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADK"
+      ],
+      [
+       "t:AHL"
+      ]
+     ],
+     "reason": "take the common triangle DKC from both: the triangle AHL equals the triangle AKD",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.34",
+       "I.37",
+       "ax.add",
+       "ax.cancel",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "fig.area_split",
        "fig.area_split_tri"

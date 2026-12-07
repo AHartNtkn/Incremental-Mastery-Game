@@ -7,18 +7,18 @@
  "taken_from": "square_equal_to_figure",
  "params": {},
  "givens": {
-  "B": {
-   "pt": "B",
+  "A": {
+   "pt": "A",
    "at": [
-    0.7,
+    0.3,
     0.3
    ]
   },
   "H": {
    "pt": "H",
    "at": [
-    0.7,
-    0.571569512
+    0.3,
+    0.028430488
    ],
    "on": [
     {
@@ -29,40 +29,40 @@
     },
     {
      "ray": [
-      "X",
-      "B"
+      "D",
+      "A"
      ]
     }
    ]
   },
-  "X": {
-   "pt": "X",
+  "D": {
+   "pt": "D",
    "at": [
-    0.7,
-    0.115625
+    0.3,
+    0.45
    ]
   },
   "d1": {
-   "seg": "BX"
+   "seg": "AD"
   },
   "d2": {
-   "seg": "NX"
+   "seg": "DN"
   },
   "l1": [
    "line",
-   "XBH"
+   "DAH"
   ],
   "M": {
    "pt": "M",
    "at": [
-    0.7,
-    0.484375
+    0.3,
+    0.15
    ],
    "on": [
     {
      "ray": [
-      "X",
-      "B"
+      "D",
+      "A"
      ]
     },
     {
@@ -72,19 +72,19 @@
   },
   "l2": [
    "line",
-   "XBM"
+   "MAD"
   ],
   "N": {
    "pt": "N",
    "at": [
-    0.7,
-    0.5921875
+    0.3,
+    -0.020833333
    ],
    "on": [
     {
      "ray": [
-      "X",
-      "B"
+      "D",
+      "A"
      ]
     },
     {
@@ -94,11 +94,11 @@
   },
   "l3": [
    "line",
-   "XBN"
+   "DAN"
   ],
   "l4": [
    "line",
-   "NHMBX"
+   "NHMAD"
   ]
  },
  "traces": [
@@ -109,28 +109,28 @@
      "id": "s1",
      "rule": "c.I46",
      "inputs": [
-      "given:B",
+      "given:A",
       "given:H"
      ],
      "result": {
       "points": {
        "T": [
-        0.428430488,
-        0.571569512
+        0.571569512,
+        0.028430488
        ],
        "U": [
-        0.428430488,
+        0.571569512,
         0.3
        ]
       },
       "facts": [
        [
         "sq",
-        "BHTU"
+        "AHTU"
        ]
       ]
      },
-     "reason": "on BH describe the square BHTU, so that: the figure BHTU is the square on BH",
+     "reason": "on AH describe the square AHTU, so that: the figure AHTU is the square on AH",
      "pick": {
       "goal": "any",
       "menu": [
@@ -143,13 +143,13 @@
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:B",
+      "given:A",
       "step:s1#U"
      ],
      "result": {
-      "seg": "BU"
+      "seg": "AU"
      },
-     "reason": "join BU"
+     "reason": "join AU"
     },
     {
      "id": "s3",

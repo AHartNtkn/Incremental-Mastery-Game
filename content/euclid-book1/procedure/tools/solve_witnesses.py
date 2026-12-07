@@ -628,50 +628,62 @@ def ii14(t, R, A, B, X, Y, pg, rX, perpA=None, names="FGH"):
 
 @solver("square_equal_to_figure")
 def square_equal_to_figure(params):
-    """A square equal to a given rectilineal figure ABCD: apply to AB, in a
-    right angle, the parallelogram ABXY equal to the figure (I.45), then make
-    the square equal to it (II.14, ii14)."""
+    """A square equal to a given rectilineal figure ABCD: apply to a side, in a
+    right angle, the parallelogram equal to the figure (I.45), then make the
+    square equal to it (II.14, ii14). The side is the method's free choice
+    (note 64 J6), as for the triangle: the one whose rectangle keeps its
+    readings furthest from their boundaries, the least of its two sides and of
+    half their difference (II.14's middle point read against the corner)."""
     pts = [(k, (params[k + "x"], params[k + "y"])) for k in "ABCD"]
     g = {k: pt(k, *xy) for k, xy in pts}
     g.update(segs("AB", "BC", "CD", "DA"))
     t, (A, B, C, D) = setup(g, *"ABCD")
     R = {"A": A, "B": B, "C": C, "D": D}
     m = dict(pts)
-    ab = P.dist(m["A"], m["B"])
     area = abs(sum(m[p][0] * m[q][1] - m[q][0] * m[p][1] for p, q in zip("ABCD", "BCDA"))) / 2
+
+    def clear(o):
+        s_ = P.dist(m[o[0]], m[o[1]])
+        h = area / s_
+        return min(abs(s_ - h) / 2, s_, h)
+    o = max(("ABCD", "BCDA", "CDAB", "DABC"), key=clear)
+    a_, b_ = o[0], o[1]
+    Ap, Bp = R[a_], R[b_]
+    ab = P.dist(m[a_], m[b_])
     bx = area / ab
-    u = ((m["B"][0] - m["A"][0]) / ab, (m["B"][1] - m["A"][1]) / ab)
+    u = ((m[b_][0] - m[a_][0]) / ab, (m[b_][1] - m[a_][1]) / ab)
     # where II.5's parallel through h meets AK, so that K is taken apart from it
-    k_at = (m["A"][0] - u[1] * bx, m["A"][1] + u[0] * bx)
-    K = free_point(t, "c.I11", [A, A, B], "K", "at A draw AK at right angles to AB", avoid=[k_at])
-    t.step("g.join", [A, K], "join AK")
-    r = t.tool("c.I45", [A, B, K, A, B, A, B, C, D], "XY",
-               "to the straight line AB apply, in the right angle KAB, the parallelogram ABXY equal to the figure ABCD")
+    k_at = (m[a_][0] - u[1] * bx, m[a_][1] + u[0] * bx)
+    K = free_point(t, "c.I11", [Ap, Ap, Bp], "K", f"at {a_} draw {a_}K at right angles to {a_}{b_}", avoid=[k_at])
+    t.step("g.join", [Ap, K], f"join {a_}K")
+    r = t.tool("c.I45", [Ap, Bp, K, Ap, Bp] + [R[x] for x in o], "XY",
+               f"to the straight line {a_}{b_} apply, in the right angle K{a_}{b_}, the parallelogram {a_}{b_}XY equal to the figure {o}")
     X, Y = t.points["X"], t.points["Y"]
-    for x, y in (("B", "X"), ("X", "Y"), ("Y", "A")):
-        t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
+    for x, y in ((b_, "X"), ("X", "Y"), ("Y", a_)):
+        if not t.drawn(x, y):
+            t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
     R.update(K=K, X=X, Y=Y)
-    rA = pick(K, eq([ang("B", "A", "K")], ["R"]))
-    rX = t.step("ax.trans", [pick(r, eq([ang("A", "B", "X")], [ang("K", "A", "B")])), rA],
-                "its angle ABX equals the right angle KAB, so it is a right angle")
+    rA = pick(K, eq([ang(b_, a_, "K")], ["R"]))
+    rX = t.step("ax.trans", [pick(r, eq([ang(a_, b_, "X")], [ang("K", a_, b_)])), rA],
+                f"its angle {a_}{b_}X equals the right angle K{a_}{b_}, so it is a right angle")
 
     def perpA(rABH):
         # YA produced beyond A runs along AK, drawn already: the parallel at A is AK itself
-        s3 = t.step("ax.add", [rA, rABH], "the angles KAB and ABH together make two right angles",
-                    result=eq([ang("K", "A", "B"), ang("A", "B", "H")], ["R", "R"]))
-        return K, t.step("I.28", [s3, A, K, B, R["H"], A, B],
-                         "AB falls on AK and BH making the interior angles on one side two right angles: AK is parallel to BH")
-    H, e = ii14(t, R, A, B, X, Y, pick(r, ["pg", P.fig_name("pg", "ABXY")]), rX, perpA)
-    e = t.step("ax.trans", [e, pick(r, eq([P.quad(*"ABXY")], [P.quad(*"ABCD")]))], "which equals the figure ABCD: the square on BH equals the figure")
+        s3 = t.step("ax.add", [rA, rABH], f"the angles K{a_}{b_} and {a_}{b_}H together make two right angles",
+                    result=eq([ang("K", a_, b_), ang(a_, b_, "H")], ["R", "R"]))
+        return K, t.step("I.28", [s3, Ap, K, Bp, R["H"], Ap, Bp],
+                         f"{a_}{b_} falls on {a_}K and {b_}H making the interior angles on one side two right angles: {a_}K is parallel to {b_}H")
+    H, e = ii14(t, R, Ap, Bp, X, Y, pick(r, ["pg", P.fig_name("pg", a_ + b_ + "XY")]), rX, perpA)
+    e = t.step("ax.trans", [e, pick(r, eq([P.quad(a_, b_, "X", "Y")], [P.quad(*o)]))], f"which equals the figure ABCD: the square on {b_}H equals the figure")
     n1, n2 = fresh_names(t, 2)
-    sq = t.tool("c.I46", [B, H], n1 + n2, f"on BH describe the square BH{n1}{n2}")
-    for x, y in (("H", n1), (n1, n2), (n2, "B")):
+    sq = t.tool("c.I46", [Bp, H], n1 + n2, f"on {b_}H describe the square {b_}H{n1}{n2}")
+    for x, y in (("H", n1), (n1, n2), (n2, b_)):
         if not t.drawn(x, y):
             t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
-    sqf = pick(sq, ["sq", P.fig_name("sq", "BH" + n1 + n2)])
-    f3 = t.step("lem.square_figure", [sqf, B, H], f"the figure BH{n1}{n2} is the square on BH")
-    e = t.step("ax.trans", [f3, e], f"both equal the square on BH: the square BH{n1}{n2} equals the figure ABCD")
-    t.step("g.state", [sqf, e], f"so BH{n1}{n2} is a square, and it is equal to the given rectilineal figure ABCD")
+    sqf = pick(sq, ["sq", P.fig_name("sq", b_ + "H" + n1 + n2)])
+    f3 = t.step("lem.square_figure", [sqf, Bp, H], f"the figure {b_}H{n1}{n2} is the square on {b_}H")
+    e = t.step("ax.trans", [f3, e], f"both equal the square on {b_}H: the square {b_}H{n1}{n2} equals the figure ABCD")
+    t.step("g.state", [sqf, e], f"so {b_}H{n1}{n2} is a square, and it is equal to the given rectilineal figure ABCD")
     return g, [("rectangle_then_square", t)]
 
 
