@@ -49,19 +49,7 @@ skill is first mastered (its first review rated medium or easy, the
 locked mastery section); and **E(t)**, the coins the player has earned by
 day t. **C** is the total price of every upgrade and monument.
 
-**C9. Constraint. The coin rules hold through an absence of up to 7
-days; a player who plays only once a week is not a design case.** "A
-player that plays only once a week should not seriously be considered"
-(12-07 03:00). *Agreed.* "if you can guarantee at least 7 days, that's better
-than I would actually ask for" (11-27 00:12).
-
 ## Puzzles and monuments
-
-**Z2. Constraint. F = 1 + Σ B_p multiplies all coin income.** Ours, not
-his: the equal shares B̄_p = (F_max − 1)/P. *Agreed.* "the multipliers
-from all of the different problems add together, but it's a fixed
-multiplier over the coin economy ... We want them to be the best
-upgrades possible" (11-26 22:10).
 
 **Z3. Constraint. One puzzle per monument; a monument costs more than any
 upgrade open when it opens, and at most what one return earns.** A
@@ -72,15 +60,6 @@ said "'a days income' was a gut estimate, not a constraint" (02:49).
 should be more expensive than a basic upgrade ... the player should be
 able to get one per gameplay session, if they desire. But it should be a
 meaningful cost" (11-27 01:09).
-
-**Z4. Constraint. Puzzles are generated, with no cap on attempts, until
-there are P distinct, good ones.** *Agreed.* "It's to generate puzzles
-until you have enough distinct and high quality puzzles" (12-03 01:38).
-
-**Z5. Constraint. P is a function of the course.** Ours: P is the most
-the leave-one-out wall (C6) allows (note 142). *Agreed.* "The number of
-puzzles should be set by the total number of skills. Like that's already
-determined from past constraints" (12-06 23:09).
 
 ## The engine
 
