@@ -26,7 +26,8 @@ per part, keyed by doc, form, item and part, with
     choices  every choosing step of the sketch with the step it is for, `<rule>><rule it is for>`,
              comma-separated, by note 147 §4: a base gesture, or a proposition, taught construction
              or lemma whose result a later one of those reaches; a proposition-level step no later
-             proposition-level step reaches has none
+             proposition-level step reaches has none. The key is `aux:<rule>` (note 151 §4); what
+             the choice is for is kept as the sketch's evidence that the rule chooses there
     remark   the route and anything the sketch leaves unsure
 
 With an OCR folder, the item text is read from the lines given and printed
@@ -87,11 +88,14 @@ def covered(k, have, P):
 
 
 def bound(keys, P):
-    """note 134 C6: every where-to-apply key a solution applying these productions could have."""
-    choosers = list(GESTURES) + [k for k in keys if P.PURPOSEFUL(k)]
-    fors = [k for k in keys if k not in P.BASE and k != "suppose"]
-    return {f"aux:{c}:{f}" for c in choosers for f in fors
-            if c in GESTURES or P.PURPOSEFUL(f)}
+    """note 134 C6: every where-to-apply key a solution applying these productions could have. A key is
+    the choosing rule alone (note 151 §4); a proposition-level step chooses only when a later
+    proposition-level step reaches it (note 147 §4), so only when the sketch has another one. The
+    gestures are always possible; a reading the sketch lists is too."""
+    keys = [x for k in keys for x in ([r for r in P.PRODUCTIONS if r.startswith(k + ".")] or [k])]
+    pl = {k for k in keys if P.PURPOSEFUL(k)}
+    out = {f"aux:{g}" for g in GESTURES if g.startswith("g.") or g in keys}
+    return out | {f"aux:{c}" for c in pl if pl - {c}}
 
 
 def choices():
@@ -100,8 +104,8 @@ def choices():
     if path.exists():
         with open(path, newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
-                ks = {f"aux:{c.split('>')[0].strip()}:{c.split('>')[1].strip()}"
-                      for c in r["choices"].split(",") if ">" in c}
+                # the sketch records what each choice is for; the key is the choosing rule (note 151 §4)
+                ks = {f"aux:{c.split('>')[0].strip()}" for c in r["choices"].split(",") if ">" in c}
                 out[(r["doc"], r["form"], r["item"], r["part"])] = ks
     return out
 
@@ -143,19 +147,26 @@ def main():
         print("CHOICES ROW NOT A D ROW", k)
     aux_new = {}
     cleared = pending = 0
+    found = have | {k for ks in ch.values() for k in ks}   # a sketched witness finds its key
+    waiting = Counter()
     for r in d:
         key = (r["doc"], r["form"], r["item"], r["part"])
         if key in ch:
             for k in ch[key] - have:
                 aux_new.setdefault(k, []).append(f"{r['form']}/{r['item']}{r['part']}")
-        elif sketch_keys(r) and not (bound(sketch_keys(r), P) - have):
+        elif sketch_keys(r) and not (bound(sketch_keys(r), P) - found):
             cleared += 1
         else:
             pending += 1
+            for k in (bound(sketch_keys(r), P) - found) if sketch_keys(r) else ["(no production sketch)"]:
+                waiting[k] += 1
     print(f"where-to-apply keys: {len(d)} D rows; {len(ch)} sketched at the grain of their choices, "
           f"{cleared} cleared by the bound, {pending} still to sketch; the sketches add {len(aux_new)} keys:")
     for k, w in sorted(aux_new.items()):
         print(f"  {k}: {len(w)} ({', '.join(w[:4])})")
+    print("keys no trace or sketch has found yet, with the rows whose bound holds them:")
+    for k, n in sorted(waiting.items()):
+        print(f"  {k}: {n}")
     return 1 if bad or unknown else 0
 
 
