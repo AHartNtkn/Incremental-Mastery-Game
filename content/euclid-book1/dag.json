@@ -95,10 +95,6 @@
    "title": "I.30",
    "role": "infer"
   },
-  "I.32.cor1": {
-   "title": "I.32.cor1",
-   "role": "infer"
-  },
   "I.32.ext": {
    "title": "I.32.ext",
    "role": "infer"
@@ -203,8 +199,16 @@
    "title": "I.20: what to use",
    "role": "where"
   },
+  "aux:I.21": {
+   "title": "I.21: what to use",
+   "role": "where"
+  },
   "aux:I.24": {
    "title": "I.24: what to use",
+   "role": "where"
+  },
+  "aux:I.25": {
+   "title": "I.25: what to use",
    "role": "where"
   },
   "aux:I.26.aas": {
@@ -243,10 +247,6 @@
    "title": "I.30: what to use",
    "role": "where"
   },
-  "aux:I.32.cor1": {
-   "title": "I.32.cor1: what to use",
-   "role": "where"
-  },
   "aux:I.32.ext": {
    "title": "I.32.ext: what to use",
    "role": "where"
@@ -261,6 +261,10 @@
   },
   "aux:I.34": {
    "title": "I.34: what to use",
+   "role": "where"
+  },
+  "aux:I.35": {
+   "title": "I.35: what to use",
    "role": "where"
   },
   "aux:I.36": {
@@ -309,6 +313,10 @@
   },
   "aux:I.6": {
    "title": "I.6: what to use",
+   "role": "where"
+  },
+  "aux:I.7": {
+   "title": "I.7: what to use",
    "role": "where"
   },
   "aux:I.8": {
@@ -801,10 +809,6 @@
   },
   "pick:any:I.30": {
    "title": "pick:any:I.30",
-   "role": null
-  },
-  "pick:any:I.32.cor1": {
-   "title": "pick:any:I.32.cor1",
    "role": null
   },
   "pick:any:I.32.ext": {
@@ -1407,20 +1411,6 @@
    "status": "provisional",
    "families": [
     "anchor.I.30"
-   ]
-  },
-  {
-   "id": "I.32.cor1",
-   "title": "I.32.cor1",
-   "newUnit": "I.32.cor1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "I.32.cor1"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.I.32.cor1"
    ]
   },
   {
@@ -2527,6 +2517,7 @@
    "composite": false,
    "prereqs": [],
    "components": [
+    "aux:lem.sq_of_equal",
     "ax.absurd",
     "lem.sq_of_equal",
     "suppose"
@@ -2826,10 +2817,7 @@
    ],
    "components": [
     "I.13",
-    "I.47",
-    "aux:I.13",
-    "ax.cancel",
-    "ax.subst"
+    "aux:I.13"
    ],
    "status": "provisional",
    "families": [
@@ -2971,10 +2959,8 @@
    ],
    "components": [
     "I.18",
-    "I.19",
     "aux:I.18",
-    "ax.subst",
-    "ax.trans_unequal"
+    "ax.absurd"
    ],
    "status": "provisional",
    "families": [
@@ -3044,8 +3030,7 @@
    "components": [
     "I.20",
     "aux:I.20",
-    "ax.subst",
-    "c.I3.on"
+    "ax.subst"
    ],
    "status": "provisional",
    "families": [
@@ -3067,6 +3052,25 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:I.20"
+   ]
+  },
+  {
+   "id": "aux:I.21",
+   "title": "I.21: what to use",
+   "newUnit": "aux:I.21",
+   "composite": false,
+   "prereqs": [
+    "I.21"
+   ],
+   "components": [
+    "I.21",
+    "aux:I.21",
+    "ax.add_unequal",
+    "ax.halves_unequal"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.21"
    ]
   },
   {
@@ -3123,6 +3127,24 @@
    ]
   },
   {
+   "id": "aux:I.25",
+   "title": "I.25: what to use",
+   "newUnit": "aux:I.25",
+   "composite": false,
+   "prereqs": [
+    "I.25"
+   ],
+   "components": [
+    "I.25",
+    "aux:I.25",
+    "ax.trans_unequal"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.25"
+   ]
+  },
+  {
    "id": "pick:any:I.25",
    "title": "pick:any:I.25",
    "newUnit": "pick:any:I.25",
@@ -3149,9 +3171,8 @@
    ],
    "components": [
     "I.26.aas",
-    "I.6",
     "aux:I.26.aas",
-    "ax.trans"
+    "ax.subst"
    ],
    "status": "provisional",
    "families": [
@@ -3211,6 +3232,23 @@
    ]
   },
   {
+   "id": "pick:=:a:I.26.asa",
+   "title": "pick:=:a:I.26.asa",
+   "newUnit": "pick:=:a:I.26.asa",
+   "composite": false,
+   "prereqs": [
+    "I.26.asa"
+   ],
+   "components": [
+    "I.26.asa",
+    "pick:=:a:I.26.asa"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:a:I.26.asa"
+   ]
+  },
+  {
    "id": "pick:=:s:I.26.asa",
    "title": "pick:=:s:I.26.asa",
    "newUnit": "pick:=:s:I.26.asa",
@@ -3237,7 +3275,6 @@
    ],
    "components": [
     "I.27",
-    "I.33",
     "aux:I.27"
    ],
    "status": "provisional",
@@ -3272,9 +3309,7 @@
    ],
    "components": [
     "I.28.ext",
-    "I.34",
-    "aux:I.28.ext",
-    "def.parallelogram_from"
+    "aux:I.28.ext"
    ],
    "status": "provisional",
    "families": [
@@ -3308,7 +3343,6 @@
    ],
    "components": [
     "I.28.int",
-    "I.30",
     "aux:I.28.int"
    ],
    "status": "provisional",
@@ -3477,44 +3511,6 @@
    ]
   },
   {
-   "id": "aux:I.32.cor1",
-   "title": "I.32.cor1: what to use",
-   "newUnit": "aux:I.32.cor1",
-   "composite": false,
-   "prereqs": [
-    "I.32.cor1"
-   ],
-   "components": [
-    "I.28.int",
-    "I.32.cor1",
-    "aux:I.32.cor1",
-    "ax.cancel",
-    "ax.halves",
-    "ax.subst"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:I.32.cor1"
-   ]
-  },
-  {
-   "id": "pick:any:I.32.cor1",
-   "title": "pick:any:I.32.cor1",
-   "newUnit": "pick:any:I.32.cor1",
-   "composite": false,
-   "prereqs": [
-    "I.32.cor1"
-   ],
-   "components": [
-    "I.32.cor1",
-    "pick:any:I.32.cor1"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:any:I.32.cor1"
-   ]
-  },
-  {
    "id": "aux:I.32.ext",
    "title": "I.32.ext: what to use",
    "newUnit": "aux:I.32.ext",
@@ -3524,9 +3520,8 @@
    ],
    "components": [
     "I.32.ext",
-    "I.6",
     "aux:I.32.ext",
-    "ax.trans"
+    "ax.subst"
    ],
    "status": "provisional",
    "families": [
@@ -3559,12 +3554,10 @@
     "I.32.sum"
    ],
    "components": [
-    "I.19",
     "I.32.sum",
     "aux:I.32.sum",
-    "ax.cancel",
-    "ax.subst",
-    "ax.whole_part_sum"
+    "ax.halves_unequal",
+    "ax.subst"
    ],
    "status": "provisional",
    "families": [
@@ -3597,9 +3590,9 @@
     "I.33"
    ],
    "components": [
-    "I.30",
     "I.33",
-    "aux:I.33"
+    "aux:I.33",
+    "fig.par_on_line"
    ],
    "status": "provisional",
    "families": [
@@ -3710,6 +3703,24 @@
    ]
   },
   {
+   "id": "aux:I.35",
+   "title": "I.35: what to use",
+   "newUnit": "aux:I.35",
+   "composite": false,
+   "prereqs": [
+    "I.35"
+   ],
+   "components": [
+    "I.35",
+    "aux:I.35",
+    "ax.trans"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.35"
+   ]
+  },
+  {
    "id": "pick:any:I.35",
    "title": "pick:any:I.35",
    "newUnit": "pick:any:I.35",
@@ -3736,8 +3747,8 @@
    ],
    "components": [
     "I.36",
-    "I.48",
     "aux:I.36",
+    "ax.add_unequal",
     "ax.subst"
    ],
    "status": "provisional",
@@ -3772,23 +3783,7 @@
    ],
    "components": [
     "I.37",
-    "I.38",
-    "aux:I.37",
-    "aux:c.I3.on",
-    "ax.absurd",
-    "ax.add_unequal",
-    "ax.subst",
-    "ax.subtract",
-    "ax.whole_part_sum",
-    "c.I3.on",
-    "fig.area_split_tri",
-    "pick:any:I.38",
-    "pick:any:ax.add_unequal",
-    "pick:any:ax.subst",
-    "pick:any:ax.whole_part_sum",
-    "pick:any:c.I3.on",
-    "pick:any:fig.area_split_tri",
-    "suppose"
+    "aux:I.37"
    ],
    "status": "provisional",
    "families": [
@@ -3822,9 +3817,8 @@
    ],
    "components": [
     "I.38",
-    "I.39",
     "aux:I.38",
-    "ax.trans"
+    "ax.subtract"
    ],
    "status": "provisional",
    "families": [
@@ -3893,7 +3887,6 @@
     "I.4"
    ],
    "components": [
-    "I.27",
     "I.4",
     "aux:I.4"
    ],
@@ -3998,11 +3991,9 @@
     "I.41"
    ],
    "components": [
-    "I.39",
     "I.41",
     "aux:I.41",
-    "ax.halves",
-    "ax.trans"
+    "ax.subtract"
    ],
    "status": "provisional",
    "families": [
@@ -4036,8 +4027,8 @@
    ],
    "components": [
     "I.43",
-    "I.48",
     "aux:I.43",
+    "ax.absurd",
     "ax.subst"
    ],
    "status": "provisional",
@@ -4208,6 +4199,23 @@
    ]
   },
   {
+   "id": "aux:I.7",
+   "title": "I.7: what to use",
+   "newUnit": "aux:I.7",
+   "composite": false,
+   "prereqs": [
+    "I.7"
+   ],
+   "components": [
+    "I.7",
+    "aux:I.7"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:I.7"
+   ]
+  },
+  {
    "id": "aux:I.8",
    "title": "I.8: what to use",
    "newUnit": "aux:I.8",
@@ -4216,7 +4224,6 @@
     "I.8"
    ],
    "components": [
-    "I.27",
     "I.8",
     "aux:I.8"
    ],
@@ -4354,8 +4361,8 @@
    ],
    "components": [
     "aux:c.I1",
-    "c.I1",
-    "c.I10"
+    "ax.trans",
+    "c.I1"
    ],
    "status": "provisional",
    "families": [
@@ -4457,7 +4464,6 @@
     "c.I12"
    ],
    "components": [
-    "I.13",
     "aux:c.I12",
     "c.I12"
    ],
@@ -4562,11 +4568,11 @@
     "c.I23"
    ],
    "components": [
-    "I.4",
     "aux:c.I23",
     "ax.trans",
     "c.I23",
-    "def.circle",
+    "def.III.6",
+    "def.III.8",
     "fig.same_angle"
    ],
    "status": "provisional",
@@ -4704,10 +4710,9 @@
     "c.I42"
    ],
    "components": [
-    "I.29.int",
     "aux:c.I42",
-    "c.I42",
-    "def.parallelogram"
+    "ax.trans",
+    "c.I42"
    ],
    "status": "provisional",
    "families": [
@@ -4777,7 +4782,7 @@
    ],
    "components": [
     "aux:c.I45",
-    "c.I3",
+    "ax.trans",
     "c.I45"
    ],
    "status": "provisional",
@@ -4865,10 +4870,8 @@
    ],
    "components": [
     "aux:lem.equal_squares",
-    "ax.halves",
-    "ax.subst",
-    "lem.equal_squares",
-    "lem.sq_of_equal"
+    "def.III.4",
+    "lem.equal_squares"
    ],
    "status": "provisional",
    "families": [
@@ -4901,7 +4904,6 @@
     "lem.rect_of_equal"
    ],
    "components": [
-    "I.48",
     "aux:lem.rect_of_equal",
     "ax.subst",
     "lem.rect_of_equal"
@@ -4938,8 +4940,7 @@
    ],
    "components": [
     "aux:lem.sq_of_equal",
-    "ax.subtract",
-    "lem.equal_squares",
+    "ax.absurd",
     "lem.sq_of_equal"
    ],
    "status": "provisional",
@@ -4973,7 +4974,6 @@
     "lem.square_figure"
    ],
    "components": [
-    "I.48",
     "aux:lem.square_figure",
     "ax.subst",
     "lem.square_figure"
@@ -5593,24 +5593,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:fig.par_on_line"
-   ]
-  },
-  {
-   "id": "pick:=:a:I.26.asa",
-   "title": "pick:=:a:I.26.asa",
-   "newUnit": "pick:=:a:I.26.asa",
-   "composite": false,
-   "prereqs": [
-    "pick:=:s:I.26.asa"
-   ],
-   "components": [
-    "I.26.asa",
-    "pick:=:a:I.26.asa",
-    "pick:=:s:I.26.asa"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:=:a:I.26.asa"
    ]
   }
  ],
