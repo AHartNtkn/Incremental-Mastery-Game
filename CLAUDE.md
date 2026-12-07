@@ -21,6 +21,12 @@
 
 **Read what exists first.** Before working on an open question, read the research already done on it, including the outside researchers' answers. Work that already settles the question is used, or replaced for a stated reason, never overlooked.
 
+**Working in the repository.** Claude owns the repository's contents and commits straight to main, with no pull requests. Other threads work in it at the same time, so pull before starting and before each commit, and don't move files someone else is editing. Before pushing, run the tests for the code you changed.
+
+**Putting a constraint to the project lead.** A constraint on the game is put to the project lead together with what it would concretely do to the game, and with the realistic alternatives and what each of those would do. This is on trial: it's dropped if the next ten constraints put this way bring out nothing the project lead would have answered differently.
+
+**Briefing another thread.** A thread is briefed from the repository, naming the accepted paragraphs that govern its task. When it reports, its result is checked against them before it counts as done.
+
 ## Philosophy: quality standards
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
@@ -62,39 +68,3 @@
 **Documents say what's true now.** When something changes, the old text is rewritten or deleted, not kept alongside the new. The repository's history keeps the past.
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
-
-## Repo conventions
-
-- Claude owns this repo's contents: commit and push straight to `main`,
-  no pull requests, no asking the project lead for permission to change it.
-- Layout: [`README.md`](README.md). Decisions in `docs/decisions.md`;
-  theory and research in `docs/theory/` (index in its README); exploration
-  in `docs/brainstorm/` (nothing there is decided unless a decision or
-  note 15 adopts it); the project lead's own words in `docs/vision/`; subject
-  content under `content/<subject>/`; the procedure's checks in
-  `procedure/`; interfaces in `interfaces/`; the game in `game/`.
-- Record decisions by hand at the end of `docs/decisions.md`: date, who
-  decided, what, why, and what it supersedes.
-- Keep commit subjects short; detail goes in the body.
-- With the project lead: explain before acting, and when something he
-  said is unclear, ask rather than reply "understood". Treat advice,
-  his included, as advice: think it through before acting on it.
-- A constraint put to him comes with its concrete consequences for the
-  game and the realistic alternatives, each with its consequences. K3
-  was agreed without either, and the consequence it hid (every skill due
-  every day once the budget went, overriding FSRS's own schedule, which
-  he had already agreed to) surfaced a day later (12-07). Trial: dropped
-  if the next ten constraints put to him this way surface nothing he
-  would have answered differently. `docs/constraints.md` holds only
-  conditions on what the game computes or does; rules about how we work
-  live here and in the philosophy sections (12-07 02:51).
-- `procedure/env-setup.sh` sets `pull.rebase` and installs the game's and the interfaces' npm
-  packages; `node_modules/` is never tracked.
-- There is no CI and no push gate. Run the tests for what you changed,
-  then `git pull --rebase && git push`.
-- The project folder (`/mnt/project-files/`) holds snapshots of documents
-  as sent to researchers. The repo is canonical; brief from the repo.
-- Other threads work in this repo at the same time: pull before you
-  start, pull before you commit, and don't move files someone is editing.
-- When briefing a thread, name its governing documents. When a thread
-  reports, check its result against them before calling it done.
