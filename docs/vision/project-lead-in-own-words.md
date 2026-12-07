@@ -621,6 +621,11 @@ it*):
 
 > "Move to FSRS-6, the current published version" thats what we should have been using from the begining. "so some planner proofs have to be redone." so be it. If you have trouble, make an external researcher note and inform me so I can send it off.
 
+**2026-12-07 00:06 UTC**, thread "Rewrite unclear philosophy sections plainly" (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV7yWABRpqE9MpAJmkHV5XHM`). *Answering (ours):* 28 proposed plain rewrites of locked philosophy sentences, numbered 1 to 28 (items 1–16 are the mastery, game-loop and economy sections of design.md; 4 was "no change").
+
+> I approve 1-5. 6's suggestion is obscure and I can't understand what you intend by a skill "doing work". 7 and 8 are fine.
+> 9-13 are good. for  14 "one who is three times as fast can earn at about three times the rate." is an insane constraint that we can't actually design around. That would make any currency accumulate WAY to fast. I don't recall the quote, but I was likely exaggerating to pump intuition. We want a multiplier, but the size of that multiplier needs to come from outside constraints. On 15, a month was my example of a long time. I feel like the actual point of diminishing returns may have a more objective answer, like the elbow of a curve or something. This issue MUST have come up in the past, of using an exponential curve to characterize an imagined wall past which it's unreasonable to go. We should use well defined methods, not rely on an example from my gut. 16 is fine.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is

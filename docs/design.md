@@ -2,41 +2,41 @@
 
 ## Philosophy: mastery learning
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews. Each lesson adds exactly one new skill on top of skills already mastered.
+**What it is.** To master a skill, the learner has to do every kind of problem in it correctly and without help. The standard is set in advance and is the same for every learner. Learners take different amounts of time to reach it, but the standard is the same for all of them. Nothing is taught on top of something not yet mastered. A learner's frontier is the skills they haven't learned yet whose prerequisite skills they have all mastered. New lessons come only from there. A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews. Each lesson adds exactly one new skill on top of skills already mastered.
 
 **How this game adapts mastery learning:**
-- *Mastery includes fluency.* An attempt is graded by its time against par, so slow-but-correct shows up as weakness instead of passing silently.
+- *Speed counts.* An attempt passes or fails on whether the player reaches a correct end. How well it went is rated by how long it took compared with the time the intended solution should take, like Anki's easy, medium and hard. So correct but slow work is recorded as weak.
 - *Blame and credit are per step.* A slow or wrong step counts against the skill it exercises, and a correct one credits it, wherever it happened, using what the interface recorded.
-- *Memory is modelled per skill*, and a planner chooses each day's reviews from that model.
-- *Lessons have limits.* Retries pose a new problem; a lesson that keeps failing ends and comes back later; a failed lesson earns nothing.
+- *The game estimates how well the player remembers each skill*, and uses those estimates to choose each day's reviews.
+- *Lessons have limits.* A retry gives a new problem, not the same one. After a set number of failed tries the lesson ends, and the player has to wait before taking it again. A failed lesson earns no inspiration.
 
 ## Philosophy: the game loop
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-- *Learning drives the game, never the reverse.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
+- *The game is built around the learning.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
 
 **Two loops.** The outer loop is simple and satisfying: numbers grow, and the player spends them on things that make them grow faster or open more of the town. The inner loop is learning: lessons just past the frontier, and reviews of what's due. The game is built so the inner loop sets the speed of the outer one, so the best way to grow the town is to learn well.
 
 **Why the outer loop exists.** Learning at the frontier always carries some discomfort, even at the ideal pace, because the player is always doing something they can't yet do easily. The outer loop's job is to make the reward for getting through that discomfort clearly bigger than the discomfort itself. It is never allowed to make learning easier by lowering the standard.
 
-**Doing it well pays.** Income depends on how well the player performs, not just on whether they show up: faster, cleaner work and skills kept fresh earn more. That gives a reason to come back and do the same skill better, which is exactly the practice mastery needs.
+**Doing it well pays.** Income depends on how well the player performs, not just on whether they show up: faster work and well-remembered skills earn more. That gives a reason to come back and do the same skill better, which is exactly the practice mastery needs.
 
 ## Philosophy: the economy
 
-> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+> **Locked.** Approved by the project lead on 2026-12-03; plain wording approved on 2026-12-07. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player holds, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins are a steady real-time income spent on upgrades and monuments, things to do between study sessions. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player knows their skills sets how far coin income can grow and multiplies it.
+**Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player has learned, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins are a steady real-time income spent on upgrades and monuments, things to do between study sessions. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player remembers their skills multiplies what coin upgrades produce, and some coin upgrades can't be bought until the player has learned or reviewed more.
 
-**Learning always comes first.** Whenever a lesson or review is available, doing it is the better move than anything coins can buy.
+**Learning always comes first.** When a lesson or review is available, nothing coins can buy is worth more to the player than doing it.
 
 **Performance pays, honestly.** A skill reviewed well produces more inspiration, because its next review is further away. A failed review produces less. A player who works faster and more accurately earns more, by a real margin.
 
 **Waiting is never the best strategy.** Prices grow exponentially with everything already bought, so income saved up by idling buys little, and the opportunity cost of not studying is large. Anything can eventually be bought by waiting long enough, but only after an unreasonably long wait. A wall is a long wait, never a lock.
 
-**Everything pays, and it all lands together.** Every mechanic contributes, so a player who skips one (a skill, a puzzle) can't buy everything without an unreasonable wait. Prices are set so that a player who does everything finishes buying at about the time the content ends.
+**Everything pays, and it all lands together.** Every skill and every puzzle adds to income, so a player who skips even one can't buy everything without an unreasonable wait. Prices are set so that a player who does everything finishes buying at about the time they have mastered every skill and have decent scores on every puzzle.
 
 **Play time doesn't matter.** These rules hold whether a player studies 15 minutes a day or several hours.
 
@@ -222,7 +222,9 @@ available, they should dominate the other options" (11-26 18:58).
   you get per harvest" (11-24 17:39). So performing well raises income and
   performing badly lowers it, honestly in both directions: "you can set it
   in such a way that a fast player does actually have 3 times the rate as
-  the slow player" (11-24 16:47).
+  the slow player" (11-24 16:47). The three times was an illustration:
+  "We want a multiplier, but the size of that multiplier needs to come
+  from outside constraints" (12-07 00:06).
 - **Daily play time is not a quantity to design around.** "I have no clue
   how you would relate a play time in minutes to the metrics that actually
   matter, here. I'm starting to think asking about daily play time in the
@@ -535,7 +537,7 @@ A8 and A9 restate it; where they differ, that file's quotes govern.
   shouldn't be sufficient for everything (without waiting an unreasonable
   amount of time)" (11-27 00:31). The wall is an unreasonable wait, not a
   hard wall: a player who idles a month and then buys everything has hit
-  it, not broken it. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59) In the limit, "the minor upgrades are of
+  it, not broken it. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59) The month is his example, not the wall's length: "a month was my example of a long time. ... We should use well defined methods, not rely on an example from my gut" (12-07 00:06). The length is open. In the limit, "the minor upgrades are of
   equal importance to the puzzles" (11-27 00:20); "The last few can
   contribute marginally" (11-27 00:33).
 - **Always an incentive to build up.** "there's always some incentive to
@@ -1000,8 +1002,10 @@ above, it says so)
    at an hour a day, 1 at three hours. The current production, rising
    with stability, allows 1. The ways out are income that falls when the
    lessons end, few puzzles, or coin buying that runs on past the
-   lessons (note 138 §5). The project lead took the month as the
-   constraint and wants reviews to raise rates permanently (12-06
+   lessons (note 138 §5). The project lead takes the wall as a
+   constraint but the month only as his example of its length, which is
+   to come from a well-defined method such as where returns diminish on
+   the price curve (12-07 00:06); he wants reviews to raise rates permanently (12-06
    23:53, 23:57), so the choice is between the last two, his. Then open: players who return every 2 to 7 days,
    the mid-course price shape and monument
    prices. Asked, self-contained:

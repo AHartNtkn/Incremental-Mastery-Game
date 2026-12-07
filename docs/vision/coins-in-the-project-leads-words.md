@@ -284,7 +284,14 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > "Right now a building's coin rate is tied to how well its skill is remembered." Yes, that should be how it works. And in fact, I don't think anything in your mathematical description causes the problem you're talking about. You said it needs to scale with ln(1 + S), that doesn't include any sort of constant which might depress this rate or modify it in some other way, you should presumably be able to still scale with this function modulo some parameters. As far as the design philosophy of the game is concerned, it is actually important that reviews earn something. And what they earn it makes sense that it would be permanent upgrades to the rate at which a building earns. And at the same time, if you do poorly, it should punish that rate, right? That is actually an intended mechanic. I don't know if you just didn't give yourself enough parameters to satisfy the actual constraints? (23:57)
 
-*Note (ours):* the month is a constraint. Reviews earning permanent rises in a building's rate, and poor reviews lowering it, are intended (23:57), which rules out note 138 §5(i)'s income falling when the lessons end. Missing one of P puzzles makes every purchase about 1/P slower whatever the formula, so the month needs about 30·P days of buying: either buying runs on after the last lesson, paid by reviews (§5(iii)), or the puzzles are few (§5(ii)). Put to him 12-06 23:59.
+*Note (ours):* the wall is a constraint; a month is his example of its length, and the length itself is to come from a well-defined method (00:06 below). Reviews earning permanent rises in a building's rate, and poor reviews lowering it, are intended (23:57), which rules out note 138 §5(i)'s income falling when the lessons end. Missing one of P puzzles makes every purchase about 1/P slower whatever the formula, so the month needs about 30·P days of buying: either buying runs on after the last lesson, paid by reviews (§5(iii)), or the puzzles are few (§5(ii)). Put to him 12-06 23:59.
+
+**2026-12-07 00:06 UTC**, thread "Rewrite unclear philosophy sections plainly" (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV7yWABRpqE9MpAJmkHV5XHM`). *Answering (ours):* 28 proposed plain rewrites of locked philosophy sentences, numbered 1 to 28 (items 1–16 are the mastery, game-loop and economy sections of design.md; 4 was "no change").
+
+> I approve 1-5. 6's suggestion is obscure and I can't understand what you intend by a skill "doing work". 7 and 8 are fine.
+> 9-13 are good. for  14 "one who is three times as fast can earn at about three times the rate." is an insane constraint that we can't actually design around. That would make any currency accumulate WAY to fast. I don't recall the quote, but I was likely exaggerating to pump intuition. We want a multiplier, but the size of that multiplier needs to come from outside constraints. On 15, a month was my example of a long time. I feel like the actual point of diminishing returns may have a more objective answer, like the elbow of a curve or something. This issue MUST have come up in the past, of using an exponential curve to characterize an imagined wall past which it's unreasonable to go. We should use well defined methods, not rely on an example from my gut. 16 is fine.
+
+*Note (ours):* on coins this says two things. A faster player earns at a higher rate, but "three times" (11-24 16:47) was an illustration: the multiplier's size comes from other constraints. A month was his example of an unreasonable wait: the wall's length is found by a well-defined method, such as where returns diminish on the price curve, not taken from the example.
 
 ### 9. Pace: how long a player plays a day does not matter
 
@@ -488,14 +495,16 @@ quotes it rests on; read them, not this line, before relying on it.
 12. **The wall is an unreasonable wait, not a hard wall.** A player who
     waits an extreme time, such as a month, and then buys everything has
     hit the wall; no player would rather wait than take the next lesson
-    (12-03 01:59).
+    (12-03 01:59). The month is his example; the wall's length comes from
+    a well-defined method, not from it (12-07 00:06).
 13. **How long a player plays each day does not matter.** He took the
     question as answered by the study-funded harvest (11-24 17:35), asked
     for it on coins (11-27 01:26, re-sent 11-30 00:25), restated it (12-01
     20:18), said daily play time is not a meaningful input because what
     matters is set by harvest and reviews (12-02 00:56), and refused to be
-    asked again (12-03 02:02). Performing well should pay: a fast player can
-    earn at three times the rate (11-24 16:47).
+    asked again (12-03 02:02). Performing well should pay: a faster player earns at
+    a higher rate (11-24 16:47); "three times" was an illustration, and the
+    multiplier's size comes from other constraints (12-07 00:06).
 14. **Seven days away is served**, and is more than he would ask (11-27
     00:12).
 15. **Numbers are calculated from constraints, never typed, simulated or

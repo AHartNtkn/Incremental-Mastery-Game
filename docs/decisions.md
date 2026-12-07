@@ -2273,3 +2273,17 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: the locked mastery section's sentence "Mastery has to be shown and then kept" is replaced by "A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews." Note 143 and the "Mastered means passed" entry use the same words.
 - Why: the old sentence was unclear to the person who approved it; the new one states what the game already does.
 - Supersedes: that sentence of the locked section approved 12-03.
+
+## 2026-12-07: Locked mastery, game-loop and economy sections in plain words
+
+- Who: the project lead approved items 1–3, 5, 7–13 and 16 of the plain-wording audit, 12-07 00:06 UTC (docs/vision/project-lead-in-own-words.md). He did not approve 6 (blame and credit), 14 (performance pays) or 15 (waiting); those sentences stand as approved 12-03 until a new wording is approved.
+- What: in design.md's locked sections, "every time" is gone from what mastery means (he rejected perfection, 12-06 23:28); the frontier is defined as the skills not yet learned whose prerequisites are all mastered; attempts pass on a correct end and are rated by time against the intended solution's time; memory and lesson limits are said without jargon; inspiration comes from skills learned; memory multiplies coin upgrades and some upgrades wait on more learning or reviewing; everything is bought at about the time the player has mastered every skill and has decent scores on every puzzle (his 11-26 22:20), and the leave-one-out rule names skills and puzzles, not "every mechanic" (his 11-27 00:31, 00:33). Item 16 as applied says "an unreasonable wait" where the proposal said "a wait like that", because the sentence it pointed to (15) was not approved.
+- Why: vague locked wording let threads read in meanings he never gave, the 10-year mastery cap among them.
+- Supersedes: those sentences as approved 12-03.
+
+## 2026-12-07: The 3× speed rate and the month are examples, not constraints
+
+- Who: the project lead, 12-07 00:06 UTC: "'one who is three times as fast can earn at about three times the rate.' is an insane constraint … We want a multiplier, but the size of that multiplier needs to come from outside constraints. On 15, a month was my example of a long time. … We should use well defined methods, not rely on an example from my gut."
+- What: a faster player earns at a higher rate, by a multiplier derived from other constraints, never set to 3. The leave-one-out wall is a constraint; its length is found by a well-defined method (for example where returns diminish on the exponential price curve), not set to a month.
+- Why: both numbers were illustrations in his messages (11-24 16:47; 12-03 01:59) that we had taken as targets.
+- Supersedes: the month as the wall's length in note 138 §3–§5 and design.md Part D's coin item; the coins file's "a fast player can earn at three times the rate".
