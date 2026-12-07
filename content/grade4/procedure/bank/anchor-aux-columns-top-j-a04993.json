@@ -1,12 +1,12 @@
 {
  "id": "anchor-aux-columns-top-j-a04993",
  "family": "step:aux:columns:top[j]",
- "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s97)",
+ "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s77)",
  "params": {
   "inputs": [
-   "given:s89#1"
+   "given:s66#1"
   ],
-  "rule": "sub.decide_lend_here"
+  "rule": "cnt.prev"
  },
  "givens": {
   "goal": 750,
@@ -151,33 +151,7 @@
   "s73": "settled",
   "s74": "take the number from it",
   "s75": "regroup",
-  "s76": "take one here",
-  "s77": 4,
-  "s78": 10,
-  "s79": 7,
-  "s80": "no regroup",
-  "s81": 0,
-  "s82": "no regroup",
-  "s83": 0,
-  "s84": [
-   7
-  ],
-  "s85": 1,
-  "s86": "<",
-  "s87": "more places wins",
-  "s88": "take the new one",
-  "s89": [
-   0,
-   0,
-   4
-  ],
-  "s90": 3,
-  "s91": "=",
-  "s92": "line up the places",
-  "s93": ">",
-  "s94": "settled",
-  "s95": "take the number from it",
-  "s96": "regroup"
+  "s76": "take one here"
  },
  "traces": [
   {
@@ -186,22 +160,16 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "sub.decide_lend_here",
+     "rule": "cnt.prev",
      "inputs": [
-      "given:s89#1"
+      "given:s66#1"
      ],
-     "result": "look further left",
-     "reason": "the tens hold 0: look further left",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
+     "result": 4,
+     "reason": "take one from the tens: 5 becomes 4",
      "aux": [
       {
        "key": "columns:top[j]",
-       "op": "sub.decide_lend_here"
+       "op": "cnt.prev"
       }
      ]
     }

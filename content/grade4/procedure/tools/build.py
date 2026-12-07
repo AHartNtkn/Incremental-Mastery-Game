@@ -272,8 +272,8 @@ def main():
                 sys.exit(f"{key}: the solver changed the givens")
         written.append(({"id": key, "family": fid, "givens": g}, ts))
     # the bank extended (§7.3 step 1, "D extended by a generator"; LOG item 87): a problem of a sampled family,
-    # drawn from its own generator, whose worked solution shows a step type its family's support uses and no
-    # sampled problem shows (extend.json)
+    # written for it (no generator is built yet; its givens are in extend.json), whose worked solution shows a
+    # step type its family's support uses and no sampled problem shows
     ext = PROC / "extend.json"
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])

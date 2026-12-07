@@ -1,51 +1,36 @@
 {
  "id": "anchor-aux-div.fact-79b1d4",
  "family": "step:aux:div.fact",
- "numbers": "sampled (the work of dec_plot.3945a21a before step s12)",
+ "numbers": "sampled (the work of digit_ratio.33414317 before step s7)",
  "params": {
   "inputs": [
-   "given:s11#1",
-   "given:s11#2"
+   "given:s6",
+   "given:s3"
   ],
-  "rule": "div.fact"
+  "rule": "pv.place_ratio"
  },
  "givens": {
-  "x": "0.25",
-  "start": "0.20",
-  "end": "0.30",
-  "line": {
-   "intervals": 2
-  },
+  "a": 17960,
+  "b": 72305,
+  "digit": 7,
   "s1": [
-   25,
-   100
+   0,
+   6,
+   9,
+   7,
+   1
   ],
-  "s2": [
-   20,
-   100
-  ],
-  "s3": [
-   30,
-   100
-  ],
+  "s2": 3,
+  "s3": 7000,
   "s4": [
+   5,
    0,
-   3
+   3,
+   2,
+   7
   ],
-  "s5": [
-   0,
-   2
-  ],
-  "s6": 0,
-  "s7": "no regroup",
-  "s8": 1,
-  "s9": 10,
-  "s10": 2,
-  "s11": [
-   "÷",
-   10,
-   2
-  ]
+  "s5": 4,
+  "s6": 70000
  },
  "traces": [
   {
@@ -54,13 +39,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "div.fact",
+     "rule": "pv.place_ratio",
      "inputs": [
-      "given:s11#1",
-      "given:s11#2"
+      "given:s6",
+      "given:s3"
      ],
-     "result": 5,
-     "reason": "10 ÷ 2: 2 × 5 = 10",
+     "result": 10,
+     "reason": "70,000 is 7,000 with its digits moved 1 place left: 10 times",
      "aux": [
       {
        "op": "div.fact"

@@ -3,14 +3,14 @@ their chart cell; acts after a wrong commit are graded on their actual inputs").
 
 A step's column is computed from its stored inputs, never from its reason (note 79 §1): `pv.split`
 writes a number into the chart, so its component k (`step:sX#k`) is column k; a step whose inputs
-all have one column has that column, and `pv.tens` (the carry) has the column one up. A product is a
+all have one column has that column, and `pv.tens_count` (the carry) has the column one up. A product is a
 whole-number result of a step with a column, other than `pv.split` (the numbers written in) and
 `pv.compose` (the answer read off). Each product is keyed by (column, production, its ordinal among
 that production's products in the column), so a column sum and the sum with its carry are told apart.
 
 Rows (note 79 §2.2), in the note's order:
   - "answer" if `pv.compose` reads the key at every occurrence over Θ;
-  - "carry" for `pv.tens`; "regroup" for `pv.add_ten` and `sub.lend`;
+  - "carry" for `pv.tens_count`; "regroup" for `pv.add_ten` and `cnt.prev`;
   - "working" otherwise.
 Keys and counts across worked solutions (note 101): a family's keys are trace keys or instance keys by
 Rule K (instance keys when, at every play over Θ, they need no more copy commits, and somewhere fewer);

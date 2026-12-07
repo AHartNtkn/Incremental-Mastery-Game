@@ -723,17 +723,18 @@ PRODUCTIONS = {
     # factor or part, the letter). Any correct form is the step: `total ÷ k = x` and `k × x = total` take the
     # same inputs to an equation of the same relation, so they are one schema (P §7.3 "Ingredients"; LOG item 89)
     "eq.write_quotient": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                              check=lambda v, r: r in (f"{v[0]} ÷ {v[1]} = {v[2]}", f"{v[1]} × {v[2]} = {v[0]}", f"{v[2]} × {v[1]} = {v[0]}")),
+                              check=lambda v, r: r in prod_forms(v[0], v[1], v[2])),
     "eq.write_difference": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                                check=lambda v, r: r in (f"{v[0]} − {v[1]} = {v[2]}", f"{v[1]} + {v[2]} = {v[0]}", f"{v[2]} + {v[1]} = {v[0]}")),
+                                check=lambda v, r: r in sum_forms(v[0], v[1], v[2])),
     # … or a product with its value found: `a × b = p`
     # … or a product with a letter for its value: `a × b = n` (inputs: a, b, the letter)
     "eq.write_total": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                           accepts=lambda v, r: r in (f"{v[0]} × {v[1]} = {v[2]}", f"{v[1]} × {v[0]} = {v[2]}")),
+                           accepts=lambda v, r: r in prod_forms(v[2], v[0], v[1])),
     "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2],
-                             accepts=lambda v, r: r in (f"{v[0]} × {v[1]} = {v[2]}", f"{v[1]} × {v[0]} = {v[2]}")),
+                             accepts=lambda v, r: r in prod_forms(v[2], v[0], v[1])),
     # a sum of fractions with its value: `a/d + b/d = s/d` (inputs: a, b, s, d)
-    "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1),
+    "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1,
+                             accepts=lambda v, r: r in sum_forms(f"{v[2]}/{v[3]}", f"{v[0]}/{v[3]}", f"{v[1]}/{v[3]}")),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
     # a count of parts of size 1/d named as a fraction: the parts keep their size (inputs: the count, d)
     # a count of parts of size 1/d written as a fraction, the count over d: a learner can write it upside
@@ -884,6 +885,18 @@ OPERATIONS = {
     "cmp.digits": (lambda v: _whole(*v), lambda v: _rel(*v)),
     "test.divides": (lambda v: _whole(*v) and v[1] >= 1, lambda v: v[0] % v[1] == 0),
 }
+
+
+def sum_forms(w, a, x):
+    """Every way to write that a and x make w (any valid form passes, fourteenth review)."""
+    return {f"{w} − {a} = {x}", f"{w} − {x} = {a}", f"{a} + {x} = {w}", f"{x} + {a} = {w}",
+            f"{x} = {w} − {a}", f"{w} = {a} + {x}", f"{w} = {x} + {a}"}
+
+
+def prod_forms(p, a, x):
+    """Every way to write that a times x is p."""
+    return {f"{p} ÷ {a} = {x}", f"{p} ÷ {x} = {a}", f"{a} × {x} = {p}", f"{x} × {a} = {p}",
+            f"{x} = {p} ÷ {a}", f"{p} = {a} × {x}", f"{p} = {x} × {a}"}
 
 
 def where_applies(rule, vals):

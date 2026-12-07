@@ -1,59 +1,59 @@
 {
  "id": "anchor-aux-columns-d-s_-40c73b",
  "family": "step:aux:columns:d,s_",
- "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s20)",
+ "numbers": "sampled (the work of mul_2by2.3d9b2c59 before step s21)",
  "params": {
   "inputs": [
-   "given:s11#1",
-   "given:s13#1"
+   "given:s20",
+   "given:s15#2"
   ],
-  "rule": "add.fact"
+  "rule": "add.digit_on"
  },
  "givens": {
-  "A": 36,
-  "l": 4,
-  "s1": 9,
-  "s2": [
-   1,
-   36
-  ],
-  "s3": false,
-  "s4": false,
-  "s5": [
-   4,
-   9,
-   4,
+  "a": 95,
+  "b": 48,
+  "s1": [
+   5,
    9
   ],
-  "s6": 13,
-  "s7": 17,
-  "s8": 26,
-  "s9": [
-   1,
-   36,
-   1,
-   36
+  "s2": [
+   8,
+   4
   ],
-  "s10": [
-   1
-  ],
-  "s11": [
-   6,
-   3
-  ],
-  "s12": [
-   1
-  ],
+  "s3": 36,
+  "s4": 90,
+  "s5": 40,
+  "s6": 100,
+  "s7": 3600,
+  "s8": 72,
+  "s9": 720,
+  "s10": 20,
+  "s11": 200,
+  "s12": 40,
   "s13": [
+   0,
+   0,
    6,
    3
   ],
-  "s14": 7,
-  "s15": 8,
-  "s16": 14,
-  "s17": "carry",
-  "s18": 4,
-  "s19": 1
+  "s14": [
+   0,
+   2,
+   7
+  ],
+  "s15": [
+   0,
+   0,
+   2
+  ],
+  "s16": [
+   0,
+   4
+  ],
+  "s17": 0,
+  "s18": 6,
+  "s19": "no carry",
+  "s20": 13
  },
  "traces": [
   {
@@ -62,13 +62,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.fact",
+     "rule": "add.digit_on",
      "inputs": [
-      "given:s11#1",
-      "given:s13#1"
+      "given:s20",
+      "given:s15#2"
      ],
-     "result": 6,
-     "reason": "add the tens digits: 3 + 3",
+     "result": 15,
+     "reason": "and the next hundreds digit: 13 + 2",
      "aux": [
       {
        "key": "columns:d,s_",

@@ -1006,8 +1006,19 @@
    "composite": false,
    "prereqs": [],
    "components": [
+    "aux:any:row",
+    "aux:columns:db,top[k]",
+    "aux:columns:top[i]",
+    "aux:columns:top[j]",
+    "aux:columns:top[k]",
     "aux:sub.fact",
-    "sub.fact"
+    "cnt.prev",
+    "pv.add_ten",
+    "pv.compose",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.self"
    ],
    "status": "provisional",
    "families": [
@@ -1063,8 +1074,15 @@
    "composite": false,
    "prereqs": [],
    "components": [
+    "add.decide_carry",
     "add.fact",
-    "aux:add.fact"
+    "aux:add.fact",
+    "aux:any:row",
+    "aux:columns:cell,others",
+    "aux:columns:d,s_",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.split"
    ],
    "status": "provisional",
    "families": [
@@ -1092,8 +1110,10 @@
    "composite": false,
    "prereqs": [],
    "components": [
+    "aux:columns:cell,others",
     "aux:divide:a,used",
-    "sub.fact"
+    "pv.bring_down",
+    "pv.split"
    ],
    "status": "provisional",
    "families": [
@@ -1249,7 +1269,7 @@
    "prereqs": [],
    "components": [
     "aux:mul.fact",
-    "mul.fact"
+    "mul.one"
    ],
    "status": "provisional",
    "families": [
@@ -1477,7 +1497,7 @@
    "prereqs": [],
    "components": [
     "aux:div.fact",
-    "div.fact"
+    "pv.place_ratio"
    ],
    "status": "provisional",
    "families": [
@@ -1575,8 +1595,14 @@
    "composite": false,
    "prereqs": [],
    "components": [
+    "aux:compare_big:A[k],B[k]",
+    "aux:compare_big:na,nb",
     "aux:frac_compare:D,n1,n2",
-    "cmp.digits"
+    "cmp.decide_more_places",
+    "cmp.decide_next_place",
+    "cmp.digits",
+    "pv.count_places",
+    "pv.split"
    ],
    "status": "provisional",
    "families": [
@@ -1632,13 +1658,23 @@
    "composite": false,
    "prereqs": [],
    "components": [
-    "aux:test.divides",
-    "test.divides"
+    "aux:test.divides"
    ],
    "status": "provisional",
-   "families": [
-    "step:aux:test.divides"
-   ]
+   "generated_gate": {
+    "forms": [
+     {
+      "rule": "aux:test.divides",
+      "kind": "aux",
+      "arity": 1
+     },
+     {
+      "rule": "aux:test.divides",
+      "kind": "aux",
+      "arity": 2
+     }
+    ]
+   }
   },
   {
    "id": "test.divides",
@@ -2041,7 +2077,7 @@
     "add.fact"
    ],
    "components": [
-    "add.fact",
+    "add.digit_on",
     "aux:add_many:s_,x"
    ],
    "status": "provisional",
@@ -2110,7 +2146,7 @@
     "pv.split"
    ],
    "components": [
-    "add.fact",
+    "add.digit_on",
     "aux:columns:d,s_"
    ],
    "status": "provisional",
@@ -2645,7 +2681,7 @@
    ],
    "components": [
     "aux:common_scale:a_d,c_d",
-    "frac.decide_same"
+    "mul.fact"
    ],
    "status": "provisional",
    "families": [
@@ -2831,7 +2867,7 @@
     "frac.whole_as"
    ],
    "components": [
-    "add.fact",
+    "add.digit_on",
     "aux:to_improper:a,n"
    ],
    "status": "provisional",
@@ -3371,7 +3407,7 @@
    ],
    "components": [
     "aux:expanded:N[k]",
-    "pv.decide_no_term"
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
@@ -3700,7 +3736,19 @@
     "sub.fact"
    ],
    "components": [
+    "aux:any:row",
+    "aux:columns:cell,others",
+    "aux:columns:db,top[k]",
+    "aux:columns:top[j]",
+    "aux:columns:top[k]",
     "aux:missing_part_of:s,w",
+    "cnt.prev",
+    "pv.add_ten",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup",
     "sub.fact"
    ],
    "status": "provisional",
@@ -3873,7 +3921,7 @@
    ],
    "components": [
     "aux:divide:b,part",
-    "div.decide_divide"
+    "div.qdigit"
    ],
    "status": "provisional",
    "families": [
@@ -4003,7 +4051,7 @@
    ],
    "components": [
     "aux:columns:top[j]",
-    "sub.decide_lend_here"
+    "cnt.prev"
    ],
    "status": "provisional",
    "families": [
@@ -4300,7 +4348,7 @@
    ],
    "components": [
     "aux:factor_pairs:K,n",
-    "test.divides"
+    "pv.compose"
    ],
    "status": "provisional",
    "families": [

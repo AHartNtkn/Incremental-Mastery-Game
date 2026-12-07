@@ -1,27 +1,46 @@
 {
  "id": "anchor-aux-frac_compare-a_n-c_n-00f8e5",
  "family": "step:aux:frac_compare:a_n,c_n",
- "numbers": "sampled (the work of whole_times_test.173ddda0 before step s3)",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s15)",
  "params": {
   "inputs": [
-   "given:s2#0",
-   "given:c_n"
+   "given:f3#0",
+   "given:f1#0"
   ],
-  "rule": "frac.decide_num_same"
+  "rule": "mul.fact"
  },
  "givens": {
-  "k": 5,
-  "a_n": 3,
-  "a_d": 4,
-  "m": 1,
-  "c_n": 15,
-  "c_d": 20,
-  "stated": "=",
-  "s1": 15,
-  "s2": [
-   15,
-   4
-  ]
+  "f1": [
+   2,
+   3
+  ],
+  "f2": [
+   3,
+   8
+  ],
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the denominators",
+  "s2": 24,
+  "s3": 9,
+  "s4": 16,
+  "s5": [
+   9
+  ],
+  "s6": 1,
+  "s7": [
+   6,
+   1
+  ],
+  "s8": 2,
+  "s9": "<",
+  "s10": "more places wins",
+  "s11": "<",
+  "s12": "go lower",
+  "s13": 0,
+  "s14": "use the product of the numerators"
  },
  "traces": [
   {
@@ -30,24 +49,17 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.decide_num_same",
+     "rule": "mul.fact",
      "inputs": [
-      "given:s2#0",
-      "given:c_n"
+      "given:f3#0",
+      "given:f1#0"
      ],
-     "result": "already the same",
-     "reason": "both have 15 parts: the numerators are already the same",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "result": 10,
+     "reason": "multiply the numerator by the other numerator: 5 × 2",
      "aux": [
       {
        "key": "frac_compare:a_n,c_n",
-       "op": "frac.decide_num_same"
+       "op": "mul.fact"
       }
      ]
     }

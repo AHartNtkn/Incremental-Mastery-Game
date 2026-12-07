@@ -1,92 +1,56 @@
 {
  "id": "anchor-aux-divide-b-part-928d85",
  "family": "step:aux:divide:b,part",
- "numbers": "written to extend the bank (the work of W-factors_story-test.ends_0_or_5 before step s55)",
+ "numbers": "written to extend the bank (the work of W-factors-test.ends_0_or_5 before step s32)",
  "params": {
   "inputs": [
-   "given:s5#1",
-   "given:s51"
+   "given:s30",
+   "given:s24"
   ],
-  "rule": "div.decide_divide"
+  "rule": "div.qdigit"
  },
  "givens": {
-  "n": 70,
-  "story": [
-   {
-    "text": "70 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
-    "asks": [
-     {
-      "situation": "arrays",
-      "q": [
-       70
-      ]
-     }
-    ]
-   }
-  ],
-  "s1": 70,
-  "s2": [
+  "n": 77,
+  "s1": [
    1,
-   70
+   77
   ],
-  "s3": 2,
-  "s4": "try it",
-  "s5": [
-   0,
+  "s2": 2,
+  "s3": "try it",
+  "s4": [
+   7,
    7
   ],
-  "s6": true,
-  "s7": "write the pair",
-  "s8": "divide",
-  "s9": 3,
-  "s10": 6,
-  "s11": 1,
-  "s12": 10,
-  "s13": "divide",
-  "s14": 5,
-  "s15": 10,
-  "s16": 0,
-  "s17": 35,
-  "s18": 3,
-  "s19": "try it",
-  "s20": "divide",
-  "s21": 2,
-  "s22": 6,
-  "s23": 1,
-  "s24": 10,
-  "s25": "divide",
-  "s26": 3,
-  "s27": 9,
-  "s28": 1,
-  "s29": false,
-  "s30": "go on",
-  "s31": 4,
-  "s32": "try it",
-  "s33": "divide",
-  "s34": 1,
-  "s35": 4,
-  "s36": 3,
-  "s37": 30,
-  "s38": "divide",
-  "s39": 7,
-  "s40": 28,
-  "s41": [
-   8,
-   2
+  "s5": false,
+  "s6": "go on",
+  "s7": 3,
+  "s8": "try it",
+  "s9": "divide",
+  "s10": 2,
+  "s11": 6,
+  "s12": 1,
+  "s13": 17,
+  "s14": "divide",
+  "s15": 5,
+  "s16": 15,
+  "s17": [
+   5,
+   1
   ],
-  "s42": "regroup",
-  "s43": "take one here",
-  "s44": 2,
-  "s45": 10,
-  "s46": 2,
-  "s47": "no regroup",
-  "s48": 0,
-  "s49": false,
-  "s50": "go on",
-  "s51": 5,
-  "s52": "try it",
-  "s53": true,
-  "s54": "write the pair"
+  "s18": "no regroup",
+  "s19": 2,
+  "s20": "no regroup",
+  "s21": 0,
+  "s22": false,
+  "s23": "go on",
+  "s24": 4,
+  "s25": "try it",
+  "s26": "divide",
+  "s27": 1,
+  "s28": 4,
+  "s29": 3,
+  "s30": 37,
+  "s31": "divide"
  },
  "traces": [
   {
@@ -95,23 +59,17 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "div.decide_divide",
+     "rule": "div.qdigit",
      "inputs": [
-      "given:s5#1",
-      "given:s51"
+      "given:s30",
+      "given:s24"
      ],
-     "result": "divide",
-     "reason": "7 tens is at least 5: make groups of 5",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
+     "result": 9,
+     "reason": "how many 4s fit in 37 ones? 9, so 9 in the ones of the quotient",
      "aux": [
       {
        "key": "divide:b,part",
-       "op": "div.decide_divide"
+       "op": "div.qdigit"
       }
      ]
     }

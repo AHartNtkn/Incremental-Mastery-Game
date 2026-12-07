@@ -50,7 +50,8 @@ SAY = {
     "card.decide_fits_low": lambda v, r: f"the card is {'equal to' if v[0] == '=' else 'more than'} the least number's digit in this place: it fits",
     "card.decide_too_big": lambda v, r: "the card is more than the greatest number's digit in this place: too big",
     "card.decide_too_small": lambda v, r: "the card is less than the least number's digit in this place: too small",
-    "card.decide_places_free": lambda v, r: "the cards make fewer places than the greatest number in the range: that bound limits no place",
+    "card.decide_places_free": lambda v, r: ("the cards make fewer places than the greatest number in the range: that bound limits no place"
+                                             if v[0] == "<" else f"the cards make {'as many' if v[0] == '=' else 'more'} places {'as' if v[0] == '=' else 'than'} the greatest number in the range: that bound still limits the first place"),
     "card.decide_binds": lambda v, r: "the card equals the bound's digit here: that bound still limits the next place",
     "card.decide_free": lambda v, r: f"the card is {'below' if v[0] == '<' else 'above'} the bound's digit here: that bound no longer limits the next place",
     "cmp.decide_same_places": lambda v, r: "the numbers have the same number of places: line the places up",

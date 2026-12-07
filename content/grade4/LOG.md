@@ -1478,14 +1478,15 @@ failed the translation on one high finding and three medium ones.
       each problem needs fewer units); a where-step's anchor is, among the
       occurrences above, the one where the fewest other ways to take the
       inputs pass its checker (`split_anchor.passing`); either factor 1 is
-      `mul.one`. *Fourteenth review:* edges from every in-scope context
-      gave "70 ÷ 10 after a fraction decision"; a step a problem can pose
-      on stated inputs has its own whole problem, so only method choices
-      take edges from their runs (note 156 §5). A choice is dropped only
+      `mul.one`. *Sixteenth review:* a where-step's anchor is first the
+      occurrence where the fewest other ways to take its inputs pass; the
+      reason of the places decision says what each sign shows. The edge
+      rule is open with the project lead (which problems "always" ranges
+      over; note 156 §5 gives the reading in force). *Fourteenth review:* A choice is dropped only
       where no page that makes it leaves a rival (R2: the values never
       enter). Anchors are written so their operation is placed before
       them; one taken from a problem written to extend the bank says so;
-      equation checkers accept every correct form, and a tie for closest
+      equation checkers accept every correct form (`productions.sum_forms`, `prod_forms`, shared by the step and family checkers since the sixteenth review), and a tie for closest
       passes either; "the story says" for a relation read. Kept: the
       method choice of two denominators (`common_scale:a_d,c_d`) beside
       the decision's choice outside every method (`aux:frac.decide_same`):

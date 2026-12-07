@@ -1,26 +1,26 @@
 {
  "id": "anchor-aux-mixed_sub-n1-one-e2f0c9",
  "family": "step:aux:mixed_sub:n1,one",
- "numbers": "sampled (the work of mixed_sub.5e40d310 before step s5)",
+ "numbers": "sampled (the work of mixed_sub.bf3e0b57 before step s5)",
  "params": {
   "inputs": [
    "given:s4#0",
    "given:n1"
   ],
-  "rule": "add.fact"
+  "rule": "pv.combine"
  },
  "givens": {
-  "w1": 5,
-  "n1": 1,
-  "w2": 2,
-  "n2": 3,
-  "d": 5,
+  "w1": 8,
+  "n1": 3,
+  "w2": 3,
+  "n2": 7,
+  "d": 10,
   "s1": "already the same",
   "s2": "trade a whole",
-  "s3": 4,
+  "s3": 7,
   "s4": [
-   5,
-   5
+   10,
+   10
   ]
  },
  "traces": [
@@ -30,13 +30,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.fact",
+     "rule": "pv.combine",
      "inputs": [
       "given:s4#0",
       "given:n1"
      ],
-     "result": 6,
-     "reason": "add one whole's parts and the parts: 5 + 1",
+     "result": 13,
+     "reason": "add one whole's parts and the parts: 10 + 3",
      "aux": [
       {
        "key": "mixed_sub:n1,one",

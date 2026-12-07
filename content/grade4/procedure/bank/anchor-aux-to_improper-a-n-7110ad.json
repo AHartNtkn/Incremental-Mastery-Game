@@ -1,28 +1,72 @@
 {
  "id": "anchor-aux-to_improper-a-n-7110ad",
  "family": "step:aux:to_improper:a,n",
- "numbers": "sampled (the work of mixed_sub.93cca5e9 before step s6)",
+ "numbers": "sampled (the work of mixed_add_sub.fdf5f89c before step s10)",
  "params": {
   "inputs": [
-   "given:s5",
-   "given:n2"
+   "given:s9",
+   "given:s2#2"
   ],
-  "rule": "add.fact"
+  "rule": "add.digit_on"
  },
  "givens": {
-  "w1": 4,
-  "n1": 1,
-  "w2": 2,
-  "n2": 2,
-  "d": 4,
-  "s1": "already the same",
-  "s2": [
+  "w1": 3,
+  "n1": 2,
+  "w2": 4,
+  "n2": 5,
+  "w3": 2,
+  "n3": 4,
+  "d": 8,
+  "story": [
+   {
+    "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       3,
+       2,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The baker uses 2 4/8 cups. How many cups of flour are left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "+",
+   3,
+   2,
    4,
+   5
+  ],
+  "s2": [
+   "−",
+   2,
    4
   ],
-  "s3": 16,
-  "s4": 17,
-  "s5": 8
+  "s3": "already the same",
+  "s4": [
+   8,
+   8
+  ],
+  "s5": 24,
+  "s6": 26,
+  "s7": 32,
+  "s8": 37,
+  "s9": 16
  },
  "traces": [
   {
@@ -31,13 +75,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.fact",
+     "rule": "add.digit_on",
      "inputs": [
-      "given:s5",
-      "given:n2"
+      "given:s9",
+      "given:s2#2"
      ],
-     "result": 10,
-     "reason": "add the parts in the wholes and the extra parts: 8 + 2",
+     "result": 20,
+     "reason": "add the parts in the wholes and the extra parts: 16 + 4",
      "aux": [
       {
        "key": "to_improper:a,n",

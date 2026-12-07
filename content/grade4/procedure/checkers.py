@@ -4,7 +4,7 @@ written from a sampled problem crosses to it (note 147 C5; procedure/tasks.md §
 `signature` adds these to the step library's CHECKERS when it loads the subject on the skill side.
 """
 import itertools
-from productions import _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name
+from productions import _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
 
 
 def _round(n, u):
@@ -58,18 +58,6 @@ def _cards_ok(g, r):
         return True
     ok = [int("".join(map(str, q))) for q in itertools.permutations(g["cards"]) if q[0] != 0 and _round(int("".join(map(str, q))), g["unit"]) == g["target"]]
     return r == (max(ok) if g["want"] == "greatest" else min(ok))
-
-def _sum_forms(w, a, x):
-    """Every way to write that a and x make w (any valid form passes, fourteenth review)."""
-    return {f"{w} − {a} = {x}", f"{w} − {x} = {a}", f"{a} + {x} = {w}", f"{x} + {a} = {w}",
-            f"{x} = {w} − {a}", f"{w} = {a} + {x}", f"{w} = {x} + {a}"}
-
-
-def _prod_forms(p, a, x):
-    """Every way to write that a times x is p."""
-    return {f"{p} ÷ {a} = {x}", f"{p} ÷ {x} = {a}", f"{a} × {x} = {p}", f"{x} × {a} = {p}",
-            f"{x} = {p} ÷ {a}", f"{p} = {a} × {x}", f"{p} = {x} × {a}"}
-
 
 CHECKERS = {
     "sum": lambda g, p, r: r == g["a"] + g["b"],
@@ -165,11 +153,11 @@ CHECKERS = {
     "chain_mul_add": lambda g, p, r: r == g["n"] * g["p1"] + g["n"] * g["p2"],
     "chain_mul_group": lambda g, p, r: r == _leftover(g["story"], g["rows"] * g["per_row"], g["size"]),
     "chain_sub_div": lambda g, p, r: r == _leftover(g["story"], g["total"] - g["used"], g["size"]),
-    "angle_equation_straight": lambda g, p, r: r in _sum_forms(180, g['known'][0], g['letter']),
-    "angle_equation": lambda g, p, r: r in _sum_forms(g['whole'], g['known'][0], g['letter']),
-    "angle_equation_solve": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["whole"] - g["known"][0] and r[0] in _sum_forms(g['whole'], g['known'][0], g['letter']),
-    "equations_mul_div": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] in (f"{g['a']} × {g['b']} = {g['a'] * g['b']}", f"{g['b']} × {g['a']} = {g['a'] * g['b']}")
-        and r[1] in _prod_forms(g['a'] * g['b'], g['c'], g['letter']),
+    "angle_equation_straight": lambda g, p, r: r in sum_forms(180, g['known'][0], g['letter']),
+    "angle_equation": lambda g, p, r: r in sum_forms(g['whole'], g['known'][0], g['letter']),
+    "angle_equation_solve": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["whole"] - g["known"][0] and r[0] in sum_forms(g['whole'], g['known'][0], g['letter']),
+    "equations_mul_div": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] in prod_forms(g['a'] * g['b'], g['a'], g['b'])
+        and r[1] in prod_forms(g['a'] * g['b'], g['c'], g['letter']),
     "frac_relation_model": lambda g, p, r: r == _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0])),
     "fracs_from_models": lambda g, p, r: r == [[g["models"][0][1], g["models"][0][0]], [g["models"][1][1], g["models"][1][0]]],
     "frac_relation_model_write": lambda g, p, r: r == [g["models"][0][1], g["models"][0][0], g["models"][1][1], g["models"][1][0],
@@ -177,8 +165,7 @@ CHECKERS = {
     "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"][1] * (100 // g["model"][0]),
     "perimeter_units": lambda g, p, r: r == [2 * (g["l"] + g["w"]), g["unit"]],
     "area_units": lambda g, p, r: r == [g["l"] * g["w"], "square " + g["unit"]],
-    "frac_add_equation": lambda g, p, r: r in (f"{g['nums'][0]}/{g['d']} + {g['nums'][1]}/{g['d']} = {sum(g['nums'])}/{g['d']}",
-                                              f"{g['nums'][1]}/{g['d']} + {g['nums'][0]}/{g['d']} = {sum(g['nums'])}/{g['d']}"),
+    "frac_add_equation": lambda g, p, r: r in sum_forms(f"{sum(g['nums'])}/{g['d']}", f"{g['nums'][0]}/{g['d']}", f"{g['nums'][1]}/{g['d']}"),
     "to_whole": lambda g, p, r: r == [g["d"] - g["n"], g["d"]],
     "th_expr": lambda g, p, r: r == [10 * g["a"], g["b"]],
     "th_expr_model": lambda g, p, r: r == [10 * g["models"][0][1], g["models"][1][1]],
@@ -196,10 +183,9 @@ CHECKERS = {
     "frac_ascending": lambda g, p, r: r == sorted([g["f1"], g["f2"], g["f3"]], key=lambda f: _F(f[0], f[1])),
     "from_expanded": lambda g, p, r: r == sum(g["terms"]),
     "missing_whole_times": lambda g, p, r: r == g["m"] * g["c_n"] // g["a_n"] and (g["m"] * g["c_n"]) % g["a_n"] == 0,
-    "equation_total": lambda g, p, r: r in (f"{g['k']} × {g['each']} = {g['letter']}", f"{g['each']} × {g['k']} = {g['letter']}"),
+    "equation_total": lambda g, p, r: r in prod_forms(g['letter'], g['k'], g['each']),
     "whole_minus_times": lambda g, p, r: r == _mixed(g["whole"] * g["a_d"] - g["k"] * g["a_n"], g["a_d"]),
-    "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in (
-        f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}"),
+    "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in prod_forms(g['total'], g['each'], g['letter']),
 }
 
 

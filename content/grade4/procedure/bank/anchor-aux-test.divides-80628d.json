@@ -1,38 +1,54 @@
 {
  "id": "anchor-aux-test.divides-80628d",
  "family": "step:aux:test.divides",
- "numbers": "sampled (the work of multiple_factor_test.0d044295 before step s2)",
+ "numbers": "written to extend the bank (the work of W-multiple_with_factor_test-test.ends_0_or_5 before step s2)",
  "params": {
   "inputs": [
-   "given:b",
-   "given:m"
+   "given:m",
+   "given:k"
   ],
   "rule": "test.divides"
  },
  "givens": {
-  "m": 8,
-  "of": 4,
-  "b": 36,
-  "factor": false,
+  "m": 63,
+  "of": 7,
+  "k": 5,
   "s1": true
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s1",
+   "answer": "step:s2",
    "steps": [
     {
      "id": "s1",
-     "rule": "test.divides",
+     "rule": "pv.split",
      "inputs": [
-      "given:b",
       "given:m"
      ],
-     "result": false,
-     "reason": "is 36 in the 8s facts?",
+     "result": [
+      3,
+      6
+     ],
+     "reason": "write the number, 63, in the place-value chart, one digit per place",
      "aux": [
       {
        "op": "test.divides"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0_or_5"
       }
      ]
     }

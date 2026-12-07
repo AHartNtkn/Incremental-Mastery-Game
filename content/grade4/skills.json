@@ -2727,7 +2727,7 @@
     "aux": {
      "op": "add.fact"
     },
-    "rule": "add.fact"
+    "rule": "pv.split"
    }
   },
   "aux:add_many:s_,x": {
@@ -2736,7 +2736,7 @@
      "key": "add_many:s_,x",
      "op": "add.fact"
     },
-    "rule": "add.fact"
+    "rule": "add.digit_on"
    }
   },
   "aux:ans.state": {
@@ -2882,7 +2882,7 @@
      "key": "columns:d,s_",
      "op": "add.fact"
     },
-    "rule": "add.fact"
+    "rule": "add.digit_on"
    }
   },
   "aux:columns:db,top[k]": {
@@ -2922,15 +2922,9 @@
    "step": {
     "aux": {
      "key": "columns:top[j]",
-     "op": "sub.decide_lend_here"
+     "op": "cnt.prev"
     },
-    "feature": "the next place holds 0",
-    "kind": "decision",
-    "options": [
-     "look further left",
-     "take one here"
-    ],
-    "rule": "sub.decide_lend_here"
+    "rule": "cnt.prev"
    }
   },
   "aux:columns:top[k]": {
@@ -2946,16 +2940,9 @@
    "step": {
     "aux": {
      "key": "common_scale:a_d,c_d",
-     "op": "frac.decide_same"
+     "op": "mul.fact"
     },
-    "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
-    "kind": "decision",
-    "options": [
-     "already the same",
-     "scale one fraction",
-     "use the product of the denominators"
-    ],
-    "rule": "frac.decide_same"
+    "rule": "mul.fact"
    }
   },
   "aux:common_scale:a_d,c_n": {
@@ -3055,7 +3042,7 @@
     "aux": {
      "op": "div.fact"
     },
-    "rule": "div.fact"
+    "rule": "pv.place_ratio"
    }
   },
   "aux:divide:D[k],left": {
@@ -3082,22 +3069,16 @@
      "key": "divide:a,used",
      "op": "sub.fact"
     },
-    "rule": "sub.fact"
+    "rule": "pv.split"
    }
   },
   "aux:divide:b,part": {
    "step": {
     "aux": {
      "key": "divide:b,part",
-     "op": "div.decide_divide"
+     "op": "div.qdigit"
     },
-    "feature": "the number of these units is less than the divisor",
-    "kind": "decision",
-    "options": [
-     "divide",
-     "zero in this place"
-    ],
-    "rule": "div.decide_divide"
+    "rule": "div.qdigit"
    }
   },
   "aux:divide:b,q": {
@@ -3162,15 +3143,9 @@
    "step": {
     "aux": {
      "key": "expanded:N[k]",
-     "op": "pv.decide_no_term"
+     "op": "pv.term"
     },
-    "feature": "the digit in this place is not 0",
-    "kind": "decision",
-    "options": [
-     "write a term",
-     "no term"
-    ],
-    "rule": "pv.decide_no_term"
+    "rule": "pv.term"
    }
   },
   "aux:fac.is_prime": {
@@ -3217,9 +3192,9 @@
    "step": {
     "aux": {
      "key": "factor_pairs:K,n",
-     "op": "test.divides"
+     "op": "div.fact"
     },
-    "rule": "test.divides"
+    "rule": "pv.compose"
    }
   },
   "aux:frac.cmp_like": {
@@ -3267,7 +3242,7 @@
      "key": "frac_compare:D,n1,n2",
      "op": "cmp.digits"
     },
-    "rule": "cmp.digits"
+    "rule": "pv.split"
    }
   },
   "aux:geo.rect_sides": {
@@ -3341,7 +3316,7 @@
      "key": "missing_part_of:s,w",
      "op": "sub.fact"
     },
-    "rule": "sub.fact"
+    "rule": "pv.split"
    }
   },
   "aux:mul.fact": {
@@ -3349,7 +3324,7 @@
     "aux": {
      "op": "mul.fact"
     },
-    "rule": "mul.fact"
+    "rule": "mul.one"
    }
   },
   "aux:mul.square_fact": {
@@ -3608,7 +3583,13 @@
     "aux": {
      "op": "sub.fact"
     },
-    "rule": "sub.fact"
+    "feature": "the top digit is smaller than the digit taken away",
+    "kind": "decision",
+    "options": [
+     "regroup",
+     "no regroup"
+    ],
+    "rule": "sub.decide_no_regroup"
    }
   },
   "aux:test.divides": {
@@ -3616,7 +3597,7 @@
     "aux": {
      "op": "test.divides"
     },
-    "rule": "test.divides"
+    "rule": "pv.split"
    }
   },
   "aux:test.equal": {
@@ -3641,7 +3622,7 @@
      "key": "to_improper:a,n",
      "op": "add.fact"
     },
-    "rule": "add.fact"
+    "rule": "add.digit_on"
    }
   },
   "aux:to_improper:d": {

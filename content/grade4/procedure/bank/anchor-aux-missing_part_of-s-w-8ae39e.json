@@ -1,45 +1,256 @@
 {
  "id": "anchor-aux-missing_part_of-s-w-8ae39e",
  "family": "step:aux:missing_part_of:s,w",
- "numbers": "sampled (the work of frac_from_whole.17e9c416 before step s4)",
+ "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s14)",
  "params": {
   "inputs": [
-   "given:s1#0",
-   "given:s3"
+   "given:s1#1",
+   "given:s13"
   ],
   "rule": "sub.fact"
  },
  "givens": {
-  "nums": [
+  "goal": 750,
+  "done1": 252,
+  "done2": 155,
+  "cands": [
+   250,
+   300,
+   350,
+   400
+  ],
+  "story": [
+   {
+    "text": "A puzzle has 750 pieces. 252 pieces are put in on the first day and 155 on the second. Which is closest to the number of pieces still to put in: 250, 300, 350 or 400?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       750,
+       252,
+       155
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   750,
+   252,
+   155
+  ],
+  "s2": [
+   2,
+   5,
+   2
+  ],
+  "s3": [
+   5,
    5,
    1
   ],
-  "d": 8,
-  "s1": [
-   8,
-   8
-  ],
-  "s2": "already the same",
-  "s3": 6
+  "s4": 7,
+  "s5": "no carry",
+  "s6": 10,
+  "s7": "carry",
+  "s8": 0,
+  "s9": 1,
+  "s10": 3,
+  "s11": 4,
+  "s12": "no carry",
+  "s13": 407
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s1",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "given:s1#0",
-      "given:s3"
+      "given:s1#1"
      ],
-     "result": 2,
-     "reason": "take the known parts together from the whole: 8 − 6",
+     "result": [
+      0,
+      5,
+      7
+     ],
+     "reason": "write the whole, 750, in the place-value chart, one digit per place",
      "aux": [
       {
        "key": "missing_part_of:s,w",
        "op": "sub.fact"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#0",
+      "given:s4"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 7, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 5: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "take one from the tens: 5 becomes 4",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5",
+      "given:s4"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 10 − 7",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s4",
+      "given:s8"
+     ],
+     "result": 4,
+     "reason": "4 and a 0 in the tens: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#2",
+      "given:s11"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 4, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:s11"
+     ],
+     "result": 3,
+     "reason": "subtract the hundreds digits: 7 − 4",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s7",
+      "step:s6"
+     ],
+     "result": 343,
+     "reason": "read the difference off the chart: 343",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
       }
      ]
     }

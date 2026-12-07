@@ -53,13 +53,13 @@ def main():
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
         if rule.startswith("aux:"):
-            # the occurrence that poses the choice best: one whose operation (`op`) is the one this choice is made
+            # the occurrence that poses the choice best: first the one where the fewest other ways to take the inputs
+            # pass its checker (`passing`; sixteenth review: a two-option decision passed most guesses), then one
+            # whose operation (`op`) is the one this choice is made
             # for most often on the traces, so the skill is taught where it is mostly used; then one that does that
             # operation in its own form (a fact, where the values gave the call one); then one the method's text
             # reached after making the same choice before (a later column, the next number tried), so the work on
-            # the page holds wrong inputs to take; between those, the one where the fewest of the other ways to take
-            # the inputs pass (`passing`, twelfth review: a comparison's result passed most wrong choices); the first
-            # such in the bank's order
+            # the page holds wrong inputs to take; the first such in the bank's order
             occ = [(b, t["method"], s, k) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
                    for k, s in enumerate(t["steps"]) if rule in construct.aux_keys(s)]
@@ -77,7 +77,7 @@ def main():
                 op = op_of(s)
                 steps = next(t for t in b["traces"] if t["method"] == m)["steps"]
                 again = any(rule in construct.aux_keys(x) for x in steps[:k])
-                return (-uses[op], s["rule"] != op, passing(b, steps, k, s), not again)
+                return (passing(b, steps, k, s), -uses[op], s["rule"] != op, not again)
             q_, m_, st, _ = min(occ, key=score)
             a = where_step(q_, m_, st, rule)
         else:
