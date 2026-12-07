@@ -142,6 +142,12 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 02:32 UTC**, this thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVHTJzqtJVJnat81LPFLJ8Gw`). *Answering (ours):* our reply that his 12-06 23:21 agreement to "maximise long-run recall" meant, with no budget, reviewing every skill every day.
+
+> This makes no sense. FSRS already had a default that I had already approved, and you asked for approval to secretly contradict it through a new "Goal 1" that means something completely non-obvious. Also, reviewing every day DOES NOT maximize long term recall. It actually fights against it since it habituates you to believing you will be constantly reminded of it and so won't have to memorize it. You aren't even right about the consiquences.
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**

@@ -16,7 +16,8 @@ them, the ones values are computed from.
 **How a constraint is put to him.** With its concrete consequences for
 the game and the realistic alternatives, each with its consequences. K3
 was agreed without either, and the consequence it hid (every skill due
-every day once the budget went) surfaced a day later (12-07). Trial:
+every day once the budget went, and silently overrode FSRS's own
+schedule, which he had already agreed to) surfaced a day later (12-07). Trial:
 dropped if the next ten constraints put to him this way surface nothing
 he would have answered differently.
 
@@ -43,12 +44,13 @@ way to model the concept of skill overlap" (11-23 21:19); "The
 mathematical research has settled the design. I don't believe what math
 academy does is actually the correct thing" (11-24 19:44).
 
-**K3. A skill's review comes due when its recall would fall to 90%, and
-the player decides how many due reviews to do.** *Agreed* (12-07 02:30,
-on a card: "When recall would drop to 90%", FSRS's published default
-desired retention; with the budget gone since 02:26 the earlier goal,
-maximise long-run recall, made every skill due every day). A player who
-does fewer reviews than are due bears the cost (I12, 12-07 02:26).
+**K3. Reviews are scheduled by FSRS-6 at its published default desired
+retention, 0.9: a skill's review comes due when its recall would fall to
+90%, and the player decides how many due reviews to do.** *Agreed* with
+FSRS's published defaults (12-06 23:28), and confirmed 12-07 02:30 and
+02:32 ("FSRS already had a default that I had already approved"). No
+objective of ours overrides or reinterprets that schedule. A player who
+does fewer reviews than are due bears the cost (12-07 02:26).
 
 **K4. Nothing a deeper principle determines gets a decision of its own.**
 How sure a lesson must be before it passes, and how often a player without
