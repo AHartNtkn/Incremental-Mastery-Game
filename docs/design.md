@@ -75,12 +75,6 @@
 
 **Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 
-**Words used in this file.** One word for each thing.
-- **Lesson**: the first study of a skill, which is its construction. One
-  per skill; paying for a skill starts its lesson, and a failed lesson is
-  retaken without paying again.
-- **Review** (research, on screen): any later study of a skill.
-
 ---
 
 ## Part A. The design
@@ -94,6 +88,8 @@
 ### A4. Buying skills
 
 **Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost inspiration, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day. Prices should be set so that, as closely as possible, a player who keeps up with reviews can afford a new skill soon after one becomes available.
+
+**A failed lesson isn't paid for twice.** If you fail a skill's lesson, you retake it later without buying the skill again.
 
 ### A5. Reviews
 

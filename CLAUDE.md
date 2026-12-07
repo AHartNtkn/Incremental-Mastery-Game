@@ -81,9 +81,6 @@ Read the quote, not the line, before you rely on it ("Just stop using
 summaries", 11-30). Check your work against every line before calling it
 done.
 
-2. **Buying a skill starts its lesson. Practice retries pose a new
-   problem. Practice has a "See the example" button. A lesson's harvest
-   funds the next skill (option B)** (A4, A5, A7, Part R "Skill prices").
 5. **Coin walls are unreasonable waits, not hard walls.** "We're not
     looking for a hard wall. We're looking for an unreasonable wall ... the
     fact that they do have to wait for an extreme amount of time is the
