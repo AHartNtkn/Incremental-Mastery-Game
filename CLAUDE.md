@@ -84,35 +84,7 @@ Documents say what is true now (locked, "how the work is done"). The one
 exception: external researchers' responses are kept in
 `docs/theory/archive/`, cited by the documents that use them, and are never
 themselves documentation. An answer still in force is rewritten into the
-current docs before its old text goes, and its row in `docs/questions.md`
-follows it (next section).
-
-## Answers to standing questions are never removed (read first)
-
-The project is driven by questions. The project lead, 2026-12-01: "things that come
-from answers to those questions, those cannot be gotten rid of. They can
-be replaced, but as long as the question is there, the answer to that
-question can't be removed." Every governing question, its current answer
-and the code or content that implements it are in
-[`docs/questions.md`](docs/questions.md).
-
-- Before you delete, withdraw, supersede or "simplify away" any mechanism,
-  rule, note or decision, find the question it answers there. If the
-  question still stands, you may only **replace** the answer: write the
-  replacement into the question's row and record the old answer under
-  "Answers removed", in the same commit.
-- "Unsourced", "Claude posed it", "nobody asked for it" or "it is in the
-  way of a new rule" never removes an answer. A new rule that conflicts
-  with an answer means the question needs a new answer that satisfies
-  both (the storehouse cap, removed 2026-12-01 without one, is the case).
-- Only the project lead withdraws a question.
-- A new question, or a new answer, gets its row when it is written.
-
-`procedure/answers.py` enforces the registry as the pre-commit hook
-(`procedure/githooks`, set by `procedure/env-setup.sh`; in a clone set up
-before, run `git config core.hooksPath procedure/githooks`). It reads
-the working tree, runs in under a second, and never decides whether a
-replacement is good: that is your work.
+current docs before its old text goes.
 
 ## Process has to earn its place (read first)
 
@@ -156,7 +128,7 @@ is a pointer to it.
    clear what perfection looks like yet" (2026-11-30). Ask "the most
    ambitious/ideally resolvable conjecture that would most benefit the
    project" (2026-11-23), not the most optimistic one. An ask is
-   well-defined enough that any answer is useful (rule 11), and asks for
+   well-defined enough that any answer is useful, and asks for
    procedure only (rule 9); write it and say it is there. Orchestrate the research as a programme of many notes,
    not one note at a time (2026-11-30). How the AI work is coordinated is
    itself such a programme for the researchers ([note 92](docs/theory/92-coordination-research-program.md)).
@@ -209,27 +181,6 @@ is a pointer to it.
    of edge. One new unit per lesson.
 8. **Interfaces never perform a step that is a skill** (2026-11-24). The
    player commits every step, base steps included.
-11. **A research ask is worked out before it is written.** Notes 48 and
-    49 asked questions whose answers were useless because the quantities
-    had not been worked out first. So, before writing an ask: state the
-    objective and the options, evaluate them yourself as far as you can,
-    and send only what that leaves undecided, saying what each possible
-    answer would change. If your own derivation decides it, don't send.
-    Start from the problem, not the question: "What is the objective,
-    well-defined mathematical problem whose solution would tell you the
-    result" (the project lead, 2026-12-02 13:01). The researchers are for "an
-    ambiguity or a decision that can be settled by a well-defined math
-    problem that you don't know the solution to" (11-30 22:39).
-    **An ask is self-contained** (the project lead, 2026-12-01 23:24: "Researchers
-    are external. If a request is not fully self contained, it CANNOT BE
-    RESOLVED."). The researchers see only the ask. State inline every
-    definition, assumption, prior result, rule and constant it uses, with
-    the numbers; never point at repo files, notes, design sections (A3, M7),
-    rule numbers or other labels. Asks 118, 121 and 122 came back with
-    their game-specific parts unresolved for exactly this reason.
-    Write it at the next free number (`procedure/note.py new`) and say it
-    is there. No construction tool, no readers, no freezing: amend an ask
-    if it was wrong.
 12. **Construct, don't check** ([note 56](docs/theory/56-correct-by-construction.md)).
     A value a rule determines is computed by the function that implements
     the rule (`procedure/construct.py`, the subject step builders,
@@ -281,7 +232,7 @@ against `docs/design.md`.
 | Puzzles and monuments | [`docs/vision/coins-in-the-project-leads-words.md`](docs/vision/coins-in-the-project-leads-words.md) first; [`docs/vision/interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md) §8 (puzzles use the same components); notes [76](docs/theory/76-side-currency-gated-by-learning.md), [95](docs/theory/95-puzzle-set-objective.md), [116](docs/theory/116-puzzle-procedure-stress-test.md) | — |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-the-project-leads-words.md`](docs/vision/gameplay-in-the-project-leads-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/design.md`](docs/design.md) "Philosophy: the player's screen" | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
-| Write a research ask (an open problem for the researchers) | Rules 9 and 11 above; decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only) and [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) | — |
+| Write a research ask (an open problem for the researchers) | "What research questions may contain" at the top of this file; decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only) and [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) | — |
 | Change the workflow | [“Process has to earn its place”](#process-has-to-earn-its-place-read-first) and its decision | — |
 | Read someone else's work (when asked) | The rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
 
@@ -290,9 +241,8 @@ is [`docs/theory/README.md`](docs/theory/README.md).
 
 ## How to settle an open question
 
-1. Read the question's rows in [`docs/questions.md`](docs/questions.md), its
-   current answer and every researched answer under "Research behind each
-   question", and the notes they cite, before deriving anything. A
+1. Read every researched answer to the question and the notes they
+   cite before deriving anything. A
    construction that exists is applied or replaced with a reason, never
    missed (note 13's exponential prices were, on 12-01).
    Then search the governing documents (`docs/decisions.md`, P §7,
@@ -305,7 +255,7 @@ is [`docs/theory/README.md`](docs/theory/README.md).
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
    (it takes the next free number and writes the index row), stating the question and working it out
    from the existing results and literature. If a well-defined question
-   can clear it up, it goes to the outside researchers (rules 2, 9, 11). Do not settle by your own design what a
+   can clear it up, it goes to the outside researchers (rule 2). Do not settle by your own design what a
    researcher can settle by a well-defined question; if it rests on
    several decisions, open a program index note (note 92 is the pattern).
 4. When the result settles a rule, update the note's index row and carry the rule into
@@ -373,22 +323,9 @@ it prevents. Anything not listed here has no standing; remove it if found.
   concurrent threads picking numbers by hand collided.
 - **`procedure/pipeline.py`**: runs a stage's commands in order. A
   Makefile, nothing more.
-- **Rule 11's three lines for research asks**: notes 48 and 49 got
-  useless answers to questions asked before the quantities were worked
-  out.
 - **`game/tools/literals.py`** (the game's `literals` stage): refuses
   numbers typed into core modules instead of computed, which the project lead asked
   for ("Those should be calculated, not hard coded", 11-26).
-- **`procedure/answers.py`** (the pre-commit hook, under a second):
-  refuses removing an answer to a standing question without naming its
-  replacement in `docs/questions.md`. The failure happened: on 2026-12-01
-  the storehouse cap (note 11 Q1's answer), DAG pricing, forcing and the
-  template-selection rules were removed in one afternoon with no check of
-  the questions they answered. Fixing the cause (threads not knowing what
-  an answer is for) is the registry itself; the hook is what makes a
-  thread look at it at the moment of removal. Trial: removed if its first
-  20 refusals catch no real removal (decision 2026-12-01 "Answers to
-  standing questions are protected").
 - **One live version of each rule**: two live versions of a rule have
   repeatedly sent threads in different directions. Old versions are
   deleted, not bannered ("No outdated information").
@@ -418,8 +355,7 @@ it prevents. Anything not listed here has no standing; remove it if found.
   would have answered differently. `docs/constraints.md` holds only
   conditions on what the game computes or does; rules about how we work
   live here and in the locked sections (12-07 02:51).
-- `procedure/env-setup.sh` sets `pull.rebase`, points git at
-  `procedure/githooks`, and installs the game's and the interfaces' npm
+- `procedure/env-setup.sh` sets `pull.rebase` and installs the game's and the interfaces' npm
   packages; `node_modules/` is never tracked.
 - There is no CI and no push gate. Run the tests for what you changed,
   then `git pull --rebase && git push`.

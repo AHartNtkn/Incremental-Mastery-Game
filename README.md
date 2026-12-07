@@ -31,7 +31,6 @@ rules, and which documents govern which task.
 | --- | --- |
 | [`docs/design.md`](docs/design.md) | **The game's one design**: the project lead's goals (Part A), the resolved research that settles the design within them (Part R), and the design derived from both. Research is the bigger authority; nothing is guessed. Anything that contradicts it is fixed. |
 | [`docs/vision/`](docs/vision/) | The project lead's words verbatim. [`interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md) is design.md's interfaces part. |
-| [`docs/questions.md`](docs/questions.md) | Every governing question, its current answer (agreeing with design.md) and the code that implements it. An answer is replaced, never removed, while its question stands. |
 | [`CLAUDE.md`](CLAUDE.md) | The binding working rules and which documents govern which task. |
 | [`procedure/`](procedure/) | Procedure P (`P.md`): how a subject's skills, traces, items and DAG are built, with the tools that build them. |
 | [`docs/decisions.md`](docs/decisions.md) | Decisions in force, with dates and reasons. |

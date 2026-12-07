@@ -12,8 +12,7 @@ function of its inputs, so the carriers any route reaches are the closure of the
 productions, and a passing route exists exactly when some carrier of that closure passes. The closure grows
 one carrier at a time, each tuple of carriers tried once (when its last carrier arrives), until a carrier
 passes, the closure is complete ("finished"), or LIMIT moves have been tried ("stopped"). A search that stops
-is not a failure and finds nothing wrong; it certifies nothing either (P §7.15 item 12; questions.md
-Q-FORCING, "Answers removed").
+is not a failure and finds nothing wrong; it certifies nothing either (P §7.15 item 12).
 
 What it is run for (`separation`, from dag.py for every node): a route of the node's gate, under the gate's
 mask (the base, what a player holds when the gate is posed, and the node's unit; P §7.15 item 10), that never
@@ -56,8 +55,7 @@ import pathlib
 import construct
 
 # The fixed limit of P §7.15 item 12, in moves tried (a move is a production on a tuple of carriers whose
-# sorts its ports take). A convention, not a derived number (docs/questions.md, "Answers removed",
-# Q-ROUTES: "Bounded search, default 20,000 states"); note 158 §3.
+# sorts its ports take). A convention, not a derived number; note 158 §3.
 LIMIT = 20_000
 
 # Step kinds that open a scope or call another node: the closure does not make them, so where a subject's

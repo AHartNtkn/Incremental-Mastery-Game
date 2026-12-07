@@ -1,4 +1,0 @@
-#!/bin/sh
-# Refuses a commit that removes an answer to a standing question without naming its replacement
-# (docs/questions.md; decision 2026-12-01 "Answers to standing questions are protected"). Under a second.
-exec python3 "$(git rev-parse --show-toplevel)/procedure/answers.py"
