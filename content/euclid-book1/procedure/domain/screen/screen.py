@@ -27,7 +27,9 @@ per part, keyed by doc, form, item and part, with
              comma-separated, by note 147 §4: a base gesture, or a proposition, taught construction
              or lemma whose result a later one of those reaches; a proposition-level step no later
              proposition-level step reaches has none. The key is `aux:<rule>` (note 151 §4); what
-             the choice is for is kept as the sketch's evidence that the rule chooses there
+             the choice is for is kept as the sketch's evidence that the rule chooses there.
+             A row may leave out choices whose key a full trace already has; empty, it says the
+             part's steps that the bound held choose nothing
     remark   the route and anything the sketch leaves unsure
 
 With an OCR folder, the item text is read from the lines given and printed

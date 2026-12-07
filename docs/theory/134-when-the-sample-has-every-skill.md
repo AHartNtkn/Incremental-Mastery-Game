@@ -171,7 +171,7 @@ were wrong:
 A sketch's key stands for every reading of its production (`c.I3` for I.3
 on a ray or on a line, which takes the greater line as an input). The bound
 clears all but 211 in-D parts: the 67 of C9, and 144 whose bound holds
-aux:I.20, I.21, I.25 or I.35, none found yet. Each of those parts is
+aux:I.20, I.21, I.25 or I.35, none found yet (2026-12-07 01:58; `screen.py` gives the current count). Each of those parts is
 sketched until a witness turns up, or until every one of them shows the key
 absent.
 
