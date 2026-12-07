@@ -179,7 +179,13 @@ key the split lacks, apart from aux:I.25 and aux:I.43 (below).
   circle to its circumference). aux:I.7 is never a key: every application
   concludes the same statement, the impossible, so no two bindings bring
   about different things (`screen.py` no_choice; `screen.json` "absent").
-  aux:I.25 and aux:I.43 are open.
+  aux:I.25 and aux:I.43 are open, and `dag.json` lists them so. aux:I.43
+  has a witness to trace, u45cb8cb891 (a parallelogram cut by parallels to
+  its sides: a reductio puts a second point on a diagonal, with I.43 about
+  each), deferred as a large construction. For aux:I.25 no sampled
+  statement was found whose short solution has I.25 with a second binding:
+  its 7 sketches compare one pair each. Showing either absent would need a
+  sketch at the grain of bindings of every part that holds it.
 - **I.14 is never a key**, since its inputs are two drawn straight lines
   through a point: the line it proves is a reading of the figure, posed
   only when the statement states it (note 65 K1), and then the goal is its
