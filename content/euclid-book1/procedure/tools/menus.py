@@ -374,7 +374,7 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
                 if prod["concludes"] is not None and not goal <= prod["concludes"]:
                     continue
                 rel = P.RELATION.get(other)
-                if rel is not None and not all(k.startswith(rel + ":") for k in goal):
+                if rel is not None and not all(k.split(":", 1)[0] in rel for k in goal):
                     continue
                 if known.get((other, scope, goal)):
                     menu.add(other)

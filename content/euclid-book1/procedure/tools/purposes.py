@@ -124,13 +124,15 @@ def purpose(nodes, n, givens=None):
     last = max((k for k, _, _, _ in nodes if len(k) == 1), key=lambda k: [x for x, *_ in nodes].index(k))
     if last == ck:
         return None
-    chain = {ck}
+    # the chain of later steps that read the result, followed to the goal: the step is for the goal only if
+    # the chain reaches it, and a step on the way combined the result with another statement
+    chain, combined = {ck}, False
     for key, t, keys, pts in nodes[n + 1:]:
         if len(key) == 1 and keys & chain:
             if keys - chain or _reads_given_fact(t, givens or {}):
-                return "goal", last
+                combined = True
             chain.add(key)
-    return None
+    return ("goal", last) if combined and last in chain else None
 
 
 def _reads_given_fact(t, givens):

@@ -693,90 +693,22 @@
   "kind": "anchor",
   "rule": "I.7",
   "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "h1",
-   "h2"
+   "h1"
   ],
-  "about": "one application of I.7 on given premises (P step 4 anchor, outside the support of D)",
+  "about": "one application of suppose on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
-   "absurd"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.def.circle",
-  "kind": "anchor",
-  "rule": "def.circle",
-  "givens": [
-   "A",
-   "B",
-   "D",
-   "F",
-   "K",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "h1",
-   "l1",
-   "l2",
-   "o1"
-  ],
-  "about": "one application of def.circle on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "on",
-   "B",
-   "FA"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:def.circle",
-  "kind": "anchor",
-  "rule": "def.circle",
-  "givens": [
-   "A",
-   "B",
-   "O",
-   "P",
-   "d1",
-   "d2",
-   "d3",
-   "l1",
-   "o1"
-  ],
-  "about": "one application of def.circle on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
+   "not",
    [
-    "s:AO"
-   ],
-   [
-    "s:OP"
+    "on",
+    "D",
+    "BC"
    ]
   ],
   "params": {},
   "constraints": [],
   "fixed": {},
+  "within": "suppose",
   "checker": "anchor"
  },
  {
@@ -1043,123 +975,6 @@
    ],
    [
     "a:GBQ"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.I.25",
-  "kind": "anchor",
-  "rule": "I.25",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "E",
-   "F",
-   "O",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "h1",
-   "h2",
-   "h3"
-  ],
-  "about": "one application of I.25 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "a:EOF"
-   ],
-   [
-    "a:BOC"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:I.25",
-  "kind": "anchor",
-  "rule": "I.25",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "E",
-   "F",
-   "O",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "h1",
-   "h2",
-   "h3"
-  ],
-  "about": "one application of I.25 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "a:EOF"
-   ],
-   [
-    "a:BOC"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.ax.coincide.arc",
-  "kind": "anchor",
-  "rule": "ax.coincide.arc",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "O",
-   "X",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "h1",
-   "l1",
-   "l2",
-   "o1",
-   "o2"
-  ],
-  "about": "one application of ax.coincide.arc on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "u:OAAXB"
-   ],
-   [
-    "u:OABDC"
    ]
   ],
   "params": {},
@@ -1562,6 +1377,185 @@
   "constraints": [],
   "fixed": {},
   "checker": "aux"
+ },
+ {
+  "id": "anchor.def.circle",
+  "kind": "anchor",
+  "rule": "def.circle",
+  "givens": [
+   "A",
+   "B",
+   "D",
+   "F",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "h1",
+   "l1",
+   "l2",
+   "o1"
+  ],
+  "about": "one application of def.circle on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "on",
+   "B",
+   "FA"
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:def.circle",
+  "kind": "anchor",
+  "rule": "def.circle",
+  "givens": [
+   "A",
+   "B",
+   "O",
+   "P",
+   "d1",
+   "d2",
+   "d3",
+   "l1",
+   "o1"
+  ],
+  "about": "one application of def.circle on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:OP"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.I.25",
+  "kind": "anchor",
+  "rule": "I.25",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "F",
+   "O",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "h1",
+   "h2",
+   "h3"
+  ],
+  "about": "one application of I.25 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "a:BOC"
+   ],
+   [
+    "a:EOF"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:I.25",
+  "kind": "anchor",
+  "rule": "I.25",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "F",
+   "O",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "h1",
+   "h2",
+   "h3"
+  ],
+  "about": "one application of I.25 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "a:BOC"
+   ],
+   [
+    "a:EOF"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.ax.coincide.arc",
+  "kind": "anchor",
+  "rule": "ax.coincide.arc",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "O",
+   "X",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "h1",
+   "l1",
+   "l2",
+   "o1",
+   "o2"
+  ],
+  "about": "one application of ax.coincide.arc on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "u:OAAXB"
+   ],
+   [
+    "u:OABDC"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
  },
  {
   "id": "anchor.fig.seg_sum",
@@ -2000,55 +1994,55 @@
    [
     "=",
     [
-     "s:BD"
+     "s:AB"
     ],
     [
-     "s:EH"
+     "s:CD"
     ]
    ],
    [
     "=",
     [
-     "s:BE"
+     "s:AD"
     ],
     [
-     "s:DH"
+     "s:BC"
     ]
    ],
    [
     "=",
     [
-     "a:DBE"
+     "a:BAD"
     ],
     [
-     "a:DHE"
+     "a:BCD"
     ]
    ],
    [
     "=",
     [
-     "a:BDH"
+     "a:ABC"
     ],
     [
-     "a:BEH"
+     "a:ADC"
     ]
    ],
    [
     "=",
     [
-     "t:BDH"
+     "t:ABC"
     ],
     [
-     "t:BEH"
+     "t:ACD"
     ]
    ],
    [
     "=",
     [
-     "t:BDE"
+     "t:ABD"
     ],
     [
-     "t:DEH"
+     "t:BCD"
     ]
    ]
   ],
@@ -2494,26 +2488,25 @@
   "rule": "I.18",
   "givens": [
    "A",
+   "B",
    "C",
    "D",
-   "F",
-   "H",
    "d1",
    "d2",
    "d3",
+   "d4",
    "h1",
-   "l1",
-   "l2"
+   "l1"
   ],
   "about": "one application of I.18 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    ">",
    [
-    "a:CHD"
+    "a:ACB"
    ],
    [
-    "a:DCH"
+    "a:ABC"
    ]
   ],
   "params": {},
@@ -2527,26 +2520,25 @@
   "rule": "I.18",
   "givens": [
    "A",
+   "B",
    "C",
    "D",
-   "F",
-   "H",
    "d1",
    "d2",
    "d3",
+   "d4",
    "h1",
-   "l1",
-   "l2"
+   "l1"
   ],
   "about": "one application of I.18 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    ">",
    [
-    "a:CHD"
+    "a:ACB"
    ],
    [
-    "a:DCH"
+    "a:ABC"
    ]
   ],
   "params": {},
@@ -2984,28 +2976,31 @@
    "A",
    "B",
    "C",
-   "D",
-   "E",
+   "O",
+   "R",
+   "S",
    "d1",
    "d2",
    "d3",
    "d4",
    "d5",
+   "d6",
    "h1",
    "h2",
    "h3",
    "l1",
-   "l2"
+   "l2",
+   "l3"
   ],
   "about": "one application of I.24 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    ">",
    [
-    "s:CD"
+    "s:OS"
    ],
    [
-    "s:BE"
+    "s:OR"
    ]
   ],
   "params": {},
@@ -3021,28 +3016,31 @@
    "A",
    "B",
    "C",
-   "D",
-   "E",
+   "O",
+   "R",
+   "S",
    "d1",
    "d2",
    "d3",
    "d4",
    "d5",
+   "d6",
    "h1",
    "h2",
    "h3",
    "l1",
-   "l2"
+   "l2",
+   "l3"
   ],
   "about": "one application of I.24 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    ">",
    [
-    "s:CD"
+    "s:OS"
    ],
    [
-    "s:BE"
+    "s:OR"
    ]
   ],
   "params": {},
@@ -3187,146 +3185,23 @@
    "A",
    "B",
    "C",
-   "D",
-   "E",
-   "F",
-   "G",
-   "H",
-   "K",
    "O",
+   "R",
+   "S",
    "d1",
-   "d10",
-   "d11",
-   "d12",
-   "d13",
-   "d14",
-   "d15",
-   "d16",
    "d2",
    "d3",
    "d4",
    "d5",
    "d6",
-   "d7",
-   "d8",
-   "d9",
    "h1",
-   "h10",
-   "h11",
-   "h12",
-   "h13",
-   "h14",
-   "h15",
-   "h16",
-   "h17",
-   "h18",
-   "h19",
    "h2",
-   "h20",
-   "h21",
-   "h22",
-   "h23",
-   "h24",
-   "h25",
-   "h26",
-   "h27",
-   "h28",
-   "h29",
-   "h3",
-   "h30",
-   "h31",
-   "h32",
-   "h33",
-   "h34",
-   "h35",
-   "h36",
-   "h37",
-   "h38",
-   "h39",
-   "h4",
-   "h40",
-   "h41",
-   "h42",
-   "h43",
-   "h44",
-   "h45",
-   "h46",
-   "h47",
-   "h48",
-   "h49",
-   "h5",
-   "h50",
-   "h51",
-   "h52",
-   "h53",
-   "h54",
-   "h55",
-   "h6",
-   "h7",
-   "h8",
-   "h9",
    "l1",
    "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6"
+   "l3"
   ],
   "rival_givens": [
-   "h2",
-   "h3",
-   "h4",
-   "h5",
-   "h6",
-   "h7",
-   "h8",
-   "h9",
-   "h10",
-   "h11",
-   "h12",
-   "h13",
-   "h14",
-   "h15",
-   "h16",
-   "h17",
-   "h18",
-   "h19",
-   "h20",
-   "h21",
-   "h22",
-   "h23",
-   "h24",
-   "h25",
-   "h26",
-   "h27",
-   "h28",
-   "h29",
-   "h30",
-   "h31",
-   "h32",
-   "h33",
-   "h34",
-   "h35",
-   "h36",
-   "h37",
-   "h38",
-   "h39",
-   "h40",
-   "h41",
-   "h42",
-   "h43",
-   "h44",
-   "h45",
-   "h46",
-   "h47",
-   "h48",
-   "h49",
-   "h50",
-   "h51",
-   "h52",
-   "h53",
-   "h54",
-   "h55"
+   "h2"
   ],
   "about": "one application of ax.whole_part_sum on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
@@ -3334,19 +3209,19 @@
    [
     ">",
     [
-     "S:KO"
+     "a:BCS"
     ],
     [
-     "S:GK"
+     "a:BCR"
     ]
    ],
    [
     ">",
     [
-     "S:KO"
+     "a:BCS"
     ],
     [
-     "S:GO"
+     "a:RCS"
     ]
    ]
   ],
@@ -4428,462 +4303,6 @@
   "checker": "anchor"
  },
  {
-  "id": "anchor.ax.absurd",
-  "kind": "anchor",
-  "rule": "ax.absurd",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.absurd on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "absurd"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.ax.not_unequal",
-  "kind": "anchor",
-  "rule": "ax.not_unequal",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.not_unequal on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "a:ABC"
-   ],
-   [
-    "a:ACB"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:ax.not_unequal",
-  "kind": "anchor",
-  "rule": "ax.not_unequal",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.not_unequal on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "a:ABC"
-   ],
-   [
-    "a:ACB"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.c.I11",
-  "kind": "anchor",
-  "rule": "c.I11",
-  "givens": [
-   "A",
-   "B",
-   "d1"
-  ],
-  "about": "one application of c.I11 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "pt": "K",
-   "at": [
-    0.496761208,
-    0.618541174
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:ABK"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:c.I11",
-  "kind": "anchor",
-  "rule": "c.I11",
-  "givens": [
-   "A",
-   "B",
-   "D",
-   "d1",
-   "l1"
-  ],
-  "about": "one application of c.I11 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "pt": "K",
-   "at": [
-    0.725,
-    0.385
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:ADK"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.aux:c.I11",
-  "kind": "anchor",
-  "rule": "c.I11",
-  "givens": [
-   "A",
-   "C",
-   "O",
-   "d1",
-   "d2",
-   "l1",
-   "o1",
-   "o2"
-  ],
-  "about": "c.I11 with what it is made for, and the steps between, on given premises (note 147 §4)",
-  "requested": null,
-  "goal": {
-   "pt": "M",
-   "at": [
-    0.140806536,
-    0.233579178
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:MBO"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "aux"
- },
- {
-  "id": "anchor.c.I45",
-  "kind": "anchor",
-  "rule": "c.I45",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "K",
-   "P",
-   "Q",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6"
-  ],
-  "about": "one application of c.I45 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "points": {
-    "X": [
-     0.917567567568,
-     0.344594594595
-    ],
-    "Y": [
-     0.617567567568,
-     0.294594594595
-    ]
-   },
-   "facts": [
-    [
-     "pg",
-     "PQXY"
-    ],
-    [
-     "=",
-     [
-      "q:ABCD"
-     ],
-     [
-      "q:PQXY"
-     ]
-    ],
-    [
-     "=",
-     [
-      "a:KPQ"
-     ],
-     [
-      "a:PQX"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.aux:c.I45",
-  "kind": "anchor",
-  "rule": "c.I45",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "K",
-   "P",
-   "Q",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "h1"
-  ],
-  "about": "c.I45 with what it is made for, and the steps between, on given premises (note 147 §4)",
-  "requested": null,
-  "goal": [
-   [
-    "pg",
-    "PQXY"
-   ],
-   [
-    "=",
-    [
-     "R"
-    ],
-    [
-     "a:PQX"
-    ]
-   ],
-   [
-    "=",
-    [
-     "q:ABCD"
-    ],
-    [
-     "q:PQXY"
-    ]
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "aux"
- },
- {
-  "id": "anchor.c.I42",
-  "kind": "anchor",
-  "rule": "c.I42",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "K",
-   "d1",
-   "d2",
-   "d3",
-   "d4"
-  ],
-  "about": "one application of c.I42 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "points": {
-    "E": [
-     0.475,
-     0.275
-    ],
-    "F": [
-     0.441764705882,
-     0.707058823529
-    ],
-    "G": [
-     0.766764705882,
-     0.732058823529
-    ]
-   },
-   "facts": [
-    [
-     "pg",
-     "CEFG"
-    ],
-    [
-     "=",
-     [
-      "q:CEFG"
-     ],
-     [
-      "t:ABC"
-     ]
-    ],
-    [
-     "=",
-     [
-      "a:CBK"
-     ],
-     [
-      "a:CEF"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:c.I42",
-  "kind": "anchor",
-  "rule": "c.I42",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "K",
-   "d1",
-   "d2",
-   "d3",
-   "d4"
-  ],
-  "about": "one application of c.I42 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "points": {
-    "E": [
-     0.475,
-     0.275
-    ],
-    "F": [
-     0.441764705882,
-     0.707058823529
-    ],
-    "G": [
-     0.766764705882,
-     0.732058823529
-    ]
-   },
-   "facts": [
-    [
-     "pg",
-     "CEFG"
-    ],
-    [
-     "=",
-     [
-      "q:CEFG"
-     ],
-     [
-      "t:ABC"
-     ]
-    ],
-    [
-     "=",
-     [
-      "a:CBK"
-     ],
-     [
-      "a:CEF"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.aux:c.I42",
-  "kind": "anchor",
-  "rule": "c.I42",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "K",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "h1"
-  ],
-  "about": "c.I42 with what it is made for, and the steps between, on given premises (note 147 §4)",
-  "requested": null,
-  "goal": [
-   [
-    "pg",
-    "CEFG"
-   ],
-   [
-    "=",
-    [
-     "R"
-    ],
-    [
-     "a:CEF"
-    ]
-   ],
-   [
-    "=",
-    [
-     "q:CEFG"
-    ],
-    [
-     "t:ABC"
-    ]
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "aux"
- },
- {
   "id": "anchor.I.8",
   "kind": "anchor",
   "rule": "I.8",
@@ -5294,86 +4713,6 @@
    "on",
    "C",
    "OA"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.ax.trichotomy.gt",
-  "kind": "anchor",
-  "rule": "ax.trichotomy.gt",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.trichotomy.gt on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "s:BC"
-   ],
-   [
-    "s:EF"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:ax.trichotomy.gt",
-  "kind": "anchor",
-  "rule": "ax.trichotomy.gt",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "E",
-   "F",
-   "O",
-   "X",
-   "Y",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "h1",
-   "h2",
-   "h3",
-   "h4",
-   "h5",
-   "h6",
-   "h7",
-   "h8",
-   "h9"
-  ],
-  "rival_givens": [
-   "h3",
-   "h4",
-   "h5",
-   "h6",
-   "h7",
-   "h8",
-   "h9"
-  ],
-  "about": "one application of ax.trichotomy.gt on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   ">",
-   [
-    "s:BC"
-   ],
-   [
-    "s:EF"
-   ]
   ],
   "params": {},
   "constraints": [],
@@ -7262,6 +6601,562 @@
   "checker": "aux"
  },
  {
+  "id": "anchor.ax.absurd",
+  "kind": "anchor",
+  "rule": "ax.absurd",
+  "givens": [
+   "h1",
+   "h2"
+  ],
+  "about": "one application of ax.absurd on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "absurd"
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.ax.trichotomy.eq",
+  "kind": "anchor",
+  "rule": "ax.trichotomy.eq",
+  "givens": [
+   "h1",
+   "h2"
+  ],
+  "about": "one application of ax.trichotomy.eq on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:ACB"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:ax.trichotomy.eq",
+  "kind": "anchor",
+  "rule": "ax.trichotomy.eq",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "l1",
+   "l2"
+  ],
+  "rival_givens": [
+   "h3",
+   "h4",
+   "h5"
+  ],
+  "about": "one application of ax.trichotomy.eq on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:ACB"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.ax.trichotomy.gt",
+  "kind": "anchor",
+  "rule": "ax.trichotomy.gt",
+  "givens": [
+   "h1",
+   "h2"
+  ],
+  "about": "one application of ax.trichotomy.gt on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:ax.trichotomy.gt",
+  "kind": "anchor",
+  "rule": "ax.trichotomy.gt",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "F",
+   "O",
+   "X",
+   "Y",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9"
+  ],
+  "rival_givens": [
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9"
+  ],
+  "about": "one application of ax.trichotomy.gt on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   ">",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.c.I11",
+  "kind": "anchor",
+  "rule": "c.I11",
+  "givens": [
+   "A",
+   "B",
+   "d1"
+  ],
+  "about": "one application of c.I11 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "pt": "K",
+   "at": [
+    0.496761208,
+    0.618541174
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ABK"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:c.I11",
+  "kind": "anchor",
+  "rule": "c.I11",
+  "givens": [
+   "A",
+   "B",
+   "D",
+   "d1",
+   "l1"
+  ],
+  "about": "one application of c.I11 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "pt": "K",
+   "at": [
+    0.725,
+    0.385
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ADK"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:c.I11",
+  "kind": "anchor",
+  "rule": "c.I11",
+  "givens": [
+   "A",
+   "C",
+   "O",
+   "d1",
+   "d2",
+   "l1",
+   "o1",
+   "o2"
+  ],
+  "about": "c.I11 with what it is made for, and the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": {
+   "pt": "M",
+   "at": [
+    0.140806536,
+    0.233579178
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:MBO"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
+ },
+ {
+  "id": "anchor.c.I45",
+  "kind": "anchor",
+  "rule": "c.I45",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "K",
+   "P",
+   "Q",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6"
+  ],
+  "about": "one application of c.I45 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "points": {
+    "X": [
+     0.917567567568,
+     0.344594594595
+    ],
+    "Y": [
+     0.617567567568,
+     0.294594594595
+    ]
+   },
+   "facts": [
+    [
+     "pg",
+     "PQXY"
+    ],
+    [
+     "=",
+     [
+      "q:ABCD"
+     ],
+     [
+      "q:PQXY"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:KPQ"
+     ],
+     [
+      "a:PQX"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:c.I45",
+  "kind": "anchor",
+  "rule": "c.I45",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "K",
+   "P",
+   "Q",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "h1"
+  ],
+  "about": "c.I45 with what it is made for, and the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": [
+   [
+    "pg",
+    "PQXY"
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:PQX"
+    ]
+   ],
+   [
+    "=",
+    [
+     "q:ABCD"
+    ],
+    [
+     "q:PQXY"
+    ]
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
+ },
+ {
+  "id": "anchor.c.I42",
+  "kind": "anchor",
+  "rule": "c.I42",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4"
+  ],
+  "about": "one application of c.I42 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "points": {
+    "E": [
+     0.475,
+     0.275
+    ],
+    "F": [
+     0.441764705882,
+     0.707058823529
+    ],
+    "G": [
+     0.766764705882,
+     0.732058823529
+    ]
+   },
+   "facts": [
+    [
+     "pg",
+     "CEFG"
+    ],
+    [
+     "=",
+     [
+      "q:CEFG"
+     ],
+     [
+      "t:ABC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:CBK"
+     ],
+     [
+      "a:CEF"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:c.I42",
+  "kind": "anchor",
+  "rule": "c.I42",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4"
+  ],
+  "about": "one application of c.I42 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "points": {
+    "E": [
+     0.475,
+     0.275
+    ],
+    "F": [
+     0.441764705882,
+     0.707058823529
+    ],
+    "G": [
+     0.766764705882,
+     0.732058823529
+    ]
+   },
+   "facts": [
+    [
+     "pg",
+     "CEFG"
+    ],
+    [
+     "=",
+     [
+      "q:CEFG"
+     ],
+     [
+      "t:ABC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:CBK"
+     ],
+     [
+      "a:CEF"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:c.I42",
+  "kind": "anchor",
+  "rule": "c.I42",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "K",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "h1"
+  ],
+  "about": "c.I42 with what it is made for, and the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": [
+   [
+    "pg",
+    "CEFG"
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:CEF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "q:CEFG"
+    ],
+    [
+     "t:ABC"
+    ]
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
+ },
+ {
   "id": "anchor.c.I9",
   "kind": "anchor",
   "rule": "c.I9",
@@ -7575,28 +7470,24 @@
    "B",
    "C",
    "D",
-   "E",
    "d1",
    "d2",
    "d3",
-   "d4",
-   "d5",
-   "l1",
-   "l2"
+   "l1"
   ],
   "about": "one application of c.I31.line on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": {
    "pt": "F",
    "at": [
-    0.287938524568,
-    0.498724154327
+    1.0,
+    0.9
    ],
    "facts": [
     [
      "par",
-     "BE",
-     "DF"
+     "AF",
+     "BC"
     ]
    ]
   },
@@ -7825,11 +7716,13 @@
    "E",
    "F",
    "G",
-   "H",
    "K",
-   "M",
+   "L",
    "d1",
    "d10",
+   "d11",
+   "d12",
+   "d13",
    "d2",
    "d3",
    "d4",
@@ -7846,10 +7739,48 @@
    "h14",
    "h15",
    "h16",
+   "h17",
+   "h18",
+   "h19",
    "h2",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
    "h3",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "h36",
+   "h37",
+   "h38",
+   "h39",
    "h4",
+   "h40",
+   "h41",
+   "h42",
+   "h43",
+   "h44",
+   "h45",
+   "h46",
+   "h47",
+   "h48",
+   "h49",
    "h5",
+   "h50",
+   "h51",
+   "h52",
+   "h53",
+   "h54",
    "h6",
    "h7",
    "h8",
@@ -7860,9 +7791,7 @@
    "l4",
    "l5",
    "l6",
-   "l7",
-   "l8",
-   "l9"
+   "l7"
   ],
   "rival_givens": [
    "h1",
@@ -7880,21 +7809,59 @@
    "h13",
    "h14",
    "h15",
-   "h16"
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "h36",
+   "h37",
+   "h38",
+   "h39",
+   "h40",
+   "h41",
+   "h42",
+   "h43",
+   "h44",
+   "h45",
+   "h46",
+   "h47",
+   "h48",
+   "h49",
+   "h50",
+   "h51",
+   "h52",
+   "h53",
+   "h54"
   ],
   "about": "one application of c.I31.line on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": {
-   "pt": "X",
+   "pt": "Y",
    "at": [
-    1.4,
-    0.4
+    0.670460947,
+    0.919167352
    ],
    "facts": [
     [
      "par",
-     "AE",
-     "MX"
+     "AD",
+     "LY"
     ]
    ]
   },
@@ -7908,10 +7875,11 @@
   "kind": "anchor",
   "rule": "fig.par_on_line",
   "givens": [
+   "C",
    "D",
-   "F",
    "H",
    "d1",
+   "d2",
    "h1",
    "l1"
   ],
@@ -7919,7 +7887,7 @@
   "requested": null,
   "goal": [
    "par",
-   "BE",
+   "AB",
    "DH"
   ],
   "params": {},
@@ -7940,6 +7908,7 @@
    "F",
    "G",
    "H",
+   "K",
    "d1",
    "d2",
    "d3",
@@ -7947,25 +7916,45 @@
    "d5",
    "d6",
    "d7",
+   "d8",
+   "d9",
    "h1",
+   "h10",
+   "h11",
+   "h12",
    "h2",
    "h3",
    "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
    "l1",
    "l2",
    "l3",
-   "l4"
+   "l4",
+   "l5",
+   "l6"
   ],
   "rival_givens": [
    "h2",
    "h3",
-   "h4"
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12"
   ],
   "about": "one application of fig.par_on_line on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
   "goal": [
    "par",
-   "BE",
+   "AB",
    "DH"
   ],
   "params": {},
@@ -9215,6 +9204,118 @@
   "checker": "aux"
  },
  {
+  "id": "anchor.I.30",
+  "kind": "anchor",
+  "rule": "I.30",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K",
+   "L",
+   "M",
+   "N",
+   "Y",
+   "d1",
+   "d10",
+   "d11",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "h2",
+   "l1",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of I.30 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "par",
+   "BC",
+   "LN"
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:I.30",
+  "kind": "anchor",
+  "rule": "I.30",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K",
+   "L",
+   "M",
+   "N",
+   "Y",
+   "d1",
+   "d10",
+   "d11",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9",
+   "h1",
+   "h2",
+   "l1",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9"
+  ],
+  "about": "one application of I.30 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "par",
+   "BC",
+   "LN"
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
   "id": "anchor.fig.area_split",
   "kind": "anchor",
   "rule": "fig.area_split",
@@ -9514,6 +9615,91 @@
     [
      "t:BCD"
     ]
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.I.33",
+  "kind": "anchor",
+  "rule": "I.33",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "h1",
+   "h2",
+   "l1",
+   "l2",
+   "l3"
+  ],
+  "about": "one application of I.33 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   [
+    "=",
+    [
+     "s:BC"
+    ],
+    [
+     "s:DF"
+    ]
+   ],
+   [
+    "par",
+    "BC",
+    "DF"
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:=:s:I.33",
+  "kind": "anchor",
+  "rule": "I.33",
+  "givens": [
+   "A",
+   "B",
+   "D",
+   "E",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "h1",
+   "h2"
+  ],
+  "about": "one application of I.33 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:DE"
+    ]
+   ],
+   [
+    "par",
+    "AB",
+    "DE"
    ]
   ],
   "params": {},
@@ -10096,52 +10282,6 @@
   "checker": "aux"
  },
  {
-  "id": "anchor.I.33",
-  "kind": "anchor",
-  "rule": "I.33",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "F",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "h1",
-   "h2",
-   "l1",
-   "l2",
-   "l3"
-  ],
-  "about": "one application of I.33 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   [
-    "=",
-    [
-     "s:BC"
-    ],
-    [
-     "s:DF"
-    ]
-   ],
-   [
-    "par",
-    "BC",
-    "DF"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
   "id": "anchor.pick:par:I.33",
   "kind": "anchor",
   "rule": "I.33",
@@ -10248,215 +10388,6 @@
   "constraints": [],
   "fixed": {},
   "checker": "aux"
- },
- {
-  "id": "anchor.I.30",
-  "kind": "anchor",
-  "rule": "I.30",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "F",
-   "G",
-   "H",
-   "K",
-   "M",
-   "N",
-   "P",
-   "X",
-   "d1",
-   "d10",
-   "d11",
-   "d12",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "d9",
-   "h1",
-   "h2",
-   "l1",
-   "l10",
-   "l11",
-   "l12",
-   "l13",
-   "l14",
-   "l15",
-   "l16",
-   "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6",
-   "l7",
-   "l8",
-   "l9"
-  ],
-  "about": "one application of I.30 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "par",
-   "DH",
-   "MP"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:I.30",
-  "kind": "anchor",
-  "rule": "I.30",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "E",
-   "F",
-   "G",
-   "H",
-   "K",
-   "M",
-   "N",
-   "P",
-   "X",
-   "d1",
-   "d10",
-   "d11",
-   "d12",
-   "d2",
-   "d3",
-   "d4",
-   "d5",
-   "d6",
-   "d7",
-   "d8",
-   "d9",
-   "h1",
-   "h2",
-   "l1",
-   "l10",
-   "l11",
-   "l12",
-   "l13",
-   "l14",
-   "l15",
-   "l16",
-   "l2",
-   "l3",
-   "l4",
-   "l5",
-   "l6",
-   "l7",
-   "l8",
-   "l9"
-  ],
-  "about": "one application of I.30 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "par",
-   "DH",
-   "MP"
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:=:s:I.33",
-  "kind": "anchor",
-  "rule": "I.33",
-  "givens": [
-   "A",
-   "B",
-   "D",
-   "E",
-   "d1",
-   "d2",
-   "d3",
-   "d4",
-   "h1",
-   "h2"
-  ],
-  "about": "one application of I.33 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   [
-    "=",
-    [
-     "s:AB"
-    ],
-    [
-     "s:DE"
-    ]
-   ],
-   [
-    "par",
-    "AB",
-    "DE"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.ax.trichotomy.eq",
-  "kind": "anchor",
-  "rule": "ax.trichotomy.eq",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.trichotomy.eq on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "s:EF"
-   ],
-   [
-    "s:GH"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:ax.trichotomy.eq",
-  "kind": "anchor",
-  "rule": "ax.trichotomy.eq",
-  "givens": [
-   "h1",
-   "h2"
-  ],
-  "about": "one application of ax.trichotomy.eq on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": [
-   "=",
-   [
-    "s:EF"
-   ],
-   [
-    "s:GH"
-   ]
-  ],
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
  },
  {
   "id": "anchor.I.41",
@@ -10730,17 +10661,14 @@
    "E",
    "F",
    "G",
-   "H",
    "K",
+   "L",
    "M",
    "N",
-   "P",
-   "X",
+   "Y",
    "d1",
    "d10",
    "d11",
-   "d12",
-   "d13",
    "d2",
    "d3",
    "d4",
@@ -10757,9 +10685,6 @@
    "l11",
    "l12",
    "l13",
-   "l14",
-   "l15",
-   "l16",
    "l2",
    "l3",
    "l4",
@@ -10774,10 +10699,10 @@
   "goal": [
    "=",
    [
-    "q:BEPM"
+    "q:BKLN"
    ],
    [
-    "q:CDNM"
+    "q:DGLM"
    ]
   ],
   "params": {},
@@ -10797,17 +10722,14 @@
    "E",
    "F",
    "G",
-   "H",
    "K",
+   "L",
    "M",
    "N",
-   "P",
-   "X",
+   "Y",
    "d1",
    "d10",
    "d11",
-   "d12",
-   "d13",
    "d2",
    "d3",
    "d4",
@@ -10824,9 +10746,6 @@
    "l11",
    "l12",
    "l13",
-   "l14",
-   "l15",
-   "l16",
    "l2",
    "l3",
    "l4",
@@ -10841,10 +10760,10 @@
   "goal": [
    "=",
    [
-    "q:BEPM"
+    "q:BKLN"
    ],
    [
-    "q:CDNM"
+    "q:DGLM"
    ]
   ],
   "params": {},
@@ -11590,7 +11509,6 @@
    "h24",
    "h25",
    "h26",
-   "h27",
    "h3",
    "h4",
    "h5",
@@ -11625,8 +11543,7 @@
    "h23",
    "h24",
    "h25",
-   "h26",
-   "h27"
+   "h26"
   ],
   "about": "one application of def.II.1 on given premises (P step 4 anchor, outside the support of D)",
   "requested": null,
@@ -13004,10 +12921,10 @@
   "goal": [
    "=",
    [
-    "S:EO"
+    "S:AO"
    ],
    [
-    "S:FO"
+    "S:BO"
    ]
   ],
   "params": {},

@@ -339,7 +339,7 @@ def equal_bisectors_isosceles(params):
                    "suppose the angle ABC were greater than the angle ACB", argue("B", "C", "D", "E", (0, 1)))
     n2 = t.suppose(gt([ang("A", "C", "B")], [ang("A", "B", "C")]), figure(max(b0 - 15, 10), min(b0 + 15, 80)), h,
                    "suppose the angle ACB were greater than the angle ABC", argue("C", "B", "E", "D", (1, 0)))
-    e = t.step("ax.not_unequal", [n1, n2], "neither angle is greater than the other: the angles ABC and ACB are equal")
+    e = t.step("ax.trichotomy", [n1, n2], "neither angle is greater than the other: the angles ABC and ACB are equal")
     t.step("I.6", [e], "the angles at B and C of the triangle ABC are equal, so the sides opposite them are equal: AB equals AC")
     return g, [("suppose_one_base_angle_greater", t)]
 

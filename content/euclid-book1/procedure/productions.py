@@ -3469,18 +3469,8 @@ def _absurd(v):
     raise AssertionError("the facts are not incompatible")
 
 
-def _not_unequal(v):
-    """Of two magnitudes, if neither is greater than the other, they are equal."""
-    f, g = v[0], v[1]
-    assert f[0] == "not" and g[0] == "not"
-    x, y = f[1], g[1]
-    assert x[0] == ">" and y[0] == ">" and x[1] == y[2] and x[2] == y[1]
-    return eq(x[1], x[2])
-
-
 reg("ax.whole_part_sum", "infer", arity=1, run=_whole_part_sum)
 reg("ax.absurd", "infer", arity=2, run=_absurd, contradiction=True)
-reg("ax.not_unequal", "infer", arity=2, run=_not_unequal)
 
 
 # ---- the rest of Book I's theorems (note 134 §3 step 0: Π holds every
@@ -4509,7 +4499,6 @@ DECL = {
     "ax.cancel": ([[F]], None),
     "ax.whole_part_sum": ([[F]], None),
     "ax.absurd": ([[F, F]], {"absurd"}),
-    "ax.not_unequal": ([[F, F]], None),
     "def.circle": ([[OB + ":circle", PT, PT, PT], [OB + ":circle", PT, PT, PT, "fact:on|in|out|not:in|not:out|=:s|>:s"]],
                    {"=:s", ">:s", "on", "in", "out", "not:>:s"}),
     "def.square": ([["fact:sq"]], {"=:s", "=:a"}),
@@ -4788,7 +4777,7 @@ def _held(rule, fn, many=False):
             if want is not None and not got <= want:
                 raise ContractError(f"{rule} concluded {sorted(got)}, declares {sorted(want)}")
             rel = RELATION.get(rule)
-            if rel is not None and not all(k.startswith(rel + ":") for k in got):
+            if rel is not None and not all(k.split(":", 1)[0] in rel for k in got):
                 raise ContractError(f"{rule} concluded {sorted(got)}, declares the relation {rel}")
         return r
     return run
@@ -4817,7 +4806,10 @@ RELATION = {"ax.trans": "=", "ax.add": "=", "ax.subtract": "=", "ax.halves": "="
             "ax.add_unequal": ">", "ax.trans_unequal": ">", "ax.subtract_unequal": ">",
             "ax.halves_unequal": ">", "ax.whole_part_sum": ">",
             # --- segs
-            "ax.trichotomy.gt": ">", "ax.trichotomy.eq": "="}
+            "ax.trichotomy.gt": ">", "ax.trichotomy.eq": "=",
+            # a common notion that keeps the relation of the statement it is applied to: an equality gives an
+            # equality and an inequality an inequality
+            "ax.subst": ("=", ">"), "ax.cancel": ("=", ">")}
 
 for _r, (_ports, _kinds) in DECL.items():
     _p = PRODUCTIONS[_r]
@@ -5170,12 +5162,20 @@ def read_by_check(family, params, r, g=None, steps=None):
 
 
 def _anchor_check(g, params, r, family=None, steps=None):
-    """P step 4: an anchor problem isolates one atom. Its declared rule is the
+    """P step 4: an anchor problem isolates one atom (or, for a step concluding the impossible about a figure,
+    poses it inside the supposition it closes: family "within"). Its declared rule is the
     only non-base step (scopes included), every input of that step is a given,
     every given fact other than a stated straight line is an input of it
     (nothing else is supposed), and only base steps follow it."""
     if family is None or steps is None:
         return False
+    if family.get("within") == "suppose":
+        # a step concluding the impossible about a figure, posed inside the supposition it closes: the
+        # supposition is the one top step, its inputs given, and the step ends its scope
+        top = [x for x in steps if x.get("kind") == "suppose" or x.get("rule") not in BASE]
+        return (len(top) == 1 and top[0].get("kind") == "suppose" and bool(top[0].get("expansion"))
+                and top[0]["expansion"][-1].get("rule") == family["rule"]
+                and all(str(i).split("#")[0].startswith("given:") for i in top[0]["inputs"]))
     def walk(sts):
         out = []
         for st in sts:

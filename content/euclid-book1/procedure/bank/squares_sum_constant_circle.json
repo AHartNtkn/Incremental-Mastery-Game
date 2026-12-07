@@ -362,7 +362,7 @@
      "reason": "EO stands on AB: the angles EOA, EOB together equal two right angles, so that: AB falls on NP and OE making the exterior angle BNP equal to the interior opposite angle NOE: NP is parallel to OE",
      "aux": {
       "for": "I.28.ext",
-      "at": "s43"
+      "at": "s42"
      },
      "pick": {
       "goal": "any",
@@ -535,7 +535,7 @@
      "reason": "join EB, so that: the three angles of the triangle BOE together equal two right angles",
      "aux": {
       "for": "I.32.sum",
-      "at": "s21"
+      "at": "s20"
      }
     },
     {
@@ -561,7 +561,7 @@
      "reason": "the three angles of the triangle AOE together equal two right angles, so that: AEF is right-angled at E: the square on AF equals the squares on AE, EF",
      "aux": {
       "for": "I.47",
-      "at": "s100"
+      "at": "s99"
      },
      "pick": {
       "goal": "any",
@@ -699,7 +699,7 @@
      "reason": "OA equals OE, so the angles OAE and OEA at the base are equal, so that: AEF is right-angled at E: the square on AF equals the squares on AE, EF",
      "aux": {
       "for": "I.47",
-      "at": "s100"
+      "at": "s99"
      },
      "pick": {
       "goal": "any",
@@ -773,50 +773,6 @@
     },
     {
      "id": "s20",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s17",
-      "step:s18"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:EAO",
-       "a:EAO"
-      ]
-     ],
-     "reason": "put the angle OAE for its equal OEA",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.32.ext",
-       "I.32.sum",
-       "I.5",
-       "ax.add",
-       "ax.cancel",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s21",
      "rule": "I.32.sum",
      "inputs": [
       "given:B",
@@ -838,7 +794,7 @@
      "reason": "the three angles of the triangle BOE together equal two right angles, so that: so the sides NF and NB opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s74"
+      "at": "s73"
      },
      "pick": {
       "goal": "any",
@@ -867,10 +823,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "ax.subst",
      "inputs": [
-      "step:s21",
+      "step:s20",
       "step:s11"
      ],
      "result": [
@@ -913,10 +869,10 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s22"
+      "step:s21"
      ],
      "result": [
       "=",
@@ -956,7 +912,7 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "I.5",
      "inputs": [
       "step:s12",
@@ -976,7 +932,7 @@
      "reason": "OB equals OE, so the angles OBE and OEB at the base are equal, so that: so the sides NF and NB opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s74"
+      "at": "s73"
      },
      "pick": {
       "goal": "any",
@@ -1005,11 +961,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s23",
-      "step:s24"
+      "step:s22",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -1049,11 +1005,11 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "ax.subst",
      "inputs": [
-      "step:s23",
-      "step:s24"
+      "step:s22",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -1093,7 +1049,7 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -1139,11 +1095,11 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "ax.add",
      "inputs": [
       "step:s19",
-      "step:s25"
+      "step:s24"
      ],
      "result": [
       "=",
@@ -1186,10 +1142,10 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "ax.halves",
      "inputs": [
-      "step:s28"
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1230,11 +1186,11 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "ax.subst",
      "inputs": [
-      "step:s27",
-      "step:s29"
+      "step:s26",
+      "step:s28"
      ],
      "result": [
       "=",
@@ -1274,7 +1230,7 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "I.47",
      "inputs": [
       "step:s8",
@@ -1295,7 +1251,7 @@
      "reason": "AOE is right-angled at O: the square on AE equals the squares on AO, OE, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -1308,7 +1264,7 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "lem.sq_of_equal",
      "inputs": [
       "step:s6"
@@ -1325,7 +1281,7 @@
      "reason": "OE equals OA, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -1338,11 +1294,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "ax.subst",
      "inputs": [
-      "step:s31",
-      "step:s32"
+      "step:s30",
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1367,7 +1323,7 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "c.I12",
      "inputs": [
       "given:P",
@@ -1395,7 +1351,66 @@
      "reason": "from P draw PN perpendicular to AB, so that: PN stands on AB: the angles PNA, PNB together equal two right angles",
      "aux": {
       "for": "I.13",
-      "at": "s37"
+      "at": "s36"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "c.I12",
+     "inputs": [
+      "given:Q",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.584602103,
+       0.446011527
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AMQ"
+        ]
+       ]
+      ]
+     },
+     "reason": "from Q draw QM perpendicular to AB, so that: QM stands on AB: the angles QMA, QMB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s110"
      },
      "pick": {
       "goal": "any",
@@ -1427,69 +1442,10 @@
     },
     {
      "id": "s35",
-     "rule": "c.I12",
-     "inputs": [
-      "given:Q",
-      "given:A",
-      "given:B"
-     ],
-     "result": {
-      "pt": "M",
-      "at": [
-       0.584602103,
-       0.446011527
-      ],
-      "facts": [
-       [
-        "=",
-        [
-         "R"
-        ],
-        [
-         "a:AMQ"
-        ]
-       ]
-      ]
-     },
-     "reason": "from Q draw QM perpendicular to AB, so that: QM stands on AB: the angles QMA, QMB together equal two right angles",
-     "aux": {
-      "for": "I.13",
-      "at": "s111"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.32.ext",
-       "I.32.sum",
-       "I.48",
-       "I.5",
-       "ax.add",
-       "ax.cancel",
-       "ax.common",
-       "ax.doubles",
-       "ax.halves",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s36",
      "rule": "g.join",
      "inputs": [
       "given:P",
-      "step:s34"
+      "step:s33"
      ],
      "result": {
       "seg": "NP"
@@ -1497,11 +1453,11 @@
      "reason": "join PN"
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "I.13",
      "inputs": [
       "given:P",
-      "step:s34",
+      "step:s33",
       "given:A",
       "given:B"
      ],
@@ -1519,7 +1475,7 @@
      "reason": "PN stands on AB: the angles PNA, PNB together equal two right angles, so that: AB falls on NP and OE making the exterior angle BNP equal to the interior opposite angle NOE: NP is parallel to OE",
      "aux": {
       "for": "I.28.ext",
-      "at": "s43"
+      "at": "s42"
      },
      "pick": {
       "goal": "any",
@@ -1550,11 +1506,11 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "ax.subst",
      "inputs": [
-      "step:s37",
-      "step:s34#0"
+      "step:s36",
+      "step:s33#0"
      ],
      "result": [
       "=",
@@ -1597,10 +1553,10 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s38"
+      "step:s37"
      ],
      "result": [
       "=",
@@ -1641,13 +1597,13 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s39",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s1",
       "step:s5",
-      "step:s34"
+      "step:s33"
      ],
      "result": [
       "=",
@@ -1688,10 +1644,10 @@
      }
     },
     {
-     "id": "s41",
+     "id": "s40",
      "rule": "ax.trans",
      "inputs": [
-      "step:s40",
+      "step:s39",
       "step:s11"
      ],
      "result": [
@@ -1733,11 +1689,11 @@
      }
     },
     {
-     "id": "s42",
+     "id": "s41",
      "rule": "ax.trans",
      "inputs": [
-      "step:s39",
-      "step:s41"
+      "step:s38",
+      "step:s40"
      ],
      "result": [
       "=",
@@ -1778,15 +1734,15 @@
      }
     },
     {
-     "id": "s43",
+     "id": "s42",
      "rule": "I.28.ext",
      "inputs": [
-      "step:s42",
-      "step:s34",
+      "step:s41",
+      "step:s33",
       "given:P",
       "step:s1",
       "step:s5",
-      "step:s34",
+      "step:s33",
       "step:s1",
       "given:B"
      ],
@@ -1798,7 +1754,7 @@
      "reason": "AB falls on NP and OE making the exterior angle BNP equal to the interior opposite angle NOE: NP is parallel to OE, so that: the opposite sides GF and ON of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s58"
+      "at": "s57"
      },
      "pick": {
       "goal": "any",
@@ -1809,10 +1765,10 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s43",
      "rule": "rec.meets",
      "inputs": [
-      "step:s34",
+      "step:s33",
       "given:P",
       "step:s5",
       "given:B"
@@ -1846,11 +1802,11 @@
      "feature": "where the straight line NP meets the straight line EB: between N and P, beyond P, beyond N or at either, and between E and B, beyond either end or at either"
     },
     {
-     "id": "s45",
+     "id": "s44",
      "rule": "g.produce",
      "inputs": [
-      "step:s36",
-      "step:s34",
+      "step:s35",
+      "step:s33",
       "given:P"
      ],
      "result": {
@@ -1862,16 +1818,16 @@
      "reason": "produce NP beyond P, towards EB, so that: through F draw FV parallel to AB",
      "aux": {
       "for": "c.I31.line",
-      "at": "s48"
+      "at": "s47"
      }
     },
     {
-     "id": "s46",
+     "id": "s45",
      "rule": "g.mark",
      "inputs": [
-      "step:s45",
+      "step:s44",
       "step:s14",
-      "step:s34",
+      "step:s33",
       "given:P",
       "step:s5",
       "given:B"
@@ -1897,17 +1853,17 @@
      "reason": "mark F where it meets EB, so that: through F draw FV parallel to AB",
      "aux": {
       "for": "c.I31.line",
-      "at": "s48"
+      "at": "s47"
      }
     },
     {
-     "id": "s47",
+     "id": "s46",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s43",
-      "step:s34",
+      "step:s42",
+      "step:s33",
       "given:P",
-      "step:s46"
+      "step:s45"
      ],
      "result": [
       "par",
@@ -1925,10 +1881,10 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s47",
      "rule": "c.I31.line",
      "inputs": [
-      "step:s46",
+      "step:s45",
       "given:A",
       "given:B"
      ],
@@ -1949,7 +1905,7 @@
      "reason": "through F draw FV parallel to AB, so that: the opposite sides GF and ON of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s58"
+      "at": "s57"
      },
      "pick": {
       "goal": "any",
@@ -1961,11 +1917,11 @@
      }
     },
     {
-     "id": "s49",
+     "id": "s48",
      "rule": "rec.meets",
      "inputs": [
-      "step:s46",
-      "step:s48",
+      "step:s45",
+      "step:s47",
       "step:s1",
       "step:s2"
      ],
@@ -1998,11 +1954,11 @@
      "feature": "where the straight line FV meets the straight line OK: between F and V, beyond V, beyond F or at either, and between O and K, beyond either end or at either"
     },
     {
-     "id": "s50",
+     "id": "s49",
      "rule": "g.join",
      "inputs": [
-      "step:s48",
-      "step:s46"
+      "step:s47",
+      "step:s45"
      ],
      "result": {
       "seg": "FV"
@@ -2010,12 +1966,12 @@
      "reason": "join VF"
     },
     {
-     "id": "s51",
+     "id": "s50",
      "rule": "g.produce",
      "inputs": [
-      "step:s50",
-      "step:s48",
-      "step:s46"
+      "step:s49",
+      "step:s47",
+      "step:s45"
      ],
      "result": {
       "ray": [
@@ -2026,17 +1982,17 @@
      "reason": "produce VF beyond F, towards OK, so that: the opposite sides GF and ON of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s58"
+      "at": "s57"
      }
     },
     {
-     "id": "s52",
+     "id": "s51",
      "rule": "g.mark",
      "inputs": [
-      "step:s51",
+      "step:s50",
       "step:s3",
-      "step:s46",
-      "step:s48",
+      "step:s45",
+      "step:s47",
       "step:s1",
       "step:s2"
      ],
@@ -2061,17 +2017,17 @@
      "reason": "mark G where it meets OK, so that: the opposite sides GF and ON of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s58"
+      "at": "s57"
      }
     },
     {
-     "id": "s53",
+     "id": "s52",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s48#0",
-      "step:s46",
-      "step:s48",
-      "step:s52"
+      "step:s47#0",
+      "step:s45",
+      "step:s47",
+      "step:s51"
      ],
      "result": [
       "par",
@@ -2089,10 +2045,10 @@
      }
     },
     {
-     "id": "s54",
+     "id": "s53",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s53",
+      "step:s52",
       "given:B",
       "given:A",
       "step:s1"
@@ -2113,13 +2069,13 @@
      }
     },
     {
-     "id": "s55",
+     "id": "s54",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s54",
+      "step:s53",
       "step:s1",
       "given:B",
-      "step:s34"
+      "step:s33"
      ],
      "result": [
       "par",
@@ -2137,13 +2093,13 @@
      }
     },
     {
-     "id": "s56",
+     "id": "s55",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s47",
+      "step:s46",
       "step:s1",
       "step:s5",
-      "step:s52"
+      "step:s51"
      ],
      "result": [
       "par",
@@ -2161,15 +2117,15 @@
      }
     },
     {
-     "id": "s57",
+     "id": "s56",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s1",
-      "step:s52",
-      "step:s46",
-      "step:s34",
-      "step:s56",
-      "step:s55"
+      "step:s51",
+      "step:s45",
+      "step:s33",
+      "step:s55",
+      "step:s54"
      ],
      "result": [
       "pg",
@@ -2187,10 +2143,10 @@
      }
     },
     {
-     "id": "s58",
+     "id": "s57",
      "rule": "I.34",
      "inputs": [
-      "step:s57"
+      "step:s56"
      ],
      "result": [
       [
@@ -2269,15 +2225,15 @@
      }
     },
     {
-     "id": "s59",
+     "id": "s58",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s47",
-      "given:P",
       "step:s46",
+      "given:P",
+      "step:s45",
       "step:s2",
       "step:s5",
-      "step:s34",
+      "step:s33",
       "step:s1",
       "given:B"
      ],
@@ -2293,7 +2249,7 @@
      "reason": "NF is parallel to OE and AB falls on them: the exterior angle BNF equals the interior opposite angle NOE, so that: so the sides NF and NB opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s74"
+      "at": "s73"
      },
      "pick": {
       "goal": "any",
@@ -2330,13 +2286,13 @@
      }
     },
     {
-     "id": "s60",
+     "id": "s59",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s1",
       "step:s5",
-      "step:s34"
+      "step:s33"
      ],
      "result": [
       "=",
@@ -2383,11 +2339,11 @@
      }
     },
     {
-     "id": "s61",
+     "id": "s60",
      "rule": "ax.trans",
      "inputs": [
-      "step:s59",
-      "step:s60"
+      "step:s58",
+      "step:s59"
      ],
      "result": [
       "=",
@@ -2434,10 +2390,10 @@
      }
     },
     {
-     "id": "s62",
+     "id": "s61",
      "rule": "ax.trans",
      "inputs": [
-      "step:s61",
+      "step:s60",
       "step:s11"
      ],
      "result": [
@@ -2485,13 +2441,13 @@
      }
     },
     {
-     "id": "s63",
+     "id": "s62",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:B",
       "step:s5",
-      "step:s34"
+      "step:s33"
      ],
      "result": [
       "=",
@@ -2538,13 +2494,13 @@
      }
     },
     {
-     "id": "s64",
+     "id": "s63",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s5",
       "given:B",
-      "step:s34",
-      "step:s46"
+      "step:s33",
+      "step:s45"
      ],
      "result": [
       "=",
@@ -2591,11 +2547,11 @@
      }
     },
     {
-     "id": "s65",
+     "id": "s64",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
-      "step:s63"
+      "step:s25",
+      "step:s62"
      ],
      "result": [
       "=",
@@ -2608,6 +2564,58 @@
       ]
      ],
      "reason": "put the angle NBE for OBE",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s64",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBN",
+       "a:EBN"
+      ]
+     ],
+     "reason": "and for the other",
      "pick": {
       "goal": "any",
       "menu": [
@@ -2656,58 +2664,6 @@
       ],
       [
        "a:EBN",
-       "a:EBN"
-      ]
-     ],
-     "reason": "and for the other",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.ext",
-       "I.32.sum",
-       "I.34",
-       "I.4",
-       "I.48",
-       "I.5",
-       "ax.add",
-       "ax.cancel",
-       "ax.common",
-       "ax.doubles",
-       "ax.halves",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s67",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s66",
-      "step:s64"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:EBN",
        "a:FBN"
       ]
      ],
@@ -2747,11 +2703,11 @@
      }
     },
     {
-     "id": "s68",
+     "id": "s67",
      "rule": "ax.subst",
      "inputs": [
-      "step:s67",
-      "step:s64"
+      "step:s66",
+      "step:s63"
      ],
      "result": [
       "=",
@@ -2799,11 +2755,11 @@
      }
     },
     {
-     "id": "s69",
+     "id": "s68",
      "rule": "I.32.sum",
      "inputs": [
-      "step:s34",
-      "step:s46",
+      "step:s33",
+      "step:s45",
       "given:B"
      ],
      "result": [
@@ -2821,7 +2777,7 @@
      "reason": "the three angles of the triangle NFB together equal two right angles, so that: so the sides NF and NB opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s74"
+      "at": "s73"
      },
      "pick": {
       "goal": "any",
@@ -2858,11 +2814,11 @@
      }
     },
     {
-     "id": "s70",
+     "id": "s69",
      "rule": "ax.subst",
      "inputs": [
-      "step:s69",
-      "step:s62"
+      "step:s68",
+      "step:s61"
      ],
      "result": [
       "=",
@@ -2912,10 +2868,10 @@
      }
     },
     {
-     "id": "s71",
+     "id": "s70",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s70"
+      "step:s69"
      ],
      "result": [
       "=",
@@ -2963,11 +2919,11 @@
      }
     },
     {
-     "id": "s72",
+     "id": "s71",
      "rule": "ax.trans",
      "inputs": [
-      "step:s71",
-      "step:s68"
+      "step:s70",
+      "step:s67"
      ],
      "result": [
       "=",
@@ -3016,10 +2972,10 @@
      }
     },
     {
-     "id": "s73",
+     "id": "s72",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s72"
+      "step:s71"
      ],
      "result": [
       "=",
@@ -3066,13 +3022,13 @@
      }
     },
     {
-     "id": "s74",
+     "id": "s73",
      "rule": "I.6",
      "inputs": [
-      "step:s73",
+      "step:s72",
       "given:B",
-      "step:s46",
-      "step:s34"
+      "step:s45",
+      "step:s33"
      ],
      "result": [
       "=",
@@ -3086,7 +3042,7 @@
      "reason": "so the sides NF and NB opposite them are equal, so that: NF equals NB, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s107"
+      "at": "s106"
      },
      "pick": {
       "goal": "any",
@@ -3110,15 +3066,15 @@
      }
     },
     {
-     "id": "s75",
+     "id": "s74",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s53",
-      "step:s48",
-      "step:s46",
+      "step:s52",
+      "step:s47",
+      "step:s45",
       "given:A",
       "given:B",
-      "step:s52",
+      "step:s51",
       "step:s1",
       "step:s5"
      ],
@@ -3134,7 +3090,7 @@
      "reason": "GF is parallel to AB and OE falls on them: the exterior angle EGF equals the interior opposite angle GOB, so that: so the sides GE and GF opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s90"
+      "at": "s89"
      },
      "pick": {
       "goal": "any",
@@ -3171,13 +3127,13 @@
      }
     },
     {
-     "id": "s76",
+     "id": "s75",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s5",
       "step:s1",
       "given:B",
-      "step:s52"
+      "step:s51"
      ],
      "result": [
       "=",
@@ -3224,11 +3180,11 @@
      }
     },
     {
-     "id": "s77",
+     "id": "s76",
      "rule": "ax.trans",
      "inputs": [
-      "step:s75",
-      "step:s76"
+      "step:s74",
+      "step:s75"
      ],
      "result": [
       "=",
@@ -3275,10 +3231,10 @@
      }
     },
     {
-     "id": "s78",
+     "id": "s77",
      "rule": "ax.trans",
      "inputs": [
-      "step:s77",
+      "step:s76",
       "step:s11"
      ],
      "result": [
@@ -3326,13 +3282,13 @@
      }
     },
     {
-     "id": "s79",
+     "id": "s78",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "step:s5",
       "given:B",
-      "step:s52"
+      "step:s51"
      ],
      "result": [
       "=",
@@ -3379,13 +3335,13 @@
      }
     },
     {
-     "id": "s80",
+     "id": "s79",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s5",
-      "step:s52",
-      "step:s46"
+      "step:s51",
+      "step:s45"
      ],
      "result": [
       "=",
@@ -3432,11 +3388,11 @@
      }
     },
     {
-     "id": "s81",
+     "id": "s80",
      "rule": "ax.subst",
      "inputs": [
-      "step:s25",
-      "step:s79"
+      "step:s24",
+      "step:s78"
      ],
      "result": [
       "=",
@@ -3449,6 +3405,58 @@
       ]
      ],
      "reason": "put the angle GEB for OEB",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s81",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s80",
+      "step:s78"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEG",
+       "a:BEG"
+      ]
+     ],
+     "reason": "and for the other",
      "pick": {
       "goal": "any",
       "menu": [
@@ -3497,58 +3505,6 @@
       ],
       [
        "a:BEG",
-       "a:BEG"
-      ]
-     ],
-     "reason": "and for the other",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.ext",
-       "I.32.sum",
-       "I.34",
-       "I.4",
-       "I.48",
-       "I.5",
-       "ax.add",
-       "ax.cancel",
-       "ax.common",
-       "ax.doubles",
-       "ax.halves",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s83",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s82",
-      "step:s80"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BEG",
        "a:FEG"
       ]
      ],
@@ -3588,11 +3544,11 @@
      }
     },
     {
-     "id": "s84",
+     "id": "s83",
      "rule": "ax.subst",
      "inputs": [
-      "step:s83",
-      "step:s80"
+      "step:s82",
+      "step:s79"
      ],
      "result": [
       "=",
@@ -3640,12 +3596,12 @@
      }
     },
     {
-     "id": "s85",
+     "id": "s84",
      "rule": "I.32.sum",
      "inputs": [
       "step:s5",
-      "step:s52",
-      "step:s46"
+      "step:s51",
+      "step:s45"
      ],
      "result": [
       "=",
@@ -3662,7 +3618,7 @@
      "reason": "the three angles of the triangle EGF together equal two right angles, so that: so the sides GE and GF opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s90"
+      "at": "s89"
      },
      "pick": {
       "goal": "any",
@@ -3699,11 +3655,11 @@
      }
     },
     {
-     "id": "s86",
+     "id": "s85",
      "rule": "ax.subst",
      "inputs": [
-      "step:s85",
-      "step:s78"
+      "step:s84",
+      "step:s77"
      ],
      "result": [
       "=",
@@ -3753,10 +3709,10 @@
      }
     },
     {
-     "id": "s87",
+     "id": "s86",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s86"
+      "step:s85"
      ],
      "result": [
       "=",
@@ -3804,11 +3760,11 @@
      }
     },
     {
-     "id": "s88",
+     "id": "s87",
      "rule": "ax.trans",
      "inputs": [
-      "step:s87",
-      "step:s84"
+      "step:s86",
+      "step:s83"
      ],
      "result": [
       "=",
@@ -3857,10 +3813,10 @@
      }
     },
     {
-     "id": "s89",
+     "id": "s88",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s88"
+      "step:s87"
      ],
      "result": [
       "=",
@@ -3907,13 +3863,13 @@
      }
     },
     {
-     "id": "s90",
+     "id": "s89",
      "rule": "I.6",
      "inputs": [
-      "step:s89",
+      "step:s88",
       "step:s5",
-      "step:s46",
-      "step:s52"
+      "step:s45",
+      "step:s51"
      ],
      "result": [
       "=",
@@ -3927,7 +3883,7 @@
      "reason": "so the sides GE and GF opposite them are equal, so that: GE equals GF, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s92"
+      "at": "s91"
      },
      "pick": {
       "goal": "any",
@@ -3951,13 +3907,13 @@
      }
     },
     {
-     "id": "s91",
+     "id": "s90",
      "rule": "I.47",
      "inputs": [
-      "step:s78",
+      "step:s77",
       "step:s5",
-      "step:s46",
-      "step:s52"
+      "step:s45",
+      "step:s51"
      ],
      "result": [
       "=",
@@ -3972,7 +3928,39 @@
      "reason": "EGF is right-angled at G: the square on EF equals the squares on EG, GF, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s91",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s89"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EG"
+      ],
+      [
+       "S:FG"
+      ]
+     ],
+     "reason": "GE equals GF, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -3988,42 +3976,10 @@
     },
     {
      "id": "s92",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s90"
-     ],
-     "result": [
-      "=",
-      [
-       "S:EG"
-      ],
-      [
-       "S:FG"
-      ]
-     ],
-     "reason": "GE equals GF, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
-     "aux": {
-      "for": "lem.equal_squares",
-      "at": "s208"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.47",
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "lem.sq_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s93",
      "rule": "ax.subst",
      "inputs": [
-      "step:s91",
-      "step:s92"
+      "step:s90",
+      "step:s91"
      ],
      "result": [
       "=",
@@ -4049,10 +4005,10 @@
      }
     },
     {
-     "id": "s94",
+     "id": "s93",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s58#0"
+      "step:s57#0"
      ],
      "result": [
       "=",
@@ -4066,7 +4022,7 @@
      "reason": "GF equals ON, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -4081,11 +4037,11 @@
      }
     },
     {
-     "id": "s95",
+     "id": "s94",
      "rule": "ax.subst",
      "inputs": [
-      "step:s93",
-      "step:s94"
+      "step:s92",
+      "step:s93"
      ],
      "result": [
       "=",
@@ -4111,11 +4067,11 @@
      }
     },
     {
-     "id": "s96",
+     "id": "s95",
      "rule": "ax.subst",
      "inputs": [
-      "step:s95",
-      "step:s94"
+      "step:s94",
+      "step:s93"
      ],
      "result": [
       "=",
@@ -4141,11 +4097,11 @@
      }
     },
     {
-     "id": "s97",
+     "id": "s96",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s46"
+      "step:s45"
      ],
      "result": {
       "seg": "AF"
@@ -4153,17 +4109,17 @@
      "reason": "join AF, so that: AEF is right-angled at E: the square on AF equals the squares on AE, EF",
      "aux": {
       "for": "I.47",
-      "at": "s100"
+      "at": "s99"
      }
     },
     {
-     "id": "s98",
+     "id": "s97",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s5",
       "given:A",
-      "step:s46"
+      "step:s45"
      ],
      "result": [
       "=",
@@ -4211,11 +4167,11 @@
      }
     },
     {
-     "id": "s99",
+     "id": "s98",
      "rule": "ax.trans",
      "inputs": [
-      "step:s98",
-      "step:s30"
+      "step:s97",
+      "step:s29"
      ],
      "result": [
       "=",
@@ -4263,13 +4219,13 @@
      }
     },
     {
-     "id": "s100",
+     "id": "s99",
      "rule": "I.47",
      "inputs": [
-      "step:s99",
+      "step:s98",
       "given:A",
       "step:s5",
-      "step:s46"
+      "step:s45"
      ],
      "result": [
       "=",
@@ -4284,7 +4240,7 @@
      "reason": "AEF is right-angled at E: the square on AF equals the squares on AE, EF, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -4299,11 +4255,11 @@
      }
     },
     {
-     "id": "s101",
+     "id": "s100",
      "rule": "ax.subst",
      "inputs": [
-      "step:s100",
-      "step:s33"
+      "step:s99",
+      "step:s32"
      ],
      "result": [
       "=",
@@ -4330,11 +4286,11 @@
      }
     },
     {
-     "id": "s102",
+     "id": "s101",
      "rule": "ax.subst",
      "inputs": [
-      "step:s101",
-      "step:s96"
+      "step:s100",
+      "step:s95"
      ],
      "result": [
       "=",
@@ -4362,11 +4318,11 @@
      }
     },
     {
-     "id": "s103",
+     "id": "s102",
      "rule": "I.13",
      "inputs": [
-      "step:s46",
-      "step:s34",
+      "step:s45",
+      "step:s33",
       "given:A",
       "given:B"
      ],
@@ -4384,7 +4340,7 @@
      "reason": "FN stands on AB: the angles FNA, FNB together equal two right angles, so that: ANF is right-angled at N: the square on AF equals the squares on AN, NF",
      "aux": {
       "for": "I.47",
-      "at": "s106"
+      "at": "s105"
      },
      "pick": {
       "goal": "any",
@@ -4422,11 +4378,11 @@
      }
     },
     {
-     "id": "s104",
+     "id": "s103",
      "rule": "ax.subst",
      "inputs": [
-      "step:s103",
-      "step:s62"
+      "step:s102",
+      "step:s61"
      ],
      "result": [
       "=",
@@ -4476,10 +4432,10 @@
      }
     },
     {
-     "id": "s105",
+     "id": "s104",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s104"
+      "step:s103"
      ],
      "result": [
       "=",
@@ -4527,13 +4483,13 @@
      }
     },
     {
-     "id": "s106",
+     "id": "s105",
      "rule": "I.47",
      "inputs": [
-      "step:s105",
+      "step:s104",
       "given:A",
-      "step:s46",
-      "step:s34"
+      "step:s45",
+      "step:s33"
      ],
      "result": [
       "=",
@@ -4548,7 +4504,39 @@
      "reason": "ANF is right-angled at N: the square on AF equals the squares on AN, NF, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s106",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BN"
+      ],
+      [
+       "S:FN"
+      ]
+     ],
+     "reason": "NF equals NB, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -4564,42 +4552,10 @@
     },
     {
      "id": "s107",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s74"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BN"
-      ],
-      [
-       "S:FN"
-      ]
-     ],
-     "reason": "NF equals NB, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
-     "aux": {
-      "for": "lem.equal_squares",
-      "at": "s208"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.47",
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "lem.sq_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s108",
      "rule": "ax.subst",
      "inputs": [
-      "step:s106",
-      "step:s107"
+      "step:s105",
+      "step:s106"
      ],
      "result": [
       "=",
@@ -4625,11 +4581,11 @@
      }
     },
     {
-     "id": "s109",
+     "id": "s108",
      "rule": "ax.trans",
      "inputs": [
-      "step:s108",
-      "step:s102"
+      "step:s107",
+      "step:s101"
      ],
      "result": [
       "=",
@@ -4658,11 +4614,11 @@
      }
     },
     {
-     "id": "s110",
+     "id": "s109",
      "rule": "g.join",
      "inputs": [
       "given:Q",
-      "step:s35"
+      "step:s34"
      ],
      "result": {
       "seg": "MQ"
@@ -4670,11 +4626,11 @@
      "reason": "join QM"
     },
     {
-     "id": "s111",
+     "id": "s110",
      "rule": "I.13",
      "inputs": [
       "given:Q",
-      "step:s35",
+      "step:s34",
       "given:A",
       "given:B"
      ],
@@ -4692,7 +4648,7 @@
      "reason": "QM stands on AB: the angles QMA, QMB together equal two right angles, so that: AB falls on MQ and OE making the exterior angle BMQ equal to the interior opposite angle MOE: MQ is parallel to OE",
      "aux": {
       "for": "I.28.ext",
-      "at": "s117"
+      "at": "s116"
      },
      "pick": {
       "goal": "any",
@@ -4730,11 +4686,11 @@
      }
     },
     {
-     "id": "s112",
+     "id": "s111",
      "rule": "ax.subst",
      "inputs": [
-      "step:s111",
-      "step:s35#0"
+      "step:s110",
+      "step:s34#0"
      ],
      "result": [
       "=",
@@ -4784,10 +4740,10 @@
      }
     },
     {
-     "id": "s113",
+     "id": "s112",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s112"
+      "step:s111"
      ],
      "result": [
       "=",
@@ -4835,13 +4791,13 @@
      }
     },
     {
-     "id": "s114",
+     "id": "s113",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s1",
       "step:s5",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -4889,10 +4845,10 @@
      }
     },
     {
-     "id": "s115",
+     "id": "s114",
      "rule": "ax.trans",
      "inputs": [
-      "step:s114",
+      "step:s113",
       "step:s11"
      ],
      "result": [
@@ -4941,11 +4897,11 @@
      }
     },
     {
-     "id": "s116",
+     "id": "s115",
      "rule": "ax.trans",
      "inputs": [
-      "step:s113",
-      "step:s115"
+      "step:s112",
+      "step:s114"
      ],
      "result": [
       "=",
@@ -4993,15 +4949,15 @@
      }
     },
     {
-     "id": "s117",
+     "id": "s116",
      "rule": "I.28.ext",
      "inputs": [
-      "step:s116",
-      "step:s35",
+      "step:s115",
+      "step:s34",
       "given:Q",
       "step:s1",
       "step:s5",
-      "step:s35",
+      "step:s34",
       "step:s1",
       "given:B"
      ],
@@ -5013,7 +4969,7 @@
      "reason": "AB falls on MQ and OE making the exterior angle BMQ equal to the interior opposite angle MOE: MQ is parallel to OE, so that: the opposite sides LH and OM of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s132"
+      "at": "s131"
      },
      "pick": {
       "goal": "any",
@@ -5027,10 +4983,10 @@
      }
     },
     {
-     "id": "s118",
+     "id": "s117",
      "rule": "rec.meets",
      "inputs": [
-      "step:s35",
+      "step:s34",
       "given:Q",
       "step:s5",
       "given:B"
@@ -5064,11 +5020,11 @@
      "feature": "where the straight line MQ meets the straight line EB: between M and Q, beyond Q, beyond M or at either, and between E and B, beyond either end or at either"
     },
     {
-     "id": "s119",
+     "id": "s118",
      "rule": "g.produce",
      "inputs": [
-      "step:s110",
-      "step:s35",
+      "step:s109",
+      "step:s34",
       "given:Q"
      ],
      "result": {
@@ -5080,16 +5036,16 @@
      "reason": "produce MQ beyond Q, towards EB, so that: through H draw HX parallel to AB",
      "aux": {
       "for": "c.I31.line",
-      "at": "s122"
+      "at": "s121"
      }
     },
     {
-     "id": "s120",
+     "id": "s119",
      "rule": "g.mark",
      "inputs": [
-      "step:s119",
+      "step:s118",
       "step:s14",
-      "step:s35",
+      "step:s34",
       "given:Q",
       "step:s5",
       "given:B"
@@ -5115,17 +5071,17 @@
      "reason": "mark H where it meets EB, so that: through H draw HX parallel to AB",
      "aux": {
       "for": "c.I31.line",
-      "at": "s122"
+      "at": "s121"
      }
     },
     {
-     "id": "s121",
+     "id": "s120",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s117",
-      "step:s35",
+      "step:s116",
+      "step:s34",
       "given:Q",
-      "step:s120"
+      "step:s119"
      ],
      "result": [
       "par",
@@ -5146,10 +5102,10 @@
      }
     },
     {
-     "id": "s122",
+     "id": "s121",
      "rule": "c.I31.line",
      "inputs": [
-      "step:s120",
+      "step:s119",
       "given:A",
       "given:B"
      ],
@@ -5170,7 +5126,7 @@
      "reason": "through H draw HX parallel to AB, so that: the opposite sides LH and OM of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s132"
+      "at": "s131"
      },
      "pick": {
       "goal": "any",
@@ -5185,11 +5141,11 @@
      }
     },
     {
-     "id": "s123",
+     "id": "s122",
      "rule": "rec.meets",
      "inputs": [
-      "step:s120",
-      "step:s122",
+      "step:s119",
+      "step:s121",
       "step:s1",
       "step:s2"
      ],
@@ -5222,11 +5178,11 @@
      "feature": "where the straight line HX meets the straight line OK: between H and X, beyond X, beyond H or at either, and between O and K, beyond either end or at either"
     },
     {
-     "id": "s124",
+     "id": "s123",
      "rule": "g.join",
      "inputs": [
-      "step:s122",
-      "step:s120"
+      "step:s121",
+      "step:s119"
      ],
      "result": {
       "seg": "HX"
@@ -5234,12 +5190,12 @@
      "reason": "join XH"
     },
     {
-     "id": "s125",
+     "id": "s124",
      "rule": "g.produce",
      "inputs": [
-      "step:s124",
-      "step:s122",
-      "step:s120"
+      "step:s123",
+      "step:s121",
+      "step:s119"
      ],
      "result": {
       "ray": [
@@ -5250,17 +5206,17 @@
      "reason": "produce XH beyond H, towards OK, so that: the opposite sides LH and OM of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s132"
+      "at": "s131"
      }
     },
     {
-     "id": "s126",
+     "id": "s125",
      "rule": "g.mark",
      "inputs": [
-      "step:s125",
+      "step:s124",
       "step:s3",
-      "step:s120",
-      "step:s122",
+      "step:s119",
+      "step:s121",
       "step:s1",
       "step:s2"
      ],
@@ -5285,17 +5241,17 @@
      "reason": "mark L where it meets OK, so that: the opposite sides LH and OM of the parallelogram are equal",
      "aux": {
       "for": "I.34",
-      "at": "s132"
+      "at": "s131"
      }
     },
     {
-     "id": "s127",
+     "id": "s126",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s122#0",
-      "step:s120",
-      "step:s122",
-      "step:s126"
+      "step:s121#0",
+      "step:s119",
+      "step:s121",
+      "step:s125"
      ],
      "result": [
       "par",
@@ -5316,10 +5272,10 @@
      }
     },
     {
-     "id": "s128",
+     "id": "s127",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s127",
+      "step:s126",
       "given:B",
       "given:A",
       "step:s1"
@@ -5343,13 +5299,13 @@
      }
     },
     {
-     "id": "s129",
+     "id": "s128",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s128",
+      "step:s127",
       "step:s1",
       "given:B",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "par",
@@ -5370,13 +5326,13 @@
      }
     },
     {
-     "id": "s130",
+     "id": "s129",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s121",
+      "step:s120",
       "step:s1",
       "step:s5",
-      "step:s126"
+      "step:s125"
      ],
      "result": [
       "par",
@@ -5397,15 +5353,15 @@
      }
     },
     {
-     "id": "s131",
+     "id": "s130",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s1",
-      "step:s126",
-      "step:s120",
-      "step:s35",
-      "step:s130",
-      "step:s129"
+      "step:s125",
+      "step:s119",
+      "step:s34",
+      "step:s129",
+      "step:s128"
      ],
      "result": [
       "pg",
@@ -5423,10 +5379,10 @@
      }
     },
     {
-     "id": "s132",
+     "id": "s131",
      "rule": "I.34",
      "inputs": [
-      "step:s131"
+      "step:s130"
      ],
      "result": [
       [
@@ -5487,7 +5443,7 @@
      "reason": "the opposite sides LH and OM of the parallelogram are equal, so that: LH equals OM, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s168"
+      "at": "s167"
      },
      "pick": {
       "goal": "=:s",
@@ -5511,15 +5467,15 @@
      }
     },
     {
-     "id": "s133",
+     "id": "s132",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s121",
-      "given:Q",
       "step:s120",
+      "given:Q",
+      "step:s119",
       "step:s2",
       "step:s5",
-      "step:s35",
+      "step:s34",
       "step:s1",
       "given:B"
      ],
@@ -5535,7 +5491,7 @@
      "reason": "MH is parallel to OE and AB falls on them: the exterior angle BMH equals the interior opposite angle MOE, so that: so the sides MH and MB opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s148"
+      "at": "s147"
      },
      "pick": {
       "goal": "any",
@@ -5573,13 +5529,13 @@
      }
     },
     {
-     "id": "s134",
+     "id": "s133",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s1",
       "step:s5",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -5627,11 +5583,11 @@
      }
     },
     {
-     "id": "s135",
+     "id": "s134",
      "rule": "ax.trans",
      "inputs": [
-      "step:s133",
-      "step:s134"
+      "step:s132",
+      "step:s133"
      ],
      "result": [
       "=",
@@ -5679,10 +5635,10 @@
      }
     },
     {
-     "id": "s136",
+     "id": "s135",
      "rule": "ax.trans",
      "inputs": [
-      "step:s135",
+      "step:s134",
       "step:s11"
      ],
      "result": [
@@ -5731,13 +5687,13 @@
      }
     },
     {
-     "id": "s137",
+     "id": "s136",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:B",
       "step:s5",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -5785,13 +5741,13 @@
      }
     },
     {
-     "id": "s138",
+     "id": "s137",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s5",
       "given:B",
-      "step:s35",
-      "step:s120"
+      "step:s34",
+      "step:s119"
      ],
      "result": [
       "=",
@@ -5839,11 +5795,11 @@
      }
     },
     {
-     "id": "s139",
+     "id": "s138",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
-      "step:s137"
+      "step:s25",
+      "step:s136"
      ],
      "result": [
       "=",
@@ -5856,6 +5812,59 @@
       ]
      ],
      "reason": "put the angle MBE for OBE",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "I.5.under",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s139",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s138",
+      "step:s136"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBM",
+       "a:EBM"
+      ]
+     ],
+     "reason": "and for the other",
      "pick": {
       "goal": "any",
       "menu": [
@@ -5905,59 +5914,6 @@
       ],
       [
        "a:EBM",
-       "a:EBM"
-      ]
-     ],
-     "reason": "and for the other",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.ext",
-       "I.32.sum",
-       "I.34",
-       "I.4",
-       "I.48",
-       "I.5",
-       "I.5.under",
-       "ax.add",
-       "ax.cancel",
-       "ax.common",
-       "ax.doubles",
-       "ax.halves",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s141",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s140",
-      "step:s138"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:EBM",
        "a:HBM"
       ]
      ],
@@ -5998,11 +5954,11 @@
      }
     },
     {
-     "id": "s142",
+     "id": "s141",
      "rule": "ax.subst",
      "inputs": [
-      "step:s141",
-      "step:s138"
+      "step:s140",
+      "step:s137"
      ],
      "result": [
       "=",
@@ -6051,11 +6007,11 @@
      }
     },
     {
-     "id": "s143",
+     "id": "s142",
      "rule": "I.32.sum",
      "inputs": [
-      "step:s35",
-      "step:s120",
+      "step:s34",
+      "step:s119",
       "given:B"
      ],
      "result": [
@@ -6073,7 +6029,7 @@
      "reason": "the three angles of the triangle MHB together equal two right angles, so that: so the sides MH and MB opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s148"
+      "at": "s147"
      },
      "pick": {
       "goal": "any",
@@ -6111,11 +6067,11 @@
      }
     },
     {
-     "id": "s144",
+     "id": "s143",
      "rule": "ax.subst",
      "inputs": [
-      "step:s143",
-      "step:s136"
+      "step:s142",
+      "step:s135"
      ],
      "result": [
       "=",
@@ -6166,10 +6122,10 @@
      }
     },
     {
-     "id": "s145",
+     "id": "s144",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s144"
+      "step:s143"
      ],
      "result": [
       "=",
@@ -6218,11 +6174,11 @@
      }
     },
     {
-     "id": "s146",
+     "id": "s145",
      "rule": "ax.trans",
      "inputs": [
-      "step:s145",
-      "step:s142"
+      "step:s144",
+      "step:s141"
      ],
      "result": [
       "=",
@@ -6272,10 +6228,10 @@
      }
     },
     {
-     "id": "s147",
+     "id": "s146",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s146"
+      "step:s145"
      ],
      "result": [
       "=",
@@ -6323,13 +6279,13 @@
      }
     },
     {
-     "id": "s148",
+     "id": "s147",
      "rule": "I.6",
      "inputs": [
-      "step:s147",
+      "step:s146",
       "given:B",
-      "step:s120",
-      "step:s35"
+      "step:s119",
+      "step:s34"
      ],
      "result": [
       "=",
@@ -6343,7 +6299,7 @@
      "reason": "so the sides MH and MB opposite them are equal, so that: MH equals MB, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s181"
+      "at": "s180"
      },
      "pick": {
       "goal": "any",
@@ -6367,15 +6323,15 @@
      }
     },
     {
-     "id": "s149",
+     "id": "s148",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s127",
-      "step:s122",
-      "step:s120",
+      "step:s126",
+      "step:s121",
+      "step:s119",
       "given:A",
       "given:B",
-      "step:s126",
+      "step:s125",
       "step:s1",
       "step:s5"
      ],
@@ -6391,7 +6347,7 @@
      "reason": "LH is parallel to AB and OE falls on them: the exterior angle ELH equals the interior opposite angle LOB, so that: so the sides LE and LH opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s164"
+      "at": "s163"
      },
      "pick": {
       "goal": "any",
@@ -6429,13 +6385,13 @@
      }
     },
     {
-     "id": "s150",
+     "id": "s149",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s5",
       "step:s1",
       "given:B",
-      "step:s126"
+      "step:s125"
      ],
      "result": [
       "=",
@@ -6483,11 +6439,11 @@
      }
     },
     {
-     "id": "s151",
+     "id": "s150",
      "rule": "ax.trans",
      "inputs": [
-      "step:s149",
-      "step:s150"
+      "step:s148",
+      "step:s149"
      ],
      "result": [
       "=",
@@ -6535,10 +6491,10 @@
      }
     },
     {
-     "id": "s152",
+     "id": "s151",
      "rule": "ax.trans",
      "inputs": [
-      "step:s151",
+      "step:s150",
       "step:s11"
      ],
      "result": [
@@ -6587,13 +6543,13 @@
      }
     },
     {
-     "id": "s153",
+     "id": "s152",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "step:s5",
       "given:B",
-      "step:s126"
+      "step:s125"
      ],
      "result": [
       "=",
@@ -6641,13 +6597,13 @@
      }
     },
     {
-     "id": "s154",
+     "id": "s153",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s5",
-      "step:s126",
-      "step:s120"
+      "step:s125",
+      "step:s119"
      ],
      "result": [
       "=",
@@ -6695,11 +6651,11 @@
      }
     },
     {
-     "id": "s155",
+     "id": "s154",
      "rule": "ax.subst",
      "inputs": [
-      "step:s25",
-      "step:s153"
+      "step:s24",
+      "step:s152"
      ],
      "result": [
       "=",
@@ -6712,6 +6668,59 @@
       ]
      ],
      "reason": "put the angle LEB for OEB",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.48",
+       "I.5",
+       "I.5.under",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s155",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s154",
+      "step:s152"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEL",
+       "a:BEL"
+      ]
+     ],
+     "reason": "and for the other",
      "pick": {
       "goal": "any",
       "menu": [
@@ -6761,59 +6770,6 @@
       ],
       [
        "a:BEL",
-       "a:BEL"
-      ]
-     ],
-     "reason": "and for the other",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.ext",
-       "I.32.sum",
-       "I.34",
-       "I.4",
-       "I.48",
-       "I.5",
-       "I.5.under",
-       "ax.add",
-       "ax.cancel",
-       "ax.common",
-       "ax.doubles",
-       "ax.halves",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I23",
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s157",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s156",
-      "step:s154"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BEL",
        "a:HEL"
       ]
      ],
@@ -6854,11 +6810,11 @@
      }
     },
     {
-     "id": "s158",
+     "id": "s157",
      "rule": "ax.subst",
      "inputs": [
-      "step:s157",
-      "step:s154"
+      "step:s156",
+      "step:s153"
      ],
      "result": [
       "=",
@@ -6907,12 +6863,12 @@
      }
     },
     {
-     "id": "s159",
+     "id": "s158",
      "rule": "I.32.sum",
      "inputs": [
       "step:s5",
-      "step:s126",
-      "step:s120"
+      "step:s125",
+      "step:s119"
      ],
      "result": [
       "=",
@@ -6929,7 +6885,7 @@
      "reason": "the three angles of the triangle ELH together equal two right angles, so that: so the sides LE and LH opposite them are equal",
      "aux": {
       "for": "I.6",
-      "at": "s164"
+      "at": "s163"
      },
      "pick": {
       "goal": "any",
@@ -6967,11 +6923,11 @@
      }
     },
     {
-     "id": "s160",
+     "id": "s159",
      "rule": "ax.subst",
      "inputs": [
-      "step:s159",
-      "step:s152"
+      "step:s158",
+      "step:s151"
      ],
      "result": [
       "=",
@@ -7022,10 +6978,10 @@
      }
     },
     {
-     "id": "s161",
+     "id": "s160",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s160"
+      "step:s159"
      ],
      "result": [
       "=",
@@ -7074,11 +7030,11 @@
      }
     },
     {
-     "id": "s162",
+     "id": "s161",
      "rule": "ax.trans",
      "inputs": [
-      "step:s161",
-      "step:s158"
+      "step:s160",
+      "step:s157"
      ],
      "result": [
       "=",
@@ -7128,10 +7084,10 @@
      }
     },
     {
-     "id": "s163",
+     "id": "s162",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s162"
+      "step:s161"
      ],
      "result": [
       "=",
@@ -7179,13 +7135,13 @@
      }
     },
     {
-     "id": "s164",
+     "id": "s163",
      "rule": "I.6",
      "inputs": [
-      "step:s163",
+      "step:s162",
       "step:s5",
-      "step:s120",
-      "step:s126"
+      "step:s119",
+      "step:s125"
      ],
      "result": [
       "=",
@@ -7199,7 +7155,7 @@
      "reason": "so the sides LE and LH opposite them are equal, so that: LE equals LH, so the squares on them are equal",
      "aux": {
       "for": "lem.sq_of_equal",
-      "at": "s166"
+      "at": "s165"
      },
      "pick": {
       "goal": "any",
@@ -7223,13 +7179,13 @@
      }
     },
     {
-     "id": "s165",
+     "id": "s164",
      "rule": "I.47",
      "inputs": [
-      "step:s152",
+      "step:s151",
       "step:s5",
-      "step:s120",
-      "step:s126"
+      "step:s119",
+      "step:s125"
      ],
      "result": [
       "=",
@@ -7244,7 +7200,39 @@
      "reason": "ELH is right-angled at L: the square on EH equals the squares on EL, LH, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s165",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s163"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EL"
+      ],
+      [
+       "S:HL"
+      ]
+     ],
+     "reason": "LE equals LH, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -7260,42 +7248,10 @@
     },
     {
      "id": "s166",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s164"
-     ],
-     "result": [
-      "=",
-      [
-       "S:EL"
-      ],
-      [
-       "S:HL"
-      ]
-     ],
-     "reason": "LE equals LH, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
-     "aux": {
-      "for": "lem.equal_squares",
-      "at": "s208"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.47",
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "lem.sq_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s167",
      "rule": "ax.subst",
      "inputs": [
-      "step:s165",
-      "step:s166"
+      "step:s164",
+      "step:s165"
      ],
      "result": [
       "=",
@@ -7321,10 +7277,10 @@
      }
     },
     {
-     "id": "s168",
+     "id": "s167",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s132#0"
+      "step:s131#0"
      ],
      "result": [
       "=",
@@ -7338,7 +7294,7 @@
      "reason": "LH equals OM, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -7353,11 +7309,11 @@
      }
     },
     {
-     "id": "s169",
+     "id": "s168",
      "rule": "ax.subst",
      "inputs": [
-      "step:s167",
-      "step:s168"
+      "step:s166",
+      "step:s167"
      ],
      "result": [
       "=",
@@ -7383,11 +7339,11 @@
      }
     },
     {
-     "id": "s170",
+     "id": "s169",
      "rule": "ax.subst",
      "inputs": [
-      "step:s169",
-      "step:s168"
+      "step:s168",
+      "step:s167"
      ],
      "result": [
       "=",
@@ -7413,11 +7369,11 @@
      }
     },
     {
-     "id": "s171",
+     "id": "s170",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s120"
+      "step:s119"
      ],
      "result": {
       "seg": "AH"
@@ -7425,17 +7381,17 @@
      "reason": "join AH, so that: AEH is right-angled at E: the square on AH equals the squares on AE, EH",
      "aux": {
       "for": "I.47",
-      "at": "s174"
+      "at": "s173"
      }
     },
     {
-     "id": "s172",
+     "id": "s171",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "step:s5",
       "given:A",
-      "step:s120"
+      "step:s119"
      ],
      "result": [
       "=",
@@ -7483,11 +7439,11 @@
      }
     },
     {
-     "id": "s173",
+     "id": "s172",
      "rule": "ax.trans",
      "inputs": [
-      "step:s172",
-      "step:s30"
+      "step:s171",
+      "step:s29"
      ],
      "result": [
       "=",
@@ -7535,13 +7491,13 @@
      }
     },
     {
-     "id": "s174",
+     "id": "s173",
      "rule": "I.47",
      "inputs": [
-      "step:s173",
+      "step:s172",
       "given:A",
       "step:s5",
-      "step:s120"
+      "step:s119"
      ],
      "result": [
       "=",
@@ -7556,7 +7512,7 @@
      "reason": "AEH is right-angled at E: the square on AH equals the squares on AE, EH, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -7571,11 +7527,11 @@
      }
     },
     {
-     "id": "s175",
+     "id": "s174",
      "rule": "ax.subst",
      "inputs": [
-      "step:s174",
-      "step:s33"
+      "step:s173",
+      "step:s32"
      ],
      "result": [
       "=",
@@ -7602,11 +7558,11 @@
      }
     },
     {
-     "id": "s176",
+     "id": "s175",
      "rule": "ax.subst",
      "inputs": [
-      "step:s175",
-      "step:s170"
+      "step:s174",
+      "step:s169"
      ],
      "result": [
       "=",
@@ -7634,11 +7590,11 @@
      }
     },
     {
-     "id": "s177",
+     "id": "s176",
      "rule": "I.13",
      "inputs": [
-      "step:s120",
-      "step:s35",
+      "step:s119",
+      "step:s34",
       "given:A",
       "given:B"
      ],
@@ -7656,7 +7612,7 @@
      "reason": "HM stands on AB: the angles HMA, HMB together equal two right angles, so that: AMH is right-angled at M: the square on AH equals the squares on AM, MH",
      "aux": {
       "for": "I.47",
-      "at": "s180"
+      "at": "s179"
      },
      "pick": {
       "goal": "any",
@@ -7694,11 +7650,11 @@
      }
     },
     {
-     "id": "s178",
+     "id": "s177",
      "rule": "ax.subst",
      "inputs": [
-      "step:s177",
-      "step:s136"
+      "step:s176",
+      "step:s135"
      ],
      "result": [
       "=",
@@ -7748,10 +7704,10 @@
      }
     },
     {
-     "id": "s179",
+     "id": "s178",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s178"
+      "step:s177"
      ],
      "result": [
       "=",
@@ -7799,13 +7755,13 @@
      }
     },
     {
-     "id": "s180",
+     "id": "s179",
      "rule": "I.47",
      "inputs": [
-      "step:s179",
+      "step:s178",
       "given:A",
-      "step:s120",
-      "step:s35"
+      "step:s119",
+      "step:s34"
      ],
      "result": [
       "=",
@@ -7820,7 +7776,39 @@
      "reason": "AMH is right-angled at M: the square on AH equals the squares on AM, MH, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s180",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s147"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BM"
+      ],
+      [
+       "S:HM"
+      ]
+     ],
+     "reason": "MH equals MB, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -7836,42 +7824,10 @@
     },
     {
      "id": "s181",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s148"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BM"
-      ],
-      [
-       "S:HM"
-      ]
-     ],
-     "reason": "MH equals MB, so the squares on them are equal, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
-     "aux": {
-      "for": "lem.equal_squares",
-      "at": "s208"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.47",
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "lem.sq_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s182",
      "rule": "ax.subst",
      "inputs": [
-      "step:s180",
-      "step:s181"
+      "step:s179",
+      "step:s180"
      ],
      "result": [
       "=",
@@ -7897,11 +7853,11 @@
      }
     },
     {
-     "id": "s183",
+     "id": "s182",
      "rule": "ax.trans",
      "inputs": [
-      "step:s182",
-      "step:s176"
+      "step:s181",
+      "step:s175"
      ],
      "result": [
       "=",
@@ -7930,12 +7886,12 @@
      }
     },
     {
-     "id": "s184",
+     "id": "s183",
      "rule": "I.47",
      "inputs": [
-      "step:s34#0",
+      "step:s33#0",
       "given:A",
-      "step:s34",
+      "step:s33",
       "given:P"
      ],
      "result": [
@@ -7951,7 +7907,7 @@
      "reason": "PNA is right-angled at N: the square on PA equals the squares on PN, NA, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -7966,12 +7922,12 @@
      }
     },
     {
-     "id": "s185",
+     "id": "s184",
      "rule": "I.47",
      "inputs": [
-      "step:s39",
+      "step:s38",
       "given:B",
-      "step:s34",
+      "step:s33",
       "given:P"
      ],
      "result": [
@@ -7987,7 +7943,7 @@
      "reason": "PNB is right-angled at N: the square on PB equals the squares on PN, NB, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -8002,11 +7958,11 @@
      }
     },
     {
-     "id": "s186",
+     "id": "s185",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
-      "step:s34",
+      "step:s33",
       "given:P",
       "step:s1"
      ],
@@ -8056,11 +8012,11 @@
      }
     },
     {
-     "id": "s187",
+     "id": "s186",
      "rule": "ax.trans",
      "inputs": [
-      "step:s186",
-      "step:s34#0"
+      "step:s185",
+      "step:s33#0"
      ],
      "result": [
       "=",
@@ -8108,7 +8064,7 @@
      }
     },
     {
-     "id": "s188",
+     "id": "s187",
      "rule": "g.join",
      "inputs": [
       "given:P",
@@ -8120,15 +8076,15 @@
      "reason": "join PO, so that: PNO is right-angled at N: the square on PO equals the squares on PN, NO",
      "aux": {
       "for": "I.47",
-      "at": "s189"
+      "at": "s188"
      }
     },
     {
-     "id": "s189",
+     "id": "s188",
      "rule": "I.47",
      "inputs": [
-      "step:s187",
-      "step:s34",
+      "step:s186",
+      "step:s33",
       "step:s1",
       "given:P"
      ],
@@ -8145,7 +8101,7 @@
      "reason": "PNO is right-angled at N: the square on PO equals the squares on PN, NO, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -8160,11 +8116,11 @@
      }
     },
     {
-     "id": "s190",
+     "id": "s189",
      "rule": "ax.add",
      "inputs": [
-      "step:s184",
-      "step:s185"
+      "step:s183",
+      "step:s184"
      ],
      "result": [
       "=",
@@ -8193,11 +8149,11 @@
      }
     },
     {
-     "id": "s191",
+     "id": "s190",
      "rule": "ax.subst",
      "inputs": [
-      "step:s190",
-      "step:s109"
+      "step:s189",
+      "step:s108"
      ],
      "result": [
       "=",
@@ -8229,10 +8185,10 @@
      }
     },
     {
-     "id": "s192",
+     "id": "s191",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s189"
+      "step:s188"
      ],
      "result": [
       "=",
@@ -8262,11 +8218,11 @@
      }
     },
     {
-     "id": "s193",
+     "id": "s192",
      "rule": "ax.subst",
      "inputs": [
-      "step:s191",
-      "step:s192"
+      "step:s190",
+      "step:s191"
      ],
      "result": [
       "=",
@@ -8297,12 +8253,12 @@
      }
     },
     {
-     "id": "s194",
+     "id": "s193",
      "rule": "I.47",
      "inputs": [
-      "step:s35#0",
+      "step:s34#0",
       "given:A",
-      "step:s35",
+      "step:s34",
       "given:Q"
      ],
      "result": [
@@ -8318,7 +8274,45 @@
      "reason": "QMA is right-angled at M: the square on QA equals the squares on QM, MA, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
+     },
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s194",
+     "rule": "I.47",
+     "inputs": [
+      "step:s112",
+      "given:B",
+      "step:s34",
+      "given:Q"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BM",
+       "S:MQ"
+      ],
+      [
+       "S:BQ"
+      ]
+     ],
+     "reason": "QMB is right-angled at M: the square on QB equals the squares on QM, MB, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -8336,48 +8330,10 @@
     },
     {
      "id": "s195",
-     "rule": "I.47",
-     "inputs": [
-      "step:s113",
-      "given:B",
-      "step:s35",
-      "given:Q"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BM",
-       "S:MQ"
-      ],
-      [
-       "S:BQ"
-      ]
-     ],
-     "reason": "QMB is right-angled at M: the square on QB equals the squares on QM, MB, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
-     "aux": {
-      "for": "lem.equal_squares",
-      "at": "s208"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.47",
-       "ax.add",
-       "ax.doubles",
-       "ax.halves",
-       "ax.subst",
-       "ax.subtract",
-       "ax.trans",
-       "lem.sq_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s196",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
-      "step:s35",
+      "step:s34",
       "given:Q",
       "step:s1"
      ],
@@ -8427,11 +8383,11 @@
      }
     },
     {
-     "id": "s197",
+     "id": "s196",
      "rule": "ax.trans",
      "inputs": [
-      "step:s196",
-      "step:s35#0"
+      "step:s195",
+      "step:s34#0"
      ],
      "result": [
       "=",
@@ -8479,7 +8435,7 @@
      }
     },
     {
-     "id": "s198",
+     "id": "s197",
      "rule": "g.join",
      "inputs": [
       "given:Q",
@@ -8491,15 +8447,15 @@
      "reason": "join QO, so that: QMO is right-angled at M: the square on QO equals the squares on QM, MO",
      "aux": {
       "for": "I.47",
-      "at": "s199"
+      "at": "s198"
      }
     },
     {
-     "id": "s199",
+     "id": "s198",
      "rule": "I.47",
      "inputs": [
-      "step:s197",
-      "step:s35",
+      "step:s196",
+      "step:s34",
       "step:s1",
       "given:Q"
      ],
@@ -8516,7 +8472,7 @@
      "reason": "QMO is right-angled at M: the square on QO equals the squares on QM, MO, so that: equal squares stand on equal straight lines: OP equals OQ, so P is on the circle about O through Q",
      "aux": {
       "for": "lem.equal_squares",
-      "at": "s208"
+      "at": "s207"
      },
      "pick": {
       "goal": "any",
@@ -8533,11 +8489,11 @@
      }
     },
     {
-     "id": "s200",
+     "id": "s199",
      "rule": "ax.add",
      "inputs": [
-      "step:s194",
-      "step:s195"
+      "step:s193",
+      "step:s194"
      ],
      "result": [
       "=",
@@ -8568,11 +8524,11 @@
      }
     },
     {
-     "id": "s201",
+     "id": "s200",
      "rule": "ax.subst",
      "inputs": [
-      "step:s200",
-      "step:s183"
+      "step:s199",
+      "step:s182"
      ],
      "result": [
       "=",
@@ -8605,10 +8561,10 @@
      }
     },
     {
-     "id": "s202",
+     "id": "s201",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s199"
+      "step:s198"
      ],
      "result": [
       "=",
@@ -8639,11 +8595,11 @@
      }
     },
     {
-     "id": "s203",
+     "id": "s202",
      "rule": "ax.subst",
      "inputs": [
-      "step:s201",
-      "step:s202"
+      "step:s200",
+      "step:s201"
      ],
      "result": [
       "=",
@@ -8674,10 +8630,10 @@
      }
     },
     {
-     "id": "s204",
+     "id": "s203",
      "rule": "ax.trans",
      "inputs": [
-      "step:s193",
+      "step:s192",
       "given:h1"
      ],
      "result": [
@@ -8709,11 +8665,11 @@
      }
     },
     {
-     "id": "s205",
+     "id": "s204",
      "rule": "ax.trans",
      "inputs": [
-      "step:s204",
-      "step:s203"
+      "step:s203",
+      "step:s202"
      ],
      "result": [
       "=",
@@ -8746,10 +8702,10 @@
      }
     },
     {
-     "id": "s206",
+     "id": "s205",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s205"
+      "step:s204"
      ],
      "result": [
       "=",
@@ -8779,10 +8735,10 @@
      }
     },
     {
-     "id": "s207",
+     "id": "s206",
      "rule": "ax.halves",
      "inputs": [
-      "step:s206"
+      "step:s205"
      ],
      "result": [
       "=",
@@ -8810,10 +8766,10 @@
      }
     },
     {
-     "id": "s208",
+     "id": "s207",
      "rule": "lem.equal_squares",
      "inputs": [
-      "step:s207"
+      "step:s206"
      ],
      "result": [
       "=",

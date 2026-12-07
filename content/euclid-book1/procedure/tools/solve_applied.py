@@ -50,7 +50,7 @@ def _app_perpendicular(t, k, c, p, T, U, Y, touch, radius_T, name_c):
                    f"suppose the angle {nc}{nT}U were less than a right angle", acute)
     no = t.suppose(gt([ang(nc, nT, nU)], ["R"]), fig_o, [n, radius_T],
                    f"suppose the angle {nc}{nT}U were greater than a right angle", obtuse)
-    return t.step("ax.not_unequal", [no, na], f"the angle {nc}{nT}U is neither greater nor less than a right angle: it is a right angle")
+    return t.step("ax.trichotomy", [no, na], f"the angle {nc}{nT}U is neither greater nor less than a right angle: it is a right angle")
 
 
 @solver("touching_circles_common_tangent")

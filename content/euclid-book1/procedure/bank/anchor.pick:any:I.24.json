@@ -4,93 +4,134 @@
  "item": null,
  "anchor_of": "I.24",
  "written_anchor": "pick:any:I.24",
- "taken_from": "equal_bisectors_isosceles",
+ "taken_from": "lines_from_a_point_on_a_diameter",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:BD"
+    "s:CO"
    ],
    [
-    "s:CE"
+    "s:CO"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:BC"
+    "s:CR"
    ],
    [
-    "s:BC"
+    "s:CS"
    ]
   ],
   "h3": [
    ">",
    [
-    "a:CBD"
+    "a:OCS"
    ],
    [
-    "a:BCE"
+    "a:OCR"
    ]
   ],
+  "O": {
+   "pt": "O",
+   "at": [
+    0.595940648,
+    0.424456702
+   ]
+  },
   "C": {
    "pt": "C",
    "at": [
-    0.4,
-    0.0
+    0.476397284,
+    0.413998013
    ]
   },
-  "B": {
-   "pt": "B",
+  "S": {
+   "pt": "S",
    "at": [
-    0.0,
-    0.0
+    0.326397284,
+    0.673805634
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
    ]
   },
-  "D": {
-   "pt": "D",
+  "R": {
+   "pt": "R",
    "at": [
-    0.234729636,
-    0.196961551
+    0.648470215,
+    0.659743626
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
    ]
   },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.03039028,
-    0.172351843
-   ]
+  "d1": {
+   "seg": "CR"
+  },
+  "d2": {
+   "seg": "CS"
   },
   "A": {
    "pt": "A",
    "at": [
-    0.069459271,
-    0.393923101
+    0.177538875,
+    0.38785129
    ]
   },
-  "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "BC"
-  },
   "d3": {
-   "seg": "AC"
+   "circle": [
+    "C",
+    "A"
+   ]
   },
   "d4": {
-   "seg": "BD"
+   "seg": "OR"
   },
   "d5": {
-   "seg": "CE"
+   "seg": "OS"
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.775255694,
+    0.440144736
+   ],
+   "on": [
+    {
+     "circle": [
+      "C",
+      "A"
+     ]
+    }
+   ]
   },
   "l1": [
    "line",
-   "ADC"
+   "ACB"
   ],
   "l2": [
    "line",
-   "AEB"
+   "BOC"
+  ],
+  "d6": {
+   "seg": "AB"
+  },
+  "l3": [
+   "line",
+   "ACOB"
   ]
  },
  "traces": [
@@ -104,23 +145,23 @@
       "given:h1",
       "given:h2",
       "given:h3",
+      "given:O",
       "given:C",
-      "given:B",
-      "given:D",
-      "given:B",
+      "given:S",
+      "given:O",
       "given:C",
-      "given:E"
+      "given:R"
      ],
      "result": [
       ">",
       [
-       "s:CD"
+       "s:OS"
       ],
       [
-       "s:BE"
+       "s:OR"
       ]
      ],
-     "reason": "the triangles DBC and ECB have BD, BC equal to CE, CB, and the angle at B greater: the base CD is greater than the base BE",
+     "reason": "the two sides OC, CS equal the two sides OC, CR each to each, and the angle OCS is greater than the angle OCR: so the base OS is greater than the base OR",
      "pick": {
       "goal": "any",
       "menu": [

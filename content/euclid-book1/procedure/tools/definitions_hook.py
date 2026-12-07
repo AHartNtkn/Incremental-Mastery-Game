@@ -22,18 +22,21 @@ def rivals(unit):
     import sys
     from trace import P
     goal, rule = unit[len("pick:"):].rsplit(":", 1)
+    rels = lambda card: (lambda r: None if r is None else (r,) if isinstance(r, str) else tuple(r))(P.RELATION.get(card))
     if goal != "any":
         kinds = set(goal.split("+"))
     else:
         kinds = P.PRODUCTIONS[rule]["concludes"]
-        rel = P.RELATION.get(rule)
-        kinds = None if kinds is None and rel is None else set(kinds) if kinds is not None else {"rel:" + rel}
+        kinds = set(kinds) if kinds is not None else None if rels(rule) is None else {"rel:" + r for r in rels(rule)}
 
     def can(card, k):
-        c, rel = P.PRODUCTIONS[card]["concludes"], P.RELATION.get(card)
-        if k.startswith("rel:"):
-            return c is None and (rel is None or rel == k[4:]) or c is not None and any(x.startswith(k[4:] + ":") for x in c)
-        return (c is None or k in c) and (rel is None or k.startswith(rel + ":"))
+        c, rel = P.PRODUCTIONS[card]["concludes"], rels(card)
+        head = k[4:] if k.startswith("rel:") else k.split(":", 1)[0]
+        if rel is not None and head not in rel:
+            return False
+        if c is None:
+            return True
+        return any(x.split(":", 1)[0] == head for x in c) if k.startswith("rel:") else k in c
     cards = sorted(r for r, p in P.PRODUCTIONS.items() if r != rule and r not in P.BASE and not r.startswith("rec.")
                    and p["role"] in ("infer", "recognize", "execute") and "ports" in p)
     return [c for c in cards if kinds is None or any(can(c, k) for k in kinds)]

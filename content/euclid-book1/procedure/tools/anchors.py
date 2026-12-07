@@ -142,7 +142,12 @@ def build(bank, atom, t, o, qid, extra=()):
     problems by it too."""
     st, vals, fig, drawn = o
     inner = None
-    if t.startswith("aux:") and (st.get("aux") or {}).get("for") == "suppose":
+    # a step concluding the impossible from premises about a figure is posed inside the supposition it closes:
+    # no figure shows premises that cannot hold together, and the supposition's figure is drawn for them
+    # (note 51). One on statements alone (ax.absurd) is posed on the statements, with no figure.
+    closes = (fig is not None and P.PRODUCTIONS.get(st["rule"], {}).get("contradiction")
+              and any(P.is_point(v) for v in vals) and not t.startswith("pick:"))
+    if closes or (t.startswith("aux:") and (st.get("aux") or {}).get("for") == "suppose"):
         # a choice made for the supposition it refutes is posed with the supposition, taken whole with its
         # scope (note 147 §4): the supposition's premises are given, and only the choice keeps its field
         trace = next(tr["steps"] for tr in bank[qid]["traces"] if _holds(tr["steps"], st))
@@ -321,9 +326,10 @@ def build(bank, atom, t, o, qid, extra=()):
         step["expansion"] = _bring_in(st["expansion"], bank[qid]["givens"], givens)
         if inner is not None:
             # only the choice keeps its field (its id is its source id: the scope is copied whole)
-            aux = copy.deepcopy(inner["aux"])
+            aux = copy.deepcopy(inner.get("aux"))
             _plain(step["expansion"])
-            next(z for z in step["expansion"] if z["id"] == inner["id"])["aux"] = aux
+            if aux and t.startswith("aux:"):
+                next(z for z in step["expansion"] if z["id"] == inner["id"])["aux"] = aux
     if not t.startswith("pick:"):
         step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
     elif isinstance(step.get("pick"), dict):
@@ -390,6 +396,7 @@ def build(bank, atom, t, o, qid, extra=()):
            "goal": {"decide": step.get("feature") or "", "plan": step["rule"] == "plan"}
            if step.get("kind") == "decision" else (tail[-1] if tail else step).get("result"),
            "params": {}, "constraints": [], "fixed": {},
+           **({"within": "suppose"} if inner is not None and not t.startswith("aux:") else {}),
            "checker": "aux" if t.startswith("aux:") else "suppose" if t == "suppose" else "anchor"}
     return problem, fam
 
@@ -734,7 +741,8 @@ def main():
             # problem); a step carrying fewer picks first, so that a pick is posed on a step that makes it alone
             # where one does (note 149 R1: a step using several conclusion kinds carries one key per kind)
             cands = [(k, o) for k in sorted(bank) for o in occurrences(bank[k]) if _matches(o[0], t) and _usable(o[1])]
-            cands.sort(key=lambda c: len(construct.pick_keys(c[1][0])))
+            # an occurrence outside any supposition first: its premises hold on the figure it is posed on
+            cands.sort(key=lambda c: (c[1][2] is not None, len(construct.pick_keys(c[1][0]))))
         # the first occurrence whose anchor replays cleanly on its own figure
         # (at its own scale a reading the source made can fall within the
         # margin); the first one otherwise, for the check to report
@@ -770,6 +778,12 @@ def main():
             # closed by whatever contradiction its argument reaches, so it fixes nothing beyond itself.
             own = {t} | ({t[4:]} if t.startswith("aux:") else set())
             beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - own)
+            if beyond:
+                built[0]["beyond"] = beyond
+        if built[1].get("within"):
+            # posed inside the supposition it closes: the supposition comes before it (doing it always involves
+            # supposing), and the argument's other steps are this problem's own prerequisites, not edges
+            beyond = sorted(set(construct.step_types(built[0]["traces"][0]["steps"], P)) - {t, "suppose"})
             if beyond:
                 built[0]["beyond"] = beyond
         fams.append(built[1])

@@ -110,6 +110,9 @@ def solver(fid):
                 dead = t.dead_produces()
                 if dead:
                     raise ValueError(f"{fid} {m}: steps {dead} produce a line no later step uses beyond its end")
+                # a stored solution is the shortest (note 134 C4): a statement concluded and never used on the way
+                # to the end is not part of it, so it is dropped where the solution is written
+                prune_idle(t.steps)
             # a choice of method whose every option is a method stored here has no wrong option: the learner
             # resolves nothing, and the traces part at their first step that differs (note 140)
             methods = {m for m, _ in traces}
@@ -119,6 +122,52 @@ def solver(fid):
         SOLVERS[fid] = run
         return run
     return d
+
+
+def idle_steps(steps):
+    """The inferences and recognitions (not readings) of a scope (and of each scope within it) that no step leading to the
+    scope's last step reads: what they conclude is never used. Constructions and base gestures are left to
+    `dead_produces` and the figure, since a point or line can be used by being on the figure."""
+    out = []
+    byid = {x["id"]: x for x in steps}
+    need, todo = set(), [steps[-1]["id"]] if steps else []
+    while todo:
+        y = todo.pop()
+        if y in need or y not in byid:
+            continue
+        need.add(y)
+        todo += [str(i).partition("#")[0][5:] for i in byid[y].get("inputs") or [] if str(i).startswith("step:")]
+    for x in steps:
+        role = P.PRODUCTIONS.get(x["rule"], {}).get("role")
+        if x["id"] not in need and x["rule"] not in P.BASE and role in ("infer", "recognize") and not x["rule"].startswith("rec.") and x.get("kind") not in ("suppose", "decision"):
+            out.append(x["id"])
+        if x.get("expansion"):
+            out += [f"{x['id']}/{i}" for i in idle_steps(x["expansion"])]
+    return out
+
+
+def prune_idle(steps):
+    """Drop `idle_steps` from a scope and each scope within it, until none is left, renumbering the steps
+    and the references to them."""
+    for x in steps:
+        if x.get("expansion"):
+            prune_idle(x["expansion"])
+    while True:
+        idle = {i for i in idle_steps(steps) if "/" not in i}
+        if not idle:
+            return steps
+        keep = [x for x in steps if x["id"] not in idle]
+        new = {x["id"]: f"s{n + 1}" for n, x in enumerate(keep)}
+        for x in keep:
+            ins = []
+            for r in x.get("inputs") or []:
+                head, sep, comp = str(r).partition("#")
+                if head.startswith("step:"):
+                    head = "step:" + new[head[5:]]
+                ins.append(head + sep + comp)
+            x["inputs"] = ins
+            x["id"] = new[x["id"]]
+        steps[:] = keep
 
 
 # ---------------------------------------------------------------- snapping (note 61 F4)
@@ -2026,7 +2075,7 @@ def _after_I6(t, hyp, V, W, U, reason_pair):
             sub.step("ax.absurd", [pick(k, eq([tri("D", big, small)], [tri(V, small, big)])), pick(w2, gt([tri(V, big, small)], [tri(small, "D", big)]))],
                      "the less equal to the greater, which is impossible")
         out.append(t.suppose(sup, fig, [hyp], f"suppose {V}{big} greater than {V}{small}", argue))
-    return t.step("ax.not_unequal", out, f"{V}{W} is neither greater nor less than {V}{U}: they are equal ({reason_pair})")
+    return t.step("ax.trichotomy", out, f"{V}{W} is neither greater nor less than {V}{U}: they are equal ({reason_pair})")
 
 
 @solver("equiangular_is_equilateral")

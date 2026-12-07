@@ -455,10 +455,6 @@
    "title": "ax.not_not",
    "role": "infer"
   },
-  "ax.not_unequal": {
-   "title": "ax.not_unequal",
-   "role": "infer"
-  },
   "ax.subst": {
    "title": "ax.subst",
    "role": "infer"
@@ -897,10 +893,6 @@
   },
   "pick:any:ax.halves_unequal": {
    "title": "pick:any:ax.halves_unequal",
-   "role": null
-  },
-  "pick:any:ax.not_unequal": {
-   "title": "pick:any:ax.not_unequal",
    "role": null
   },
   "pick:any:ax.subst": {
@@ -1654,17 +1646,19 @@
    ]
   },
   {
-   "id": "I.7",
-   "title": "I.7",
-   "newUnit": "I.7",
+   "id": "suppose",
+   "title": "suppose",
+   "newUnit": "suppose",
    "composite": false,
    "prereqs": [],
    "components": [
-    "I.7"
+    "ax.absurd",
+    "lem.sq_of_equal",
+    "suppose"
    ],
    "status": "provisional",
    "families": [
-    "anchor.I.7"
+    "anchor.suppose"
    ]
   },
   {
@@ -2205,20 +2199,6 @@
    ]
   },
   {
-   "id": "ax.not_unequal",
-   "title": "ax.not_unequal",
-   "newUnit": "ax.not_unequal",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ax.not_unequal"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.ax.not_unequal"
-   ]
-  },
-  {
    "id": "ax.subtract",
    "title": "ax.subtract",
    "newUnit": "ax.subtract",
@@ -2510,22 +2490,6 @@
    "status": "provisional",
    "families": [
     "anchor.def.IV.5"
-   ]
-  },
-  {
-   "id": "suppose",
-   "title": "suppose",
-   "newUnit": "suppose",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ax.absurd",
-    "lem.sq_of_equal",
-    "suppose"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.suppose"
    ]
   },
   {
@@ -4182,6 +4146,24 @@
    ]
   },
   {
+   "id": "I.7",
+   "title": "I.7",
+   "newUnit": "I.7",
+   "composite": false,
+   "prereqs": [
+    "suppose"
+   ],
+   "components": [
+    "I.7",
+    "def.circle",
+    "suppose"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.I.7"
+   ]
+  },
+  {
    "id": "aux:I.8",
    "title": "I.8: what to use",
    "newUnit": "aux:I.8",
@@ -5018,23 +5000,6 @@
    ]
   },
   {
-   "id": "pick:any:ax.not_unequal",
-   "title": "pick:any:ax.not_unequal",
-   "newUnit": "pick:any:ax.not_unequal",
-   "composite": false,
-   "prereqs": [
-    "ax.not_unequal"
-   ],
-   "components": [
-    "ax.not_unequal",
-    "pick:any:ax.not_unequal"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:any:ax.not_unequal"
-   ]
-  },
-  {
    "id": "pick:any:ax.subtract",
    "title": "pick:any:ax.subtract",
    "newUnit": "pick:any:ax.subtract",
@@ -5530,8 +5495,8 @@
  ],
  "notes": [
   "113 families add no unit over the skills they call: problems of the domain, not skills (note 147)",
-  "not complete: 7 keys the domain screen bounds are neither units nor shown absent (open_keys, with the parts holding each; note 134 \u00a73)",
-  "edges: the gates' own only, a subset of the edges, since the domain is not traced whole (P \u00a77.13 item 2; note 156 \u00a74, \u00a75)"
+  "edges: 157 published, the gates' own (a lower bound); 921 before reduction if every use in the bank's solutions were always so (an upper bound); the domain is not traced whole, so the edges between are undecided (P \u00a77.13 item 2; note 156 \u00a74, \u00a75)",
+  "not complete: 7 keys the domain screen bounds are neither units nor shown absent (open_keys, with the parts holding each; note 134 \u00a73)"
  ],
  "complete": false,
  "open_keys": {
@@ -5539,7 +5504,7 @@
    "parts": 7
   },
   "aux:I.43": {
-   "parts": 1456
+   "parts": 1455
   },
   "pick:>:a:I.21": {
    "parts": 43

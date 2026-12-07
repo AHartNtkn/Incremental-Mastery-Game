@@ -789,6 +789,13 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         if n["families"]:
             node["families"] = sorted({G for F in n["families"] for G in members.get(F, [F])})
         out_nodes.append(node)
+    if not traced:
+        # the edges the bank's uses would give if it were the whole domain: an upper bound on the edges, of which
+        # the published ones (the gates' own) are the lower; the true set lies between (note 156 §4)
+        up = {(u, v) for v in nodes for u in involves.get(nodes[v]["unit"], set()) if u in nodes and u != v}
+        notes.append(f"edges: {sum(len(r) for r in reduced.values())} published, the gates' own (a lower bound); "
+                     f"{len(up)} before reduction if every use in the bank's solutions were always so (an upper bound); the domain is "
+                     f"not traced whole, so the edges between are undecided (P §7.13 item 2; note 156 §4, §5)")
     used = set().union(*K.values()) if K else set()
     # a where-step's unit is a choice of inputs (note 151): titled as its node, with role "where"
     unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names)
@@ -843,10 +850,6 @@ def run(subject):
             dag.setdefault("notes", []).append(
                 f"not complete: {len(open_)} keys the domain screen bounds are neither units nor shown absent "
                 f"(open_keys, with the parts holding each; note 134 §3)")
-    if not getattr(P, "DOMAIN_TRACED", False):
-        dag.setdefault("notes", []).append(
-            "edges: the gates' own only, a subset of the edges, since the domain is not traced whole "
-            "(P §7.13 item 2; note 156 §4, §5)")
     defined = {n["id"]: n.pop("defined_by") for n in dag["nodes"]}
     (proc / "defined_by.json").write_text(json.dumps(defined, indent=1, sort_keys=True) + "\n")
     out = subject / "dag.json"

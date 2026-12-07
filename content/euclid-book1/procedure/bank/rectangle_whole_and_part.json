@@ -357,7 +357,7 @@
      "reason": "BE falls on BC and ED making the interior angles on one side two right angles: CB is parallel to DE, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s39"
+      "at": "s38"
      },
      "pick": {
       "goal": "any",
@@ -369,32 +369,6 @@
     },
     {
      "id": "s12",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "step:s1#E",
-      "step:s1#D",
-      "step:s11",
-      "step:s9"
-     ],
-     "result": [
-      "pg",
-      "BCDE"
-     ],
-     "reason": "both pairs of opposite sides of CBED are parallel, so it is a parallelogram",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "c.I42",
-       "c.I44",
-       "c.I45",
-       "def.parallelogram_from"
-      ]
-     }
-    },
-    {
-     "id": "s13",
      "rule": "c.I31.line",
      "inputs": [
       "given:A",
@@ -418,24 +392,23 @@
      "reason": "through A draw AK parallel to CD, so that: AF and BE are both parallel to CD, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s19"
+      "at": "s18"
      },
      "pick": {
       "goal": "any",
       "menu": [
        "I.28.int",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "rec.meets",
      "inputs": [
       "given:A",
-      "step:s13",
+      "step:s12",
       "step:s1#E",
       "step:s1#D"
      ],
@@ -468,11 +441,11 @@
      "feature": "where the straight line AK meets the straight line ED: between A and K, beyond K, beyond A or at either, and between E and D, beyond either end or at either"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s13"
+      "step:s12"
      ],
      "result": {
       "seg": "AK"
@@ -480,7 +453,7 @@
      "reason": "join AK"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "g.produce",
      "inputs": [
       "step:s3",
@@ -496,17 +469,17 @@
      "reason": "produce ED beyond D, so that: AF and BE are both parallel to CD, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s19"
+      "at": "s18"
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "g.mark",
      "inputs": [
+      "step:s14",
       "step:s15",
-      "step:s16",
       "given:A",
-      "step:s13",
+      "step:s12",
       "step:s1#E",
       "step:s1#D"
      ],
@@ -531,17 +504,17 @@
      "reason": "mark F where it meets ED, so that: AF and BE are both parallel to CD, so they are parallel to one another",
      "aux": {
       "for": "I.30",
-      "at": "s19"
+      "at": "s18"
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s13#0",
+      "step:s12#0",
       "given:A",
-      "step:s13",
-      "step:s17"
+      "step:s12",
+      "step:s16"
      ],
      "result": [
       "par",
@@ -555,19 +528,18 @@
        "I.28.int",
        "I.30",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "I.30",
      "inputs": [
-      "step:s18",
+      "step:s17",
       "step:s9",
       "given:A",
-      "step:s17",
+      "step:s16",
       "given:C",
       "step:s1#D",
       "given:B",
@@ -581,7 +553,7 @@
      "reason": "AF and BE are both parallel to CD, so they are parallel to one another, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s39"
+      "at": "s38"
      },
      "pick": {
       "goal": "any",
@@ -589,19 +561,18 @@
        "I.28.int",
        "I.30",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s11",
       "step:s1#E",
       "step:s1#D",
-      "step:s17"
+      "step:s16"
      ],
      "result": [
       "par",
@@ -615,16 +586,15 @@
        "I.28.int",
        "I.30",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s20",
+      "step:s19",
       "given:B",
       "given:C",
       "given:A"
@@ -641,16 +611,15 @@
        "I.28.int",
        "I.30",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s21",
+      "step:s20",
       "given:A",
       "given:B",
       "given:C"
@@ -667,17 +636,16 @@
        "I.28.int",
        "I.30",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s22",
-      "step:s17",
+      "step:s21",
+      "step:s16",
       "step:s1#E",
       "step:s1#D"
      ],
@@ -693,21 +661,20 @@
        "I.28.int",
        "I.30",
        "c.I31.line",
-       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "given:B",
       "step:s1#E",
-      "step:s17",
-      "step:s21",
-      "step:s19"
+      "step:s16",
+      "step:s20",
+      "step:s18"
      ],
      "result": [
       "pg",
@@ -725,15 +692,15 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "given:C",
       "step:s1#D",
-      "step:s17",
-      "step:s23",
-      "step:s18"
+      "step:s16",
+      "step:s22",
+      "step:s17"
      ],
      "result": [
       "pg",
@@ -751,13 +718,13 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
       "given:B",
       "step:s1#E",
-      "step:s17",
+      "step:s16",
       "given:C",
       "step:s1#D"
      ],
@@ -782,7 +749,7 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -830,10 +797,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
-      "step:s27",
+      "step:s26",
       "step:s6"
      ],
      "result": [
@@ -876,7 +843,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "def.square",
      "inputs": [
       "step:s1#0"
@@ -907,12 +874,12 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "def.II.1",
      "inputs": [
-      "step:s24",
-      "step:s28",
-      "step:s29"
+      "step:s23",
+      "step:s27",
+      "step:s28"
      ],
      "result": [
       "=",
@@ -926,7 +893,7 @@
      "reason": "ABEF is right-angled at B: it is contained by AB, BE, and BE equals BC, so it is the rectangle AB, BC"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "I.13",
      "inputs": [
       "step:s1#D",
@@ -948,7 +915,7 @@
      "reason": "DC stands on the straight line AB: the angles DCA, DCB together equal two right angles, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s39"
+      "at": "s38"
      },
      "pick": {
       "goal": "any",
@@ -981,10 +948,10 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "ax.subst",
      "inputs": [
-      "step:s31",
+      "step:s30",
       "step:s5"
      ],
      "result": [
@@ -1030,10 +997,10 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s32"
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1077,7 +1044,7 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "def.square",
      "inputs": [
       "step:s1#0"
@@ -1110,12 +1077,12 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "def.II.1",
      "inputs": [
-      "step:s25",
-      "step:s33",
-      "step:s34"
+      "step:s24",
+      "step:s32",
+      "step:s33"
      ],
      "result": [
       "=",
@@ -1139,7 +1106,7 @@
      }
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s1#0",
@@ -1158,15 +1125,15 @@
      "reason": "the figure CBED is the square on CB, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s39"
+      "at": "s38"
      }
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
-      "step:s30"
+      "step:s25",
+      "step:s29"
      ],
      "result": [
       "=",
@@ -1191,11 +1158,11 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "ax.subst",
      "inputs": [
-      "step:s37",
-      "step:s35"
+      "step:s36",
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1220,11 +1187,11 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "ax.subst",
      "inputs": [
-      "step:s38",
-      "step:s36"
+      "step:s37",
+      "step:s35"
      ],
      "result": [
       "=",

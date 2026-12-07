@@ -4,78 +4,62 @@
  "item": null,
  "anchor_of": "I.18",
  "written_anchor": "I.18",
- "taken_from": "equal_bisectors_isosceles",
+ "taken_from": "point_in_base_greater_side",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:CD"
+    "s:AB"
    ],
    [
-    "s:DH"
+    "s:AC"
    ]
   ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.35,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.85
+   ]
+  },
   "C": {
    "pt": "C",
    "at": [
-    0.4,
-    0.0
+    0.75,
+    0.55
    ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
   },
   "D": {
    "pt": "D",
    "at": [
-    0.234729636,
-    0.196961551
+    0.3925,
+    0.715
    ]
-  },
-  "H": {
-   "pt": "H",
-   "at": [
-    0.265119916,
-    0.369313394
-   ],
-   "on": [
-    {
-     "seg": "DF"
-    },
-    {
-     "seg": "EG"
-    }
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.069459271,
-    0.393923101
-   ]
-  },
-  "d1": {
-   "seg": "AC"
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.287938524568,
-    0.498724154327
-   ]
-  },
-  "d2": {
-   "seg": "DF"
-  },
-  "d3": {
-   "seg": "CH"
   },
   "l1": [
    "line",
-   "ADC"
+   "BDC"
   ],
-  "l2": [
-   "line",
-   "DHF"
-  ]
+  "d4": {
+   "seg": "AD"
+  }
  },
  "traces": [
   {
@@ -86,20 +70,20 @@
      "rule": "I.18",
      "inputs": [
       "given:h1",
-      "given:C",
-      "given:D",
-      "given:H"
+      "given:A",
+      "given:B",
+      "given:C"
      ],
      "result": [
       ">",
       [
-       "a:CHD"
+       "a:ACB"
       ],
       [
-       "a:DCH"
+       "a:ABC"
       ]
      ],
-     "reason": "in the triangle DCH the greater side CD has the greater angle opposite it: the angle DHC is greater than the angle DCH"
+     "reason": "AB is greater than AC, so in the triangle ABC the angle ACB, opposite AB, is greater than the angle ABC, opposite AC"
     }
    ]
   }

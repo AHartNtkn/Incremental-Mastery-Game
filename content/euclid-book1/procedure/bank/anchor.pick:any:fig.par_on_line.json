@@ -4,103 +4,161 @@
  "item": null,
  "anchor_of": "fig.par_on_line",
  "written_anchor": "pick:any:fig.par_on_line",
- "taken_from": "equal_bisectors_isosceles",
+ "taken_from": "equal_rectangles_common_angle",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "BE",
-   "DF"
+   "AB",
+   "CD"
   ],
   "D": {
    "pt": "D",
    "at": [
-    0.234729636,
-    0.196961551
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.287938524568,
-    0.498724154327
-   ],
-   "facts": [
-    [
-     "par",
-     "BE",
-     "DF"
-    ]
-   ]
-  },
-  "H": {
-   "pt": "H",
-   "at": [
-    0.265119916,
-    0.369313394
-   ],
-   "on": [
-    {
-     "seg": "DF"
-    },
-    {
-     "seg": "EG"
-    }
-   ]
-  },
-  "h2": [
-   "=",
-   [
-    "a:ABD"
-   ],
-   [
-    "a:CBD"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "a:ACE"
-   ],
-   [
-    "a:BCE"
-   ]
-  ],
-  "h4": [
-   "=",
-   [
-    "s:BD"
-   ],
-   [
-    "s:CE"
-   ]
-  ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.069459271,
-    0.393923101
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.0,
-    0.0
+    0.183333333,
+    0.7125
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.4,
-    0.0
+    0.533333333,
+    0.7125
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.783333333,
+    0.7125
+   ]
+  },
+  "h2": [
+   "pg",
+   "ABCD"
+  ],
+  "h3": [
+   "pg",
+   "AEFG"
+  ],
+  "h4": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BAD"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "q:ABCD"
+   ],
+   [
+    "q:AEFG"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "q:ABCD"
+   ],
+   [
+    "q:ABKG",
+    "q:CDGK"
+   ]
+  ],
+  "h7": [
+   "=",
+   [
+    "q:ABKG",
+    "q:BEFK"
+   ],
+   [
+    "q:AEFG"
+   ]
+  ],
+  "h8": [
+   "=",
+   [
+    "q:ABKG",
+    "q:CDGK"
+   ],
+   [
+    "q:AEFG"
+   ]
+  ],
+  "h9": [
+   "=",
+   [
+    "q:ABKG",
+    "q:BEFK"
+   ],
+   [
+    "q:ABKG",
+    "q:CDGK"
+   ]
+  ],
+  "h10": [
+   "=",
+   [
+    "q:BEFK"
+   ],
+   [
+    "q:CDGK"
+   ]
+  ],
+  "h11": [
+   "par",
+   "AD",
+   "BC"
+  ],
+  "h12": [
+   "par",
+   "AG",
+   "EF"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.183333333,
+    0.2625
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.533333333,
+    0.2625
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.03039028,
-    0.172351843
+    0.783333333,
+    0.2625
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.783333333,
+    0.525
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.183333333,
+    0.525
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.533333333,
+    0.525
    ]
   },
   "d1": {
@@ -110,42 +168,49 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "BD"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "CE"
+   "seg": "BE"
   },
   "d6": {
-   "seg": "DF"
-  },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.382484734,
-    0.4677941695
-   ]
+   "seg": "EF"
   },
   "d7": {
-   "seg": "EG"
+   "seg": "FG"
+  },
+  "d8": {
+   "seg": "FH"
+  },
+  "d9": {
+   "seg": "CH"
   },
   "l1": [
    "line",
-   "ADC"
+   "ABE"
   ],
   "l2": [
    "line",
-   "AEB"
+   "AGD"
   ],
   "l3": [
    "line",
-   "DHF"
+   "EFH"
   ],
   "l4": [
    "line",
-   "EHG"
+   "DCH"
+  ],
+  "l5": [
+   "line",
+   "GKF"
+  ],
+  "l6": [
+   "line",
+   "BKC"
   ]
  },
  "traces": [
@@ -158,19 +223,21 @@
      "inputs": [
       "given:h1",
       "given:D",
-      "given:F",
+      "given:C",
       "given:H"
      ],
      "result": [
       "par",
-      "BE",
+      "AB",
       "DH"
      ],
-     "reason": "H is on the parallel through D: DH is parallel to BE",
+     "reason": "H is on DC produced, so DH is parallel to AB",
      "pick": {
       "goal": "any",
       "menu": [
+       "I.30",
        "c.I31.line",
+       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
