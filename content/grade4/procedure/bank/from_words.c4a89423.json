@@ -29,9 +29,11 @@
      ],
      "result": 63,
      "reason": "read the thousands: “sixty-three”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -41,9 +43,11 @@
      ],
      "result": 63000,
      "reason": "63 thousand is 63,000",
-     "aux": {
-      "op": "name.thousand"
-     }
+     "aux": [
+      {
+       "op": "name.thousand"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -53,9 +57,11 @@
      ],
      "result": 908,
      "reason": "read the rest: “nine hundred eight”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -66,9 +72,19 @@
      ],
      "result": 63908,
      "reason": "add the thousands and the rest: 63000 + 908",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

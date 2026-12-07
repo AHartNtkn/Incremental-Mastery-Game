@@ -49,7 +49,20 @@
       1,
       5
      ],
-     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place"
+     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s26",
+        "span": 25
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -66,10 +79,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -83,10 +98,12 @@
      "after": [
       "step:s3"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -97,10 +114,20 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4 thousands used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s1#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -111,10 +138,20 @@
      ],
      "result": 1,
      "reason": "take the thousands used from the thousands there are: 5 − 4",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#3",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -125,10 +162,12 @@
      ],
      "result": 11,
      "reason": "1 thousand left and 1 hundred make 11 hundreds",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -145,10 +184,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -162,10 +203,12 @@
      "after": [
       "step:s8"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -176,10 +219,20 @@
      ],
      "result": 8,
      "reason": "2 × 4 = 8 hundreds used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s1#2"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -190,10 +243,20 @@
      ],
      "result": 3,
      "reason": "take the hundreds used from the hundreds there are: 11 − 8",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s12",
@@ -204,10 +267,12 @@
      ],
      "result": 37,
      "reason": "3 hundreds left and 7 tens make 37 tens",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -224,10 +289,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -241,10 +308,12 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -255,10 +324,20 @@
      ],
      "result": 36,
      "reason": "9 × 4 = 36 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "step:s1#2"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s16",
@@ -270,7 +349,21 @@
       6,
       3
      ],
-     "reason": "write the tens used, 36, in the place-value chart, one digit per place"
+     "reason": "write the tens used, 36, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s15"
+        ],
+        "out": "step:s18",
+        "span": 5
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -287,10 +380,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -304,10 +399,20 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s16#0"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s19",
@@ -324,10 +429,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -341,10 +448,20 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s16#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s21",
@@ -355,10 +472,12 @@
      ],
      "result": 12,
      "reason": "1 ten left and 2 ones make 12 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -375,10 +494,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -392,10 +513,12 @@
      "after": [
       "step:s22"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -406,10 +529,20 @@
      ],
      "result": 12,
      "reason": "3 × 4 = 12 ones used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "step:s1#2"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s25",
@@ -420,10 +553,20 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 12 − 12: nothing is left",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s24"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s26",
@@ -436,10 +579,12 @@
      ],
      "result": 1293,
      "reason": "read the quotient: the groups from each place off the chart: 1293",
-     "aux": {
-      "key": "divide:div.qdigit",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

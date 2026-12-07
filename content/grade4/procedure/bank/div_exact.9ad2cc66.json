@@ -38,10 +38,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -55,10 +57,12 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -75,10 +79,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -92,10 +98,12 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -106,10 +114,20 @@
      ],
      "result": 6,
      "reason": "1 × 6 is 6 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:b"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -120,10 +138,20 @@
      ],
      "result": 4,
      "reason": "take the tens used from the tens there are: 10 − 6",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -134,10 +162,12 @@
      ],
      "result": 42,
      "reason": "4 tens left and 2 ones make 42 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -154,10 +184,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -171,10 +203,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -185,10 +219,20 @@
      ],
      "result": 42,
      "reason": "7 × 6 = 42 ones used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:b"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s12",
@@ -199,10 +243,20 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 42 − 42: nothing is left",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s11"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -213,10 +267,12 @@
      ],
      "result": 17,
      "reason": "read the quotient: the groups from each place off the chart: 17",
-     "aux": {
-      "key": "divide:div.qdigit",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

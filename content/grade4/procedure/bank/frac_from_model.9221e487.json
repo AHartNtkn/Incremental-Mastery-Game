@@ -33,10 +33,7 @@
       "given:shapes#0"
      ],
      "result": 8,
-     "reason": "count the equal parts of shape 1: that is the denominator",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of shape 1: that is the denominator"
     },
     {
      "id": "s2",
@@ -45,10 +42,7 @@
       "given:shapes#1"
      ],
      "result": 8,
-     "reason": "count the equal parts of shape 2",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of shape 2"
     },
     {
      "id": "s3",
@@ -65,10 +59,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -80,10 +76,7 @@
      "reason": "count the equal parts of shape 3",
      "after": [
       "step:s3"
-     ],
-     "aux": {
-      "op": "cnt.parts"
-     }
+     ]
     },
     {
      "id": "s5",
@@ -100,10 +93,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -115,10 +110,7 @@
      "reason": "count the equal parts of shape 4",
      "after": [
       "step:s5"
-     ],
-     "aux": {
-      "op": "cnt.parts"
-     }
+     ]
     },
     {
      "id": "s7",
@@ -135,10 +127,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -150,10 +144,7 @@
      "reason": "count the shaded parts of shape 1",
      "after": [
       "step:s7"
-     ],
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     ]
     },
     {
      "id": "s9",
@@ -162,10 +153,7 @@
       "given:shapes#1"
      ],
      "result": 8,
-     "reason": "count the shaded parts of shape 2",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of shape 2"
     },
     {
      "id": "s10",
@@ -174,10 +162,7 @@
       "given:shapes#2"
      ],
      "result": 8,
-     "reason": "count the shaded parts of shape 3",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of shape 3"
     },
     {
      "id": "s11",
@@ -186,10 +171,7 @@
       "given:shapes#3"
      ],
      "result": 3,
-     "reason": "count the shaded parts of shape 4",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of shape 4"
     },
     {
      "id": "s12",
@@ -233,9 +215,11 @@
       8
      ],
      "reason": "27 parts of size 1/8 is 27/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }

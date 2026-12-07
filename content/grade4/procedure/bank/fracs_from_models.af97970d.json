@@ -25,10 +25,7 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the equal parts of the first model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the first model"
     },
     {
      "id": "s2",
@@ -37,10 +34,7 @@
       "given:models#0"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the first model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the first model"
     },
     {
      "id": "s3",
@@ -49,10 +43,7 @@
       "given:models#1"
      ],
      "result": 8,
-     "reason": "count the equal parts of the second model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the second model"
     },
     {
      "id": "s4",
@@ -61,10 +52,7 @@
       "given:models#1"
      ],
      "result": 7,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s5",
@@ -78,9 +66,11 @@
       3
      ],
      "reason": "2 parts of size 1/3 is 2/3",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -94,9 +84,11 @@
       8
      ],
      "reason": "7 parts of size 1/8 is 7/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -116,9 +108,11 @@
       ]
      ],
      "reason": "the two fractions",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

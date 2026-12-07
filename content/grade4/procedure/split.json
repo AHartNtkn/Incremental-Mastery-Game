@@ -40,9 +40,9 @@
     "ang.straight"
    ]
   },
-  "aux:add.decide_carry:column_add_many:p0[]": {
+  "aux:add.decide_carry:columns:p0[]": {
    "steps": [
-    "aux:add.decide_carry:column_add_many:p0[]"
+    "aux:add.decide_carry:columns:p0[]"
    ]
   },
   "aux:add.fact": {
@@ -50,14 +50,14 @@
     "aux:add.fact"
    ]
   },
-  "aux:add.fact:column_add_many:p0[]": {
+  "aux:add.fact:columns:p0[]": {
    "steps": [
-    "aux:add.fact:column_add_many:p0[]"
+    "aux:add.fact:columns:p0[]"
    ]
   },
-  "aux:add.fact:column_add_many:p0[],pv.tens_count": {
+  "aux:add.fact:columns:p0[],pv.tens_count": {
    "steps": [
-    "aux:add.fact:column_add_many:p0[],pv.tens_count"
+    "aux:add.fact:columns:p0[],pv.tens_count"
    ]
   },
   "aux:add.fact:mixed_sub:frac.whole_as#0,p1": {
@@ -65,19 +65,19 @@
     "aux:add.fact:mixed_sub:frac.whole_as#0,p1"
    ]
   },
-  "aux:add.fact:round_half:as_number,pv.half_unit": {
+  "aux:add.fact:round_half:p1,pv.compose": {
    "steps": [
-    "aux:add.fact:round_half:as_number,pv.half_unit"
+    "aux:add.fact:round_half:p1,pv.compose"
    ]
   },
-  "aux:add.fact:to_improper:multiply,p1": {
+  "aux:add.fact:round_half:pv.compose,pv.half_unit": {
    "steps": [
-    "aux:add.fact:to_improper:multiply,p1"
+    "aux:add.fact:round_half:pv.compose,pv.half_unit"
    ]
   },
-  "aux:add.fact:to_improper:p1,whole_as#0": {
+  "aux:add.fact:to_improper:mul.fact,p1": {
    "steps": [
-    "aux:add.fact:to_improper:p1,whole_as#0"
+    "aux:add.fact:to_improper:mul.fact,p1"
    ]
   },
   "aux:ang.read": {
@@ -150,19 +150,24 @@
     "aux:cmp.digits:against_half:mul.double,p1"
    ]
   },
-  "aux:cmp.digits:compare_big:count_places": {
-   "steps": [
-    "aux:cmp.digits:compare_big:count_places"
-   ]
-  },
   "aux:cmp.digits:compare_big:p0[]": {
    "steps": [
     "aux:cmp.digits:compare_big:p0[]"
    ]
   },
+  "aux:cmp.digits:compare_big:pv.count_places": {
+   "steps": [
+    "aux:cmp.digits:compare_big:pv.count_places"
+   ]
+  },
   "aux:cmp.digits:frac_compare:common_scale": {
    "steps": [
     "aux:cmp.digits:frac_compare:common_scale"
+   ]
+  },
+  "aux:cmp.digits:round_half:add.fact,p0": {
+   "steps": [
+    "aux:cmp.digits:round_half:add.fact,p0"
    ]
   },
   "aux:cnt.choose": {
@@ -185,9 +190,9 @@
     "aux:cnt.next:factor_pairs:fac.one#0"
    ]
   },
-  "aux:cnt.next:mixed_add:add_any": {
+  "aux:cnt.next:mixed_add:add.fact": {
    "steps": [
-    "aux:cnt.next:mixed_add:add_any"
+    "aux:cnt.next:mixed_add:add.fact"
    ]
   },
   "aux:cnt.next:round_digit:p0[]": {
@@ -195,29 +200,19 @@
     "aux:cnt.next:round_digit:p0[]"
    ]
   },
-  "aux:cnt.parts": {
-   "steps": [
-    "aux:cnt.parts"
-   ]
-  },
   "aux:cnt.prev": {
    "steps": [
     "aux:cnt.prev"
    ]
   },
-  "aux:cnt.prev:column_sub:p0[]": {
+  "aux:cnt.prev:columns:p0[]": {
    "steps": [
-    "aux:cnt.prev:column_sub:p0[]"
+    "aux:cnt.prev:columns:p0[]"
    ]
   },
-  "aux:cnt.shaded": {
+  "aux:copy:columns:pv.tens_count": {
    "steps": [
-    "aux:cnt.shaded"
-   ]
-  },
-  "aux:copy:column_add_many:pv.tens_count": {
-   "steps": [
-    "aux:copy:column_add_many:pv.tens_count"
+    "aux:copy:columns:pv.tens_count"
    ]
   },
   "aux:copy:round_digit:p0[]": {
@@ -233,16 +228,6 @@
   "aux:dec.in_units": {
    "steps": [
     "aux:dec.in_units"
-   ]
-  },
-  "aux:dec.read": {
-   "steps": [
-    "aux:dec.read"
-   ]
-  },
-  "aux:dec.read_model": {
-   "steps": [
-    "aux:dec.read_model"
    ]
   },
   "aux:dec.write": {
@@ -305,9 +290,9 @@
     "aux:fac.decide_go_on"
    ]
   },
-  "aux:fac.decide_go_on:factor_pairs:divides": {
+  "aux:fac.decide_go_on:factor_pairs:test.divides": {
    "steps": [
-    "aux:fac.decide_go_on:factor_pairs:divides"
+    "aux:fac.decide_go_on:factor_pairs:test.divides"
    ]
   },
   "aux:fac.decide_stop:factor_pairs:fac.one#0,fac.one#1": {
@@ -330,14 +315,14 @@
     "aux:frac.cmp_like"
    ]
   },
-  "aux:frac.cmp_like:frac_compare:common_scale,compare": {
+  "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale": {
    "steps": [
-    "aux:frac.cmp_like:frac_compare:common_scale,compare"
+    "aux:frac.cmp_like:frac_compare:cmp.digits,common_scale"
    ]
   },
-  "aux:frac.cmp_like:insert_all:compare,dec.read#1": {
+  "aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1": {
    "steps": [
-    "aux:frac.cmp_like:insert_all:compare,dec.read#1"
+    "aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1"
    ]
   },
   "aux:frac.decide_same": {
@@ -365,24 +350,19 @@
     "aux:frac.via_gap:frac_compare:frac.via_numerators"
    ]
   },
-  "aux:frac.via_numerators:frac_compare:missing_part_fact,p1,p3": {
+  "aux:frac.via_numerators:frac_compare:mul.fact": {
    "steps": [
-    "aux:frac.via_numerators:frac_compare:missing_part_fact,p1,p3"
+    "aux:frac.via_numerators:frac_compare:mul.fact"
    ]
   },
-  "aux:frac.via_numerators:frac_compare:multiply": {
+  "aux:frac.via_numerators:frac_compare:mul.fact,p0,p1": {
    "steps": [
-    "aux:frac.via_numerators:frac_compare:multiply"
+    "aux:frac.via_numerators:frac_compare:mul.fact,p0,p1"
    ]
   },
-  "aux:frac.via_numerators:frac_compare:multiply,p0,p1": {
+  "aux:frac.via_numerators:frac_compare:p1,sub.fact": {
    "steps": [
-    "aux:frac.via_numerators:frac_compare:multiply,p0,p1"
-   ]
-  },
-  "aux:frac.via_numerators:frac_compare:multiply,p2,p3": {
-   "steps": [
-    "aux:frac.via_numerators:frac_compare:multiply,p2,p3"
+    "aux:frac.via_numerators:frac_compare:p1,sub.fact"
    ]
   },
   "aux:geo.is_square": {
@@ -420,14 +400,14 @@
     "aux:mix.decide_keep"
    ]
   },
-  "aux:mix.decide_keep:mixed_add:add_any,p4": {
+  "aux:mix.decide_keep:mixed_add:add.fact,p4": {
    "steps": [
-    "aux:mix.decide_keep:mixed_add:add_any,p4"
+    "aux:mix.decide_keep:mixed_add:add.fact,p4"
    ]
   },
-  "aux:mix.decide_wholes_differ:compare_mixed:compare": {
+  "aux:mix.decide_wholes_differ:compare_mixed:cmp.digits": {
    "steps": [
-    "aux:mix.decide_wholes_differ:compare_mixed:compare"
+    "aux:mix.decide_wholes_differ:compare_mixed:cmp.digits"
    ]
   },
   "aux:mul.fact": {
@@ -435,9 +415,9 @@
     "aux:mul.fact"
    ]
   },
-  "aux:mul.fact:common_scale:p0,quotient": {
+  "aux:mul.fact:common_scale:div.fact,p0": {
    "steps": [
-    "aux:mul.fact:common_scale:p0,quotient"
+    "aux:mul.fact:common_scale:div.fact,p0"
    ]
   },
   "aux:mul.fact:divide:div.qdigit,p1": {
@@ -445,24 +425,14 @@
     "aux:mul.fact:divide:div.qdigit,p1"
    ]
   },
-  "aux:mul.fact:frac_compare:p0,quotient": {
+  "aux:mul.fact:frac_compare:div.fact,p0": {
    "steps": [
-    "aux:mul.fact:frac_compare:p0,quotient"
+    "aux:mul.fact:frac_compare:div.fact,p0"
    ]
   },
-  "aux:mul.fact:frac_compare:p1,quotient": {
+  "aux:mul.fact:frac_compare:div.fact,p1": {
    "steps": [
-    "aux:mul.fact:frac_compare:p1,quotient"
-   ]
-  },
-  "aux:mul.fact:frac_compare:p2,quotient": {
-   "steps": [
-    "aux:mul.fact:frac_compare:p2,quotient"
-   ]
-  },
-  "aux:mul.fact:frac_compare:p3,quotient": {
-   "steps": [
-    "aux:mul.fact:frac_compare:p3,quotient"
+    "aux:mul.fact:frac_compare:div.fact,p1"
    ]
   },
   "aux:mul.fact:partial_products:p0[],p1[]": {
@@ -470,9 +440,9 @@
     "aux:mul.fact:partial_products:p0[],p1[]"
    ]
   },
-  "aux:mul.fact:to_improper:p0,whole_as#0": {
+  "aux:mul.fact:to_improper:frac.whole_as#0,p0": {
    "steps": [
-    "aux:mul.fact:to_improper:p0,whole_as#0"
+    "aux:mul.fact:to_improper:frac.whole_as#0,p0"
    ]
   },
   "aux:mul.one": {
@@ -500,9 +470,9 @@
     "aux:ord.by_digit:line_up:p0[]"
    ]
   },
-  "aux:ord.by_places:line_up:count_places": {
+  "aux:ord.by_places:line_up:pv.count_places": {
    "steps": [
-    "aux:ord.by_places:line_up:count_places"
+    "aux:ord.by_places:line_up:pv.count_places"
    ]
   },
   "aux:ord.decide_next_place:line_up:ord.by_digit": {
@@ -520,19 +490,14 @@
     "aux:ord.next:line_up:ord.by_digit,ord.by_places,p0"
    ]
   },
-  "aux:pv.add_ten:column_sub:p0[]": {
+  "aux:pv.add_ten:columns:p0[]": {
    "steps": [
-    "aux:pv.add_ten:column_sub:p0[]"
+    "aux:pv.add_ten:columns:p0[]"
    ]
   },
-  "aux:pv.bring_down:column_add_many:p0[]": {
+  "aux:pv.bring_down:columns:p0[]": {
    "steps": [
-    "aux:pv.bring_down:column_add_many:p0[]"
-   ]
-  },
-  "aux:pv.bring_down:column_sub:p0[]": {
-   "steps": [
-    "aux:pv.bring_down:column_sub:p0[]"
+    "aux:pv.bring_down:columns:p0[]"
    ]
   },
   "aux:pv.combine": {
@@ -545,44 +510,14 @@
     "aux:pv.compose"
    ]
   },
-  "aux:pv.compose:column_add_many:row": {
+  "aux:pv.compose:any:row": {
    "steps": [
-    "aux:pv.compose:column_add_many:row"
-   ]
-  },
-  "aux:pv.compose:column_sub:row": {
-   "steps": [
-    "aux:pv.compose:column_sub:row"
-   ]
-  },
-  "aux:pv.compose:divide:div.qdigit": {
-   "steps": [
-    "aux:pv.compose:divide:div.qdigit"
+    "aux:pv.compose:any:row"
    ]
   },
   "aux:pv.compose:divide:left,p0[]": {
    "steps": [
     "aux:pv.compose:divide:left,p0[]"
-   ]
-  },
-  "aux:pv.compose:factor_pairs:divide": {
-   "steps": [
-    "aux:pv.compose:factor_pairs:divide"
-   ]
-  },
-  "aux:pv.compose:round_digit:row": {
-   "steps": [
-    "aux:pv.compose:round_digit:row"
-   ]
-  },
-  "aux:pv.compose:round_half:row": {
-   "steps": [
-    "aux:pv.compose:round_half:row"
-   ]
-  },
-  "aux:pv.compose:sub_many:column_sub": {
-   "steps": [
-    "aux:pv.compose:sub_many:column_sub"
    ]
   },
   "aux:pv.count_places": {
@@ -600,9 +535,9 @@
     "aux:pv.hundredths_as_tenths"
    ]
   },
-  "aux:pv.ones:column_add_many:p0[]": {
+  "aux:pv.ones:columns:p0[]": {
    "steps": [
-    "aux:pv.ones:column_add_many:p0[]"
+    "aux:pv.ones:columns:p0[]"
    ]
   },
   "aux:pv.place_of": {
@@ -615,19 +550,14 @@
     "aux:pv.place_ratio"
    ]
   },
-  "aux:pv.place_ratio:factor_pairs:fac.one#0,p0": {
-   "steps": [
-    "aux:pv.place_ratio:factor_pairs:fac.one#0,p0"
-   ]
-  },
   "aux:pv.split": {
    "steps": [
     "aux:pv.split"
    ]
   },
-  "aux:pv.tens_count:column_add_many:p0[]": {
+  "aux:pv.tens_count:columns:p0[]": {
    "steps": [
-    "aux:pv.tens_count:column_add_many:p0[]"
+    "aux:pv.tens_count:columns:p0[]"
    ]
   },
   "aux:pv.tenths_as_hundredths": {
@@ -645,9 +575,9 @@
     "aux:pv.term:expanded:p0[]"
    ]
   },
-  "aux:pv.term:partial_products:fact_or_one": {
+  "aux:pv.term:partial_products:mul.fact": {
    "steps": [
-    "aux:pv.term:partial_products:fact_or_one"
+    "aux:pv.term:partial_products:mul.fact"
    ]
   },
   "aux:pv.term:partial_products:p0[]": {
@@ -665,14 +595,14 @@
     "aux:pv.times_pow10"
    ]
   },
-  "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product": {
+  "aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product": {
    "steps": [
-    "aux:pv.times_pow10:partial_products:fact_or_one,pv.unit_product"
+    "aux:pv.times_pow10:partial_products:mul.fact,pv.unit_product"
    ]
   },
-  "aux:pv.unit_product:partial_products:value": {
+  "aux:pv.unit_product:partial_products:pv.term": {
    "steps": [
-    "aux:pv.unit_product:partial_products:value"
+    "aux:pv.unit_product:partial_products:pv.term"
    ]
   },
   "aux:pv.zero_out:round_digit:p0[]": {
@@ -785,19 +715,19 @@
     "aux:rnd.decide_down:round_digit:p0[]"
    ]
   },
-  "aux:rnd.decide_down_half:round_half:compare": {
+  "aux:rnd.decide_down_half:round_half:cmp.digits": {
    "steps": [
-    "aux:rnd.decide_down_half:round_half:compare"
+    "aux:rnd.decide_down_half:round_half:cmp.digits"
    ]
   },
-  "aux:sub.decide_lend_here:column_sub:p0[]": {
+  "aux:sub.decide_lend_here:columns:p0[]": {
    "steps": [
-    "aux:sub.decide_lend_here:column_sub:p0[]"
+    "aux:sub.decide_lend_here:columns:p0[]"
    ]
   },
-  "aux:sub.decide_no_regroup:column_sub:p0[],p1[]": {
+  "aux:sub.decide_no_regroup:columns:p0[],p1[]": {
    "steps": [
-    "aux:sub.decide_no_regroup:column_sub:p0[],p1[]"
+    "aux:sub.decide_no_regroup:columns:p0[],p1[]"
    ]
   },
   "aux:sub.fact": {
@@ -805,14 +735,14 @@
     "aux:sub.fact"
    ]
   },
-  "aux:sub.fact:column_sub:p0[],p1[]": {
+  "aux:sub.fact:columns:p0[],p1[]": {
    "steps": [
-    "aux:sub.fact:column_sub:p0[],p1[]"
+    "aux:sub.fact:columns:p0[],p1[]"
    ]
   },
-  "aux:sub.fact:divide:fact_or_one,p0[]": {
+  "aux:sub.fact:divide:mul.fact,p0[]": {
    "steps": [
-    "aux:sub.fact:divide:fact_or_one,p0[]"
+    "aux:sub.fact:divide:mul.fact,p0[]"
    ]
   },
   "aux:sub.fact:missing_part_of:add_many,p0": {
@@ -820,14 +750,14 @@
     "aux:sub.fact:missing_part_of:add_many,p0"
    ]
   },
-  "aux:sub.fact:mixed_add:add_any,p4": {
+  "aux:sub.fact:mixed_add:add.fact,p4": {
    "steps": [
-    "aux:sub.fact:mixed_add:add_any,p4"
+    "aux:sub.fact:mixed_add:add.fact,p4"
    ]
   },
-  "aux:sub.fact:mixed_sub:add_any,p3": {
+  "aux:sub.fact:mixed_sub:add.fact,p3": {
    "steps": [
-    "aux:sub.fact:mixed_sub:add_any,p3"
+    "aux:sub.fact:mixed_sub:add.fact,p3"
    ]
   },
   "aux:test.divides:factor_pairs:fac.one#0,p0": {
@@ -835,24 +765,9 @@
     "aux:test.divides:factor_pairs:fac.one#0,p0"
    ]
   },
-  "aux:test.ends_0_or_5": {
-   "steps": [
-    "aux:test.ends_0_or_5"
-   ]
-  },
-  "aux:test.ends_0_or_5:factor_pairs:p0[]": {
-   "steps": [
-    "aux:test.ends_0_or_5:factor_pairs:p0[]"
-   ]
-  },
   "aux:test.equal": {
    "steps": [
     "aux:test.equal"
-   ]
-  },
-  "aux:test.even:factor_pairs:p0[]": {
-   "steps": [
-    "aux:test.even:factor_pairs:p0[]"
    ]
   },
   "aux:test.relation": {
@@ -863,11 +778,6 @@
   "aux:test.zero": {
    "steps": [
     "aux:test.zero"
-   ]
-  },
-  "aux:test.zero:factor_pairs:divide": {
-   "steps": [
-    "aux:test.zero:factor_pairs:divide"
    ]
   },
   "aux:unit.factor": {
@@ -1088,6 +998,11 @@
   "frac.decide_num_same": {
    "steps": [
     "frac.decide_num_same"
+   ]
+  },
+  "frac.decide_num_scale_first": {
+   "steps": [
+    "frac.decide_num_scale_first"
    ]
   },
   "frac.decide_same": {

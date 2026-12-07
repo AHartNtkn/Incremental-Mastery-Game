@@ -35,9 +35,11 @@
      ],
      "result": 2,
      "reason": "find the 8 in the first number: it is in the hundreds",
-     "aux": {
-      "op": "pv.place_of"
-     }
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -48,9 +50,11 @@
      ],
      "result": 800,
      "reason": "a 8 in the hundreds is worth 800",
-     "aux": {
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -75,9 +79,11 @@
      ],
      "result": 3,
      "reason": "find the 8 in the second number: it is in the thousands",
-     "aux": {
-      "op": "pv.place_of"
-     }
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -88,9 +94,11 @@
      ],
      "result": 8000,
      "reason": "a 8 in the thousands is worth 8,000",
-     "aux": {
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -101,9 +109,11 @@
      ],
      "result": 10,
      "reason": "8,000 is 10 times 800: each place is ten times the one to its right",
-     "aux": {
-      "op": "pv.place_ratio"
-     }
+     "aux": [
+      {
+       "op": "pv.place_ratio"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -114,9 +124,11 @@
      ],
      "result": true,
      "reason": "it is 10 times; the statement says 10 times",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

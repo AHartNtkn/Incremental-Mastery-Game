@@ -32,9 +32,19 @@
      ],
      "result": 3,
      "reason": "12 ÷ 4: 4 × 3 = 12",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:a_d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -45,9 +55,19 @@
      ],
      "result": 9,
      "reason": "multiply the numerator by the parts in each part: 3 × 3",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

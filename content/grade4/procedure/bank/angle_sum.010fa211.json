@@ -87,10 +87,12 @@
      ],
      "result": 14,
      "reason": "add the ones digits: 5 + 9",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -101,10 +103,12 @@
      ],
      "result": 22,
      "reason": "and the next ones digit: 14 + 8",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -120,10 +124,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -136,10 +142,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -149,10 +157,12 @@
      ],
      "result": 2,
      "reason": "the 2 tens of 22 go to the tens as 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -163,10 +173,12 @@
      ],
      "result": 10,
      "reason": "add the tens digits: 6 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -177,10 +189,12 @@
      ],
      "result": 12,
      "reason": "and the next tens digit: 10 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -191,10 +205,12 @@
      ],
      "result": 14,
      "reason": "and the 2 carried into the tens: 12 + 2",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -210,10 +226,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -226,10 +244,12 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -239,10 +259,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 14 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -252,10 +274,12 @@
      ],
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
-     "aux": {
-      "key": "column_add_many:pv.tens_count",
-      "op": "copy"
-     }
+     "aux": [
+      {
+       "key": "columns:pv.tens_count",
+       "op": "copy"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -267,10 +291,12 @@
      ],
      "result": 142,
      "reason": "read the sum off the chart: 142",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

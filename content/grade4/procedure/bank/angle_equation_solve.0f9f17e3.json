@@ -50,9 +50,11 @@
      ],
      "result": "135 − 90 = x",
      "reason": "write the equation, with the letter x for the unknown angle",
-     "aux": {
-      "op": "eq.write_difference"
-     }
+     "aux": [
+      {
+       "op": "eq.write_difference"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -65,7 +67,20 @@
       3,
       1
      ],
-     "reason": "write the whole, 135, in the place-value chart, one digit per place"
+     "reason": "write the whole, 135, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s11",
+        "span": 9
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -88,10 +103,12 @@
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -108,10 +125,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -130,10 +149,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -146,10 +167,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -159,10 +182,12 @@
      ],
      "result": 13,
      "reason": "the ten you took joins the tens: 3 becomes 13",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -173,10 +198,20 @@
      ],
      "result": 4,
      "reason": "subtract the tens digits: 13 − 9",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s4#1"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -187,10 +222,12 @@
      ],
      "result": 45,
      "reason": "read the difference off the chart: 45",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -204,9 +241,11 @@
       45
      ],
      "reason": "the equation and the measure",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

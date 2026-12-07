@@ -60,7 +60,20 @@
       0,
       6
      ],
-     "reason": "write the end, 60, in the place-value chart, one digit per place"
+     "reason": "write the end, 60, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s2#0"
+        ],
+        "out": "step:s9",
+        "span": 6
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -83,10 +96,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -103,10 +118,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -120,10 +137,20 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s5#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -134,10 +161,12 @@
      ],
      "result": 10,
      "reason": "read the difference off the chart: 10",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -161,9 +190,11 @@
       5
      ],
      "reason": "the 10 hundredths from start to end cut into 5 equal intervals: one interval times 5 makes 10",
-     "aux": {
-      "op": "qty.share"
-     }
+     "aux": [
+      {
+       "op": "qty.share"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -174,9 +205,19 @@
      ],
      "result": 2,
      "reason": "10 ÷ 5: 5 × 2 = 10",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s11#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -188,7 +229,20 @@
       4,
       5
      ],
-     "reason": "write the hundredths of the number, 54, in the place-value chart, one digit per place"
+     "reason": "write the hundredths of the number, 54, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s14",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s14",
@@ -199,10 +253,12 @@
      ],
      "result": 4,
      "reason": "4 and a 0 in the ones: bring the 4 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -219,10 +275,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -236,10 +294,20 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s13#1",
+         "step:s5#1"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -254,9 +322,11 @@
       2
      ],
      "reason": "4 hundredths in ticks of 2: 2 times the number of ticks makes 4",
-     "aux": {
-      "op": "qty.how_many"
-     }
+     "aux": [
+      {
+       "op": "qty.how_many"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -267,9 +337,19 @@
      ],
      "result": 2,
      "reason": "4 ÷ 2: 2 × 2 = 4",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s17#1",
+         "step:s17#2"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

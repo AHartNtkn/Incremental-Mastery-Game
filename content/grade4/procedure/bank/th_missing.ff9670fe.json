@@ -54,7 +54,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -69,6 +69,19 @@
      "reason": "write the total hundredths, 28, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s8",
+        "span": 6
+       }
+      }
      ]
     },
     {
@@ -97,10 +110,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -114,10 +129,20 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s4#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -127,10 +152,12 @@
      ],
      "result": 2,
      "reason": "nothing else in the tens: bring the 2 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -141,10 +168,12 @@
      ],
      "result": 20,
      "reason": "read the difference off the chart: 20",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -161,7 +190,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s10",
@@ -185,9 +214,19 @@
      ],
      "result": 2,
      "reason": "20 ÷ 10: each digit moves one place down, 2",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   },
@@ -223,7 +262,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -238,6 +277,19 @@
      "reason": "write the total hundredths, 28, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s8",
+        "span": 6
+       }
+      }
      ]
     },
     {
@@ -266,10 +318,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -283,10 +337,20 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s4#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -296,10 +360,12 @@
      ],
      "result": 2,
      "reason": "nothing else in the tens: bring the 2 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -310,10 +376,12 @@
      ],
      "result": 20,
      "reason": "read the difference off the chart: 20",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -330,7 +398,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s10",
@@ -343,9 +411,11 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "op": "pv.hundredths_as_tenths"
-     }
+     "aux": [
+      {
+       "op": "pv.hundredths_as_tenths"
+      }
+     ]
     }
    ]
   }

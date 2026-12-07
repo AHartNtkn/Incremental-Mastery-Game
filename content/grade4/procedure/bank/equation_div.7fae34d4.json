@@ -48,9 +48,11 @@
      ],
      "result": "27 ÷ 3 = b",
      "reason": "write the equation, with the letter b for the number of pens",
-     "aux": {
-      "op": "eq.write_quotient"
-     }
+     "aux": [
+      {
+       "op": "eq.write_quotient"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -61,9 +63,19 @@
      ],
      "result": 9,
      "reason": "27 ÷ 3: 3 × 9 = 27",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -77,9 +89,11 @@
       9
      ],
      "reason": "the equation and the number",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

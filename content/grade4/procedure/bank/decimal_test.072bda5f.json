@@ -39,7 +39,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -53,10 +53,20 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:n"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -68,10 +78,12 @@
      ],
      "result": "=",
      "reason": "same-size parts: 7 = 7, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -82,9 +94,11 @@
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

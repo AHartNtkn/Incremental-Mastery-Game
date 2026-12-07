@@ -46,9 +46,11 @@
       4
      ],
      "reason": "a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor",
-     "aux": {
-      "op": "rel.square_side"
-     }
+     "aux": [
+      {
+       "op": "rel.square_side"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -61,7 +63,20 @@
       2,
       1
      ],
-     "reason": "write the perimeter, 120, in the place-value chart, one digit per place"
+     "reason": "write the perimeter, 120, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s12",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -78,10 +93,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -95,10 +112,12 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -115,10 +134,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -132,10 +153,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -146,10 +169,20 @@
      ],
      "result": 12,
      "reason": "3 × 4 = 12 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s2#2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -160,10 +193,20 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s8"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -174,10 +217,12 @@
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -188,10 +233,12 @@
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -202,10 +249,12 @@
      ],
      "result": 30,
      "reason": "read the quotient: the groups from each place off the chart: 30",
-     "aux": {
-      "key": "divide:div.qdigit",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

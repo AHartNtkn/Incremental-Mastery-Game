@@ -50,9 +50,11 @@
       12
      ],
      "reason": "equal groups, 11 and 12, and the total is wanted: it is the product of the two",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -64,7 +66,20 @@
       1,
       1
      ],
-     "reason": "write the rows, 11, in the place-value chart, one digit per place"
+     "reason": "write the rows, 11, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s22",
+        "span": 21
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -87,10 +102,20 @@
      ],
      "result": 1,
      "reason": "1 × 1 is 1",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s3#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -101,10 +126,12 @@
      ],
      "result": 10,
      "reason": "1 ten is 10",
-     "aux": {
-      "key": "partial_products:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -115,10 +142,12 @@
      ],
      "result": 10,
      "reason": "1 ten is 10",
-     "aux": {
-      "key": "partial_products:p1[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p1[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -129,10 +158,12 @@
      ],
      "result": 100,
      "reason": "tens times tens make hundreds",
-     "aux": {
-      "key": "partial_products:value",
-      "op": "pv.unit_product"
-     }
+     "aux": [
+      {
+       "key": "partial_products:pv.term",
+       "op": "pv.unit_product"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -143,10 +174,12 @@
      ],
      "result": 100,
      "reason": "1 hundred: 10 × 10 = 100",
-     "aux": {
-      "key": "partial_products:fact_or_one,pv.unit_product",
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact,pv.unit_product",
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -157,10 +190,20 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s3#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -171,10 +214,12 @@
      ],
      "result": 20,
      "reason": "1 ten × 2 = 2 tens, which is 20",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -185,10 +230,20 @@
      ],
      "result": 1,
      "reason": "1 × 1 is 1",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3#1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s12",
@@ -199,10 +254,12 @@
      ],
      "result": 10,
      "reason": "1 × 1 ten = 1 ten, which is 10",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -213,10 +270,20 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s14",
@@ -277,10 +344,12 @@
      ],
      "result": 2,
      "reason": "2 and only 0s in the ones: bring the 2 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -291,10 +360,12 @@
      ],
      "result": 3,
      "reason": "add the tens digits: 2 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -310,10 +381,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -326,10 +399,12 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -341,10 +416,12 @@
      ],
      "result": 132,
      "reason": "read the sum off the chart: 132",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -360,9 +437,11 @@
       9
      ],
      "reason": "132 in groups of 9: 9 times the number of groups makes 132, so that number is the missing factor",
-     "aux": {
-      "op": "rel.how_many_groups"
-     }
+     "aux": [
+      {
+       "op": "rel.how_many_groups"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -392,10 +471,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -409,10 +490,12 @@
      "after": [
       "step:s25"
      ],
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -429,10 +512,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -446,10 +531,12 @@
      "after": [
       "step:s27"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -460,10 +547,20 @@
      ],
      "result": 9,
      "reason": "1 × 9 is 9 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s28",
+         "step:s23#2"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s30",
@@ -474,10 +571,20 @@
      ],
      "result": 4,
      "reason": "take the tens used from the tens there are: 13 − 9",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s26",
+         "step:s29"
+        ],
+        "out": "step:s30",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s31",
@@ -488,10 +595,12 @@
      ],
      "result": 42,
      "reason": "4 tens left and 2 ones make 42 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s32",
@@ -508,10 +617,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s33",
@@ -525,10 +636,12 @@
      "after": [
       "step:s32"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -539,10 +652,20 @@
      ],
      "result": 36,
      "reason": "4 × 9 = 36 ones used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s33",
+         "step:s23#2"
+        ],
+        "out": "step:s34",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s35",
@@ -554,7 +677,21 @@
       6,
       3
      ],
-     "reason": "write the ones used, 36, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 36, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s31",
+         "step:s34"
+        ],
+        "out": "step:s40",
+        "span": 8
+       }
+      }
+     ]
     },
     {
      "id": "s36",
@@ -571,10 +708,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s37",
@@ -593,10 +732,12 @@
      "after": [
       "step:s36"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s38",
@@ -609,10 +750,12 @@
      "after": [
       "step:s37"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s39",
@@ -622,10 +765,12 @@
      ],
      "result": 12,
      "reason": "the ten you took joins the ones: 2 becomes 12",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s40",
@@ -636,10 +781,20 @@
      ],
      "result": 6,
      "reason": "subtract the ones digits: 12 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s39",
+         "step:s35#0"
+        ],
+        "out": "step:s40",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s41",
@@ -656,10 +811,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s42",
@@ -673,10 +830,20 @@
      "after": [
       "step:s41"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s38",
+         "step:s35#1"
+        ],
+        "out": "step:s42",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s43",
@@ -687,10 +854,12 @@
      ],
      "result": 14,
      "reason": "read the quotient: the groups from each place off the chart: 14",
-     "aux": {
-      "key": "divide:div.qdigit",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s44",
@@ -707,9 +876,11 @@
       "drop what is left"
      ],
      "feature": "the question needs every item held, and some are left over",
-     "aux": {
-      "op": "rem.decide_drop"
-     }
+     "aux": [
+      {
+       "op": "rem.decide_drop"
+      }
+     ]
     },
     {
      "id": "s45",
@@ -722,9 +893,11 @@
      "after": [
       "step:s44"
      ],
-     "aux": {
-      "op": "cnt.next"
-     }
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
     }
    ]
   }

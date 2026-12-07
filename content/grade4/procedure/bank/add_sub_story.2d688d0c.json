@@ -54,9 +54,11 @@
       1907
      ],
      "reason": "3,618 and 2,475 and 1,907 are put together: the total is their sum",
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -109,10 +111,12 @@
      ],
      "result": 13,
      "reason": "add the ones digits: 8 + 5",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -123,10 +127,12 @@
      ],
      "result": 20,
      "reason": "and the next ones digit: 13 + 7",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -142,10 +148,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -158,10 +166,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -171,10 +181,12 @@
      ],
      "result": 2,
      "reason": "the 2 tens of 20 go to the tens as 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -185,10 +197,12 @@
      ],
      "result": 8,
      "reason": "add the tens digits: 1 + 7",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -199,10 +213,12 @@
      ],
      "result": 10,
      "reason": "and the 2 carried into the tens: 8 + 2",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -218,10 +234,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -234,10 +252,12 @@
      "after": [
       "step:s12"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -247,10 +267,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -261,10 +283,12 @@
      ],
      "result": 10,
      "reason": "add the hundreds digits: 6 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -275,10 +299,12 @@
      ],
      "result": 19,
      "reason": "and the next hundreds digit: 10 + 9",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -289,10 +315,12 @@
      ],
      "result": 20,
      "reason": "and the 1 carried into the hundreds: 19 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -308,10 +336,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -324,10 +354,12 @@
      "after": [
       "step:s18"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -337,10 +369,12 @@
      ],
      "result": 2,
      "reason": "the 2 tens of 20 go to the thousands as 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -351,10 +385,12 @@
      ],
      "result": 5,
      "reason": "add the thousands digits: 3 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -365,10 +401,12 @@
      ],
      "result": 6,
      "reason": "and the next thousands digit: 5 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -379,10 +417,12 @@
      ],
      "result": 8,
      "reason": "and the 2 carried into the thousands: 6 + 2",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -398,10 +438,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -417,10 +459,12 @@
      "after": [
       "step:s24"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -436,9 +480,11 @@
       4290
      ],
      "reason": "4,290 taken from 8,000: what is left is the other part of 8,000",
-     "aux": {
-      "op": "rel.take_away"
-     }
+     "aux": [
+      {
+       "op": "rel.take_away"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -452,7 +498,20 @@
       0,
       8
      ],
-     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place"
+     "reason": "write the books in all, 8,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s26#1",
+         "step:s26#2"
+        ],
+        "out": "step:s42",
+        "span": 16
+       }
+      }
+     ]
     },
     {
      "id": "s28",
@@ -477,10 +536,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s30",
@@ -497,10 +558,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s31",
@@ -519,10 +582,12 @@
      "after": [
       "step:s30"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s32",
@@ -541,10 +606,12 @@
      "after": [
       "step:s31"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s33",
@@ -557,10 +624,12 @@
      "after": [
       "step:s32"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -570,10 +639,12 @@
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s35",
@@ -583,10 +654,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s36",
@@ -596,10 +669,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s37",
@@ -610,10 +685,20 @@
      ],
      "result": 1,
      "reason": "subtract the tens digits: 10 − 9",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s36",
+         "step:s28#1"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s38",
@@ -630,10 +715,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s39",
@@ -647,10 +734,20 @@
      "after": [
       "step:s38"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s35",
+         "step:s28#2"
+        ],
+        "out": "step:s39",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s40",
@@ -667,10 +764,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s41",
@@ -684,10 +783,20 @@
      "after": [
       "step:s40"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s33",
+         "step:s28#3"
+        ],
+        "out": "step:s41",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s42",
@@ -700,10 +809,12 @@
      ],
      "result": 3710,
      "reason": "read the difference off the chart: 3710",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

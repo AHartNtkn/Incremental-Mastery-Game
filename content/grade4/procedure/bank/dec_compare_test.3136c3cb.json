@@ -50,10 +50,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -68,6 +70,19 @@
      "reason": "write one number, 81, in the place-value chart, one digit per place",
      "after": [
       "step:s3"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s10",
+        "span": 8
+       }
+      }
      ]
     },
     {
@@ -109,10 +124,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -128,10 +145,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -145,10 +164,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -164,10 +185,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -182,9 +205,11 @@
      "after": [
       "step:s11"
      ],
-     "aux": {
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -195,9 +220,11 @@
      ],
      "result": true,
      "reason": "the statement says >; the decimals say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

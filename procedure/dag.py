@@ -81,8 +81,8 @@ def route_of(method):
         for j, pk in enumerate(s.get("pick") or []):
             out.append((s["sig"] + f"#pick{j}", pk, "pick", list(s.get("inputs") or []), deps))
         # where to apply a step is its own step type on the same inputs (note 147 §4; note 151 §4)
-        if s.get("aux"):
-            out.append((s["sig"] + "#aux", s["aux"], "aux", list(s.get("inputs") or []), deps))
+        for j, ax in enumerate(s.get("aux") or []):
+            out.append((s["sig"] + (f"#aux{j}" if j else "#aux"), ax, "aux", list(s.get("inputs") or []), deps))
     return out
 
 
@@ -264,8 +264,8 @@ def method_of(problem, trace):
                 row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
                 if st.get("pick"):
                     row["pick"] = construct.pick_keys(st)
-                if construct.aux_key(st):      # an empty field is aux:<rule>
-                    row["aux"] = construct.aux_key(st)
+                if construct.aux_keys(st):      # an empty field is aux:<rule>
+                    row["aux"] = construct.aux_keys(st)
                 out.append(row)
             sig_of[st["id"]] = sig
 
@@ -330,13 +330,15 @@ def _size_key(iid, it):
 _ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
 
 
-def _where_title(v, types, methods=None, helpers=None):
+def _where_title(v, types, methods=None, helpers=None, ops=None):
     """A where-step's title in words: the method and where in its layout the inputs stand, or, where no method
     fixes them, the operation they are chosen for (note 151 §4 (a): a parameter of the run, a digit of one, what a helper
     or an inner method handed back, or what an earlier step of the method wrote)."""
     _, op, *where = v.split(":", 3)
+    # an operation a method calls in whatever form the values give it (names.json `ops`), else the step's own name
+    said_op = (ops or {}).get(op) or types.get(op, op)
     if not where:
-        return f"{types.get(op, op)}: choosing the inputs"
+        return f"{said_op}: choosing the inputs"
     method, pos = where[0], where[1] if len(where) > 1 else ""
     methods, helpers = methods or {}, helpers or {}
     named = methods.get(method) or {}
@@ -358,7 +360,7 @@ def _where_title(v, types, methods=None, helpers=None):
         if base == "given":
             said = "a number the problem gives"
         return said + (f" (part {int(comp) + 1})" if comp else "") + (", a digit of it" if p.endswith("[]") and base != p else "")
-    return f"{types.get(op, op)}: which inputs, in {named.get('title') or method.replace('_', ' ')} ({'; '.join(say(x) for x in pos.split(',') if x)})"
+    return f"{said_op}: which inputs, in {named.get('title') or method.replace('_', ' ')} ({'; '.join(say(x) for x in pos.split(',') if x)})"
 
 
 def choose_methods(items, aof, base):
@@ -372,7 +374,7 @@ def choose_methods(items, aof, base):
     on both counts are equal by every measure the objective has: the first by name is taken and the tie is
     recorded in `choose_methods.ties` (note 144 §2)."""
     # a method's units are its step types (construct.step_types: a pick or a where-step is one of its own)
-    units = lambda m: frozenset(aof[t] for s in m["steps"] for t in [s["rule"], *(s.get("pick") or []), s.get("aux")]
+    units = lambda m: frozenset(aof[t] for s in m["steps"] for t in [s["rule"], *(s.get("pick") or []), *(s.get("aux") or [])]
                                 if t and t not in base)
     dom = {i: it for i, it in items.items() if it.get("methods") and not it["family"].startswith("step:")}
     U = {i: [(units(m), len(m["steps"])) for m in it["methods"]] for i, it in dom.items()}
@@ -738,7 +740,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         step_name = names.get("types", {}).get(v)
         if v.startswith("aux:") and step_name is None:
             # a where-step is named by the step it chooses the inputs of, and the method whose layout they are in
-            step_name = _where_title(v, names.get("types", {}), names.get("methods"), names.get("helpers"))
+            step_name = _where_title(v, names.get("types", {}), names.get("methods"), names.get("helpers"), names.get("ops"))
         node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
@@ -749,7 +751,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         out_nodes.append(node)
     used = set().union(*K.values()) if K else set()
     # a where-step's unit is a choice of inputs (note 151): titled as its node, with role "where"
-    unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names.get("types", {}), names.get("methods"), names.get("helpers"))
+    unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names.get("types", {}), names.get("methods"), names.get("helpers"), names.get("ops"))
                                                                 if a.startswith("aux:") else a),
                      "role": "where" if a.startswith("aux:") else P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")}
                  for a in sorted(used)}

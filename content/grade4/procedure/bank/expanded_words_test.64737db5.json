@@ -30,9 +30,11 @@
      ],
      "result": 4000,
      "reason": "4 of the 1,000s: 4 × 1,000 = 4,000, each digit moved 3 places up",
-     "aux": {
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -43,9 +45,11 @@
      ],
      "result": 200,
      "reason": "2 of the 100s: 2 × 100 = 200, each digit moved 2 places up",
-     "aux": {
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -56,9 +60,11 @@
      ],
      "result": 90,
      "reason": "9 of the 10s: 9 × 10 = 90, each digit moved 1 place up",
-     "aux": {
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -69,9 +75,11 @@
      ],
      "result": 3,
      "reason": "3 × 1 is 3",
-     "aux": {
-      "op": "mul.one"
-     }
+     "aux": [
+      {
+       "op": "mul.one"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -105,9 +113,11 @@
      ],
      "result": 4,
      "reason": "read the thousands: “four”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -117,9 +127,11 @@
      ],
      "result": 4000,
      "reason": "4 thousand is 4,000",
-     "aux": {
-      "op": "name.thousand"
-     }
+     "aux": [
+      {
+       "op": "name.thousand"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -129,9 +141,11 @@
      ],
      "result": 293,
      "reason": "read the rest: “two hundred ninety-three”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -142,9 +156,19 @@
      ],
      "result": 4293,
      "reason": "add the thousands and the rest: 4000 + 293",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -155,9 +179,11 @@
      ],
      "result": true,
      "reason": "4,293 and 4,293",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

@@ -49,9 +49,11 @@
       60
      ],
      "reason": "3 of the large unit is 3 groups of 60 of the small unit",
-     "aux": {
-      "op": "qty.groups_total"
-     }
+     "aux": [
+      {
+       "op": "qty.groups_total"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -63,7 +65,20 @@
       0,
       6
      ],
-     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s5",
+        "span": 3
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -74,10 +89,20 @@
      ],
      "result": 18,
      "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 3 = 18",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s2#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -88,10 +113,12 @@
      ],
      "result": 180,
      "reason": "6 tens × 3 = 18 tens, which is 180",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -106,9 +133,11 @@
       45
      ],
      "reason": "180 and 45 are put together: the total is their sum",
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -121,7 +150,20 @@
       8,
       1
      ],
-     "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place"
+     "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s6#2"
+        ],
+        "out": "step:s16",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -144,10 +186,12 @@
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -158,10 +202,12 @@
      ],
      "result": 12,
      "reason": "add the tens digits: 8 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -177,10 +223,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -193,10 +241,12 @@
      "after": [
       "step:s11"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -206,10 +256,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 12 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -220,10 +272,12 @@
      ],
      "result": 2,
      "reason": "and the 1 carried into the hundreds: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -239,10 +293,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -257,10 +313,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

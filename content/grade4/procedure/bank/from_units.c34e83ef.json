@@ -41,9 +41,19 @@
      ],
      "result": 4300,
      "reason": "add the thousands and the tens: 4000 + 300",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

@@ -29,7 +29,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -53,9 +53,11 @@
      ],
      "result": true,
      "reason": "6 parts and 6 parts",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

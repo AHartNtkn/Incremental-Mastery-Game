@@ -33,10 +33,20 @@
      ],
      "result": 8,
      "reason": "the thousands digit of the first factor times the ones digit of the second factor: 2 × 4 = 8",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#3",
+         "given:b"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -47,10 +57,12 @@
      ],
      "result": 8000,
      "reason": "2 thousands × 4 = 8 thousands, which is 8,000",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -61,10 +73,20 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "given:b"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -75,10 +97,12 @@
      ],
      "result": 400,
      "reason": "1 hundred × 4 = 4 hundreds, which is 400",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -89,10 +113,20 @@
      ],
      "result": 36,
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 9 × 4 = 36",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "given:b"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -103,10 +137,12 @@
      ],
      "result": 360,
      "reason": "9 tens × 4 = 36 tens, which is 360",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -117,10 +153,20 @@
      ],
      "result": 20,
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 5 × 4 = 20",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:b"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -185,10 +231,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -199,10 +247,12 @@
      ],
      "result": 8,
      "reason": "add the tens digits: 6 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -218,10 +268,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -235,10 +287,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -254,10 +308,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -270,10 +326,12 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -286,10 +344,12 @@
      ],
      "result": 8780,
      "reason": "read the sum off the chart: 8780",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

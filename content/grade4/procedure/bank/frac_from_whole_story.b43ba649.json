@@ -55,7 +55,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -76,9 +76,11 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "op": "rel.take_away"
-     }
+     "aux": [
+      {
+       "op": "rel.take_away"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -112,9 +114,11 @@
       10
      ],
      "reason": "5 parts of size 1/10 are left: 5/10",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   },
@@ -149,7 +153,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -170,9 +174,11 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "op": "rel.take_away"
-     }
+     "aux": [
+      {
+       "op": "rel.take_away"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -193,10 +199,20 @@
      ],
      "result": 5,
      "reason": "take the known parts together from the whole: 10 − 5",
-     "aux": {
-      "key": "missing_part_of:add_many,p0",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "missing_part_of:add_many,p0",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -210,9 +226,11 @@
       10
      ],
      "reason": "5 parts of size 1/10 are left: 5/10",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }

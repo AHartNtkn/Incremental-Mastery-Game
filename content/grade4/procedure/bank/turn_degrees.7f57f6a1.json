@@ -33,9 +33,11 @@
       2
      ],
      "reason": "1/2 of a full turn: the 360 degrees cut into 2 equal parts, so one part times 2 makes 360",
-     "aux": {
-      "op": "qty.share"
-     }
+     "aux": [
+      {
+       "op": "qty.share"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -48,7 +50,20 @@
       6,
       3
      ],
-     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place"
+     "reason": "write 360 degrees, 360, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s15",
+        "span": 13
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -65,10 +80,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -82,10 +99,12 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -96,10 +115,20 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 hundreds used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s2#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -110,10 +139,20 @@
      ],
      "result": 1,
      "reason": "take the hundreds used from the hundreds there are: 3 − 2",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#2",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -124,10 +163,12 @@
      ],
      "result": 16,
      "reason": "1 hundred left and 6 tens make 16 tens",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -144,10 +185,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -161,10 +204,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -175,10 +220,20 @@
      ],
      "result": 16,
      "reason": "8 × 2 = 16 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s2#2"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s12",
@@ -189,10 +244,20 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 16 − 16: nothing is left",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s11"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -203,10 +268,12 @@
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -217,10 +284,12 @@
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -232,10 +301,12 @@
      ],
      "result": 180,
      "reason": "read the quotient: the groups from each place off the chart: 180",
-     "aux": {
-      "key": "divide:div.qdigit",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

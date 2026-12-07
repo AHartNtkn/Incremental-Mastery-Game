@@ -32,10 +32,20 @@
      ],
      "result": 12,
      "reason": "multiply the wholes by the parts in one whole: 3 × 4",
-     "aux": {
-      "key": "to_improper:p0,whole_as#0",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:frac.whole_as#0,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:w",
+         "step:s1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -46,10 +56,20 @@
      ],
      "result": 13,
      "reason": "add the parts in the wholes and the extra parts: 12 + 1",
-     "aux": {
-      "key": "to_improper:multiply,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:n"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -63,9 +83,11 @@
       4
      ],
      "reason": "13 parts of size 1/4 is 13/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }

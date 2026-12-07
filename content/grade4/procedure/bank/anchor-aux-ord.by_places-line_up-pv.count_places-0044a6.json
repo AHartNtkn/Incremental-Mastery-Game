@@ -1,0 +1,88 @@
+{
+ "id": "anchor-aux-ord.by_places-line_up-pv.count_places-0044a6",
+ "family": "step:aux:ord.by_places:line_up:pv.count_places",
+ "numbers": "sampled (the work of order_whole.407ead79 before step s9)",
+ "params": {
+  "inputs": [
+   "given:s5",
+   "given:s6",
+   "given:s7",
+   "given:s8"
+  ],
+  "rule": "ord.by_places"
+ },
+ "givens": {
+  "a": 508412,
+  "b": 580142,
+  "c": 508142,
+  "d": 581024,
+  "s1": [
+   2,
+   1,
+   4,
+   8,
+   0,
+   5
+  ],
+  "s2": [
+   2,
+   4,
+   1,
+   0,
+   8,
+   5
+  ],
+  "s3": [
+   2,
+   4,
+   1,
+   8,
+   0,
+   5
+  ],
+  "s4": [
+   4,
+   2,
+   0,
+   1,
+   8,
+   5
+  ],
+  "s5": 6,
+  "s6": 6,
+  "s7": 6,
+  "s8": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ord.by_places",
+     "inputs": [
+      "given:s5",
+      "given:s6",
+      "given:s7",
+      "given:s8"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "reason": "order them by how many places they have: fewer places, smaller number",
+     "aux": [
+      {
+       "key": "line_up:pv.count_places",
+       "op": "ord.by_places"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:ord.by_places:line_up:pv.count_places"
+}

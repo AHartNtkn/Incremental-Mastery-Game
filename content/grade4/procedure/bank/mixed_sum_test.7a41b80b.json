@@ -31,7 +31,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -84,9 +84,11 @@
      ],
      "result": true,
      "reason": "7 parts over and 7 parts over",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -97,9 +99,11 @@
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match",
-     "aux": {
-      "op": "logic.and"
-     }
+     "aux": [
+      {
+       "op": "logic.and"
+      }
+     ]
     }
    ]
   },
@@ -122,7 +126,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -168,10 +172,20 @@
      ],
      "result": 15,
      "reason": "add the parts in the wholes and the extra parts: 8 + 7",
-     "aux": {
-      "key": "to_improper:p1,whole_as#0",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "given:t_n"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -182,9 +196,11 @@
      ],
      "result": true,
      "reason": "15 parts and 15 parts",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

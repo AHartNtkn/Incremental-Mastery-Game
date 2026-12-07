@@ -50,10 +50,12 @@
      ],
      "result": 13,
      "reason": "add the ones digits: 6 + 7",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -69,10 +71,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -85,10 +89,12 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -98,10 +104,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 13 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -112,10 +120,12 @@
      ],
      "result": 9,
      "reason": "add the tens digits: 8 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -126,10 +136,12 @@
      ],
      "result": 10,
      "reason": "and the 1 carried into the tens: 9 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -145,10 +157,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -161,10 +175,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -174,10 +190,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -188,10 +206,12 @@
      ],
      "result": 8,
      "reason": "add the hundreds digits: 3 + 5",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -202,10 +222,12 @@
      ],
      "result": 9,
      "reason": "and the 1 carried into the hundreds: 8 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -221,10 +243,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -238,10 +262,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -257,10 +283,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -273,10 +301,12 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -286,10 +316,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 13 goes to the ten-thousands as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -300,10 +332,12 @@
      ],
      "result": 8,
      "reason": "and the 1 carried into the ten-thousands: 7 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -319,10 +353,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -335,10 +371,12 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -353,10 +391,12 @@
      ],
      "result": 283903,
      "reason": "read the sum off the chart: 283903",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

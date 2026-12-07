@@ -57,9 +57,11 @@
       4
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -112,9 +114,11 @@
       "inches"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -151,9 +155,11 @@
       4
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -164,9 +170,19 @@
      ],
      "result": 10,
      "reason": "add the length and the same again: 5 + 5",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -177,9 +193,19 @@
      ],
      "result": 8,
      "reason": "add the width and the same again: 4 + 4",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#2",
+         "step:s2#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -190,9 +216,19 @@
      ],
      "result": 18,
      "reason": "add two lengths and two widths: 10 + 8",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -215,9 +251,11 @@
       "inches"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -254,9 +292,11 @@
       4
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -267,9 +307,19 @@
      ],
      "result": 9,
      "reason": "add the length and the width: 5 + 4",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -280,9 +330,19 @@
      ],
      "result": 18,
      "reason": "add a length and a width and the same again: 9 + 9",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -305,9 +365,11 @@
       "inches"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

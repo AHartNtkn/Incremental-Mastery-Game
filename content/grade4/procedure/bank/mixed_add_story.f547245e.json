@@ -67,7 +67,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -97,9 +97,11 @@
       "keep the fraction"
      ],
      "feature": "the parts make at least one whole",
-     "aux": {
-      "op": "mix.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "mix.decide_keep"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -113,9 +115,19 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:d"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -138,9 +150,11 @@
       4
      ],
      "reason": "the 2 parts over, of size 1/4, are 2/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -157,9 +171,11 @@
       ]
      ],
      "reason": "2 2/4",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -201,7 +217,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -227,10 +243,20 @@
      ],
      "result": 7,
      "reason": "add the parts in the wholes and the extra parts: 4 + 3",
-     "aux": {
-      "key": "to_improper:p1,whole_as#0",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "given:n1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -241,9 +267,19 @@
      ],
      "result": 10,
      "reason": "add the first number's parts and the second number's parts: 7 + 3",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:n2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -273,10 +309,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -287,10 +325,20 @@
      ],
      "result": 8,
      "reason": "2 groups of 4 use up 8",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:d"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -301,10 +349,20 @@
      ],
      "result": 2,
      "reason": "take what is used from what there is: 10 − 8",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s8"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -318,9 +376,11 @@
       4
      ],
      "reason": "the 2 parts over, of size 1/4, are 2/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -337,9 +397,11 @@
       ]
      ],
      "reason": "2 2/4",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

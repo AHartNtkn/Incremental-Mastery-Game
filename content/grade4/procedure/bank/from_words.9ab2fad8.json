@@ -29,9 +29,11 @@
      ],
      "result": 14,
      "reason": "read the thousands: “fourteen”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -41,9 +43,11 @@
      ],
      "result": 14000,
      "reason": "14 thousand is 14,000",
-     "aux": {
-      "op": "name.thousand"
-     }
+     "aux": [
+      {
+       "op": "name.thousand"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -53,9 +57,11 @@
      ],
      "result": 205,
      "reason": "read the rest: “two hundred five”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -66,9 +72,19 @@
      ],
      "result": 14205,
      "reason": "add the thousands and the rest: 14000 + 205",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

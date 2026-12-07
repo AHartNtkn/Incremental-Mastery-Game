@@ -25,10 +25,7 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the equal parts of the first model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the first model"
     },
     {
      "id": "s2",
@@ -37,10 +34,7 @@
       "given:models#0"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the first model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the first model"
     },
     {
      "id": "s3",
@@ -49,10 +43,7 @@
       "given:models#1"
      ],
      "result": 8,
-     "reason": "count the equal parts of the second model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the second model"
     },
     {
      "id": "s4",
@@ -61,10 +52,7 @@
       "given:models#1"
      ],
      "result": 7,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s5",
@@ -81,7 +69,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s6",
@@ -126,7 +114,21 @@
       6,
       1
      ],
-     "reason": "write one number, 16, in the place-value chart, one digit per place"
+     "reason": "write one number, 16, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s8"
+        ],
+        "out": "step:s15",
+        "span": 8
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -167,10 +169,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -186,10 +190,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -203,10 +209,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -222,10 +230,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -240,10 +250,12 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     }
    ]
   },
@@ -258,10 +270,7 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the equal parts of the first model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the first model"
     },
     {
      "id": "s2",
@@ -270,10 +279,7 @@
       "given:models#0"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the first model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the first model"
     },
     {
      "id": "s3",
@@ -282,10 +288,7 @@
       "given:models#1"
      ],
      "result": 8,
-     "reason": "count the equal parts of the second model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the second model"
     },
     {
      "id": "s4",
@@ -294,10 +297,7 @@
       "given:models#1"
      ],
      "result": 7,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s5",
@@ -314,7 +314,7 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s6",
@@ -360,10 +360,12 @@
      ],
      "result": "<",
      "reason": "the same number of parts: twenty-firsts are smaller than sixteenths, so 14/21 is less than 14/16",
-     "aux": {
-      "key": "frac_compare:multiply",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:mul.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     }
    ]
   },
@@ -378,10 +380,7 @@
       "given:models#0"
      ],
      "result": 3,
-     "reason": "count the equal parts of the first model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the first model"
     },
     {
      "id": "s2",
@@ -390,10 +389,7 @@
       "given:models#0"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the first model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the first model"
     },
     {
      "id": "s3",
@@ -402,10 +398,7 @@
       "given:models#1"
      ],
      "result": 8,
-     "reason": "count the equal parts of the second model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the second model"
     },
     {
      "id": "s4",
@@ -414,10 +407,7 @@
       "given:models#1"
      ],
      "result": 7,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s5",
@@ -450,10 +440,12 @@
      ],
      "result": ">",
      "reason": "each is 1 part short of a whole: thirds are larger than eighths, so the first piece missing is larger",
-     "aux": {
-      "key": "frac_compare:missing_part_fact,p1,p3",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:p1,sub.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -463,10 +455,12 @@
      ],
      "result": "<",
      "reason": "the larger the piece missing from the whole, the smaller the fraction",
-     "aux": {
-      "key": "frac_compare:frac.via_numerators",
-      "op": "frac.via_gap"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:frac.via_numerators",
+       "op": "frac.via_gap"
+      }
+     ]
     }
    ]
   }

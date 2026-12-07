@@ -3,7 +3,7 @@
  "types": {
   "add.decide_carry": "carry or not",
   "add.digit_on": "add a digit on",
-  "add.fact": "add two digits",
+  "add.fact": "add a digit",
   "ang.decide_inner": "which protractor scale",
   "ang.full_turn": "degrees in a full turn",
   "ang.is_straight": "is it a straight angle",
@@ -84,7 +84,7 @@
   "pv.all_zero": "all zeros in a place",
   "pv.bring_down": "bring a digit down",
   "pv.combine": "put the digits together",
-  "pv.compose": "read the answer off the chart",
+  "pv.compose": "read digits as one number",
   "pv.count_places": "count the places",
   "pv.decide_no_term": "a term or none",
   "pv.div10": "divide by ten",
@@ -92,7 +92,7 @@
   "pv.ones": "keep the ones",
   "pv.place_of": "find a digit's place",
   "pv.place_of_unit": "the place a unit names",
-  "pv.place_ratio": "ten times the place",
+  "pv.place_ratio": "how many times larger, by the places moved",
   "pv.split": "write in the chart",
   "pv.tens_count": "how many tens",
   "pv.times_pow10": "times ten, a hundred or a thousand",
@@ -124,8 +124,8 @@
   "rnd.decide_down_half": "past halfway or not",
   "sub.decide_lend_here": "take one here or further",
   "sub.decide_no_regroup": "regroup or not",
-  "sub.fact": "subtract two digits",
-  "sub.self": "a digit take itself",
+  "sub.fact": "subtract within the facts",
+  "sub.self": "a number take itself",
   "test.divides": "in the times table",
   "test.ends_0_or_5": "ends in 0 or 5",
   "test.equal": "the same number",
@@ -140,39 +140,14 @@
   "name.thousand": "read a number of thousands",
   "frac.decide_scale_first": "which fraction to rewrite",
   "copy": "bring a value down",
-  "ans.state": "write the answer"
+  "ans.state": "write the answer",
+  "frac.decide_num_scale_first": "which fraction to scale"
  },
  "methods": {
   "expanded": {
    "title": "writing a number in expanded form",
    "params": [
     "the number"
-   ]
-  },
-  "column_add_many": {
-   "title": "column addition",
-   "params": [
-    "the numbers added"
-   ]
-  },
-  "column_sub": {
-   "title": "column subtraction",
-   "params": [
-    "the top number",
-    "the number taken away"
-   ]
-  },
-  "sub_many": {
-   "title": "taking several parts away",
-   "params": [
-    "the whole",
-    "the parts taken away"
-   ]
-  },
-  "add_many": {
-   "title": "adding several numbers",
-   "params": [
-    "the numbers added"
    ]
   },
   "partial_products": {
@@ -201,13 +176,6 @@
     "a number compared"
    ]
   },
-  "round_half": {
-   "title": "rounding by the halfway number",
-   "params": [
-    "the number",
-    "the unit rounded to"
-   ]
-  },
   "round_digit": {
    "title": "rounding by the next digit",
    "params": [
@@ -222,20 +190,6 @@
     "the first denominator",
     "the second numerator",
     "the second denominator"
-   ]
-  },
-  "against_half": {
-   "title": "comparing with one half",
-   "params": [
-    "the numerator",
-    "the denominator"
-   ]
-  },
-  "against_one": {
-   "title": "comparing with one whole",
-   "params": [
-    "the numerator",
-    "the denominator"
    ]
   },
   "frac_compare": {
@@ -262,40 +216,6 @@
     "the second mixed number"
    ]
   },
-  "mixed_add": {
-   "title": "adding mixed numbers",
-   "params": [
-    "the first wholes",
-    "the first numerator",
-    "the second wholes",
-    "the second numerator",
-    "the denominator"
-   ]
-  },
-  "mixed_sub": {
-   "title": "subtracting mixed numbers",
-   "params": [
-    "the first wholes",
-    "the first numerator",
-    "the second wholes",
-    "the second numerator",
-    "the denominator"
-   ]
-  },
-  "make_wholes": {
-   "title": "making wholes from parts",
-   "params": [
-    "the parts",
-    "the parts in a whole"
-   ]
-  },
-  "missing_part_of": {
-   "title": "finding a missing part",
-   "params": [
-    "the whole",
-    "the known parts"
-   ]
-  },
   "insert_all": {
    "title": "ordering by inserting",
    "params": [
@@ -303,37 +223,37 @@
     "the comparison"
    ]
   },
-  "line_up": {
-   "title": "ordering by lining up places",
+  "columns": {
+   "title": "adding or subtracting in columns",
    "params": [
-    "the numbers ordered"
+    "the numbers stacked (the top one, when subtracting)",
+    "the number taken away"
    ]
+  },
+  "any": {
+   "title": "any written method"
   }
  },
  "helpers": {
-  "add_many": "the sum",
-  "column_add_many": "the column sum",
-  "column_sub": "the difference",
-  "sub_any": "the difference",
   "common_scale": "the scaled fractions",
-  "compare": "the comparison",
-  "compare_big": "the comparison",
-  "count_places": "the counts of places",
-  "divide": "the quotient and what is left",
-  "divides": "whether it divides",
-  "fact_or_one": "the product",
-  "multiply": "the product",
-  "quotient": "the quotient",
-  "value": "the place values",
-  "whole_as": "one whole as parts",
   "left": "what is left over",
   "fac.one#0": "the number tried",
   "fac.one#1": "its partner",
-  "whole_as#0": "one whole as parts",
   "dec.read#1": "the decimal's parts",
   "pv.tens_count": "the carry",
-  "cmp.digits": "the comparison of the digits",
+  "cmp.digits": "the comparison",
   "div.qdigit": "the quotient's digits",
-  "pv.unit_product": "the place of the product"
+  "pv.unit_product": "the place of the product",
+  "mul.fact": "the product",
+  "div.fact": "the quotient",
+  "test.divides": "whether it divides"
+ },
+ "ops": {
+  "add.fact": "add",
+  "sub.fact": "subtract",
+  "mul.fact": "multiply",
+  "div.fact": "divide (an exact quotient)",
+  "cmp.digits": "compare",
+  "test.divides": "whether one number divides another"
  }
 }

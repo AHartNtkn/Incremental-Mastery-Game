@@ -37,9 +37,11 @@
       4
      ],
      "reason": "15 parts of size 1/4 is 15/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -56,7 +58,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -100,7 +102,21 @@
       5,
       1
      ],
-     "reason": "write the numerator, 15, in the place-value chart, one digit per place"
+     "reason": "write the numerator, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s5"
+        ],
+        "out": "step:s15",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -111,10 +127,20 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -125,10 +151,12 @@
      ],
      "result": 50,
      "reason": "1 ten × 5 = 5 tens, which is 50",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -139,10 +167,20 @@
      ],
      "result": 25,
      "reason": "the ones digit of the numerator times the ones digit of the scale: 5 × 5 = 25",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s5"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -177,10 +215,12 @@
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -191,10 +231,12 @@
      ],
      "result": 7,
      "reason": "add the tens digits: 5 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -210,10 +252,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -227,10 +271,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -242,7 +288,21 @@
       5,
       7
      ],
-     "reason": "write one number, 75, in the place-value chart, one digit per place"
+     "reason": "write one number, 75, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "given:c_n"
+        ],
+        "out": "step:s22",
+        "span": 8
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -283,10 +343,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -302,10 +364,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -319,10 +383,12 @@
      "after": [
       "step:s21"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -338,10 +404,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -356,10 +424,12 @@
      "after": [
       "step:s23"
      ],
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -370,9 +440,11 @@
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -402,9 +474,11 @@
       4
      ],
      "reason": "15 parts of size 1/4 is 15/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -421,7 +495,7 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -447,9 +521,11 @@
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -479,9 +555,11 @@
       4
      ],
      "reason": "15 parts of size 1/4 is 15/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -533,10 +611,12 @@
      ],
      "result": ">",
      "reason": "2 places and 1 place",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -552,10 +632,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -611,10 +693,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -630,10 +714,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -647,10 +733,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -666,10 +754,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -683,10 +773,12 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "key": "frac_compare:against_one",
-      "op": "frac.via_benchmark"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:against_one",
+       "op": "frac.via_benchmark"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -697,9 +789,11 @@
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

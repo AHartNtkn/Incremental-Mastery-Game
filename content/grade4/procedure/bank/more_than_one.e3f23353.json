@@ -43,9 +43,19 @@
      ],
      "result": ">",
      "reason": "5 parts against the 2 parts in one whole",
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -56,9 +66,11 @@
      ],
      "result": true,
      "reason": "more parts than one whole holds means more than 1",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

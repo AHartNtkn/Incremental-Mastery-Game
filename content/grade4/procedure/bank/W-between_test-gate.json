@@ -50,10 +50,12 @@
       "compare the fractions"
      ],
      "feature": "the wholes are equal",
-     "aux": {
-      "key": "compare_mixed:compare",
-      "op": "mix.decide_wholes_differ"
-     }
+     "aux": [
+      {
+       "key": "compare_mixed:cmp.digits",
+       "op": "mix.decide_wholes_differ"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -67,9 +69,11 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -95,10 +99,12 @@
       "compare the fractions"
      ],
      "feature": "the wholes are equal",
-     "aux": {
-      "key": "compare_mixed:compare",
-      "op": "mix.decide_wholes_differ"
-     }
+     "aux": [
+      {
+       "key": "compare_mixed:cmp.digits",
+       "op": "mix.decide_wholes_differ"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -115,7 +121,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "after": [
       "step:s5"
      ]
@@ -161,10 +167,20 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:hi#1",
+         "step:s8"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -175,10 +191,20 @@
      ],
      "result": "<",
      "reason": "both in eighths: compare how many, 3 and 4",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:mid#1",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -190,10 +216,12 @@
      ],
      "result": "<",
      "reason": "same-size parts: 3 < 4, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -204,9 +232,11 @@
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -217,9 +247,11 @@
      ],
      "result": true,
      "reason": "between means both",
-     "aux": {
-      "op": "logic.and"
-     }
+     "aux": [
+      {
+       "op": "logic.and"
+      }
+     ]
     }
    ]
   },
@@ -251,10 +283,12 @@
       "compare the fractions"
      ],
      "feature": "the wholes are equal",
-     "aux": {
-      "key": "compare_mixed:compare",
-      "op": "mix.decide_wholes_differ"
-     }
+     "aux": [
+      {
+       "key": "compare_mixed:cmp.digits",
+       "op": "mix.decide_wholes_differ"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -268,9 +302,11 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -296,10 +332,12 @@
       "compare the fractions"
      ],
      "feature": "the wholes are equal",
-     "aux": {
-      "key": "compare_mixed:compare",
-      "op": "mix.decide_wholes_differ"
-     }
+     "aux": [
+      {
+       "key": "compare_mixed:cmp.digits",
+       "op": "mix.decide_wholes_differ"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -322,10 +360,20 @@
      ],
      "result": "<",
      "reason": "6 against the 8 parts of the whole: the first fraction is less than one half",
-     "aux": {
-      "key": "against_half:mul.double,p1",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "against_half:mul.double,p1",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "given:mid#2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -345,10 +393,20 @@
      ],
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
-     "aux": {
-      "key": "against_half:mul.double,p1",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "against_half:mul.double,p1",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:hi#2"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -359,10 +417,12 @@
      ],
      "result": "<",
      "reason": "where each falls against one half settles it",
-     "aux": {
-      "key": "frac_compare:against_half",
-      "op": "frac.via_benchmark"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:against_half",
+       "op": "frac.via_benchmark"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -373,9 +433,11 @@
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -386,9 +448,11 @@
      ],
      "result": true,
      "reason": "between means both",
-     "aux": {
-      "op": "logic.and"
-     }
+     "aux": [
+      {
+       "op": "logic.and"
+      }
+     ]
     }
    ]
   }

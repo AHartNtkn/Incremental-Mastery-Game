@@ -42,10 +42,7 @@
       "step:s2#0"
      ],
      "result": false,
-     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5",
-     "aux": {
-      "op": "test.ends_0_or_5"
-     }
+     "reason": "the ones digit is 3: a number is a multiple of 5 when its ones digit is 0 or 5"
     },
     {
      "id": "s4",
@@ -56,9 +53,11 @@
      ],
      "result": false,
      "reason": "both must hold",
-     "aux": {
-      "op": "logic.and"
-     }
+     "aux": [
+      {
+       "op": "logic.and"
+      }
+     ]
     }
    ]
   },
@@ -103,10 +102,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -120,10 +121,12 @@
      "after": [
       "step:s3"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -134,10 +137,20 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:k"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -148,10 +161,20 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 6 − 5",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -162,10 +185,12 @@
      ],
      "result": 13,
      "reason": "1 ten left and 3 ones make 13 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -182,10 +207,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -199,10 +226,12 @@
      "after": [
       "step:s8"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -213,10 +242,20 @@
      ],
      "result": 10,
      "reason": "2 × 5 = 10 ones used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:k"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -228,7 +267,21 @@
       0,
       1
      ],
-     "reason": "write the ones used, 10, in the place-value chart, one digit per place"
+     "reason": "write the ones used, 10, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s10"
+        ],
+        "out": "step:s12",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s12",
@@ -239,10 +292,12 @@
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -259,10 +314,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -276,10 +333,20 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s11#1"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s15",
@@ -288,10 +355,7 @@
       "step:s12"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide",
-     "aux": {
-      "op": "test.zero"
-     }
+     "reason": "3 left over: it does not divide"
     },
     {
      "id": "s16",
@@ -302,9 +366,11 @@
      ],
      "result": false,
      "reason": "both must hold",
-     "aux": {
-      "op": "logic.and"
-     }
+     "aux": [
+      {
+       "op": "logic.and"
+      }
+     ]
     }
    ]
   }

@@ -23,8 +23,9 @@ figure of rays, a protractor reading) are displayed objects, not numbers:
 what a learner counts or reads off them is a step (`cnt.*`, `line.*`,
 `ang.*`). A story is displayed as its text, with its quantities; which operation a
 clause states, read as a relation with its known quantities in place
-(`rel.*`), the method where two are taught (`meth.*`) and what to do with a
-remainder (`rem.*`) are steps.
+(`rel.*`) and what to do with a remainder (`rem.*`) are steps. The method,
+where two are taught (`meth.*`), is written as a step and kept only where a
+learner can choose wrong (note 140; `tools/build.py` free_choices).
 
 Revised after the first trace review (the first trace review).
 """
@@ -729,6 +730,12 @@ PRODUCTIONS = {
     "frac.decide_num_same": _decision(_num_scale, "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_num_scale": _decision(_num_scale, "scale one fraction", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_num_scale_both": _decision(_num_scale, "use the product of the numerators", 2, lambda v: _int(*v) and min(v) >= 1),
+    # which fraction is scaled when one numerator is a multiple of the other: the one with fewer parts
+    # (inputs: the two numerators; read off the values, so a decision, note 151 §5)
+    "frac.decide_num_scale_first": _decision(lambda v: "scale the first" if v[1] % v[0] == 0 else "scale the second", "scale the first", 2,
+                                             lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1] and (v[1] % v[0] == 0 or v[0] % v[1] == 0)),
+    "frac.decide_num_scale_second": _decision(lambda v: "scale the first" if v[1] % v[0] == 0 else "scale the second", "scale the second", 2,
+                                              lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1] and (v[1] % v[0] == 0 or v[0] % v[1] == 0)),
     "frac.as_whole": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     # a straight angle measures 180° (input: the clause that names it)
     "ang.straight": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: _part(v[0]) and any(a.get("named") == "straight" for a in v[0]["asks"])),
@@ -875,6 +882,7 @@ ONE_DECISION = {
     'frac.decide_num_same': ['frac.decide_num_same', 'frac.decide_num_scale', 'frac.decide_num_scale_both'],
     'frac.decide_same': ['frac.decide_same', 'frac.decide_scale_both', 'frac.decide_scale_one'],
     'frac.decide_scale_first': ['frac.decide_scale_first', 'frac.decide_scale_second'],
+    'frac.decide_num_scale_first': ['frac.decide_num_scale_first', 'frac.decide_num_scale_second'],
     'ins.decide_here': ['ins.decide_here', 'ins.decide_lower'],
     'mix.decide_keep': ['mix.decide_keep', 'mix.decide_make_whole'],
     'mix.decide_no_trade': ['mix.decide_no_trade', 'mix.decide_trade'],
@@ -887,7 +895,8 @@ ONE_DECISION = {
     'sub.decide_lend_here': ['sub.decide_lend_here', 'sub.decide_look_further'],
     'sub.decide_no_regroup': ['sub.decide_no_regroup', 'sub.decide_regroup'],
 }
-# old name -> (production, the option it used to pick): kept for the anchor reasons (tools/split_anchor.py)
+# each option's production -> (the decision, the option): the reasons are written per option
+# (tools/single_step.py) and the ports per production, under these names
 MERGED = {}
 for _canon, _members in ONE_DECISION.items():
     for _m in _members:
@@ -1030,6 +1039,8 @@ PORTS = {
     'frac.decide_num_same': [["number", "number"]],
     'frac.decide_num_scale': [["number", "number"]],
     'frac.decide_num_scale_both': [["number", "number"]],
+    'frac.decide_num_scale_first': [["number", "number"]],
+    'frac.decide_num_scale_second': [["number", "number"]],
     'frac.decide_same': [["number", "number"]],
     'frac.decide_scale_first': [["number", "number"]],
     'frac.decide_scale_second': [["number", "number"]],

@@ -48,10 +48,12 @@
       "round down"
      ],
      "feature": "the digit to the right of the rounding place is 5 or more",
-     "aux": {
-      "key": "round_digit:p0[]",
-      "op": "rnd.decide_down"
-     }
+     "aux": [
+      {
+       "key": "round_digit:p0[]",
+       "op": "rnd.decide_down"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -64,10 +66,12 @@
      "after": [
       "step:s3"
      ],
-     "aux": {
-      "key": "round_digit:p0[]",
-      "op": "pv.zero_out"
-     }
+     "aux": [
+      {
+       "key": "round_digit:p0[]",
+       "op": "pv.zero_out"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -77,10 +81,12 @@
      ],
      "result": 0,
      "reason": "0 in the tens",
-     "aux": {
-      "key": "round_digit:p0[]",
-      "op": "pv.zero_out"
-     }
+     "aux": [
+      {
+       "key": "round_digit:p0[]",
+       "op": "pv.zero_out"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -90,10 +96,12 @@
      ],
      "result": 3,
      "reason": "the hundreds stay 3",
-     "aux": {
-      "key": "round_digit:p0[]",
-      "op": "copy"
-     }
+     "aux": [
+      {
+       "key": "round_digit:p0[]",
+       "op": "copy"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -103,10 +111,12 @@
      ],
      "result": 7,
      "reason": "the thousands stay 7",
-     "aux": {
-      "key": "round_digit:p0[]",
-      "op": "copy"
-     }
+     "aux": [
+      {
+       "key": "round_digit:p0[]",
+       "op": "copy"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -119,10 +129,12 @@
      ],
      "result": 7300,
      "reason": "read the rounded number off the chart: 7300",
-     "aux": {
-      "key": "round_digit:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -133,9 +145,11 @@
      ],
      "result": false,
      "reason": "it rounds to 7,300; the statement says 7,400",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   },
@@ -174,10 +188,12 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
-     "aux": {
-      "key": "round_half:p0[]",
-      "op": "pv.zero_out"
-     },
+     "aux": [
+      {
+       "key": "round_half:p0[]",
+       "op": "pv.zero_out"
+      }
+     ],
      "after": [
       "step:s2"
      ]
@@ -190,10 +206,12 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
-     "aux": {
-      "key": "round_half:p0[]",
-      "op": "pv.zero_out"
-     },
+     "aux": [
+      {
+       "key": "round_half:p0[]",
+       "op": "pv.zero_out"
+      }
+     ],
      "after": [
       "step:s2"
      ]
@@ -206,10 +224,12 @@
      ],
      "result": 3,
      "reason": "the multiple below: the hundreds stay 3",
-     "aux": {
-      "key": "round_half:p0[]",
-      "op": "copy"
-     },
+     "aux": [
+      {
+       "key": "round_half:p0[]",
+       "op": "copy"
+      }
+     ],
      "after": [
       "step:s2"
      ]
@@ -222,10 +242,12 @@
      ],
      "result": 7,
      "reason": "the multiple below: the thousands stay 7",
-     "aux": {
-      "key": "round_half:p0[]",
-      "op": "copy"
-     },
+     "aux": [
+      {
+       "key": "round_half:p0[]",
+       "op": "copy"
+      }
+     ],
      "after": [
       "step:s2"
      ]
@@ -241,10 +263,12 @@
      ],
      "result": 7300,
      "reason": "read the multiple below off the chart: 7300",
-     "aux": {
-      "key": "round_half:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -264,10 +288,20 @@
      ],
      "result": 7350,
      "reason": "add the multiple below and half the unit: 7300 + 50",
-     "aux": {
-      "key": "round_half:as_number,pv.half_unit",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "round_half:pv.compose,pv.half_unit",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s8"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -276,7 +310,21 @@
       "step:s1"
      ],
      "result": 4,
-     "reason": "count the places of the number: 4"
+     "reason": "count the places of the number: 4",
+     "aux": [
+      {
+       "key": "round_half:add.fact,p0",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s9"
+        ],
+        "out": "step:s19",
+        "span": 11
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -310,10 +358,12 @@
      ],
      "result": "=",
      "reason": "4 places and 4 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -329,10 +379,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -346,10 +398,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -365,10 +419,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -382,10 +438,12 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -401,10 +459,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -418,10 +478,12 @@
      "after": [
       "step:s18"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -437,10 +499,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -459,10 +523,12 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "round_half:compare",
-      "op": "rnd.decide_down_half"
-     }
+     "aux": [
+      {
+       "key": "round_half:cmp.digits",
+       "op": "rnd.decide_down_half"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -476,9 +542,11 @@
      "after": [
       "step:s21"
      ],
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

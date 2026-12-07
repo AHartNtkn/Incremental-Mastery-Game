@@ -29,10 +29,7 @@
       "given:shapes#0"
      ],
      "result": 12,
-     "reason": "shape 1: count its equal parts",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "shape 1: count its equal parts"
     },
     {
      "id": "s2",
@@ -41,10 +38,7 @@
       "given:shapes#0"
      ],
      "result": 12,
-     "reason": "shape 1: count the shaded parts",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "shape 1: count the shaded parts"
     },
     {
      "id": "s3",
@@ -55,9 +49,11 @@
      ],
      "result": 1,
      "reason": "shape 1: 12/12 is 1 whole",
-     "aux": {
-      "op": "frac.as_whole"
-     }
+     "aux": [
+      {
+       "op": "frac.as_whole"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -66,10 +62,7 @@
       "given:shapes#1"
      ],
      "result": 12,
-     "reason": "shape 2: count its equal parts",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "shape 2: count its equal parts"
     },
     {
      "id": "s5",
@@ -78,10 +71,7 @@
       "given:shapes#1"
      ],
      "result": 12,
-     "reason": "shape 2: count the shaded parts",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "shape 2: count the shaded parts"
     },
     {
      "id": "s6",
@@ -92,9 +82,11 @@
      ],
      "result": 1,
      "reason": "shape 2: 12/12 is 1 whole",
-     "aux": {
-      "op": "frac.as_whole"
-     }
+     "aux": [
+      {
+       "op": "frac.as_whole"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -103,10 +95,7 @@
       "given:shapes#2"
      ],
      "result": 12,
-     "reason": "shape 3: count its equal parts",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "shape 3: count its equal parts"
     },
     {
      "id": "s8",
@@ -115,10 +104,7 @@
       "given:shapes#2"
      ],
      "result": 5,
-     "reason": "shape 3: count the shaded parts",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "shape 3: count the shaded parts"
     },
     {
      "id": "s9",
@@ -142,9 +128,11 @@
       12
      ],
      "reason": "the last shape: 5 parts of size 1/12 is 5/12",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -161,9 +149,11 @@
       ]
      ],
      "reason": "2 wholes and 5/12",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

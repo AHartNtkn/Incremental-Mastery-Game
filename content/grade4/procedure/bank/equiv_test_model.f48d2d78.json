@@ -48,7 +48,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -91,10 +91,20 @@
      ],
      "result": 6,
      "reason": "multiply the numerator by the scale: 3 × 2",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -105,10 +115,20 @@
      ],
      "result": ">",
      "reason": "both in eighths: compare how many, 6 and 5",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -120,10 +140,12 @@
      ],
      "result": ">",
      "reason": "same-size parts: 6 > 5, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -134,9 +156,11 @@
      ],
      "result": false,
      "reason": "the model shows the fraction only if the relation is =: it is >, so it does not",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -177,7 +201,7 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -223,10 +247,12 @@
      ],
      "result": ">",
      "reason": "the same number of parts: twentieths are larger than twenty-fourths, so 15/20 is greater than 15/24",
-     "aux": {
-      "key": "frac_compare:multiply",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:mul.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -237,9 +263,11 @@
      ],
      "result": false,
      "reason": "the model shows the fraction only if the relation is =: it is >, so it does not",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

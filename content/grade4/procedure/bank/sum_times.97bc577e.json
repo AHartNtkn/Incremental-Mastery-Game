@@ -78,7 +78,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -99,9 +99,11 @@
      "after": [
       "step:s1"
      ],
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -137,9 +139,11 @@
       15
      ],
      "reason": "equal groups, 5 and 15, and the total is wanted: it is the product of the two (5 × 15/8)",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -151,7 +155,20 @@
       5,
       1
      ],
-     "reason": "write the parts in one day, 15, in the place-value chart, one digit per place"
+     "reason": "write the parts in one day, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s5#2"
+        ],
+        "out": "step:s15",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -162,10 +179,20 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s5#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -176,10 +203,12 @@
      ],
      "result": 50,
      "reason": "1 ten × 5 = 5 tens, which is 50",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -190,10 +219,20 @@
      ],
      "result": 25,
      "reason": "the ones digit of the parts in one day times the ones digit of the days: 5 × 5 = 25",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s5#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -228,10 +267,12 @@
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -242,10 +283,12 @@
      ],
      "result": 7,
      "reason": "add the tens digits: 5 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -261,10 +304,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -278,10 +323,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -311,10 +358,12 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -325,10 +374,20 @@
      ],
      "result": 72,
      "reason": "9 groups of 8 use up 72",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s17",
+         "given:d"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s19",
@@ -340,7 +399,21 @@
       2,
       7
      ],
-     "reason": "write what is used, 72, in the place-value chart, one digit per place"
+     "reason": "write what is used, 72, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "step:s18"
+        ],
+        "out": "step:s21",
+        "span": 5
+       }
+      }
+     ]
     },
     {
      "id": "s20",
@@ -357,10 +430,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -374,10 +449,20 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s19#0"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s22",
@@ -394,10 +479,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -411,10 +498,20 @@
      "after": [
       "step:s22"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s19#1"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s24",
@@ -428,9 +525,11 @@
       8
      ],
      "reason": "the 3 parts over, of size 1/8, are 3/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -447,9 +546,11 @@
       ]
      ],
      "reason": "9 3/8",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -472,7 +573,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -493,9 +594,11 @@
      "after": [
       "step:s1"
      ],
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -511,9 +614,11 @@
       7
      ],
      "reason": "equal groups, 5 and 7, and the total is wanted: it is the product of the two (5 × 7/8)",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -524,9 +629,19 @@
      ],
      "result": 35,
      "reason": "multiply the days by the parts in one run: 5 × 7",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -542,9 +657,11 @@
       5
      ],
      "reason": "equal groups, 5 and 5, and the total is wanted: it is the product of the two (5 × 5/8)",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -555,9 +672,19 @@
      ],
      "result": 25,
      "reason": "multiply the days by the parts in one run: 5 × 5",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s5#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -573,9 +700,11 @@
       3
      ],
      "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/8)",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -586,9 +715,19 @@
      ],
      "result": 15,
      "reason": "multiply the days by the parts in one run: 5 × 3",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s7#1",
+         "step:s7#2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -635,10 +774,12 @@
      ],
      "result": 10,
      "reason": "add the ones digits: 5 + 5",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -649,10 +790,12 @@
      ],
      "result": 15,
      "reason": "and the next ones digit: 10 + 5",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -668,10 +811,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -684,10 +829,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -697,10 +844,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 15 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -711,10 +860,12 @@
      ],
      "result": 5,
      "reason": "add the tens digits: 3 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -725,10 +876,12 @@
      ],
      "result": 6,
      "reason": "and the next tens digit: 5 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -739,10 +892,12 @@
      ],
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -758,10 +913,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -775,10 +932,12 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -808,10 +967,12 @@
      "after": [
       "step:s22"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -822,10 +983,20 @@
      ],
      "result": 72,
      "reason": "9 groups of 8 use up 72",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "given:d"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s25",
@@ -837,7 +1008,21 @@
       2,
       7
      ],
-     "reason": "write what is used, 72, in the place-value chart, one digit per place"
+     "reason": "write what is used, 72, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s24"
+        ],
+        "out": "step:s27",
+        "span": 5
+       }
+      }
+     ]
     },
     {
      "id": "s26",
@@ -854,10 +1039,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -871,10 +1058,20 @@
      "after": [
       "step:s26"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "step:s25#0"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s28",
@@ -891,10 +1088,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -908,10 +1107,20 @@
      "after": [
       "step:s28"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s19",
+         "step:s25#1"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s30",
@@ -925,9 +1134,11 @@
       8
      ],
      "reason": "the 3 parts over, of size 1/8, are 3/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s31",
@@ -944,9 +1155,11 @@
       ]
      ],
      "reason": "9 3/8",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

@@ -57,9 +57,11 @@
       5
      ],
      "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum",
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -74,9 +76,11 @@
       4
      ],
      "reason": "2 4/8 cups used are taken away from the flour the baker has: what is left is the rest",
-     "aux": {
-      "op": "rel.take_away"
-     }
+     "aux": [
+      {
+       "op": "rel.take_away"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -93,7 +97,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -133,10 +137,12 @@
       "keep the fraction"
      ],
      "feature": "the parts make at least one whole",
-     "aux": {
-      "key": "mixed_add:add_any,p4",
-      "op": "mix.decide_keep"
-     }
+     "aux": [
+      {
+       "key": "mixed_add:add.fact,p4",
+       "op": "mix.decide_keep"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -192,9 +198,11 @@
       8
      ],
      "reason": "the 3 parts over, of size 1/8, are 3/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -211,9 +219,11 @@
       ]
      ],
      "reason": "5 3/8",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -235,9 +245,11 @@
       5
      ],
      "reason": "3 2/8 cups and 4 5/8 cups more are put together: the flour the baker has is their sum",
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -252,9 +264,11 @@
       4
      ],
      "reason": "2 4/8 cups used are taken away from the flour the baker has: what is left is the rest",
-     "aux": {
-      "op": "rel.take_away"
-     }
+     "aux": [
+      {
+       "op": "rel.take_away"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -271,7 +285,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -297,10 +311,20 @@
      ],
      "result": 24,
      "reason": "multiply the wholes by the parts in one whole: 3 × 8",
-     "aux": {
-      "key": "to_improper:p0,whole_as#0",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:frac.whole_as#0,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s4#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -311,10 +335,20 @@
      ],
      "result": 26,
      "reason": "add the parts in the wholes and the extra parts: 24 + 2",
-     "aux": {
-      "key": "to_improper:multiply,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s1#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -325,10 +359,20 @@
      ],
      "result": 32,
      "reason": "multiply the wholes by the parts in one whole: 4 × 8",
-     "aux": {
-      "key": "to_improper:p0,whole_as#0",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:frac.whole_as#0,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#3",
+         "step:s4#0"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -339,10 +383,20 @@
      ],
      "result": 37,
      "reason": "add the parts in the wholes and the extra parts: 32 + 5",
-     "aux": {
-      "key": "to_improper:multiply,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s1#4"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -353,10 +407,20 @@
      ],
      "result": 16,
      "reason": "multiply the wholes by the parts in one whole: 2 × 8",
-     "aux": {
-      "key": "to_improper:p0,whole_as#0",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:frac.whole_as#0,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s4#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -367,10 +431,20 @@
      ],
      "result": 20,
      "reason": "add the parts in the wholes and the extra parts: 16 + 4",
-     "aux": {
-      "key": "to_improper:multiply,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s2#2"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -382,7 +456,20 @@
       7,
       3
      ],
-     "reason": "write the second number's parts, 37, in the place-value chart, one digit per place"
+     "reason": "write the second number's parts, 37, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s8"
+        ],
+        "out": "step:s20",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s12",
@@ -405,10 +492,12 @@
      ],
      "result": 13,
      "reason": "add the ones digits: 7 + 6",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -424,10 +513,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -440,10 +531,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -453,10 +546,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 13 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -467,10 +562,12 @@
      ],
      "result": 5,
      "reason": "add the tens digits: 3 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -481,10 +578,12 @@
      ],
      "result": 6,
      "reason": "and the 1 carried into the tens: 5 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -500,10 +599,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -517,10 +618,12 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -532,7 +635,20 @@
       0,
       2
      ],
-     "reason": "write the parts taken away, 20, in the place-value chart, one digit per place"
+     "reason": "write the parts taken away, 20, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s10"
+        ],
+        "out": "step:s25",
+        "span": 5
+       }
+      }
+     ]
     },
     {
      "id": "s22",
@@ -543,10 +659,12 @@
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -563,10 +681,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -580,10 +700,20 @@
      "after": [
       "step:s23"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s21#1"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s25",
@@ -594,10 +724,12 @@
      ],
      "result": 43,
      "reason": "read the difference off the chart: 43",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -627,10 +759,12 @@
      "after": [
       "step:s26"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -641,10 +775,20 @@
      ],
      "result": 40,
      "reason": "5 groups of 8 use up 40",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "given:d"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s29",
@@ -656,7 +800,21 @@
       0,
       4
      ],
-     "reason": "write what is used, 40, in the place-value chart, one digit per place"
+     "reason": "write what is used, 40, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s25",
+         "step:s28"
+        ],
+        "out": "step:s30",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s30",
@@ -667,10 +825,12 @@
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s31",
@@ -687,10 +847,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s32",
@@ -704,10 +866,20 @@
      "after": [
       "step:s31"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "step:s29#1"
+        ],
+        "out": "step:s32",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s33",
@@ -721,9 +893,11 @@
       8
      ],
      "reason": "the 3 parts over, of size 1/8, are 3/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -740,9 +914,11 @@
       ]
      ],
      "reason": "5 3/8",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

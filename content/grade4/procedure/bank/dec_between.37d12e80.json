@@ -49,7 +49,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -92,10 +92,20 @@
      ],
      "result": 120,
      "reason": "12 × 10: each digit moves 1 place up",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -105,9 +115,11 @@
      ],
      "result": 121,
      "reason": "one more: 121",
-     "aux": {
-      "op": "cnt.next"
-     }
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -120,7 +132,20 @@
       2,
       1
      ],
-     "reason": "write one number, 121, in the place-value chart, one digit per place"
+     "reason": "write one number, 121, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s2#0"
+        ],
+        "out": "step:s16",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -162,10 +187,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -181,10 +208,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -198,10 +227,12 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -217,10 +248,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -234,10 +267,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -253,10 +288,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -271,9 +308,11 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -284,9 +323,11 @@
      ],
      "result": "1.21",
      "reason": "121 hundredths as a decimal",
-     "aux": {
-      "op": "dec.write"
-     }
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
     }
    ]
   },
@@ -333,7 +374,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -376,10 +417,20 @@
      ],
      "result": 120,
      "reason": "12 × 10: each digit moves 1 place up",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -390,9 +441,11 @@
      ],
      "result": 127,
      "reason": "try 127",
-     "aux": {
-      "op": "cnt.choose"
-     }
+     "aux": [
+      {
+       "op": "cnt.choose"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -405,7 +458,20 @@
       2,
       1
      ],
-     "reason": "write one number, 127, in the place-value chart, one digit per place"
+     "reason": "write one number, 127, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s6"
+        ],
+        "out": "step:s18",
+        "span": 11
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -447,10 +513,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -466,10 +534,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -483,10 +553,12 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -502,10 +574,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -519,10 +593,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -538,10 +614,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -555,10 +633,12 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -570,9 +650,11 @@
      ],
      "result": ">",
      "reason": "same-size parts: 127 > 120, so the fractions compare the same way",
-     "aux": {
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -585,7 +667,20 @@
       3,
       1
      ],
-     "reason": "write the other number, 135, in the place-value chart, one digit per place"
+     "reason": "write the other number, 135, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s2#0"
+        ],
+        "out": "step:s26",
+        "span": 8
+       }
+      }
+     ]
     },
     {
      "id": "s21",
@@ -605,10 +700,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -624,10 +721,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -641,10 +740,12 @@
      "after": [
       "step:s23"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -660,10 +761,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -677,10 +780,12 @@
      "after": [
       "step:s25"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -696,10 +801,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -714,9 +821,11 @@
      "after": [
       "step:s27"
      ],
-     "aux": {
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -733,9 +842,11 @@
       "try another"
      ],
      "feature": "the number is above the lower bound and below the upper one",
-     "aux": {
-      "op": "cnt.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cnt.decide_keep"
+      }
+     ]
     },
     {
      "id": "s30",
@@ -749,9 +860,11 @@
      "after": [
       "step:s29"
      ],
-     "aux": {
-      "op": "dec.write"
-     }
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
     }
    ]
   }

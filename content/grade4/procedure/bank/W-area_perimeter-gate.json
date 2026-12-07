@@ -52,9 +52,11 @@
       3
      ],
      "reason": "a rectangle 7 by 3 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {
-      "op": "rel.area"
-     }
+     "aux": [
+      {
+       "op": "rel.area"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -65,9 +67,19 @@
      ],
      "result": 21,
      "reason": "multiply the length by the width: 7 × 3",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -83,9 +95,11 @@
       3
      ],
      "reason": "a rectangle has two sides of 7 and two of 3",
-     "aux": {
-      "op": "geo.rect_sides"
-     }
+     "aux": [
+      {
+       "op": "geo.rect_sides"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -103,9 +117,11 @@
       3
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -149,9 +165,11 @@
       20
      ],
      "reason": "the area and the perimeter",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -172,9 +190,11 @@
       3
      ],
      "reason": "a rectangle 7 by 3 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {
-      "op": "rel.area"
-     }
+     "aux": [
+      {
+       "op": "rel.area"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -185,9 +205,19 @@
      ],
      "result": 21,
      "reason": "multiply the length by the width: 7 × 3",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -203,9 +233,11 @@
       3
      ],
      "reason": "a rectangle has two sides of 7 and two of 3",
-     "aux": {
-      "op": "geo.rect_sides"
-     }
+     "aux": [
+      {
+       "op": "geo.rect_sides"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -223,9 +255,11 @@
       3
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -236,9 +270,19 @@
      ],
      "result": 14,
      "reason": "add the length and the same again: 7 + 7",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s4#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -249,9 +293,19 @@
      ],
      "result": 6,
      "reason": "add the width and the same again: 3 + 3",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4#2",
+         "step:s4#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -262,9 +316,19 @@
      ],
      "result": 20,
      "reason": "add two lengths and two widths: 14 + 6",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -278,9 +342,11 @@
       20
      ],
      "reason": "the area and the perimeter",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -301,9 +367,11 @@
       3
      ],
      "reason": "a rectangle 7 by 3 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {
-      "op": "rel.area"
-     }
+     "aux": [
+      {
+       "op": "rel.area"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -314,9 +382,19 @@
      ],
      "result": 21,
      "reason": "multiply the length by the width: 7 × 3",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -332,9 +410,11 @@
       3
      ],
      "reason": "a rectangle has two sides of 7 and two of 3",
-     "aux": {
-      "op": "geo.rect_sides"
-     }
+     "aux": [
+      {
+       "op": "geo.rect_sides"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -352,9 +432,11 @@
       3
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -365,9 +447,19 @@
      ],
      "result": 10,
      "reason": "add the length and the width: 7 + 3",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s4#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -379,7 +471,20 @@
       0,
       1
      ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s5"
+        ],
+        "out": "step:s10",
+        "span": 5
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -390,10 +495,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -404,10 +511,12 @@
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -423,10 +532,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -440,10 +551,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -457,9 +570,11 @@
       20
      ],
      "reason": "the area and the perimeter",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

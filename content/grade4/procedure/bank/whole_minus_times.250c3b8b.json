@@ -51,9 +51,11 @@
       1
      ],
      "reason": "equal groups, 9 and 1, and the total is wanted: it is the product of the two (9 × 1/4)",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -64,9 +66,19 @@
      ],
      "result": 9,
      "reason": "9 × 1 is 9",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -89,9 +101,19 @@
      ],
      "result": 16,
      "reason": "multiply the pounds by the parts in one pound: 4 × 4",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:whole",
+         "step:s3#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -108,9 +130,11 @@
       9
      ],
      "reason": "9 taken from 16: what is left is the other part of 16",
-     "aux": {
-      "op": "rel.take_away"
-     }
+     "aux": [
+      {
+       "op": "rel.take_away"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -121,9 +145,19 @@
      ],
      "result": 7,
      "reason": "take the parts used from the parts the cook had: 16 − 9",
-     "aux": {
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s5#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -153,10 +187,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -167,10 +203,20 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:a_d"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -181,10 +227,20 @@
      ],
      "result": 3,
      "reason": "take what is used from what there is: 7 − 4",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -198,9 +254,11 @@
       4
      ],
      "reason": "the 3 parts over, of size 1/4, are 3/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -217,9 +275,11 @@
       ]
      ],
      "reason": "1 3/4",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

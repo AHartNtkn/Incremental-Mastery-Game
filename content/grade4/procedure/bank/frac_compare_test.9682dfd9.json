@@ -28,7 +28,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -73,7 +73,21 @@
       5,
       1
      ],
-     "reason": "write one number, 15, in the place-value chart, one digit per place"
+     "reason": "write one number, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s13",
+        "span": 9
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -114,10 +128,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -133,10 +149,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -150,10 +168,12 @@
      "after": [
       "step:s10"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -169,10 +189,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -186,10 +208,12 @@
      "after": [
       "step:s12"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -201,10 +225,12 @@
      ],
      "result": ">",
      "reason": "same-size parts: 15 > 12, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -215,9 +241,11 @@
      ],
      "result": false,
      "reason": "the statement says =; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -240,7 +268,7 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -286,10 +314,12 @@
      ],
      "result": ">",
      "reason": "the same number of parts: twelfths are larger than fifteenths, so 6/12 is greater than 6/15",
-     "aux": {
-      "key": "frac_compare:multiply",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:mul.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -300,9 +330,11 @@
      ],
      "result": false,
      "reason": "the statement says =; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -341,10 +373,12 @@
      ],
      "result": "<",
      "reason": "each is 3 parts short of a whole: sixths are smaller than fifths, so the first piece missing is smaller",
-     "aux": {
-      "key": "frac_compare:missing_part_fact,p1,p3",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:p1,sub.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -354,10 +388,12 @@
      ],
      "result": ">",
      "reason": "the larger the piece missing from the whole, the smaller the fraction",
-     "aux": {
-      "key": "frac_compare:frac.via_numerators",
-      "op": "frac.via_gap"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:frac.via_numerators",
+       "op": "frac.via_gap"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -368,9 +404,11 @@
      ],
      "result": false,
      "reason": "the statement says =; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -396,10 +434,20 @@
      ],
      "result": "=",
      "reason": "6 against the 6 parts of the whole: the first fraction is exactly one half",
-     "aux": {
-      "key": "against_half:mul.double,p1",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "against_half:mul.double,p1",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:a_d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -419,10 +467,20 @@
      ],
      "result": "<",
      "reason": "4 against the 5 parts of the whole: the second fraction is less than one half",
-     "aux": {
-      "key": "against_half:mul.double,p1",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "against_half:mul.double,p1",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:c_d"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -433,10 +491,12 @@
      ],
      "result": ">",
      "reason": "where each falls against one half settles it",
-     "aux": {
-      "key": "frac_compare:against_half",
-      "op": "frac.via_benchmark"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:against_half",
+       "op": "frac.via_benchmark"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -447,9 +507,11 @@
      ],
      "result": false,
      "reason": "the statement says =; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

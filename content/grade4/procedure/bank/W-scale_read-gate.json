@@ -37,9 +37,11 @@
       5
      ],
      "reason": "10 cut into 5 equal intervals: one interval times 5 makes 10",
-     "aux": {
-      "op": "qty.share"
-     }
+     "aux": [
+      {
+       "op": "qty.share"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -50,9 +52,19 @@
      ],
      "result": 2,
      "reason": "10 ÷ 5: 5 × 2 = 10",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -71,9 +83,11 @@
      ],
      "result": 2,
      "reason": "the level is 1 interval up: one interval's worth, 2",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

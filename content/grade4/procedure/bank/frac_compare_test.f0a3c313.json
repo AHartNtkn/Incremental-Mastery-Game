@@ -28,7 +28,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -72,10 +72,20 @@
      ],
      "result": ">",
      "reason": "both in twenty-fourths: compare how many, 8 and 6",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -87,10 +97,12 @@
      ],
      "result": ">",
      "reason": "same-size parts: 8 > 6, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -101,9 +113,11 @@
      ],
      "result": false,
      "reason": "the statement says <; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

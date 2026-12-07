@@ -32,9 +32,11 @@
      ],
      "result": 8,
      "reason": "one less: 8",
-     "aux": {
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -45,9 +47,11 @@
      ],
      "result": "0.08",
      "reason": "8 hundredths as a decimal",
-     "aux": {
-      "op": "dec.write"
-     }
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
     }
    ]
   },
@@ -75,9 +79,11 @@
      ],
      "result": 4,
      "reason": "try 4",
-     "aux": {
-      "op": "cnt.choose"
-     }
+     "aux": [
+      {
+       "op": "cnt.choose"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -88,9 +94,19 @@
      ],
      "result": "<",
      "reason": "4 against 9",
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -102,9 +118,11 @@
      ],
      "result": "<",
      "reason": "same-size parts: 4 < 9, so the fractions compare the same way",
-     "aux": {
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -120,9 +138,11 @@
       "try another"
      ],
      "feature": "the number is above the lower bound and below the upper one",
-     "aux": {
-      "op": "cnt.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cnt.decide_keep"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -136,9 +156,11 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "op": "dec.write"
-     }
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
     }
    ]
   }

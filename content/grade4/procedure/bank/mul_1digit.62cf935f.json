@@ -32,10 +32,20 @@
      ],
      "result": 28,
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 7 × 4 = 28",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "given:b"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -46,10 +56,12 @@
      ],
      "result": 2800,
      "reason": "7 hundreds × 4 = 28 hundreds, which is 2,800",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     }
    ]
   }

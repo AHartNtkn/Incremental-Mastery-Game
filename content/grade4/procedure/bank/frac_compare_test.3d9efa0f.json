@@ -28,7 +28,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -71,10 +71,20 @@
      ],
      "result": 6,
      "reason": "multiply the numerator by the scale: 3 × 2",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -85,10 +95,20 @@
      ],
      "result": "<",
      "reason": "both in eighths: compare how many, 5 and 6",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -100,10 +120,12 @@
      ],
      "result": "<",
      "reason": "same-size parts: 5 < 6, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -114,9 +136,11 @@
      ],
      "result": false,
      "reason": "the statement says >; the fractions say <",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -139,7 +163,7 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -185,10 +209,12 @@
      ],
      "result": "<",
      "reason": "the same number of parts: twenty-fourths are smaller than twentieths, so 15/24 is less than 15/20",
-     "aux": {
-      "key": "frac_compare:multiply",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:mul.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -199,9 +225,11 @@
      ],
      "result": false,
      "reason": "the statement says >; the fractions say <",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

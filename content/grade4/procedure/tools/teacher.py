@@ -81,30 +81,52 @@ def _refs(v):
             yield from _refs(x)
 
 
-def helper(fn):
-    """A helper that picks its way by the values (a fact or a column method, one digit or several): what it
-    hands back stands in the caller's layout by the helper's name, however it was made and wherever the
-    helper was called from (note 151 §4: the rule cannot look at values)."""
-    @functools.wraps(fn)
-    def run(t, *a, **k):
-        before = len(t.steps)
-        out = fn(t, *a, **k)
-        if t.stack:
-            for r in _refs(out):
-                kind, _, sid = r.ref.partition(":")
-                if kind == "step" and int(sid.partition("#")[0][1:]) > before:
-                    t.came[(t.stack[-1], r.ref)] = ("part", fn.__name__)
-        return out
-    return run
+def helper(op):
+    """An operation the methods' text calls, which picks its form by the values (a fact or a column method, one
+    digit or several): `op` names it as the text calls it, by its fact (note 151 §4: the rule cannot look at
+    values). A call from a method's text (or from outside every method) is one choice of inputs, whatever form
+    the values give the operation: its where-step is keyed by `op` and the inputs' positions, and is written on
+    the first step the call writes. Steps the operation writes itself on those inputs carry no where-step of
+    their own; a taught method run inside it places its steps in its own layout. What the call hands back
+    stands in the caller's layout by `op`, however it was made."""
+    def deco(fn):
+        @functools.wraps(fn)
+        def run(t, *a, **k):
+            here = t.stack[-1] if t.stack else None
+            if t.calls and t.calls[-1]["run"] == here:      # called by an operation in its own form: the same call
+                return fn(t, *a, **k)
+            ins = [x for x in a if isinstance(x, Ref)]
+            call = {"run": here, "first": len(t.steps), "binding": t._binding(op, ins)}
+            t.calls.append(call)
+            try:
+                out = fn(t, *a, **k)
+            finally:
+                t.calls.pop()
+            if call["binding"] and len(t.steps) > call["first"]:
+                # the call's operands, what it hands back and how many steps it took, for its anchor
+                # (split_anchor.where_step), which poses the choice with the operation done on it
+                outs = [r.ref for r in _refs(out)]
+                call["binding"]["call"] = {"inputs": [i.ref for i in ins], "out": outs[0] if len(outs) == 1 else None,
+                                           "span": len(t.steps) - call["first"]}
+                t.steps[call["first"]].setdefault("aux", []).insert(0, call["binding"])
+            if t.stack:
+                for r in _refs(out):
+                    t.came[(here, r.ref)] = ("part", op)
+            return out
+        run.op = op
+        return run
+    return deco
 
 
-def taught(fn=None, *, same=()):
+def taught(fn=None, *, same=(), layout=None):
     """A taught method: every step its run writes records the method (note 151 §4 (a)). The solution writer
     knows which taught method it is running, so nothing about it is inferred. The step's inputs are placed
     in the method's layout by `Trace._where`. `same`: groups of parameters the method treats alike (the two
-    numbers compared), whose positions are one class: the rule that takes the first takes the second."""
+    numbers compared), whose positions are one class: the rule that takes the first takes the second.
+    `layout`: methods written on one layout by the same rules (adding and subtracting in columns) are keyed by
+    the layout, so a rule they share is one where-step."""
     if fn is None:
-        return lambda f: taught(f, same=same)
+        return lambda f: taught(f, same=same, layout=layout)
     alike = {j: min(g) for g in same for j in g}
     @functools.wraps(fn)
     def run(t, *args, **kw):
@@ -112,7 +134,8 @@ def taught(fn=None, *, same=()):
         rid = len(t.runs)
         # a run started by an operation the caller passed in stands, for the caller, in that parameter's place
         tag = t.tags[-1][1] if t.tags and t.tags[-1][0] == parent else None
-        t.runs.append({"name": fn.__name__, "code": fn.__code__, "params": args, "parent": parent, "tag": tag, "alike": alike})
+        t.runs.append({"name": fn.__name__, "layout": layout or fn.__name__, "code": fn.__code__, "params": args,
+                       "parent": parent, "tag": tag, "alike": alike})
 
         def given_op(j, f):
             """An operation passed to the method (the comparison an insertion makes): what it makes is the
@@ -167,6 +190,7 @@ class Trace:
         # (run, value) -> what handed the value to the run, the last to hand it on: ("run", a method run inside it
         # or an operation passed to it) or ("part", a helper the run's text calls)
         self.came = {}
+        self.calls = []    # the operation calls open (`helper`): the run whose text made each, and its where-step
 
     def pick(self, key, options, label):
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""
@@ -183,30 +207,41 @@ class Trace:
         return Ref(f"given:{name}", self.givens[name])
 
     def _returned(self, frame, event, value):
-        """Where a value came from in a method's layout: the part of the method's own text that handed it to
-        the method, whatever that part did inside, which can turn on the values. A method run inside this
-        one, or an operation passed to it, hands back its results (which stands even where the value is a
-        parameter); a helper its line calls (`sub_any`, `chart`, `fact_or_one`) hands back
-        a value whose place is still a parameter's when it is one. Set while a taught method runs,
-        as a profile hook on returns."""
+        """What an operation passed to a method (the comparison an insertion makes) hands back stands, for the
+        method, in that parameter's place, whatever the operation was. Set while a taught method runs, as a
+        profile hook on returns. Nothing else is read off the code's frames: a function that is neither a
+        taught method nor an operation (`helper`) is how the solver is written, not part of the layout, and
+        what it returns stands where the step that made it stands."""
         if event != "return" or not self.stack or frame.f_back is None:
             return
         run = self.stack[-1]
         if frame.f_back.f_code is not self.runs[run]["code"]:
             return
-        q, loc = frame.f_code.co_qualname, frame.f_locals
-        if q == "taught.<locals>.run":
-            return
-        elif q.endswith("given_op.<locals>.op"):
-            kind, name = "run", f"p{loc['j']}"
-        elif q == "helper.<locals>.run":
-            kind, name = "part", loc["fn"].__name__
-        elif frame.f_code.co_name.startswith(("<", "__")) or frame.f_code in _OWN:
-            return
-        else:
-            kind, name = "part", frame.f_code.co_name
-        for r in _refs(value):
-            self.came[(run, r.ref)] = (kind, name)
+        if frame.f_code.co_qualname.endswith("given_op.<locals>.op"):
+            for r in _refs(value):
+                self.came[(run, r.ref)] = ("run", f"p{frame.f_locals['j']}")
+
+    def label(self, ref, op):
+        """A value the method's text names as an operation's result, where the values decide whether that
+        operation is written at all (one whole is 1 × the parts in a whole): it stands where the operation's
+        result stands."""
+        if self.stack:
+            self.came[(self.stack[-1], ref.ref)] = ("run", op)
+        return ref
+
+    def _binding(self, op, inputs, pos=None, row=False):
+        """The where-step of choosing these inputs for `op` (note 151 §1, §4), or None: none when the statement
+        hands them all over, or when they are the method's own parameters taken whole, which its caller chose
+        (that choice is the caller's where-step)."""
+        if all(self._handed(i.ref) for i in inputs):
+            return None
+        if not self.stack:
+            return {"op": op}
+        key = pos if pos is not None else self._key(inputs, row)
+        where = [x for x in key.split(":", 1)[1].split(",") if x]
+        if where and all(re.fullmatch(r"p\d+", x) for x in where):
+            return None
+        return {"key": key, "op": op}
 
     def slot(self, new, old):
         """`new` takes `old`'s place in the method's layout (the last partner found, replaced by the next)."""
@@ -270,10 +305,15 @@ class Trace:
             return self.runs[r]["tag"] or self.runs[r]["name"]      # one cell or a number, as the values fall
         return P.RENAMED.get(self.raw[sid], self.raw[sid]) + part + mark
 
+    def _method(self, out):
+        """The key's method: the run's layout; a row read whole as one number is read by one rule whatever
+        method wrote it (`any`)."""
+        return "any" if out == ["row"] else self.runs[self.stack[-1]]["layout"]
+
     def at(self, *labels):
         """A position named by the method's text, as `_key` writes one: `t.at("left", cell)`."""
         out = sorted({x if isinstance(x, str) else self._where(x.ref) for x in labels})
-        return self.runs[self.stack[-1]]["name"] + ":" + ",".join(out)
+        return self._method(out) + ":" + ",".join(out)
 
     def _key(self, inputs, row=False):
         """The method and the positions of a step's inputs in its layout (note 151 §4 (a)), as a set: a position
@@ -281,14 +321,16 @@ class Trace:
         fills is the operation's own skill (a number times 1 puts the 1 second, whichever digit it is). A row
         read whole as one number is one position, the row, however its cells were made."""
         out = sorted({self._where(i.ref) for i in inputs if not i.ref.startswith("place:")})
-        if row and len(out) > 1:
+        if row:
             out = ["row"]
-        return self.runs[self.stack[-1]]["name"] + ":" + ",".join(out)
+        return self._method(out) + ":" + ",".join(out)
 
     def step(self, rule, inputs, reason, decision=None, result=None, inplace=False, row=False, site=None, pos=None):
-        """`site`: the operation as the method's text names it where the text picks the rule by the values (a
-        special case of a law, one digit or several, a place's term): the where-step is keyed by it, since the
-        rule that chooses the inputs cannot look at values (note 151 §4). By default the rule as written.
+        """`site`: the operation as the method's text names it where the text, not an operation call, picks the
+        rule by the values (a digit brought down with nothing, or only 0s, beside it; the sum of numbers that
+        share no place, written digit by digit): the where-step is keyed by it, since the rule that chooses the
+        inputs cannot look at values (note 151 §4). By default the rule as written; an operation call
+        (`helper`) names its own."""
         `pos`: where the inputs stand when the method's text names it and the values would otherwise decide it
         (what is left over in division, whichever way it was left); the inputs that only license the result
         (the 0s beside a digit brought down) are not chosen and stand nowhere."""
@@ -321,18 +363,17 @@ class Trace:
         if self.pending and not any(r.partition("#")[0] == f"step:{self.pending}" for r in st["inputs"]):
             st["after"] = [f"step:{self.pending}"]
         self.pending = sid if st.get("kind") == "decision" else None
-        # choosing the inputs is a step of its own unless the statement hands them all over (note 151 §1, §4)
-        if not all(self._handed(i.ref) for i in inputs):
+        # choosing the inputs is a step of its own (note 151 §1, §4), unless an operation call made here wrote
+        # the step on the inputs it was called with: that choice is the call's (`helper`)
+        if not (self.calls and self.calls[-1]["run"] == (self.stack[-1] if self.stack else None)):
             # the operation as the text's call names it: re-typing by the values is not the binding's (note 151 §4),
             # but a rename, or a relation read from quantities rather than a clause (another premise sort), is
             op = site or P.RENAMED.get(raw, raw)
             if P.QTY_RELATION.get(raw) == rule:
                 op = rule
-            key = (pos if pos is not None else self._key(inputs, row)) if self.stack else None
-            # inputs that are the method's own parameters, taken whole, were chosen by its caller (that choice is
-            # the caller's where-step): the method chooses nothing here
-            if key is None or not all(re.fullmatch(r"p\d+", x) for x in key.split(":", 1)[1].split(",") if x) or not key.split(":", 1)[1]:
-                st["aux"] = {"key": key, "op": op} if key is not None else {"op": op}
+            b = self._binding(op, inputs, pos, row)
+            if b:
+                st["aux"] = [b]
         self.vals[sid] = vals
         self.raw[sid] = raw
         if self.stack:
@@ -450,21 +491,22 @@ def chart(t, n, what="the number"):
     return t.charts[n.ref]
 
 
-def compose(t, digits, what, pos=None):
-    """digits: highest place first. Read the number off the chart."""
+def compose(t, digits, what):
+    """digits: highest place first. Read the number off the chart: a row of digits the work wrote, read whole as
+    one number, which is one position however its cells were made and whichever method wrote it."""
     if len(digits) == 1:
         return digits[0]
-    n = t.step("pv.compose", digits, f"read {what} off the chart: {''.join(str(d.value) for d in digits)}", row=True, pos=pos)
+    n = t.step("pv.compose", digits, f"read {what} off the chart: {''.join(str(d.value) for d in digits)}", row=True)
     t.charts[n.ref] = list(reversed(digits))   # its digits are already in the chart: later work uses them there
     return n
 
 
-def as_number(t, cells, what, pos=None):
+def as_number(t, cells, what):
     """A chart (lowest place first) read as one number; empty places above the highest digit are not written."""
     cells = list(cells)
     while len(cells) > 1 and cells[-1].value == 0:
         cells.pop()
-    return compose(t, list(reversed(cells)), what, pos)
+    return compose(t, list(reversed(cells)), what)
 
 
 def place(k):
@@ -530,7 +572,7 @@ def _plus(t, x, y, reason):
     return t.step("add.fact", [x, y], reason, inplace=True)
 
 
-@taught
+@taught(layout="columns")
 def column_add_many(t, nums, names, read=None):
     """Column addition of two or more numbers stacked once (LOG item 47). nums: numbers (Refs) or charts.
     Returns the sum's chart (lowest place first). Each column's digits are added in turn, then what was
@@ -575,10 +617,10 @@ def column_add_many(t, nums, names, read=None):
     if carry is not None:
         out.append(t.step("copy", [carry], f"write the carried {carry.value} in the {PLACE[n]}"))
     # the result read off as one number, by the method that wrote it (its last step, whoever called it)
-    return as_number(t, out, read, t.at("row")) if read else out
+    return as_number(t, out, read) if read else out
 
 
-@taught
+@taught(layout="columns")
 def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=0, read=None):
     """Column subtraction with regrouping. Returns the difference's chart (lowest place first, all places kept).
     A column with nothing taken away (no digit or a 0 below) brings its top digit down; it never needs
@@ -617,7 +659,7 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
         # the chart now shows crossed-out digits: a later use writes the number afresh (review 21 L-2)
         del t.charts[a.ref]
     # the result read off as one number, by the method that wrote it (its last step, whoever called it)
-    return as_number(t, out, read, t.at("row")) if read else out
+    return as_number(t, out, read) if read else out
 
 
 def _fact(rule, *vals):
@@ -647,26 +689,26 @@ def combine(t, refs, site=None):
     return t.step("pv.combine", refs, f"no two of them share a place: write each digit in its place, {v:,}", site=site)
 
 
-@helper
+@helper("add.fact")
 def add_any(t, a, b, wa="the first number", wb="the second number"):
     if b.value > a.value:      # a digit is added on to the larger number
         a, b, wa, wb = b, a, wb, wa
     if _fact("add.fact", a.value, b.value):
         return t.step("add.fact", [a, b], f"add {wa} and {wb}: {a.value} + {b.value}")
     if disjoint([a.value, b.value]):
-        return combine(t, [a, b], site="add.fact")
+        return combine(t, [a, b])
     return column_add(t, a, b, wa, wb, read="the sum")
 
 
-@helper
+@helper("sub.fact")
 def sub_digits(t, a, b, lead="take one number from the other: "):
     """a − b within the facts; a number minus itself is 0 whatever its size (sub.self; review 3 M6)."""
     if a.value == b.value:
-        return t.step("sub.self", [a, b], f"{lead}{a.value} − {a.value}: nothing is left", site="sub.fact")
+        return t.step("sub.self", [a, b], f"{lead}{a.value} − {a.value}: nothing is left")
     return t.step("sub.fact", [a, b], f"{lead}{a.value} − {b.value}")
 
 
-@helper
+@helper("sub.fact")
 def sub_any(t, a, b, wa="the larger number", wb="the number taken away", off=0):
     if _fact("sub.fact", a.value, b.value):
         return sub_digits(t, a, b, f"take {wb} from {wa}: ")
@@ -708,33 +750,33 @@ def _pow10(x):
     return x in (10, 100, 1000)
 
 
-def times_one(t, a, b, tail="", site=None):
+def times_one(t, a, b, tail=""):
     """A number times 1, or 1 times a number, is that number (review 3 M5, L2)."""
     one, other = (a, b) if a.value == 1 else (b, a)
-    return t.step("mul.one", [other, one], f"{a.value:,} × {b.value:,} is {other.value:,}{tail}", site=site)
+    return t.step("mul.one", [other, one], f"{a.value:,} × {b.value:,} is {other.value:,}{tail}")
 
 
-@helper
+@helper("mul.fact")
 def fact_or_one(t, a, b, reason, tail=""):
     if 1 in (a.value, b.value):
-        return times_one(t, a, b, tail, site="mul.fact")
+        return times_one(t, a, b, tail)
     return t.step("mul.fact", [a, b], reason)
 
 
-@helper
+@helper("mul.fact")
 def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     """a × b. A fact when both are one digit; 1 × a number is that number; a number times 10, 100 or
     1,000 shifts it; otherwise partial products: each nonzero place of one factor times each
     nonzero place of the other, then added. Where both places are above the ones, which place the
     product lands in is its own step (tens × tens make hundreds)."""
     if 1 in (a.value, b.value):
-        return times_one(t, a, b, site="mul.fact")
+        return times_one(t, a, b)
     if a.value <= 9 and b.value <= 9:
         return t.step("mul.fact", [a, b], f"multiply {wa} by {wb}: {a.value} × {b.value}")
     if _pow10(a.value) or _pow10(b.value):
         p, other = (a, b) if _pow10(a.value) else (b, a)
         if other.value <= 9_999:
-            return t.step("pv.times_pow10", [other, p], f"{other.value:,} × {p.value:,}: each digit moves {len(str(p.value)) - 1} place{'s' if p.value > 10 else ''} up", site="mul.fact")
+            return t.step("pv.times_pow10", [other, p], f"{other.value:,} × {p.value:,}: each digit moves {len(str(p.value)) - 1} place{'s' if p.value > 10 else ''} up")
     if b.value > 9 and a.value <= 9:
         a, b, wa, wb = b, a, wb, wa
     return partial_products(t, a, b, wa, wb)
@@ -825,17 +867,17 @@ def divide(t, a, b, what="the number being divided", need_q=True):
     return q, left
 
 
-@helper
+@helper("div.fact")
 def quotient(t, a, b, what="the number being divided"):
     """An exact quotient: by 1, or a number by itself, at once (review 3 M5); a fact when it is one;
     otherwise place by place."""
     if b.value == 1:
-        return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}", site="div.fact")
+        return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}")
     if a.value == b.value:
-        return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1", site="div.fact")
+        return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
     ok = lambda rule, v: P.PRODUCTIONS[rule]["in_bounds"](v)
     if ok("pv.div10", [a.value, b.value]):
-        return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}", site="div.fact")
+        return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
     if ok("div.fact", [a.value, b.value]):
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
@@ -844,6 +886,7 @@ def quotient(t, a, b, what="the number being divided"):
     return q
 
 
+@helper("test.divides")
 def divides(t, n, k, what="the number"):
     """Whether k divides n: a fact when n is in k's facts; otherwise divide and look at what is left, or,
     for 2, 5 and 10, read the ones digit. Both are written; the skill bag keeps the one the problems need
@@ -863,6 +906,7 @@ def divides(t, n, k, what="the number"):
 
 
 # ------------------------------------------------------------------ factors
+@helper("div.fact")
 def partner(t, n, K):
     """The other factor of a pair, once K is known to divide n: a fact, or the quotient already found."""
     if P.PRODUCTIONS["div.fact"]["in_bounds"]([n.value, K.value]):
@@ -945,7 +989,7 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
     return rel
 
 
-@helper
+@helper("cmp.digits")
 def compare(t, a, b, why, wa="one number", wb="the other number"):
     """Compare two whole numbers: two digits at once (`cmp.digits`), otherwise by places (`compare_big`).
     Every number of two or more places is compared the one way (P §7.3 "Ingredients": one schema, one step
@@ -1033,7 +1077,7 @@ def round_digit(t, n, unit, what="the number"):
 def common_scale(t, a_n, a_d, c_n, c_d):
     """Two fractions over one denominator, which is written (review 3 M1). Returns (num1, num2, den)."""
     opts = (["already the same", "scale one fraction", "use the product of the denominators"],
-            "the denominators are equal, or one is a multiple of the other")
+            "whether the denominators are equal, one is a multiple of the other, or neither")
     if a_d.value == c_d.value:
         t.step("frac.decide_same", [a_d, c_d], f"both are in {parts_name(a_d.value)} of the same whole: the parts are already the same size", opts)
         return a_n, c_n, a_d
@@ -1058,7 +1102,7 @@ def unit_counts(t, ns, d):
     several, that their parts are the same size is decided first (review 11 M-1)."""
     if len(ns) > 1:
         t.step("frac.decide_same", [d, d], f"all are in {parts_name(d.value)}: the parts are the same size, so the counts can be worked",
-               (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other"))
+               (["already the same", "scale one fraction", "use the product of the denominators"], "whether the denominators are equal, one is a multiple of the other, or neither"))
     # each numerator is the count of parts of size 1/d as displayed: a reading, not a step (P §7.16 rule 9)
     return list(ns)
 
@@ -1090,7 +1134,7 @@ def against_one(t, n, d, what):
     return known[(n.ref, d.ref)]
 
 
-@taught
+@taught(same=((0, 2), (1, 3)))
 def frac_compare(t, a_n, a_d, c_n, c_d):
     """The taught methods (§7.16 rule 11; LOG items 40, 66): over a common denominator always; against one
     half, or against one whole, when that settles it (the fractions fall on different sides of the benchmark,
@@ -1108,7 +1152,7 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
             t.step("frac.meth_numerators", [a_n, a_d, c_n, c_d], "the same number of parts, or made the same: compare the sizes of the parts", opts, result=m)
-            nopts = (["already the same", "scale one fraction", "use the product of the numerators"], "the numerators are equal, or one is a multiple of the other")
+            nopts = (["already the same", "scale one fraction", "use the product of the numerators"], "whether the numerators are equal, one is a multiple of the other, or neither")
             if a_n.value == c_n.value:
                 t.step("frac.decide_num_same", [a_n, c_n], f"both have {a_n.value} parts: the numerators are already the same", nopts)
             elif a_n.value % c_n.value and c_n.value % a_n.value:
@@ -1122,6 +1166,8 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                 # creating common numerators: scale the fraction with the smaller numerator (review 11 S-2)
                 t.step("frac.decide_num_same", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
                 big, small = (a_n, c_n) if a_n.value > c_n.value else (c_n, a_n)
+                which = (["scale the first", "scale the second"], "the first fraction has fewer parts")
+                t.step("frac.decide_num_scale_first", [a_n, c_n], f"the {'first' if small is a_n else 'second'} fraction has fewer parts: scale it", which)
                 k = quotient(t, big, small, "the larger numerator")
                 if small is a_n:
                     a_n, a_d = multiply(t, a_n, k, "the numerator", "the scale"), multiply(t, a_d, k, "the denominator", "the scale")
@@ -1175,7 +1221,8 @@ def whole_as(t, d):
 def to_improper(t, w, n, d):
     """Each whole is written as parts (`frac.whole_as`; LOG item 51), then w of them (review 13 M-2)."""
     one = whole_as(t, d)
-    a = one if w.value == 1 else multiply(t, w, one, "the wholes", "the parts in one whole")
+    # one whole is the parts in one whole (no product is written): it stands where w × those parts stands
+    a = t.label(one, "mul.fact") if w.value == 1 else multiply(t, w, one, "the wholes", "the parts in one whole")
     return add_any(t, a, n, "the parts in the wholes", "the extra parts")
 
 
@@ -1305,9 +1352,6 @@ def read_dec(t, x):
     """A decimal read as a count of its last place's unit: '0.37' is 37 hundredths."""
     r = t.step("dec.read", [x], f"{x.value}: {P._dec_read(x.value)[0]} {'hundredths' if P._dec_read(x.value)[1] == 100 else 'tenths'}")
     return r[0], r[1]
-
-
-_OWN = {f.__code__ for f in vars(Trace).values() if callable(f)} | {Ref.__getitem__.__code__}
 
 
 # ---- ordering several numbers (two taught methods)

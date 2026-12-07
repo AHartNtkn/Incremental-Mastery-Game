@@ -1,35 +1,32 @@
 {
  "id": "anchor-aux-test.zero-83f04e",
  "family": "step:aux:test.zero",
- "numbers": "sampled (the work of W-factor_test-test.ends_0_or_5 before step s14)",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s14)",
  "params": {
   "inputs": [
-   "given:s11"
+   "given:s12"
   ],
   "rule": "test.zero"
  },
  "givens": {
-  "n": 74,
-  "k": 5,
-  "s1": [
-   4,
-   7
+  "A": 36,
+  "l": 4,
+  "s1": 9,
+  "s2": 2,
+  "s3": [
+   6,
+   3
   ],
-  "s2": "divide",
-  "s3": 1,
-  "s4": 5,
-  "s5": 2,
-  "s6": 24,
-  "s7": "divide",
-  "s8": 4,
-  "s9": 20,
-  "s10": [
-   0,
-   2
-  ],
-  "s11": 4,
-  "s12": "no regroup",
-  "s13": 0
+  "s4": "divide",
+  "s5": 1,
+  "s6": 2,
+  "s7": 1,
+  "s8": 16,
+  "s9": "divide",
+  "s10": 8,
+  "s11": 16,
+  "s12": 0,
+  "s13": 18
  },
  "traces": [
   {
@@ -40,13 +37,15 @@
      "id": "s1",
      "rule": "test.zero",
      "inputs": [
-      "given:s11"
+      "given:s12"
      ],
-     "result": false,
-     "reason": "4 left over: it does not divide",
-     "aux": {
-      "op": "test.zero"
-     }
+     "result": true,
+     "reason": "0 left over",
+     "aux": [
+      {
+       "op": "test.zero"
+      }
+     ]
     }
    ]
   }

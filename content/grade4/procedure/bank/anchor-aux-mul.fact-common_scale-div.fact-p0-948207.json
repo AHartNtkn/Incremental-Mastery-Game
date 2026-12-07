@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-mul.fact-common_scale-div.fact-p0-948207",
+ "family": "step:aux:mul.fact:common_scale:div.fact,p0",
+ "numbers": "sampled (the work of equiv_test.f740124d before step s4)",
+ "params": {
+  "inputs": [
+   "given:a_n",
+   "given:s3"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a_n": 5,
+  "a_d": 4,
+  "c_n": 10,
+  "c_d": 8,
+  "stated": "=",
+  "s1": "scale one fraction",
+  "s2": "scale the first",
+  "s3": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:s3"
+     ],
+     "result": 10,
+     "reason": "multiply the numerator by the scale: 5 × 2",
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:common_scale:div.fact,p0"
+}

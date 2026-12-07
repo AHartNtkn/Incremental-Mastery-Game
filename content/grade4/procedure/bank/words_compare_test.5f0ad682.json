@@ -31,9 +31,11 @@
      ],
      "result": 52,
      "reason": "read the thousands: “fifty-two”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -43,9 +45,11 @@
      ],
      "result": 52000,
      "reason": "52 thousand is 52,000",
-     "aux": {
-      "op": "name.thousand"
-     }
+     "aux": [
+      {
+       "op": "name.thousand"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -55,9 +59,11 @@
      ],
      "result": 640,
      "reason": "read the rest: “six hundred forty”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -68,9 +74,19 @@
      ],
      "result": 52640,
      "reason": "add the thousands and the rest: 52000 + 640",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -129,10 +145,12 @@
      ],
      "result": "=",
      "reason": "5 places and 5 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -148,10 +166,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -165,10 +185,12 @@
      "after": [
       "step:s11"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -184,10 +206,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -201,10 +225,12 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -220,10 +246,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -237,10 +265,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -256,10 +286,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -273,10 +305,12 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -292,10 +326,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -309,9 +345,11 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

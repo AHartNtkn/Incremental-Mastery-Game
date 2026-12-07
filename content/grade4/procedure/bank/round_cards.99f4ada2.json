@@ -61,10 +61,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -81,10 +83,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -103,10 +107,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -119,10 +125,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -132,10 +140,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -146,10 +156,20 @@
      ],
      "result": 5,
      "reason": "subtract the tens digits: 10 − 5",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s3#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -159,10 +179,12 @@
      ],
      "result": 6,
      "reason": "nothing else in the hundreds: bring the 6 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -172,10 +194,12 @@
      ],
      "result": 9,
      "reason": "nothing else in the thousands: bring the 9 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -186,9 +210,19 @@
      ],
      "result": 9750,
      "reason": "add the target and half the unit: 9700 + 50",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:target",
+         "step:s1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -198,9 +232,11 @@
      ],
      "result": 9749,
      "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749",
-     "aux": {
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -215,9 +251,11 @@
       9
      ],
      "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place",
-     "aux": {
-      "op": "pv.split"
-     }
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -228,9 +266,11 @@
      ],
      "result": "=",
      "reason": "9 against 9, the thousands of 9,650",
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -246,9 +286,11 @@
       "too small"
      ],
      "feature": "the card is at least the digit of the least number in this place",
-     "aux": {
-      "op": "card.decide_fits_low"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_low"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -262,9 +304,11 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -280,9 +324,11 @@
       "too big"
      ],
      "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": {
-      "op": "card.decide_fits_high"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_high"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -301,9 +347,11 @@
       3
      ],
      "reason": "put the 9 in the thousands",
-     "aux": {
-      "op": "card.put"
-     }
+     "aux": [
+      {
+       "op": "card.put"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -319,9 +367,11 @@
       "no longer binds"
      ],
      "feature": "the card equals the bound's digit in this place",
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -340,9 +390,11 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -356,9 +408,11 @@
      "after": [
       "step:s21"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -374,9 +428,11 @@
       "too small"
      ],
      "feature": "the card is at least the digit of the least number in this place",
-     "aux": {
-      "op": "card.decide_fits_low"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_low"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -390,9 +446,11 @@
      "after": [
       "step:s23"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -408,9 +466,11 @@
       "too big"
      ],
      "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": {
-      "op": "card.decide_fits_high"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_high"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -428,9 +488,11 @@
       2
      ],
      "reason": "put the 6 in the hundreds",
-     "aux": {
-      "op": "card.put"
-     }
+     "aux": [
+      {
+       "op": "card.put"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -446,9 +508,11 @@
       "no longer binds"
      ],
      "feature": "the card equals the bound's digit in this place",
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -467,9 +531,11 @@
      "after": [
       "step:s27"
      ],
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -483,9 +549,11 @@
      "after": [
       "step:s28"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s30",
@@ -501,9 +569,11 @@
       "too small"
      ],
      "feature": "the card is at least the digit of the least number in this place",
-     "aux": {
-      "op": "card.decide_fits_low"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_low"
+      }
+     ]
     },
     {
      "id": "s31",
@@ -520,9 +590,11 @@
       1
      ],
      "reason": "put the 7 in the tens",
-     "aux": {
-      "op": "card.put"
-     }
+     "aux": [
+      {
+       "op": "card.put"
+      }
+     ]
     },
     {
      "id": "s32",
@@ -538,9 +610,11 @@
       "no longer binds"
      ],
      "feature": "the card equals the bound's digit in this place",
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s33",
@@ -556,9 +630,11 @@
      "after": [
       "step:s32"
      ],
-     "aux": {
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   },
@@ -610,10 +686,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -630,10 +708,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -652,10 +732,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -668,10 +750,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -681,10 +765,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -695,10 +781,20 @@
      ],
      "result": 5,
      "reason": "subtract the tens digits: 10 − 5",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s3#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -708,10 +804,12 @@
      ],
      "result": 6,
      "reason": "nothing else in the hundreds: bring the 6 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -721,10 +819,12 @@
      ],
      "result": 9,
      "reason": "nothing else in the thousands: bring the 9 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -735,9 +835,19 @@
      ],
      "result": 9750,
      "reason": "add the target and half the unit: 9700 + 50",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:target",
+         "step:s1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -747,9 +857,11 @@
      ],
      "result": 9749,
      "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749",
-     "aux": {
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -764,9 +876,11 @@
       9
      ],
      "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place",
-     "aux": {
-      "op": "pv.split"
-     }
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -777,9 +891,11 @@
      ],
      "result": "=",
      "reason": "9 against 9, the thousands of 9,650",
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -795,9 +911,11 @@
       "too small"
      ],
      "feature": "the card is at least the digit of the least number in this place",
-     "aux": {
-      "op": "card.decide_fits_low"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_low"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -811,9 +929,11 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -829,9 +949,11 @@
       "too big"
      ],
      "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": {
-      "op": "card.decide_fits_high"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_high"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -850,9 +972,11 @@
       3
      ],
      "reason": "put the 9 in the thousands",
-     "aux": {
-      "op": "card.put"
-     }
+     "aux": [
+      {
+       "op": "card.put"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -868,9 +992,11 @@
       "no longer binds"
      ],
      "feature": "the card equals the bound's digit in this place",
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -889,9 +1015,11 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -905,9 +1033,11 @@
      "after": [
       "step:s21"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -923,9 +1053,11 @@
       "too small"
      ],
      "feature": "the card is at least the digit of the least number in this place",
-     "aux": {
-      "op": "card.decide_fits_low"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_low"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -939,9 +1071,11 @@
      "after": [
       "step:s23"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -957,9 +1091,11 @@
       "too big"
      ],
      "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": {
-      "op": "card.decide_fits_high"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_high"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -977,9 +1113,11 @@
       2
      ],
      "reason": "put the 7 in the hundreds",
-     "aux": {
-      "op": "card.put"
-     }
+     "aux": [
+      {
+       "op": "card.put"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -995,9 +1133,11 @@
       "no longer binds"
      ],
      "feature": "the card equals the bound's digit in this place",
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -1016,9 +1156,11 @@
      "after": [
       "step:s27"
      ],
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -1032,9 +1174,11 @@
      "after": [
       "step:s28"
      ],
-     "aux": {
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s30",
@@ -1050,9 +1194,11 @@
       "too big"
      ],
      "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": {
-      "op": "card.decide_fits_high"
-     }
+     "aux": [
+      {
+       "op": "card.decide_fits_high"
+      }
+     ]
     },
     {
      "id": "s31",
@@ -1069,9 +1215,11 @@
       1
      ],
      "reason": "put the 2 in the tens",
-     "aux": {
-      "op": "card.put"
-     }
+     "aux": [
+      {
+       "op": "card.put"
+      }
+     ]
     },
     {
      "id": "s32",
@@ -1087,9 +1235,11 @@
       "no longer binds"
      ],
      "feature": "the card equals the bound's digit in this place",
-     "aux": {
-      "op": "card.decide_binds"
-     }
+     "aux": [
+      {
+       "op": "card.decide_binds"
+      }
+     ]
     },
     {
      "id": "s33",
@@ -1105,9 +1255,11 @@
      "after": [
       "step:s32"
      ],
-     "aux": {
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

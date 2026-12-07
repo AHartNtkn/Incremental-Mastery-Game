@@ -43,10 +43,20 @@
      ],
      "result": 7,
      "reason": "7 × 1 is 7",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s2#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -57,10 +67,12 @@
      ],
      "result": 70,
      "reason": "7 tens is 70",
-     "aux": {
-      "key": "partial_products:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -71,10 +83,12 @@
      ],
      "result": 10,
      "reason": "1 ten is 10",
-     "aux": {
-      "key": "partial_products:p1[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p1[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -85,10 +99,12 @@
      ],
      "result": 100,
      "reason": "tens times tens make hundreds",
-     "aux": {
-      "key": "partial_products:value",
-      "op": "pv.unit_product"
-     }
+     "aux": [
+      {
+       "key": "partial_products:pv.term",
+       "op": "pv.unit_product"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -99,10 +115,12 @@
      ],
      "result": 700,
      "reason": "7 hundreds: 70 × 10 = 700",
-     "aux": {
-      "key": "partial_products:fact_or_one,pv.unit_product",
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact,pv.unit_product",
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -113,10 +131,20 @@
      ],
      "result": 63,
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 7 × 9 = 63",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s2#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -127,10 +155,12 @@
      ],
      "result": 630,
      "reason": "7 tens × 9 = 63 tens, which is 630",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -141,10 +171,20 @@
      ],
      "result": 5,
      "reason": "5 × 1 is 5",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#1"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -155,10 +195,12 @@
      ],
      "result": 50,
      "reason": "5 × 1 ten = 5 tens, which is 50",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -169,10 +211,20 @@
      ],
      "result": 45,
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 5 × 9 = 45",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -235,10 +287,12 @@
      ],
      "result": 5,
      "reason": "5 and only 0s in the ones: bring the 5 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -249,10 +303,12 @@
      ],
      "result": 8,
      "reason": "add the tens digits: 3 + 5",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -263,10 +319,12 @@
      ],
      "result": 12,
      "reason": "and the next tens digit: 8 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -282,10 +340,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -298,10 +358,12 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -311,10 +373,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 12 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -325,10 +389,12 @@
      ],
      "result": 13,
      "reason": "add the hundreds digits: 7 + 6",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -339,10 +405,12 @@
      ],
      "result": 14,
      "reason": "and the 1 carried into the hundreds: 13 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -358,10 +426,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -374,10 +444,12 @@
      "after": [
       "step:s25"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -387,10 +459,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 14 goes to the thousands as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -400,10 +474,12 @@
      ],
      "result": 1,
      "reason": "write the carried 1 in the thousands",
-     "aux": {
-      "key": "column_add_many:pv.tens_count",
-      "op": "copy"
-     }
+     "aux": [
+      {
+       "key": "columns:pv.tens_count",
+       "op": "copy"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -416,10 +492,12 @@
      ],
      "result": 1425,
      "reason": "read the sum off the chart: 1425",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

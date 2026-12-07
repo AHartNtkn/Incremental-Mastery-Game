@@ -38,10 +38,7 @@
       "given:shapes#0"
      ],
      "result": 4,
-     "reason": "count the equal parts of shape 1: that is the denominator",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of shape 1: that is the denominator"
     },
     {
      "id": "s3",
@@ -50,10 +47,7 @@
       "given:shapes#1"
      ],
      "result": 4,
-     "reason": "count the equal parts of shape 2",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of shape 2"
     },
     {
      "id": "s4",
@@ -70,10 +64,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -85,10 +81,7 @@
      "reason": "count the equal parts of shape 3",
      "after": [
       "step:s4"
-     ],
-     "aux": {
-      "op": "cnt.parts"
-     }
+     ]
     },
     {
      "id": "s6",
@@ -105,10 +98,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -120,10 +115,7 @@
      "reason": "count the shaded parts of shape 1",
      "after": [
       "step:s6"
-     ],
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     ]
     },
     {
      "id": "s8",
@@ -132,10 +124,7 @@
       "given:shapes#1"
      ],
      "result": 1,
-     "reason": "count the shaded parts of shape 2",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of shape 2"
     },
     {
      "id": "s9",
@@ -146,9 +135,11 @@
      ],
      "result": true,
      "reason": "shape 2 has 1 shaded, the same as shape 1",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -157,10 +148,7 @@
       "given:shapes#2"
      ],
      "result": 1,
-     "reason": "count the shaded parts of shape 3",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of shape 3"
     },
     {
      "id": "s11",
@@ -171,9 +159,11 @@
      ],
      "result": true,
      "reason": "shape 3 has 1 shaded, the same as shape 1",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -187,9 +177,11 @@
       4
      ],
      "reason": "each shape: 1 part of size 1/4 is 1/4",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -206,9 +198,11 @@
       ]
      ],
      "reason": "3 equal groups of 1/4: 3 × 1/4",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

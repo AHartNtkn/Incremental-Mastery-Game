@@ -62,9 +62,11 @@
       8
      ],
      "reason": "one quantity is 3 times as many as 8: it is the product of the two",
-     "aux": {
-      "op": "rel.times_as_many"
-     }
+     "aux": [
+      {
+       "op": "rel.times_as_many"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -75,9 +77,19 @@
      ],
      "result": 24,
      "reason": "multiply the times as many by Ana's pretzels: 3 × 8",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -94,9 +106,11 @@
       24
      ],
      "reason": "8 and 24 are put together: the total is their sum",
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -107,9 +121,19 @@
      ],
      "result": 32,
      "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -126,9 +150,11 @@
       5
      ],
      "reason": "32 in groups of 5: 5 times the number of groups makes 32, so that number is the missing factor",
-     "aux": {
-      "op": "rel.how_many_groups"
-     }
+     "aux": [
+      {
+       "op": "rel.how_many_groups"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -139,10 +165,12 @@
      ],
      "result": 6,
      "reason": "how many 5s fit in 32? 6",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -153,10 +181,20 @@
      ],
      "result": 30,
      "reason": "6 groups of 5 use up 30",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s5#2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -168,7 +206,21 @@
       2,
       3
      ],
-     "reason": "write what there is, 32, in the place-value chart, one digit per place"
+     "reason": "write what there is, 32, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s7"
+        ],
+        "out": "step:s10",
+        "span": 5
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -191,10 +243,12 @@
      ],
      "result": 2,
      "reason": "2 and a 0 in the ones: bring the 2 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -211,10 +265,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -228,10 +284,20 @@
      "after": [
       "step:s11"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8#1",
+         "step:s9#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -248,9 +314,11 @@
       "drop what is left"
      ],
      "feature": "the question needs every item held, and some are left over",
-     "aux": {
-      "op": "rem.decide_drop"
-     }
+     "aux": [
+      {
+       "op": "rem.decide_drop"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -263,9 +331,11 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "op": "cnt.next"
-     }
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
     }
    ]
   }

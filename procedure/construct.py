@@ -411,19 +411,30 @@ def pick_keys(s):
     return [f"pick:{g}:{card}" for g in str(pk.get("goal")).split("+")]
 
 
-def aux_key(s):
-    """A step's where-to-apply unit (P §7.15 item 6; note 147 §4), or None. One rule makes one binding
-    skill (note 151 §4): keyed by the taught method and the inputs' positions in its layout where a method
-    fixed the inputs (aux.key, `aux:<operation>:<method>:<positions>`), else by the operation alone (`aux:<operation>`);
-    what the step is for is not in the key."""
-    ax = s.get("aux")
-    if not isinstance(ax, dict):
-        return None
+def _aux_one(s, ax):
     # the operation as the solution's text calls it (the field's `op`, else the step's rule): a taught method has
     # several rules for one layout (lend from the next place, add the ten here), told apart by the call; the
     # values never pick it (note 151 §4)
     op = ax.get("op") or s.get("rule")
     return f"aux:{op}:{ax['key']}" if ax.get("key") else f"aux:{op}"
+
+
+def aux_keys(s):
+    """A step's where-to-apply units (P §7.15 item 6; note 147 §4), in order. One rule makes one binding
+    skill (note 151 §4): keyed by the taught method and the inputs' positions in its layout where a method
+    fixed the inputs (aux.key, `aux:<operation>:<method>:<positions>`), else by the operation alone (`aux:<operation>`);
+    what the step is for is not in the key. The field is one choice or a list of them: a step can make two
+    (the numbers an operation is called on, and, inside the method that operation runs, the digits it takes
+    first)."""
+    ax = s.get("aux")
+    axs = [ax] if isinstance(ax, dict) else ax if isinstance(ax, list) else []
+    return list(dict.fromkeys(_aux_one(s, a) for a in axs if isinstance(a, dict)))
+
+
+def aux_key(s):
+    """The step's first where-to-apply unit, or None (`aux_keys`)."""
+    ks = aux_keys(s)
+    return ks[0] if ks else None
 
 
 def step_types(steps, P):
@@ -441,7 +452,7 @@ def step_types(steps, P):
                 out.append(t)
         elif s.get("rule") not in P.BASE and s.get("rule") not in out and not _negative(s):
             out.append(s.get("rule"))
-        for t in pick_keys(s) + [aux_key(s)]:
+        for t in pick_keys(s) + aux_keys(s):
             if t and t not in out:
                 out.append(t)
     return out

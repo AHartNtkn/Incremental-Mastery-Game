@@ -25,10 +25,7 @@
       "given:models#0"
      ],
      "result": 5,
-     "reason": "count the equal parts of the first model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the first model"
     },
     {
      "id": "s2",
@@ -37,10 +34,7 @@
       "given:models#0"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the first model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the first model"
     },
     {
      "id": "s3",
@@ -49,10 +43,7 @@
       "given:models#1"
      ],
      "result": 10,
-     "reason": "count the equal parts of the second model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the second model"
     },
     {
      "id": "s4",
@@ -61,10 +52,7 @@
       "given:models#1"
      ],
      "result": 4,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s5",
@@ -81,7 +69,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s6",
@@ -124,10 +112,20 @@
      ],
      "result": 4,
      "reason": "multiply the numerator by the scale: 2 × 2",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -138,10 +136,20 @@
      ],
      "result": "=",
      "reason": "both in tenths: compare how many, 4 and 4",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s4"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -153,16 +161,18 @@
      ],
      "result": "=",
      "reason": "same-size parts: 4 = 4, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s9",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -171,10 +181,7 @@
       "given:models#0"
      ],
      "result": 5,
-     "reason": "count the equal parts of the first model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the first model"
     },
     {
      "id": "s2",
@@ -183,10 +190,7 @@
       "given:models#0"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the first model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the first model"
     },
     {
      "id": "s3",
@@ -195,10 +199,7 @@
       "given:models#1"
      ],
      "result": 10,
-     "reason": "count the equal parts of the second model",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of the second model"
     },
     {
      "id": "s4",
@@ -207,10 +208,7 @@
       "given:models#1"
      ],
      "result": 4,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s5",
@@ -227,10 +225,29 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s6",
+     "rule": "frac.decide_num_scale_first",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction has fewer parts: scale it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction has fewer parts",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
      "rule": "div.fact",
      "inputs": [
       "step:s4",
@@ -239,52 +256,74 @@
      "result": 2,
      "reason": "4 ÷ 2: 2 × 2 = 4",
      "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2",
       "step:s6"
-     ],
-     "result": 4,
-     "reason": "multiply the numerator by the scale: 2 × 2",
-     "aux": {
-      "key": "frac_compare:p0,quotient",
-      "op": "mul.fact"
-     }
+     ]
     },
     {
      "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1",
-      "step:s6"
+      "step:s2",
+      "step:s7"
      ],
-     "result": 10,
-     "reason": "multiply the denominator by the scale: 5 × 2",
-     "aux": {
-      "key": "frac_compare:p1,quotient",
-      "op": "mul.fact"
-     }
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "aux": [
+      {
+       "key": "frac_compare:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "step:s7"
+     ],
+     "result": 10,
+     "reason": "multiply the denominator by the scale: 5 × 2",
+     "aux": [
+      {
+       "key": "frac_compare:div.fact,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s7"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s7",
       "step:s8",
+      "step:s9",
       "step:s4",
       "step:s3"
      ],
      "result": "=",
      "reason": "the same number of parts, and both in tenths: the parts are the same size, so the fractions are equal",
-     "aux": {
-      "key": "frac_compare:multiply,p2,p3",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:mul.fact,p0,p1",
+       "op": "frac.via_numerators"
+      }
+     ]
     }
    ]
   }

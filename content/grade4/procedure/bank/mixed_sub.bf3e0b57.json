@@ -28,7 +28,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -82,10 +82,20 @@
      ],
      "result": 13,
      "reason": "add one whole's parts and the parts: 10 + 3",
-     "aux": {
-      "key": "mixed_sub:frac.whole_as#0,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "mixed_sub:frac.whole_as#0,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:n1",
+         "step:s4#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -106,10 +116,20 @@
      ],
      "result": 6,
      "reason": "take the parts taken away from the parts: 13 − 7",
-     "aux": {
-      "key": "mixed_sub:add_any,p3",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "mixed_sub:add.fact,p3",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:n2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -123,9 +143,11 @@
       10
      ],
      "reason": "the 6 parts over, of size 1/10, are 6/10",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -142,9 +164,11 @@
       ]
      ],
      "reason": "4 6/10",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -167,7 +191,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -193,10 +217,20 @@
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up",
-     "aux": {
-      "key": "to_improper:p0,whole_as#0",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:frac.whole_as#0,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:w1",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -207,10 +241,20 @@
      ],
      "result": 83,
      "reason": "add the parts in the wholes and the extra parts: 80 + 3",
-     "aux": {
-      "key": "to_improper:multiply,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:n1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -221,10 +265,20 @@
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up",
-     "aux": {
-      "key": "to_improper:p0,whole_as#0",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:frac.whole_as#0,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:w2",
+         "step:s2#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -235,10 +289,20 @@
      ],
      "result": 37,
      "reason": "add the parts in the wholes and the extra parts: 30 + 7",
-     "aux": {
-      "key": "to_improper:multiply,p1",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "to_improper:mul.fact,p1",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:n2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -250,7 +314,20 @@
       3,
       8
      ],
-     "reason": "write the first number's parts, 83, in the place-value chart, one digit per place"
+     "reason": "write the first number's parts, 83, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s6"
+        ],
+        "out": "step:s16",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -279,10 +356,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -301,10 +380,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -317,10 +398,12 @@
      "after": [
       "step:s10"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -330,10 +413,12 @@
      ],
      "result": 13,
      "reason": "the ten you took joins the ones: 3 becomes 13",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -344,10 +429,20 @@
      ],
      "result": 6,
      "reason": "subtract the ones digits: 13 − 7",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s8#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s14",
@@ -364,10 +459,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -381,10 +478,20 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s8#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s16",
@@ -395,10 +502,12 @@
      ],
      "result": 46,
      "reason": "read the difference off the chart: 46",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -440,9 +549,11 @@
       10
      ],
      "reason": "the 6 parts over, of size 1/10, are 6/10",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -459,9 +570,11 @@
       ]
      ],
      "reason": "4 6/10",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

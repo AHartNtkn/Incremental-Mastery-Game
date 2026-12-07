@@ -38,10 +38,12 @@
       "no term"
      ],
      "feature": "the digit in this place is not 0",
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -55,10 +57,12 @@
      "after": [
       "step:s2"
      ],
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -74,10 +78,12 @@
       "no term"
      ],
      "feature": "the digit in this place is not 0",
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -96,10 +102,12 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -113,10 +121,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -132,10 +142,12 @@
       "no term"
      ],
      "feature": "the digit in this place is not 0",
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -168,10 +180,12 @@
       "no term"
      ],
      "feature": "the digit in this place is not 0",
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -185,10 +199,12 @@
      "after": [
       "step:s9"
      ],
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -204,10 +220,12 @@
       "no term"
      ],
      "feature": "the digit in this place is not 0",
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -226,10 +244,12 @@
      "after": [
       "step:s11"
      ],
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -243,10 +263,12 @@
      "after": [
       "step:s12"
      ],
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -262,10 +284,12 @@
       "no term"
      ],
      "feature": "the digit in this place is not 0",
-     "aux": {
-      "key": "expanded:p0[]",
-      "op": "pv.decide_no_term"
-     }
+     "aux": [
+      {
+       "key": "expanded:p0[]",
+       "op": "pv.decide_no_term"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -297,10 +321,12 @@
      ],
      "result": "=",
      "reason": "4 places and 4 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -316,10 +342,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -333,10 +361,12 @@
      "after": [
       "step:s18"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -352,10 +382,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -369,10 +401,12 @@
      "after": [
       "step:s20"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -388,10 +422,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -405,10 +441,12 @@
      "after": [
       "step:s22"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -424,10 +462,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -446,9 +486,11 @@
      "after": [
       "step:s24"
      ],
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     },
     {
      "id": "s26",
@@ -464,9 +506,11 @@
       4
      ],
      "reason": "the second number in expanded form, in its answer box",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -490,9 +534,11 @@
       "<"
      ],
      "reason": "both forms and the comparison",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

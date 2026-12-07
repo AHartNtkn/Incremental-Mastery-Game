@@ -34,9 +34,11 @@
       10
      ],
      "reason": "10 10s in groups of 10: each group makes one 100",
-     "aux": {
-      "op": "qty.how_many"
-     }
+     "aux": [
+      {
+       "op": "qty.how_many"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -47,9 +49,19 @@
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

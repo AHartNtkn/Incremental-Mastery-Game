@@ -805,7 +805,7 @@ def same_parts(t, sh):
         p_ = t.step("cnt.parts", [x], f"count the equal parts of shape {i}")
         # the same recognition as everywhere else: same denominators, same-size parts (review 12 L-1)
         t.step("frac.decide_same", [p_, parts], f"shape {i} is cut into {p_.value} parts too: the parts are the same size",
-               (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other"))
+               (["already the same", "scale one fraction", "use the product of the denominators"], "whether the denominators are equal, one is a multiple of the other, or neither"))
     return parts
 
 
@@ -921,7 +921,7 @@ class MixedSumTest:
 
 
 # ============================================================ tenths and hundredths, decimals
-TH_OPTS = (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other")
+TH_OPTS = (["already the same", "scale one fraction", "use the product of the denominators"], "whether the denominators are equal, one is a multiple of the other, or neither")
 
 
 @family("th_expr", ["a", "b"], "the expression in hundredths equal to a/10 + b/100", "th_expr",
@@ -981,7 +981,7 @@ def dec_rel(t):
     xn, xd = read_dec(t, t.g("x"))
     yn, yd = read_dec(t, t.g("y"))
     opts = (["already the same", "scale one fraction", "use the product of the denominators"],
-            "the denominators are equal, or one is a multiple of the other")
+            "whether the denominators are equal, one is a multiple of the other, or neither")
     if xd.value == yd.value:
         t.step("frac.decide_same", [xd, yd], f"both are counted in {'tenths' if xd.value == 10 else 'hundredths'}: compare the counts", opts)
     else:

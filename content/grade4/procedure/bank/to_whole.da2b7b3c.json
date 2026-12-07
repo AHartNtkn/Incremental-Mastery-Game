@@ -50,9 +50,11 @@
       4
      ],
      "reason": "what is added to 4 to make 12 is the missing part (1 = 12/12)",
-     "aux": {
-      "op": "rel.add_to_make"
-     }
+     "aux": [
+      {
+       "op": "rel.add_to_make"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -63,9 +65,19 @@
      ],
      "result": 8,
      "reason": "take the parts given from the parts in a whole: 12 − 4",
-     "aux": {
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -79,9 +91,11 @@
       12
      ],
      "reason": "8 parts of size 1/12 is 8/12",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }

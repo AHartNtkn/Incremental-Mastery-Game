@@ -40,7 +40,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -77,9 +77,11 @@
       8
      ],
      "reason": "2 parts of size 1/8 are left: 2/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   },
@@ -114,7 +116,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s3",
@@ -138,10 +140,20 @@
      ],
      "result": 2,
      "reason": "take the known parts together from the whole: 8 − 6",
-     "aux": {
-      "key": "missing_part_of:add_many,p0",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "missing_part_of:add_many,p0",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -155,9 +167,11 @@
       8
      ],
      "reason": "2 parts of size 1/8 are left: 2/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }

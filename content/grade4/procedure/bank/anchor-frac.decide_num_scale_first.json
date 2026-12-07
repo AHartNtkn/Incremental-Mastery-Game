@@ -1,0 +1,61 @@
+{
+ "id": "anchor-frac.decide_num_scale_first",
+ "family": "step:frac.decide_num_scale_first",
+ "numbers": "written (the inputs of W-equiv_test-gate step s2)",
+ "params": {},
+ "givens": {
+  "in0": 7,
+  "in1": 14
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_scale_first",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "scale the first",
+     "reason": "14 is a multiple of 7: the first fraction has fewer parts, scale it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction has fewer parts"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_num_scale_first",
+ "theta": [
+  [
+   7,
+   14
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   5,
+   10
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   2
+  ]
+ ]
+}

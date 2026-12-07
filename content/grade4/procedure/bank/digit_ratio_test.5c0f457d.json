@@ -36,9 +36,11 @@
      ],
      "result": 2,
      "reason": "find the 2 in the first number: it is in the hundreds",
-     "aux": {
-      "op": "pv.place_of"
-     }
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -49,9 +51,11 @@
      ],
      "result": 200,
      "reason": "a 2 in the hundreds is worth 200",
-     "aux": {
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -77,9 +81,11 @@
      ],
      "result": 4,
      "reason": "find the 2 in the second number: it is in the ten-thousands",
-     "aux": {
-      "op": "pv.place_of"
-     }
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -90,9 +96,11 @@
      ],
      "result": 20000,
      "reason": "a 2 in the ten-thousands is worth 20,000",
-     "aux": {
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -103,9 +111,11 @@
      ],
      "result": 100,
      "reason": "20,000 is 100 times 200: each place is ten times the one to its right",
-     "aux": {
-      "op": "pv.place_ratio"
-     }
+     "aux": [
+      {
+       "op": "pv.place_ratio"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -116,9 +126,11 @@
      ],
      "result": true,
      "reason": "it is 100 times; the statement says 100 times",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

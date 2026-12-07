@@ -1,61 +1,30 @@
 {
  "id": "anchor-aux-sub.fact-2b022a",
  "family": "step:aux:sub.fact",
- "numbers": "sampled (the work of whole_minus_times.250c3b8b before step s6)",
+ "numbers": "sampled (the work of frac_sub_like.036368a4 before step s6)",
  "params": {
   "inputs": [
-   "given:s5#1",
-   "given:s5#2"
+   "given:s4",
+   "given:s5"
   ],
   "rule": "sub.fact"
  },
  "givens": {
-  "whole": 4,
-  "a_n": 1,
-  "a_d": 4,
-  "k": 9,
-  "story": [
-   {
-    "text": "A cook uses 1/4 pound of meat for each burger and makes 9 burgers.",
-    "asks": [
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       9,
-       1
-      ]
-     }
-    ]
-   },
-   {
-    "text": "The cook had 4 pounds of meat. How many pounds are left?",
-    "asks": [
-     {
-      "situation": "take_away",
-      "q": [
-       16,
-       9
-      ]
-     }
-    ]
-   }
+  "models": [
+   [
+    8,
+    7
+   ],
+   [
+    8,
+    2
+   ]
   ],
-  "s1": [
-   "×",
-   9,
-   1
-  ],
-  "s2": 9,
-  "s3": [
-   4,
-   4
-  ],
-  "s4": 16,
-  "s5": [
-   "−",
-   16,
-   9
-  ]
+  "s1": 8,
+  "s2": 8,
+  "s3": "already the same",
+  "s4": 7,
+  "s5": 2
  },
  "traces": [
   {
@@ -66,14 +35,16 @@
      "id": "s1",
      "rule": "sub.fact",
      "inputs": [
-      "given:s5#1",
-      "given:s5#2"
+      "given:s4",
+      "given:s5"
      ],
-     "result": 7,
-     "reason": "take the parts used from the parts the cook had: 16 − 9",
-     "aux": {
-      "op": "sub.fact"
-     }
+     "result": 5,
+     "reason": "take the parts taken away from the parts: 7 − 2",
+     "aux": [
+      {
+       "op": "sub.fact"
+      }
+     ]
     }
    ]
   }

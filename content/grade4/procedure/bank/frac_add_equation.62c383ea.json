@@ -42,7 +42,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -61,9 +61,11 @@
      "after": [
       "step:s1"
      ],
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -86,9 +88,11 @@
      ],
      "result": "3/7 + 2/7 = 5/7",
      "reason": "same-size parts: 3/7 + 2/7 = 5/7",
-     "aux": {
-      "op": "eq.write_frac_sum"
-     }
+     "aux": [
+      {
+       "op": "eq.write_frac_sum"
+      }
+     ]
     }
    ]
   }

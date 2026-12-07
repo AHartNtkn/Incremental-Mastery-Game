@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-sub.fact-mixed_sub-add.fact-p3-d2643b",
+ "family": "step:aux:sub.fact:mixed_sub:add.fact,p3",
+ "numbers": "sampled (the work of mixed_sub.5e40d310 before step s7)",
+ "params": {
+  "inputs": [
+   "given:s5",
+   "given:n2"
+  ],
+  "rule": "sub.fact"
+ },
+ "givens": {
+  "w1": 5,
+  "n1": 1,
+  "w2": 2,
+  "n2": 3,
+  "d": 5,
+  "s1": "already the same",
+  "s2": "trade a whole",
+  "s3": 4,
+  "s4": [
+   5,
+   5
+  ],
+  "s5": 6,
+  "s6": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s5",
+      "given:n2"
+     ],
+     "result": 3,
+     "reason": "take the parts taken away from the parts: 6 − 3",
+     "aux": [
+      {
+       "key": "mixed_sub:add.fact,p3",
+       "op": "sub.fact"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:sub.fact:mixed_sub:add.fact,p3"
+}

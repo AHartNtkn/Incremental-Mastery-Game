@@ -50,9 +50,11 @@
       17
      ],
      "reason": "16 and 17 are put together: the total is their sum",
-     "aux": {
-      "op": "rel.join"
-     }
+     "aux": [
+      {
+       "op": "rel.join"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -64,7 +66,20 @@
       7,
       1
      ],
-     "reason": "write the second box, 17, in the place-value chart, one digit per place"
+     "reason": "write the second box, 17, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s11",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -87,10 +102,12 @@
      ],
      "result": 13,
      "reason": "add the ones digits: 7 + 6",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -106,10 +123,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -122,10 +141,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -135,10 +156,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 13 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -149,10 +172,12 @@
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -163,10 +188,12 @@
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -182,10 +209,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -199,10 +228,12 @@
      "after": [
       "step:s10"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -218,9 +249,11 @@
       4
      ],
      "reason": "33 in groups of 4: 4 times the number of groups makes 33, so that number is the missing factor",
-     "aux": {
-      "op": "rel.how_many_groups"
-     }
+     "aux": [
+      {
+       "op": "rel.how_many_groups"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -231,10 +264,12 @@
      ],
      "result": 8,
      "reason": "how many 4s fit in 33? 8",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -245,10 +280,20 @@
      ],
      "result": 32,
      "reason": "8 groups of 4 use up 32",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s12#2"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s15",
@@ -260,7 +305,21 @@
       3,
       3
      ],
-     "reason": "write what there is, 33, in the place-value chart, one digit per place"
+     "reason": "write what there is, 33, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12#1",
+         "step:s14"
+        ],
+        "out": "step:s18",
+        "span": 6
+       }
+      }
+     ]
     },
     {
      "id": "s16",
@@ -289,10 +348,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -306,10 +367,20 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15#0",
+         "step:s16#0"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s19",
@@ -326,10 +397,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -343,10 +416,20 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s16#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s21",
@@ -363,9 +446,11 @@
       "drop what is left"
      ],
      "feature": "the question needs every item held, and some are left over",
-     "aux": {
-      "op": "rem.decide_drop"
-     }
+     "aux": [
+      {
+       "op": "rem.decide_drop"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -378,9 +463,11 @@
      "after": [
       "step:s21"
      ],
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

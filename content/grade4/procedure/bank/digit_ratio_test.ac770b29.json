@@ -36,9 +36,11 @@
      ],
      "result": 3,
      "reason": "find the 7 in the first number: it is in the thousands",
-     "aux": {
-      "op": "pv.place_of"
-     }
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -49,9 +51,11 @@
      ],
      "result": 7000,
      "reason": "a 7 in the thousands is worth 7,000",
-     "aux": {
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -77,9 +81,11 @@
      ],
      "result": 4,
      "reason": "find the 7 in the second number: it is in the ten-thousands",
-     "aux": {
-      "op": "pv.place_of"
-     }
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -90,9 +96,11 @@
      ],
      "result": 70000,
      "reason": "a 7 in the ten-thousands is worth 70,000",
-     "aux": {
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -103,9 +111,11 @@
      ],
      "result": 10,
      "reason": "70,000 is 10 times 7,000: each place is ten times the one to its right",
-     "aux": {
-      "op": "pv.place_ratio"
-     }
+     "aux": [
+      {
+       "op": "pv.place_ratio"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -116,9 +126,11 @@
      ],
      "result": true,
      "reason": "it is 10 times; the statement says 10 times",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

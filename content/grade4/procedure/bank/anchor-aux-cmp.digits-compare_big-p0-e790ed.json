@@ -1,43 +1,54 @@
 {
  "id": "anchor-aux-cmp.digits-compare_big-p0-e790ed",
  "family": "step:aux:cmp.digits:compare_big:p0[]",
- "numbers": "sampled (the work of between_units.cc504a6a before step s11)",
+ "numbers": "sampled (the work of W-equiv_test-gate before step s20)",
  "params": {
   "inputs": [
-   "given:s5#3",
-   "given:s7#3"
+   "given:s14#1",
+   "given:s16#1"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
-  "q": 8,
-  "low": 7900,
-  "from": "kg",
-  "to": "g",
-  "s1": 1000,
-  "s2": [
-   "×",
-   8,
-   1000
+  "a_n": 7,
+  "a_d": 4,
+  "c_n": 14,
+  "c_d": 10,
+  "stated": "=",
+  "s1": "use the product of the denominators",
+  "s2": 40,
+  "s3": 70,
+  "s4": [
+   4,
+   1
   ],
-  "s3": 8000,
-  "s4": 7901,
-  "s5": [
-   1,
+  "s5": 4,
+  "s6": 40,
+  "s7": 16,
+  "s8": [
    0,
-   9,
+   4
+  ],
+  "s9": [
+   6,
+   1
+  ],
+  "s10": 6,
+  "s11": 5,
+  "s12": "no carry",
+  "s13": 56,
+  "s14": [
+   0,
    7
   ],
-  "s6": 4,
-  "s7": [
-   0,
-   0,
-   0,
-   8
+  "s15": 2,
+  "s16": [
+   6,
+   5
   ],
-  "s8": 4,
-  "s9": "=",
-  "s10": "line up the places"
+  "s17": 2,
+  "s18": "=",
+  "s19": "line up the places"
  },
  "traces": [
   {
@@ -48,15 +59,17 @@
      "id": "s1",
      "rule": "cmp.digits",
      "inputs": [
-      "given:s5#3",
-      "given:s7#3"
+      "given:s14#1",
+      "given:s16#1"
      ],
-     "result": "<",
-     "reason": "compare the thousands: 7 and 8",
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "result": ">",
+     "reason": "compare the tens: 7 and 5",
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     }
    ]
   }

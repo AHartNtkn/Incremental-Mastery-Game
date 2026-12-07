@@ -27,7 +27,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -55,9 +55,11 @@
       3
      ],
      "reason": "15 parts of size 1/6 on the right, in groups of 3 parts on the left: the number of groups is the missing factor",
-     "aux": {
-      "op": "qty.how_many"
-     }
+     "aux": [
+      {
+       "op": "qty.how_many"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -68,9 +70,19 @@
      ],
      "result": 5,
      "reason": "15 ÷ 3: 3 × 5 = 15",
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     }
    ]
   }

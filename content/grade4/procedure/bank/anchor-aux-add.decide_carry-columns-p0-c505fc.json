@@ -1,0 +1,89 @@
+{
+ "id": "anchor-aux-add.decide_carry-columns-p0-c505fc",
+ "family": "step:aux:add.decide_carry:columns:p0[]",
+ "numbers": "sampled (the work of convert_compound.5d5f4676 before step s11)",
+ "params": {
+  "inputs": [
+   "given:s10"
+  ],
+  "rule": "add.decide_carry"
+ },
+ "givens": {
+  "q": 4,
+  "from": "min",
+  "to": "s",
+  "extra": 39,
+  "story": [
+   {
+    "text": "A race takes 4 minutes and 39 seconds. How many seconds long is the race?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       240,
+       39
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": 60,
+  "s2": [
+   "×",
+   4,
+   60
+  ],
+  "s3": [
+   0,
+   6
+  ],
+  "s4": 24,
+  "s5": 240,
+  "s6": [
+   "+",
+   240,
+   39
+  ],
+  "s7": [
+   0,
+   4,
+   2
+  ],
+  "s8": [
+   9,
+   3
+  ],
+  "s9": 9,
+  "s10": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "given:s10"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:add.decide_carry:columns:p0[]"
+}

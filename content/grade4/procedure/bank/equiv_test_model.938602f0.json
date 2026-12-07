@@ -48,7 +48,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
@@ -91,10 +91,20 @@
      ],
      "result": 4,
      "reason": "multiply the numerator by the scale: 2 × 2",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -105,10 +115,20 @@
      ],
      "result": "=",
      "reason": "both in sixths: compare how many, 4 and 4",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s8",
@@ -120,10 +140,12 @@
      ],
      "result": "=",
      "reason": "same-size parts: 4 = 4, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -134,15 +156,17 @@
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -177,10 +201,29 @@
       "scale one fraction",
       "use the product of the numerators"
      ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s4",
+     "rule": "frac.decide_num_scale_first",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction has fewer parts: scale it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction has fewer parts",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
      "rule": "div.fact",
      "inputs": [
       "step:s2",
@@ -189,65 +232,89 @@
      "result": 2,
      "reason": "4 ÷ 2: 2 × 2 = 4",
      "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_n",
       "step:s4"
-     ],
-     "result": 4,
-     "reason": "multiply the numerator by the scale: 2 × 2",
-     "aux": {
-      "key": "frac_compare:p0,quotient",
-      "op": "mul.fact"
-     }
+     ]
     },
     {
      "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_d",
-      "step:s4"
+      "given:a_n",
+      "step:s5"
      ],
-     "result": 6,
-     "reason": "multiply the denominator by the scale: 3 × 2",
-     "aux": {
-      "key": "frac_compare:p1,quotient",
-      "op": "mul.fact"
-     }
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "aux": [
+      {
+       "key": "frac_compare:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s5"
+     ],
+     "result": 6,
+     "reason": "multiply the denominator by the scale: 3 × 2",
+     "aux": [
+      {
+       "key": "frac_compare:div.fact,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s5",
       "step:s6",
+      "step:s7",
       "step:s2",
       "step:s1"
      ],
      "result": "=",
      "reason": "the same number of parts, and both in sixths: the parts are the same size, so the fractions are equal",
-     "aux": {
-      "key": "frac_compare:multiply,p2,p3",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:mul.fact,p0,p1",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "test.relation",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:stated"
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

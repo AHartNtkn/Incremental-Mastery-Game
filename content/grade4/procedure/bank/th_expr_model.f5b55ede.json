@@ -28,10 +28,7 @@
       4,
       10
      ],
-     "reason": "the first model is cut into 10 equal parts: count the shaded ones",
-     "aux": {
-      "op": "dec.read_model"
-     }
+     "reason": "the first model is cut into 10 equal parts: count the shaded ones"
     },
     {
      "id": "s2",
@@ -43,10 +40,7 @@
       27,
       100
      ],
-     "reason": "the second model is cut into 100 equal parts: count the shaded ones",
-     "aux": {
-      "op": "dec.read_model"
-     }
+     "reason": "the second model is cut into 100 equal parts: count the shaded ones"
     },
     {
      "id": "s3",
@@ -63,10 +57,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -80,9 +76,19 @@
      "after": [
       "step:s3"
      ],
-     "aux": {
-      "op": "div.fact"
-     }
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -93,9 +99,19 @@
      ],
      "result": 40,
      "reason": "4 × 10: each digit moves 1 place up",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -109,9 +125,11 @@
       27
      ],
      "reason": "40/100 + 27/100",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -129,10 +147,7 @@
       4,
       10
      ],
-     "reason": "the first model is cut into 10 equal parts: count the shaded ones",
-     "aux": {
-      "op": "dec.read_model"
-     }
+     "reason": "the first model is cut into 10 equal parts: count the shaded ones"
     },
     {
      "id": "s2",
@@ -144,10 +159,7 @@
       27,
       100
      ],
-     "reason": "the second model is cut into 100 equal parts: count the shaded ones",
-     "aux": {
-      "op": "dec.read_model"
-     }
+     "reason": "the second model is cut into 100 equal parts: count the shaded ones"
     },
     {
      "id": "s3",
@@ -164,10 +176,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -180,9 +194,11 @@
      "after": [
       "step:s3"
      ],
-     "aux": {
-      "op": "pv.tenths_as_hundredths"
-     }
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -196,9 +212,11 @@
       27
      ],
      "reason": "40/100 + 27/100",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

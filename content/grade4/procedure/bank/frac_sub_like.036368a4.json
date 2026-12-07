@@ -25,10 +25,7 @@
       "given:models#0"
      ],
      "result": 8,
-     "reason": "count the equal parts of shape 1: that is the denominator",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of shape 1: that is the denominator"
     },
     {
      "id": "s2",
@@ -37,10 +34,7 @@
       "given:models#1"
      ],
      "result": 8,
-     "reason": "count the equal parts of shape 2",
-     "aux": {
-      "op": "cnt.parts"
-     }
+     "reason": "count the equal parts of shape 2"
     },
     {
      "id": "s3",
@@ -57,10 +51,12 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {
-      "op": "frac.decide_same"
-     }
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -72,10 +68,7 @@
      "reason": "count the shaded parts of the first model",
      "after": [
       "step:s3"
-     ],
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     ]
     },
     {
      "id": "s5",
@@ -84,10 +77,7 @@
       "given:models#1"
      ],
      "result": 2,
-     "reason": "count the shaded parts of the second model",
-     "aux": {
-      "op": "cnt.shaded"
-     }
+     "reason": "count the shaded parts of the second model"
     },
     {
      "id": "s6",
@@ -98,9 +88,19 @@
      ],
      "result": 5,
      "reason": "take the parts taken away from the parts: 7 − 2",
-     "aux": {
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s7",
@@ -114,9 +114,11 @@
       8
      ],
      "reason": "5 parts of size 1/8 is 5/8",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }

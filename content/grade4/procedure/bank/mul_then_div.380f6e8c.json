@@ -49,9 +49,11 @@
       15
      ],
      "reason": "equal groups, 8 and 15, and the total is wanted: it is the product of the two",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -63,7 +65,20 @@
       5,
       1
      ],
-     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place"
+     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s14",
+        "span": 13
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -74,10 +89,20 @@
      ],
      "result": 8,
      "reason": "1 × 8 is 8",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -88,10 +113,12 @@
      ],
      "result": 80,
      "reason": "1 ten × 8 = 8 tens, which is 80",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -102,10 +129,20 @@
      ],
      "result": 40,
      "reason": "the ones digit of the pencils in a box times the ones digit of the boxes: 5 × 8 = 40",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -140,10 +177,12 @@
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -154,10 +193,12 @@
      ],
      "result": 12,
      "reason": "add the tens digits: 8 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -173,10 +214,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -189,10 +232,12 @@
      "after": [
       "step:s10"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -202,10 +247,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 12 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -215,10 +262,12 @@
      ],
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
-     "aux": {
-      "key": "column_add_many:pv.tens_count",
-      "op": "copy"
-     }
+     "aux": [
+      {
+       "key": "columns:pv.tens_count",
+       "op": "copy"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -230,10 +279,12 @@
      ],
      "result": 120,
      "reason": "read the sum off the chart: 120",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -249,9 +300,11 @@
       6
      ],
      "reason": "120 shared equally among 6: one share times 6 makes 120, so the share is the missing factor",
-     "aux": {
-      "op": "rel.share_equally"
-     }
+     "aux": [
+      {
+       "op": "rel.share_equally"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -264,7 +317,20 @@
       2,
       1
      ],
-     "reason": "write the pencils, 120, in the place-value chart, one digit per place"
+     "reason": "write the pencils, 120, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s15#2"
+        ],
+        "out": "step:s25",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -281,10 +347,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -298,10 +366,12 @@
      "after": [
       "step:s17"
      ],
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -318,10 +388,12 @@
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.decide_divide"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.decide_divide"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -335,10 +407,12 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -349,10 +423,20 @@
      ],
      "result": 12,
      "reason": "2 × 6 = 12 tens used",
-     "aux": {
-      "key": "divide:div.qdigit,p1",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:div.qdigit,p1",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s15#2"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s22",
@@ -363,10 +447,20 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
-     "aux": {
-      "key": "divide:fact_or_one,p0[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "divide:mul.fact,p0[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s21"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s23",
@@ -377,10 +471,12 @@
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
-     "aux": {
-      "key": "divide:left,p0[]",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "divide:left,p0[]",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -391,10 +487,12 @@
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
-     "aux": {
-      "key": "divide:p0[],p1",
-      "op": "div.qdigit"
-     }
+     "aux": [
+      {
+       "key": "divide:p0[],p1",
+       "op": "div.qdigit"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -405,10 +503,12 @@
      ],
      "result": 20,
      "reason": "read the quotient: the groups from each place off the chart: 20",
-     "aux": {
-      "key": "divide:div.qdigit",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

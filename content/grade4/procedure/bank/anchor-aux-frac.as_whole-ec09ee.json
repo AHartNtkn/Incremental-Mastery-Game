@@ -1,28 +1,31 @@
 {
  "id": "anchor-aux-frac.as_whole-ec09ee",
  "family": "step:aux:frac.as_whole",
- "numbers": "sampled (the work of mixed_sum_test.d17f4ccb before step s2)",
+ "numbers": "sampled (the work of mixed_from_model.be3177c6 before step s3)",
  "params": {
   "inputs": [
-   "given:nums#0",
-   "given:d"
+   "given:s2",
+   "given:s1"
   ],
   "rule": "frac.as_whole"
  },
  "givens": {
-  "wholes": 0,
-  "nums": [
-   6,
-   6,
-   1,
-   1,
-   1,
-   1
+  "shapes": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    5
+   ]
   ],
-  "d": 6,
-  "t_w": 2,
-  "t_n": 4,
-  "s1": "already the same"
+  "s1": 12,
+  "s2": 12
  },
  "traces": [
   {
@@ -33,14 +36,16 @@
      "id": "s1",
      "rule": "frac.as_whole",
      "inputs": [
-      "given:nums#0",
-      "given:d"
+      "given:s2",
+      "given:s1"
      ],
      "result": 1,
-     "reason": "6/6 is 1 whole",
-     "aux": {
-      "op": "frac.as_whole"
-     }
+     "reason": "shape 1: 12/12 is 1 whole",
+     "aux": [
+      {
+       "op": "frac.as_whole"
+      }
+     ]
     }
    ]
   }

@@ -57,9 +57,11 @@
       7
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -116,10 +118,12 @@
      ],
      "result": 9,
      "reason": "add the ones digits: 2 + 7",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -130,10 +134,12 @@
      ],
      "result": 11,
      "reason": "and the next ones digit: 9 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -144,10 +150,12 @@
      ],
      "result": 18,
      "reason": "and the next ones digit: 11 + 7",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -163,10 +171,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -179,10 +189,12 @@
      "after": [
       "step:s10"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -192,10 +204,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 18 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -206,10 +220,12 @@
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -220,10 +236,12 @@
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -239,10 +257,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -256,10 +276,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -282,9 +304,11 @@
       "meters"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -321,9 +345,11 @@
       7
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -335,7 +361,20 @@
       2,
       1
      ],
-     "reason": "write the length, 12, in the place-value chart, one digit per place"
+     "reason": "write the length, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#1"
+        ],
+        "out": "step:s8",
+        "span": 6
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -346,10 +385,12 @@
      ],
      "result": 4,
      "reason": "add the ones digits: 2 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -365,10 +406,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -382,10 +425,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -401,10 +446,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -418,10 +465,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -432,9 +481,19 @@
      ],
      "result": 14,
      "reason": "add the width and the same again: 7 + 7",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#2",
+         "step:s2#2"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s10",
@@ -446,7 +505,20 @@
       4,
       1
      ],
-     "reason": "write two widths, 14, in the place-value chart, one digit per place"
+     "reason": "write two widths, 14, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s9"
+        ],
+        "out": "step:s15",
+        "span": 6
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -457,10 +529,12 @@
      ],
      "result": 8,
      "reason": "add the ones digits: 4 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -476,10 +550,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -493,10 +569,12 @@
      "after": [
       "step:s12"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -512,10 +590,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -529,10 +609,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -555,9 +637,11 @@
       "meters"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -594,9 +678,11 @@
       7
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {
-      "op": "rel.perimeter"
-     }
+     "aux": [
+      {
+       "op": "rel.perimeter"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -607,9 +693,19 @@
      ],
      "result": 19,
      "reason": "add the length and the width: 12 + 7",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s2#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -621,7 +717,20 @@
       9,
       1
      ],
-     "reason": "write a length and a width, 19, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 19, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s3"
+        ],
+        "out": "step:s12",
+        "span": 9
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -632,10 +741,12 @@
      ],
      "result": 18,
      "reason": "add the ones digits: 9 + 9",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -651,10 +762,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -667,10 +780,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -680,10 +795,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 18 goes to the tens as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -694,10 +811,12 @@
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -708,10 +827,12 @@
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
-     "aux": {
-      "key": "column_add_many:p0[],pv.tens_count",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],pv.tens_count",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -727,10 +848,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -744,10 +867,12 @@
      "after": [
       "step:s11"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -770,9 +895,11 @@
       "meters"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

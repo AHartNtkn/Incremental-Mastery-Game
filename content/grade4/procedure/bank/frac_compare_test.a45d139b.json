@@ -28,7 +28,7 @@
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "the denominators are equal, or one is a multiple of the other"
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
     },
     {
      "id": "s2",
@@ -71,10 +71,20 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2",
-     "aux": {
-      "key": "common_scale:p0,quotient",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "common_scale:div.fact,p0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:c_n",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -85,10 +95,20 @@
      ],
      "result": ">",
      "reason": "both in sixths: compare how many, 4 and 2",
-     "aux": {
-      "key": "frac_compare:common_scale",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:common_scale",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:a_n",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -100,10 +120,12 @@
      ],
      "result": ">",
      "reason": "same-size parts: 4 > 2, so the fractions compare the same way",
-     "aux": {
-      "key": "frac_compare:common_scale,compare",
-      "op": "frac.cmp_like"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:cmp.digits,common_scale",
+       "op": "frac.cmp_like"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -114,9 +136,11 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -155,10 +179,12 @@
      ],
      "result": "<",
      "reason": "each is 2 parts short of a whole: sixths are smaller than thirds, so the first piece missing is smaller",
-     "aux": {
-      "key": "frac_compare:missing_part_fact,p1,p3",
-      "op": "frac.via_numerators"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:p1,sub.fact",
+       "op": "frac.via_numerators"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -168,10 +194,12 @@
      ],
      "result": ">",
      "reason": "the larger the piece missing from the whole, the smaller the fraction",
-     "aux": {
-      "key": "frac_compare:frac.via_numerators",
-      "op": "frac.via_gap"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:frac.via_numerators",
+       "op": "frac.via_gap"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -182,9 +210,11 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   },
@@ -210,10 +240,20 @@
      ],
      "result": ">",
      "reason": "8 against the 6 parts of the whole: the first fraction is more than one half",
-     "aux": {
-      "key": "against_half:mul.double,p1",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "against_half:mul.double,p1",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:a_d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -233,10 +273,20 @@
      ],
      "result": "<",
      "reason": "2 against the 3 parts of the whole: the second fraction is less than one half",
-     "aux": {
-      "key": "against_half:mul.double,p1",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "against_half:mul.double,p1",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:c_d"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s5",
@@ -247,10 +297,12 @@
      ],
      "result": ">",
      "reason": "where each falls against one half settles it",
-     "aux": {
-      "key": "frac_compare:against_half",
-      "op": "frac.via_benchmark"
-     }
+     "aux": [
+      {
+       "key": "frac_compare:against_half",
+       "op": "frac.via_benchmark"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -261,9 +313,11 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >",
-     "aux": {
-      "op": "test.relation"
-     }
+     "aux": [
+      {
+       "op": "test.relation"
+      }
+     ]
     }
    ]
   }

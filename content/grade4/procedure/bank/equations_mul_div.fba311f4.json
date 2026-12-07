@@ -50,9 +50,11 @@
       12
      ],
      "reason": "equal groups, 6 and 12, and the total is wanted: it is the product of the two",
-     "aux": {
-      "op": "rel.equal_groups_total"
-     }
+     "aux": [
+      {
+       "op": "rel.equal_groups_total"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -64,7 +66,20 @@
       2,
       1
      ],
-     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s11",
+        "span": 10
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -75,10 +90,20 @@
      ],
      "result": 6,
      "reason": "1 × 6 is 6",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -89,10 +114,12 @@
      ],
      "result": 60,
      "reason": "1 ten × 6 = 6 tens, which is 60",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -103,10 +130,20 @@
      ],
      "result": 12,
      "reason": "the ones digit of the cards in a pack times the ones digit of the packs: 2 × 6 = 12",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s6",
@@ -141,10 +178,12 @@
      ],
      "result": 2,
      "reason": "2 and a 0 in the ones: bring the 2 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -155,10 +194,12 @@
      ],
      "result": 7,
      "reason": "add the tens digits: 6 + 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -174,10 +215,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -191,10 +234,12 @@
      "after": [
       "step:s10"
      ],
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -206,9 +251,11 @@
      ],
      "result": "6 × 12 = 72",
      "reason": "write the first equation, with the number of cards found",
-     "aux": {
-      "op": "eq.write_product"
-     }
+     "aux": [
+      {
+       "op": "eq.write_product"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -224,9 +271,11 @@
       4
      ],
      "reason": "72 shared equally among 4: one share times 4 makes 72, so the share is the missing factor",
-     "aux": {
-      "op": "rel.share_equally"
-     }
+     "aux": [
+      {
+       "op": "rel.share_equally"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -238,9 +287,11 @@
      ],
      "result": "72 ÷ 4 = c",
      "reason": "write the equation, with the letter c for each friend's cards",
-     "aux": {
-      "op": "eq.write_quotient"
-     }
+     "aux": [
+      {
+       "op": "eq.write_quotient"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -254,9 +305,11 @@
       "72 ÷ 4 = c"
      ],
      "reason": "the two equations",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

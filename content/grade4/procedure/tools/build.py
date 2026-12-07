@@ -81,6 +81,35 @@ def free_choices(written):
     return dropped
 
 
+def free_order(written):
+    """Drop the where-step of a step outside every method that takes one part of a given, where the solution
+    does the same step on every part of that given in the same input place (each candidate read, each model
+    counted): any part first leads to a passing solution, so choosing one resolves nothing (note 140, as for
+    method choices). Returns how many were dropped."""
+    n = 0
+    for _, ts in written:
+        for _, t in ts:
+            for st in t.steps:
+                axs = st.get("aux") or []
+                if not any("key" not in a for a in axs):
+                    continue
+                parts = [(j, r) for j, r in enumerate(st["inputs"]) if not t._handed(r)]
+                def every(j, r):
+                    name, _, comp = r[6:].partition("#") if r.startswith("given:") else (None, "", "")
+                    if not comp or not isinstance(t.givens.get(name), (list, tuple)):
+                        return False
+                    return all(any(x["rule"] == st["rule"] and len(x["inputs"]) > j and x["inputs"][j] == f"given:{name}#{k}"
+                                   for x in t.steps) for k in range(len(t.givens[name])))
+                if parts and all(every(j, r) for j, r in parts):
+                    keep = [a for a in axs if "key" in a]
+                    n += len(axs) - len(keep)
+                    if keep:
+                        st["aux"] = keep
+                    else:
+                        del st["aux"]
+    return n
+
+
 def _remove(t, gone):
     """Remove steps `gone` from a trace and renumber; a step that followed a removed decision follows what
     that decision followed."""
@@ -101,6 +130,15 @@ def _remove(t, gone):
     new = {st["id"]: f"s{k + 1}" for k, st in enumerate(kept)}
     t.vals = {new[st["id"]]: t.vals[st["id"]] for st in kept}
     ren = lambda ref: (lambda base, sep, tail: f"step:{new[base[5:]]}" + sep + tail if base.startswith("step:") else ref)(*ref.partition("#"))
+    order = {st["id"]: k for k, st in enumerate(t.steps)}
+    for st in kept:
+        for ax in st.get("aux") or []:
+            c = ax.get("call")
+            if c:      # an operation call's span, operands and result, renumbered
+                lo = order[st["id"]]
+                c["span"] = sum(1 for x in t.steps[lo:lo + c["span"]] if x["id"] not in gone)
+                c["inputs"] = [ren(i) for i in c["inputs"]]
+                c["out"] = ren(c["out"]) if c["out"] else None
     for st in kept:
         st["inputs"] = [ren(i) for i in st["inputs"]]
         if "after" in st:
@@ -157,6 +195,7 @@ def main():
                          "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones"),
                          "params": e.get("params", {}), "givens": g, "_type": e["type"]}, ts))
     dropped = free_choices(written)
+    print(f"where-steps whose every order passes, not written (note 140): {free_order(written)}")
     n = 0
     for q, ts in written:
         typ = q.pop("_type", None)

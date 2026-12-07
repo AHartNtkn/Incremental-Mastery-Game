@@ -1,0 +1,87 @@
+{
+ "id": "anchor-aux-frac.cmp_like-insert_all-cmp.digits-dec.read-1-d17860",
+ "family": "step:aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1",
+ "numbers": "sampled (the work of dec_order.39472f4a before step s18)",
+ "params": {
+  "inputs": [
+   "given:s16",
+   "given:s5#1",
+   "given:s5#1"
+  ],
+  "rule": "frac.cmp_like"
+ },
+ "givens": {
+  "xs": [
+   "1.6",
+   "0.6",
+   "1.65",
+   "0.8",
+   "1.58"
+  ],
+  "s1": [
+   16,
+   10
+  ],
+  "s2": [
+   6,
+   10
+  ],
+  "s3": [
+   165,
+   100
+  ],
+  "s4": [
+   8,
+   10
+  ],
+  "s5": [
+   158,
+   100
+  ],
+  "s6": 10,
+  "s7": 160,
+  "s8": 10,
+  "s9": 60,
+  "s10": 10,
+  "s11": 80,
+  "s12": [
+   0,
+   6
+  ],
+  "s13": 2,
+  "s14": [
+   0,
+   6,
+   1
+  ],
+  "s15": 3,
+  "s16": "<",
+  "s17": "more places wins"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:s16",
+      "given:s5#1",
+      "given:s5#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 60 < 160, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "insert_all:cmp.digits,dec.read#1",
+       "op": "frac.cmp_like"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.cmp_like:insert_all:cmp.digits,dec.read#1"
+}

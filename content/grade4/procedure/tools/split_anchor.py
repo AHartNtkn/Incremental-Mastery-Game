@@ -55,7 +55,7 @@ def main():
             op = rule.split(":")[1]
             occ = [(b, t["method"], s) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
-                   for s in t["steps"] if construct.step_types([s], P)[-1:] == [rule]]
+                   for s in t["steps"] if rule in construct.aux_keys(s)]
             assert occ, (atom, row, rule)
             q_, m_, st = next((o for o in occ if o[2]["rule"] == op), occ[0])
             a = where_step(q_, m_, st, rule)
@@ -108,23 +108,53 @@ def main():
 def where_step(q, method, st, atom):
     """The anchor of a where-step (note 151 §5): the step inside the run of its method on the problem it comes
     from, every earlier step done (their results are on the page, as givens named by the step) and the step's
-    inputs to be chosen. It is accepted when the inputs chosen are the method's: the stored step's."""
+    inputs to be chosen. It is accepted when the inputs chosen are the method's: the stored step's. A choice made
+    for an operation call that took several steps (the values gave it a column method) is posed with the whole
+    call: its anchor chooses the call's operands and does the operation on them."""
     steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
+    ax = next(a for a in st["aux"] if construct.aux_keys({"rule": st["rule"], "aux": a}) == [atom])
+    c = ax.get("call")
+    i = next(k for k, s in enumerate(steps) if s["id"] == st["id"])
+    seg = steps[i:i + c["span"]] if c and c["out"] and (c["span"] > 1 or c["inputs"] != st["inputs"]) else [st]
+    if len(seg) > 1:      # posed up to the step that gives the call's result: what follows it is not asked
+        last = c["out"][5:].partition("#")[0]
+        seg = seg[:next(k for k, s in enumerate(seg) if s["id"] == last) + 1]
     givens = dict(q["givens"])
-    for s in steps:
-        if s["id"] == st["id"]:
-            break
+    for s in steps[:i]:
         givens[s["id"]] = s["result"]
-    step = {k: v for k, v in st.items() if k != "after"}
-    step["inputs"] = [("given:" + r[5:]) if r.startswith("step:") else r for r in st["inputs"]]
-    step["id"] = "s1"
+    new = {s["id"]: f"s{k + 1}" for k, s in enumerate(seg)}
+
+    def ref(r):
+        if not r.startswith("step:"):
+            return r
+        base, sep, tail = r[5:].partition("#")
+        return f"step:{new[base]}{sep}{tail}" if base in new else "given:" + r[5:]
+    out = []
+    for s in seg:
+        x = {k: v for k, v in s.items() if k not in ("after", "aux")}
+        x["inputs"] = [ref(r) for r in s["inputs"]]
+        x["id"] = new[s["id"]]
+        aft = [ref(a) for a in s.get("after") or [] if a.partition(":")[2] in new]
+        if aft:
+            x["after"] = aft
+        # the anchor makes the choice it is for; the choices inside the operation it does stay theirs
+        own = [ax] if s is st else []
+        own += [a for a in s.get("aux") or [] if a is not ax]
+        if own:
+            x["aux"] = [{k: v for k, v in a.items() if k != "call"} for a in own]
+        out.append(x)
+    if len(seg) > 1:
+        chosen, rule, answer = [ref(r) for r in c["inputs"]], ax.get("op") or st["rule"], ref(c["out"])
+    else:
+        chosen, rule, answer = out[0]["inputs"], st["rule"], "step:s1"
     # a file name: the key's punctuation is dropped, and a digest of the key keeps two keys apart
     name = re.sub(r"[^A-Za-z0-9_.-]+", "-", atom).strip("-") + "-" + hashlib.sha1(atom.encode()).hexdigest()[:6]
     return {"id": f"anchor-{name}", "family": f"step:{atom}",
             "numbers": f"sampled (the work of {q['id']} before step {st['id']})",
             # the inputs the method chooses, which the checker accepts, and the operation done on them: not on
             # the page (the key names the operation as the method's text writes it, note 151 §4)
-            "params": {"inputs": step["inputs"], "rule": st["rule"]}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}
+            "params": {"inputs": chosen, "rule": rule}, "givens": givens,
+            "traces": [{"method": "taught", "answer": answer, "steps": out}]}
 
 
 # Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,

@@ -43,10 +43,20 @@
      ],
      "result": 2,
      "reason": "2 × 1 is 2",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s2#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s4",
@@ -57,10 +67,12 @@
      ],
      "result": 20,
      "reason": "2 tens is 20",
-     "aux": {
-      "key": "partial_products:p0[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -71,10 +83,12 @@
      ],
      "result": 10,
      "reason": "1 ten is 10",
-     "aux": {
-      "key": "partial_products:p1[]",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p1[]",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -85,10 +99,12 @@
      ],
      "result": 100,
      "reason": "tens times tens make hundreds",
-     "aux": {
-      "key": "partial_products:value",
-      "op": "pv.unit_product"
-     }
+     "aux": [
+      {
+       "key": "partial_products:pv.term",
+       "op": "pv.unit_product"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -99,10 +115,12 @@
      ],
      "result": 200,
      "reason": "2 hundreds: 20 × 10 = 200",
-     "aux": {
-      "key": "partial_products:fact_or_one,pv.unit_product",
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact,pv.unit_product",
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -113,10 +131,20 @@
      ],
      "result": 2,
      "reason": "2 × 1 is 2",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s2#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s9",
@@ -127,10 +155,12 @@
      ],
      "result": 20,
      "reason": "2 tens × 1 = 2 tens, which is 20",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -141,10 +171,20 @@
      ],
      "result": 4,
      "reason": "4 × 1 is 4",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#1"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -155,10 +195,12 @@
      ],
      "result": 40,
      "reason": "4 × 1 ten = 4 tens, which is 40",
-     "aux": {
-      "key": "partial_products:fact_or_one",
-      "op": "pv.term"
-     }
+     "aux": [
+      {
+       "key": "partial_products:mul.fact",
+       "op": "pv.term"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -169,10 +211,20 @@
      ],
      "result": 4,
      "reason": "4 × 1 is 4",
-     "aux": {
-      "key": "partial_products:p0[],p1[]",
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "key": "partial_products:p0[],p1[]",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -233,10 +285,12 @@
      ],
      "result": 4,
      "reason": "4 and only 0s in the ones: bring the 4 down",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -247,10 +301,12 @@
      ],
      "result": 6,
      "reason": "add the tens digits: 2 + 4",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -266,10 +322,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -282,10 +340,12 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -297,10 +357,12 @@
      ],
      "result": 264,
      "reason": "read the sum off the chart: 264",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     }
    ]
   }

@@ -89,10 +89,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -111,10 +113,12 @@
      "after": [
       "step:s4"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -133,10 +137,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -155,10 +161,12 @@
      "after": [
       "step:s6"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -171,10 +179,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -184,10 +194,12 @@
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -197,10 +209,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -210,10 +224,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -223,10 +239,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s13",
@@ -236,10 +254,12 @@
      ],
      "result": 14,
      "reason": "the ten you took joins the ones: 4 becomes 14",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -250,10 +270,20 @@
      ],
      "result": 8,
      "reason": "subtract the ones digits: 14 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s3#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s15",
@@ -270,10 +300,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -287,10 +319,20 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s3#1"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s17",
@@ -300,10 +342,12 @@
      ],
      "result": 9,
      "reason": "nothing else in the hundreds: bring the 9 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -332,10 +376,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -349,10 +395,20 @@
      "after": [
       "step:s19"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "step:s18#0"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s21",
@@ -369,10 +425,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -391,10 +449,12 @@
      "after": [
       "step:s21"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -407,10 +467,12 @@
      "after": [
       "step:s22"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s24",
@@ -420,10 +482,12 @@
      ],
      "result": 13,
      "reason": "the ten you took joins the tens: 3 becomes 13",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -434,10 +498,20 @@
      ],
      "result": 8,
      "reason": "subtract the tens digits: 13 − 5",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "step:s18#1"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s26",
@@ -447,10 +521,12 @@
      ],
      "result": 8,
      "reason": "nothing else in the hundreds: bring the 8 down",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -462,10 +538,12 @@
      ],
      "result": 886,
      "reason": "read what is left off the chart: 886",
-     "aux": {
-      "key": "sub_many:column_sub",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s28",
@@ -520,10 +598,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s33",
@@ -539,10 +619,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -556,10 +638,12 @@
      "after": [
       "step:s33"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s35",
@@ -575,10 +659,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s36",
@@ -592,10 +678,12 @@
      "after": [
       "step:s35"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s37",
@@ -611,10 +699,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s38",
@@ -633,9 +723,11 @@
      "after": [
       "step:s37"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s39",
@@ -649,10 +741,23 @@
      "after": [
       "step:s38"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "given:cands#0"
+        ],
+        "out": "step:s44",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s40",
@@ -669,10 +774,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s41",
@@ -686,10 +793,20 @@
      "after": [
       "step:s40"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s30#1",
+         "step:s28#1"
+        ],
+        "out": "step:s41",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s42",
@@ -706,10 +823,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s43",
@@ -723,10 +842,20 @@
      "after": [
       "step:s42"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s30#2",
+         "step:s28#2"
+        ],
+        "out": "step:s43",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s44",
@@ -737,10 +866,12 @@
      ],
      "result": 36,
      "reason": "read the difference off the chart: 36",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s45",
@@ -773,10 +904,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s48",
@@ -792,10 +925,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s49",
@@ -809,10 +944,12 @@
      "after": [
       "step:s48"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s50",
@@ -828,10 +965,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s51",
@@ -850,9 +989,11 @@
      "after": [
       "step:s50"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s52",
@@ -872,10 +1013,23 @@
      "after": [
       "step:s51"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:cands#1",
+         "step:s27"
+        ],
+        "out": "step:s64",
+        "span": 13
+       }
+      },
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s53",
@@ -894,10 +1048,12 @@
      "after": [
       "step:s52"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s54",
@@ -916,10 +1072,12 @@
      "after": [
       "step:s53"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s55",
@@ -932,10 +1090,12 @@
      "after": [
       "step:s54"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s56",
@@ -945,10 +1105,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s57",
@@ -958,10 +1120,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s58",
@@ -971,10 +1135,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s59",
@@ -985,10 +1151,20 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s58",
+         "step:s30#0"
+        ],
+        "out": "step:s59",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s60",
@@ -1005,10 +1181,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s61",
@@ -1022,10 +1200,20 @@
      "after": [
       "step:s60"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s57",
+         "step:s30#1"
+        ],
+        "out": "step:s61",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s62",
@@ -1042,10 +1230,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s63",
@@ -1059,10 +1249,20 @@
      "after": [
       "step:s62"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s55",
+         "step:s30#2"
+        ],
+        "out": "step:s63",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s64",
@@ -1073,10 +1273,12 @@
      ],
      "result": 14,
      "reason": "read the difference off the chart: 14",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s65",
@@ -1088,7 +1290,20 @@
       4,
       1
      ],
-     "reason": "write one number, 14, in the place-value chart, one digit per place"
+     "reason": "write one number, 14, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s64",
+         "step:s44"
+        ],
+        "out": "step:s71",
+        "span": 8
+       }
+      }
+     ]
     },
     {
      "id": "s66",
@@ -1129,10 +1344,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s70",
@@ -1148,10 +1365,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s71",
@@ -1165,10 +1384,12 @@
      "after": [
       "step:s70"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s72",
@@ -1184,10 +1405,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s73",
@@ -1206,9 +1429,11 @@
      "after": [
       "step:s72"
      ],
-     "aux": {
-      "op": "cmp.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cmp.decide_keep"
+      }
+     ]
     },
     {
      "id": "s74",
@@ -1245,10 +1470,12 @@
      ],
      "result": ">",
      "reason": "4 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s77",
@@ -1264,10 +1491,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s78",
@@ -1286,9 +1515,11 @@
      "after": [
       "step:s77"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s79",
@@ -1308,10 +1539,23 @@
      "after": [
       "step:s78"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:cands#2",
+         "step:s27"
+        ],
+        "out": "step:s94",
+        "span": 16
+       }
+      },
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s80",
@@ -1330,10 +1574,12 @@
      "after": [
       "step:s79"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s81",
@@ -1352,10 +1598,12 @@
      "after": [
       "step:s80"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s82",
@@ -1374,10 +1622,12 @@
      "after": [
       "step:s81"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s83",
@@ -1390,10 +1640,12 @@
      "after": [
       "step:s82"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s84",
@@ -1403,10 +1655,12 @@
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s85",
@@ -1416,10 +1670,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s86",
@@ -1429,10 +1685,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s87",
@@ -1442,10 +1700,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s88",
@@ -1455,10 +1715,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s89",
@@ -1469,10 +1731,20 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s88",
+         "step:s30#0"
+        ],
+        "out": "step:s89",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s90",
@@ -1489,10 +1761,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s91",
@@ -1506,10 +1780,20 @@
      "after": [
       "step:s90"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s87",
+         "step:s30#1"
+        ],
+        "out": "step:s91",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s92",
@@ -1526,10 +1810,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s93",
@@ -1543,10 +1829,20 @@
      "after": [
       "step:s92"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s85",
+         "step:s30#2"
+        ],
+        "out": "step:s93",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s94",
@@ -1558,10 +1854,12 @@
      ],
      "result": 114,
      "reason": "read the difference off the chart: 114",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s95",
@@ -1574,7 +1872,20 @@
       1,
       1
      ],
-     "reason": "write one number, 114, in the place-value chart, one digit per place"
+     "reason": "write one number, 114, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s94",
+         "step:s64"
+        ],
+        "out": "step:s97",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s96",
@@ -1594,10 +1905,12 @@
      ],
      "result": ">",
      "reason": "3 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s98",
@@ -1613,10 +1926,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s99",
@@ -1635,9 +1950,11 @@
      "after": [
       "step:s98"
      ],
-     "aux": {
-      "op": "cmp.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cmp.decide_keep"
+      }
+     ]
     },
     {
      "id": "s100",
@@ -1674,10 +1991,12 @@
      ],
      "result": ">",
      "reason": "4 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s103",
@@ -1693,10 +2012,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s104",
@@ -1715,9 +2036,11 @@
      "after": [
       "step:s103"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s105",
@@ -1737,10 +2060,23 @@
      "after": [
       "step:s104"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:cands#3",
+         "step:s27"
+        ],
+        "out": "step:s120",
+        "span": 16
+       }
+      },
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s106",
@@ -1759,10 +2095,12 @@
      "after": [
       "step:s105"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s107",
@@ -1781,10 +2119,12 @@
      "after": [
       "step:s106"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s108",
@@ -1797,10 +2137,12 @@
      "after": [
       "step:s107"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s109",
@@ -1810,10 +2152,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s110",
@@ -1823,10 +2167,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s111",
@@ -1836,10 +2182,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s112",
@@ -1850,10 +2198,20 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s111",
+         "step:s30#0"
+        ],
+        "out": "step:s112",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s113",
@@ -1870,10 +2228,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s114",
@@ -1887,10 +2247,20 @@
      "after": [
       "step:s113"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s110",
+         "step:s30#1"
+        ],
+        "out": "step:s114",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s115",
@@ -1907,10 +2277,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s116",
@@ -1929,10 +2301,12 @@
      "after": [
       "step:s115"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s117",
@@ -1945,10 +2319,12 @@
      "after": [
       "step:s116"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s118",
@@ -1958,10 +2334,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s119",
@@ -1972,10 +2350,20 @@
      ],
      "result": 2,
      "reason": "subtract the hundreds digits: 10 − 8",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s118",
+         "step:s30#2"
+        ],
+        "out": "step:s119",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s120",
@@ -1987,10 +2375,12 @@
      ],
      "result": 214,
      "reason": "read the difference off the chart: 214",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s121",
@@ -2003,7 +2393,20 @@
       1,
       2
      ],
-     "reason": "write one number, 214, in the place-value chart, one digit per place"
+     "reason": "write one number, 214, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s120",
+         "step:s64"
+        ],
+        "out": "step:s123",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s122",
@@ -2023,10 +2426,12 @@
      ],
      "result": ">",
      "reason": "3 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s124",
@@ -2042,10 +2447,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s125",
@@ -2064,9 +2471,11 @@
      "after": [
       "step:s124"
      ],
-     "aux": {
-      "op": "cmp.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cmp.decide_keep"
+      }
+     ]
     },
     {
      "id": "s126",
@@ -2079,9 +2488,11 @@
      "after": [
       "step:s125"
      ],
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   },
@@ -2136,10 +2547,12 @@
      ],
      "result": 8,
      "reason": "add the ones digits: 6 + 2",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -2155,10 +2568,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s6",
@@ -2172,10 +2587,12 @@
      "after": [
       "step:s5"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.fact"
+      }
+     ]
     },
     {
      "id": "s7",
@@ -2191,10 +2608,12 @@
       "no carry"
      ],
      "feature": "the sum in this column is 10 or more",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "add.decide_carry"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "add.decide_carry"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -2207,10 +2626,12 @@
      "after": [
       "step:s7"
      ],
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.ones"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.ones"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -2220,10 +2641,12 @@
      ],
      "result": 1,
      "reason": "the 1 ten of 11 goes to the hundreds as 1",
-     "aux": {
-      "key": "column_add_many:p0[]",
-      "op": "pv.tens_count"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.tens_count"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -2233,10 +2656,12 @@
      ],
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
-     "aux": {
-      "key": "column_add_many:pv.tens_count",
-      "op": "copy"
-     }
+     "aux": [
+      {
+       "key": "columns:pv.tens_count",
+       "op": "copy"
+      }
+     ]
     },
     {
      "id": "s11",
@@ -2248,10 +2673,12 @@
      ],
      "result": 118,
      "reason": "read the sum off the chart: 118",
-     "aux": {
-      "key": "column_add_many:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s12",
@@ -2265,7 +2692,21 @@
       0,
       1
      ],
-     "reason": "write the whole, 1,004, in the place-value chart, one digit per place"
+     "reason": "write the whole, 1,004, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "missing_part_of:add_many,p0",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s11"
+        ],
+        "out": "step:s28",
+        "span": 17
+       }
+      }
+     ]
     },
     {
      "id": "s13",
@@ -2282,10 +2723,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s14",
@@ -2304,10 +2747,12 @@
      "after": [
       "step:s13"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s15",
@@ -2326,10 +2771,12 @@
      "after": [
       "step:s14"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s16",
@@ -2348,10 +2795,12 @@
      "after": [
       "step:s15"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s17",
@@ -2364,10 +2813,12 @@
      "after": [
       "step:s16"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s18",
@@ -2377,10 +2828,12 @@
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s19",
@@ -2390,10 +2843,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s20",
@@ -2403,10 +2858,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s21",
@@ -2416,10 +2873,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s22",
@@ -2429,10 +2888,12 @@
      ],
      "result": 14,
      "reason": "the ten you took joins the ones: 4 becomes 14",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s23",
@@ -2443,10 +2904,20 @@
      ],
      "result": 6,
      "reason": "subtract the ones digits: 14 − 8",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s22",
+         "step:s4"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s24",
@@ -2463,10 +2934,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s25",
@@ -2480,10 +2953,20 @@
      "after": [
       "step:s24"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s8"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s26",
@@ -2500,10 +2983,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s27",
@@ -2517,10 +3002,20 @@
      "after": [
       "step:s26"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s19",
+         "step:s10"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s28",
@@ -2532,10 +3027,12 @@
      ],
      "result": 886,
      "reason": "read the difference off the chart: 886",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s29",
@@ -2590,10 +3087,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s34",
@@ -2609,10 +3108,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s35",
@@ -2626,10 +3127,12 @@
      "after": [
       "step:s34"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s36",
@@ -2645,10 +3148,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s37",
@@ -2662,10 +3167,12 @@
      "after": [
       "step:s36"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s38",
@@ -2681,10 +3188,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s39",
@@ -2703,9 +3212,11 @@
      "after": [
       "step:s38"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s40",
@@ -2719,10 +3230,23 @@
      "after": [
       "step:s39"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.bring_down"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s28",
+         "given:cands#0"
+        ],
+        "out": "step:s45",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:p0[]",
+       "op": "pv.bring_down"
+      }
+     ]
     },
     {
      "id": "s41",
@@ -2739,10 +3263,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s42",
@@ -2756,10 +3282,20 @@
      "after": [
       "step:s41"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s31#1",
+         "step:s29#1"
+        ],
+        "out": "step:s42",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s43",
@@ -2776,10 +3312,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s44",
@@ -2793,10 +3331,20 @@
      "after": [
       "step:s43"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s31#2",
+         "step:s29#2"
+        ],
+        "out": "step:s44",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s45",
@@ -2807,10 +3355,12 @@
      ],
      "result": 36,
      "reason": "read the difference off the chart: 36",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s46",
@@ -2843,10 +3393,12 @@
      ],
      "result": "=",
      "reason": "3 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s49",
@@ -2862,10 +3414,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s50",
@@ -2879,10 +3433,12 @@
      "after": [
       "step:s49"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s51",
@@ -2898,10 +3454,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s52",
@@ -2920,9 +3478,11 @@
      "after": [
       "step:s51"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s53",
@@ -2942,10 +3502,23 @@
      "after": [
       "step:s52"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:cands#1",
+         "step:s28"
+        ],
+        "out": "step:s65",
+        "span": 13
+       }
+      },
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s54",
@@ -2964,10 +3537,12 @@
      "after": [
       "step:s53"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s55",
@@ -2986,10 +3561,12 @@
      "after": [
       "step:s54"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s56",
@@ -3002,10 +3579,12 @@
      "after": [
       "step:s55"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s57",
@@ -3015,10 +3594,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s58",
@@ -3028,10 +3609,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s59",
@@ -3041,10 +3624,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s60",
@@ -3055,10 +3640,20 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s59",
+         "step:s31#0"
+        ],
+        "out": "step:s60",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s61",
@@ -3075,10 +3670,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s62",
@@ -3092,10 +3689,20 @@
      "after": [
       "step:s61"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s58",
+         "step:s31#1"
+        ],
+        "out": "step:s62",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s63",
@@ -3112,10 +3719,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s64",
@@ -3129,10 +3738,20 @@
      "after": [
       "step:s63"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s56",
+         "step:s31#2"
+        ],
+        "out": "step:s64",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s65",
@@ -3143,10 +3762,12 @@
      ],
      "result": 14,
      "reason": "read the difference off the chart: 14",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s66",
@@ -3158,7 +3779,20 @@
       4,
       1
      ],
-     "reason": "write one number, 14, in the place-value chart, one digit per place"
+     "reason": "write one number, 14, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s65",
+         "step:s45"
+        ],
+        "out": "step:s72",
+        "span": 8
+       }
+      }
+     ]
     },
     {
      "id": "s67",
@@ -3199,10 +3833,12 @@
      ],
      "result": "=",
      "reason": "2 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s71",
@@ -3218,10 +3854,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s72",
@@ -3235,10 +3873,12 @@
      "after": [
       "step:s71"
      ],
-     "aux": {
-      "key": "compare_big:p0[]",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:p0[]",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s73",
@@ -3254,10 +3894,12 @@
       "settled"
      ],
      "feature": "the digits compared so far are equal",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_next_place"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_next_place"
+      }
+     ]
     },
     {
      "id": "s74",
@@ -3276,9 +3918,11 @@
      "after": [
       "step:s73"
      ],
-     "aux": {
-      "op": "cmp.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cmp.decide_keep"
+      }
+     ]
     },
     {
      "id": "s75",
@@ -3315,10 +3959,12 @@
      ],
      "result": ">",
      "reason": "4 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s78",
@@ -3334,10 +3980,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s79",
@@ -3356,9 +4004,11 @@
      "after": [
       "step:s78"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s80",
@@ -3378,10 +4028,23 @@
      "after": [
       "step:s79"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:cands#2",
+         "step:s28"
+        ],
+        "out": "step:s95",
+        "span": 16
+       }
+      },
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s81",
@@ -3400,10 +4063,12 @@
      "after": [
       "step:s80"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s82",
@@ -3422,10 +4087,12 @@
      "after": [
       "step:s81"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s83",
@@ -3444,10 +4111,12 @@
      "after": [
       "step:s82"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s84",
@@ -3460,10 +4129,12 @@
      "after": [
       "step:s83"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s85",
@@ -3473,10 +4144,12 @@
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s86",
@@ -3486,10 +4159,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s87",
@@ -3499,10 +4174,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s88",
@@ -3512,10 +4189,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s89",
@@ -3525,10 +4204,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s90",
@@ -3539,10 +4220,20 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s89",
+         "step:s31#0"
+        ],
+        "out": "step:s90",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s91",
@@ -3559,10 +4250,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s92",
@@ -3576,10 +4269,20 @@
      "after": [
       "step:s91"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s88",
+         "step:s31#1"
+        ],
+        "out": "step:s92",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s93",
@@ -3596,10 +4299,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s94",
@@ -3613,10 +4318,20 @@
      "after": [
       "step:s93"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s86",
+         "step:s31#2"
+        ],
+        "out": "step:s94",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s95",
@@ -3628,10 +4343,12 @@
      ],
      "result": 114,
      "reason": "read the difference off the chart: 114",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s96",
@@ -3644,7 +4361,20 @@
       1,
       1
      ],
-     "reason": "write one number, 114, in the place-value chart, one digit per place"
+     "reason": "write one number, 114, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s95",
+         "step:s65"
+        ],
+        "out": "step:s98",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s97",
@@ -3664,10 +4394,12 @@
      ],
      "result": ">",
      "reason": "3 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s99",
@@ -3683,10 +4415,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s100",
@@ -3705,9 +4439,11 @@
      "after": [
       "step:s99"
      ],
-     "aux": {
-      "op": "cmp.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cmp.decide_keep"
+      }
+     ]
     },
     {
      "id": "s101",
@@ -3744,10 +4480,12 @@
      ],
      "result": ">",
      "reason": "4 places and 3 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s104",
@@ -3763,10 +4501,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s105",
@@ -3785,9 +4525,11 @@
      "after": [
       "step:s104"
      ],
-     "aux": {
-      "op": "dist.decide_from_candidate"
-     }
+     "aux": [
+      {
+       "op": "dist.decide_from_candidate"
+      }
+     ]
     },
     {
      "id": "s106",
@@ -3807,10 +4549,23 @@
      "after": [
       "step:s105"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:cands#3",
+         "step:s28"
+        ],
+        "out": "step:s121",
+        "span": 16
+       }
+      },
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s107",
@@ -3829,10 +4584,12 @@
      "after": [
       "step:s106"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s108",
@@ -3851,10 +4608,12 @@
      "after": [
       "step:s107"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s109",
@@ -3867,10 +4626,12 @@
      "after": [
       "step:s108"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s110",
@@ -3880,10 +4641,12 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s111",
@@ -3893,10 +4656,12 @@
      ],
      "result": 9,
      "reason": "lend one of them on to the ones: 10 becomes 9",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s112",
@@ -3906,10 +4671,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s113",
@@ -3920,10 +4687,20 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s112",
+         "step:s31#0"
+        ],
+        "out": "step:s113",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s114",
@@ -3940,10 +4717,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s115",
@@ -3957,10 +4736,20 @@
      "after": [
       "step:s114"
      ],
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s111",
+         "step:s31#1"
+        ],
+        "out": "step:s115",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s116",
@@ -3977,10 +4766,12 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.decide_no_regroup"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.decide_no_regroup"
+      }
+     ]
     },
     {
      "id": "s117",
@@ -3999,10 +4790,12 @@
      "after": [
       "step:s116"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "sub.decide_lend_here"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "sub.decide_lend_here"
+      }
+     ]
     },
     {
      "id": "s118",
@@ -4015,10 +4808,12 @@
      "after": [
       "step:s117"
      ],
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "cnt.prev"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "cnt.prev"
+      }
+     ]
     },
     {
      "id": "s119",
@@ -4028,10 +4823,12 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
-     "aux": {
-      "key": "column_sub:p0[]",
-      "op": "pv.add_ten"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[]",
+       "op": "pv.add_ten"
+      }
+     ]
     },
     {
      "id": "s120",
@@ -4042,10 +4839,20 @@
      ],
      "result": 2,
      "reason": "subtract the hundreds digits: 10 − 8",
-     "aux": {
-      "key": "column_sub:p0[],p1[]",
-      "op": "sub.fact"
-     }
+     "aux": [
+      {
+       "key": "columns:p0[],p1[]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s119",
+         "step:s31#2"
+        ],
+        "out": "step:s120",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s121",
@@ -4057,10 +4864,12 @@
      ],
      "result": 214,
      "reason": "read the difference off the chart: 214",
-     "aux": {
-      "key": "column_sub:row",
-      "op": "pv.compose"
-     }
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
     },
     {
      "id": "s122",
@@ -4073,7 +4882,20 @@
       1,
       2
      ],
-     "reason": "write one number, 214, in the place-value chart, one digit per place"
+     "reason": "write one number, 214, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s121",
+         "step:s65"
+        ],
+        "out": "step:s124",
+        "span": 4
+       }
+      }
+     ]
     },
     {
      "id": "s123",
@@ -4093,10 +4915,12 @@
      ],
      "result": ">",
      "reason": "3 places and 2 places",
-     "aux": {
-      "key": "compare_big:count_places",
-      "op": "cmp.digits"
-     }
+     "aux": [
+      {
+       "key": "compare_big:pv.count_places",
+       "op": "cmp.digits"
+      }
+     ]
     },
     {
      "id": "s125",
@@ -4112,10 +4936,12 @@
       "line up the places"
      ],
      "feature": "one number has more places",
-     "aux": {
-      "key": "compare_big:cmp.digits",
-      "op": "cmp.decide_more_places"
-     }
+     "aux": [
+      {
+       "key": "compare_big:cmp.digits",
+       "op": "cmp.decide_more_places"
+      }
+     ]
     },
     {
      "id": "s126",
@@ -4134,9 +4960,11 @@
      "after": [
       "step:s125"
      ],
-     "aux": {
-      "op": "cmp.decide_keep"
-     }
+     "aux": [
+      {
+       "op": "cmp.decide_keep"
+      }
+     ]
     },
     {
      "id": "s127",
@@ -4149,9 +4977,11 @@
      "after": [
       "step:s126"
      ],
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

@@ -125,6 +125,8 @@ SAY = {
     "name.thousand": lambda v, r: f"{v[0]} thousand is {r:,}",
     "frac.decide_scale_first": lambda v, r: f"{v[1]} is a multiple of {v[0]}: the first fraction is in the larger parts, rewrite it",
     "frac.decide_scale_second": lambda v, r: f"{v[0]} is a multiple of {v[1]}: the second fraction is in the larger parts, rewrite it",
+    "frac.decide_num_scale_first": lambda v, r: f"{v[1]} is a multiple of {v[0]}: the first fraction has fewer parts, scale it",
+    "frac.decide_num_scale_second": lambda v, r: f"{v[0]} is a multiple of {v[1]}: the second fraction has fewer parts, scale it",
     "test.even": lambda v, r: f"the ones digit is {v[0]}: {'even, so the number is even' if r else 'odd, so the number is odd'}",
     "test.ends_0_or_5": lambda v, r: f"the ones digit is {v[0]}: {'0 or 5, so 5 divides the number' if r else 'not 0 or 5, so 5 does not divide the number'}",
 }

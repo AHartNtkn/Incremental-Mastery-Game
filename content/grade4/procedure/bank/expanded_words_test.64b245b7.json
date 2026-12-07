@@ -30,9 +30,11 @@
      ],
      "result": 60000,
      "reason": "6 of the 10,000s: 6 × 10,000 = 60,000, each digit moved 4 places up",
-     "aux": {
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s2",
@@ -43,9 +45,11 @@
      ],
      "result": 300,
      "reason": "3 of the 100s: 3 × 100 = 300, each digit moved 2 places up",
-     "aux": {
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s3",
@@ -56,9 +60,11 @@
      ],
      "result": 80,
      "reason": "8 of the 10s: 8 × 10 = 80, each digit moved 1 place up",
-     "aux": {
-      "op": "pv.times_pow10"
-     }
+     "aux": [
+      {
+       "op": "pv.times_pow10"
+      }
+     ]
     },
     {
      "id": "s4",
@@ -69,9 +75,11 @@
      ],
      "result": 1,
      "reason": "1 × 1 is 1",
-     "aux": {
-      "op": "mul.one"
-     }
+     "aux": [
+      {
+       "op": "mul.one"
+      }
+     ]
     },
     {
      "id": "s5",
@@ -105,9 +113,11 @@
      ],
      "result": 60,
      "reason": "read the thousands: “sixty”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s8",
@@ -117,9 +127,11 @@
      ],
      "result": 60000,
      "reason": "60 thousand is 60,000",
-     "aux": {
-      "op": "name.thousand"
-     }
+     "aux": [
+      {
+       "op": "name.thousand"
+      }
+     ]
     },
     {
      "id": "s9",
@@ -129,9 +141,11 @@
      ],
      "result": 381,
      "reason": "read the rest: “three hundred eighty-one”",
-     "aux": {
-      "op": "name.read"
-     }
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
     },
     {
      "id": "s10",
@@ -142,9 +156,19 @@
      ],
      "result": 60381,
      "reason": "add the thousands and the rest: 60000 + 381",
-     "aux": {
-      "op": "add.fact"
-     }
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s11",
@@ -155,9 +179,11 @@
      ],
      "result": true,
      "reason": "60,381 and 60,381",
-     "aux": {
-      "op": "test.equal"
-     }
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
     }
    ]
   }

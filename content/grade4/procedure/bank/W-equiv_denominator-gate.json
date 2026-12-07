@@ -32,9 +32,19 @@
      ],
      "result": 15,
      "reason": "multiply the denominator by the scale: 5 × 3",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a_d",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -48,9 +58,11 @@
       15
      ],
      "reason": "the top was multiplied by 3, so the bottom is too: 6/15",
-     "aux": {
-      "op": "ans.state"
-     }
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
     }
    ]
   }

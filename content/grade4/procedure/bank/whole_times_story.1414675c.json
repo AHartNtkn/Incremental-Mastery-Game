@@ -48,9 +48,19 @@
      ],
      "result": 56,
      "reason": "multiply the number of pieces by the parts in each: 7 × 8",
-     "aux": {
-      "op": "mul.fact"
-     }
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s1#2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
     },
     {
      "id": "s3",
@@ -64,9 +74,11 @@
       10
      ],
      "reason": "56 parts of size 1/10 is 56/10",
-     "aux": {
-      "op": "frac.of_parts"
-     }
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
     }
    ]
   }
