@@ -1110,12 +1110,10 @@
    "composite": false,
    "prereqs": [],
    "components": [
-    "aux:columns:cell,others",
     "aux:divide:a,used",
-    "pv.bring_down",
-    "pv.split"
+    "sub.fact"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:divide:a,used"
    ]
@@ -1268,8 +1266,19 @@
    "composite": false,
    "prereqs": [],
    "components": [
+    "add.decide_carry",
+    "add.fact",
+    "aux:any:row",
+    "aux:columns:cell,others",
+    "aux:columns:d,s_",
     "aux:mul.fact",
-    "mul.one"
+    "aux:partial_products:da,db",
+    "mul.fact",
+    "mul.one",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.split",
+    "pv.term"
    ],
    "status": "provisional",
    "families": [
@@ -1314,7 +1323,7 @@
     "aux:cmp.digits",
     "cmp.digits"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:cmp.digits"
    ]
@@ -1595,16 +1604,10 @@
    "composite": false,
    "prereqs": [],
    "components": [
-    "aux:compare_big:A[k],B[k]",
-    "aux:compare_big:na,nb",
     "aux:frac_compare:D,n1,n2",
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "pv.count_places",
-    "pv.split"
+    "cmp.digits"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:frac_compare:D,n1,n2"
    ]
@@ -1658,23 +1661,13 @@
    "composite": false,
    "prereqs": [],
    "components": [
-    "aux:test.divides"
+    "aux:test.divides",
+    "test.divides"
    ],
-   "status": "provisional",
-   "generated_gate": {
-    "forms": [
-     {
-      "rule": "aux:test.divides",
-      "kind": "aux",
-      "arity": 1
-     },
-     {
-      "rule": "aux:test.divides",
-      "kind": "aux",
-      "arity": 2
-     }
-    ]
-   }
+   "status": "certified",
+   "families": [
+    "step:aux:test.divides"
+   ]
   },
   {
    "id": "test.divides",
@@ -2164,9 +2157,9 @@
    ],
    "components": [
     "aux:columns:db,top[k]",
-    "sub.decide_no_regroup"
+    "sub.fact"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:columns:db,top[k]"
    ]
@@ -2200,7 +2193,7 @@
     "aux:partial_products:da,db",
     "mul.fact"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:partial_products:da,db"
    ]
@@ -2683,7 +2676,7 @@
     "aux:common_scale:a_d,c_d",
     "mul.fact"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:common_scale:a_d,c_d"
    ]
@@ -2751,7 +2744,7 @@
     "aux:rel.equal_groups_total",
     "rel.equal_groups_total"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:rel.equal_groups_total"
    ]
@@ -2819,7 +2812,7 @@
     "aux:factor_pairs:K",
     "cnt.next"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:factor_pairs:K"
    ]
@@ -3038,7 +3031,7 @@
     "aux:qty.groups_total",
     "qty.groups_total"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:qty.groups_total"
    ]
@@ -3055,7 +3048,7 @@
     "aux:qty.how_many",
     "qty.how_many"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:qty.how_many"
    ]
@@ -3392,7 +3385,7 @@
     "aux:compare_big:na,nb",
     "cmp.digits"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:compare_big:na,nb"
    ]
@@ -3784,7 +3777,7 @@
     "aux:insert_all:*placed,*seen,x",
     "ord.place"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:insert_all:*placed,*seen,x"
    ]
@@ -3872,7 +3865,7 @@
    "components": [
     "card.decide_fits_high"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:card.decide_fits_high"
    ]
@@ -3906,7 +3899,7 @@
     "add.fact",
     "aux:columns:carry,s_"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:columns:carry,s_"
    ]
@@ -3940,7 +3933,7 @@
     "aux:pv.place_of",
     "pv.place_of"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:pv.place_of"
    ]
@@ -4036,7 +4029,7 @@
    "components": [
     "pv.unit_product"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:pv.unit_product"
    ]
@@ -4053,7 +4046,7 @@
     "aux:columns:top[j]",
     "cnt.prev"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:columns:top[j]"
    ]
@@ -4087,7 +4080,7 @@
     "aux:common_scale:big,small",
     "div.fact"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:common_scale:big,small"
    ]
@@ -4277,7 +4270,7 @@
     "aux:compare_big:A[k],B[k]",
     "cmp.digits"
    ],
-   "status": "provisional",
+   "status": "certified",
    "families": [
     "step:aux:compare_big:A[k],B[k]"
    ]
@@ -4357,7 +4350,6 @@
     "div.fact",
     "div.qdigit",
     "mul.fact",
-    "mul.one",
     "pv.compose",
     "sub.fact",
     "sub.self"
@@ -4570,6 +4562,6 @@
   "1 families are readings only, with no step to teach: problems of the domain, not skills",
   "methods not taught (another method of every problem that uses them needs fewer units; note 144): aux:against_half:d,dbl, aux:against_half:n, aux:by_ones_digit:n, aux:by_ones_digit:ones, aux:cnt.decide_keep, aux:fac.recall_pair, aux:frac_compare:a_d,a_n, aux:frac_compare:a_d,a_n,c_d,c_n, aux:frac_compare:a_d,a_n0, aux:frac_compare:a_d,c_d,g1,g2, aux:frac_compare:a_d,c_n, aux:frac_compare:a_d,k, aux:frac_compare:a_n,c_n, aux:frac_compare:a_n,k, aux:frac_compare:big,small, aux:frac_compare:r1,r2, aux:line_up:*out[i + 1:],*why[x.ref],x, aux:line_up:cnt, aux:line_up:groups[key], aux:mix.decide_keep, aux:mixed_add:d,n, aux:mixed_add:n1,n2, aux:mixed_add:w, aux:mixed_add:w1,w2, aux:mixed_sub:d, aux:mixed_sub:n1,n2, aux:mixed_sub:n1,one, aux:mixed_sub:w1, aux:mixed_sub:w1,w2, aux:pv.hundredths_as_tenths, aux:pv.tenths_as_hundredths, aux:rel.same_count, aux:round_half:digits[i], aux:round_half:half,low, aux:round_half:low,unit, aux:round_half:mid,n, aux:round_half:n, aux:round_half:rel, aux:sub_many:k,x, aux:test.zero, cnt.choose, cnt.decide_keep, fac.pick_side, fac.recall_pair, frac.decide_num_same, frac.decide_num_scale_first, frac.via_benchmark, frac.via_gap, frac.via_numerators, geo.is_square, mix.decide_no_trade, mul.double, ord.by_digit, ord.by_places, ord.decide_next_place, ord.next, pv.hundredths_as_tenths, pv.tenths_as_hundredths, rel.same_count, rnd.decide_down_half, test.ends_0_or_5, test.even",
   "117 families add no unit over the skills they call: problems of the domain, not skills (note 147)",
-  "82 of 223 nodes are provisional, not certified (P \u00a77.15 items 7, 12; note 158): 61 gate items: a route found without the node's unit passes its gate (a shortcut; fixed by choosing the problem, \u00a77.16 rule 11); 20 gate items: the search reached its limit before its closure was complete; a generated gate stays provisional until an item realizes it"
+  "62 of 223 nodes are provisional, not certified (P \u00a77.15 items 7, 12; note 158): 38 gate items: a route found without the node's unit passes its gate (a shortcut; fixed by choosing the problem, \u00a77.16 rule 11); 24 gate items: the search reached its limit before its closure was complete; a generated gate stays provisional until an item realizes it"
  ]
 }

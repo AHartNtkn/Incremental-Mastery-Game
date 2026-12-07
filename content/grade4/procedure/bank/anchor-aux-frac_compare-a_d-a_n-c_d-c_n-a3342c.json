@@ -1,26 +1,36 @@
 {
  "id": "anchor-aux-frac_compare-a_d-a_n-c_d-c_n-a3342c",
  "family": "step:aux:frac_compare:a_d,a_n,c_d,c_n",
- "numbers": "sampled (the work of equiv_test.65c100b9 before step s5)",
+ "numbers": "sampled (the work of frac_compare_model.f71f1ebf before step s10)",
  "params": {
   "inputs": [
-   "given:s2",
-   "given:s3",
-   "given:s2",
-   "given:s4"
+   "given:s8",
+   "given:s9",
+   "given:s4",
+   "given:s3"
   ],
   "rule": "frac.via_numerators"
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 10,
-  "c_n": 3,
-  "c_d": 6,
-  "stated": "=",
-  "s1": "use the product of the numerators",
-  "s2": 15,
-  "s3": 30,
-  "s4": 30
+  "models": [
+   [
+    5,
+    2
+   ],
+   [
+    10,
+    4
+   ]
+  ],
+  "s1": 5,
+  "s2": 2,
+  "s3": 10,
+  "s4": 4,
+  "s5": "scale one fraction",
+  "s6": "scale the first",
+  "s7": 2,
+  "s8": 4,
+  "s9": 10
  },
  "traces": [
   {
@@ -31,13 +41,13 @@
      "id": "s1",
      "rule": "frac.via_numerators",
      "inputs": [
-      "given:s2",
-      "given:s3",
-      "given:s2",
-      "given:s4"
+      "given:s8",
+      "given:s9",
+      "given:s4",
+      "given:s3"
      ],
      "result": "=",
-     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal",
+     "reason": "the same number of parts, and both in tenths: the parts are the same size, so the fractions are equal",
      "aux": [
       {
        "key": "frac_compare:a_d,a_n,c_d,c_n",

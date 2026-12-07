@@ -1,83 +1,45 @@
 {
  "id": "anchor-aux-rel.equal_groups_total-77d189",
  "family": "step:aux:rel.equal_groups_total",
- "numbers": "sampled (the work of mul_then_add.aff34963 before step s15)",
+ "numbers": "sampled (the work of whole_minus_times.250c3b8b before step s1)",
  "params": {
   "inputs": [
-   "given:story#1",
-   "given:story#0"
+   "given:story#0",
+   "given:a_n"
   ],
   "rule": "rel.equal_groups_total"
  },
  "givens": {
-  "n": 15,
-  "p1": 9,
-  "p2": 4,
+  "whole": 4,
+  "a_n": 1,
+  "a_d": 4,
+  "k": 9,
   "story": [
    {
-    "text": "A club buys 15 pens at $9 each",
+    "text": "A cook uses 1/4 pound of meat for each burger and makes 9 burgers.",
     "asks": [
      {
       "situation": "equal_groups_total",
       "q": [
-       15,
+       9,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The cook had 4 pounds of meat. How many pounds are left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       16,
        9
       ]
      }
     ]
-   },
-   {
-    "text": "and 15 notebooks at $4 each.",
-    "asks": [
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       15,
-       4
-      ]
-     }
-    ]
-   },
-   {
-    "text": "How many dollars does it spend in all?",
-    "asks": [
-     {
-      "situation": "join",
-      "q": [
-       135,
-       60
-      ]
-     }
-    ]
    }
-  ],
-  "s1": [
-   "×",
-   15,
-   9
-  ],
-  "s2": [
-   5,
-   1
-  ],
-  "s3": 9,
-  "s4": 90,
-  "s5": 45,
-  "s6": [
-   0,
-   9
-  ],
-  "s7": [
-   5,
-   4
-  ],
-  "s8": 5,
-  "s9": 13,
-  "s10": "carry",
-  "s11": 3,
-  "s12": 1,
-  "s13": 1,
-  "s14": 135
+  ]
  },
  "traces": [
   {
@@ -88,15 +50,15 @@
      "id": "s1",
      "rule": "rel.equal_groups_total",
      "inputs": [
-      "given:story#1",
-      "given:story#0"
+      "given:story#0",
+      "given:a_n"
      ],
      "result": [
       "×",
-      15,
-      4
+      9,
+      1
      ],
-     "reason": "equal groups, 15 and 4, and the total is wanted: it is the product of the two",
+     "reason": "equal groups, 9 and 1, and the total is wanted: it is the product of the two (9 × 1/4)",
      "aux": [
       {
        "op": "rel.equal_groups_total"

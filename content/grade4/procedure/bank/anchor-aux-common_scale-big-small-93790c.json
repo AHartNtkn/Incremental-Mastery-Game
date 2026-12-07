@@ -1,47 +1,31 @@
 {
  "id": "anchor-aux-common_scale-big-small-93790c",
  "family": "step:aux:common_scale:big,small",
- "numbers": "sampled (the work of order_fractions.27af9b0d before step s16)",
+ "numbers": "sampled (the work of frac_compare_model.b9c8a214 before step s7)",
  "params": {
   "inputs": [
-   "given:f3#1",
-   "given:f1#1"
+   "given:s3",
+   "given:s1"
   ],
   "rule": "div.fact"
  },
  "givens": {
-  "f1": [
-   2,
-   3
+  "models": [
+   [
+    3,
+    1
+   ],
+   [
+    6,
+    4
+   ]
   ],
-  "f2": [
-   3,
-   8
-  ],
-  "f3": [
-   5,
-   6
-  ],
-  "s1": "use the product of the denominators",
-  "s2": 24,
-  "s3": 9,
-  "s4": 16,
-  "s5": [
-   9
-  ],
-  "s6": 1,
-  "s7": [
-   6,
-   1
-  ],
-  "s8": 2,
-  "s9": "<",
-  "s10": "more places wins",
-  "s11": "<",
-  "s12": "go lower",
-  "s13": 0,
-  "s14": "scale one fraction",
-  "s15": "scale the second"
+  "s1": 3,
+  "s2": 1,
+  "s3": 6,
+  "s4": 4,
+  "s5": "scale one fraction",
+  "s6": "scale the first"
  },
  "traces": [
   {
@@ -52,8 +36,8 @@
      "id": "s1",
      "rule": "div.fact",
      "inputs": [
-      "given:f3#1",
-      "given:f1#1"
+      "given:s3",
+      "given:s1"
      ],
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",

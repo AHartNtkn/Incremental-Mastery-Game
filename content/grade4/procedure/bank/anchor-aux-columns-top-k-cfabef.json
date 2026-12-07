@@ -1,59 +1,38 @@
 {
  "id": "anchor-aux-columns-top-k-cfabef",
  "family": "step:aux:columns:top[k]",
- "numbers": "sampled (the work of add_missing.e694eadf before step s17)",
+ "numbers": "sampled (the work of sub_multi.6bd32757 before step s11)",
  "params": {
   "inputs": [
-   "given:s7"
+   "given:s5"
   ],
   "rule": "pv.add_ten"
  },
  "givens": {
-  "a": 839,
-  "s": 5207,
-  "story": [
-   {
-    "text": "839 + □ = 5,207. What number goes in the box?",
-    "asks": [
-     {
-      "situation": "equation_addend",
-      "q": [
-       5207,
-       839
-      ]
-     }
-    ]
-   }
-  ],
+  "a": 402150,
+  "b": 8376,
   "s1": [
-   "−",
-   5207,
-   839
+   0,
+   5,
+   1,
+   2,
+   0,
+   4
   ],
   "s2": [
+   6,
    7,
-   0,
-   2,
-   5
-  ],
-  "s3": [
-   9,
    3,
    8
   ],
-  "s4": "regroup",
-  "s5": "look further left",
-  "s6": "take one here",
-  "s7": 1,
-  "s8": 10,
-  "s9": 9,
-  "s10": 17,
-  "s11": 8,
-  "s12": "no regroup",
-  "s13": 6,
-  "s14": "regroup",
-  "s15": "take one here",
-  "s16": 4
+  "s3": "regroup",
+  "s4": "take one here",
+  "s5": 4,
+  "s6": 10,
+  "s7": 4,
+  "s8": "regroup",
+  "s9": "take one here",
+  "s10": 0
  },
  "traces": [
   {
@@ -64,10 +43,10 @@
      "id": "s1",
      "rule": "pv.add_ten",
      "inputs": [
-      "given:s7"
+      "given:s5"
      ],
-     "result": 11,
-     "reason": "the ten you took joins the hundreds: 1 becomes 11",
+     "result": 14,
+     "reason": "the ten you took joins the tens: 4 becomes 14",
      "aux": [
       {
        "key": "columns:top[k]",

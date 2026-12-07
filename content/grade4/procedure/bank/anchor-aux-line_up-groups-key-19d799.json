@@ -1,13 +1,11 @@
 {
  "id": "anchor-aux-line_up-groups-key-19d799",
  "family": "step:aux:line_up:groups[key]",
- "numbers": "sampled (the work of order_whole.407ead79 before step s13)",
+ "numbers": "sampled (the work of order_whole.407ead79 before step s15)",
  "params": {
   "inputs": [
-   "given:s1#4",
-   "given:s2#4",
-   "given:s3#4",
-   "given:s4#4"
+   "given:s1#3",
+   "given:s3#3"
   ],
   "rule": "ord.by_digit"
  },
@@ -65,7 +63,14 @@
    0,
    0
   ],
-  "s12": "compare the next place"
+  "s12": "compare the next place",
+  "s13": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "s14": "compare the next place"
  },
  "traces": [
   {
@@ -76,18 +81,14 @@
      "id": "s1",
      "rule": "ord.by_digit",
      "inputs": [
-      "given:s1#4",
-      "given:s2#4",
-      "given:s3#4",
-      "given:s4#4"
+      "given:s1#3",
+      "given:s3#3"
      ],
      "result": [
       0,
-      1,
-      0,
-      1
+      0
      ],
-     "reason": "order these by their ten-thousands digits: 0, 8, 0, 8",
+     "reason": "order these by their thousands digits: 8, 8",
      "aux": [
       {
        "key": "line_up:groups[key]",

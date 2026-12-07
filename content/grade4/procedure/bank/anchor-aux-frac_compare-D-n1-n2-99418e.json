@@ -1,158 +1,51 @@
 {
  "id": "anchor-aux-frac_compare-D-n1-n2-99418e",
  "family": "step:aux:frac_compare:D,n1,n2",
- "numbers": "sampled (the work of equiv_test.65c100b9 before step s5)",
+ "numbers": "sampled (the work of frac_compare_model.f71f1ebf before step s9)",
  "params": {
   "inputs": [
-   "given:s3",
+   "given:s8",
    "given:s4"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 10,
-  "c_n": 3,
-  "c_d": 6,
-  "stated": "=",
-  "s1": "use the product of the denominators",
-  "s2": 60,
-  "s3": 30,
-  "s4": 30
+  "models": [
+   [
+    5,
+    2
+   ],
+   [
+    10,
+    4
+   ]
+  ],
+  "s1": 5,
+  "s2": 2,
+  "s3": 10,
+  "s4": 4,
+  "s5": "scale one fraction",
+  "s6": "scale the first",
+  "s7": 2,
+  "s8": 4
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.split",
+     "rule": "cmp.digits",
      "inputs": [
-      "given:s3"
+      "given:s8",
+      "given:s4"
      ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write one number, 30, in the place-value chart, one digit per place",
+     "result": "=",
+     "reason": "both in tenths: compare how many, 4 and 4",
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
-       "op": "cmp.digits"
-      }
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": 2,
-     "reason": "count the places of one number: 2"
-    },
-    {
-     "id": "s3",
-     "rule": "pv.split",
-     "inputs": [
-      "given:s4"
-     ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write the other number, 30, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": 2,
-     "reason": "count the places of the other number: 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s2",
-      "step:s4"
-     ],
-     "result": "=",
-     "reason": "2 places and 2 places",
-     "aux": [
-      {
-       "key": "compare_big:na,nb",
-       "op": "cmp.digits"
-      }
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "cmp.decide_more_places",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "line up the places",
-     "reason": "the same number of places: compare from the highest place",
-     "kind": "decision",
-     "options": [
-      "more places wins",
-      "line up the places"
-     ],
-     "feature": "one number has more places"
-    },
-    {
-     "id": "s7",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s1#1",
-      "step:s3#1"
-     ],
-     "result": "=",
-     "reason": "compare the tens: 3 and 3",
-     "after": [
-      "step:s6"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": "compare the next place",
-     "reason": "the tens are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal"
-    },
-    {
-     "id": "s9",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s1#0",
-      "step:s3#0"
-     ],
-     "result": "=",
-     "reason": "compare the ones: 0 and 0",
-     "after": [
-      "step:s8"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
      ]

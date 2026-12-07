@@ -1,45 +1,28 @@
 {
  "id": "anchor-aux-mixed_sub-w1-w2-b6c881",
  "family": "step:aux:mixed_sub:w1,w2",
- "numbers": "sampled (the work of mixed_missing.275729ff before step s4)",
+ "numbers": "sampled (the work of mixed_sub.bf3e0b57 before step s6)",
  "params": {
   "inputs": [
-   "given:s1#1",
-   "given:s1#3"
+   "given:s3",
+   "given:w2"
   ],
   "rule": "sub.fact"
  },
  "givens": {
-  "w1": 2,
-  "n1": 1,
-  "w2": 6,
-  "n2": 3,
-  "d": 4,
-  "story": [
-   {
-    "text": "A trail is 6 3/4 miles long, and a hiker has walked 2 1/4 miles of it. How many miles are left to walk?",
-    "asks": [
-     {
-      "situation": "missing_part",
-      "q": [
-       6,
-       3,
-       2,
-       1
-      ]
-     }
-    ]
-   }
+  "w1": 8,
+  "n1": 3,
+  "w2": 3,
+  "n2": 7,
+  "d": 10,
+  "s1": "already the same",
+  "s2": "trade a whole",
+  "s3": 7,
+  "s4": [
+   10,
+   10
   ],
-  "s1": [
-   "−",
-   6,
-   3,
-   2,
-   1
-  ],
-  "s2": "already the same",
-  "s3": "subtract as is"
+  "s5": 13
  },
  "traces": [
   {
@@ -50,11 +33,11 @@
      "id": "s1",
      "rule": "sub.fact",
      "inputs": [
-      "given:s1#1",
-      "given:s1#3"
+      "given:s3",
+      "given:w2"
      ],
      "result": 4,
-     "reason": "take the wholes known from the wholes: 6 − 2",
+     "reason": "take the wholes taken away from the wholes: 7 − 3",
      "aux": [
       {
        "key": "mixed_sub:w1,w2",

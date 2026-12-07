@@ -88,27 +88,14 @@
   {
    "node": "aux:add.fact",
    "item": "anchor-aux-add.fact-bb947f",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "pv.compose",
-     "inputs": [
-      "given:s2#1",
-      "given:p1",
-      "given:s2#0"
-     ],
-     "result": 195
-    }
-   ],
-   "moves": 5494,
+   "status": "stopped",
+   "moves": 20000,
    "made_by": [
     "add.digit_on",
     "add.fact",
     "pv.bring_down",
     "pv.combine"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:add_many:s_,x",
@@ -172,26 +159,11 @@
   {
    "node": "aux:card.put",
    "item": "anchor-aux-card.put-69260d",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:cards#1",
-      "given:cards#3"
-     ],
-     "result": [
-      6,
-      2
-     ]
-    }
-   ],
-   "moves": 7164,
+   "status": "stopped",
+   "moves": 20000,
    "made_by": [
     "card.put"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:card.smallest_left",
@@ -225,22 +197,11 @@
   {
    "node": "aux:cmp.digits",
    "item": "anchor-aux-cmp.digits-59aab6",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s15"
-     ],
-     "result": "="
-    }
-   ],
-   "moves": 34,
+   "status": "separated",
+   "moves": 36,
    "made_by": [
     "cmp.digits"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:cnt.items",
@@ -301,25 +262,14 @@
   {
    "node": "aux:columns:carry,s_",
    "item": "anchor-aux-columns-carry-s_-6bb93c",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "given:b"
-     ],
-     "result": 3
-    }
-   ],
-   "moves": 7,
+   "status": "separated",
+   "moves": 81,
    "made_by": [
     "add.digit_on",
     "add.fact",
     "pv.bring_down",
     "pv.combine"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:columns:cell,others",
@@ -356,22 +306,13 @@
   {
    "node": "aux:columns:db,top[k]",
    "item": "anchor-aux-columns-db-top-k-7b0683",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s4"
-     ],
-     "result": "regroup"
-    }
-   ],
-   "moves": 38,
+   "status": "separated",
+   "moves": 76,
    "made_by": [
-    "sub.decide_no_regroup"
-   ],
-   "stored": false
+    "pv.bring_down",
+    "sub.fact",
+    "sub.self"
+   ]
   },
   {
    "node": "aux:columns:s_",
@@ -416,28 +357,17 @@
   {
    "node": "aux:columns:top[j]",
    "item": "anchor-aux-columns-top-j-a04993",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:s6"
-     ],
-     "result": 4
-    }
-   ],
-   "moves": 172,
+   "status": "separated",
+   "moves": 468,
    "made_by": [
     "cnt.prev"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:columns:top[k]",
    "item": "anchor-aux-columns-top-k-cfabef",
    "status": "separated",
-   "moves": 61,
+   "moves": 50,
    "made_by": [
     "pv.add_ten"
    ]
@@ -445,24 +375,13 @@
   {
    "node": "aux:common_scale:a_d,c_d",
    "item": "anchor-aux-common_scale-a_d-c_d-af454a",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:f2#1"
-     ],
-     "result": 10
-    }
-   ],
-   "moves": 18,
+   "status": "separated",
+   "moves": 41,
    "made_by": [
     "mul.fact",
     "mul.one",
     "pv.times_pow10"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:common_scale:a_d,c_n",
@@ -489,66 +408,33 @@
   {
    "node": "aux:common_scale:big,small",
    "item": "anchor-aux-common_scale-big-small-93790c",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:f1#0"
-     ],
-     "result": 2
-    }
-   ],
-   "moves": 2,
+   "status": "separated",
+   "moves": 540,
    "made_by": [
     "div.fact",
     "div.self",
     "pv.div10",
     "pv.place_ratio",
     "pv.units_in"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:compare_big:A[k],B[k]",
    "item": "anchor-aux-compare_big-A-k-B-k-86c64e",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s28"
-     ],
-     "result": "="
-    }
-   ],
-   "moves": 82,
+   "status": "separated",
+   "moves": 41,
    "made_by": [
     "cmp.digits"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:compare_big:na,nb",
    "item": "anchor-aux-compare_big-na-nb-d24fd8",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s28"
-     ],
-     "result": "="
-    }
-   ],
-   "moves": 77,
+   "status": "separated",
+   "moves": 106,
    "made_by": [
     "cmp.digits"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:compare_mixed:x[0],y[0]",
@@ -655,24 +541,13 @@
   {
    "node": "aux:divide:a,used",
    "item": "anchor-aux-divide-a-used-b32430",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:w1"
-     ],
-     "result": 3
-    }
-   ],
-   "moves": 1,
+   "status": "separated",
+   "moves": 24,
    "made_by": [
     "pv.bring_down",
     "sub.fact",
     "sub.self"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:divide:b,part",
@@ -795,22 +670,11 @@
   {
    "node": "aux:factor_pairs:K",
    "item": "anchor-aux-factor_pairs-K-b712eb",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:s45"
-     ],
-     "result": 9
-    }
-   ],
-   "moves": 51,
+   "status": "separated",
+   "moves": 86,
    "made_by": [
     "cnt.next"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:factor_pairs:K,mate",
@@ -824,27 +688,15 @@
   {
    "node": "aux:factor_pairs:K,n",
    "item": "anchor-aux-factor_pairs-K-n-befd4d",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:s5#1",
-      "given:s3"
-     ],
-     "result": 14
-    }
-   ],
-   "moves": 5624,
+   "status": "stopped",
+   "moves": 20000,
    "made_by": [
     "div.fact",
     "div.self",
     "pv.div10",
     "pv.place_ratio",
     "pv.units_in"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:frac.cmp_like",
@@ -927,22 +779,11 @@
   {
    "node": "aux:frac_compare:D,n1,n2",
    "item": "anchor-aux-frac_compare-D-n1-n2-99418e",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:stated"
-     ],
-     "result": "="
-    }
-   ],
-   "moves": 15,
+   "status": "separated",
+   "moves": 12,
    "made_by": [
     "cmp.digits"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:geo.rect_sides",
@@ -1003,22 +844,11 @@
   {
    "node": "aux:insert_all:*placed,*seen,x",
    "item": "anchor-aux-insert_all-placed-seen-x-2de57c",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:f1#0"
-     ],
-     "result": 2
-    }
-   ],
-   "moves": 2,
+   "status": "separated",
+   "moves": 18,
    "made_by": [
     "ord.place"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:insert_all:placed[i - 1],x",
@@ -1094,24 +924,13 @@
   {
    "node": "aux:mul.fact",
    "item": "anchor-aux-mul.fact-63bdf4",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:coefs#3"
-     ],
-     "result": 1
-    }
-   ],
-   "moves": 8,
+   "status": "stopped",
+   "moves": 20000,
    "made_by": [
     "mul.fact",
     "mul.one",
     "pv.times_pow10"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:mul.square_fact",
@@ -1152,24 +971,13 @@
   {
    "node": "aux:partial_products:da,db",
    "item": "anchor-aux-partial_products-da-db-30674e",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:s5"
-     ],
-     "result": 40
-    }
-   ],
-   "moves": 27,
+   "status": "separated",
+   "moves": 76,
    "made_by": [
     "mul.fact",
     "mul.one",
     "pv.times_pow10"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:partial_products:p,u",
@@ -1224,22 +1032,11 @@
   {
    "node": "aux:pv.place_of",
    "item": "anchor-aux-pv.place_of-b01dd8",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:s4#3"
-     ],
-     "result": 4
-    }
-   ],
-   "moves": 30,
+   "status": "separated",
+   "moves": 44,
    "made_by": [
     "pv.place_of"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:pv.split",
@@ -1262,54 +1059,20 @@
   {
    "node": "aux:qty.groups_total",
    "item": "anchor-aux-qty.groups_total-773d98",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s2#0",
-      "given:qs#2",
-      "given:s4"
-     ],
-     "result": [
-      "×",
-      8,
-      12
-     ]
-    }
-   ],
-   "moves": 1321,
+   "status": "separated",
+   "moves": 2753,
    "made_by": [
     "qty.groups_total"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:qty.how_many",
    "item": "anchor-aux-qty.how_many-572ec8",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s11#0",
-      "given:s13#0",
-      "given:s12"
-     ],
-     "result": [
-      "÷",
-      4,
-      2
-     ]
-    }
-   ],
-   "moves": 10172,
+   "status": "separated",
+   "moves": 129,
    "made_by": [
     "qty.how_many"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:qty.share",
@@ -1341,28 +1104,11 @@
   {
    "node": "aux:rel.equal_groups_total",
    "item": "anchor-aux-rel.equal_groups_total-77d189",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "ans.state",
-     "inputs": [
-      "given:s1#0",
-      "given:n",
-      "given:p2"
-     ],
-     "result": [
-      "×",
-      15,
-      4
-     ]
-    }
-   ],
-   "moves": 33,
+   "status": "separated",
+   "moves": 30,
    "made_by": [
     "rel.equal_groups_total"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "aux:rel.how_many_groups",
@@ -1481,14 +1227,27 @@
    "route": [
     {
      "id": "r1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "r2",
      "rule": "copy",
      "inputs": [
-      "given:s1#1"
+      "step:r1#2"
      ],
-     "result": 4
+     "result": 9
     }
    ],
-   "moves": 23,
+   "moves": 41,
    "made_by": [
     "cnt.next"
    ],
@@ -1512,6 +1271,15 @@
     "pv.bring_down",
     "sub.fact",
     "sub.self"
+   ]
+  },
+  {
+   "node": "aux:test.divides",
+   "item": "anchor-aux-test.divides-80628d",
+   "status": "separated",
+   "moves": 6,
+   "made_by": [
+    "test.divides"
    ]
   },
   {
@@ -1600,22 +1368,11 @@
   {
    "node": "card.decide_fits_high",
    "item": "anchor-card.decide_fits_high",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "card.decide_fits_low",
-     "inputs": [
-      "given:in0"
-     ],
-     "result": "it fits"
-    }
-   ],
-   "moves": 1,
+   "status": "separated",
+   "moves": 4,
    "made_by": [
     "card.decide_fits_high"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "card.decide_fits_low",
@@ -2526,34 +2283,11 @@
   {
    "node": "pv.unit_product",
    "item": "anchor-pv.unit_product",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "pv.split",
-     "inputs": [
-      "given:in1"
-     ],
-     "result": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "r2",
-     "rule": "pv.term",
-     "inputs": [
-      "given:in1",
-      "step:r1#1"
-     ],
-     "result": 100
-    }
-   ],
-   "moves": 39,
+   "status": "separated",
+   "moves": 117,
    "made_by": [
     "pv.unit_product"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "pv.units_in",
@@ -2766,7 +2500,7 @@
    "node": "sub.decide_lend_here",
    "item": "anchor-sub.decide_lend_here",
    "status": "separated",
-   "moves": 6,
+   "moves": 7,
    "made_by": [
     "sub.decide_lend_here"
    ]

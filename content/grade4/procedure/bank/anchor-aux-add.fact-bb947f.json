@@ -1,112 +1,75 @@
 {
  "id": "anchor-aux-add.fact-bb947f",
  "family": "step:aux:add.fact",
- "numbers": "sampled (the work of mul_then_add.aff34963 before step s27)",
+ "numbers": "sampled (the work of hours_fraction.04abe5e1 before step s29)",
  "params": {
   "inputs": [
-   "given:s26#1",
-   "given:s26#2"
+   "given:s5",
+   "given:s28"
   ],
   "rule": "add.fact"
  },
  "givens": {
-  "n": 15,
-  "p1": 9,
-  "p2": 4,
-  "story": [
-   {
-    "text": "A club buys 15 pens at $9 each",
-    "asks": [
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       15,
-       9
-      ]
-     }
-    ]
-   },
-   {
-    "text": "and 15 notebooks at $4 each.",
-    "asks": [
-     {
-      "situation": "equal_groups_total",
-      "q": [
-       15,
-       4
-      ]
-     }
-    ]
-   },
-   {
-    "text": "How many dollars does it spend in all?",
-    "asks": [
-     {
-      "situation": "join",
-      "q": [
-       135,
-       60
-      ]
-     }
-    ]
-   }
-  ],
-  "s1": [
-   "×",
-   15,
-   9
-  ],
+  "w": 2,
+  "n": 3,
+  "d": 4,
+  "to": "min",
+  "from": "h",
+  "s1": 60,
   "s2": [
-   5,
-   1
+   "×",
+   2,
+   60
   ],
-  "s3": 9,
-  "s4": 90,
-  "s5": 45,
-  "s6": [
+  "s3": [
    0,
-   9
+   6
+  ],
+  "s4": 12,
+  "s5": 120,
+  "s6": [
+   "÷",
+   60,
+   4
   ],
   "s7": [
-   5,
-   4
+   0,
+   6
   ],
-  "s8": 5,
-  "s9": 13,
-  "s10": "carry",
-  "s11": 3,
-  "s12": 1,
-  "s13": 1,
-  "s14": 135,
-  "s15": [
+  "s8": "divide",
+  "s9": 1,
+  "s10": 4,
+  "s11": 2,
+  "s12": 20,
+  "s13": "divide",
+  "s14": 5,
+  "s15": 20,
+  "s16": 0,
+  "s17": 15,
+  "s18": [
    "×",
-   15,
-   4
+   3,
+   15
   ],
-  "s16": [
+  "s19": [
    5,
    1
   ],
-  "s17": 4,
-  "s18": 40,
-  "s19": 20,
-  "s20": [
+  "s20": 3,
+  "s21": 30,
+  "s22": 15,
+  "s23": [
    0,
-   4
+   3
   ],
-  "s21": [
-   0,
-   2
+  "s24": [
+   5,
+   1
   ],
-  "s22": 0,
-  "s23": 6,
-  "s24": "no carry",
-  "s25": 60,
-  "s26": [
-   "+",
-   135,
-   60
-  ]
+  "s25": 5,
+  "s26": 4,
+  "s27": "no carry",
+  "s28": 45
  },
  "traces": [
   {
@@ -117,14 +80,14 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s26#1"
+      "given:s5"
      ],
      "result": [
-      5,
-      3,
+      0,
+      2,
       1
      ],
-     "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place",
+     "reason": "write the minutes in the whole hours, 120, in the place-value chart, one digit per place",
      "aux": [
       {
        "op": "add.fact"
@@ -135,20 +98,20 @@
      "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "given:s26#2"
+      "given:s28"
      ],
      "result": [
-      0,
-      6
+      5,
+      4
      ],
-     "reason": "write the cost of the notebooks, 60, in the place-value chart, one digit per place"
+     "reason": "write the minutes in the part of an hour, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s1#0",
-      "step:s2#0"
+      "step:s2#0",
+      "step:s1#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
@@ -166,8 +129,8 @@
       "step:s1#1",
       "step:s2#1"
      ],
-     "result": 9,
-     "reason": "add the tens digits: 3 + 6",
+     "result": 6,
+     "reason": "add the tens digits: 2 + 4",
      "aux": [
       {
        "key": "columns:d,s_",
@@ -182,7 +145,7 @@
       "step:s4"
      ],
      "result": "no carry",
-     "reason": "9 is less than 10: it stays in the tens",
+     "reason": "6 is less than 10: it stays in the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -216,8 +179,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 195,
-     "reason": "read the sum off the chart: 195",
+     "result": 165,
+     "reason": "read the sum off the chart: 165",
      "aux": [
       {
        "key": "any:row",

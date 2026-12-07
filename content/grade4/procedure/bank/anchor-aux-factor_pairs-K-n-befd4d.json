@@ -1,11 +1,11 @@
 {
  "id": "anchor-aux-factor_pairs-K-n-befd4d",
  "family": "step:aux:factor_pairs:K,n",
- "numbers": "written to extend the bank (the work of W-factors_story-test.ends_0_or_5 before step s55)",
+ "numbers": "written to extend the bank (the work of W-factors_story-test.ends_0_or_5 before step s8)",
  "params": {
   "inputs": [
    "given:s1",
-   "given:s51"
+   "given:s3"
   ],
   "rule": "div.fact"
  },
@@ -36,57 +36,7 @@
    7
   ],
   "s6": true,
-  "s7": "write the pair",
-  "s8": "divide",
-  "s9": 3,
-  "s10": 6,
-  "s11": 1,
-  "s12": 10,
-  "s13": "divide",
-  "s14": 5,
-  "s15": 10,
-  "s16": 0,
-  "s17": 35,
-  "s18": 3,
-  "s19": "try it",
-  "s20": "divide",
-  "s21": 2,
-  "s22": 6,
-  "s23": 1,
-  "s24": 10,
-  "s25": "divide",
-  "s26": 3,
-  "s27": 9,
-  "s28": 1,
-  "s29": false,
-  "s30": "go on",
-  "s31": 4,
-  "s32": "try it",
-  "s33": "divide",
-  "s34": 1,
-  "s35": 4,
-  "s36": 3,
-  "s37": 30,
-  "s38": "divide",
-  "s39": 7,
-  "s40": 28,
-  "s41": [
-   8,
-   2
-  ],
-  "s42": "regroup",
-  "s43": "take one here",
-  "s44": 2,
-  "s45": 10,
-  "s46": 2,
-  "s47": "no regroup",
-  "s48": 0,
-  "s49": false,
-  "s50": "go on",
-  "s51": 5,
-  "s52": "try it",
-  "s53": true,
-  "s54": "write the pair"
+  "s7": "write the pair"
  },
  "traces": [
   {
@@ -98,10 +48,10 @@
      "rule": "div.decide_divide",
      "inputs": [
       "given:s5#1",
-      "given:s51"
+      "given:s3"
      ],
      "result": "divide",
-     "reason": "7 tens is at least 5: make groups of 5",
+     "reason": "7 tens is at least 2: make groups of 2",
      "kind": "decision",
      "options": [
       "divide",
@@ -120,10 +70,10 @@
      "rule": "div.qdigit",
      "inputs": [
       "given:s5#1",
-      "given:s51"
+      "given:s3"
      ],
-     "result": 1,
-     "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "result": 3,
+     "reason": "how many 2s fit in 7 tens? 3, so 3 in the tens of the quotient",
      "after": [
       "step:s1"
      ],
@@ -136,13 +86,13 @@
     },
     {
      "id": "s3",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
-      "given:s51",
-      "step:s2"
+      "step:s2",
+      "given:s3"
      ],
-     "result": 5,
-     "reason": "1 × 5 is 5 tens used",
+     "result": 6,
+     "reason": "3 × 2 = 6 tens used",
      "aux": [
       {
        "key": "divide:b,q",
@@ -157,8 +107,8 @@
       "given:s5#1",
       "step:s3"
      ],
-     "result": 2,
-     "reason": "take the tens used from the tens there are: 7 − 5",
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 7 − 6",
      "aux": [
       {
        "key": "divide:part,used",
@@ -173,8 +123,8 @@
       "step:s4",
       "given:s5#0"
      ],
-     "result": 20,
-     "reason": "2 tens left and 0 ones make 20 ones",
+     "result": 10,
+     "reason": "1 ten left and 0 ones make 10 ones",
      "aux": [
       {
        "key": "divide:D[k],left",
@@ -187,10 +137,10 @@
      "rule": "div.decide_divide",
      "inputs": [
       "step:s5",
-      "given:s51"
+      "given:s3"
      ],
      "result": "divide",
-     "reason": "20 ones is at least 5: make groups of 5",
+     "reason": "10 ones is at least 2: make groups of 2",
      "kind": "decision",
      "options": [
       "divide",
@@ -209,10 +159,10 @@
      "rule": "div.fact",
      "inputs": [
       "step:s5",
-      "given:s51"
+      "given:s3"
      ],
-     "result": 4,
-     "reason": "how many 5s fit in 20 ones? 4, so 4 in the ones of the quotient",
+     "result": 5,
+     "reason": "how many 2s fit in 10 ones? 5, so 5 in the ones of the quotient",
      "after": [
       "step:s6"
      ],
@@ -228,10 +178,10 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s7",
-      "given:s51"
+      "given:s3"
      ],
-     "result": 20,
-     "reason": "4 × 5 = 20 ones used",
+     "result": 10,
+     "reason": "5 × 2 = 10 ones used",
      "aux": [
       {
        "key": "divide:b,q",
@@ -247,7 +197,7 @@
       "step:s8"
      ],
      "result": 0,
-     "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
+     "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
      "aux": [
       {
        "key": "divide:part,used",
@@ -262,8 +212,8 @@
       "step:s2",
       "step:s7"
      ],
-     "result": 14,
-     "reason": "read the quotient: the groups from each place off the chart: 14",
+     "result": 35,
+     "reason": "read the quotient: the groups from each place off the chart: 35",
      "aux": [
       {
        "key": "any:row",

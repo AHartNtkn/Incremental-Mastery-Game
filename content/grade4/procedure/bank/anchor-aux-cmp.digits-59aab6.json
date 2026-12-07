@@ -1,61 +1,62 @@
 {
  "id": "anchor-aux-cmp.digits-59aab6",
  "family": "step:aux:cmp.digits",
- "numbers": "sampled (the work of round_cards.99f4ada2 before step s22)",
+ "numbers": "written to extend the bank (the work of W-round_cards-card.decide_places_free before step s23)",
  "params": {
   "inputs": [
-   "given:cards#1",
-   "given:s10"
+   "given:cards#2",
+   "given:s14"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
   "cards": [
+   0,
+   3,
    9,
-   6,
-   7,
-   2
+   6
   ],
-  "target": 9700,
-  "unit": 100,
-  "want": "any",
-  "s1": 50,
+  "target": 10000,
+  "unit": 1000,
+  "want": "greatest",
+  "s1": 500,
   "s2": [
    0,
    0,
-   7,
-   9
+   0,
+   0,
+   1
   ],
   "s3": [
+   0,
    0,
    5
   ],
   "s4": 0,
-  "s5": "regroup",
-  "s6": "take one here",
-  "s7": 6,
-  "s8": 10,
-  "s9": 5,
-  "s10": 6,
+  "s5": 0,
+  "s6": "regroup",
+  "s7": "look further left",
+  "s8": "take one here",
+  "s9": 0,
+  "s10": 10,
   "s11": 9,
-  "s12": 9750,
-  "s13": 9749,
-  "s14": [
+  "s12": 10,
+  "s13": 5,
+  "s14": 9,
+  "s15": 10500,
+  "s16": 10499,
+  "s17": [
+   9,
    9,
    4,
-   7,
-   9
+   0,
+   1
   ],
-  "s15": "=",
-  "s16": "it fits",
-  "s17": "=",
-  "s18": "it fits",
-  "s19": [
-   9,
-   3
-  ],
-  "s20": "still binds",
-  "s21": "still binds"
+  "s18": 5,
+  "s19": 4,
+  "s20": "<",
+  "s21": "no longer binds",
+  "s22": 9
  },
  "traces": [
   {
@@ -66,11 +67,11 @@
      "id": "s1",
      "rule": "cmp.digits",
      "inputs": [
-      "given:cards#1",
-      "given:s10"
+      "given:cards#2",
+      "given:s14"
      ],
      "result": "=",
-     "reason": "6 against 6, the hundreds of 9,650",
+     "reason": "9 against 9, the thousands of 9,500",
      "aux": [
       {
        "op": "cmp.digits"

@@ -128,15 +128,16 @@ division in its "digits moved" form (a call the operation makes in one step on t
 form of it), and a factor's partner read off a quotient already found, which divides nothing and so chooses
 nothing (grade 4's `teacher.partner`). The 12 unsearched recognitions now declare their results (§3).
 
-Now (§3 as above): 141 separated, 61 shortcuts, 20 stopped, so 141 of 223 nodes are certified. Of the
-shortcuts, 41 are where-steps' anchors, whose only instance is their own page: most show the value they ask
-for in the earlier work given (copy it), and a few reach it by a step held (`pv.tens_count` gives the carry's
-3). The 20 on steps posed alone pass on every instance or nearly: the answer is a part of a given
-(`cnt.parts`, `ang.read`: the picture is given with its count as a cell), the input itself (`mul.one`,
-`pv.bring_down`, `div.zero`), the givens rearranged (`frac.whole_as`, `geo.rect_sides_from`,
-`dec.read_model`), or a held step's result (`card.decide_fits_low` answers `card.decide_fits_high`'s
-anchor). Each is listed in `content/grade4/procedure/routes.json`. They are fixed by choosing the problem or
-how its givens are displayed, or, where the moves are the skill, by the posing (§3).
+Now (§3 as above), with the anchor chooser searching every skill's stored occurrences (§3, "Choosing the
+problem"): 161 separated, 38 shortcuts, 24 stopped, so 161 of 223 nodes are certified. No stored occurrence
+avoids the 38. In 29 the answer is a given, a part of one, or the givens rearranged (`mul.one`,
+`pv.bring_down`, `div.zero`, `frac.whole_as`, `geo.rect_sides_from`, `dec.read_model`; `cnt.parts`,
+`cnt.shaded`, `ang.read`, whose picture is given with its counts as cells; 14 where-steps whose operation
+copies the value chosen). In four (`pv.ones`, `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`) it
+is a digit of a number written in the chart. Five where-steps (`aux:divide:part,used`, `aux:frac.cmp_like`,
+`aux:insert_all:placed[i - 1],x`, `aux:logic.and_not`, `aux:partial_products:p,u`) show in every occurrence's
+earlier work values a held step turns into the answer. Each is listed in `content/grade4/procedure/routes.json`.
+They are fixed by how the givens are displayed, or, where the moves are the skill, by the posing (§3).
 
 Book I, 275 gate items: 270 stopped, 5 finished but unsearched (Book I's traces open suppositions), no
 shortcut within the limit. No Book I node is certified, and none can be until its hook gives `apply` and the

@@ -64,13 +64,15 @@ def main():
 
     def search(a, unit):
         """How the route search judges the anchor a for unit (P §7.15 items 10, 12; note 158): 0 separated, 1 not
-        settled, 2 a shortcut. The mask is the base and the units on every worked solution the unit is used on
-        but its own (`holds`). The gate's own mask (dag.py M(v)) is searched again by the dag stage, which
+        settled, 2 a shortcut. The mask is the base, the units on every worked solution the unit is used on but
+        its own (`holds`), and the units the anchor does beyond it. The gate's own mask (dag.py M(v)) is searched again by the dag stage, which
         reports what is left (routes.json)."""
         made = routes.unit_steps(unit, spl, a["traces"][0]["steps"], lib.forms)
         if not made:
             return 1
-        allowed = {r for r in P.PRODUCTIONS if r in P.BASE or aof.get(r) in holds.get(unit, set())}
+        # and what the anchor itself does beyond the unit, held before it is posed (dag.py C8, design A5)
+        own = {aof.get(t) for x in a["traces"][0]["steps"] for t in construct.step_types([x], P)} - {unit, None}
+        allowed = {r for r in P.PRODUCTIONS if r in P.BASE or aof.get(r) in holds.get(unit, set()) | own}
         others = [g for g in inst.get(a["family"][5:], []) if len(g) == len(a["givens"])]
         r = routes.separation(lib, P, lib.hook, a, {"id": a["family"], "checker": a["family"]}, allowed, made,
                               others=others)
@@ -118,10 +120,7 @@ def main():
                 steps = next(t for t in b["traces"] if t["method"] == m)["steps"]
                 again = any(rule in construct.aux_keys(x) for x in steps[:k])
                 return (passing(b, steps, k, s), -uses[op], s["rule"] != op, not again)
-            # (its gate is passed only by doing the operation on a choice, so no route without the operation
-            # passes it and the route search has nothing to choose between: routes.py `_job`)
-            q_, m_, st, _ = min(occ, key=score)
-            a = where_step(q_, m_, st, rule)
+            a = first_separated(sorted(occ, key=score), lambda o: where_step(o[0], o[1], o[2], rule), rule)
         else:
             st = next((s for s in steps if s["rule"] == rule), None)
             assert st, (atom, row, rule, [s["rule"] for s in steps])

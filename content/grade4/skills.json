@@ -2889,15 +2889,9 @@
    "step": {
     "aux": {
      "key": "columns:db,top[k]",
-     "op": "sub.decide_no_regroup"
+     "op": "sub.fact"
     },
-    "feature": "the top digit is smaller than the digit taken away",
-    "kind": "decision",
-    "options": [
-     "regroup",
-     "no regroup"
-    ],
-    "rule": "sub.decide_no_regroup"
+    "rule": "sub.fact"
    }
   },
   "aux:columns:s_": {
@@ -3069,7 +3063,7 @@
      "key": "divide:a,used",
      "op": "sub.fact"
     },
-    "rule": "pv.split"
+    "rule": "sub.fact"
    }
   },
   "aux:divide:b,part": {
@@ -3248,7 +3242,7 @@
      "key": "frac_compare:D,n1,n2",
      "op": "cmp.digits"
     },
-    "rule": "pv.split"
+    "rule": "cmp.digits"
    }
   },
   "aux:geo.rect_sides": {
@@ -3330,7 +3324,7 @@
     "aux": {
      "op": "mul.fact"
     },
-    "rule": "mul.one"
+    "rule": "pv.split"
    }
   },
   "aux:mul.square_fact": {
@@ -3603,7 +3597,7 @@
     "aux": {
      "op": "test.divides"
     },
-    "rule": "pv.split"
+    "rule": "test.divides"
    }
   },
   "aux:test.equal": {

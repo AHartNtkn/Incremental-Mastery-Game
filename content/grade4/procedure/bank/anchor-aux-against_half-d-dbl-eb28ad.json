@@ -1,37 +1,38 @@
 {
  "id": "anchor-aux-against_half-d-dbl-eb28ad",
  "family": "step:aux:against_half:d,dbl",
- "numbers": "sampled (the work of frac_compare_test.4e86833b before step s12)",
+ "numbers": "sampled (the work of order_fractions.eb80f902 before step s12)",
  "params": {
   "inputs": [
    "given:s11",
-   "given:c_d"
+   "given:f1#1"
   ],
   "rule": "cmp.digits"
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 12,
-  "op": "<",
-  "c_n": 4,
-  "c_d": 8,
-  "s1": 10,
-  "s2": [
-   0,
-   1
+  "f1": [
+   1,
+   2
   ],
-  "s3": 2,
-  "s4": [
-   2,
-   1
+  "f2": [
+   4,
+   10
   ],
-  "s5": 2,
-  "s6": "=",
-  "s7": "line up the places",
-  "s8": "=",
-  "s9": "compare the next place",
-  "s10": "<",
-  "s11": 8
+  "f3": [
+   3,
+   5
+  ],
+  "s1": "scale one fraction",
+  "s2": "scale the second",
+  "s3": 5,
+  "s4": 5,
+  "s5": "<",
+  "s6": "<",
+  "s7": "go lower",
+  "s8": 0,
+  "s9": 6,
+  "s10": ">",
+  "s11": 2
  },
  "traces": [
   {
@@ -43,10 +44,10 @@
      "rule": "cmp.digits",
      "inputs": [
       "given:s11",
-      "given:c_d"
+      "given:f1#1"
      ],
      "result": "=",
-     "reason": "8 against the 8 parts of the whole: the second fraction is exactly one half",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": [
       {
        "key": "against_half:d,dbl",

@@ -1515,19 +1515,22 @@ failed the translation on one high finding and three medium ones.
 
 93. **The route search on the bag** (2026-12-07; note 158, P §7.15 item 12).
     Its first run certified 127 of 223 nodes and reported 66 shortcuts and
-    12 unsearched gates. Most of the 66 were the search's own misreadings,
-    fixed in `procedure/routes.py` (note 158 §1): an answer copied off the
-    page is a guess, not a derivation; a where-step's gate is its operation
-    done on a choice; a route must pass on every stored instance of a step
-    posed alone, not only on the anchor's numbers; one value every instance
-    has is a guess of it; an act is typed as `canonical` types it. Two were
-    records: `teacher.partner` recorded a choice of operands where it read
-    a quotient already found (it divides nothing there), and a division
-    done by moving digits was not counted as a form of the division the
-    choice was for. The 12 recognitions now list their results
-    (`options`), and a yes or no no longer passes as the number 1
-    (`productions.same`). The anchor chooser (`tools/split_anchor.py`)
-    takes, for a step posed alone, the first stored application the search
-    finds no shortcut for; on this bag that is the one it took before.
-    Now 212 nodes are certified, 10 searches stop at the limit and none
-    finds a shortcut. The bag is unchanged: 223 skills, 238 edges.
+    12 unsearched gates. Two were records: `teacher.partner` recorded a
+    choice of operands where it read a quotient already found (it divides
+    nothing there), and a division done by moving digits was not counted
+    as a form of the division the choice was for. The 12 recognitions now
+    list their results (`options`), and a yes or no no longer passes as the
+    number 1 (`productions.same`). A shortcut is a route that passes more
+    than MAX_GUESS of the skill's instances, copying included (note 158 §3,
+    as the search's owner corrected it). The anchor chooser
+    (`tools/split_anchor.py`) takes, for every skill, the first stored
+    occurrence in its order of preference whose anchor the search finds no
+    shortcut for, under the units used with the skill and those the anchor
+    does beyond it. Now 161 nodes are certified, 24 searches stop at the
+    limit, and 38 gates have a shortcut no stored occurrence avoids
+    (`procedure/routes.json`): skills whose answer is a given, a part of one
+    or the givens rearranged (29, of them 14 where-steps that choose a value
+    to copy); a digit read off a number written in the chart (`pv.ones`,
+    `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`); and five
+    where-steps whose every occurrence shows a value a held step reaches.
+    The bag is unchanged: 223 skills, 238 edges.

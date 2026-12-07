@@ -1,59 +1,21 @@
 {
  "id": "anchor-aux-qty.how_many-572ec8",
  "family": "step:aux:qty.how_many",
- "numbers": "sampled (the work of dec_plot.5922d547 before step s17)",
+ "numbers": "sampled (the work of whole_times_missing.0ba7048c before step s3)",
  "params": {
   "inputs": [
-   "given:s14",
-   "given:s12"
+   "given:s2",
+   "given:a_n"
   ],
   "rule": "qty.how_many"
  },
  "givens": {
-  "x": "0.54",
-  "start": "0.50",
-  "end": "0.60",
-  "line": {
-   "intervals": 5
-  },
-  "s1": [
-   54,
-   100
-  ],
-  "s2": [
-   50,
-   100
-  ],
-  "s3": [
-   60,
-   100
-  ],
-  "s4": [
-   0,
-   6
-  ],
-  "s5": [
-   0,
-   5
-  ],
-  "s6": 0,
-  "s7": "no regroup",
-  "s8": 1,
-  "s9": 10,
-  "s10": 5,
-  "s11": [
-   "÷",
-   10,
-   5
-  ],
-  "s12": 2,
-  "s13": [
-   4,
-   5
-  ],
-  "s14": 4,
-  "s15": "no regroup",
-  "s16": 0
+  "a_n": 3,
+  "d": 6,
+  "m": 15,
+  "c_n": 1,
+  "s1": "already the same",
+  "s2": 15
  },
  "traces": [
   {
@@ -64,15 +26,15 @@
      "id": "s1",
      "rule": "qty.how_many",
      "inputs": [
-      "given:s14",
-      "given:s12"
+      "given:s2",
+      "given:a_n"
      ],
      "result": [
       "÷",
-      4,
-      2
+      15,
+      3
      ],
-     "reason": "4 hundredths in ticks of 2: 2 times the number of ticks makes 4",
+     "reason": "15 parts of size 1/6 on the right, in groups of 3 parts on the left: the number of groups is the missing factor",
      "aux": [
       {
        "op": "qty.how_many"
