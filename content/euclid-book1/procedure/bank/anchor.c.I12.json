@@ -4,59 +4,69 @@
  "item": null,
  "anchor_of": "c.I12",
  "written_anchor": "c.I12",
- "taken_from": "triangle_on_three_sides_perpendiculars",
+ "taken_from": "circle_in_a_triangle",
  "params": {},
  "givens": {
-  "K": {
-   "pt": "K",
-   "at": [
-    0.392,
-    1.002726522961
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AB"
-     ],
-     [
-      "s:FK"
-     ]
-    ],
-    [
-     "=",
-     [
-      "s:CD"
-     ],
-     [
-      "s:GK"
-     ]
-    ]
-   ]
-  },
   "F": {
    "pt": "F",
    "at": [
-    0.32,
-    0.65
+    0.494485258,
+    0.502488055
+   ],
+   "on": [
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "CE"
+    }
    ]
   },
-  "G": {
-   "pt": "G",
+  "B": {
+   "pt": "B",
    "at": [
-    0.62,
-    0.65
+    0.31,
+    0.39
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.71,
+    0.39
    ]
   },
   "d1": {
-   "seg": "FG"
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.626943542336,
+    0.583253178425
+   ]
   },
   "d2": {
-   "seg": "FK"
+   "seg": "BD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.380915642441,
+    0.561765787076
+   ]
   },
   "d3": {
-   "seg": "GK"
-  }
+   "seg": "CE"
+  },
+  "l1": [
+   "line",
+   "BFD"
+  ],
+  "l2": [
+   "line",
+   "CFE"
+  ]
  },
  "traces": [
   {
@@ -66,15 +76,15 @@
      "id": "s1",
      "rule": "c.I12",
      "inputs": [
-      "given:K",
       "given:F",
-      "given:G"
+      "given:B",
+      "given:C"
      ],
      "result": {
-      "pt": "L",
+      "pt": "G",
       "at": [
-       0.392,
-       0.65
+       0.494485258,
+       0.39
       ],
       "facts": [
        [
@@ -83,24 +93,24 @@
          "R"
         ],
         [
-         "a:FLK"
+         "a:BGF"
         ]
        ]
       ]
      },
-     "reason": "from K let fall the perpendicular KL on FG"
+     "reason": "from F draw FG perpendicular to BC, so that: two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:K",
+      "given:F",
       "step:s1"
      ],
      "result": {
-      "seg": "KL"
+      "seg": "FG"
      },
-     "reason": "join KL"
+     "reason": "join FG"
     }
    ]
   }

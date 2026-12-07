@@ -1,0 +1,134 @@
+{
+ "id": "anchor.pick:any:c.I3.on",
+ "family": "anchor.pick:any:c.I3.on",
+ "item": null,
+ "anchor_of": "c.I3.on",
+ "written_anchor": "pick:any:c.I3.on",
+ "taken_from": "bisector_divides_unequally",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.192659389,
+    0.32078912
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.882024816,
+    0.442342845
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.598118964,
+    0.726248696
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BP"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BP"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.537342102,
+    0.381565983
+   ]
+  },
+  "d3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "OP"
+  },
+  "l1": [
+   "line",
+   "AOB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I3.on",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:B",
+      "given:P",
+      "given:h1"
+     ],
+     "result": {
+      "pt": "R",
+      "at": [
+       0.48662105086,
+       0.372622492558
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BP"
+        ],
+        [
+         "s:BR"
+        ]
+       ]
+      ]
+     },
+     "reason": "from BA, the greater, cut off BR equal to BP, so that: the triangles RBQ and PBQ have RB, BQ equal to PB, BQ and the angles between them equal: they are equal",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

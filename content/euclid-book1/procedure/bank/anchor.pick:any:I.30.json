@@ -1,0 +1,275 @@
+{
+ "id": "anchor.pick:any:I.30",
+ "family": "anchor.pick:any:I.30",
+ "item": null,
+ "anchor_of": "I.30",
+ "written_anchor": "pick:any:I.30",
+ "taken_from": "equal_rectangles_common_angle",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AE",
+   "MP"
+  ],
+  "h2": [
+   "par",
+   "AE",
+   "DH"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    1,
+    0
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.4,
+    0.4
+   ],
+   "on": [
+    {
+     "seg": "AH"
+    },
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    1.0,
+    0.4
+   ],
+   "on": [
+    {
+     "seg": "MX"
+    },
+    {
+     "seg": "EH"
+    }
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0,
+    1
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    1,
+    1
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.4,
+    0
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.4,
+    1
+   ]
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "BE"
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    1,
+    0.3
+   ]
+  },
+  "d6": {
+   "seg": "EF"
+  },
+  "d7": {
+   "seg": "FH"
+  },
+  "d8": {
+   "seg": "CH"
+  },
+  "d9": {
+   "seg": "AH"
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    1.4,
+    0.4
+   ]
+  },
+  "d10": {
+   "seg": "MX"
+  },
+  "d11": {
+   "seg": "NX"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0,
+    0.3
+   ]
+  },
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "l3": [
+   "line",
+   "EFH"
+  ],
+  "l4": [
+   "line",
+   "DCH"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.4,
+    0.3
+   ]
+  },
+  "l5": [
+   "line",
+   "GKF"
+  ],
+  "l6": [
+   "line",
+   "BKC"
+  ],
+  "l7": [
+   "line",
+   "AMH"
+  ],
+  "l8": [
+   "line",
+   "BMC"
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.0,
+    0.4
+   ],
+   "on": [
+    {
+     "ray": [
+      "X",
+      "M"
+     ]
+    },
+    {
+     "seg": "AD"
+    }
+   ]
+  },
+  "l9": [
+   "line",
+   "NMX"
+  ],
+  "l10": [
+   "line",
+   "AND"
+  ],
+  "l11": [
+   "line",
+   "MPX"
+  ],
+  "l12": [
+   "line",
+   "EPH"
+  ],
+  "d12": {
+   "seg": "FG"
+  },
+  "l13": [
+   "line",
+   "BKMC"
+  ],
+  "l14": [
+   "line",
+   "AGND"
+  ],
+  "l15": [
+   "line",
+   "EFPH"
+  ],
+  "l16": [
+   "line",
+   "NMPX"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.30",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:E",
+      "given:M",
+      "given:P",
+      "given:D",
+      "given:H"
+     ],
+     "result": [
+      "par",
+      "DH",
+      "MP"
+     ],
+     "reason": "MP and DH are both parallel to AE, so they are parallel to one another, so that: ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.30",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

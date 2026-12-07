@@ -4,50 +4,76 @@
  "item": null,
  "anchor_of": "I.29.int",
  "written_anchor": "I.29.int",
- "taken_from": "parallels_equal_inclinations",
+ "taken_from": "isosceles_least_perimeter",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AB",
-   "CD"
+   "AC",
+   "BD"
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.5,
-    0.5
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.75,
-    0.5
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.3,
-    0.25
+    0.4375,
+    0.65
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.55,
-    0.25
+    0.6875,
+    0.65
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.1875,
+    0.35
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.6875,
+    0.35
    ]
   },
   "d1": {
-   "seg": "AB"
+   "seg": "AC"
   },
   "d2": {
-   "seg": "CD"
+   "seg": "AB"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "BC"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "CD"
+  },
+  "d6": {
+   "seg": "BD"
+  },
+  "d7": {
+   "seg": "CE"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.1875,
+    0.95
+   ]
+  },
+  "l1": [
+   "line",
+   "EBC"
+  ],
+  "d8": {
+   "seg": "DE"
   }
  },
  "traces": [
@@ -59,12 +85,12 @@
      "rule": "I.29.int",
      "inputs": [
       "given:h1",
-      "given:A",
       "given:B",
-      "given:C",
       "given:D",
       "given:A",
-      "given:C"
+      "given:C",
+      "given:B",
+      "given:A"
      ],
      "result": [
       "=",
@@ -73,11 +99,11 @@
        "R"
       ],
       [
-       "a:ACD",
+       "a:ABD",
        "a:BAC"
       ]
      ],
-     "reason": "AC falls on the parallels AB and CD: the interior angles BAC and ACD together equal two right angles, so that: the interior angles PAC and ACQ on the same side of AC together equal two right angles: AP is parallel to CQ"
+     "reason": "BD is parallel to CA and BA falls on them: the interior angles DBA, BAC on the same side together equal two right angles, so that: the triangles EBD and ABD have two sides and the included angle equal, so DE equals DA"
     }
    ]
   }

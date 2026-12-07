@@ -1,0 +1,81 @@
+{
+ "id": "anchor.pick:any:ax.common",
+ "family": "anchor.pick:any:ax.common",
+ "item": null,
+ "anchor_of": "ax.common",
+ "written_anchor": "pick:any:ax.common",
+ "taken_from": "angle_exceeds_the_others_obtuse",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.894859434,
+    0.462782089
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.402455558,
+    0.375958
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.202685008,
+    0.661259911
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.common",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "the angle BAC equals itself",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I9"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

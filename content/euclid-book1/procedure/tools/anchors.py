@@ -113,7 +113,7 @@ def _matches(st, t):
     if t.startswith("aux:"):
         return construct.aux_key(st) == t
     if t.startswith("pick:"):
-        return construct.pick_key(st) == t
+        return t in construct.pick_keys(st)
     return st.get("rule") == t
 
 
@@ -500,17 +500,17 @@ def main():
     spl = construct.split(rws, P)
 
     def write(atom, row, t):
-        qid, method = row.split("/", 1)
-        q = bank[qid]
         if t == "suppose":
             # supposing the contrary is posed with the argument it opens: each supposition made at the top of
             # a stored solution, its premises given (note 51); the one holding the fewest other skills is taken
             cands = [(k, o) for k in sorted(bank) for o in suppositions(bank[k])]
         else:
-            # the row's own occurrences first, then the bank's
-            cands = [(qid, o) for o in occurrences({**q, "traces": [x for x in q["traces"] if x.get("method", "?") == method]})
-                     if _matches(o[0], t) and _usable(o[1])]
-            cands += [(k, o) for k in sorted(bank) for o in occurrences(bank[k]) if _matches(o[0], t) and _usable(o[1])]
+            # every occurrence in the bank, in one order whatever row placed the atom, so that the problem
+            # written for an atom is a function of the atom alone (the check rebuilds the order from the stored
+            # problem); a step carrying fewer picks first, so that a pick is posed on a step that makes it alone
+            # where one does (note 149 R1: a step using several conclusion kinds carries one key per kind)
+            cands = [(k, o) for k in sorted(bank) for o in occurrences(bank[k]) if _matches(o[0], t) and _usable(o[1])]
+            cands.sort(key=lambda c: len(construct.pick_keys(c[1][0])))
         # the first occurrence whose anchor replays cleanly on its own figure
         # (at its own scale a reading the source made can fall within the
         # margin); the first one otherwise, for the check to report

@@ -4,63 +4,73 @@
  "item": null,
  "anchor_of": "I.32.ext",
  "written_anchor": "I.32.ext",
- "taken_from": "isosceles_in_a_row_thrice",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
-  "B": {
-   "pt": "B",
+  "D": {
+   "pt": "D",
    "at": [
-    0.583025008,
-    0.444631977
+    0.602715692,
+    0.825020514
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.139861519,
-    0.366490297
+    0.24149334,
+    0.450963818
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.343224232,
-    0.508886401
+    0.557988565,
+    0.506770465
    ]
   },
-  "D": {
-   "pt": "D",
+  "B": {
+   "pt": "B",
    "at": [
-    0.604662295,
-    0.691947304
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.829226946,
-    0.488044021
+    0.753593371,
+    0.54126087
    ]
   },
   "d1": {
-   "seg": "AE"
+   "seg": "AB"
   },
   "d2": {
    "seg": "AD"
   },
   "d3": {
-   "seg": "BC"
+   "seg": "CD"
   },
   "d4": {
    "seg": "BD"
   },
+  "d5": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
   "l1": [
    "line",
-   "ABE"
+   "ACB"
   ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ]
+  },
   "l2": [
    "line",
-   "ACD"
+   "AGC"
+  ],
+  "l3": [
+   "line",
+   "AGCB"
   ]
  },
  "traces": [
@@ -71,22 +81,22 @@
      "id": "s1",
      "rule": "I.32.ext",
      "inputs": [
-      "given:B",
+      "given:D",
       "given:A",
       "given:C",
-      "given:D"
+      "given:B"
      ],
      "result": [
       "=",
       [
-       "a:ABC",
-       "a:BAC"
+       "a:ADC",
+       "a:CAD"
       ],
       [
        "a:BCD"
       ]
      ],
-     "reason": "AC of the triangle BAC is produced to D: the exterior angle BCD equals the interior opposite angles ABC and BAC together"
+     "reason": "AC of the triangle DAC is produced to B: the exterior angle DCB equals the angles CAD, CDA, so that: the angles at B and C of the triangle DBC are equal: DC equals DB"
     }
    ]
   }

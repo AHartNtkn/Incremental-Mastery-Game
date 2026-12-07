@@ -4,21 +4,21 @@
  "item": null,
  "anchor_of": "c.I3.on",
  "written_anchor": "c.I3.on",
- "taken_from": "chord_equal_to_line",
+ "taken_from": "bisector_divides_unequally",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.274221517,
-    0.61105859
+    0.192659389,
+    0.32078912
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.774221517,
-    0.61105859
+    0.882024816,
+    0.442342845
    ],
    "on": [
     {
@@ -29,18 +29,19 @@
     }
    ]
   },
-  "X": {
-   "pt": "X",
+  "P": {
+   "pt": "P",
    "at": [
-    0.299221517,
-    0.27355859
-   ]
-  },
-  "Y": {
-   "pt": "Y",
-   "at": [
-    0.628113934,
-    0.39326564
+    0.598118964,
+    0.726248696
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
    ]
   },
   "h1": [
@@ -49,20 +50,20 @@
     "s:AB"
    ],
    [
-    "s:XY"
+    "s:BP"
    ]
   ],
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "XY"
+   "seg": "BP"
   },
   "O": {
    "pt": "O",
    "at": [
-    0.524221517,
-    0.61105859
+    0.537342102,
+    0.381565983
    ]
   },
   "d3": {
@@ -70,6 +71,9 @@
     "O",
     "A"
    ]
+  },
+  "d4": {
+   "seg": "OP"
   },
   "l1": [
    "line",
@@ -86,29 +90,29 @@
      "inputs": [
       "given:A",
       "given:B",
-      "given:X",
-      "given:Y",
+      "given:B",
+      "given:P",
       "given:h1"
      ],
      "result": {
-      "pt": "E",
+      "pt": "R",
       "at": [
-       0.424221517315,
-       0.61105859
+       0.48662105086,
+       0.372622492558
       ],
       "facts": [
        [
         "=",
         [
-         "s:BE"
+         "s:BP"
         ],
         [
-         "s:XY"
+         "s:BR"
         ]
        ]
       ]
      },
-     "reason": "the diameter BA is greater than XY: from B along BA cut off BE equal to XY"
+     "reason": "from BA, the greater, cut off BR equal to BP, so that: the triangles RBQ and PBQ have RB, BQ equal to PB, BQ and the angles between them equal: they are equal"
     }
    ]
   }

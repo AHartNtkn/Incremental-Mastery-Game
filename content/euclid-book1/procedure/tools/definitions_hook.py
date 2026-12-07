@@ -5,7 +5,7 @@ proposition's binding) so that the step it is for can be applied after it: one r
 that step (note 151 §4; tools/purposes.py finds the step). Its problems pose the step with what it is for,
 across the steps it is made for in the stored worked solutions. Supposing the contrary is posed with its argument (note 51).
 
-A pick unit pick:<goal>:<rule> is tested both ways (note 149 R2): its problems hold sites where the
+A pick unit pick:<goal>:<rule> (goal "any" where the rule concludes one statement) is tested both ways (note 149 R2): its problems hold sites where the
 rule, on some binding, concludes the statement the goal needs, and sites where it has a binding
 concluding a statement of the goal's kind but none concluding the one needed, where the player
 commits that it is not the card. Nothing here reads the anchor's figure.
@@ -32,7 +32,8 @@ def _read(proc):
             for x in walk(t["steps"]):
                 pk = x.get("pick")
                 if isinstance(pk, dict) and isinstance(pk.get("menu"), list):
-                    _MENUS.setdefault(construct.pick_key(x), set()).update(pk["menu"])
+                    for k in construct.pick_keys(x):
+                        _MENUS.setdefault(k, set()).update(pk["menu"])
                 if construct.aux_key(x):
                     _FOR.setdefault(construct.aux_key(x), set()).add(x["aux"]["for"])
 
@@ -67,10 +68,12 @@ def step_extra(anchor, proc):
     if not unit.startswith("pick:"):
         return {}
     goal, rule = unit[len("pick:"):].rsplit(":", 1)   # a goal may hold a colon, a rule never does
+    # "any": the card concludes one statement, of whatever kind the needed one is (note 149 R1)
+    kind = "the needed statement's kind" if goal == "any" else f"kind {goal}"
     return {"menu": union_menu(unit, proc), "outcomes": {
-        "applies": f"{rule}, on some binding, concludes the statement of kind {goal} that is needed; "
+        "applies": f"{rule}, on some binding, concludes the statement of {kind} that is needed; "
                    f"the player commits {rule} with that binding",
-        "does_not_apply": f"{rule} has a binding concluding a statement of kind {goal}, but none concluding "
+        "does_not_apply": f"{rule} has a binding concluding a statement of {kind}, but none concluding "
                           f"the one needed; the player commits that {rule} is not the card (the production "
                           f"pick.not, its step carrying pick.card = {rule})",
         "both": "every posing of the unit holds sites of both outcomes (note 149 R2)"}}

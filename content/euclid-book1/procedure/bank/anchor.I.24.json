@@ -4,134 +4,93 @@
  "item": null,
  "anchor_of": "I.24",
  "written_anchor": "I.24",
- "taken_from": "lines_from_a_point_on_a_diameter",
+ "taken_from": "equal_bisectors_isosceles",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:CO"
+    "s:BD"
    ],
    [
-    "s:CO"
+    "s:CE"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:CR"
+    "s:BC"
    ],
    [
-    "s:CS"
+    "s:BC"
    ]
   ],
   "h3": [
    ">",
    [
-    "a:OCS"
+    "a:CBD"
    ],
    [
-    "a:OCR"
+    "a:BCE"
    ]
   ],
-  "O": {
-   "pt": "O",
-   "at": [
-    0.595940648,
-    0.424456702
-   ]
-  },
   "C": {
    "pt": "C",
    "at": [
-    0.476397284,
-    0.413998013
+    0.4,
+    0.0
    ]
-  },
-  "S": {
-   "pt": "S",
-   "at": [
-    0.326397284,
-    0.673805634
-   ],
-   "on": [
-    {
-     "circle": [
-      "C",
-      "A"
-     ]
-    }
-   ]
-  },
-  "R": {
-   "pt": "R",
-   "at": [
-    0.648470215,
-    0.659743626
-   ],
-   "on": [
-    {
-     "circle": [
-      "C",
-      "A"
-     ]
-    }
-   ]
-  },
-  "d1": {
-   "seg": "CR"
-  },
-  "d2": {
-   "seg": "CS"
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.177538875,
-    0.38785129
-   ]
-  },
-  "d3": {
-   "circle": [
-    "C",
-    "A"
-   ]
-  },
-  "d4": {
-   "seg": "OR"
-  },
-  "d5": {
-   "seg": "OS"
   },
   "B": {
    "pt": "B",
    "at": [
-    0.775255694,
-    0.440144736
-   ],
-   "on": [
-    {
-     "circle": [
-      "C",
-      "A"
-     ]
-    }
+    0.0,
+    0.0
    ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.234729636,
+    0.196961551
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.03039028,
+    0.172351843
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.069459271,
+    0.393923101
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "d5": {
+   "seg": "CE"
   },
   "l1": [
    "line",
-   "ACB"
+   "ADC"
   ],
   "l2": [
    "line",
-   "BOC"
-  ],
-  "d6": {
-   "seg": "AB"
-  },
-  "l3": [
-   "line",
-   "ACOB"
+   "AEB"
   ]
  },
  "traces": [
@@ -145,23 +104,23 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:O",
       "given:C",
-      "given:S",
-      "given:O",
+      "given:B",
+      "given:D",
+      "given:B",
       "given:C",
-      "given:R"
+      "given:E"
      ],
      "result": [
       ">",
       [
-       "s:OS"
+       "s:CD"
       ],
       [
-       "s:OR"
+       "s:BE"
       ]
      ],
-     "reason": "the two sides OC, CS equal the two sides OC, CR each to each, and the angle OCS is greater than the angle OCR: so the base OS is greater than the base OR"
+     "reason": "the triangles DBC and ECB have BD, BC equal to CE, CB, and the angle at B greater: the base CD is greater than the base BE, so that: in the triangle DCH the greater side CD has the greater angle opposite it: the angle DHC is greater than the angle DCH"
     }
    ]
   }

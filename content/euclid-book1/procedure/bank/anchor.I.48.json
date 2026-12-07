@@ -4,62 +4,48 @@
  "item": null,
  "anchor_of": "I.48",
  "written_anchor": "I.48",
- "taken_from": "right_angle_from_mean_rectangle",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:AB",
-    "S:AC"
+    "S:BD",
+    "S:DF"
    ],
    [
-    "S:BC"
+    "S:BF"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.45,
-    0.671846589
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.3,
-    0.442717804
+    0.753593371,
+    0.54126087
    ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.8,
-    0.442717804
-   ]
-  },
-  "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "AC"
-  },
-  "d3": {
-   "seg": "BC"
   },
   "D": {
    "pt": "D",
    "at": [
-    0.45,
-    0.442717804
+    0.602715692,
+    0.825020514
    ]
   },
-  "l1": [
-   "line",
-   "BDC"
-  ],
-  "d4": {
-   "seg": "AD"
+  "F": {
+   "pt": "F",
+   "at": [
+    0.361335322,
+    0.696676295
+   ]
+  },
+  "d1": {
+   "seg": "BD"
+  },
+  "d2": {
+   "seg": "DF"
+  },
+  "d3": {
+   "seg": "BF"
   }
  },
  "traces": [
@@ -71,9 +57,9 @@
      "rule": "I.48",
      "inputs": [
       "given:h1",
-      "given:A",
       "given:B",
-      "given:C"
+      "given:D",
+      "given:F"
      ],
      "result": [
       "=",
@@ -81,10 +67,10 @@
        "R"
       ],
       [
-       "a:BAC"
+       "a:BDF"
       ]
      ],
-     "reason": "the square on BC equals the squares on BA and AC: the angle BAC is a right angle"
+     "reason": "the square on FB equals the squares on FD and DB: the angle FDB is a right angle, so that: the angles at B and C of the triangle DBC are equal: DC equals DB"
     }
    ]
   }

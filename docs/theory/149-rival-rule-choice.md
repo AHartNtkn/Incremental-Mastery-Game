@@ -27,9 +27,24 @@ still hold. What they do not settle is what the key's problems contain, and that
 
 ## 2. Rule
 
-**R1. The unit stays keyed by goal and card.** What the player learns is when card X is the one
-that gives the statement the goal needs: one applicability condition per card. That is item 13's
-key, and it does not multiply with the menu.
+**R1. The unit is keyed by card, and by which of the card's conclusions is needed.** What the
+player learns is when card X is the one that gives the statement the goal needs: one applicability
+condition per card. That is item 13's key, and it does not multiply with the menu. Two picks of X
+are one skill exactly when one rule makes both (note 151 §4), and the rule sees the needed
+statement as its argument. So the goal enters the key only where it selects among X's own
+conclusions. One application of I.4 concludes a side, two angles and a triangle, and a player can
+know one of these and not another (P §7.15 item 14), so the kind the step uses is part of the
+key, and a step using several of them carries one key per kind: the step that needs I.4's side and
+its angles is made by the two rules together and adds no third. Conclusions of one kind (the whole
+greater than each of its parts, a construction's two equal sides) are one statement for this
+purpose, and so is a construction: its facts are one specification of the figure it makes,
+whichever of them a later step reads. A card whose application
+concludes one statement concludes it whatever the magnitudes: putting
+equals for equals in an equation of squares and in one of angles is the same condition, and so is
+splitting a triangle or a quadrilateral by a cut. Its goal is `any`, and the key is `pick:any:X`.
+Keyed by the statement's kind instead, the common notions held 84 of Book I's 178 pick keys (ax.subst
+alone had 17, one for each mixture of magnitudes it was cited for). Those keys grew with the sample
+and kept splitting one condition.
 
 **R2. Its problems show both outcomes.** The set of `pick:G:X` holds sites of two kinds:
 

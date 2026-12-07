@@ -4,50 +4,67 @@
  "item": null,
  "anchor_of": "c.I31.line",
  "written_anchor": "c.I31.line",
- "taken_from": "isosceles_equal_to_triangle",
+ "taken_from": "equal_bisectors_isosceles",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
+  "D": {
+   "pt": "D",
    "at": [
-    0.3,
-    0.8
+    0.234729636,
+    0.196961551
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.15,
-    0.2
+    0.0,
+    0.0
    ]
   },
-  "C": {
-   "pt": "C",
+  "E": {
+   "pt": "E",
    "at": [
-    0.85,
-    0.3
+    0.03039028,
+    0.172351843
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.069459271,
+    0.393923101
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "d2": {
-   "seg": "BC"
+  "C": {
+   "pt": "C",
+   "at": [
+    0.4,
+    0.0
+   ]
   },
-  "d3": {
+  "d2": {
    "seg": "AC"
   },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.5,
-    0.25
-   ]
+  "d3": {
+   "seg": "BD"
+  },
+  "d4": {
+   "seg": "CE"
   },
   "l1": [
    "line",
-   "BDC"
-  ]
+   "ADC"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "d5": {
+   "seg": "BC"
+  }
  },
  "traces": [
   {
@@ -57,37 +74,37 @@
      "id": "s1",
      "rule": "c.I31.line",
      "inputs": [
-      "given:A",
+      "given:D",
       "given:B",
-      "given:C"
+      "given:E"
      ],
      "result": {
       "pt": "F",
       "at": [
-       1.0,
-       0.9
+       0.287938524568,
+       0.498724154327
       ],
       "facts": [
        [
         "par",
-        "AF",
-        "BC"
+        "BE",
+        "DF"
        ]
       ]
      },
-     "reason": "through A draw the straight line AF parallel to BC, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
+     "reason": "through D draw a straight line parallel to BE, so that: the opposite sides and angles of the parallelogram BDHE are equal"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:D",
       "step:s1"
      ],
      "result": {
-      "seg": "AF"
+      "seg": "DF"
      },
-     "reason": "join AF"
+     "reason": "join DF"
     }
    ]
   }

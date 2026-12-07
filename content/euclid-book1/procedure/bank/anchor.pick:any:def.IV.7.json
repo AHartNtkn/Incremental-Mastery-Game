@@ -1,0 +1,52 @@
+{
+ "id": "anchor.pick:any:def.IV.7",
+ "family": "anchor.pick:any:def.IV.7",
+ "item": null,
+ "anchor_of": "def.IV.7",
+ "written_anchor": "pick:any:def.IV.7",
+ "taken_from": "isosceles_double_angle_circles_equal",
+ "params": {},
+ "givens": {
+  "h1": [
+   "fit",
+   "BD",
+   "AB"
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.602715692,
+    0.825020514
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.IV.7",
+     "inputs": [
+      "given:h1",
+      "given:D"
+     ],
+     "result": [
+      "on",
+      "D",
+      "AB"
+     ],
+     "reason": "BD is fitted into the circle with centre A, so its end D is on the circumference (IV Def. 7)",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "def.IV.6",
+       "def.IV.7",
+       "def.circle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "anchor.pick:any:I.18",
+ "family": "anchor.pick:any:I.18",
+ "item": null,
+ "anchor_of": "I.18",
+ "written_anchor": "pick:any:I.18",
+ "taken_from": "equal_bisectors_isosceles",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:CD"
+   ],
+   [
+    "s:DH"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.4,
+    0.0
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.234729636,
+    0.196961551
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.265119916,
+    0.369313394
+   ],
+   "on": [
+    {
+     "seg": "DF"
+    },
+    {
+     "seg": "EG"
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.069459271,
+    0.393923101
+   ]
+  },
+  "d1": {
+   "seg": "AC"
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.287938524568,
+    0.498724154327
+   ]
+  },
+  "d2": {
+   "seg": "DF"
+  },
+  "d3": {
+   "seg": "CH"
+  },
+  "l1": [
+   "line",
+   "ADC"
+  ],
+  "l2": [
+   "line",
+   "DHF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.18",
+     "inputs": [
+      "given:h1",
+      "given:C",
+      "given:D",
+      "given:H"
+     ],
+     "result": [
+      ">",
+      [
+       "a:CHD"
+      ],
+      [
+       "a:DCH"
+      ]
+     ],
+     "reason": "in the triangle DCH the greater side CD has the greater angle opposite it: the angle DHC is greater than the angle DCH",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.18",
+       "I.21",
+       "I.25",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.halves_unequal",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_ang",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "anchor.pick:any:def.III.1.arc",
+ "family": "anchor.pick:any:def.III.1.arc",
+ "item": null,
+ "anchor_of": "def.III.1.arc",
+ "written_anchor": "pick:any:def.III.1.arc",
+ "taken_from": "equal_chords_at_a_third_trisect",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.450759612,
+    0.491317591
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "a:AOC"
+   ],
+   [
+    "a:BOC"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.536264648,
+    0.726240746
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.696961551,
+    0.534729636
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.611456515,
+    0.29980648
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Z": {
+   "pt": "Z",
+   "at": [
+    0.365254576,
+    0.256394436
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.204557674,
+    0.447905547
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "AD"
+  },
+  "d4": {
+   "seg": "BC"
+  },
+  "d5": {
+   "seg": "BO"
+  },
+  "d6": {
+   "seg": "CO"
+  },
+  "l1": [
+   "line",
+   "AOD"
+  ],
+  "l2": [
+   "line",
+   "BOZ"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.1.arc",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:o2",
+      "given:O",
+      "given:h1",
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:C",
+      "given:Z",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "u:OAAZC"
+      ],
+      [
+       "u:OABDC"
+      ]
+     ],
+     "reason": "and the angle BOC equals the angle COA: the arc BDC equals the arc CZA",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "def.III.1.arc"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -4,88 +4,237 @@
  "item": null,
  "anchor_of": "I.30",
  "written_anchor": "I.30",
- "taken_from": "parallels_through_outer_point",
+ "taken_from": "equal_rectangles_common_angle",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AD",
-   "CG"
+   "AE",
+   "MP"
   ],
   "h2": [
    "par",
-   "BE",
-   "CG"
+   "AE",
+   "DH"
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.375745079,
-    0.302408259
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.344488407,
-    0.479673655
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.478509067,
-    0.584749996
-   ]
-  },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.447252395,
-    0.762015391
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.692630861,
-    0.346943652
+    0,
+    0
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.661374189,
-    0.524209047
+    1,
+    0
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.4,
+    0.4
+   ],
+   "on": [
+    {
+     "seg": "AH"
+    },
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    1.0,
+    0.4
+   ],
+   "on": [
+    {
+     "seg": "MX"
+    },
+    {
+     "seg": "EH"
+    }
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0,
+    1
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    1,
+    1
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.4,
+    0
    ]
   },
   "d1": {
    "seg": "AB"
   },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.4,
+    1
+   ]
+  },
   "d2": {
    "seg": "BC"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "CG"
-  },
-  "d5": {
-   "seg": "DG"
-  },
-  "d6": {
-   "seg": "EG"
-  },
-  "d7": {
    "seg": "AD"
   },
-  "d8": {
+  "d5": {
    "seg": "BE"
   },
+  "F": {
+   "pt": "F",
+   "at": [
+    1,
+    0.3
+   ]
+  },
+  "d6": {
+   "seg": "EF"
+  },
+  "d7": {
+   "seg": "FH"
+  },
+  "d8": {
+   "seg": "CH"
+  },
   "d9": {
-   "seg": "DE"
-  }
+   "seg": "AH"
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    1.4,
+    0.4
+   ]
+  },
+  "d10": {
+   "seg": "MX"
+  },
+  "d11": {
+   "seg": "NX"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0,
+    0.3
+   ]
+  },
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "l3": [
+   "line",
+   "EFH"
+  ],
+  "l4": [
+   "line",
+   "DCH"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.4,
+    0.3
+   ]
+  },
+  "l5": [
+   "line",
+   "GKF"
+  ],
+  "l6": [
+   "line",
+   "BKC"
+  ],
+  "l7": [
+   "line",
+   "AMH"
+  ],
+  "l8": [
+   "line",
+   "BMC"
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.0,
+    0.4
+   ],
+   "on": [
+    {
+     "ray": [
+      "X",
+      "M"
+     ]
+    },
+    {
+     "seg": "AD"
+    }
+   ]
+  },
+  "l9": [
+   "line",
+   "NMX"
+  ],
+  "l10": [
+   "line",
+   "AND"
+  ],
+  "l11": [
+   "line",
+   "MPX"
+  ],
+  "l12": [
+   "line",
+   "EPH"
+  ],
+  "d12": {
+   "seg": "FG"
+  },
+  "l13": [
+   "line",
+   "BKMC"
+  ],
+  "l14": [
+   "line",
+   "AGND"
+  ],
+  "l15": [
+   "line",
+   "EFPH"
+  ],
+  "l16": [
+   "line",
+   "NMPX"
+  ]
  },
  "traces": [
   {
@@ -98,18 +247,18 @@
       "given:h1",
       "given:h2",
       "given:A",
+      "given:E",
+      "given:M",
+      "given:P",
       "given:D",
-      "given:C",
-      "given:G",
-      "given:B",
-      "given:E"
+      "given:H"
      ],
      "result": [
       "par",
-      "AD",
-      "BE"
+      "DH",
+      "MP"
      ],
-     "reason": "AD and BE are both parallel to CG, so AD is parallel to BE, so that: AD and BE are equal and parallel, and AB, DE join their ends towards the same parts: so DE equals AB"
+     "reason": "MP and DH are both parallel to AE, so they are parallel to one another, so that: ABMN and MPHC are the parallelograms about the diameter AH: their complements BEPM and NMCD are equal"
     }
    ]
   }

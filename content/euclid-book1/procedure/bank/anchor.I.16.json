@@ -4,65 +4,67 @@
  "item": null,
  "anchor_of": "I.16",
  "written_anchor": "I.16",
- "taken_from": "perpendicular_shortest",
+ "taken_from": "incentre_divides_bisector",
  "params": {},
  "givens": {
-  "P": {
-   "pt": "P",
+  "A": {
+   "pt": "A",
    "at": [
-    0.44,
-    0.64
-   ]
-  },
-  "R": {
-   "pt": "R",
-   "at": [
-    0.74,
-    0.465
-   ]
-  },
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.44,
-    0.465
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    -0.01,
-    0.465
+    0.35,
+    0.9
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.89,
-    0.465
+    0.85,
+    0.25
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.468133537,
+    0.199084472
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.15
    ]
   },
   "d1": {
-   "seg": "BC"
+   "seg": "AB"
   },
   "d2": {
-   "seg": "PQ"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "PR"
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.430375137,
+    0.423114409
+   ]
   },
   "l1": [
    "line",
-   "BQC"
+   "AOD"
   ],
   "l2": [
    "line",
-   "BRC"
+   "BDC"
   ],
-  "l3": [
-   "line",
-   "BQRC"
-  ]
+  "d5": {
+   "seg": "BO"
+  }
  },
  "traces": [
   {
@@ -72,32 +74,32 @@
      "id": "s1",
      "rule": "I.16",
      "inputs": [
-      "given:P",
-      "given:R",
-      "given:Q",
+      "given:A",
+      "given:C",
+      "given:D",
       "given:B"
      ],
      "result": [
       [
        ">",
        [
-        "a:BQP"
+        "a:ADB"
        ],
        [
-        "a:QPR"
+        "a:CAD"
        ]
       ],
       [
        ">",
        [
-        "a:BQP"
+        "a:ADB"
        ],
        [
-        "a:PRQ"
+        "a:ACD"
        ]
       ]
      ],
-     "reason": "RQ of the triangle PRQ is produced to B: the exterior angle PQB is greater than the interior opposite angle PRQ, so that: the greater angle has the greater side opposite it: PR is greater than PQ"
+     "reason": "CD of the triangle ACD is produced to B: the exterior angle ADB is greater than the interior opposite angle CAD, so that: in the triangle ABD the greater angle ADB has the greater side AB opposite it: BA is greater than BD"
     }
    ]
   }

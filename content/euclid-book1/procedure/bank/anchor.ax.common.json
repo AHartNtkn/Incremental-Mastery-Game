@@ -4,25 +4,38 @@
  "item": null,
  "anchor_of": "ax.common",
  "written_anchor": "ax.common",
- "taken_from": "rhombus_opposite_angles",
+ "taken_from": "angle_exceeds_the_others_obtuse",
  "params": {},
  "givens": {
   "B": {
    "pt": "B",
    "at": [
-    0.5875,
-    0.348445554
+    0.894859434,
+    0.462782089
    ]
   },
-  "D": {
-   "pt": "D",
+  "A": {
+   "pt": "A",
    "at": [
-    0.4125,
-    0.651554446
+    0.402455558,
+    0.375958
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.202685008,
+    0.661259911
    ]
   },
   "d1": {
-   "seg": "BD"
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
   }
  },
  "traces": [
@@ -34,18 +47,19 @@
      "rule": "ax.common",
      "inputs": [
       "given:B",
-      "given:D"
+      "given:A",
+      "given:C"
      ],
      "result": [
       "=",
       [
-       "s:BD"
+       "a:BAC"
       ],
       [
-       "s:BD"
+       "a:BAC"
       ]
      ],
-     "reason": "BD is a side of both triangles"
+     "reason": "the angle BAC equals itself"
     }
    ]
   }

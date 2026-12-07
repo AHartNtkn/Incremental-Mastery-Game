@@ -4,44 +4,60 @@
  "item": null,
  "anchor_of": "fig.area_split_tri",
  "written_anchor": "fig.area_split_tri",
- "taken_from": "equiangular_is_equilateral",
+ "taken_from": "bisector_divides_unequally",
  "params": {},
  "givens": {
-  "C": {
-   "pt": "C",
+  "Q": {
+   "pt": "Q",
    "at": [
-    0.75,
-    0.3
+    0.289854729,
+    0.629053356
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.5,
-    0.85
+    0.192659389,
+    0.32078912
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.1,
-    0.15
+    0.882024816,
+    0.442342845
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
    ]
   },
-  "D": {
-   "pt": "D",
+  "R": {
+   "pt": "R",
    "at": [
-    0.399743480073,
-    0.674551090127
+    0.48662105086,
+    0.372622492558
    ],
    "facts": [
     [
      "=",
      [
-      "s:AC"
+      "s:BP"
      ],
      [
-      "s:BD"
+      "s:BR"
      ]
     ]
    ]
@@ -50,17 +66,38 @@
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "BQ"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "AQ"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.537342102,
+    0.381565983
+   ]
   },
   "d4": {
-   "seg": "CD"
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d5": {
+   "seg": "QR"
   },
   "l1": [
    "line",
-   "ADB"
+   "AOB"
+  ],
+  "l2": [
+   "line",
+   "ARB"
+  ],
+  "l3": [
+   "line",
+   "AROB"
   ]
  },
  "traces": [
@@ -71,22 +108,22 @@
      "id": "s1",
      "rule": "fig.area_split_tri",
      "inputs": [
-      "given:C",
+      "given:Q",
       "given:A",
       "given:B",
-      "given:D"
+      "given:R"
      ],
      "result": [
       "=",
       [
-       "t:ABC"
+       "t:ABQ"
       ],
       [
-       "t:ACD",
-       "t:BCD"
+       "t:AQR",
+       "t:BQR"
       ]
      ],
-     "reason": "D is on AB: the triangle ABC is made up of CAD and CDB"
+     "reason": "R is on AB: the triangle ABQ is made up of ARQ and RBQ"
     }
    ]
   }

@@ -1,0 +1,180 @@
+{
+ "id": "anchor.pick:any:I.25",
+ "family": "anchor.pick:any:I.25",
+ "item": null,
+ "anchor_of": "I.25",
+ "written_anchor": "pick:any:I.25",
+ "taken_from": "greater_arc_greater_chord",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BO"
+   ],
+   [
+    "s:EO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:CO"
+   ],
+   [
+    "s:FO"
+   ]
+  ],
+  "h3": [
+   ">",
+   [
+    "s:EF"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.270186667,
+    0.307163717
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.759807621,
+    0.35
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.65,
+    0.759807621
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.397393957,
+    0.781907786
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "EF"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.8,
+    0.5
+   ]
+  },
+  "d3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "AO"
+  },
+  "d5": {
+   "seg": "BO"
+  },
+  "d6": {
+   "seg": "CO"
+  },
+  "d7": {
+   "seg": "EO"
+  },
+  "d8": {
+   "seg": "FO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.25",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:E",
+      "given:O",
+      "given:F",
+      "given:B",
+      "given:O",
+      "given:C"
+     ],
+     "result": [
+      ">",
+      [
+       "a:EOF"
+      ],
+      [
+       "a:BOC"
+      ]
+     ],
+     "reason": "then the triangles EOF, BOC would have OE, OF equal to OB, OC, and the base EF greater than the base BC: the angle EOF would be greater than the angle BOC",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.17",
+       "I.21",
+       "I.25",
+       "ax.whole_part_ang"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

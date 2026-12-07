@@ -76,8 +76,8 @@ def route_of(method):
         out.append((s["sig"], s["rule"], s.get("kind", "op"), list(s.get("inputs") or []), deps))
         # a step picked among rival results is also its pick's step type (note 54 C2; construct.step_types), on
         # the same inputs: the choice is a unit of its own, the inference its predecessor (P §7.15 item 13)
-        if s.get("pick"):
-            out.append((s["sig"] + "#pick", s["pick"], "pick", list(s.get("inputs") or []), deps))
+        for j, pk in enumerate(s.get("pick") or []):
+            out.append((s["sig"] + f"#pick{j}", pk, "pick", list(s.get("inputs") or []), deps))
         # where to apply a step is its own step type on the same inputs (note 147 §4; note 151 §4)
         if s.get("aux"):
             out.append((s["sig"] + "#aux", s["aux"], "aux", list(s.get("inputs") or []), deps))
@@ -259,7 +259,7 @@ def method_of(problem, trace):
                 sig = sig_for(st["rule"], ins, _canon(st.get("result")))
                 row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
                 if st.get("pick"):
-                    row["pick"] = construct.pick_key(st)
+                    row["pick"] = construct.pick_keys(st)
                 if construct.aux_key(st):      # an empty field is aux:<rule>
                     row["aux"] = construct.aux_key(st)
                 out.append(row)
@@ -333,7 +333,7 @@ def choose_methods(items, aof, base):
     DagError if two sets tie on both counts, which no rule here settles."""
     import itertools
     # a method's units are its step types (construct.step_types: a pick or a where-step is one of its own)
-    units = lambda m: frozenset(aof[t] for s in m["steps"] for t in [s["rule"], s.get("pick"), s.get("aux")]
+    units = lambda m: frozenset(aof[t] for s in m["steps"] for t in [s["rule"], *(s.get("pick") or []), s.get("aux")]
                                 if t and t not in base)
     dom = {i: it for i, it in items.items() if it.get("methods") and not it["family"].startswith("step:")}
     U = {i: [(units(m), len(m["steps"])) for m in it["methods"]] for i, it in dom.items()}

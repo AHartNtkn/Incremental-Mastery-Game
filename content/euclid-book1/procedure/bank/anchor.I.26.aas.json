@@ -4,111 +4,172 @@
  "item": null,
  "anchor_of": "I.26.aas",
  "written_anchor": "I.26.aas",
- "taken_from": "isosceles_perpendiculars_bisect",
+ "taken_from": "circle_in_a_triangle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:BEC"
+    "a:FBG"
    ],
    [
-    "a:BFC"
+    "a:FBK"
    ]
   ],
   "h2": [
    "=",
    [
-    "a:BCE"
+    "a:BGF"
    ],
    [
-    "a:CBF"
+    "a:BKF"
    ]
   ],
   "h3": [
    "=",
    [
-    "s:BC"
+    "s:BF"
    ],
    [
-    "s:BC"
+    "s:BF"
    ]
   ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.28377338,
-    0.286589478
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.654975318,
-    0.546507874
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.776177256,
-    0.373413567
-   ]
-  },
   "F": {
    "pt": "F",
    "at": [
-    0.338464207,
-    0.490698425
+    0.494485258,
+    0.502488055
+   ],
+   "on": [
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "CE"
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.31,
+    0.39
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.39448623978,
+    0.55400270075
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AKF"
+     ]
+    ]
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.494485258,
+    0.39
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BGF"
+     ]
+    ]
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.436877889,
-    0.857983283
+    0.48,
+    0.72
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "d2": {
-   "seg": "AC"
+  "C": {
+   "pt": "C",
+   "at": [
+    0.71,
+    0.39
+   ]
   },
-  "d3": {
+  "d2": {
    "seg": "BC"
   },
+  "d3": {
+   "seg": "AC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.626943542336,
+    0.583253178425
+   ]
+  },
   "d4": {
-   "seg": "BE"
+   "seg": "BD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.380915642441,
+    0.561765787076
+   ]
   },
   "d5": {
-   "seg": "CF"
+   "seg": "CE"
+  },
+  "d6": {
+   "seg": "FG"
+  },
+  "d7": {
+   "seg": "FK"
   },
   "l1": [
    "line",
-   "AEC"
+   "BFD"
   ],
   "l2": [
    "line",
-   "AFB"
+   "CFE"
   ],
-  "O": {
-   "pt": "O",
-   "at": [
-    0.509731949,
-    0.444807372
-   ]
-  },
   "l3": [
    "line",
-   "BOE"
+   "BGC"
   ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.586770252001,
+    0.566807899303
+   ]
+  },
   "l4": [
    "line",
-   "COF"
+   "AHC"
   ],
-  "d6": {
-   "seg": "AO"
+  "l5": [
+   "line",
+   "AKB"
+  ],
+  "d8": {
+   "seg": "FH"
   }
  },
  "traces": [
@@ -122,43 +183,43 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:B",
-      "given:E",
-      "given:C",
-      "given:C",
       "given:F",
-      "given:B"
+      "given:B",
+      "given:K",
+      "given:F",
+      "given:B",
+      "given:G"
      ],
      "result": [
       [
        "=",
        [
-        "s:BE"
+        "s:BG"
        ],
        [
-        "s:CF"
+        "s:BK"
        ]
       ],
       [
        "=",
        [
-        "s:BF"
+        "s:FG"
        ],
        [
-        "s:CE"
+        "s:FK"
        ]
       ],
       [
        "=",
        [
-        "a:BCF"
+        "a:BFG"
        ],
        [
-        "a:CBE"
+        "a:BFK"
        ]
       ]
      ],
-     "reason": "the triangles BEC and CFB have the right angles at E and F equal, the angles at C and B equal, and the side BC, opposite the right angles, common: so the remaining angles EBC and FCB are equal, so that: the angles OBC and OCB of the triangle OBC are equal, so the sides OB and OC opposite them are equal"
+     "reason": "two angles of the triangle FBK equal two angles of FBG each to each, and the side FB opposite the right angles is common: FK equals FG"
     }
    ]
   }

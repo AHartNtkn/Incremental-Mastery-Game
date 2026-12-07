@@ -4,72 +4,64 @@
  "item": null,
  "anchor_of": "I.5",
  "written_anchor": "I.5",
- "taken_from": "isosceles_in_a_row_thrice",
+ "taken_from": "circumcentre_on_circle_about_vertex",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AC"
+    "s:AP"
    ],
    [
-    "s:BC"
+    "s:OP"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.139861519,
-    0.366490297
+    0.435534858,
+    0.33223659
    ]
   },
-  "B": {
-   "pt": "B",
+  "O": {
+   "pt": "O",
    "at": [
-    0.583025008,
-    0.444631977
+    0.241551028,
+    0.280258779
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.310673254,
+    0.410258779
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.343224232,
-    0.508886401
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.829226946,
-    0.488044021
+    0.50527406,
+    0.350923153
    ]
   },
   "d1": {
-   "seg": "AE"
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.604662295,
-    0.691947304
-   ]
+   "seg": "CO"
   },
   "d2": {
-   "seg": "AD"
+   "circle": [
+    "P",
+    "O"
+   ]
   },
   "d3": {
-   "seg": "BC"
+   "seg": "OP"
   },
   "d4": {
-   "seg": "BD"
+   "seg": "AP"
   },
   "l1": [
    "line",
-   "ABE"
-  ],
-  "l2": [
-   "line",
-   "ACD"
+   "OAC"
   ]
  },
  "traces": [
@@ -82,19 +74,19 @@
      "inputs": [
       "given:h1",
       "given:A",
-      "given:B",
-      "given:C"
+      "given:O",
+      "given:P"
      ],
      "result": [
       "=",
       [
-       "a:ABC"
+       "a:AOP"
       ],
       [
-       "a:BAC"
+       "a:OAP"
       ]
      ],
-     "reason": "CA equals CB, so the base angles CAB and CBA of the triangle ABC are equal"
+     "reason": "PA equals PO: the angles PAO, POA at the base of the triangle PAO are equal, so that: the triangles PAB, QCD have the angles at A, B equal to the angles at C, D and the sides AB, CD between them equal: they are equal in all respects"
     }
    ]
   }

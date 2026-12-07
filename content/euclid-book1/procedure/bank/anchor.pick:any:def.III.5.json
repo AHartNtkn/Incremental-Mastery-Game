@@ -1,0 +1,210 @@
+{
+ "id": "anchor.pick:any:def.III.5",
+ "family": "anchor.pick:any:def.III.5",
+ "item": null,
+ "anchor_of": "def.III.5",
+ "written_anchor": "pick:any:def.III.5",
+ "taken_from": "nearer_chord_greater",
+ "params": {},
+ "givens": {
+  "h1": [
+   "farther",
+   "OCD",
+   "OAB"
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:AEO"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CFO"
+   ]
+  ],
+  "O": {
+   "pt": "O",
+   "at": [
+    0.46838299,
+    0.487113237
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.411385937491,
+    0.334957605691
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.233459835,
+    0.401608201
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.589312041,
+    0.26830701
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.604422566636,
+    0.671485776638
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CFO"
+     ]
+    ]
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.684889341,
+    0.612113237
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.523955794,
+    0.730858315
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "CD"
+  },
+  "d3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "EO"
+  },
+  "d5": {
+   "seg": "AO"
+  },
+  "d6": {
+   "seg": "BO"
+  },
+  "d7": {
+   "seg": "FO"
+  },
+  "d8": {
+   "seg": "CO"
+  },
+  "d9": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ],
+  "l2": [
+   "line",
+   "CFD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.5",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:O",
+      "given:E",
+      "given:A",
+      "given:B",
+      "given:O",
+      "given:F",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      ">",
+      [
+       "s:FO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "CD is farther from the centre than AB: the perpendicular OF on CD is greater than the perpendicular OE on AB (III Def. 5)",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.whole_part_seg",
+       "def.III.5"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -152,7 +152,7 @@ class Trace:
         # never cut for it (note 64 J6)
         near = [f"{k} {d:.3f}°" for k, d, at in (log or []) if P.within_margin(d)]
         if near:
-            raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin")
+            raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin" + (f" {[x for x in log if P.within_margin(x[1])][0][2]}" if __import__("os").environ.get("DBG") else ""))
         return self._record(rule, inputs, vals, result, reason, decision, free)
 
     def _run(self, rule, prod, vals, result, out, side):

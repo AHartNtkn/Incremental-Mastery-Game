@@ -1,0 +1,200 @@
+{
+ "id": "anchor.pick:any:fig.same_angle",
+ "family": "anchor.pick:any:fig.same_angle",
+ "item": null,
+ "anchor_of": "fig.same_angle",
+ "written_anchor": "pick:any:fig.same_angle",
+ "taken_from": "bisect_parallelogram_from_point",
+ "params": {},
+ "givens": {
+  "C": {
+   "pt": "C",
+   "at": [
+    0.833604048,
+    0.636399322
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.185687657,
+    0.319191596
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.578544799,
+    0.319191596
+   ],
+   "on": [
+    {
+     "ray": [
+      "E",
+      "O"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5096458525,
+    0.477795459
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.685687657,
+    0.319191596
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.46141659,
+    0.588818163
+   ]
+  },
+  "d4": {
+   "seg": "EO"
+  },
+  "d5": {
+   "seg": "EX"
+  },
+  "d6": {
+   "seg": "OY"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "EOX"
+  ],
+  "l3": [
+   "line",
+   "AXB"
+  ],
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.440746906,
+    0.636399322
+   ],
+   "on": [
+    {
+     "ray": [
+      "O",
+      "E"
+     ]
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "l4": [
+   "line",
+   "YEO"
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.333604048,
+    0.636399322
+   ]
+  },
+  "l5": [
+   "line",
+   "CYD"
+  ],
+  "d7": {
+   "seg": "CD"
+  },
+  "d8": {
+   "seg": "AD"
+  },
+  "l6": [
+   "line",
+   "YEOX"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:X",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAX"
+      ],
+      [
+       "a:OAX"
+      ]
+     ],
+     "reason": "O is on AC, so the angle XAO is the angle XAC",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

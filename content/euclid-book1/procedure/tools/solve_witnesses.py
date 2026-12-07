@@ -383,3 +383,256 @@ def bisector_divides_unequally(params):
     w3 = t.step("ax.whole_part_sum", [w2], "the whole triangle ABQ is greater than its part RBQ")
     t.step("ax.subst", [pick(w3, gt([tri("A", "B", "Q")], [tri("B", "Q", "R")])), pick(e, eq([tri("B", "P", "Q")], [tri("B", "Q", "R")]))], "and RBQ equals PBQ: the triangle ABQ is greater than the triangle BPQ")
     return g, [("I.20", t)]
+
+
+# ---------------------------------------------------------------- square_equal_to_figure (aux:c.I45)
+
+def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
+    """Book II.5, proved where it is used, since Book I does not state it: the
+    straight line af is cut equally at g (hg: ag equals gf) and unequally at b,
+    b between g and f. Then the rectangle contained by ab, bf with the square
+    on gb equals the square on gf. H is a point with the angle gbH right (rH),
+    on the side the square is described on, and V a drawn point on Hb produced
+    beyond b. On gf describe the square gfPQ
+    (P next to f) and join the diameter fQ; bH, parallel to gQ, meets fQ at h
+    and PQ at n; through h draw lm parallel to af, meeting gQ at l and fP at
+    m; through a the parallel to gQ (through_a: a point K and the fact that aK
+    is parallel to bH, where one is drawn already) meets lm at k. The
+    complements bhlg and mPnh are equal (I.43); aglk equals gfml (I.36), so
+    abhk is the two complements with bfmh; lhnQ is the square on lh, which is
+    gb; abhk is the rectangle ab, bh, and bh is bf. Returns the step
+    concluding the square on gf equal to the rectangle ab, bf with the square
+    on gb. R maps names to points."""
+    A, F, G, B = (x.value["pt"] for x in (a, f, g, b))
+    nP, nQ, nh, nn, nl, nm, nk, d2, d3 = fresh_names(t, 9)
+    m0 = t.coords
+    left = P.side(m0[H.value["pt"]], m0[G], m0[F]) == P.side(P.add_at(m0[G], (-(m0[F][1] - m0[G][1]), m0[F][0] - m0[G][0]), 1.0), m0[G], m0[F])
+    if left:
+        sq = t.tool("c.I46", [g, f], nP + nQ, f"on {G}{F} describe the square {G}{F}{nP}{nQ}, on the side of {H.value['pt']}")
+        nm_sq = G + F + nP + nQ
+    else:
+        sq = t.tool("c.I46", [f, g], nQ + nP, f"on {F}{G} describe the square {F}{G}{nQ}{nP}, on the side of {H.value['pt']}")
+        nm_sq = F + G + nQ + nP
+    Pp, Q = t.points[nP], t.points[nQ]
+    R.update({nP: Pp, nQ: Q})
+    for x, y in ((F, nP), (nP, nQ), (nQ, G)):
+        if not t.drawn(x, y):
+            t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
+    sqf = pick(sq, ["sq", P.fig_name("sq", nm_sq)])
+    big, right, (q1, q2) = square_is_pg(t, sqf, nm_sq, R, pars=True)
+    rG, rF = right[ang(nQ, G, F)], right[ang(G, F, nP)]
+    t.step("g.join", [f, Q], f"join the diameter {F}{nQ}")
+    sGQ = t.step("def.square", [sqf], f"the sides {G}{F} and {G}{nQ} of the square are equal",
+                 result=eq([seg(G, F)], [seg(G, nQ)]))
+    b5 = t.step("I.5", [sGQ], f"{G}{F} equals {G}{nQ}, so the angles {G}{F}{nQ} and {G}{nQ}{F} at the base {F}{nQ} are equal")
+    # bH is parallel to gQ: the angles Hbg and bgQ are right
+    a1 = t.step("fig.same_angle", [f, g, Q, b], f"{B} is on {G}{F}: the angle {B}{G}{nQ} is the angle {F}{G}{nQ}")
+    a1 = t.step("ax.trans", [a1, rG], f"so the angle {B}{G}{nQ} is a right angle")
+    s = t.step("ax.add", [rH, a1], f"the angles {G}{B}{H.value['pt']} and {B}{G}{nQ} together make two right angles",
+               result=eq([ang(H.value["pt"], B, G), ang(B, G, nQ)], ["R", "R"]))
+    pbH = t.step("I.28.int", [s, b, H, g, Q, b, g],
+                 f"{B}{G} falls on {B}{H.value['pt']} and {G}{nQ} making the interior angles on one side two right angles: {B}{H.value['pt']} is parallel to {G}{nQ}")
+    # read on the line from V, the drawn point beyond b, whose meetings lie well beyond b (H can fall
+    # close to them, so a meeting is not read against H)
+    h = line_meet(t, V, b, f, Q, nh)
+    n = line_meet(t, V, b, Pp, Q, nn)
+    R.update({nh: h, nn: n})
+    m0 = t.coords
+    D2 = free_point(t, "c.I31.line", [h, a, f], d2, f"through {nh} draw a straight line parallel to {A}{F}",
+                    avoid_lines=[(m0[G], m0[nQ]), (m0[F], m0[nP])])
+    t.step("g.join", [h, D2], f"draw the parallel {nh}{d2}")
+    l = line_meet(t, h, D2, g, Q, nl)
+    mm = line_meet(t, h, D2, f, Pp, nm)
+    R.update({nl: l, nm: mm})
+    pT = pick(D2, P.par(nh + d2, A + F))
+    if through_a is not None:
+        Kp, pa = through_a
+        k = line_meet(t, a, Kp, l, mm, nk)
+        pak = t.step("I.30", i30(t, pa, pbH), f"{A}{Kp.value['pt']} and {G}{nQ} are both parallel to {B}{H.value['pt']}, so they are parallel to one another")
+    else:
+        D3 = free_point(t, "c.I31.line", [a, g, Q], d3, f"through {A} draw a straight line parallel to {G}{nQ}",
+                        avoid_lines=[(t.coords[nl], t.coords[nm])])
+        t.step("g.join", [a, D3], f"draw the parallel {A}{d3}")
+        k = line_meet(t, a, D3, l, mm, nk)
+        pak = pick(D3, P.par(A + d3, G + nQ))
+    R[nk] = k
+    q = lambda *x: P.quad(*x)
+    H_ = H.value["pt"]
+    # the parallelograms about the diameter fQ, and the others the proof reads
+    pfP = t.step("I.30", i30(t, q1, pbH), f"{F}{nP} and {B}{H_} are both parallel to {G}{nQ}, so they are parallel to one another")
+    pPQ = t.step("I.30", i30(t, q2, pT), f"{nP}{nQ} and {nh}{d2} are both parallel to {A}{F}, so they are parallel to one another")
+    g1 = t.step("def.parallelogram_from", [f, mm, h, b, pfP, pT], f"{F}{nm}{nh}{B} has its opposite sides parallel: it is a parallelogram")
+    g2 = t.step("def.parallelogram_from", [Q, n, h, l, pPQ, pbH], f"{nQ}{nn}{nh}{nl} has its opposite sides parallel: it is a parallelogram")
+    g3 = t.step("def.parallelogram_from", [g, b, h, l, pT, pbH], f"{G}{B}{nh}{nl} has its opposite sides parallel: it is a parallelogram")
+    g4 = t.step("def.parallelogram_from", [a, b, h, k, pT, through_a[1]], f"{A}{B}{nh}{nk} has its opposite sides parallel: it is a parallelogram")
+    g5 = t.step("def.parallelogram_from", [a, g, l, k, pT, pak], f"{A}{G}{nl}{nk} has its opposite sides parallel: it is a parallelogram")
+    g6 = t.step("def.parallelogram_from", [g, f, mm, l, pT, q1], f"{G}{F}{nm}{nl} has its opposite sides parallel: it is a parallelogram")
+    cpl = t.step("I.43", [big, g1, g2, f, Pp, Q, g, mm, n, l, b, h],
+                 f"{F}{nm}{nh}{B} and {nQ}{nn}{nh}{nl} are the parallelograms about the diameter {F}{nQ}: their complements {nm}{nP}{nn}{nh} and {B}{nh}{nl}{G} are equal")
+    e36 = t.step("I.36", i36(t, [hg, pT, g5, g6, a, g, l, k, g, f, mm, l]),
+                 f"{A}{G}{nl}{nk} and {G}{F}{nm}{nl} stand on the equal bases {A}{G}, {G}{F} in one straight line and between the same parallels: they are equal")
+    # lhnQ is a square
+    x1 = t.step("I.29.ext", [pT, h, l, f, g, h, f, Q], f"{nh}{nl} is parallel to {F}{G} and {F}{nQ} falls on them: the exterior angle {nQ}{nh}{nl} equals the interior opposite angle {nh}{F}{G}")
+    x2 = t.step("fig.same_angle", [Q, f, g, h], f"{nh} is on {F}{nQ}: the angle {nh}{F}{G} is the angle {nQ}{F}{G}")
+    x3 = t.step("fig.same_angle", [g, Q, f, l], f"{nl} is on {nQ}{G}: the angle {nl}{nQ}{F} is the angle {G}{nQ}{F}")
+    x4 = t.step("fig.same_angle", [f, Q, l, h], f"{nh} is on {nQ}{F}: the angle {nl}{nQ}{nh} is the angle {nl}{nQ}{F}")
+    w = t.step("ax.trans", [x1, x2], f"so the angle {nQ}{nh}{nl} equals the angle {nQ}{F}{G}")
+    w = t.step("ax.trans", [w, b5], f"which equals the angle {G}{nQ}{F}")
+    w = t.step("ax.trans", [w, x3], f"which is the angle {nl}{nQ}{F}")
+    w = t.step("ax.trans", [w, x4], f"which is the angle {nl}{nQ}{nh}: the angles {nl}{nh}{nQ} and {nl}{nQ}{nh} are equal")
+    eQl = t.step("I.6", [w], f"the angles at {nh} and {nQ} of the triangle {nl}{nh}{nQ} are equal, so the sides opposite them, {nl}{nQ} and {nl}{nh}, are equal")
+    o2 = t.step("I.34", [g2], f"the opposite sides and angles of the parallelogram {nQ}{nn}{nh}{nl} are equal")
+    sQ = t.step("def.square", [sqf], f"the angle {nP}{nQ}{G} of the square is a right angle", result=eq([ang(nP, nQ, G)], ["R"]))
+    y1 = t.step("fig.same_angle", [g, Q, Pp, l], f"{nl} is on {nQ}{G}: the angle {nl}{nQ}{nP} is the angle {G}{nQ}{nP}")
+    y2 = t.step("fig.same_angle", [Pp, Q, l, n], f"{nn} is on {nQ}{nP}: the angle {nl}{nQ}{nn} is the angle {nl}{nQ}{nP}")
+    rQ = t.step("ax.trans", [t.step("ax.trans", [y2, y1], f"so the angle {nl}{nQ}{nn} is the angle {G}{nQ}{nP}"), sQ], "a right angle")
+    z1 = t.step("I.29.ext", [pT, l, h, g, f, l, g, Q], f"{nl}{nh} is parallel to {G}{F} and {nQ}{G} falls on them: the exterior angle {nQ}{nl}{nh} equals the interior opposite angle {nl}{G}{F}")
+    z2 = t.step("fig.same_angle", [Q, g, f, l], f"{nl} is on {G}{nQ}: the angle {nl}{G}{F} is the angle {nQ}{G}{F}")
+    rl = t.step("ax.trans", [t.step("ax.trans", [z1, z2], f"so the angle {nQ}{nl}{nh} equals the angle {nQ}{G}{F}"), rG], "a right angle")
+    def having(ref, *terms):
+        """The conclusion of the step `ref` that names every term."""
+        return pick(ref, next(f for f in P.facts_of(ref.value)
+                              if all(any(x in side for side in f[1:]) for x in terms)))
+    rh = t.step("ax.trans", [having(o2, ang(nn, nh, nl), ang(nn, nQ, nl)), rQ],
+                f"the angle {nn}{nh}{nl} equals its opposite angle {nn}{nQ}{nl}, a right angle")
+    rn = t.step("ax.trans", [having(o2, ang(nQ, nn, nh), ang(nh, nl, nQ)), rl],
+                f"the angle {nQ}{nn}{nh} equals its opposite angle {nh}{nl}{nQ}, a right angle")
+    sqL = t.step("def.square_from", [l, h, n, Q, eQl, having(o2, seg(nQ, nl), seg(nn, nh)),
+                                     having(o2, seg(nQ, nn), seg(nh, nl)), rl, rh, rn, rQ],
+                 f"{nl}{nh}{nn}{nQ} has its four sides equal and its four angles right: it is a square")
+    fL = t.step("lem.square_figure", [sqL, l, h], f"the figure {nl}{nh}{nn}{nQ} is the square on {nl}{nh}")
+    o3 = t.step("I.34", [g3], f"the opposite sides of the parallelogram {G}{B}{nh}{nl} are equal")
+    sGB = t.step("lem.sq_of_equal", [having(o3, seg(G, B), seg(nh, nl))], f"{nl}{nh} equals {G}{B}, so the squares on them are equal")
+    # abhk is the rectangle ab, bf
+    u1 = t.step("fig.same_angle", [a, b, H, g], f"{G} is on {B}{A}: the angle {G}{B}{H_} is the angle {A}{B}{H_}")
+    u2 = t.step("fig.same_angle", [H, b, a, h], f"{nh} is on {B}{H_}: the angle {A}{B}{nh} is the angle {A}{B}{H_}")
+    rb = t.step("ax.trans", [t.step("ax.trans", [u2, u1], f"so the angle {A}{B}{nh} is the angle {G}{B}{H_}"), rH], "a right angle")
+    r4 = t.step("def.II.1", [g4, rb], f"{A}{B}{nh}{nk} is right-angled at {B}: it is the rectangle contained by {A}{B} and {B}{nh}")
+    v1 = t.step("I.29.ext", [pbH, h, b, Q, g, h, Q, f], f"{nh}{B} is parallel to {nQ}{G} and {F}{nQ} falls on them: the exterior angle {F}{nh}{B} equals the interior opposite angle {nh}{nQ}{G}")
+    v2 = t.step("fig.same_angle", [f, Q, g, h], f"{nh} is on {nQ}{F}: the angle {nh}{nQ}{G} is the angle {F}{nQ}{G}")
+    v3 = t.step("fig.same_angle", [g, f, Q, b], f"{B} is on {F}{G}: the angle {B}{F}{nQ} is the angle {G}{F}{nQ}")
+    v4 = t.step("fig.same_angle", [Q, f, b, h], f"{nh} is on {F}{nQ}: the angle {B}{F}{nh} is the angle {B}{F}{nQ}")
+    w = t.step("ax.trans", [v1, v2], f"so the angle {F}{nh}{B} equals the angle {F}{nQ}{G}")
+    w = t.step("ax.trans", [w, b5], f"which equals the angle {G}{F}{nQ}")
+    w = t.step("ax.trans", [w, v3], f"which is the angle {B}{F}{nQ}")
+    w = t.step("ax.trans", [w, v4], f"which is the angle {B}{F}{nh}: the angles {B}{nh}{F} and {B}{F}{nh} are equal")
+    eBh = t.step("I.6", [w], f"the angles at {nh} and {F} of the triangle {B}{nh}{F} are equal, so the sides opposite them, {B}{F} and {B}{nh}, are equal")
+    cAB = t.step("ax.common", [a, b], f"{A}{B} is a side of both rectangles")
+    rr = t.step("lem.rect_of_equal", [cAB, eBh], f"{A}{B} is {A}{B} and {B}{nh} equals {B}{F}: the rectangle {A}{B}, {B}{nh} is the rectangle {A}{B}, {B}{F}",
+                result=eq([P.rect(A, B, B, nh)], [P.rect(A, B, B, F)]))
+    # the square on gf is made up of four figures
+    w1 = t.step("fig.area_split", [g, f, Pp, Q, b, n], f"{B}{nn} cuts the square {G}{F}{nP}{nQ} into {G}{B}{nn}{nQ} and {B}{F}{nP}{nn}")
+    w2 = t.step("fig.area_split", [b, n, Q, g, h, l], f"{nh}{nl} cuts {G}{B}{nn}{nQ} into {B}{nh}{nl}{G} and {nh}{nn}{nQ}{nl}")
+    w3 = t.step("fig.area_split", [f, Pp, n, b, mm, h], f"{nm}{nh} cuts {B}{F}{nP}{nn} into {F}{nm}{nh}{B} and {nm}{nP}{nn}{nh}")
+    E = t.step("ax.subst", [w1, w2], f"put {B}{nh}{nl}{G} and {nh}{nn}{nQ}{nl} for {G}{B}{nn}{nQ}", out=q(G, B, nn, nQ))
+    E = t.step("ax.subst", [E, w3], f"put {F}{nm}{nh}{B} and {nm}{nP}{nn}{nh} for {B}{F}{nP}{nn}", out=q(B, F, nP, nn))
+    E = t.step("ax.subst", [E, cpl], f"put {B}{nh}{nl}{G} for its equal complement {nm}{nP}{nn}{nh}", out=q(nm, nP, nn, nh))
+    w4 = t.step("fig.area_split", [a, b, h, k, g, l], f"{G}{nl} cuts {A}{B}{nh}{nk} into {A}{G}{nl}{nk} and {G}{B}{nh}{nl}")
+    w5 = t.step("fig.area_split", [g, f, mm, l, b, h], f"{B}{nh} cuts {G}{F}{nm}{nl} into {G}{B}{nh}{nl} and {B}{F}{nm}{nh}")
+    W = t.step("ax.subst", [w4, e36], f"put {G}{F}{nm}{nl} for its equal {A}{G}{nl}{nk}", out=q(A, G, nl, nk))
+    W = t.step("ax.subst", [W, w5], f"put {G}{B}{nh}{nl} and {B}{F}{nm}{nh} for {G}{F}{nm}{nl}", out=q(G, F, nm, nl))
+    E = t.step("ax.subst", [E, W], f"the two {B}{nh}{nl}{G} with {F}{nm}{nh}{B} are {A}{B}{nh}{nk}")
+    E = t.step("ax.subst", [E, r4], f"which is the rectangle {A}{B}, {B}{nh}", out=q(A, B, nh, nk))
+    E = t.step("ax.subst", [E, rr], f"which is the rectangle {A}{B}, {B}{F}", out=P.rect(A, B, B, nh))
+    E = t.step("ax.subst", [E, fL], f"{nh}{nn}{nQ}{nl} is the square on {nl}{nh}", out=q(nl, nh, nn, nQ))
+    E = t.step("ax.subst", [E, sGB], f"which equals the square on {G}{B}", out="S:" + "".join(sorted(nh + nl)))
+    fG = t.step("lem.square_figure", [sqf, g, f], f"the figure {G}{F}{nP}{nQ} is the square on {G}{F}")
+    return t.step("ax.subst", [E, fG], f"the square on {G}{F} is the rectangle {A}{B}, {B}{F} with the square on {G}{B}",
+                  out=q(G, F, nP, nQ))
+
+
+@solver("square_equal_to_figure")
+def square_equal_to_figure(params):
+    """A square equal to a given rectilineal figure ABCD (II.14, with II.5
+    proved inline). Apply to AB, in a right angle, the parallelogram ABXY
+    equal to the figure (I.45); produce AB to F with BF equal to BX, bisect AF
+    at G, describe the circle with centre G through F, and produce XB to meet
+    it at H. GBH is right, so the square on GH, that is on GF, is the squares
+    on GB, BH (I.47); by II.5 it is also the rectangle AB, BF with the square
+    on GB; so the square on BH is the rectangle AB, BF, which is ABXY."""
+    pts = [(k, (params[k + "x"], params[k + "y"])) for k in "ABCD"]
+    g = {k: pt(k, *xy) for k, xy in pts}
+    g.update(segs("AB", "BC", "CD", "DA"))
+    t, (A, B, C, D) = setup(g, *"ABCD")
+    R = {"A": A, "B": B, "C": C, "D": D}
+    m = dict(pts)
+    ab = P.dist(m["A"], m["B"])
+    area = abs(sum(m[p][0] * m[q][1] - m[q][0] * m[p][1] for p, q in zip("ABCD", "BCDA"))) / 2
+    bx = area / ab
+    u = ((m["B"][0] - m["A"][0]) / ab, (m["B"][1] - m["A"][1]) / ab)
+    # where II.5's parallel through h meets AK, so that K is taken apart from it
+    k_at = (m["A"][0] - u[1] * bx, m["A"][1] + u[0] * bx)
+    K = free_point(t, "c.I11", [A, A, B], "K", "at A draw AK at right angles to AB", avoid=[k_at])
+    t.step("g.join", [A, K], "join AK")
+    r = t.tool("c.I45", [A, B, K, A, B, A, B, C, D], "XY",
+               "to the straight line AB apply, in the right angle KAB, the parallelogram ABXY equal to the figure ABCD")
+    X, Y = t.points["X"], t.points["Y"]
+    for x, y in (("B", "X"), ("X", "Y"), ("Y", "A")):
+        t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
+    R.update(K=K, X=X, Y=Y)
+    rA = pick(K, eq([ang("B", "A", "K")], ["R"]))
+    rX = t.step("ax.trans", [pick(r, eq([ang("A", "B", "X")], [ang("K", "A", "B")])), rA],
+                "its angle ABX equals the right angle KAB, so it is a right angle")
+    # the greater side is produced by the less (II.14: "let BE be the greater"), so that the far end of the
+    # line it makes is the greater side's end and the parallel there is a side of ABXY already drawn
+    if ab > bx:
+        U, V, W, nW = A, X, K, "K"     # produce AB by BX; H on XB produced; the parallel at A is AK
+    else:
+        U, V, W, nW = X, A, Y, "Y"     # produce XB by BA; H on AB produced; the parallel at X is XY
+    u_, v_ = U.value["pt"], V.value["pt"]
+    ray = t.produce(U, B, f"produce {u_}B beyond B")
+    F = t.tool("c.I3", [ray, U, B, B, V], "F", f"from {u_}B produced cut off BF equal to B{v_}")
+    G = t.tool("c.I10", [U, F], "G", f"bisect {u_}F at G")
+    R.update(F=F, G=G)
+    circ = t.step("g.circle", [G, F], "with centre G and radius GF describe a circle")
+    ray2 = t.produce(V, B, f"produce {v_}B beyond B")
+    mm = t.coords
+    d = P.sub(mm["B"], mm[v_])
+    d = (d[0] / math.hypot(*d), d[1] / math.hypot(*d))
+    w = P.sub(mm["B"], mm["G"])
+    wd = P.dot(w, d)
+    s_ = -wd + math.sqrt(wd * wd - P.dot(w, w) + P.dist(mm["G"], mm["F"]) ** 2)
+    H = t.step("g.mark", [circ, ray2, G, F, V, B], f"mark H where {v_}B produced meets the circle",
+               result=pt("H", *P.add_at(mm["B"], d, s_)))
+    R["H"] = H
+    t.step("g.join", [G, H], "join GH")
+    # the angle GBH is right: it is the angle UBH, and UBX... ABX is right
+    s = t.step("I.13", [U, B, V, H], f"{u_}B stands on the straight line {v_}H at B: the angles {u_}B{v_} and {u_}BH together make two right angles")
+    rUBH = t.step("ax.subtract", [s, rX], f"take the right angle {u_}B{v_}: the angle {u_}BH is a right angle",
+                  result=eq([ang(u_, "B", "H")], ["R"]))
+    a1 = t.step("fig.same_angle", [U, B, H, G], f"G is on B{u_}: the angle GBH is the angle {u_}BH")
+    rB = t.step("ax.trans", [a1, rUBH], "so the angle GBH is a right angle")
+    if ab > bx:
+        s3 = t.step("ax.add", [rA, rUBH], "the angles KAB and ABH together make two right angles",
+                    result=eq([ang("K", "A", "B"), ang("A", "B", "H")], ["R", "R"]))
+        pW = t.step("I.28.int", [s3, A, K, B, H, A, B],
+                    "AB falls on AK and BH making the interior angles on one side two right angles: AK is parallel to BH")
+    else:
+        pAB = t.step("def.parallelogram", [pick(r, ["pg", P.fig_name("pg", "ABXY")])], "ABXY is a parallelogram: XY is parallel to AB",
+                     result=P.par("AB", "XY"))
+        pW = t.step("fig.par_on_line", [pAB, A, B, H], "H is on AB produced: BH is parallel to XY")
+    hG = pick(G, eq([seg(u_, "G")], [seg("F", "G")]))
+    e5 = ii5(t, R, U, F, G, B, hG, H, rB, (W, pW), V)
+    q47 = t.step("I.47", [rB], "the triangle GBH is right-angled at B: the square on GH is the squares on GB and BH")
+    eH = t.step("def.circle", [circ, G, F, H], "H is on the circle: GH equals GF")
+    q47 = t.step("ax.subst", [q47, t.step("lem.sq_of_equal", [eH], "so the squares on GH and GF are equal")],
+                 "so the square on GF is the squares on GB and BH", out="S:GH")
+    e = t.step("ax.trans", [e5, q47], f"both equal the square on GF: the rectangle {u_}B, BF with the square on GB equals the squares on GB and BH")
+    e = t.step("ax.cancel", [e], f"take the square on GB from both: the rectangle {u_}B, BF equals the square on BH")
+    rr = t.step("lem.rect_of_equal", [t.step("ax.common", [U, B], f"{u_}B is a side of both rectangles"), pick(F, eq([seg("B", "F")], [seg("B", v_)]))],
+                f"BF equals B{v_}: the rectangle {u_}B, BF is the rectangle AB, BX",
+                result=eq([P.rect(u_, "B", "B", "F")], [P.rect("A", "B", "B", "X")]))
+    e = t.step("ax.trans", [e, rr], "so the square on BH equals the rectangle AB, BX")
+    r2 = t.step("def.II.1", [pick(r, ["pg", P.fig_name("pg", "ABXY")]), rX], "ABXY is right-angled at B: it is the rectangle contained by AB and BX")
+    e = t.step("ax.trans", [e, r2], "which is ABXY")
+    e = t.step("ax.trans", [e, pick(r, eq([P.quad(*"ABXY")], [P.quad(*"ABCD")]))], "which equals the figure ABCD: the square on BH equals the figure")
+    n1, n2 = fresh_names(t, 2)
+    sq = t.tool("c.I46", [B, H], n1 + n2, f"on BH describe the square BH{n1}{n2}")
+    for x, y in (("H", n1), (n1, n2), (n2, "B")):
+        if not t.drawn(x, y):
+            t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
+    sqf = pick(sq, ["sq", P.fig_name("sq", "BH" + n1 + n2)])
+    f3 = t.step("lem.square_figure", [sqf, B, H], f"the figure BH{n1}{n2} is the square on BH")
+    e = t.step("ax.trans", [f3, e], f"both equal the square on BH: the square BH{n1}{n2} equals the figure ABCD")
+    t.step("g.state", [sqf, e], f"so BH{n1}{n2} is a square, and it is equal to the given rectilineal figure ABCD")
+    return g, [("rectangle_then_square", t)]

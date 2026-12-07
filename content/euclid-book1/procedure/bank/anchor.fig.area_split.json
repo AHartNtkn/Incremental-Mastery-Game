@@ -4,68 +4,64 @@
  "item": null,
  "anchor_of": "fig.area_split",
  "written_anchor": "fig.area_split",
- "taken_from": "square_greater_than_rhombus",
+ "taken_from": "bisect_parallelogram_from_point",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.237403792,
-    0.248940321
+    0.185687657,
+    0.319191596
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.637403792,
-    0.248940321
+    0.685687657,
+    0.319191596
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.637403792,
-    0.648940321
+    0.833604048,
+    0.636399322
    ]
   },
-  "D": {
-   "pt": "D",
+  "X": {
+   "pt": "X",
    "at": [
-    0.237403792,
-    0.648940321
-   ]
-  },
-  "H": {
-   "pt": "H",
-   "at": [
-    0.237403792,
-    0.602119358
+    0.578544799,
+    0.319191596
    ],
    "on": [
     {
      "ray": [
       "E",
-      "F"
+      "O"
      ]
     },
     {
-     "seg": "AD"
+     "seg": "AB"
     }
    ]
   },
-  "G": {
-   "pt": "G",
+  "O": {
+   "pt": "O",
    "at": [
-    0.637403792,
-    0.602119358
+    0.5096458525,
+    0.477795459
    ],
-   "on": [
-    {
-     "seg": "EF"
-    },
-    {
-     "seg": "BC"
-    }
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
    ]
   },
   "d1": {
@@ -75,59 +71,78 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "CD"
-  },
-  "d4": {
-   "seg": "AD"
+   "seg": "AC"
   },
   "E": {
    "pt": "E",
    "at": [
-    0.825192417,
-    0.602119358
+    0.46141659,
+    0.588818163
    ]
   },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.425192417,
-    0.602119358
-   ]
+  "d4": {
+   "seg": "EO"
   },
   "d5": {
-   "seg": "EF"
+   "seg": "EX"
   },
   "d6": {
-   "seg": "AF"
-  },
-  "d7": {
-   "seg": "AE"
-  },
-  "d8": {
-   "seg": "EH"
+   "seg": "OY"
   },
   "l1": [
    "line",
-   "EFH"
+   "AOC"
   ],
   "l2": [
    "line",
-   "AHD"
+   "EOX"
   ],
   "l3": [
    "line",
-   "EGF"
+   "AXB"
   ],
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.440746906,
+    0.636399322
+   ],
+   "on": [
+    {
+     "ray": [
+      "O",
+      "E"
+     ]
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
   "l4": [
    "line",
-   "BGC"
+   "YEO"
   ],
-  "d9": {
-   "seg": "BE"
+  "D": {
+   "pt": "D",
+   "at": [
+    0.333604048,
+    0.636399322
+   ]
   },
   "l5": [
    "line",
-   "EGFH"
+   "CYD"
+  ],
+  "d7": {
+   "seg": "CD"
+  },
+  "d8": {
+   "seg": "AD"
+  },
+  "l6": [
+   "line",
+   "YEOX"
   ]
  },
  "traces": [
@@ -141,21 +156,20 @@
       "given:A",
       "given:B",
       "given:C",
-      "given:D",
-      "given:H",
-      "given:G"
+      "given:X",
+      "given:O"
      ],
      "result": [
       "=",
       [
-       "q:ABCD"
+       "q:BCOX",
+       "t:AOX"
       ],
       [
-       "q:ABGH",
-       "q:CDHG"
+       "t:ABC"
       ]
      ],
-     "reason": "HG cuts the square ABCD into ABGH and HGCD"
+     "reason": "XO cuts the triangle ABC into AXO and XBCO"
     }
    ]
   }

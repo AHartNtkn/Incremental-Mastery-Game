@@ -397,11 +397,15 @@ def _negative(s):
     return isinstance(pk, dict) and pk.get("card") not in (None, s.get("rule"))
 
 
-def pick_key(s):
-    """A step's pick unit (note 54 C2; note 149 R2), or None: keyed by goal and card, a commit that a card
-    is not the one being that card's pick."""
+def pick_keys(s):
+    """A step's pick units (note 54 C2; note 149 R1-R2): one per conclusion kind of the card the step uses,
+    its goal's kinds joined by '+' (a kind never holds one), or the one key pick:any:<card> where the card
+    concludes one statement. A commit that a card is not the one is that card's pick."""
     pk = s.get("pick")
-    return f"pick:{pk.get('goal')}:{pk.get('card') or s.get('rule')}" if isinstance(pk, dict) else None
+    if not isinstance(pk, dict):
+        return []
+    card = pk.get("card") or s.get("rule")
+    return [f"pick:{g}:{card}" for g in str(pk.get("goal")).split("+")]
 
 
 def aux_key(s):
@@ -429,7 +433,7 @@ def step_types(steps, P):
                 out.append(t)
         elif s.get("rule") not in P.BASE and s.get("rule") not in out and not _negative(s):
             out.append(s.get("rule"))
-        for t in (pick_key(s), aux_key(s)):
+        for t in pick_keys(s) + [aux_key(s)]:
             if t and t not in out:
                 out.append(t)
     return out

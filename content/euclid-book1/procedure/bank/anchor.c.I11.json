@@ -4,25 +4,25 @@
  "item": null,
  "anchor_of": "c.I11",
  "written_anchor": "c.I11",
- "taken_from": "rectangle_on_line_equal_to_figure",
+ "taken_from": "square_eight_times",
  "params": {},
  "givens": {
-  "P": {
-   "pt": "P",
+  "B": {
+   "pt": "B",
    "at": [
-    0.55,
-    0.7
+    0.535238473,
+    0.512825755
    ]
   },
-  "Q": {
-   "pt": "Q",
+  "A": {
+   "pt": "A",
    "at": [
-    0.85,
-    0.75
+    0.464761527,
+    0.487174245
    ]
   },
   "d1": {
-   "seg": "PQ"
+   "seg": "AB"
   }
  },
  "traces": [
@@ -33,15 +33,15 @@
      "id": "s1",
      "rule": "c.I11",
      "inputs": [
-      "given:P",
-      "given:P",
-      "given:Q"
+      "given:B",
+      "given:A",
+      "given:B"
      ],
      "result": {
       "pt": "K",
       "at": [
-       0.5,
-       1.0
+       0.496761208,
+       0.618541174
       ],
       "facts": [
        [
@@ -50,24 +50,24 @@
          "R"
         ],
         [
-         "a:KPQ"
+         "a:ABK"
         ]
        ]
       ]
      },
-     "reason": "at P draw PK at right angles to PQ, to give a right angle, so that: to the straight line PQ apply, in the right angle KPQ, the parallelogram PQXY equal to the figure ABCD"
+     "reason": "at B draw BK at right angles to AB, so that: ABC is right-angled at B: the square on AC equals the squares on AB and BC"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "step:s1",
-      "given:P"
+      "given:B",
+      "step:s1"
      ],
      "result": {
-      "seg": "KP"
+      "seg": "BK"
      },
-     "reason": "join KP"
+     "reason": "join BK"
     }
    ]
   }

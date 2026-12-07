@@ -4,80 +4,91 @@
  "item": null,
  "anchor_of": "I.4",
  "written_anchor": "I.4",
- "taken_from": "sss_equal_in_every_respect",
+ "taken_from": "incentre_divides_bisector",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AB"
+    "s:BD"
    ],
    [
-    "s:DE"
+    "s:BE"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AC"
+    "s:BO"
    ],
    [
-    "s:DF"
+    "s:BO"
    ]
   ],
   "h3": [
    "=",
    [
-    "a:BAC"
+    "a:DBO"
    ],
    [
-    "a:EDF"
+    "a:EBO"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.144781812,
-    0.424474351
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.444781812,
-    0.424474351
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.250436377,
-    0.651051298
+    0.1,
+    0.15
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.664963809,
-    0.35522742
+    0.468133537,
+    0.199084472
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.430375137,
+    0.423114409
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.894777142,
-    0.548063703
+    0.217444278897,
+    0.50233283669
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:BD"
+     ],
+     [
+      "s:BE"
+     ]
+    ]
    ]
   },
-  "F": {
-   "pt": "F",
+  "A": {
+   "pt": "A",
    "at": [
-    0.600259048,
-    0.596708877
+    0.35,
+    0.9
    ]
   },
   "d1": {
    "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.25
+   ]
   },
   "d2": {
    "seg": "BC"
@@ -86,14 +97,26 @@
    "seg": "AC"
   },
   "d4": {
-   "seg": "DE"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "EF"
+   "seg": "BO"
   },
   "d6": {
-   "seg": "DF"
-  }
+   "seg": "EO"
+  },
+  "l1": [
+   "line",
+   "AOD"
+  ],
+  "l2": [
+   "line",
+   "BDC"
+  ],
+  "l3": [
+   "line",
+   "AEB"
+  ]
  },
  "traces": [
   {
@@ -106,52 +129,52 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:A",
       "given:B",
-      "given:C",
       "given:D",
+      "given:O",
+      "given:B",
       "given:E",
-      "given:F"
+      "given:O"
      ],
      "result": [
       [
        "=",
        [
-        "s:BC"
+        "s:DO"
        ],
        [
-        "s:EF"
+        "s:EO"
        ]
       ],
       [
        "=",
        [
-        "a:ABC"
+        "a:BDO"
        ],
        [
-        "a:DEF"
+        "a:BEO"
        ]
       ],
       [
        "=",
        [
-        "a:ACB"
+        "a:BOD"
        ],
        [
-        "a:DFE"
+        "a:BOE"
        ]
       ],
       [
        "=",
        [
-        "t:ABC"
+        "t:BDO"
        ],
        [
-        "t:DEF"
+        "t:BEO"
        ]
       ]
      ],
-     "reason": "two sides and the included angle are now equal, so the remaining angles are equal each to each and the triangles are equal"
+     "reason": "the triangles EBO and DBO have EB, BO equal to DB, BO and the angles between them equal: OE equals OD, and the angle BEO equals the angle BDO, so that: in the triangle AEO the greater angle AEO has the greater side AO opposite it: AO is greater than OE"
     }
    ]
   }

@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "I.47",
  "written_anchor": "I.47",
- "taken_from": "rectangle_point_squares",
+ "taken_from": "equally_distant_chords_equal",
  "params": {},
  "givens": {
   "h1": [
@@ -13,103 +13,77 @@
     "R"
    ],
    [
-    "a:AEP"
+    "a:AEO"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.247,
-    0.288
+    0.202326586,
+    0.464843469
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.412,
-    0.288
+    0.297895275138,
+    0.410376730706
    ],
-   "on": [
-    {
-     "ray": [
-      "K",
-      "P"
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
      ]
-    },
-    {
-     "seg": "AB"
-    }
+    ]
    ]
   },
-  "P": {
-   "pt": "P",
+  "O": {
+   "pt": "O",
    "at": [
-    0.412,
-    0.548
+    0.362074331,
+    0.522986893
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.797,
-    0.288
+    0.393463965,
+    0.355909992
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "AP"
-  },
-  "d3": {
-   "seg": "BP"
-  },
-  "K": {
-   "pt": "K",
-   "at": [
-    0.412,
-    0.948
+   "circle": [
+    "O",
+    "A"
    ]
   },
+  "d3": {
+   "seg": "EO"
+  },
   "d4": {
-   "seg": "KP"
+   "seg": "AO"
   },
   "d5": {
-   "seg": "EK"
+   "seg": "BO"
   },
   "l1": [
    "line",
-   "EPK"
-  ],
-  "l2": [
-   "line",
    "AEB"
-  ],
-  "G": {
-   "pt": "G",
-   "at": [
-    0.412,
-    0.688
-   ],
-   "on": [
-    {
-     "seg": "KP"
-    },
-    {
-     "seg": "CD"
-    }
-   ]
-  },
-  "l3": [
-   "line",
-   "PGK"
-  ],
-  "d6": {
-   "seg": "EP"
-  },
-  "l4": [
-   "line",
-   "KGPE"
   ]
  },
  "traces": [
@@ -123,19 +97,19 @@
       "given:h1",
       "given:A",
       "given:E",
-      "given:P"
+      "given:O"
      ],
      "result": [
       "=",
       [
        "S:AE",
-       "S:EP"
+       "S:EO"
       ],
       [
-       "S:AP"
+       "S:AO"
       ]
      ],
-     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA"
+     "reason": "the triangle OEA is right-angled at E: the square on OA equals the squares on OE and EA, so that: equal squares stand on equal straight lines: AE equals EB"
     }
    ]
   }

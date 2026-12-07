@@ -1,0 +1,52 @@
+{
+ "id": "anchor.pick:any:def.rhombus",
+ "family": "anchor.pick:any:def.rhombus",
+ "item": null,
+ "anchor_of": "def.rhombus",
+ "written_anchor": "pick:any:def.rhombus",
+ "taken_from": "rhombus_diagonal_through_middle",
+ "params": {},
+ "givens": {
+  "h1": [
+   "rh",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.rhombus",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:BC"
+      ]
+     ],
+     "reason": "a rhombus has all its sides equal: AB equals CB",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.rhombus",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

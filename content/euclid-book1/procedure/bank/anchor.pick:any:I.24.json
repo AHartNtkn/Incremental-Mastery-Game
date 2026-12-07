@@ -1,0 +1,137 @@
+{
+ "id": "anchor.pick:any:I.24",
+ "family": "anchor.pick:any:I.24",
+ "item": null,
+ "anchor_of": "I.24",
+ "written_anchor": "pick:any:I.24",
+ "taken_from": "equal_bisectors_isosceles",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:CE"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h3": [
+   ">",
+   [
+    "a:CBD"
+   ],
+   [
+    "a:BCE"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.4,
+    0.0
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.0,
+    0.0
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.234729636,
+    0.196961551
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.03039028,
+    0.172351843
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.069459271,
+    0.393923101
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "d5": {
+   "seg": "CE"
+  },
+  "l1": [
+   "line",
+   "ADC"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.24",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:C",
+      "given:B",
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      ">",
+      [
+       "s:CD"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     "reason": "the triangles DBC and ECB have BD, BC equal to CE, CB, and the angle at B greater: the base CD is greater than the base BE, so that: in the triangle DCH the greater side CD has the greater angle opposite it: the angle DHC is greater than the angle DCH",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.19",
+       "I.20",
+       "I.24",
+       "ax.whole_part_seg"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

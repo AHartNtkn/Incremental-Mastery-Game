@@ -4,27 +4,27 @@
  "item": null,
  "anchor_of": "ax.subtract_unequal",
  "written_anchor": "ax.subtract_unequal",
- "taken_from": "quadrilateral_two_adjacent_sides_equal",
+ "taken_from": "difference_of_two_sides",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "a:BAC",
-    "a:CAD"
+    "s:AB",
+    "s:BC"
    ],
    [
-    "a:ACB",
-    "a:ACD"
+    "s:AD",
+    "s:CD"
    ]
   ],
   "h2": [
    "=",
    [
-    "a:ACB"
+    "s:AB"
    ],
    [
-    "a:BAC"
+    "s:AD"
    ]
   ]
  },
@@ -42,13 +42,13 @@
      "result": [
       ">",
       [
-       "a:CAD"
+       "s:BC"
       ],
       [
-       "a:ACD"
+       "s:CD"
       ]
      ],
-     "reason": "take the equal angles CAB and BCA from the unequal wholes: the remainder DAC is greater than ACD"
+     "reason": "take the equals AB and AD from the unequals: the remainder BC is greater than the remainder DC, the difference of AC and AB"
     }
    ]
   }

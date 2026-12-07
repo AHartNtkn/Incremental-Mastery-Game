@@ -4,12 +4,12 @@
  "item": null,
  "anchor_of": "I.34",
  "written_anchor": "pick:=:s:I.34",
- "taken_from": "parallel_bisects_other_side",
+ "taken_from": "equilateral_parallelogram_greatest",
  "params": {},
  "givens": {
   "h1": [
    "pg",
-   "BDEF"
+   "ABCD"
   ]
  },
  "traces": [
@@ -26,59 +26,59 @@
       [
        "=",
        [
-        "s:BD"
+        "s:AB"
        ],
        [
-        "s:EF"
+        "s:CD"
        ]
       ],
       [
        "=",
        [
-        "s:BF"
+        "s:AD"
        ],
        [
-        "s:DE"
+        "s:BC"
        ]
       ],
       [
        "=",
        [
-        "a:DBF"
+        "a:BAD"
        ],
        [
-        "a:DEF"
+        "a:BCD"
        ]
       ],
       [
        "=",
        [
-        "a:BDE"
+        "a:ABC"
        ],
        [
-        "a:BFE"
+        "a:ADC"
        ]
       ],
       [
        "=",
        [
-        "t:BDE"
+        "t:ABC"
        ],
        [
-        "t:BEF"
+        "t:ACD"
        ]
       ],
       [
        "=",
        [
-        "t:BDF"
+        "t:ABD"
        ],
        [
-        "t:DEF"
+        "t:BCD"
        ]
       ]
      ],
-     "reason": "the opposite sides of the parallelogram DBFE are equal, so that: the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC",
+     "reason": "the opposite sides of the parallelogram ABCD are equal, so that: the triangles BAC and DAC have AB, AC equal to AD, AC and the base BC equal to DC: the angle BAC equals the angle DAC",
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -86,6 +86,7 @@
        "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "c.I1",
        "c.I10",
        "c.I2",

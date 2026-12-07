@@ -4,37 +4,34 @@
  "item": null,
  "anchor_of": "c.I46",
  "written_anchor": "c.I46",
- "taken_from": "rectangle_whole_and_part",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
-  "C": {
-   "pt": "C",
-   "at": [
-    0.54,
-    0.5
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.72,
-    0.5
+    0.753593371,
+    0.54126087
    ]
   },
-  "A": {
-   "pt": "A",
+  "G": {
+   "pt": "G",
    "at": [
-    0.24,
-    0.5
+    0.3997409525,
+    0.4788671415
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AG"
+     ],
+     [
+      "s:CG"
+     ]
+    ]
    ]
-  },
-  "d1": {
-   "seg": "AB"
-  },
-  "l1": [
-   "line",
-   "ACB"
-  ]
+  }
  },
  "traces": [
   {
@@ -44,64 +41,76 @@
      "id": "s1",
      "rule": "c.I46",
      "inputs": [
-      "given:C",
-      "given:B"
+      "given:B",
+      "given:G"
      ],
      "result": {
       "points": {
-       "E": [
-        0.72,
-        0.68
+       "P": [
+        0.462134681,
+        0.125014723
        ],
-       "D": [
-        0.54,
-        0.68
+       "Q": [
+        0.8159870995,
+        0.1874084515
        ]
       },
       "facts": [
        [
         "sq",
-        "BCDE"
+        "BGPQ"
        ]
       ]
      },
-     "reason": "on CB describe the square CBED, so that: CB falls on CD and BE making the interior angles on one side two right angles: CD is parallel to BE"
+     "reason": "on BG describe the square BGPQ, on the side away from D, so that: BG falls on BQ and GP making the interior angles on one side two right angles: BQ is parallel to GP"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s1#E"
+      "step:s1#Q"
      ],
      "result": {
-      "seg": "BE"
+      "seg": "BQ"
      },
-     "reason": "join BE"
+     "reason": "join BQ"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "step:s1#D",
-      "step:s1#E"
+      "step:s1#P",
+      "step:s1#Q"
      ],
      "result": {
-      "seg": "DE"
+      "seg": "PQ"
      },
-     "reason": "join DE"
+     "reason": "join PQ"
     },
     {
      "id": "s4",
      "rule": "g.join",
      "inputs": [
-      "given:C",
-      "step:s1#D"
+      "given:G",
+      "step:s1#P"
      ],
      "result": {
-      "seg": "CD"
+      "seg": "GP"
      },
-     "reason": "join CD"
+     "reason": "join GP"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:G"
+     ],
+     "result": {
+      "seg": "BG"
+     },
+     "reason": "join BG"
     }
    ]
   }

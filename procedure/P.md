@@ -1374,7 +1374,10 @@ rules that close them:
     but concludes nothing needed, committed as an explicit negative. The
     negative's step applies the subject's negative-commit production and
     names the card in its pick (`pick.card`); it is keyed as that card's
-    pick, never as a unit of its own (`construct.step_types`).*
+    pick, never as a unit of its own (`construct.step_types`). The goal in
+    the key is which of the card's conclusion kinds the step uses, one
+    key per kind used, and only where one application concludes several
+    kinds; a card concluding one kind has goal `any` (note 149 R1).*
     A choice written by hand on a trace is keyed the same way, by the
     option it selects, so hand and realized routes name one node. Where
     the commit is the selected inference itself, a choice's minimal gate

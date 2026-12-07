@@ -1,0 +1,79 @@
+{
+ "id": "anchor.pick:any:lem.square_figure",
+ "family": "anchor.pick:any:lem.square_figure",
+ "item": null,
+ "anchor_of": "lem.square_figure",
+ "written_anchor": "pick:any:lem.square_figure",
+ "taken_from": "isosceles_double_angle_circles_equal",
+ "params": {},
+ "givens": {
+  "h1": [
+   "sq",
+   "BGPQ"
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.753593371,
+    0.54126087
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AG"
+     ],
+     [
+      "s:CG"
+     ]
+    ]
+   ]
+  },
+  "d1": {
+   "seg": "BG"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "given:h1",
+      "given:B",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BG"
+      ],
+      [
+       "q:BGPQ"
+      ]
+     ],
+     "reason": "the figure BGPQ is the square on BG, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

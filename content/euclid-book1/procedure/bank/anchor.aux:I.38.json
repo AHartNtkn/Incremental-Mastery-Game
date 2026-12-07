@@ -4,79 +4,79 @@
  "item": null,
  "anchor_of": "I.38",
  "written_anchor": "aux:I.38",
- "taken_from": "midpoints_line_parallel",
+ "taken_from": "medial_triangle_equiangular",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AD"
+    "s:AF"
    ],
    [
-    "s:BD"
+    "s:BF"
    ]
   ],
   "h2": [
    "par",
    "AB",
-   "EK"
+   "EG"
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.45,
-    0.15
+    0.3,
+    0.85
    ]
   },
-  "D": {
-   "pt": "D",
+  "F": {
+   "pt": "F",
    "at": [
-    0.3,
-    0.475
+    0.2,
+    0.525
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.15,
-    0.8
+    0.1,
+    0.2
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.65,
-    0.45
+    0.6,
+    0.575
    ]
   },
-  "K": {
-   "pt": "K",
+  "G": {
+   "pt": "G",
    "at": [
-    0.35,
-    1.1
+    0.4,
+    -0.075
    ],
    "facts": [
     [
      "par",
      "AB",
-     "EK"
+     "EG"
     ]
    ]
   },
   "h3": [
    "=",
    [
-    "t:ADE"
+    "t:AEF"
    ],
    [
-    "t:CDE"
+    "t:CEF"
    ]
   ],
   "C": {
    "pt": "C",
    "at": [
-    0.85,
-    0.75
+    0.9,
+    0.3
    ]
   },
   "d1": {
@@ -89,24 +89,45 @@
    "seg": "AC"
   },
   "d4": {
-   "seg": "DE"
+   "seg": "EF"
   },
   "d5": {
    "seg": "BE"
   },
   "d6": {
-   "seg": "CD"
+   "seg": "CF"
   },
   "d7": {
-   "seg": "EK"
+   "seg": "EG"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.25
+   ]
   },
   "l1": [
    "line",
-   "ADB"
+   "BDC"
   ],
   "l2": [
    "line",
-   "AEC"
+   "CEA"
+  ],
+  "l3": [
+   "line",
+   "AFB"
+  ],
+  "d8": {
+   "seg": "DE"
+  },
+  "d9": {
+   "seg": "DF"
+  },
+  "l4": [
+   "line",
+   "EDG"
   ]
  },
  "traces": [
@@ -120,26 +141,26 @@
       "given:h1",
       "given:h2",
       "given:A",
-      "given:D",
-      "given:D",
+      "given:F",
+      "given:F",
       "given:B",
       "given:E",
       "given:E",
-      "given:K"
+      "given:G"
      ],
      "result": [
       "=",
       [
-       "t:ADE"
+       "t:AEF"
       ],
       [
-       "t:BDE"
+       "t:BEF"
       ]
      ],
-     "reason": "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal, so that: the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC",
+     "reason": "AF equals FB, on one straight line, and E is on the parallel to AB: the triangles AFE and FBE are equal, so that: the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC",
      "aux": {
       "for": "I.39",
-      "at": "s11"
+      "at": "s10"
      }
     },
     {
@@ -152,13 +173,13 @@
      "result": [
       "=",
       [
-       "t:BDE"
+       "t:BEF"
       ],
       [
-       "t:CDE"
+       "t:CEF"
       ]
      ],
-     "reason": "both equal the triangle ADE, so the triangles DBE and EDC are equal"
+     "reason": "both equal the triangle AFE, so the triangles FBE and EFC are equal"
     },
     {
      "id": "s3",
@@ -166,9 +187,9 @@
      "inputs": [
       "step:s2",
       "step:s2",
-      "given:D",
+      "given:F",
       "given:E",
-      "given:D",
+      "given:F",
       "given:E",
       "given:B",
       "given:C"
@@ -176,9 +197,9 @@
      "result": [
       "par",
       "BC",
-      "DE"
+      "EF"
      ],
-     "reason": "the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC"
+     "reason": "the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC, so that: the opposite angles of the parallelogram BDEF are equal"
     }
    ]
   }

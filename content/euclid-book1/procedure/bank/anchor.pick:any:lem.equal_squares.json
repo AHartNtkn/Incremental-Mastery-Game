@@ -1,0 +1,58 @@
+{
+ "id": "anchor.pick:any:lem.equal_squares",
+ "family": "anchor.pick:any:lem.equal_squares",
+ "item": null,
+ "anchor_of": "lem.equal_squares",
+ "written_anchor": "pick:any:lem.equal_squares",
+ "taken_from": "equal_chords_equally_distant",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "S:AE"
+   ],
+   [
+    "S:BE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines: AE equals EB, so that: AE equals CF, so the squares on them are equal",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

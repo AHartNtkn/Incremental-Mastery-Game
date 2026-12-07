@@ -1,0 +1,79 @@
+{
+ "id": "anchor.pick:any:def.III.11",
+ "family": "anchor.pick:any:def.III.11",
+ "item": null,
+ "anchor_of": "def.III.11",
+ "written_anchor": "pick:any:def.III.11",
+ "taken_from": "similar_segments_on_one_base",
+ "params": {},
+ "givens": {
+  "h1": [
+   "similar",
+   [
+    "OA",
+    "ACB"
+   ],
+   [
+    "QA",
+    "ADB"
+   ]
+  ],
+  "h2": [
+   "angle_in",
+   "a:ACB",
+   "OA",
+   "ACB"
+  ],
+  "h3": [
+   "angle_in",
+   "a:ADB",
+   "QA",
+   "ADB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.11",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:ADB"
+      ]
+     ],
+     "reason": "if the segments were similar, the angles in them would be equal (III Def. 11): the angle ACB would equal the angle ADB",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I9",
+       "def.III.11",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

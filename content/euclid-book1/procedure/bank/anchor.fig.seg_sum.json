@@ -4,51 +4,50 @@
  "item": null,
  "anchor_of": "fig.seg_sum",
  "written_anchor": "fig.seg_sum",
- "taken_from": "half_sum_from_the_middle",
+ "taken_from": "bisector_divides_unequally",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.253017731,
-    0.447502298
+    0.192659389,
+    0.32078912
    ]
   },
   "O": {
    "pt": "O",
    "at": [
-    0.419302823,
-    0.482847286
+    0.537342102,
+    0.381565983
    ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.742091531,
-    0.551458143
-   ]
-  },
-  "d1": {
-   "seg": "AC"
   },
   "B": {
    "pt": "B",
    "at": [
-    0.585587915,
-    0.518192273
+    0.882024816,
+    0.442342845
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "O",
+    "A"
    ]
   },
   "l1": [
    "line",
    "AOB"
-  ],
-  "l2": [
-   "line",
-   "OBC"
-  ],
-  "l3": [
-   "line",
-   "AOBC"
   ]
  },
  "traces": [
@@ -61,19 +60,19 @@
      "inputs": [
       "given:A",
       "given:O",
-      "given:C"
+      "given:B"
      ],
      "result": [
       "=",
       [
-       "s:AC"
+       "s:AB"
       ],
       [
        "s:AO",
-       "s:CO"
+       "s:BO"
       ]
      ],
-     "reason": "O is on AC: AC is AO and OC together"
+     "reason": "O is on the diameter AB: AB is AO and OB together"
     }
    ]
   }

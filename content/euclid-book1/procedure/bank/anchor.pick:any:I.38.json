@@ -1,0 +1,166 @@
+{
+ "id": "anchor.pick:any:I.38",
+ "family": "anchor.pick:any:I.38",
+ "item": null,
+ "anchor_of": "I.38",
+ "written_anchor": "pick:any:I.38",
+ "taken_from": "medial_triangle_equiangular",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AF"
+   ],
+   [
+    "s:BF"
+   ]
+  ],
+  "h2": [
+   "par",
+   "AB",
+   "EG"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.85
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.2,
+    0.525
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.2
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6,
+    0.575
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.4,
+    -0.075
+   ],
+   "facts": [
+    [
+     "par",
+     "AB",
+     "EG"
+    ]
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.9,
+    0.3
+   ]
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "EF"
+  },
+  "d4": {
+   "seg": "BE"
+  },
+  "d5": {
+   "seg": "CF"
+  },
+  "d6": {
+   "seg": "EG"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.25
+   ]
+  },
+  "l1": [
+   "line",
+   "BDC"
+  ],
+  "l2": [
+   "line",
+   "CEA"
+  ],
+  "l3": [
+   "line",
+   "AFB"
+  ],
+  "d7": {
+   "seg": "BC"
+  },
+  "d8": {
+   "seg": "DE"
+  },
+  "d9": {
+   "seg": "DF"
+  },
+  "l4": [
+   "line",
+   "EDG"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.38",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:F",
+      "given:F",
+      "given:B",
+      "given:E",
+      "given:E",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "t:AEF"
+      ],
+      [
+       "t:BEF"
+      ]
+     ],
+     "reason": "AF equals FB, on one straight line, and E is on the parallel to AB: the triangles AFE and FBE are equal, so that: the equal triangles FBE and FCE stand on the same base FE on the same side of it, so they are between the same parallels: FE is parallel to BC",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.common_figure",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

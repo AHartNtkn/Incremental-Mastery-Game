@@ -4,84 +4,163 @@
  "item": null,
  "anchor_of": "I.15",
  "written_anchor": "aux:I.15",
- "taken_from": "crossed_triangles_equal",
+ "taken_from": "bisect_parallelogram_from_point",
  "params": {},
  "givens": {
+  "X": {
+   "pt": "X",
+   "at": [
+    0.578544799,
+    0.319191596
+   ],
+   "on": [
+    {
+     "ray": [
+      "E",
+      "O"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.440746906,
+    0.636399322
+   ],
+   "on": [
+    {
+     "ray": [
+      "O",
+      "E"
+     ]
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
   "A": {
    "pt": "A",
    "at": [
-    0.289753449,
-    0.252674821
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.638837473,
-    0.720398398
+    0.185687657,
+    0.319191596
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.29415476,
-    0.659621535
+    0.833604048,
+    0.636399322
    ]
   },
-  "B": {
-   "pt": "B",
+  "O": {
+   "pt": "O",
    "at": [
-    0.782157326,
-    0.33949891
-   ]
-  },
-  "R": {
-   "pt": "R",
-   "at": [
-    0.495096993,
-    0.527806337
+    0.5096458525,
+    0.477795459
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
    ]
   },
   "h1": [
    "=",
    [
-    "a:ACR"
+    "a:OAX"
    ],
    [
-    "a:BDR"
+    "a:OCY"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AC"
+    "s:AO"
    ],
    [
-    "s:BD"
+    "s:CO"
    ]
   ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.685687657,
+    0.319191596
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "AC"
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.333604048,
+    0.636399322
+   ]
   },
   "d3": {
-   "seg": "BD"
+   "seg": "CD"
   },
   "d4": {
    "seg": "AD"
   },
   "d5": {
-   "seg": "BC"
+   "seg": "AC"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.46141659,
+    0.588818163
+   ]
+  },
+  "d6": {
+   "seg": "EO"
+  },
+  "d7": {
+   "seg": "EX"
+  },
+  "d8": {
+   "seg": "OY"
   },
   "l1": [
    "line",
-   "ARD"
+   "AOC"
   ],
   "l2": [
    "line",
-   "BRC"
+   "EOX"
+  ],
+  "l3": [
+   "line",
+   "AXB"
+  ],
+  "l4": [
+   "line",
+   "YEO"
+  ],
+  "l5": [
+   "line",
+   "CYD"
+  ],
+  "l6": [
+   "line",
+   "YEOX"
   ]
  },
  "traces": [
@@ -92,71 +171,71 @@
      "id": "s1",
      "rule": "I.15",
      "inputs": [
+      "given:X",
+      "given:Y",
       "given:A",
-      "given:D",
       "given:C",
-      "given:B",
-      "given:R"
+      "given:O"
      ],
      "result": [
       "=",
       [
-       "a:ARC"
+       "a:AOX"
       ],
       [
-       "a:BRD"
+       "a:COY"
       ]
      ],
-     "reason": "AD and BC cut at R: the vertical angles ARC and BRD are equal, so that: the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal",
+     "reason": "XY and AC cut at O: the vertical angles XOA and YOC are equal, so that: the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY",
      "aux": {
-      "for": "I.26.aas",
-      "at": "s8"
+      "for": "I.26.asa",
+      "at": "s19"
      }
     },
     {
      "id": "s2",
-     "rule": "I.26.aas",
+     "rule": "I.26.asa",
      "inputs": [
-      "step:s1",
       "given:h1",
+      "step:s1",
       "given:h2",
       "given:A",
-      "given:R",
+      "given:O",
+      "given:X",
       "given:C",
-      "given:B",
-      "given:R",
-      "given:D"
+      "given:O",
+      "given:Y"
      ],
      "result": [
       [
        "=",
        [
-        "s:AR"
+        "s:OX"
        ],
        [
-        "s:BR"
+        "s:OY"
        ]
       ],
       [
        "=",
        [
-        "s:CR"
+        "s:AX"
        ],
        [
-        "s:DR"
+        "s:CY"
        ]
       ],
       [
        "=",
        [
-        "a:CAR"
+        "a:AXO"
        ],
        [
-        "a:DBR"
+        "a:CYO"
        ]
       ]
      ],
-     "reason": "the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal"
+     "reason": "the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY, so that: AO, OX equal CO, OY and contain equal angles: the triangles AOX and COY are equal"
     }
    ]
   }

@@ -4,22 +4,22 @@
  "item": null,
  "anchor_of": "I.8",
  "written_anchor": "I.8",
- "taken_from": "equilateral_in_circle_is_equiangular",
+ "taken_from": "crossed_triangles_equal",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:BO"
+    "s:AC"
    ],
    [
-    "s:CO"
+    "s:BD"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AB"
+    "s:AD"
    ],
    [
     "s:BC"
@@ -28,61 +28,70 @@
   "h3": [
    "=",
    [
-    "s:AO"
+    "s:AB"
    ],
    [
-    "s:BO"
+    "s:AB"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.5,
-    0.8
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.214683045,
-    0.592705098
-   ]
-  },
-  "O": {
-   "pt": "O",
-   "at": [
-    0.5,
-    0.5
+    0.289753449,
+    0.252674821
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.323664424,
-    0.257294902
+    0.29415476,
+    0.659621535
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.782157326,
+    0.33949891
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.638837473,
+    0.720398398
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AC"
   },
   "d3": {
-   "circle": [
-    "O",
-    "A"
-   ]
+   "seg": "BD"
   },
   "d4": {
-   "seg": "AO"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "BO"
+   "seg": "BC"
   },
-  "d6": {
-   "seg": "CO"
-  }
+  "R": {
+   "pt": "R",
+   "at": [
+    0.495096993,
+    0.527806337
+   ]
+  },
+  "l1": [
+   "line",
+   "ARD"
+  ],
+  "l2": [
+   "line",
+   "BRC"
+  ]
  },
  "traces": [
   {
@@ -96,22 +105,22 @@
       "given:h2",
       "given:h3",
       "given:A",
-      "given:B",
-      "given:O",
-      "given:B",
       "given:C",
-      "given:O"
+      "given:B",
+      "given:A",
+      "given:D",
+      "given:B"
      ],
      "result": [
       "=",
       [
-       "a:ABO"
+       "a:ACB"
       ],
       [
-       "a:BCO"
+       "a:ADB"
       ]
      ],
-     "reason": "in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB"
+     "reason": "the triangles ACB and BDA have AC, CB equal to BD, DA, and the base AB common: the angles ACB and BDA are equal, so that: the triangles ARC and BRD have the angles at R equal, the angles at C and D equal, and the sides AC, BD, opposite the equal angles at R, equal: so the remaining sides are equal, AR to BR and RC to RD, and the remaining angles RAC and RBD are equal"
     }
    ]
   }

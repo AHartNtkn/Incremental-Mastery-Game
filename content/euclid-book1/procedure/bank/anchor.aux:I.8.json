@@ -4,113 +4,78 @@
  "item": null,
  "anchor_of": "I.8",
  "written_anchor": "aux:I.8",
- "taken_from": "sss_equal_in_every_respect",
+ "taken_from": "square_greater_than_rhombus",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AB"
+    "s:AE"
    ],
    [
-    "s:DE"
+    "s:AE"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AC"
-   ],
-   [
-    "s:DF"
-   ]
-  ],
-  "h3": [
-   "=",
-   [
-    "s:BC"
+    "s:AB"
    ],
    [
     "s:EF"
    ]
   ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.444781812,
-    0.424474351
+  "h3": [
+   "=",
+   [
+    "s:AF"
+   ],
+   [
+    "s:BE"
    ]
-  },
+  ],
   "A": {
    "pt": "A",
    "at": [
-    0.144781812,
-    0.424474351
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.250436377,
-    0.651051298
+    0.237403792,
+    0.248940321
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.894777142,
-    0.548063703
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.664963809,
-    0.35522742
+    0.825192417,
+    0.602119358
    ]
   },
   "F": {
    "pt": "F",
    "at": [
-    0.600259048,
-    0.596708877
+    0.425192417,
+    0.602119358
    ]
   },
-  "h4": [
-   "=",
-   [
-    "s:AB"
-   ],
-   [
-    "s:DE"
+  "B": {
+   "pt": "B",
+   "at": [
+    0.637403792,
+    0.248940321
    ]
-  ],
-  "h5": [
-   "=",
-   [
-    "s:AC"
-   ],
-   [
-    "s:DF"
-   ]
-  ],
+  },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "BE"
   },
   "d3": {
-   "seg": "AC"
-  },
-  "d4": {
-   "seg": "DE"
-  },
-  "d5": {
    "seg": "EF"
   },
-  "d6": {
-   "seg": "DF"
+  "d4": {
+   "seg": "AF"
+  },
+  "d5": {
+   "seg": "AE"
   }
  },
  "traces": [
@@ -124,81 +89,46 @@
       "given:h1",
       "given:h2",
       "given:h3",
+      "given:A",
+      "given:E",
+      "given:F",
       "given:B",
       "given:A",
-      "given:C",
-      "given:E",
-      "given:D",
-      "given:F"
+      "given:E"
      ],
      "result": [
       "=",
       [
-       "a:BAC"
+       "a:AEF"
       ],
       [
-       "a:EDF"
+       "a:BAE"
       ]
      ],
-     "reason": "the three sides are equal each to each, so the angles BAC and EDF, contained by the equal sides, are equal, so that: two sides and the included angle are now equal, so the remaining angles are equal each to each and the triangles are equal",
+     "reason": "the triangles AEF and EAB have EA, EF equal to AE, AB and the base AF equal to EB: the angle AEF equals the angle EAB, so that: AE falls on AB and EF making the alternate angles EAB and AEF equal: AB is parallel to EF",
      "aux": {
-      "for": "I.4",
-      "at": "s2"
+      "for": "I.27",
+      "at": "s6"
      }
     },
     {
      "id": "s2",
-     "rule": "I.4",
+     "rule": "I.27",
      "inputs": [
-      "given:h4",
-      "given:h5",
       "step:s1",
-      "given:A",
       "given:B",
-      "given:C",
-      "given:D",
+      "given:A",
       "given:E",
-      "given:F"
+      "given:F",
+      "given:A",
+      "given:E"
      ],
      "result": [
-      [
-       "=",
-       [
-        "s:BC"
-       ],
-       [
-        "s:EF"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:ABC"
-       ],
-       [
-        "a:DEF"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:ACB"
-       ],
-       [
-        "a:DFE"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:ABC"
-       ],
-       [
-        "t:DEF"
-       ]
-      ]
+      "par",
+      "AB",
+      "EF"
      ],
-     "reason": "two sides and the included angle are now equal, so the remaining angles are equal each to each and the triangles are equal"
+     "reason": "AE falls on AB and EF making the alternate angles EAB and AEF equal: AB is parallel to EF, so that: the rhombus ABEF and the parallelogram ABGH are on the same base AB and between the same parallels AB and FE: they are equal"
     }
    ]
   }

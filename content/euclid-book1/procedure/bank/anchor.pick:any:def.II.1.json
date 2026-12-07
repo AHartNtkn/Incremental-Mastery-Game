@@ -1,0 +1,59 @@
+{
+ "id": "anchor.pick:any:def.II.1",
+ "family": "anchor.pick:any:def.II.1",
+ "item": null,
+ "anchor_of": "def.II.1",
+ "written_anchor": "pick:any:def.II.1",
+ "taken_from": "rectangle_whole_and_part",
+ "params": {},
+ "givens": {
+  "h1": [
+   "pg",
+   "ACDF"
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ACD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.II.1",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ACDF"
+      ],
+      [
+       "r:ACCD"
+      ]
+     ],
+     "reason": "ACDF is right-angled at C: it is the rectangle contained by AC and CD",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "def.II.1"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

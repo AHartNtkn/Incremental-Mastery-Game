@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "def.III.1.arc",
  "written_anchor": "def.III.1.arc",
- "taken_from": "greater_chord_greater_arc",
+ "taken_from": "equal_chords_at_a_third_trisect",
  "params": {},
  "givens": {
   "o1": {
@@ -16,8 +16,8 @@
   "O": {
    "pt": "O",
    "at": [
-    0.534252772,
-    0.518847313
+    0.450759612,
+    0.491317591
    ]
   },
   "o2": {
@@ -27,19 +27,26 @@
    ]
   },
   "h1": [
-   ">",
+   "=",
    [
-    "a:BOC"
+    "a:AOB"
    ],
    [
-    "a:EOF"
+    "a:BOC"
    ]
   ],
-  "B": {
-   "pt": "B",
+  "A": {
+   "pt": "A",
    "at": [
-    0.659252772,
-    0.735353664
+    0.204557674,
+    0.447905547
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.29006271,
+    0.682828702
    ],
    "on": [
     {
@@ -50,11 +57,26 @@
     }
    ]
   },
-  "X": {
-   "pt": "X",
+  "B": {
+   "pt": "B",
    "at": [
-    0.428598207,
-    0.74542426
+    0.536264648,
+    0.726240746
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.696961551,
+    0.534729636
    ],
    "on": [
     {
@@ -68,8 +90,8 @@
   "C": {
    "pt": "C",
    "at": [
-    0.288050834,
-    0.562259358
+    0.611456515,
+    0.29980648
    ],
    "on": [
     {
@@ -78,81 +100,34 @@
       "A"
      ]
     }
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.342741662,
-    0.358150411
-   ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
-   ]
-  },
-  "Y": {
-   "pt": "Y",
-   "at": [
-    0.428598207,
-    0.292270367
-   ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.534252772,
-    0.268847313
-   ],
-   "on": [
-    {
-     "circle": [
-      "O",
-      "A"
-     ]
-    }
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.784252772,
-    0.518847313
    ]
   },
   "d1": {
-   "seg": "BC"
+   "seg": "AB"
   },
   "d2": {
-   "seg": "EF"
+   "seg": "AC"
   },
   "d3": {
-   "seg": "AO"
+   "seg": "AD"
   },
   "d4": {
-   "seg": "BO"
+   "seg": "BC"
   },
   "d5": {
-   "seg": "CO"
+   "seg": "BO"
   },
   "d6": {
-   "seg": "EO"
+   "seg": "CO"
   },
-  "d7": {
-   "seg": "FO"
-  }
+  "l1": [
+   "line",
+   "AOD"
+  ],
+  "l2": [
+   "line",
+   "COX"
+  ]
  },
  "traces": [
   {
@@ -167,23 +142,23 @@
       "given:o2",
       "given:O",
       "given:h1",
-      "given:B",
+      "given:A",
       "given:X",
-      "given:C",
-      "given:E",
-      "given:Y",
-      "given:F"
+      "given:B",
+      "given:B",
+      "given:D",
+      "given:C"
      ],
      "result": [
-      ">",
+      "=",
       [
-       "u:OABXC"
+       "u:OAAXB"
       ],
       [
-       "u:OAEYF"
+       "u:OABDC"
       ]
      ],
-     "reason": "apply the circle to itself so that the angle EOF falls on the angle BOC: the less angle falls within the greater, so the arc EYF falls on a part of the arc BXC: the arc BXC is greater than the arc EYF"
+     "reason": "apply the circle to itself so that the angle AOB falls on the equal angle BOC: the arms coincide and so do the arcs: the arc AXB equals the arc BDC"
     }
    ]
   }

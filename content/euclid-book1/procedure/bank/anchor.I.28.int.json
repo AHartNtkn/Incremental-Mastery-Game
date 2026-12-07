@@ -4,7 +4,7 @@
  "item": null,
  "anchor_of": "I.28.int",
  "written_anchor": "I.28.int",
- "taken_from": "square_opposite_sides_parallel",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
   "h1": [
@@ -14,49 +14,60 @@
     "R"
    ],
    [
-    "a:ABC",
-    "a:BAD"
+    "a:BGP",
+    "a:GBQ"
    ]
   ],
-  "A": {
-   "pt": "A",
-   "at": [
-    0.297210106,
-    0.210386017
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.210386017,
-    0.702789894
-   ]
-  },
   "B": {
    "pt": "B",
    "at": [
-    0.789613983,
-    0.297210106
+    0.753593371,
+    0.54126087
    ]
   },
-  "C": {
-   "pt": "C",
+  "Q": {
+   "pt": "Q",
    "at": [
-    0.702789894,
-    0.789613983
+    0.8159870995,
+    0.1874084515
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AG"
+     ],
+     [
+      "s:CG"
+     ]
+    ]
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.462134681,
+    0.125014723
    ]
   },
   "d1": {
-   "seg": "AB"
+   "seg": "GP"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "PQ"
   },
   "d3": {
-   "seg": "CD"
+   "seg": "BQ"
   },
   "d4": {
-   "seg": "AD"
+   "seg": "GB"
   }
  },
  "traces": [
@@ -68,19 +79,19 @@
      "rule": "I.28.int",
      "inputs": [
       "given:h1",
-      "given:A",
-      "given:D",
       "given:B",
-      "given:C",
-      "given:A",
-      "given:B"
+      "given:Q",
+      "given:G",
+      "given:P",
+      "given:B",
+      "given:G"
      ],
      "result": [
       "par",
-      "AD",
-      "BC"
+      "BQ",
+      "GP"
      ],
-     "reason": "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC"
+     "reason": "BG falls on BQ and GP making the interior angles on one side two right angles: BQ is parallel to GP, so that: CH and GP are both parallel to BQ, so they are parallel to one another"
     }
    ]
   }

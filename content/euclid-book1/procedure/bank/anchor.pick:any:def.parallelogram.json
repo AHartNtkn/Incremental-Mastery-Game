@@ -1,0 +1,42 @@
+{
+ "id": "anchor.pick:any:def.parallelogram",
+ "family": "anchor.pick:any:def.parallelogram",
+ "item": null,
+ "anchor_of": "def.parallelogram",
+ "written_anchor": "pick:any:def.parallelogram",
+ "taken_from": "bisect_parallelogram_from_point",
+ "params": {},
+ "givens": {
+  "h1": [
+   "pg",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "AB is parallel to DC, the opposite side",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

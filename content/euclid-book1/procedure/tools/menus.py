@@ -9,7 +9,8 @@ gesture, a figure-case decision or a supposition), find the menu: the
 productions of the family's declared palette that have a binding on what
 is accessible at that point and conclude a statement of the same kind as
 the step, whatever their role (note 57 R1). Where the menu holds a rival,
-the step gets `pick: {goal, menu}`.
+the step gets `pick: {goal, menu}`, its goal "any" where the step concludes one
+statement (note 149 R1).
 
 Kinds. A fact's kind is its relation with the types of its terms
 (`P.fact_kind`). The step's goal is the set of kinds of the facts of its
@@ -421,7 +422,14 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
                 elif verdict is None:
                     incomplete = True
             if len(menu) >= 2 or incomplete:
-                st["pick"] = {"goal": "+".join(sorted(goal)), "menu": sorted(menu)}
+                # the key's goal is which of the card's conclusions the step uses, where one application
+                # concludes several kinds (I.4's side, angles, triangle; P 7.15 item 14), one key per kind used;
+                # a card concluding one kind, or a construction (its facts are one specification of the figure it
+                # makes, whichever a later step reads), concludes
+                # it whatever the magnitudes, so one condition covers every kind (note 149 R1)
+                whole = None in u or not read or P.PRODUCTIONS[rule]["role"] == "execute"
+                st["pick"] = {"goal": "any" if whole or len(kinds_of(r)) == 1 else "+".join(sorted(goal)),
+                              "menu": sorted(menu)}
                 if incomplete:
                     st["pick"]["complete"] = False
                     n_inc += 1

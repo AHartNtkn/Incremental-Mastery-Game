@@ -4,48 +4,151 @@
  "item": null,
  "anchor_of": "c.I3.on",
  "written_anchor": "aux:c.I3.on",
- "taken_from": "right_triangle_cut_off",
+ "taken_from": "less_chord_farther",
  "params": {},
  "givens": {
-  "C": {
-   "pt": "C",
+  "E": {
+   "pt": "E",
    "at": [
-    0.9,
-    0.35
+    0.411385937491,
+    0.334957605691
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
+     ]
+    ]
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.3,
-    0.8
+    0.233459835,
+    0.401608201
    ]
   },
-  "B": {
-   "pt": "B",
+  "C": {
+   "pt": "C",
    "at": [
-    0.3,
-    0.35
+    0.684889341,
+    0.612113237
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.604422566636,
+    0.671485776638
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CFO"
+     ]
+    ]
    ]
   },
   "h1": [
    ">",
    [
-    "s:AC"
+    "s:AE"
    ],
    [
-    "s:AB"
+    "s:CF"
    ]
   ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.589312041,
+    0.26830701
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
   "d1": {
    "seg": "AB"
   },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.523955794,
+    0.730858315
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
   "d2": {
-   "seg": "BC"
+   "seg": "CD"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.46838299,
+    0.487113237
+   ]
   },
   "d3": {
-   "seg": "AC"
-  }
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "EO"
+  },
+  "d5": {
+   "seg": "AO"
+  },
+  "d6": {
+   "seg": "BO"
+  },
+  "d7": {
+   "seg": "FO"
+  },
+  "d8": {
+   "seg": "CO"
+  },
+  "d9": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ],
+  "l2": [
+   "line",
+   "CFD"
+  ]
  },
  "traces": [
   {
@@ -55,67 +158,75 @@
      "id": "s1",
      "rule": "c.I3.on",
      "inputs": [
+      "given:E",
+      "given:A",
       "given:C",
-      "given:A",
-      "given:A",
-      "given:B",
+      "given:F",
       "given:h1"
      ],
      "result": {
-      "pt": "D",
+      "pt": "G",
       "at": [
-       0.66,
-       0.53
+       0.327105153478,
+       0.366528939795
       ],
       "facts": [
        [
         "=",
         [
-         "s:AB"
+         "s:AG"
         ],
         [
-         "s:AD"
+         "s:CF"
         ]
        ]
       ]
      },
-     "reason": "from AC, the greater, cut off AD equal to AB, so that: AD equals AB, so the angles ADB and ABD at the base BD are equal",
+     "reason": "from AE cut off AG equal to CF, so that: at G draw GH at right angles to AE",
      "aux": {
-      "for": "I.5",
-      "at": "s3"
+      "for": "c.I11",
+      "at": "s43"
      }
     },
     {
      "id": "s2",
-     "rule": "g.join",
-     "inputs": [
-      "given:B",
-      "step:s1"
-     ],
-     "result": {
-      "seg": "BD"
-     },
-     "reason": "join BD, so that: AD equals AB, so the angles ADB and ABD at the base BD are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "I.5",
+     "rule": "c.I11",
      "inputs": [
       "step:s1",
       "given:A",
-      "given:B",
-      "step:s1"
+      "given:E"
      ],
-     "result": [
-      "=",
-      [
-       "a:ABD"
+     "result": {
+      "pt": "H",
+      "at": [
+       0.397263675135,
+       0.55381957474
       ],
-      [
-       "a:ADB"
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AGH"
+        ]
+       ]
       ]
+     },
+     "reason": "at G draw GH at right angles to AE, so that: AGK is right-angled at G: the square on AK equals the squares on AG and GK"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s2"
      ],
-     "reason": "AD equals AB, so the angles ADB and ABD at the base BD are equal"
+     "result": {
+      "seg": "GH"
+     },
+     "reason": "join GH"
     }
    ]
   }

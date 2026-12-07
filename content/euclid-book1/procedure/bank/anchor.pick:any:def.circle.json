@@ -1,0 +1,112 @@
+{
+ "id": "anchor.pick:any:def.circle",
+ "family": "anchor.pick:any:def.circle",
+ "item": null,
+ "anchor_of": "def.circle",
+ "written_anchor": "pick:any:def.circle",
+ "taken_from": "bisector_divides_unequally",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.537342102,
+    0.381565983
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.192659389,
+    0.32078912
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.598118964,
+    0.726248696
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.882024816,
+    0.442342845
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BP"
+  },
+  "d3": {
+   "seg": "OP"
+  },
+  "l1": [
+   "line",
+   "AOB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:A",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:OP"
+      ]
+     ],
+     "reason": "P is on the circle: OP equals OA",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

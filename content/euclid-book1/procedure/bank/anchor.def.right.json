@@ -4,61 +4,102 @@
  "item": null,
  "anchor_of": "def.right",
  "written_anchor": "def.right",
- "taken_from": "rhombus_diagonal_through_middle",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:AOB"
+    "a:AGF"
    ],
    [
-    "a:BOC"
+    "a:CGF"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.234634421,
-    0.27733184
+    0.24149334,
+    0.450963818
    ]
   },
-  "O": {
-   "pt": "O",
+  "G": {
+   "pt": "G",
    "at": [
-    0.5,
-    0.5
+    0.3997409525,
+    0.4788671415
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AG"
+     ],
+     [
+      "s:CG"
+     ]
+    ]
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.765365579,
-    0.72266816
+    0.557988565,
+    0.506770465
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.361335322,
+    0.696676295
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.628557522,
-    0.346791111
+    0.753593371,
+    0.54126087
    ]
   },
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "circle": [
+    "A",
+    "B"
+   ]
   },
   "d3": {
-   "seg": "AC"
+   "circle": [
+    "F",
+    "A"
+   ]
   },
   "d4": {
-   "seg": "BO"
+   "seg": "AF"
+  },
+  "d5": {
+   "seg": "CF"
+  },
+  "d6": {
+   "seg": "FG"
+  },
+  "d7": {
+   "seg": "BF"
   },
   "l1": [
    "line",
-   "AOC"
+   "ACB"
+  ],
+  "l2": [
+   "line",
+   "AGC"
+  ],
+  "l3": [
+   "line",
+   "AGCB"
   ]
  },
  "traces": [
@@ -71,9 +112,9 @@
      "inputs": [
       "given:h1",
       "given:A",
-      "given:O",
+      "given:G",
       "given:C",
-      "given:B"
+      "given:F"
      ],
      "result": [
       [
@@ -82,7 +123,7 @@
         "R"
        ],
        [
-        "a:AOB"
+        "a:AGF"
        ]
       ],
       [
@@ -91,11 +132,11 @@
         "R"
        ],
        [
-        "a:BOC"
+        "a:CGF"
        ]
       ]
      ],
-     "reason": "BO stands on AC making the adjacent angles equal, so each is a right angle"
+     "reason": "FG stands on AC making the adjacent angles equal: each is a right angle"
     }
    ]
   }

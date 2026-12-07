@@ -4,83 +4,151 @@
  "item": null,
  "anchor_of": "I.28.ext",
  "written_anchor": "I.28.ext",
- "taken_from": "square_opposite_sides_parallel",
+ "taken_from": "square_diagonal_less_than_rectangle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "a:BAD"
+    "a:EGL"
    ],
    [
-    "a:CBE"
+    "a:FEH"
    ]
   ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.635714286,
+    0.511967462
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.635714286,
+    0.828195228
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.485714286,
+    0.511967462
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:EFG"
+     ]
+    ]
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.485714286,
+    0.861967462
+   ],
+   "on": [
+    {
+     "circle": [
+      "G",
+      "B"
+     ]
+    },
+    {
+     "seg": "GK"
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.835714286,
+    0.511967462
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:BD"
+     ],
+     [
+      "s:EF"
+     ]
+    ]
+   ]
+  },
   "B": {
    "pt": "B",
    "at": [
-    0.789613983,
-    0.297210106
+    0.135714286,
+    0.511967462
    ]
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.702789894,
-    0.789613983
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.297210106,
-    0.210386017
-   ]
+  "d1": {
+   "seg": "BF"
   },
   "D": {
    "pt": "D",
    "at": [
-    0.210386017,
-    0.702789894
+    0.635714286,
+    0.311967462
    ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    1.28201786,
-    0.384034195
-   ],
-   "on": [
-    {
-     "ray": [
-      "A",
-      "B"
-     ]
-    }
-   ]
-  },
-  "d1": {
-   "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "DH"
   },
   "d3": {
-   "seg": "CD"
+   "seg": "GH"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.485714286,
+    1.211967462
+   ]
   },
   "d4": {
-   "seg": "AD"
+   "seg": "GK"
   },
   "d5": {
-   "seg": "AE"
+   "circle": [
+    "G",
+    "B"
+   ]
+  },
+  "d6": {
+   "seg": "BL"
+  },
+  "d7": {
+   "seg": "FL"
   },
   "l1": [
    "line",
-   "ABE"
+   "BGF"
   ],
-  "d6": {
-   "seg": "BE"
-  }
+  "l2": [
+   "line",
+   "BEF"
+  ],
+  "l3": [
+   "line",
+   "DEH"
+  ],
+  "l4": [
+   "line",
+   "GLK"
+  ],
+  "l5": [
+   "line",
+   "BGEF"
+  ]
  },
  "traces": [
   {
@@ -91,20 +159,20 @@
      "rule": "I.28.ext",
      "inputs": [
       "given:h1",
-      "given:B",
-      "given:C",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:A",
-      "given:E"
+      "given:E",
+      "given:H",
+      "given:G",
+      "given:L",
+      "given:E",
+      "given:G",
+      "given:F"
      ],
      "result": [
       "par",
-      "AD",
-      "BC"
+      "EH",
+      "GL"
      ],
-     "reason": "AB produced makes the exterior angle EBC equal to the interior opposite angle BAD: BC is parallel to AD"
+     "reason": "BF falls on EH and GL making the exterior angle FEH equal to the interior opposite angle EGL: EH is parallel to GL, so that: the opposite sides NM and GE of the parallelogram are equal"
     }
    ]
   }

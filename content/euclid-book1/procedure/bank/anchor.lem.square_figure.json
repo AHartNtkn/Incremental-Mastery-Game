@@ -4,30 +4,105 @@
  "item": null,
  "anchor_of": "lem.square_figure",
  "written_anchor": "lem.square_figure",
- "taken_from": "square_midpoint_squares",
+ "taken_from": "isosceles_double_angle_circles_equal",
  "params": {},
  "givens": {
   "h1": [
    "sq",
-   "EFGH"
+   "HKPL"
   ],
-  "E": {
-   "pt": "E",
+  "L": {
+   "pt": "L",
    "at": [
-    0.595089109,
-    0.296080748
+    0.434231357,
+    0.283262335
+   ],
+   "on": [
+    {
+     "seg": "HU"
+    },
+    {
+     "seg": "GP"
+    }
    ]
   },
-  "F": {
-   "pt": "F",
+  "H": {
+   "pt": "H",
    "at": [
-    0.703919252,
-    0.595089109
+    0.59247897,
+    0.311165659
+   ],
+   "on": [
+    {
+     "seg": "CT"
+    },
+    {
+     "seg": "BP"
+    }
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.2386265515,
+    0.2487719305
    ]
   },
   "d1": {
-   "seg": "EF"
-  }
+   "seg": "HU"
+  },
+  "d2": {
+   "seg": "MU"
+  },
+  "l1": [
+   "line",
+   "HLU"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.788083776,
+    0.345656064
+   ],
+   "on": [
+    {
+     "ray": [
+      "U",
+      "H"
+     ]
+    },
+    {
+     "seg": "BQ"
+    }
+   ]
+  },
+  "l2": [
+   "line",
+   "MHU"
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.275983745,
+    0.255359012
+   ],
+   "on": [
+    {
+     "seg": "AV"
+    },
+    {
+     "seg": "HU"
+    }
+   ]
+  },
+  "l3": [
+   "line",
+   "HNU"
+  ],
+  "l4": [
+   "line",
+   "MHLNU"
+  ]
  },
  "traces": [
   {
@@ -38,19 +113,19 @@
      "rule": "lem.square_figure",
      "inputs": [
       "given:h1",
-      "given:E",
-      "given:F"
+      "given:L",
+      "given:H"
      ],
      "result": [
       "=",
       [
-       "S:EF"
+       "S:HL"
       ],
       [
-       "q:EFGH"
+       "q:HKPL"
       ]
      ],
-     "reason": "the figure EFGH is the square on EF"
+     "reason": "the figure LHKP is the square on LH, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle"
     }
    ]
   }

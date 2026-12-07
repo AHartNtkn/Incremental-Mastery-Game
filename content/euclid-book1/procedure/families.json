@@ -11844,5 +11844,133 @@
   "kind": "proof",
   "checker": "family",
   "method": null
+ },
+ {
+  "id": "square_equal_to_figure",
+  "kind": "construction",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "a square equal to the given rectilineal figure ABCD, with its construction justified",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Dx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Dy": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   }
+  },
+  "bounds": [
+   {
+    "convex": "ABCD"
+   }
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "sq",
+    "BHTU"
+   ],
+   [
+    "=",
+    [
+     "q:ABCD"
+    ],
+    [
+     "q:BHTU"
+    ]
+   ]
+  ],
+  "construct": {
+   "H": [
+    "made"
+   ],
+   "T": [
+    "made"
+   ],
+   "U": [
+    "made"
+   ]
+  },
+  "reading": "rectangular parallelogram: a parallelogram with a right angle (Book II Def. 1), DOMAIN.md, Readings",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  },
+  "constraints": [
+   "convex(A,B,C,D): a rectilineal figure without re-entrant angles, as I.45 takes it (a figure with a re-entrant angle is cut into triangles the same way)",
+   "the method's limit: where AB and BX, the sides of the applied rectangle, are within the margin of equal, G is read against B within the margin and the method fails there (note 64 J6); at equality ABXY is itself the square (II.14's first case)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  }
 ]

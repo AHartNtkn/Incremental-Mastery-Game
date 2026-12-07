@@ -1,0 +1,53 @@
+{
+ "id": "anchor.pick:any:lem.sq_of_equal",
+ "family": "anchor.pick:any:lem.sq_of_equal",
+ "item": null,
+ "anchor_of": "lem.sq_of_equal",
+ "written_anchor": "pick:any:lem.sq_of_equal",
+ "taken_from": "equal_chords_equally_distant",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:BO"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO"
+      ],
+      [
+       "S:BO"
+      ]
+     ],
+     "reason": "so the squares on OB and OA are equal, so that: equal squares stand on equal straight lines: AE equals EB",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "lem.sq_of_equal"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
