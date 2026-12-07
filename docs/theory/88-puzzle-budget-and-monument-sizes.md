@@ -109,7 +109,7 @@ statement the project lead's balance target already is:
 4. *The longest absence the coin schedule must serve (δ₊).* **Settled
    2026-11-27:** the project lead stated it ("if you can guarantee at least 7
    days, that's better than I would actually ask for",
-   `docs/vision/project-lead-in-own-words.md` §6), so δ₊ = 7 days is a
+   the project lead's words (file removed 2026-12-07; see git history) §6), so δ₊ = 7 days is a
    sourced objective. It sets Rule S's gate lead. δ₋ = 1 day is derived: the game plans and stamps practice on
    whole days (decision 2026-11-26 "The game stamps practice on the
    memory model's day lattice"), so a return more often than daily finds
@@ -150,7 +150,7 @@ Sources: Pecorella, "The Math of Idle Games" Parts I–III
 ## 4. The project lead's three rules (2026-11-27 00:20)
 
 The project lead then stated what sets the puzzle and level rewards
-(`docs/vision/project-lead-in-own-words.md` §6). Three rules:
+(the project lead's words (file removed 2026-12-07; see git history) §6). Three rules:
 
 - **(a) Completion.** Everything is bought at about the time the content
   is over, and "you generally cannot purchase everything before them, not
@@ -306,7 +306,7 @@ the project lead's answer.)
 The project lead answered §4's question: "Yes. Completing every puzzle but one
 and mastering every skill but one shouldn't be sufficient for
 everything (without waiting an unreasonable amount of time)"
-(`docs/vision/project-lead-in-own-words.md` §6). So (b) covers every
+(the project lead's words (file removed 2026-12-07; see git history) §6). So (b) covers every
 puzzle, late ones included, and a second rule (d) covers skills.
 
 **What stays open after completion.** For a late puzzle to matter, some
@@ -374,7 +374,7 @@ reading.
 The project lead: the levels need not follow the leave-one-out rule, "the last
 few can contribute marginally … they will be bought just for the sake of
 completion", and about a dozen per building is reasonable
-(`docs/vision/project-lead-in-own-words.md` §6). Each level is a
+(the project lead's words (file removed 2026-12-07; see git history) §6). Each level is a
 flourish to author (the player picks which flourish each level buys, in
 any order; only the count matters, the project lead 00:36), so ℓ_max = 12 is a content input, like the puzzles,
 not an output of the schedule. Nothing in §4 required the levels to
@@ -438,7 +438,7 @@ size.
 
 The project lead: each monument holds exactly one puzzle, and a monument is the
 puzzle's diegetic place, distinct from ordinary buildings
-(`docs/vision/project-lead-in-own-words.md` §6). Monuments are still
+(the project lead's words (file removed 2026-12-07; see git history) §6). Monuments are still
 bought with coins (note 76 §4 item 6), and they open when the units
 their puzzle uses are learned. So a monument's purchase is when its
 puzzle opens, and the number of monuments is the number of puzzles.
@@ -512,7 +512,7 @@ grid rather than a value any aim asks for. ∎
 **What fixes the price: the monument's role, on a reading.** The project lead,
 00:43: "Monuments were just a diegetic location for puzzles that's
 distinct from other kinds of buildings"
-(`docs/vision/project-lead-in-own-words.md` §6). The words answer his own
+(the project lead's words (file removed 2026-12-07; see git history) §6). The words answer his own
 question about how puzzles relate to monuments, so "just" may contrast
 only with that misunderstanding and say nothing about coins (review 10,
 AF1). Two readings follow:
@@ -554,7 +554,7 @@ should be more expensive than a basic upgrade. Saving up for sounds
 right, but the player shouldn't have to save up excessively.
 Specifically, the player should be able to get one per gameplay
 session, if they desire. But it should be a meaningful cost."
-(`docs/vision/project-lead-in-own-words.md` §6.) So the second reading
+(the project lead's words (file removed 2026-12-07; see git history) §6.) So the second reading
 holds, and Rule M′ above is superseded by Rule M″. Prop. 7 stands: the
 price's rule is his, not the least budget.
 
@@ -648,7 +648,7 @@ On the builder's 41-day test town d ≈ 1.316, and a reading of that town
 said a dozen levels per building fits only short courses. The project lead,
 2026-11-30: "This was discussed earlier. My understanding is that there
 was a way to set it up so the session length doesn't matter."
-(`docs/vision/project-lead-in-own-words.md` §6.)
+(the project lead's words (file removed 2026-12-07; see git history) §6.)
 
 **What was set up earlier.** Two settled rules make the number of
 levels grow with the course:

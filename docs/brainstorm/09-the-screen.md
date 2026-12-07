@@ -1,8 +1,8 @@
 # Brainstorm 09: the screen
 
 What the player sees, worked out from
-[`vision/gameplay-in-the-project-leads-words.md`](../vision/gameplay-in-the-project-leads-words.md),
-[`vision/writing-style-references.md`](../vision/writing-style-references.md)
+the project lead's words (file removed 2026-12-07; see git history),
+the project lead's words (file removed 2026-12-07; see git history)
 and [design.md](../design.md) "Philosophy: the player's screen". The rule
 is **only essential text**: if the player can't predict what will happen,
 an indicator is missing. The tested rules (memory model, planner, harvest)

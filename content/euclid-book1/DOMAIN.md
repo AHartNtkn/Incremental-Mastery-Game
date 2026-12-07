@@ -3,7 +3,7 @@
 D is the set of problems the mastery target asks for: the target the
 project lead chose on 2026-11-24 is to *use Book I's results and solve new
 riders; Euclid's own proofs are practice material, not things to memorize*
-(`docs/vision/project-lead-in-own-words.md` §10). The sample stage
+(the project lead's words (file removed 2026-12-07; see git history) §10). The sample stage
 (`procedure/tasks.md` row 1) samples D and writes all of it that the skill
 side reads into `procedure/domain/statements.json`; its sources, search and
 screen are its own record (`procedure/domain/README.md`), which the skill

@@ -4,7 +4,7 @@
 
 2026-11-30. Claude, as the program's orchestrator. Procedure only.
 Opened from the project lead's messages of 2026-11-30 00:25 to 00:35 UTC
-([his words](../vision/project-lead-in-own-words.md#how-the-work-is-coordinated)):
+(his words):
 the workflow is mostly post-hoc checks and permission sequences, it is
 inefficient, and correcting it failure by failure will never settle "a
 design that we should actually believe in". The design is to be settled

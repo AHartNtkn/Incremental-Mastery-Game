@@ -12,7 +12,7 @@ export const STABILITY_MIN = 0.001;
 /** sourced: FSRS-6 forgetting curve exponent, -w20. Source: sim/mastery_sim.py. */
 export const DECAY = -0.1542;
 
-/** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, constraints.md K5). Source: sim/mastery_sim.py. */
+/** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers). Source: sim/mastery_sim.py. */
 export const DIFF = 5;
 
 /** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: sim/mastery_sim.py. */
@@ -30,7 +30,7 @@ export const MA_KP_QUESTIONS = 5;
 /** sourced: delta_- of note 85 Rule S, derived: the game plans and stamps practice on whole days, so a return more often than daily finds no new work and one day is the shortest gap that changes anything (note 88 §2, 798d907). Source: 2026-11-26. The game stamps practice on the memory model's day lattice. */
 export const COIN_RETURN_DAYS = 1;
 
-/** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (docs/vision/project-lead-in-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
+/** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (the project lead's words (file removed 2026-12-07; see git history) §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
 export const COIN_GATE_LEAD_DAYS = 7;
 
 /** sourced: the project lead 2026-12-02 00:56: the first lesson earns 1. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */

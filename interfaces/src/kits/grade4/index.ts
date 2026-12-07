@@ -77,7 +77,7 @@ const PRODUCT: Record<string, string> = {
 
 // The words that caption a step type's row, board or field where an item draws several of one template
 // (TemplateKit.typeName; decision "A step type's row or board is captioned where an item draws several of
-// one template"). Player-facing: short, plain (docs/vision/writing-style-references.md), each told apart
+// one template"). Player-facing: short, plain (the project lead's words (file removed 2026-12-07; see git history)), each told apart
 // from the others, taken from the stored reasons' and options' own words where they name the step.
 // each step type's short player-facing name, from content/grade4/names.json (chosen inputs, written by hand)
 const TYPE_NAMES: Record<string, string> = (names as { types: Record<string, string> }).types;

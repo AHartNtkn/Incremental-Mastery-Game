@@ -46,7 +46,7 @@ bound N on refused commits does a lesson item enforce?
    included, and puts "any further teaching or corrective reveal after the
    verdict". So no choice of N changes the 2.8% error bounds.
 5. **The correction a wrong commit triggers is the step-by-step guide**
-   (the project lead's words, [`gameplay-in-the-project-leads-words.md`](../vision/gameplay-in-the-project-leads-words.md):
+   (the project lead's words, `gameplay-in-the-project-leads-words.md`:
    "this is how you were supposed to solve that ... step by step"), which
    is itself a session that refuses undirected moves (item 3).
 

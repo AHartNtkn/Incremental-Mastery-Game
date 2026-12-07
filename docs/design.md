@@ -89,6 +89,8 @@
 
 **When reviews come up.** The game uses FSRS-6, a model of how memory fades (the one Anki uses), to decide when each skill's next review is due, and it adds no scheduling rules of its own. Every review that's due is offered.
 
+**What a lesson tells the memory model.** When a lesson teaches a skill, the player didn't know the skill when they first saw it, so the memory model records that first sight as forgotten. The scored problems that follow count as reviews on the same day. When the player skips the worked example and practice, their first scored problem is the skill's first rating.
+
 **How speed is rated.** Each problem has an expected time, predicted from its intended solution by adding up standard times for each move it takes. A correct answer is rated Easy, Good or Hard by how its time compares with that prediction. The cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time.
 
 **How rarely guessing can pass.** A player who doesn't have a skill should pass a scored test of it at most 1 time in 10, whatever they try: guessing, random moves, copying the worked example, or a common wrong method.

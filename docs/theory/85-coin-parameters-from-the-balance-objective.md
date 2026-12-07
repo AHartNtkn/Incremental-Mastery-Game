@@ -43,7 +43,7 @@ economy serves.
 (§1 property I, Props. 1–5, R3, §5a); note 84 (Prop. 1, the investment
 ceiling); note 11 §1.1 (the environment class and its calibration), §1.4
 (blocking and abundance) and §2 Prop. 1; the project lead's 2026-11-24 15:59
-statement of the balance target (`docs/vision/project-lead-in-own-words.md`,
+statement of the balance target (the project lead's words (file removed 2026-12-07; see git history),
 "Meaningful choices, no artificial waiting"); `docs/reviews/tools/game-review-15.md`.
 
 ## 1. Puzzle bonuses: added, then multiplying income
