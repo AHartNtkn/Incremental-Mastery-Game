@@ -77,7 +77,7 @@
 
 ### A3. Where inspiration comes from
 
-**Where inspiration comes from.** Every skill you've learned is a building. Each time you pass its lesson or review it, the game schedules the next review, and until then the building slowly fills with inspiration for you to collect. The better you did, the later the next review and the more the building makes. When the review comes due, the building stops filling until you do the review, so putting it off gains nothing. Failing a review brings the next one sooner, so the building makes less. The exact amount for a given wait is worked out from the economy's rules, not picked by hand.
+**Where inspiration comes from.** Every skill you've learned is a building, and each building produces inspiration on its own, every day, whether or not you play. It fills the building's harvest bar over one day. When the bar is full, the harvest waits for you to collect it, and the next one starts filling once you do, so a building never holds more than one harvest. How big each harvest is depends on how well you know that building's skill: the longer until its next review, the bigger the harvest. A good review makes it bigger and a failed review makes it smaller. You never have to do a review to collect a harvest. The exact amounts are worked out from the economy's rules, not picked by hand. The harvest bar is separate from the bar that shows when the building's next review comes up.
 
 **Reviews grow income.** The better you know a skill, the more inspiration its building makes per day. Each good review raises that rate, and a failed review lowers it.
 

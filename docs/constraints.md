@@ -53,16 +53,6 @@ harvest" (11-24 17:39); log(1 + I) was his pick on a decision card (11-24
 what the alternative interpretation would be" (12-06 23:21). The code
 still uses ln(1 + S) (design.md Part D item 8).
 
-**I4. Constraint. Inspiration ripens on a timer, not on the player's
-visits.** What a lesson or review earns comes in at a steady rate over one
-town-wide window W of about a day from the moment it is earned, each on
-its own timer, so harvests are not synced; what has come in waits, with
-no cap, until the player collects it (the cap is each award's own total,
-I1). W = 1 day (`ripenDays`). His correction, 12-07 03:00: "Ripening is
-based on a timer, not based on when visits happen. There's no guarantee
-harvests will be synced." *Agreed.* "I'll accept your recommendation" (11-24 17:39), on one
-town-wide window of about a day.
-
 ## Coins
 
 Two quantities the coin items use: **T_end**, the day a player's last
