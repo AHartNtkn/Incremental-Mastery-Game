@@ -168,7 +168,20 @@ four propositions, one taught construction and the four readings made base
 on 2026-12-07), and the bound would clear 6,060 of the 6,508 in-D parts.
 The other 448 are the 67 of the model test and 381 whose sketches use one
 of the five untraced propositions or taught constructions; once each of
-those five has a witness that uses it as a choice, the 381 clear too. Under the current grain all 6,508 are sketched.
+those five has a witness that uses it as a choice, the 381 clear too.
+Four of the five have one in `choices.tsv` (2026-12-07); the fifth is used
+in three in-D parts, each time as a final step that no proposition-level
+step follows, so at that grain it is no key.
+
+**C9. The model test's parts have no sketch to read.** C4 puts 67 parts in
+D because a Book-I-only solution exists (note 141), but none has been
+written, and several (concurrences and collinearities whose known proofs
+use ratios, extremal figures, Apollonius's problem) have no known short one.
+Their production keys are units whatever the solution, but which step each
+choice of theirs is for depends on the solution, so at either grain their
+where-to-apply keys stay unscreened until each has a written Book-I-only
+solution, its intended one being the shortest (C4). Until then the screen
+is complete over the other 6,441 parts only, and says so. Under the current grain all 6,508 are sketched.
 Note 151's answer decides which screen is run; the screen at the current
 grain proceeds meanwhile, since its sketches record each choosing step and
 the step it is for, from which the keys at any coarser grain are read.
