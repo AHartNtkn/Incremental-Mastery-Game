@@ -197,73 +197,9 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Which problem comes up.** Each time you're tested on a skill, you get one of its problems you haven't seen yet. Once you've seen them all, you get the one you're least likely to remember.
 
-### A8. Coins: the real-time secondary currency
+### A8. Coins
 
-Everything the project lead said about coins, puzzles and monuments, whole and
-dated, with what we added and where it contradicts him, is in
-[`vision/coins-in-the-project-leads-words.md`](vision/coins-in-the-project-leads-words.md).
-A8 and A9 restate it; where they differ, that file's quotes govern.
-
-- **Why it exists:** downtime. "it would also be good to have some other
-  kinds of interaction which are separate from the learning system, but
-  also more frequently available" (11-26 18:58).
-- **Standard incremental upgrades.** "some of this I think can be sort of
-  standard, somewhat shallow, incremental game type stuff, like just buying
-  upgrades to buildings that will increase the rate at which the secondary
-  currency is gained" (11-26 19:26).
-- **Learning sets its ceilings and amplifies it, but never pays it.**
-  "ensure that all upgrades related to this secondary currency always end
-  up bottoming out at some point, requiring learning or reviewing in order
-  to get past that threshold" (11-26 19:00); "the regular shallow upgrades
-  are maybe blocked or hindered by the review times being small ... doing
-  reviews either unlocks new upgrades or just makes those upgrades more
-  effective" (11-26 19:26). After first rejecting any tie to memory, he
-  approved a building's coin rate scaling with its review interval as an
-  amplifier of what upgrades bought: "having it be tied to something that
-  amplifies upgrades, that makes more sense ... I approve of it. But your
-  previous description just made it sound like it was working the same way
-  that the main currency works" (11-26 19:49). Coins are never paid for a
-  lesson or a review.
-- **Mostly flourishes on what learning built.** "it may be a good idea to
-  have the majority of purchasable things for a town be small aesthetic
-  things, gardens, trees, road upgrades ... Whereas like new buildings and
-  essential infrastructure are tied to learning ... it's progress, but
-  limited by the foundations of the first currency" (11-26 19:29).
-- **Upgrades per building, any order, a dozen each.** "a dozen minor
-  upgrades per building is reasonable?" (11-27 00:33); "I actually like the
-  idea of the player choosing the upgrade order ... it's the number of
-  upgrades that matter, mechanically" (11-27 00:36).
-- **Prices grow with what is bought; new buildings are cheap to catch up.**
-  "make each subsequent upgrade exponentially more expensive based on what's
-  already purchased. And in fact, this can also influence upgrades for other
-  parts of town ... a uniform cost multiplier for subsequent upgrades based
-  on what's already been purchased" (11-26 22:07). "when I buy a new
-  building, I should be able to immediately buy several of its upgrades ...
-  upgrade penalties apply more to buildings that are already upgraded ...
-  outpaced somewhat by a discount or an implicit discount that exists for
-  new buildings" (11-26 22:20).
-- **Everything is bought about when the content ends.** "around the time
-  that the player finishes mastering all of the skills and has decent
-  scores on all of the problems, then it shouldn't take that long to finish
-  buying all of the upgrades ... the player doesn't feel like they have a
-  bunch of busy work to do when the game is essentially over" (11-26
-  22:20). "you generally cannot purchase everything before them, not
-  without waiting an exceptionally long period of time" (11-27 00:20).
-  "Completing every puzzle but [one] and mastering every skill but one
-  shouldn't be sufficient for everything (without waiting an unreasonable
-  amount of time)" (11-27 00:31). The wall is an unreasonable wait, not a
-  hard wall: a player who idles a month and then buys everything has hit
-  it, not broken it. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59) The month is his example, not the wall's length: "a month was my example of a long time. ... We should use well defined methods, not rely on an example from my gut" (12-07 00:06). The length is open. In the limit, "the minor upgrades are of
-  equal importance to the puzzles" (11-27 00:20); "The last few can
-  contribute marginally" (11-27 00:33).
-- **Always an incentive to build up.** "there's always some incentive to
-  build them up ... regardless of what state they might be in" (11-26
-  21:42).
-- **Seven days away is served.** "if you can guarantee at least 7 days,
-  that's better than I would actually ask for" (11-27 00:12).
-- **Numbers are calculated, not typed.** "Those should be calculated, not
-  hard coded" (11-26 23:08); "the coin economy ... has to be calculated from
-  the town data model" (11-30 18:03).
+**What coins buy.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. An upgrade's price depends both on how many upgrades you've bought in total and on how many its own building already has. So a building's 11th upgrade can cost more than a new building's first, and late in the game you may be able to buy a new building's early upgrades relatively cheaply.
 
 ### A9. Monuments and puzzles
 
