@@ -13,6 +13,13 @@ sections (listed in [`CLAUDE.md`](../CLAUDE.md)) are agreed constraints
 too and are not repeated here; this file holds the specific ones beneath
 them, the ones values are computed from.
 
+**How a constraint is put to him.** With its concrete consequences for
+the game and the realistic alternatives, each with its consequences. K3
+was agreed without either, and the consequence it hid (every skill due
+every day once the budget went) surfaced a day later (12-07). Trial:
+dropped if the next ten constraints put to him this way surface nothing
+he would have answered differently.
+
 **How to read it.** Each constraint is stated in our words, then sourced
 to his own words with the date and time (UTC). *Agreed* means he said it
 or picked it. Anything a value rests on that he has not agreed to is
@@ -39,7 +46,15 @@ academy does is actually the correct thing" (11-24 19:44).
 **K3. The scheduler maximises how many skills the player can recall in
 the long run, every skill counting the same; among plans equal there, the
 one that holds the most knowledge along the way.** *Agreed* (note 46).
-"Yes, I think that's right" (12-06 23:21).
+"Yes, I think that's right" (12-06 23:21). **Reopened 12-07, pending his
+answer.** It was put to him while the plan had a daily study budget, and
+we did not show what it does without one: with the player's time costing
+nothing, the most recall in the long run comes from reviewing every skill
+every day (one skill, computed: daily review is optimal at every
+stability; note 152 §2), and the budget is gone since 12-07 02:26 (I12).
+The alternative not shown either: a review comes due when the skill's
+recall would fall to a target such as FSRS's 90%, which prices the
+player's time instead of maximising recall.
 
 **K4. Nothing a deeper principle determines gets a decision of its own.**
 How sure a lesson must be before it passes, and how often a player without
