@@ -2307,3 +2307,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Who: the project lead approved the wording, 12-07 00:19 UTC ("24 is correct"), after his ruling of 00:16.
 - What: the sentence "Each problem exercises the skill's one new thing on top of the skills it contains, and needs nothing beyond them" is replaced by each problem having its own prerequisite set, posed once all are learned, exercising what the skill adds to it; a skill's problems need not share one interface.
 - Supersedes: that sentence as approved 12-03.
+
+## 2026-12-07: "Made for this skill" split by what each sentence governs
+
+- Who: the project lead approved item 30, 12-07 00:20 UTC, after asking whether the paragraph held information that belonged elsewhere (00:19).
+- What: P's "Made for this skill" keeps only each problem's prerequisite set and what it exercises. "Never posed before the player has learned every skill it needs" moves to the locked mastery section; "a skill's problems don't all have to use the same interface" moves to the locked interfaces section, after "A skill's component goes wherever the skill goes"; "problems examined to find skills are never posed" moves to "Sources are evidence", widened to problems we wrote ourselves.
+- Supersedes: the paragraph as approved 00:19.

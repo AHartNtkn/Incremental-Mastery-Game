@@ -8,7 +8,7 @@
 
 **Find skills by solving problems.** Take a set of problems covering the whole subject and solve each one step by step, as a careful learner would, writing out and checking every step. Use existing problem sets where they exist and cover the subject, and write our own where they're thin or missing. Every step is a candidate skill. A step is its own skill when some problem needs it at a point where the learner has already learned everything else that problem uses. Two steps are one skill only when no problem could ever need one without the other.
 
-**Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Most skills have no name and no problem of their own in any source: they are the steps, choices and combinations that named problems silently bundle. So a correct breakdown comes out far finer than any table of contents, and a breakdown about the size of one has missed most of the skills.
+**Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Neither is any problem we solved to find skills, including ones we wrote ourselves. Most skills have no name and no problem of their own in any source: they are the steps, choices and combinations that named problems silently bundle. So a correct breakdown comes out far finer than any table of contents, and a breakdown about the size of one has missed most of the skills.
 
 **Edges come from the same solutions.** A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
 
@@ -48,7 +48,7 @@ no code refuses yet are listed in
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 
-**Made for this skill.** Each problem has its own set of prerequisite skills: the skill's own, plus any others the problem's writer chose to use. A problem is posed only once the player has learned all of them, and it exercises what the skill adds to that set, nothing more. A skill's problems don't all have to use the same interface. Problems examined to find skills are never posed.
+**Made for this skill.** Each problem has its own set of prerequisite skills: the skill's own, plus any others the problem's writer chose to use. It exercises what the skill adds to that set, nothing more.
 
 **It must take the skill to pass.** Guessing and random moves must not reach a passing answer. Repeating the worked example's moves must not pass a problem either, unless repeating those moves on new values is exactly what the skill is. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
 

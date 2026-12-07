@@ -642,6 +642,10 @@ it*):
 
 > 24 is correct, though I suspect this one paragraph has information that should be elsewhere?
 
+**2026-12-07 00:20 UTC**, same thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV5hmbPMNZ7mynGA5ZAevnJj`). *Answering (ours):* item 30, splitting P's "Made for this skill" paragraph across P, the mastery section and the interfaces section.
+
+> Approved.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is
