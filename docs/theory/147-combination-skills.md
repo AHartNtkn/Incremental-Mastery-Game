@@ -108,8 +108,10 @@ produces, where it describes a circle, which point it takes, which meeting it ma
 declarations say "which ... is a separate step"). A proposition, taught construction or lemma
 chooses its binding: which triangles, which angle, which line it is applied to, and so which instance
 of its statement it brings about. A step chooses only where it has a choice: where it is made, the
-step has a binding other than the one taken (on what the figure and the statements in hand offer it
-there). A step whose binding is the only one there chooses nothing, whatever it is for. A proposition's pick unit (note 149) tests that it is the card for a statement
+step has a binding other than the one taken that brings about something else (on what the figure and
+the statements in hand offer it there). A step whose binding is the only one there chooses nothing,
+whatever it is for; nor does one whose every binding concludes the same statement (I.7, whose every
+application concludes the impossible, never chooses). A proposition's pick unit (note 149) tests that it is the card for a statement
 already known to be needed; it does not test choosing, before that statement is in hand, the instance
 a later step will need, and that is the step a learner holding every rule and every pick still lacks
 in a rider (the "deciding how they fit" of the project lead's card). So it is a where-to-apply unit too,
