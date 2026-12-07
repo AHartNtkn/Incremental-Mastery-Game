@@ -934,9 +934,11 @@ computed from it)
   probability of never being repaired, and a fixed rotation's long-run gain
   is 0. Two of those premises were our model's errors, not FSRS-6's: the
   published FSRS-6 clamps every stability to at least 0.001 days
-  (`STABILITY_MIN`, now in the model), and the lattice counts practice on
-  consecutive days as zero days apart. The lattice is to be corrected, then
-  ask 150 restated on the corrected model. Until then, regime H is scored
+  (`STABILITY_MIN`, now in the model), and the lattice counted practice on
+  consecutive days as zero days apart; practice is now judged at the end of
+  its day, so consecutive days are a day apart (decision 2026-12-07
+  "Practice is judged at the end of its day"). Ask 150 is restated on the
+  corrected model and goes back to the researchers. Until it returns, regime H is scored
   with the discounted value, the rotation reports the trivial gain bound n,
   and a one-skill course is planned like any course.
 - Planned durations: lessons and reviews are planned at a careful correct

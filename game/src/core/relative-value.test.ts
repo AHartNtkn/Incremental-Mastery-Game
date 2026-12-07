@@ -31,7 +31,7 @@ function poissonRight(x: SimState, days: number): number {
     const y = x.copy();
     let p = 1;
     units.forEach((u, j) => {
-      const r = recall(x.s[u], x.t - x.last[u]);
+      const r = recall(x.s[u], x.t + 1 - x.last[u]);
       const ok = (mask >> j) & 1;
       p *= ok ? r : 1 - r;
       y.s[u] = ok ? sSuccess(x.s[u], r) : Math.min(x.s[u], sLapse(x.s[u], r));
@@ -54,7 +54,7 @@ describe("the basket rule's relative value (note 75 §5)", () => {
   });
 
   it("has the gain of a long simulation of the basket rule (an oracle for μ_φ and g that shares neither)", () => {
-    // The basket rule's days by the model's rules, written out here: judge at the day start, stamp the next day start.
+    // The basket rule's days by the model's rules, written out here: judge and stamp at the day's end (the next day start).
     const rng = mulberry32(11), x = state(0, [S0], 1);
     const burn = 2000, days = 40000;
     let total = 0;
@@ -62,7 +62,7 @@ describe("the basket rule's relative value (note 75 §5)", () => {
       if (d >= burn) total += rDayFlat(model, x);
       const units = new Set(courseActions(model, x, schedule).flatMap((a) => model.K[a.node]));
       for (const u of units) {
-        const r = recall(x.s[u], x.t - x.last[u]);
+        const r = recall(x.s[u], x.t + 1 - x.last[u]);
         x.s[u] = rng() < r ? sSuccess(x.s[u], r) : Math.min(x.s[u], sLapse(x.s[u], r));
         x.last[u] = x.t + 1;
       }

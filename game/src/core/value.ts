@@ -4,9 +4,8 @@
 // are fresh the next morning).
 //
 // - U(x), equation (7): an upper bound on the optimal value from state x.
-// - L(x), equation (8) and perpetual rest: lower bounds from feasible
-//   policies (repeat a review basket daily, attempt one target until it
-//   passes, then review it daily).
+// - L(x): perpetual rest, and today's review basket with at most one lesson
+//   attempt followed by rest (basketValue), both values of feasible policies.
 // - The rollout scores its prefix with discounted daily integrals and ends
 //   with V = (L + U) / 2. Equation (9) is for full discounted search;
 //   §4 gives the additional terms for restricted, sampled rollouts.
@@ -31,7 +30,6 @@ import { CELLS, DELTA } from "./constants.generated";
 
 export { DELTA };
 export const BETA = Math.exp(-DELTA);
-const B_DAY = (1 - BETA) / DELTA; // discount mass of one day
 const Z = (BETA * RHO) / (1 - BETA * (1 - RHO));
 
 /** The midpoint of cell c, in cell widths from the start (the midpoint rule). */
@@ -128,37 +126,37 @@ export function restValue(m: Model, st: SimState): number {
   return v;
 }
 
-/** Equation (8): repeat review basket `basket` daily and attempt `target` (or none) daily until it passes, then review it daily. */
+/** A lower bound in the spirit of equation (8), on the end-of-day clock (decision 2026-12-07 "Practice is
+ *  judged at the end of its day"): the exact value of reviewing `basket` today and attempting `target` (or
+ *  none) once today, then resting forever. Equation (8) itself repeats the basket daily and needs every daily
+ *  retrieval at recall one (note 41 §1's next-morning clock); on this clock a daily review can lapse, so the
+ *  answer's own replacement is used (§3: "evaluate a feasible policy with that model's actual update kernel";
+ *  "If each attempt updates memory immediately": "any first review followed by perpetual rest").
+ *  Each unit's outcome is drawn independently (planner.ts applyDay), so a node's expected product is the
+ *  product of its units' expected recalls. */
 export function basketValue(m: Model, st: SimState, basket: number[], target: number | null): number {
-  const E = new Map<number, number>(); // unit -> s_u = min(S+, S-) at today's recall
+  const end = st.R(st.t + 1);
+  const E = new Map<number, { r: number; sp: number; sm: number }>();
   const addUnit = (u: number) => {
     if (!st.learned[u] || E.has(u)) return;
-    const r = recall(st.s[u], st.t - st.last[u]);
-    E.set(u, Math.min(sSuccess(st.s[u], r), Math.min(st.s[u], sLapse(st.s[u], r))));
+    const r = end[u];
+    E.set(u, { r, sp: sSuccess(st.s[u], r), sm: Math.min(st.s[u], sLapse(st.s[u], r)) });
   };
   for (const i of basket) for (const u of m.K[i]) addUnit(u);
   if (target !== null) for (const u of m.OLD[target]) addUnit(u);
+  // expected recall of unit u at time t >= 1 (days from this morning; practice stamped at t = 1)
+  const f = (u: number, t: number) => {
+    const e = E.get(u);
+    return e ? e.r * recall(e.sp, t - 1) + (1 - e.r) * recall(e.sm, t - 1) : recall(st.s[u], st.t - st.last[u] + t);
+  };
   let v = rDay(m, st);
   for (let i = 0; i < m.N; i++) {
     if (!nodeLearned(m, st, i)) continue;
-    let fresh = 1;
-    const rest: number[] = [];
-    for (const u of m.K[i]) {
-      const s = E.get(u);
-      if (s !== undefined) fresh *= recall(s, 1);
-      else rest.push(u);
-    }
-    v += discInt((t) => {
-      let p = fresh;
-      for (const u of rest) p *= recall(st.s[u], st.t - st.last[u] + t);
-      return p;
-    }, 1, Infinity);
+    v += discInt((t) => m.K[i].reduce((p, u) => p * f(u, t), 1), 1, Infinity);
   }
   if (target !== null) {
-    let h = recall(S0, 1);
-    for (const u of m.OLD[target]) h *= recall(E.get(u)!, 1);
-    const p = readiness(m, target, st.R());
-    v += B_DAY * h * (BETA / (1 - BETA) - (BETA * (1 - p)) / (1 - BETA * (1 - RHO)));
+    const p = readiness(m, target, end);
+    v += p * discInt((t) => m.OLD[target].reduce((q, u) => q * f(u, t), recall(S0, t - 1)), 1, Infinity);
   }
   return v;
 }

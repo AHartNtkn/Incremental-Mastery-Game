@@ -117,10 +117,13 @@ export function readiness(m: Model, i: number, r: Float64Array): number {
   return p;
 }
 
-/** Simulate one day of actions under the model (sampled outcomes). */
+/** Simulate one day of actions under the model (sampled outcomes). The day's practice is placed at its end
+ *  (t + 1): each retrieval and lesson is judged by the recall then, and stamps t + 1, so practice on
+ *  consecutive days is one day apart and the next morning starts fresh (decision 2026-12-07 "Practice is
+ *  judged at the end of its day"; note 41's day integral of the day itself uses the morning state). */
 export function applyDay(m: Model, st: SimState, actions: Action[], rng: () => number): void {
   const t = st.t;
-  const r = st.R();
+  const r = st.R(t + 1);
   const explicit = new Set<number>(), implicit = new Set<number>(), lessons: number[] = [];
   for (const a of actions) {
     if (a.kind === "review") {

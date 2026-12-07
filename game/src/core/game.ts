@@ -371,8 +371,10 @@ export function buy(g: GameState, n: Node): GameState {
 
 /**
  * The memory model's day lattice (planner.ts applyDay, sim/mastery_sim.py apply_day):
- * practice on a day is judged by the recall at the day's start and stamped at the
- * next day start, and a unit already practised today is not updated again. The game
+ * practice on a day is placed at the day's end: it is judged by the recall at the
+ * next day start and stamped there, so practice on consecutive days is one day
+ * apart, and a unit already practised today is not updated again (decision
+ * 2026-12-07 "Practice is judged at the end of its day"). The game
  * follows it, so the memory is the planner's whatever the hour the player works,
  * and the research countdown's replay does not depend on it.
  */
@@ -382,13 +384,13 @@ function practiceDay(g: GameState): { at: number; stamp: number } {
 }
 
 /** Apply one task's items to the units not yet practised today: in order, at their standard
- *  spacing from the day start, then stamp every unit touched at the next day start.
+ *  spacing from the day's end, then stamp every unit touched at the next day start.
  *  `before` sees the units about to be practised while `mem` is still the memory before. */
 function practise(mem: Memory, items: Outcome[], spacingDays: number, day: { at: number; stamp: number }, skip?: string, before?: (fresh: Set<string>) => void): void {
   const fresh = new Set(items.flatMap((o) => Object.keys(o.units)).filter((u) => u !== skip && mem[u] && mem[u].last <= day.at));
   before?.(fresh);
   items.forEach((out, k) => {
-    for (const [u, ok] of Object.entries(out.units)) if (fresh.has(u)) observe(mem, u, ok, day.at + k * spacingDays, gradeOf(out.pace?.[u]));
+    for (const [u, ok] of Object.entries(out.units)) if (fresh.has(u)) observe(mem, u, ok, day.stamp + k * spacingDays, gradeOf(out.pace?.[u]));
   });
   for (const u of fresh) mem[u] = { ...mem[u], last: day.stamp };
 }

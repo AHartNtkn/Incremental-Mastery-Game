@@ -38,7 +38,7 @@ type Table = {
   reviewed: boolean[][];
   /** Recall of each grid point at day-start age a plus each cell: rc[a][c * G + k]. Ages 0..P. */
   rc: Float64Array[];
-  /** Per review age a in 0..P: for each grid point, the lapse-successor and success-successor splits. */
+  /** Per review age a in 0..P + 1: for each grid point, the lapse-successor and success-successor splits. */
   moves: Move[][];
   /** μ_φ(r) and the offsets c_φ. */
   muR: Float64Array;
@@ -77,10 +77,11 @@ function push(p: Float64Array, q: Float64Array, k: number, mv: Move): void {
   q[mv.hi2] += ok * mv.wHi2;
 }
 
-/** One unit's distribution through one day: reviewed today at age a, or not. Returns the next day-start age. */
+/** One unit's distribution through one day at day-start age a: reviewed at the day's end (age a + 1), or not.
+ *  Returns the next day-start age. */
 function stepDist(t: Table, p: Float64Array, reviewed: boolean, a: number): [Float64Array, number] {
   if (!reviewed) return [p, a + 1];
-  const q = new Float64Array(p.length), mv = t.moves[a];
+  const q = new Float64Array(p.length), mv = t.moves[a + 1];
   for (let k = 0; k < p.length; k++) push(p, q, k, mv[k]);
   return [q, 0];
 }
@@ -155,7 +156,8 @@ export function relativeTable(m: Model, schedule: RotateSchedule, budget: number
     for (let c = 0; c < CELLS; c++) for (let k = 0; k < G; k++) row[c * G + k] = recall(grid[k], a + cellMid(c));
     return row;
   });
-  const moves = Array.from({ length: P + 1 }, (_, a) => Array.from(grid, (s) => move(grid, s, a)));
+  // ages 0..P + 1: a review is judged at the end of its day, one day after the day-start age
+  const moves = Array.from({ length: rc.length + 1 }, (_, a) => Array.from(grid, (s) => move(grid, s, a)));
   const t: Table = { P, grid, reviewed, rc, moves, muR: new Float64Array(P), c: new Float64Array(P), g: 0 };
   // Each unit's day-start age at phase 0 in the cycle: days since the day after its last review.
   const means = Array.from({ length: U }, () => Array.from({ length: P }, () => new Float64Array(CELLS)));
@@ -205,7 +207,7 @@ export function maintenanceValue(m: Model, st: SimState, schedule: RotateSchedul
       if (!t.reviewed[u][phase]) { age[u]++; continue; }
       if (exact[u]) {
         const q = new Float64Array(G);
-        push(Float64Array.of(1), q, 0, move(t.grid, st.s[u], age[u]));
+        push(Float64Array.of(1), q, 0, move(t.grid, st.s[u], age[u] + 1));
         dist[u] = q;
         exact[u] = false;
         age[u] = 0;

@@ -192,7 +192,7 @@ def apply_day(st, actions, rng, L=DEFAULT, obs=None):
     is how the scheduler's belief state is updated.
     """
     t = st.t
-    r = st.R()
+    r = st.R(t + 1)  # practice is placed at the day's end: judged at t + 1, stamped t + 1
     explicit, implicit, lessons = set(), set(), []
     for kind, i in actions:
         if kind == 'review':
@@ -204,7 +204,7 @@ def apply_day(st, actions, rng, L=DEFAULT, obs=None):
             lessons.append(i)
     implicit -= explicit
     out = {'lesson': {}, 'comp': {}, 'did': {}}
-    # lesson outcomes use recall before today's exercises
+    # lesson outcomes use recall at the day's end, before today's exercises update it
     for i in lessons:
         if st.learned[i]:
             continue

@@ -2358,3 +2358,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Also: the two older answers posted with it (118, 121–122) are the answers archived on 12-01, word for word; the duplicate copies were removed.
 - Supersedes: nothing built; the open-ask status of 150.
 
+## 2026-12-07: Practice is judged at the end of its day
+
+- Who: Claude, from ask 150's answer, which showed that the day lattice made every review on the day after practice an age-0 retrieval that cannot raise stability.
+- What: the model's day lattice (planner.ts `applyDay`, `sim/mastery_sim.py` `apply_day`, the game's `practise`, and the basket rule's chains in `relative-value.ts`) places a day's practice at the day's end: every retrieval and lesson attempt is judged by the recall at the next day start and stamped there, so practice on consecutive days is one day apart, and the next morning starts fresh. The day's own reward integral still uses the morning state, a unit already practised today is still not updated again, and the plan still depends only on the state and the day. Note 41's lower bound (8) repeats a basket daily and needs every daily retrieval at recall one, which no longer holds, so `value.ts` `basketValue` now takes the bound the same answer gives for that case: the exact value of today's review basket and at most one lesson attempt, then rest.
+- Why: a player who practises on two consecutive days does so about a day apart; judging at the day's start and stamping at the next day start counted that as zero days, which overstated recall at every next-day review and let such reviews add nothing. It also made note 146's next-day first review and `S_MASTERED` (computed at age one) disagree with the game's own clock.
+- Supersedes: in decision 2026-11-26 "The game stamps practice on the memory model's day lattice", "judged by the recall at the day's start"; equation (8) as the planner's lower endpoint.
+

@@ -221,8 +221,9 @@ These fill gaps no decision covers yet. None is settled design.
 13. **Days are planned as of their midnight**: `startDay` plans with the
     clock at the day's local midnight and seeds the planner from it, not
     from the moment the player first opens the day, and practice follows
-    the model's day lattice: it is judged by the recall at the day's start
-    and stamped at the next day start, and a unit already practised today
+    the model's day lattice: it is placed at the day's end, judged by the
+    recall at the next day start and stamped there, so practice on
+    consecutive days is a day apart, and a unit already practised today
     is not updated again (planner.ts applyDay, sim/mastery_sim.py
     apply_day). The plan is then a function of the state and the day, and
     the memory does not depend on the hour the player works, which the
