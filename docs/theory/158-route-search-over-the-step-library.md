@@ -102,14 +102,25 @@ MAX_GUESS = 1/10, whatever they do, note 136 §2) settle when one counts:
    a cell of a value reads a carrier and is not a step. Note 136's skill-free strategies (recall, an answer
    sheet, random play) do not include copying, so gate G14 does not bound it either; it is bounded here. The
    locked "It must take the skill to pass" makes one exception: the worked example's moves may pass "unless
-   repeating those moves on new values is exactly what the skill is". A route is that case when every step of
-   it is a move and, replayed, it passes every instance (the gate's own problem and its production's other
-   stored applications, at least one of whose givens differ from the gate's). Then on the skill's whole
-   evidence (P §7.2) the moves give what the skill gives, so they are the skill, not a way around it: n × 1
-   written as n, a whole written as n/n. The route does not count, the search goes on, and `routes.json`
-   records it as `repeated`. Copying that passes only some instances (above the bound) is a wrong method that
-   is right on some problems, a shortcut the problem's choice fixes; a route that passes every instance with a
-   step that computes is not the moves repeated, and stays a shortcut (below).
+   repeating those moves on new values is exactly what the skill is". A route is that case when it passes every
+   instance (the gate's own problem and the other instances, item 1, at least one of whose givens differ from
+   the gate's) and what it writes is made by moves, on every instance, from givens or from parts (`#k` cells)
+   of what held steps make. Then on the skill's whole evidence (P §7.2) the moves give what the skill gives: n ×
+   1 written as n, a whole written as n/n, and the ones digit taken from the held split of a number. The held
+   steps are the skill's parts and the moves beyond them, the same on every instance, are what it adds (the
+   project lead's ruling of 12-07 00:18: a combination's skill is the step beyond its parts). The route does
+   not count, the search goes on, and `routes.json` records it as `repeated`. A route that writes the whole
+   result of a computing step is not that case: the step alone gives the skill's results on its evidence.
+
+   Where the skill repeated passes every instance, another route that passes every instance writes the
+   skill's answer on every one of them. The gate judges the end state (an attempt is judged by its end
+   state), so the two are one strategy there, and the other route does not count either: n ÷ n's held 0 for
+   0 ÷ n. The search holds such a route back until it ends, and reports it as a shortcut only when no route
+   of the skill repeated is found. Copying that passes only some instances (above the bound) is a wrong
+   method right on some problems, a shortcut the problem's choice fixes.
+
+   The instances of a step posed alone are the input tuples its family ranges over: its production's stored
+   applications and the tuples of its declared input domain (`domain`, chosen inputs; note 77 rule 2).
 3. **An answer every instance shares is no exemption.** If every instance's answer is one value, a route (or
    an answer sheet, note 136 §3) that writes it passes all of them.
 4. **An act is typed as the subject types it** (P §7.9 rule 3, grade 4's `canonical`): a "largest that fits"
@@ -143,21 +154,18 @@ nothing (grade 4's `teacher.partner`). The 12 unsearched recognitions now declar
 
 Now (§3 as above), with the anchor chooser searching every skill's stored occurrences (§3, "Choosing the
 problem") and grade 4's pictures drawn (a shape, a protractor reading and two rays are dicts of what is drawn,
-so their counts are not on the page as numbers; they were lists, whose counts the search read as cells): 171
-separated, 28 shortcuts, 24 stopped, so 171 of 223 nodes are certified. Seven gates are passed by the skill's
-own moves repeated (§3 item 2): `mul.one`, `pv.bring_down`, `frac.whole_as`, `frac.of_parts`, `frac.cmp_like`,
-`geo.rect_sides_from` and `div.zero`; all but `div.zero` are certified by it. The 28 shortcuts, with the
-instances each passes (`passes` in `content/grade4/procedure/routes.json`):
+so their counts are not on the page as numbers; they were lists, whose counts the search read as cells): 172
+separated, 24 shortcuts, 27 stopped, so 172 of 223 nodes are certified. Ten gates are passed by the skill
+repeated (§3 item 2): `mul.one`, `pv.bring_down`, `frac.whole_as`, `frac.of_parts`, `frac.cmp_like`,
+`geo.rect_sides_from`, `div.zero`, `pv.ones`, `pv.tens_count`, `pv.div10`; with that route not counting, the
+searches of `div.zero`, `pv.ones` and `pv.div10` go on to the limit. The 24 shortcuts, with the instances each
+passes (`passes` in `content/grade4/procedure/routes.json`):
 
 - 20 where-steps and picks, each with only its own problem as an instance (§5): 13 whose route copies or
   writes givens, 7 with a computing step.
 - `card.smallest_left`, `dec.in_units`, `pv.all_zero` (copying, 2 of 2): the step's one other stored
-  application has the anchor's own givens, so nothing shows the copy on new values. `card.largest_left`
-  (copying, 2 of 3) is a wrong method right on most of the evidence.
-- `div.zero` (6 of 6): every answer is 0, and the held `sub.self` makes 0 from the divisor. `pv.ones`,
-  `pv.tens_count`, `pv.div10` (every instance): the held `pv.split` then reading a digit gives the answer.
-  These pass every instance with a computing step, so no problem of the skill fails them (§3): findings for
-  the split.
+  application has the anchor's own givens and the production declares no input domain, so nothing shows the
+  copy on new values. `card.largest_left` (copying, 2 of 3) is a wrong method right on most of the evidence.
 
 Book I, 275 gate items: 270 stopped, 5 finished but unsearched (Book I's traces open suppositions), no
 shortcut within the limit. No Book I node is certified, and none can be until its hook gives `apply` and the

@@ -49,7 +49,7 @@ def main():
     R = construct.rows(bank, P)
     spl = construct.split(R, P)
     lib = routes.Library(P, bank, routes.load_hook(PROC))
-    inst = routes.instances(bank)
+    inst = routes.instances(bank, P)
     order = {"separated": 0, "stopped": 1, "unsearched": 1, "shortcut": 2}
 
     aof = construct.atom_of(spl)

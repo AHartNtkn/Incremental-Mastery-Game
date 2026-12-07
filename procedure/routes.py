@@ -411,9 +411,11 @@ def answer_boxes(problem):
     return out
 
 
-def instances(bank):
+def instances(bank, P=None):
     """{rule: [givens]}: each stored application of a production on the sampled problems, its inputs as the
-    givens `in0`, `in1`, ... of a problem that poses that step alone (a column's place as its number)."""
+    givens `in0`, `in1`, ... of a problem that poses that step alone (a column's place as its number), and
+    each tuple of the production's declared input domain (`domain`, chosen inputs): together the set of input
+    tuples a family `step:<production>` ranges over (note 77 rule 2)."""
     out, seen = {}, set()
     for q in bank:
         if q.get("written_anchor"):
@@ -437,6 +439,12 @@ def instances(bank):
                 if k not in seen:
                     seen.add(k)
                     out.setdefault(s["rule"], []).append({f"in{i}": v for i, v in enumerate(vals)})
+    for rule, d in (getattr(P, "PRODUCTIONS", None) or {}).items():
+        for vals in d.get("domain") or []:
+            k = _key([rule, list(vals)])
+            if k not in seen:
+                seen.add(k)
+                out.setdefault(rule, []).append({f"in{i}": v for i, v in enumerate(vals)})
     return out
 
 
@@ -530,17 +538,35 @@ def is_move(vals, r):
 
 def skill_repeated(lib, route, anchor, ends):
     """Is the route the worked example's moves repeated on new values (P, "It must take the skill to pass": they
-    may pass "unless repeating those moves on new values is exactly what the skill is"; note 158 §3)? It is when
-    every step of it computes nothing (is_move) and it passes every instance of the skill, the gate's own problem
-    and at least one other whose givens differ from it. Then on the skill's whole evidence (its stored
-    applications, P §7.2) the moves give what the skill gives, so they are the skill, not a way around it."""
+    may pass "unless repeating those moves on new values is exactly what the skill is"; note 158 §3 item 2)?
+    It is when it passes every instance, the gate's own problem and at least one other whose givens differ, and
+    what it writes is made by moves (is_move, on every instance) from givens or from parts (`#k` cells) of what
+    held steps make: the held steps are the skill's parts, and the moves beyond them, the same on every instance,
+    are what the skill adds (the project lead's ruling of 12-07 00:18: a combination's skill is the step beyond
+    its parts). A route whose answer is the whole result of a computing step is not: that step alone gives the
+    skill's results on its evidence."""
     if not any(_key(g) != _key(anchor[0]) for g, _ in ends):
         return False
+    steps = {st["id"]: st for st in route}
+    paths = []
     for g, f in [anchor] + list(ends):
         path = run_route(lib, route, g, f)
-        if path is None or not all(is_move(v, r) for v, r in path):
+        if path is None:
             return False
-    return True
+        paths.append(path)
+    moves = {k for k, st in enumerate(route) if all(is_move(*p[k]) for p in paths)}
+
+    def made_by_moves(ref):
+        base, _, comp = str(ref).partition("#")
+        kind, _, name = base.partition(":")
+        if kind != "step":
+            return True
+        k = next(i for i, st in enumerate(route) if st["id"] == name)
+        if k in moves:
+            return all(made_by_moves(r) for r in steps[name]["inputs"])
+        return bool(comp)     # a part of a held step's result, taken by a move
+    last = len(route) - 1
+    return last in moves and all(made_by_moves(r) for r in route[last]["inputs"])
 
 
 def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, others=()):
@@ -593,16 +619,24 @@ def separation(lib, P, hook, problem, family, allowed, made_by, limit=LIMIT, oth
 
     # A route of moves that passes every instance is the skill repeated, not a strategy around it: it does not
     # count, and is reported beside the result (skill_repeated).
-    repeated = []
+    # A route that passes every instance otherwise is held back until the search ends: where the skill repeated
+    # passes every instance too, the two write the skill's answer on every instance, so they are one strategy at
+    # the gate, which judges the end state (note 158 §3 item 2); where it does not, the route is a shortcut.
+    repeated, full = [], []
 
     def holds(rt):
         if skill_repeated(lib, rt, (problem.get("givens", {}), passes), ends):
             repeated.append(rt)
             return False
         hits = 1 + sum(1 for g, f in ends if replay(lib, rt, g, f))     # the gate's own problem passes
+        if hits == 1 + len(ends) and len(ends) and any(_key(g) != _key(problem.get("givens", {})) for g, _ in ends):
+            full.append(rt)
+            return False
         return hits / (1 + len(ends)) > construct.guess_bound()
     holds = holds if ends else None
     status, route = cl.run(passes, holds)
+    if status != "passed" and full and not repeated:
+        status, route = "passed", full[0]
     extra = {"repeated": repeated[0]} if repeated else {}
     if status == "passed":
         # how many of the instances the route passes (the gate's own problem first)
@@ -669,7 +703,7 @@ def separate_all(proc, P, split, jobs, workers=None):
         if f.exists():
             fams.update({x["id"]: x for x in json.loads(f.read_text())})
     hook = load_hook(proc)
-    _CTX.update(P=P, hook=hook, lib=Library(P, bank, hook), split=split, aof=construct.atom_of(split), inst=instances(bank),
+    _CTX.update(P=P, hook=hook, lib=Library(P, bank, hook), split=split, aof=construct.atom_of(split), inst=instances(bank, P),
                 problems={q["id"]: q for q in bank}, families=fams)
     n = workers or min(len(jobs), os.cpu_count() or 1) or 1
     if n <= 1 or "fork" not in mp.get_all_start_methods():

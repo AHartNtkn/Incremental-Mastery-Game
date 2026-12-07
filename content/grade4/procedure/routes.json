@@ -1716,23 +1716,8 @@
   {
    "node": "div.zero",
    "item": "anchor-div.zero",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "sub.self",
-     "inputs": [
-      "given:in1",
-      "given:in1"
-     ],
-     "result": 0
-    }
-   ],
-   "passes": [
-    6,
-    6
-   ],
-   "moves": 152,
+   "status": "stopped",
+   "moves": 20000,
    "repeated": [
     {
      "id": "r1",
@@ -1745,8 +1730,7 @@
    ],
    "made_by": [
     "div.zero"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "eq.write_difference",
@@ -2184,8 +2168,9 @@
   {
    "node": "pv.div10",
    "item": "anchor-pv.div10",
-   "status": "shortcut",
-   "route": [
+   "status": "stopped",
+   "moves": 20000,
+   "repeated": [
     {
      "id": "r1",
      "rule": "pv.split",
@@ -2206,15 +2191,9 @@
      "result": 7
     }
    ],
-   "passes": [
-    3,
-    3
-   ],
-   "moves": 5916,
    "made_by": [
     "pv.div10"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "pv.half_unit",
@@ -2228,8 +2207,9 @@
   {
    "node": "pv.ones",
    "item": "anchor-pv.ones",
-   "status": "shortcut",
-   "route": [
+   "status": "stopped",
+   "moves": 20000,
+   "repeated": [
     {
      "id": "r1",
      "rule": "pv.split",
@@ -2250,15 +2230,9 @@
      "result": 0
     }
    ],
-   "passes": [
-    12,
-    12
-   ],
-   "moves": 16,
    "made_by": [
     "pv.ones"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "pv.place_of",
@@ -2299,8 +2273,9 @@
   {
    "node": "pv.tens_count",
    "item": "anchor-pv.tens_count",
-   "status": "shortcut",
-   "route": [
+   "status": "separated",
+   "moves": 12,
+   "repeated": [
     {
      "id": "r1",
      "rule": "pv.split",
@@ -2321,15 +2296,9 @@
      "result": 4
     }
    ],
-   "passes": [
-    13,
-    13
-   ],
-   "moves": 8,
    "made_by": [
     "pv.tens_count"
-   ],
-   "stored": false
+   ]
   },
   {
    "node": "pv.term",

@@ -77,6 +77,50 @@ class Search(unittest.TestCase):
         self.assertEqual(r["status"], "shortcut")
         self.assertNotIn("repeated", r)
 
+    def _split(self, extra_prods, allowed, made_by, unit_run, others, givens):
+        prods = {**P.PRODUCTIONS, "split": {"role": "execute", "arity": 1, "run": lambda v: [v[0] // 10, v[0] % 10],
+                                             "ports": [["number"]], "in_bounds": lambda v: 10 <= v[0] <= 99},
+                 **extra_prods}
+        P2 = types.SimpleNamespace(**{**vars(P), "PRODUCTIONS": prods,
+                                      "CHECKERS": {**P.CHECKERS, "u": lambda g, p, r: r == unit_run(g)}})
+        q = problem(givens, {"id": "s1", "rule": "unit", "inputs": ["given:in0"], "result": unit_run(givens)})
+        return routes.separation(routes.Library(P2, BANK), P2, None, q, {"id": "F", "checker": "u"},
+                                 allowed, made_by, others=others)
+
+    def test_a_part_of_a_held_steps_result_taken_by_a_move_is_the_skill_repeated(self):
+        # the ones digit: split (held), then the second cell. Taking that cell is what the skill adds
+        r = self._split({}, {"copy", "ans", "split"}, {"unit"}, lambda g: g["in0"] % 10,
+                        [{"in0": n} for n in (23, 47, 81)], {"in0": 56})
+        self.assertEqual(r["status"], "separated")
+        self.assertEqual(r["repeated"][-1]["inputs"], ["step:r1#1"])
+
+    def test_a_held_steps_whole_result_written_is_not_the_skill_repeated(self):
+        # doubling (held) gives a + a on every instance where the addends are equal: the held step does it all
+        dbl = {"twice": {"role": "execute", "arity": 1, "run": lambda v: 2 * v[0], "ports": [["number"]],
+                         "in_bounds": lambda v: 0 <= v[0] <= 50}}
+        r = self._split(dbl, {"copy", "ans", "twice"}, {"unit"}, lambda g: 2 * g["in0"],
+                        [{"in0": n} for n in (2, 3, 4)], {"in0": 5})
+        self.assertEqual(r["status"], "shortcut")
+        self.assertNotIn("repeated", r)
+
+    def test_another_route_on_every_instance_is_the_same_strategy_as_the_skill_repeated(self):
+        # n + 0: copying n is the skill repeated; n + 0 also equals inc(n) - 1 nowhere, but "dec of inc" would
+        # write n on every instance too: one end state on every instance, one strategy at the gate
+        prods = {"dec": {"role": "execute", "arity": 1, "run": lambda v: v[0] - 1, "ports": [["number"]],
+                         "in_bounds": lambda v: 1 <= v[0] <= 21}}
+        P2 = types.SimpleNamespace(**{**vars(P), "PRODUCTIONS": {**P.PRODUCTIONS, **prods},
+                                      "CHECKERS": {**P.CHECKERS, "sum": lambda g, p, r: r == g["a"] + g["b"]}})
+        q = problem({"a": 7, "b": 0}, ADD)
+        r = routes.separation(routes.Library(P2, BANK), P2, None, q, {"id": "F", "checker": "sum"},
+                              {"copy", "ans", "add", "inc", "dec"}, {"add"},
+                              others=[{"a": k, "b": 0} for k in range(1, 12)])
+        self.assertEqual(r["status"], "separated")
+
+    def test_a_declared_domain_adds_instances(self):
+        P2 = types.SimpleNamespace(**{**vars(P), "PRODUCTIONS": {**P.PRODUCTIONS, "add": {
+            **P.PRODUCTIONS["add"], "domain": [[1, 2], [3, 4]]}}})
+        self.assertEqual(routes.instances(BANK, P2)["add"], [{"in0": 3, "in1": 4}, {"in0": 1, "in1": 2}])
+
     def test_copying_a_value_that_is_right_by_chance_is_not(self):
         # 7 + 0 copied from a: on instances whose b is not 0 the copy fails; at 1 in 12 it is within the guess bound
         q = problem({"a": 7, "b": 0}, ADD)
