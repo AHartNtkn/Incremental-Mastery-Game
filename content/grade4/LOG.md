@@ -1382,3 +1382,14 @@ failed the translation on one high finding and three medium ones.
       is removed: it was frac_sum_test.
     - *What crosses to the problem side.* A written anchor's family no
       longer carries `theta` (the bank's input tuples) in `families.json`.
+
+90. **Where-steps are not recorded yet** (2026-12-07). Under ruling 10
+    (the project lead 12-07 00:18) the bag is 129 step skills and no
+    edges: every sampled family's steps are skills already held, and the
+    step a combination needs beyond its parts (choosing each step's
+    inputs: the next column, where a carry goes) is on no trace. Note 147
+    §4's rule for keying that choice, applied to these traces, gives one
+    move of a column method several keys by column, so recording it would
+    put a guess in the bag. The question is ask 151; until it is
+    answered the bag teaches the step skills only, and this gap is the
+    one known open item.
