@@ -55,6 +55,15 @@
 
 **Step 3: sort the steps into skills.** Group the steps of all the solutions by the skill each one uses, and count each kind of choice between methods as a skill of its own. Two skills found this way are one skill only if it can be shown that no problem could ever need one without the other. It isn't enough that none of the collected problems separates them, because a problem outside the collection might. Every step of every solution is then labelled with its skill. Skills the subject assumes every student already has are its starting point, not skills it teaches.
 
+**Naming the skill each step uses.** Step 3 groups steps by the skill each one uses, so everyone writing solutions has to name a step's skill the same way. The subject publishes a list of the skills its solutions use, each with what it takes in and what it produces, and every step names one skill from that list:
+
+1. A skill is identified by what it takes in and produces, never by a caption or a description.
+2. A fact that applies in different situations, each with its own conditions, is one skill per situation, because a learner can know one and not another. "A year is a leap year if it's divisible by 4 but not by 100, or if it's divisible by 400" is two skills.
+3. A choice is named by what is being decided and the option picked. It's a step only where at least two options could actually be used at that point and the learner has to pick one. Picking an option shows the learner knows it applies, not that they know the others don't.
+4. Finding the right pieces among others on the screen is a step of its own.
+5. Several skills used together as one move are named by the full sequence they stand for.
+6. Reading something already shown on the screen isn't a step.
+
 **Step 4: connect the skills.** Skill A comes before skill B when every use of B in the solutions involves A. That means following a use of B back through the steps it builds on, as far as what the problem gives, always passes through A. Only then is an edge drawn from A to B, and only once every collected problem has been solved, since an unsolved one could show B used without A. Nothing else adds an edge. If a use of B can't actually be carried out without A, but its solution shows no A step, that solution is missing a step, and the fix is to add that step, not the edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
 
 **Step 5: build each skill's component.** Each skill gets a component in the shared library: the piece on the screen that the player drags to carry out the skill. The component follows these rules:
@@ -73,37 +82,12 @@ answered in [note 22](../docs/theory/archive/22-euclid-book-one-answer.md)) foun
 open. The answers turn each into a rule that needs no researcher. Only the
 general rules are recorded here.
 
-3. **Type steps by a declared key, not by unrestricted generalization.** A
-   step instance's key is (role: execute, infer, recognize, choose or
-   manage proof scope; typed conclusion predicate; multiset of typed premise
-   predicates; for a decision, its goal and feature schema when known), with
-   names erased and canonicalized under the declared symmetries. Equal keys
-   are one type. This is invariant under relabelling, independent of
-   processing order, and stable under bank growth (old instances never
-   change class). Anti-unification may describe a class but never unites
-   different keys. A specialized instance belongs to the general type when
-   it consumes the general premises; if checking that the special case
-   meets them is work, that check is its own step. When a lattice of
-   generalities is admissible, pick the partition minimizing certification
-   cost plus expected teaching cost (for a tree, the minimum below v is
-   min{J(v), Σ children}).
-
 ### 7.10 Rules for the inputs the procedure takes on trust
 
 [Note 24](../docs/theory/archive/24-procedure-inputs-ask.md) asked how to set the inputs
 §7.9 assumes; [note 26](../docs/theory/archive/26-procedure-inputs-answer.md) answers. The
 rules, each applied by the builder alone:
 
-3. **Keys come from a published signature.** Give sorts, predicates, goals,
-   features, answer kinds and productions stable identifiers, each
-   production a typed local template with ports, guard and symmetries. A
-   choose step's key is (goal kind, consumed premise types, feature pattern,
-   selected production id, menu class when relevant), with "grounds
-   unrecorded" when no cue is annotated. A recognize step's key is (sought
-   pattern, observation types, answer kind). The rule field is the
-   canonical serialization of the template (least encoding over declared
-   symmetries), never a caption. Two writers with the same signature and
-   traces then get the same keys, and keys are stable as the bank grows.
 5. **New problems come from a typed constructor grammar.** One nonterminal
    per admitted (configuration, goal) pair; each constructor builds an
    instance and composes child solutions, emitting a fixed finite list of
@@ -120,13 +104,6 @@ rules, each applied by the builder alone:
 [Note 27](../docs/theory/archive/27-gates-generators-ties-ask.md) asked what §7.10 left
 open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answers. The rules:
 
-3. **Families, members and plans.** Registry entries get family ids and
-   member references (F, m); selecting a family, a member, and both at once
-   are distinct output constructors. Count decisions by the choice sites
-   the learner must resolve in the authored task, not by clicks. A plan is
-   a registered composite production (typed ports, ordered production
-   references, wiring, guards, scopes); choosing it is one decision, and its
-   key is its canonical definition.
 6. **Derive the generator from the registry.** One nonterminal per type;
    for each production p with inputs s₁…s_k and output s, a constructor
    D_s → p(D_{s₁}, …, D_{s_k}); hypothesis leaves for givens; emit each
@@ -146,16 +123,6 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
 [note 31](../docs/theory/archive/31-scale-delays-decisions-answer.md) and
 [note 32](../docs/theory/archive/32-rigid-realization-answer.md) answer. The rules:
 
-3. **Decisions come from the learner's context.** At each action site
-   compute the menu: in-palette productions whose output matches the goal,
-   with type-correct accessible bindings, grouped by the options the
-   interface exposes. Emit a choice when at least two options remain and
-   the learner selects; skip it when the interface supplies or fixes the
-   option. A quiz with foils includes the foils in the menu. Emit a
-   recognition where the learner must locate or classify among display
-   candidates; a forced or free pick among equivalent witnesses is none.
-   Keep one trace per admitted method. Keys use finite schema classes, so
-   the vocabulary stays finite and old keys never change as the bank grows.
 4. **A generated item's obligations come from matching its statement.**
    Register each result's premise patterns, conclusion pattern and side
    condition; r is an obligation iff some substitution maps its conclusion
@@ -165,22 +132,6 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
    accepts. A result the statement grants by name is a premise, not an
    obligation ([note 55](../docs/theory/55-granted-results-and-obligations.md)). For a family, check per realization, or prove no realization
    both matches r and cites some u ⇝* r.
-5. **A plan is keyed by its fully expanded typed body.** Splice each
-   transparent tool's registered body at its call site, with fresh local
-   names and every use of a returned port rewired, then canonicalize and
-   serialize. Opaque tools and primitives stay named operations. The
-   selection is the same decision across palettes when menu, goal, grounds
-   and supplied inputs agree; an unlock that supplies the plan or adds an
-   alternative changes the decision record, not the plan's identity. At
-   each unlock check the one-new-unit condition on practice and probe in
-   the palette where each actually occurs.
-8. **Free readings are declared, global and certified.** The base grants
-   stated givens and the literal outputs of declared readers of public
-   cues; no unmarked reading unless declared. Each reader must be sound on
-   every legal configuration with the same observation. Invariance alone
-   does not make a fact free. Version the reading rule with the DAG; a
-   per-item difference must be a declared format difference. Changing it
-   triggers a rebuild of givens, traces, ties and forcing certificates.
 
 ### 7.13 Edges are containment in execution
 
@@ -202,89 +153,6 @@ rules that close them:
    class with no new unit is not a node: a combination is a skill only
    through a step beyond its parts, which is then its new unit (the
    project lead, 12-07 00:18; [note 147](../docs/theory/147-combination-skills.md)).
-5. **Menus are declared; a pick does not grade the rejected options.**
-   Declare the menu at each action site; the menu class is part of the
-   choice's key. A correct pick grades the choice: recognising that the
-   selected option applies, within that menu. It does not grade a judgment
-   that each other option does not apply, because a player who knows when
-   the selected option applies can reject the rest by complement (revised
-   2026-11-25 after an interface review). A negative judgment is a unit
-   only where the interface asks for it as an explicit commit, and it has
-   its own key (Boolean answer kind). A unit that no gate's route calls is
-   not a DAG node, even if a gate for it can be realized.
-9. **Executions, inferences and recognitions are never merged by
-   co-occurrence.** Two such steps that always appear together in the bank
-   still get separate gates; co-occurrence in a finite bank is an artefact
-   of the bank. Only choice and scope steps that the interface always
-   poses together count as one unit.
-10. **Locating premises, menus at inference sites, and gate palettes.** A
-    step's gate presents exactly its premises, with no foils, so the only
-    new unit is the step. Locating premises among foils is a separate
-    recognition unit (keyed by the sought pattern) with its own gate. At
-    an inference site, the menu is the in-palette rules whose output type
-    matches the goal (§7.12 item 3); a choice is emitted only when that
-    menu has two or more options and the player commits to one. A gate's
-    palette is masked to the base, the node's strict predecessors and its
-    own unit; the forcing test runs under that mask. A mask may also hide
-    base moves; the gate then certifies its claim only in that masked
-    format. Menu options present only as foils may sit in
-    the palette without being predecessors: a pick grades recognising the
-    selected option, not knowing the others (item 5). The forcing test
-    still has to show that no foil can be used to succeed.
-13. **One choice node per selected option; the menu is a distraction
-    field.** A choice is keyed by its goal and the option picked; the menu
-    it was picked from is not part of the
-    key, so adding cards does not multiply nodes. The choice's gate must
-    present the union of the menus at which any caller makes that pick.
-    Declared monotonicity: a correct pick among a menu certifies the same
-    pick among any sub-menu, because the extra options only add foils.
-    A choice gate realized at a smaller menu than some caller presents is
-    provisional until it is rebuilt at the union.
-    *Limited by [note 77](../docs/theory/77-two-way-decisions-are-one-unit.md)
-    (adopted 2026-11-26): a `choose` production with a `run` (a decision
-    whose correct option is computed from its inputs) is keyed by goal,
-    feature and option set, not by the option picked, and its anchor shows
-    every outcome. This item's key stays for picks among rival productions
-    and choices among admitted methods.*
-    *Limited by [note 149](../docs/theory/149-rival-rule-choice.md)
-    (2026-12-07): a pick among rival rules keeps this key, and its
-    problems show both outcomes, sites where the card concludes the
-    statement needed and sites where it has a binding of the goal's kind
-    but concludes nothing needed, committed as an explicit negative. The
-    negative's step applies the subject's negative-commit production and
-    names the card in its pick (`pick.card`); it is keyed as that card's
-    pick, never as a unit of its own (`construct.step_types`). The goal in
-    the key is which of the card's conclusion kinds the step uses, one
-    key per kind used, and only where one application concludes several
-    kinds; a card concluding one kind has goal `any` (note 149 R1).*
-    A choice written by hand on a trace is keyed the same way, by the
-    option it selects, so hand and realized routes name one node. Where
-    the commit is the selected inference itself, a choice's minimal gate
-    is the pick, the recognitions the shown menu forces, and that
-    inference: those are realized predecessors, and the choice is the one
-    new unit. Every card on the shelf must have a binding, because an
-    unbindable card shrinks the menu below the claim, and the bindings a
-    foil needs can give the picked rule several bindings, which forces the
-    recognition. A larger authored problem is never a choice's dedicated
-    gate, so the choice does not bring that problem's content with it; if
-    no minimal authored gate exists, the choice gets a generated one.
-    A pick is graded only where it has a rival: another card on the
-    same menu that has a binding at that point and concludes a statement of
-    the same kind. Without a rival the card is named by what it concludes,
-    so committing it is the inference alone and no choice event is
-    emitted. A choice no admissible state can give a rival is never a unit
-    and needs no gate. A palette exemption for cards outside a gate's
-    predecessors covers only the certified menu of a realized choice gate
-    for a choice the item makes on every route, never mere membership of
-    the same shelf.
-11. **Decision events may depend on move order; the shelf rule stays.**
-    The menu at a commit is computed from the state the player is in, so a
-    choice or negative judgment can appear on some orders of the same
-    moves and not others. Each order is its own route. An event that is
-    not on every admitted route of a gate is not certified by it and is not
-    one of its units; that alone does not fail the gate, which fails only
-    if its scored claim needs the event. To grade such a decision, realize
-    a gate in which every admitted order reaches that menu.
 12. **Searching a gate's routes, bounded** (amended 2026-12-01, decision 2026-12-01 "Process has to earn its place"). The
     route search runs to a fixed state limit and is never required to
     finish. It looks for routes the stored traces don't cover (shortcuts,
@@ -320,21 +188,3 @@ rules that close them:
     and reported as `partial`. A move is otherwise a step like any other,
     and a where-step is searched like any other unit (note 158 §3). A shortcut found is reported in the subject's
     `procedure/routes.json`.
-14. **A statement is one production per separable case** (2026-12-07,
-    from "a skill is anything a learner can get wrong on its
-    own"). A statement whose cases differ in their hypotheses (two triangles
-    equal by angle-side-angle or by angle-angle-side; a pair of lines
-    parallel by an exterior angle or by interior angles) is one production
-    per case: a learner can know one case's hypotheses and not the
-    other's. A statement with several conclusions from one hypothesis is
-    one production per conclusion *kind* only where two conclusions share a
-    kind, since a pick (item 13) is keyed by the kind it concludes and so
-    already separates conclusions of different kinds; conclusions of one
-    kind that say the same thing of symmetric parts (the two remaining
-    angles of two triangles) are one. Where the cases differ in hypotheses,
-    a step names the statement and the case its inputs satisfy is the
-    production applied, computed, never chosen by the writer (Book I's
-    `productions.CASES`, `tools/trace.py`); where they differ in
-    conclusion, the conclusion the step states is the production. Book I
-    applies it as I.26 (two hypothesis cases), I.28 (two), I.29 (three
-    conclusions of one kind), I.32 (two) and I.3 (cut off, or on a line).
