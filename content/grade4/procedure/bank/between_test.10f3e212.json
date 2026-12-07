@@ -33,7 +33,8 @@
      "result": "=",
      "reason": "compare the wholes: 2 and 2",
      "aux": {
-      "key": "compare_mixed:p0,p1"
+      "key": "compare_mixed:p0,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -51,7 +52,8 @@
      ],
      "feature": "the wholes are equal",
      "aux": {
-      "key": "compare_mixed:compare"
+      "key": "compare_mixed:compare",
+      "op": "mix.decide_wholes_differ"
      }
     },
     {
@@ -74,7 +76,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -90,7 +93,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "mul.fact"
      }
     },
     {
@@ -103,7 +107,8 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "aux": {
-      "key": "common_scale:p0,p3"
+      "key": "common_scale:p0,p3",
+      "op": "mul.fact"
      }
     },
     {
@@ -116,7 +121,8 @@
      "result": 8,
      "reason": "multiply the second numerator by the first denominator: 2 × 4",
      "aux": {
-      "key": "common_scale:p1,p2"
+      "key": "common_scale:p1,p2",
+      "op": "mul.fact"
      }
     },
     {
@@ -129,7 +135,8 @@
      "result": "<",
      "reason": "both in twelfths: compare how many, 3 and 8",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -143,7 +150,8 @@
      "result": "<",
      "reason": "same-size parts: 3 < 8, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -154,7 +162,9 @@
      ],
      "result": true,
      "reason": "is the lower number less than the middle one?",
-     "aux": {}
+     "aux": {
+      "op": "test.is_less"
+     }
     },
     {
      "id": "s10",
@@ -166,7 +176,8 @@
      "result": "<",
      "reason": "compare the wholes: 2 and 3",
      "aux": {
-      "key": "compare_mixed:p0,p1"
+      "key": "compare_mixed:p0,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -184,7 +195,8 @@
      ],
      "feature": "the wholes are equal",
      "aux": {
-      "key": "compare_mixed:compare"
+      "key": "compare_mixed:compare",
+      "op": "mix.decide_wholes_differ"
      }
     },
     {
@@ -198,7 +210,9 @@
      "after": [
       "step:s11"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.is_less"
+     }
     },
     {
      "id": "s13",
@@ -209,7 +223,9 @@
      ],
      "result": true,
      "reason": "between means both",
-     "aux": {}
+     "aux": {
+      "op": "logic.and"
+     }
     }
    ]
   },
@@ -227,7 +243,8 @@
      "result": "=",
      "reason": "compare the wholes: 2 and 2",
      "aux": {
-      "key": "compare_mixed:p0,p1"
+      "key": "compare_mixed:p0,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -245,7 +262,8 @@
      ],
      "feature": "the wholes are equal",
      "aux": {
-      "key": "compare_mixed:compare"
+      "key": "compare_mixed:compare",
+      "op": "mix.decide_wholes_differ"
      }
     },
     {
@@ -260,7 +278,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -273,7 +292,8 @@
      "result": "<",
      "reason": "2 against the 4 parts of the whole: the first fraction is less than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -285,7 +305,8 @@
      "result": 4,
      "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -298,7 +319,8 @@
      "result": ">",
      "reason": "4 against the 3 parts of the whole: the second fraction is more than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -311,7 +333,8 @@
      "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -322,7 +345,9 @@
      ],
      "result": true,
      "reason": "is the lower number less than the middle one?",
-     "aux": {}
+     "aux": {
+      "op": "test.is_less"
+     }
     },
     {
      "id": "s9",
@@ -334,7 +359,8 @@
      "result": "<",
      "reason": "compare the wholes: 2 and 3",
      "aux": {
-      "key": "compare_mixed:p0,p1"
+      "key": "compare_mixed:p0,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -352,7 +378,8 @@
      ],
      "feature": "the wholes are equal",
      "aux": {
-      "key": "compare_mixed:compare"
+      "key": "compare_mixed:compare",
+      "op": "mix.decide_wholes_differ"
      }
     },
     {
@@ -366,7 +393,9 @@
      "after": [
       "step:s10"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.is_less"
+     }
     },
     {
      "id": "s12",
@@ -377,7 +406,9 @@
      ],
      "result": true,
      "reason": "between means both",
-     "aux": {}
+     "aux": {
+      "op": "logic.and"
+     }
     }
    ]
   }

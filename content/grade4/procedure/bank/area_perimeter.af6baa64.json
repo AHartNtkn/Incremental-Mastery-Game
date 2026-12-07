@@ -50,7 +50,9 @@
       5
      ],
      "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {}
+     "aux": {
+      "op": "rel.area"
+     }
     },
     {
      "id": "s2",
@@ -61,7 +63,9 @@
      ],
      "result": 45,
      "reason": "multiply the length by the width: 9 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -77,7 +81,9 @@
       5
      ],
      "reason": "a rectangle has two sides of 9 and two of 5",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s4",
@@ -95,7 +101,9 @@
       5
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s5",
@@ -107,7 +115,8 @@
      "result": 14,
      "reason": "add the next of the sides: 9 + 5",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -120,7 +129,8 @@
      "result": 23,
      "reason": "add the next of the sides: 14 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -133,7 +143,8 @@
      "result": 28,
      "reason": "add the next of the sides: 23 + 5",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -148,7 +159,9 @@
       28
      ],
      "reason": "the area and the perimeter",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -169,7 +182,9 @@
       5
      ],
      "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {}
+     "aux": {
+      "op": "rel.area"
+     }
     },
     {
      "id": "s2",
@@ -180,7 +195,9 @@
      ],
      "result": 45,
      "reason": "multiply the length by the width: 9 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -196,7 +213,9 @@
       5
      ],
      "reason": "a rectangle has two sides of 9 and two of 5",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s4",
@@ -214,7 +233,9 @@
       5
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s5",
@@ -225,7 +246,9 @@
      ],
      "result": 18,
      "reason": "add the length and the same again: 9 + 9",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s6",
@@ -236,7 +259,9 @@
      ],
      "result": 10,
      "reason": "add the width and the same again: 5 + 5",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s7",
@@ -250,7 +275,8 @@
      ],
      "reason": "write two lengths, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -265,7 +291,8 @@
      ],
      "reason": "write two widths, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -278,7 +305,8 @@
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -291,7 +319,8 @@
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -309,7 +338,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -324,7 +354,9 @@
      "after": [
       "step:s11"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s13",
@@ -338,7 +370,9 @@
       28
      ],
      "reason": "the area and the perimeter",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -359,7 +393,9 @@
       5
      ],
      "reason": "a rectangle 9 by 5 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {}
+     "aux": {
+      "op": "rel.area"
+     }
     },
     {
      "id": "s2",
@@ -370,7 +406,9 @@
      ],
      "result": 45,
      "reason": "multiply the length by the width: 9 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -386,7 +424,9 @@
       5
      ],
      "reason": "a rectangle has two sides of 9 and two of 5",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s4",
@@ -404,7 +444,9 @@
       5
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s5",
@@ -415,7 +457,9 @@
      ],
      "result": 14,
      "reason": "add the length and the width: 9 + 5",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s6",
@@ -429,7 +473,8 @@
      ],
      "reason": "write a length and a width, 14, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -442,7 +487,8 @@
      "result": 8,
      "reason": "add the ones digits: 4 + 4",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -460,7 +506,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -476,7 +523,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -494,7 +542,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -509,7 +558,9 @@
      "after": [
       "step:s10"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s12",
@@ -523,7 +574,9 @@
       28
      ],
      "reason": "the area and the perimeter",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

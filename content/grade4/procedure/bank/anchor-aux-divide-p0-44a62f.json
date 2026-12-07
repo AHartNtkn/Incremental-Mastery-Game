@@ -1,0 +1,66 @@
+{
+ "id": "anchor-aux-divide-p0-44a62f",
+ "family": "step:aux:divide:p0",
+ "numbers": "sampled (the work of mixed_sub.bf3e0b57 before step s18)",
+ "params": {
+  "inputs": [
+   "given:s16"
+  ],
+  "rule": "pv.tens_count"
+ },
+ "givens": {
+  "w1": 8,
+  "n1": 3,
+  "w2": 3,
+  "n2": 7,
+  "d": 10,
+  "s1": "already the same",
+  "s2": [
+   10,
+   10
+  ],
+  "s3": 80,
+  "s4": 83,
+  "s5": 30,
+  "s6": 37,
+  "s7": [
+   3,
+   8
+  ],
+  "s8": [
+   7,
+   3
+  ],
+  "s9": "regroup",
+  "s10": "take one here",
+  "s11": 7,
+  "s12": 13,
+  "s13": 6,
+  "s14": "no regroup",
+  "s15": 4,
+  "s16": 46,
+  "s17": "make a whole"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "given:s16"
+     ],
+     "result": 4,
+     "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left",
+     "aux": {
+      "key": "divide:p0",
+      "op": "pv.tens_count"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:p0"
+}

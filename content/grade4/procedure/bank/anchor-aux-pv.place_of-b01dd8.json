@@ -1,23 +1,24 @@
 {
  "id": "anchor-aux-pv.place_of-b01dd8",
  "family": "step:aux:pv.place_of",
- "numbers": "written (the work of digit_ratio.b6577297 before step s2)",
+ "numbers": "sampled (the work of digit_ratio.33414317 before step s2)",
  "params": {
   "inputs": [
    "given:s1",
    "given:digit"
-  ]
+  ],
+  "rule": "pv.place_of"
  },
  "givens": {
-  "a": 48624,
-  "b": 56273,
-  "digit": 6,
+  "a": 17960,
+  "b": 72305,
+  "digit": 7,
   "s1": [
-   4,
-   2,
+   0,
    6,
-   8,
-   4
+   9,
+   7,
+   1
   ]
  },
  "traces": [
@@ -32,9 +33,11 @@
       "given:s1",
       "given:digit"
      ],
-     "result": 2,
-     "reason": "find the 6 in the first number: it is in the hundreds",
-     "aux": {}
+     "result": 3,
+     "reason": "find the 7 in the first number: it is in the thousands",
+     "aux": {
+      "op": "pv.place_of"
+     }
     }
    ]
   }

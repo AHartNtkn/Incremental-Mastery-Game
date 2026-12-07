@@ -1,18 +1,24 @@
 {
  "id": "anchor-aux-pv.times_pow10-a82548",
  "family": "step:aux:pv.times_pow10",
- "numbers": "written (the work of equiv_numerator.e779e3ee before step s2)",
+ "numbers": "sampled (the work of convert.703ffb2c before step s3)",
  "params": {
   "inputs": [
-   "given:a_n",
-   "given:s1"
-  ]
+   "given:s2#1",
+   "given:s2#2"
+  ],
+  "rule": "pv.times_pow10"
  },
  "givens": {
-  "a_n": 7,
-  "a_d": 10,
-  "D": 100,
-  "s1": 10
+  "q": 5,
+  "from": "kg",
+  "to": "g",
+  "s1": 1000,
+  "s2": [
+   "×",
+   5,
+   1000
+  ]
  },
  "traces": [
   {
@@ -23,12 +29,14 @@
      "id": "s1",
      "rule": "pv.times_pow10",
      "inputs": [
-      "given:a_n",
-      "given:s1"
+      "given:s2#1",
+      "given:s2#2"
      ],
-     "result": 70,
-     "reason": "7 × 10: each digit moves 1 place up",
-     "aux": {}
+     "result": 5000,
+     "reason": "5 groups of 1,000: 5 × 1,000, each digit moves 3 places up",
+     "aux": {
+      "op": "pv.times_pow10"
+     }
     }
    ]
   }

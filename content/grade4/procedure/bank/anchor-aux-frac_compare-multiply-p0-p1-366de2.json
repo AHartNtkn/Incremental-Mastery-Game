@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-frac_compare-multiply-p0-p1-366de2",
+ "family": "step:aux:frac_compare:multiply,p0,p1",
+ "numbers": "sampled (the work of frac_compare_test.3493f6ed before step s5)",
+ "params": {
+  "inputs": [
+   "given:a_n",
+   "given:a_d",
+   "given:s3",
+   "given:s4"
+  ],
+  "rule": "frac.via_numerators"
+ },
+ "givens": {
+  "a_n": 4,
+  "a_d": 6,
+  "c_n": 2,
+  "c_d": 3,
+  "op": "=",
+  "s1": "scale one fraction",
+  "s2": 2,
+  "s3": 4,
+  "s4": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:s3",
+      "given:s4"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in sixths: the parts are the same size, so the fractions are equal",
+     "aux": {
+      "key": "frac_compare:multiply,p0,p1",
+      "op": "frac.via_numerators"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:multiply,p0,p1"
+}

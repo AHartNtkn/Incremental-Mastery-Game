@@ -1,0 +1,50 @@
+{
+ "id": "anchor-aux-partial_products-value-46886d",
+ "family": "step:aux:partial_products:value",
+ "numbers": "sampled (the work of mul_2by2.27ec21c7 before step s6)",
+ "params": {
+  "inputs": [
+   "given:s4",
+   "given:s5"
+  ],
+  "rule": "pv.unit_product"
+ },
+ "givens": {
+  "a": 75,
+  "b": 19,
+  "s1": [
+   5,
+   7
+  ],
+  "s2": [
+   9,
+   1
+  ],
+  "s3": 7,
+  "s4": 70,
+  "s5": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "given:s4",
+      "given:s5"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds",
+     "aux": {
+      "key": "partial_products:value",
+      "op": "pv.unit_product"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:value"
+}

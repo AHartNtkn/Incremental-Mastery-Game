@@ -56,7 +56,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -77,7 +78,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -92,7 +94,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -104,7 +107,8 @@
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -117,7 +121,8 @@
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -136,7 +141,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -157,7 +163,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -172,7 +179,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -184,7 +192,8 @@
      "result": 14,
      "reason": "the ten you took joins the tens: 4 becomes 14",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -197,7 +206,8 @@
      "result": 7,
      "reason": "subtract the tens digits: 14 − 7",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -216,7 +226,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -237,7 +248,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -252,7 +264,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -264,7 +277,8 @@
      "result": 10,
      "reason": "the ten you took joins the hundreds: 0 becomes 10",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -277,7 +291,8 @@
      "result": 7,
      "reason": "subtract the hundreds digits: 10 − 3",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -296,7 +311,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -317,7 +333,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -338,7 +355,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -353,7 +371,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -365,7 +384,8 @@
      "result": 10,
      "reason": "that one is ten ten-thousands: 0 becomes 10",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -377,7 +397,8 @@
      "result": 9,
      "reason": "lend one of them on to the thousands: 10 becomes 9",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -389,7 +410,8 @@
      "result": 11,
      "reason": "the ten you took joins the thousands: 1 becomes 11",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -402,7 +424,8 @@
      "result": 3,
      "reason": "subtract the thousands digits: 11 − 8",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -414,7 +437,8 @@
      "result": 9,
      "reason": "nothing else in the ten-thousands: bring the 9 down",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -426,7 +450,8 @@
      "result": 3,
      "reason": "nothing else in the hundred-thousands: bring the 3 down",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -442,7 +467,9 @@
      ],
      "result": 393774,
      "reason": "read the difference off the chart: 393774",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     }
    ]
   }

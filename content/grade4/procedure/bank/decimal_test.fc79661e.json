@@ -40,7 +40,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -56,7 +57,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "div.fact"
      }
     },
     {
@@ -69,7 +71,8 @@
      "result": 90,
      "reason": "9 × 10: each digit moves 1 place up",
      "aux": {
-      "key": "common_scale:p0,quotient"
+      "key": "common_scale:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -84,7 +87,8 @@
      ],
      "reason": "write one number, 90, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -96,7 +100,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -120,7 +125,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -133,7 +139,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -151,7 +158,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -167,7 +175,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -185,7 +194,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -201,7 +211,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -215,7 +226,8 @@
      "result": "=",
      "reason": "same-size parts: 90 = 90, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big"
+      "key": "frac_compare:common_scale,compare_big",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -226,7 +238,9 @@
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   }

@@ -36,7 +36,9 @@
       5
      ],
      "reason": "24 parts of size 1/5 is 24/5",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s3",
@@ -60,7 +62,9 @@
       5
      ],
      "reason": "24 parts of size 1/5 is 24/5",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s5",
@@ -79,7 +83,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -97,7 +102,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -109,7 +115,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -124,7 +131,8 @@
      ],
      "reason": "write the other number, 24, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -136,7 +144,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -149,7 +158,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -167,7 +177,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -183,7 +194,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -201,7 +213,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -217,7 +230,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -231,7 +245,8 @@
      "result": "=",
      "reason": "same-size parts: 24 = 24, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big"
+      "key": "frac_compare:common_scale,compare_big",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -242,7 +257,9 @@
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   }

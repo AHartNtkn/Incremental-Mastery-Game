@@ -1,13 +1,14 @@
 {
  "id": "anchor-aux-frac.cmp_like-f3fa98",
  "family": "step:aux:frac.cmp_like",
- "numbers": "written (the work of dec_less_model.4b0db178 before step s4)",
+ "numbers": "sampled (the work of dec_less_model.4b0db178 before step s4)",
  "params": {
   "inputs": [
    "given:s3",
    "given:s1#1",
    "given:s1#1"
-  ]
+  ],
+  "rule": "frac.cmp_like"
  },
  "givens": {
   "model": [
@@ -36,7 +37,9 @@
      ],
      "result": "<",
      "reason": "same-size parts: 4 < 9, so the fractions compare the same way",
-     "aux": {}
+     "aux": {
+      "op": "frac.cmp_like"
+     }
     }
    ]
   }

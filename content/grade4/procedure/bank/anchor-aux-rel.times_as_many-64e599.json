@@ -1,0 +1,80 @@
+{
+ "id": "anchor-aux-rel.times_as_many-64e599",
+ "family": "step:aux:rel.times_as_many",
+ "numbers": "sampled (the work of compare_sum_group.d06fb467 before step s1)",
+ "params": {
+  "inputs": [
+   "given:story#0"
+  ],
+  "rule": "rel.times_as_many"
+ },
+ "givens": {
+  "a": 8,
+  "k": 3,
+  "size": 5,
+  "story": [
+   {
+    "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
+    "asks": [
+     {
+      "situation": "times_as_many",
+      "q": [
+       3,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "text": "They put all their pretzels together.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       8,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many bags of 5 do they need to hold every pretzel?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       32,
+       5
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.times_as_many",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      "×",
+      3,
+      8
+     ],
+     "reason": "one quantity is 3 times as many as 8: it is the product of the two",
+     "aux": {
+      "op": "rel.times_as_many"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.times_as_many"
+}

@@ -41,7 +41,9 @@
      ],
      "result": false,
      "reason": "1 is not 4",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s4",
@@ -52,7 +54,9 @@
      ],
      "result": false,
      "reason": "1 is not 9, so the 1 by 36 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s5",
@@ -68,7 +72,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s6",
@@ -80,7 +86,8 @@
      "result": 13,
      "reason": "add the next of the sides: 4 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -93,7 +100,8 @@
      "result": 17,
      "reason": "add the next of the sides: 13 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -106,7 +114,8 @@
      "result": 26,
      "reason": "add the next of the sides: 17 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -123,7 +132,9 @@
       36
      ],
      "reason": "the new rectangle has two sides of 1 and two of 36",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s10",
@@ -136,7 +147,8 @@
      ],
      "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -151,7 +163,8 @@
      ],
      "reason": "write one of the sides, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -165,7 +178,8 @@
      ],
      "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -180,7 +194,8 @@
      ],
      "reason": "write one of the sides, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -193,7 +208,8 @@
      "result": 7,
      "reason": "add the ones digits: 1 + 6",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -206,7 +222,8 @@
      "result": 8,
      "reason": "and the next ones digit: 7 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -219,7 +236,8 @@
      "result": 14,
      "reason": "and the next ones digit: 8 + 6",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -237,7 +255,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -252,7 +271,8 @@
       "step:s17"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -264,7 +284,8 @@
      "result": 1,
      "reason": "the 1 ten of 14 goes to the tens as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -277,7 +298,8 @@
      "result": 6,
      "reason": "add the tens digits: 3 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -290,7 +312,8 @@
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -308,7 +331,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -324,7 +348,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -336,7 +361,9 @@
      ],
      "result": false,
      "reason": "74 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s25",
@@ -350,7 +377,9 @@
       36
      ],
      "reason": "1 by 36",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -389,7 +418,9 @@
      ],
      "result": false,
      "reason": "1 is not 4",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s4",
@@ -400,7 +431,9 @@
      ],
      "result": false,
      "reason": "1 is not 9, so the 1 by 36 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s5",
@@ -416,7 +449,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s6",
@@ -427,7 +462,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s7",
@@ -438,7 +475,9 @@
      ],
      "result": 18,
      "reason": "add the width and the same again: 9 + 9",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s8",
@@ -449,7 +488,9 @@
      ],
      "result": 26,
      "reason": "add two widths and two lengths: 18 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s9",
@@ -465,7 +506,9 @@
       36
      ],
      "reason": "the new rectangle has two sides of 1 and two of 36",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s10",
@@ -476,7 +519,9 @@
      ],
      "result": 2,
      "reason": "add the length and the same again: 1 + 1",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s11",
@@ -490,7 +535,8 @@
      ],
      "reason": "write the width, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -503,7 +549,8 @@
      "result": 12,
      "reason": "add the ones digits: 6 + 6",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -521,7 +568,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -536,7 +584,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -548,7 +597,8 @@
      "result": 1,
      "reason": "the 1 ten of 12 goes to the tens as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -561,7 +611,8 @@
      "result": 6,
      "reason": "add the tens digits: 3 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -574,7 +625,8 @@
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -592,7 +644,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -607,7 +660,9 @@
      "after": [
       "step:s18"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s20",
@@ -618,7 +673,9 @@
      ],
      "result": 74,
      "reason": "add two widths and two lengths: 72 + 2",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s21",
@@ -629,7 +686,9 @@
      ],
      "result": false,
      "reason": "74 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s22",
@@ -643,7 +702,9 @@
       36
      ],
      "reason": "1 by 36",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -682,7 +743,9 @@
      ],
      "result": false,
      "reason": "1 is not 4",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s4",
@@ -693,7 +756,9 @@
      ],
      "result": false,
      "reason": "1 is not 9, so the 1 by 36 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s5",
@@ -709,7 +774,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s6",
@@ -720,7 +787,9 @@
      ],
      "result": 13,
      "reason": "add the width and the length: 9 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s7",
@@ -734,7 +803,8 @@
      ],
      "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -747,7 +817,8 @@
      "result": 6,
      "reason": "add the ones digits: 3 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -765,7 +836,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -781,7 +853,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -799,7 +872,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -814,7 +888,9 @@
      "after": [
       "step:s11"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s13",
@@ -830,7 +906,9 @@
       36
      ],
      "reason": "the new rectangle has two sides of 1 and two of 36",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s14",
@@ -841,7 +919,9 @@
      ],
      "result": 37,
      "reason": "add the width and the length: 36 + 1",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s15",
@@ -855,7 +935,8 @@
      ],
      "reason": "write a length and a width, 37, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -868,7 +949,8 @@
      "result": 14,
      "reason": "add the ones digits: 7 + 7",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -886,7 +968,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -901,7 +984,8 @@
       "step:s17"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -913,7 +997,8 @@
      "result": 1,
      "reason": "the 1 ten of 14 goes to the tens as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -926,7 +1011,8 @@
      "result": 6,
      "reason": "add the tens digits: 3 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -939,7 +1025,8 @@
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -957,7 +1044,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -972,7 +1060,9 @@
      "after": [
       "step:s22"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s24",
@@ -983,7 +1073,9 @@
      ],
      "result": false,
      "reason": "74 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s25",
@@ -997,7 +1089,9 @@
       36
      ],
      "reason": "1 by 36",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -1036,7 +1130,9 @@
      ],
      "result": false,
      "reason": "6 is not 4",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s4",
@@ -1047,7 +1143,9 @@
      ],
      "result": false,
      "reason": "6 is not 9, so the 6 by 6 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s5",
@@ -1063,7 +1161,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s6",
@@ -1075,7 +1175,8 @@
      "result": 13,
      "reason": "add the next of the sides: 4 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -1088,7 +1189,8 @@
      "result": 17,
      "reason": "add the next of the sides: 13 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -1101,7 +1203,8 @@
      "result": 26,
      "reason": "add the next of the sides: 17 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -1113,7 +1216,9 @@
      ],
      "result": "square",
      "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
-     "aux": {}
+     "aux": {
+      "op": "geo.is_square"
+     }
     },
     {
      "id": "s10",
@@ -1123,7 +1228,9 @@
      ],
      "result": 4,
      "reason": "a square has 4 equal sides",
-     "aux": {}
+     "aux": {
+      "op": "geo.side_count"
+     }
     },
     {
      "id": "s11",
@@ -1138,7 +1245,9 @@
       6
      ],
      "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_perimeter"
+     }
     },
     {
      "id": "s12",
@@ -1149,7 +1258,9 @@
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s13",
@@ -1160,7 +1271,9 @@
      ],
      "result": false,
      "reason": "24 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s14",
@@ -1174,7 +1287,9 @@
       6
      ],
      "reason": "6 by 6",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -1213,7 +1328,9 @@
      ],
      "result": false,
      "reason": "6 is not 4",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s4",
@@ -1224,7 +1341,9 @@
      ],
      "result": false,
      "reason": "6 is not 9, so the 6 by 6 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s5",
@@ -1240,7 +1359,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s6",
@@ -1251,7 +1372,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s7",
@@ -1262,7 +1385,9 @@
      ],
      "result": 18,
      "reason": "add the width and the same again: 9 + 9",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s8",
@@ -1273,7 +1398,9 @@
      ],
      "result": 26,
      "reason": "add two widths and two lengths: 18 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s9",
@@ -1284,7 +1411,9 @@
      ],
      "result": "square",
      "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
-     "aux": {}
+     "aux": {
+      "op": "geo.is_square"
+     }
     },
     {
      "id": "s10",
@@ -1294,7 +1423,9 @@
      ],
      "result": 4,
      "reason": "a square has 4 equal sides",
-     "aux": {}
+     "aux": {
+      "op": "geo.side_count"
+     }
     },
     {
      "id": "s11",
@@ -1309,7 +1440,9 @@
       6
      ],
      "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_perimeter"
+     }
     },
     {
      "id": "s12",
@@ -1320,7 +1453,9 @@
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s13",
@@ -1331,7 +1466,9 @@
      ],
      "result": false,
      "reason": "24 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s14",
@@ -1345,7 +1482,9 @@
       6
      ],
      "reason": "6 by 6",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -1384,7 +1523,9 @@
      ],
      "result": false,
      "reason": "6 is not 4",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s4",
@@ -1395,7 +1536,9 @@
      ],
      "result": false,
      "reason": "6 is not 9, so the 6 by 6 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s5",
@@ -1411,7 +1554,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s6",
@@ -1422,7 +1567,9 @@
      ],
      "result": 13,
      "reason": "add the width and the length: 9 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s7",
@@ -1436,7 +1583,8 @@
      ],
      "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -1449,7 +1597,8 @@
      "result": 6,
      "reason": "add the ones digits: 3 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -1467,7 +1616,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -1483,7 +1633,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -1501,7 +1652,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -1516,7 +1668,9 @@
      "after": [
       "step:s11"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s13",
@@ -1527,7 +1681,9 @@
      ],
      "result": "square",
      "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
-     "aux": {}
+     "aux": {
+      "op": "geo.is_square"
+     }
     },
     {
      "id": "s14",
@@ -1537,7 +1693,9 @@
      ],
      "result": 4,
      "reason": "a square has 4 equal sides",
-     "aux": {}
+     "aux": {
+      "op": "geo.side_count"
+     }
     },
     {
      "id": "s15",
@@ -1552,7 +1710,9 @@
       6
      ],
      "reason": "a square has 4 equal sides of 6: the distance around is 4 times the side",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_perimeter"
+     }
     },
     {
      "id": "s16",
@@ -1563,7 +1723,9 @@
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s17",
@@ -1574,7 +1736,9 @@
      ],
      "result": false,
      "reason": "24 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s18",
@@ -1588,7 +1752,9 @@
       6
      ],
      "reason": "6 by 6",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -1643,7 +1809,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -1659,7 +1826,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -1672,7 +1840,8 @@
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -1685,7 +1854,8 @@
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -1698,7 +1868,8 @@
      "result": 16,
      "reason": "1 ten left and 6 ones make 16 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -1717,7 +1888,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -1733,7 +1905,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -1746,7 +1919,8 @@
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -1759,7 +1933,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -1772,7 +1947,8 @@
      "result": 18,
      "reason": "read the quotient: the groups from each place off the chart: 18",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -1783,7 +1959,9 @@
      ],
      "result": true,
      "reason": "0 left over",
-     "aux": {}
+     "aux": {
+      "op": "test.zero"
+     }
     },
     {
      "id": "s15",
@@ -1799,7 +1977,9 @@
       "go on"
      ],
      "feature": "the number tried divides with nothing left",
-     "aux": {}
+     "aux": {
+      "op": "fac.decide_go_on"
+     }
     },
     {
      "id": "s16",
@@ -1813,7 +1993,9 @@
      "after": [
       "step:s15"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s17",
@@ -1824,7 +2006,9 @@
      ],
      "result": false,
      "reason": "2 is not 9, so the 2 by 18 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s18",
@@ -1840,7 +2024,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s19",
@@ -1852,7 +2038,8 @@
      "result": 13,
      "reason": "add the next of the sides: 4 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -1865,7 +2052,8 @@
      "result": 17,
      "reason": "add the next of the sides: 13 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -1878,7 +2066,8 @@
      "result": 26,
      "reason": "add the next of the sides: 17 + 9",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -1895,7 +2084,9 @@
       18
      ],
      "reason": "the new rectangle has two sides of 2 and two of 18",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s23",
@@ -1908,7 +2099,8 @@
      ],
      "reason": "write one of the sides, 2, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -1923,7 +2115,8 @@
      ],
      "reason": "write one of the sides, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -1937,7 +2130,8 @@
      ],
      "reason": "write one of the sides, 2, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -1952,7 +2146,8 @@
      ],
      "reason": "write one of the sides, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -1965,7 +2160,8 @@
      "result": 10,
      "reason": "add the ones digits: 2 + 8",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -1978,7 +2174,8 @@
      "result": 12,
      "reason": "and the next ones digit: 10 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -1991,7 +2188,8 @@
      "result": 20,
      "reason": "and the next ones digit: 12 + 8",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -2009,7 +2207,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -2024,7 +2223,8 @@
       "step:s30"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -2036,7 +2236,8 @@
      "result": 2,
      "reason": "the 2 tens of 20 go to the tens as 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -2049,7 +2250,8 @@
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -2062,7 +2264,8 @@
      "result": 4,
      "reason": "and the 2 carried into the tens: 2 + 2",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -2080,7 +2283,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -2096,7 +2300,8 @@
       "step:s35"
      ],
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -2108,7 +2313,9 @@
      ],
      "result": false,
      "reason": "40 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s38",
@@ -2122,7 +2329,9 @@
       18
      ],
      "reason": "2 by 18",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -2177,7 +2386,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -2193,7 +2403,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -2206,7 +2417,8 @@
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -2219,7 +2431,8 @@
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -2232,7 +2445,8 @@
      "result": 16,
      "reason": "1 ten left and 6 ones make 16 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -2251,7 +2465,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -2267,7 +2482,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -2280,7 +2496,8 @@
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -2293,7 +2510,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -2306,7 +2524,8 @@
      "result": 18,
      "reason": "read the quotient: the groups from each place off the chart: 18",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -2317,7 +2536,9 @@
      ],
      "result": true,
      "reason": "0 left over",
-     "aux": {}
+     "aux": {
+      "op": "test.zero"
+     }
     },
     {
      "id": "s15",
@@ -2333,7 +2554,9 @@
       "go on"
      ],
      "feature": "the number tried divides with nothing left",
-     "aux": {}
+     "aux": {
+      "op": "fac.decide_go_on"
+     }
     },
     {
      "id": "s16",
@@ -2347,7 +2570,9 @@
      "after": [
       "step:s15"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s17",
@@ -2358,7 +2583,9 @@
      ],
      "result": false,
      "reason": "2 is not 9, so the 2 by 18 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s18",
@@ -2374,7 +2601,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s19",
@@ -2385,7 +2614,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s20",
@@ -2396,7 +2627,9 @@
      ],
      "result": 18,
      "reason": "add the width and the same again: 9 + 9",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s21",
@@ -2407,7 +2640,9 @@
      ],
      "result": 26,
      "reason": "add two widths and two lengths: 18 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s22",
@@ -2423,7 +2658,9 @@
       18
      ],
      "reason": "the new rectangle has two sides of 2 and two of 18",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s23",
@@ -2434,7 +2671,9 @@
      ],
      "result": 4,
      "reason": "add the length and the same again: 2 + 2",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s24",
@@ -2448,7 +2687,8 @@
      ],
      "reason": "write the width, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -2461,7 +2701,8 @@
      "result": 16,
      "reason": "add the ones digits: 8 + 8",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -2479,7 +2720,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -2494,7 +2736,8 @@
       "step:s26"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -2506,7 +2749,8 @@
      "result": 1,
      "reason": "the 1 ten of 16 goes to the tens as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -2519,7 +2763,8 @@
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -2532,7 +2777,8 @@
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -2550,7 +2796,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -2565,7 +2812,9 @@
      "after": [
       "step:s31"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s33",
@@ -2576,7 +2825,9 @@
      ],
      "result": 40,
      "reason": "add two widths and two lengths: 36 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s34",
@@ -2587,7 +2838,9 @@
      ],
      "result": false,
      "reason": "40 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s35",
@@ -2601,7 +2854,9 @@
       18
      ],
      "reason": "2 by 18",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -2656,7 +2911,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -2672,7 +2928,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -2685,7 +2942,8 @@
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -2698,7 +2956,8 @@
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -2711,7 +2970,8 @@
      "result": 16,
      "reason": "1 ten left and 6 ones make 16 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -2730,7 +2990,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -2746,7 +3007,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -2759,7 +3021,8 @@
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -2772,7 +3035,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -2785,7 +3049,8 @@
      "result": 18,
      "reason": "read the quotient: the groups from each place off the chart: 18",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -2796,7 +3061,9 @@
      ],
      "result": true,
      "reason": "0 left over",
-     "aux": {}
+     "aux": {
+      "op": "test.zero"
+     }
     },
     {
      "id": "s15",
@@ -2812,7 +3079,9 @@
       "go on"
      ],
      "feature": "the number tried divides with nothing left",
-     "aux": {}
+     "aux": {
+      "op": "fac.decide_go_on"
+     }
     },
     {
      "id": "s16",
@@ -2826,7 +3095,9 @@
      "after": [
       "step:s15"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s17",
@@ -2837,7 +3108,9 @@
      ],
      "result": false,
      "reason": "2 is not 9, so the 2 by 18 rectangle is a different one",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s18",
@@ -2853,7 +3126,9 @@
       9
      ],
      "reason": "the first rectangle has two sides of 4 and two of 9",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s19",
@@ -2864,7 +3139,9 @@
      ],
      "result": 13,
      "reason": "add the width and the length: 9 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s20",
@@ -2878,7 +3155,8 @@
      ],
      "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -2891,7 +3169,8 @@
      "result": 6,
      "reason": "add the ones digits: 3 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -2909,7 +3188,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -2925,7 +3205,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -2943,7 +3224,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -2958,7 +3240,9 @@
      "after": [
       "step:s24"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s26",
@@ -2974,7 +3258,9 @@
       18
      ],
      "reason": "the new rectangle has two sides of 2 and two of 18",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s27",
@@ -2985,7 +3271,9 @@
      ],
      "result": 20,
      "reason": "add the width and the length: 18 + 2",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s28",
@@ -2999,7 +3287,8 @@
      ],
      "reason": "write a length and a width, 20, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -3012,7 +3301,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -3025,7 +3315,8 @@
      "result": 4,
      "reason": "add the tens digits: 2 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -3043,7 +3334,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -3058,7 +3350,9 @@
      "after": [
       "step:s31"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s33",
@@ -3069,7 +3363,9 @@
      ],
      "result": false,
      "reason": "40 around against 26 around: the perimeter is different",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s34",
@@ -3083,7 +3379,9 @@
       18
      ],
      "reason": "2 by 18",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

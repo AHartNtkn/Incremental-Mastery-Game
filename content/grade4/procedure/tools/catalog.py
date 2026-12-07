@@ -170,7 +170,7 @@ def items(t, name):
 
 def leftover(t, part, q, rem):
     """What the story does with what is left over: one more group for it, or leave it out."""
-    opts = (["one more for what is left", "drop what is left"], "what the question says about every item")
+    opts = (["one more for what is left", "drop what is left"], "the question needs every item held, and some are left over")
     if P._leftover_kind(part.value) == "must_fit":
         t.step("rem.decide_drop", [part, rem], f"{rem.value} are left over and every one must go somewhere: one more", opts)
         return t.step("cnt.next", [q], f"{q.value} + 1")
@@ -1866,13 +1866,13 @@ class RoundCards:
                 nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="
                 nfree = list(free)
                 if tight_lo:
-                    bl = t.step("card.decide_low_binds" if nlo else "card.decide_low_binds", [rl],
+                    bl = t.step("card.decide_binds", [rl],
                            f"{c} equals {L[pk].value}: the least number still limits the next place" if nlo else
                            f"{c} is more than {L[pk].value}: the number is above {lo_v:,} whatever comes next", bopts)
                     if not nlo:
                         nfree.append(bl)
                 if tight_hi:
-                    bh = t.step("card.decide_high_binds" if nhi else "card.decide_high_binds", [rh],
+                    bh = t.step("card.decide_binds", [rh],
                            f"{c} equals {H[pk].value}: the greatest number still limits the next place" if nhi else
                            f"{c} is less than {H[pk].value}: the number is below {hi.value:,} whatever comes next", bopts)
                     if not nhi:
@@ -1931,7 +1931,7 @@ class CompareWhole:
 class CompareSumGroup:
     def tell(g):
         a, k, c = g["a"], g["k"], g["size"]
-        return {**g, "story": [Pt(f"Ana buys {a} pretzels, and Ben buys {k} times as many as Ana.", A("equal_groups_total", [k, a])),
+        return {**g, "story": [Pt(f"Ana buys {a} pretzels, and Ben buys {k} times as many as Ana.", A("times_as_many", [k, a])),
                                Pt("They put all their pretzels together.", A("join", [a, k * a])),
                                Pt(f"How many bags of {c} do they need to hold every pretzel?", A("how_many_groups", [a + k * a, c], leftover="must_fit"))]}
 

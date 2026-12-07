@@ -30,7 +30,9 @@
      ],
      "result": 12,
      "reason": "shape 1: count its equal parts",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s2",
@@ -40,7 +42,9 @@
      ],
      "result": 12,
      "reason": "shape 1: count the shaded parts",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s3",
@@ -51,7 +55,9 @@
      ],
      "result": 1,
      "reason": "shape 1: 12/12 is 1 whole",
-     "aux": {}
+     "aux": {
+      "op": "frac.as_whole"
+     }
     },
     {
      "id": "s4",
@@ -61,7 +67,9 @@
      ],
      "result": 12,
      "reason": "shape 2: count its equal parts",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s5",
@@ -71,7 +79,9 @@
      ],
      "result": 12,
      "reason": "shape 2: count the shaded parts",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s6",
@@ -82,7 +92,9 @@
      ],
      "result": 1,
      "reason": "shape 2: 12/12 is 1 whole",
-     "aux": {}
+     "aux": {
+      "op": "frac.as_whole"
+     }
     },
     {
      "id": "s7",
@@ -92,7 +104,9 @@
      ],
      "result": 12,
      "reason": "shape 3: count its equal parts",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s8",
@@ -102,7 +116,9 @@
      ],
      "result": 5,
      "reason": "shape 3: count the shaded parts",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s9",
@@ -114,7 +130,8 @@
      "result": 2,
      "reason": "add the first of the wholes and the second of the wholes: 1 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -129,7 +146,9 @@
       12
      ],
      "reason": "the last shape: 5 parts of size 1/12 is 5/12",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s11",
@@ -146,7 +165,9 @@
       ]
      ],
      "reason": "2 wholes and 5/12",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

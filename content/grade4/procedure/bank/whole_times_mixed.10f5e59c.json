@@ -38,7 +38,9 @@
       5
      ],
      "reason": "equal groups, 7 and 5, and the total is wanted: it is the product of the two (7 × 5/6)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s2",
@@ -49,7 +51,9 @@
      ],
      "result": 35,
      "reason": "multiply the number of pieces by the parts in each: 7 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -67,7 +71,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -83,7 +88,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -96,7 +102,8 @@
      "result": 30,
      "reason": "5 groups of 6 use up 30",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -111,7 +118,8 @@
      ],
      "reason": "write what there is, 35, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -126,7 +134,8 @@
      ],
      "reason": "write what is used, 30, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -139,7 +148,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -158,7 +168,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -174,7 +185,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -189,7 +201,9 @@
       6
      ],
      "reason": "the 5 parts over, of size 1/6, are 5/6",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s12",
@@ -206,7 +220,9 @@
       ]
      ],
      "reason": "5 5/6",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

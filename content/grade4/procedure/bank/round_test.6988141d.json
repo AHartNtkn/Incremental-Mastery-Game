@@ -50,7 +50,8 @@
      ],
      "feature": "the digit to the right of the rounding place is 5 or more",
      "aux": {
-      "key": "round_digit:p0[]"
+      "key": "round_digit:p0[]",
+      "op": "rnd.decide_down"
      }
     },
     {
@@ -65,7 +66,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "round_digit:p0[]"
+      "key": "round_digit:p0[]",
+      "op": "cnt.next"
      }
     },
     {
@@ -77,7 +79,8 @@
      "result": 0,
      "reason": "0 in the ones",
      "aux": {
-      "key": "round_digit:p0[]"
+      "key": "round_digit:p0[]",
+      "op": "pv.zero_out"
      }
     },
     {
@@ -89,7 +92,8 @@
      "result": 0,
      "reason": "0 in the tens",
      "aux": {
-      "key": "round_digit:p0[]"
+      "key": "round_digit:p0[]",
+      "op": "pv.zero_out"
      }
     },
     {
@@ -101,7 +105,8 @@
      "result": 0,
      "reason": "0 in the hundreds",
      "aux": {
-      "key": "round_digit:p0[]"
+      "key": "round_digit:p0[]",
+      "op": "pv.zero_out"
      }
     },
     {
@@ -113,7 +118,8 @@
      "result": 0,
      "reason": "0 in the thousands",
      "aux": {
-      "key": "round_digit:p0[]"
+      "key": "round_digit:p0[]",
+      "op": "pv.zero_out"
      }
     },
     {
@@ -129,7 +135,8 @@
      "result": 50000,
      "reason": "read the rounded number off the chart: 50000",
      "aux": {
-      "key": "round_digit:row"
+      "key": "round_digit:row",
+      "op": "pv.compose"
      }
     },
     {
@@ -141,7 +148,9 @@
      ],
      "result": true,
      "reason": "it rounds to 50,000; the statement says 50,000",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   },
@@ -182,7 +191,8 @@
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
      "aux": {
-      "key": "round_half:p0[]"
+      "key": "round_half:p0[]",
+      "op": "pv.zero_out"
      },
      "after": [
       "step:s2"
@@ -197,7 +207,8 @@
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
      "aux": {
-      "key": "round_half:p0[]"
+      "key": "round_half:p0[]",
+      "op": "pv.zero_out"
      },
      "after": [
       "step:s2"
@@ -212,7 +223,8 @@
      "result": 0,
      "reason": "the multiple below: 0 in the hundreds",
      "aux": {
-      "key": "round_half:p0[]"
+      "key": "round_half:p0[]",
+      "op": "pv.zero_out"
      },
      "after": [
       "step:s2"
@@ -227,7 +239,8 @@
      "result": 0,
      "reason": "the multiple below: 0 in the thousands",
      "aux": {
-      "key": "round_half:p0[]"
+      "key": "round_half:p0[]",
+      "op": "pv.zero_out"
      },
      "after": [
       "step:s2"
@@ -242,7 +255,8 @@
      "result": 4,
      "reason": "the multiple below: the ten-thousands stay 4",
      "aux": {
-      "key": "round_half:p0[]"
+      "key": "round_half:p0[]",
+      "op": "copy"
      },
      "after": [
       "step:s2"
@@ -261,7 +275,8 @@
      "result": 40000,
      "reason": "read the multiple below off the chart: 40000",
      "aux": {
-      "key": "round_half:row"
+      "key": "round_half:row",
+      "op": "pv.compose"
      }
     },
     {
@@ -283,7 +298,8 @@
      "result": 45000,
      "reason": "add the multiple below and half the unit: 40000 + 5000",
      "aux": {
-      "key": "round_half:as_number,pv.half_unit"
+      "key": "round_half:as_number,pv.half_unit",
+      "op": "add.fact"
      }
     },
     {
@@ -295,7 +311,8 @@
      "result": 5,
      "reason": "count the places of the number: 5",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -313,7 +330,8 @@
      ],
      "reason": "write the halfway number, 45,000, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -325,7 +343,8 @@
      "result": 5,
      "reason": "count the places of the halfway number: 5",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -338,7 +357,8 @@
      "result": "=",
      "reason": "5 places and 5 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -356,7 +376,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -372,7 +393,8 @@
       "step:s15"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -390,7 +412,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -406,7 +429,8 @@
       "step:s17"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -424,7 +448,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -445,7 +470,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "round_half:compare"
+      "key": "round_half:compare",
+      "op": "rnd.decide_down_half"
      }
     },
     {
@@ -476,7 +502,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -489,7 +516,8 @@
      "result": 0,
      "reason": "every digit in the tens is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -502,7 +530,8 @@
      "result": 0,
      "reason": "every digit in the hundreds is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -515,7 +544,8 @@
      "result": 0,
      "reason": "every digit in the thousands is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -528,7 +558,8 @@
      "result": 5,
      "reason": "add the ten-thousands digits: 4 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -546,7 +577,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -565,7 +597,8 @@
       "step:s27"
      ],
      "aux": {
-      "key": "round_half:column_add_many"
+      "key": "round_half:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -577,7 +610,9 @@
      ],
      "result": true,
      "reason": "it rounds to 50,000; the statement says 50,000",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

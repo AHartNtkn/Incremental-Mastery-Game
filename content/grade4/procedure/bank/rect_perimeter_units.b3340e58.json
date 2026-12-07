@@ -41,7 +41,9 @@
       5
      ],
      "reason": "a rectangle has two sides of 7 and two of 5",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s2",
@@ -58,7 +60,9 @@
       5
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s3",
@@ -70,7 +74,8 @@
      "result": 12,
      "reason": "add the next of the sides: 7 + 5",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -83,7 +88,8 @@
      "result": 19,
      "reason": "add the next of the sides: 12 + 7",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -96,7 +102,8 @@
      "result": 24,
      "reason": "add the next of the sides: 19 + 5",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -107,7 +114,9 @@
      ],
      "result": "feet",
      "reason": "the sides are in feet, so the distance around is in feet",
-     "aux": {}
+     "aux": {
+      "op": "unit.perimeter"
+     }
     },
     {
      "id": "s7",
@@ -121,7 +130,9 @@
       "feet"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -142,7 +153,9 @@
       5
      ],
      "reason": "a rectangle has two sides of 7 and two of 5",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s2",
@@ -159,7 +172,9 @@
       5
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s3",
@@ -170,7 +185,9 @@
      ],
      "result": 14,
      "reason": "add the length and the same again: 7 + 7",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s4",
@@ -181,7 +198,9 @@
      ],
      "result": 10,
      "reason": "add the width and the same again: 5 + 5",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s5",
@@ -195,7 +214,8 @@
      ],
      "reason": "write two lengths, 14, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -210,7 +230,8 @@
      ],
      "reason": "write two widths, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -223,7 +244,8 @@
      "result": 4,
      "reason": "4 and a 0 in the ones: bring the 4 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -236,7 +258,8 @@
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -254,7 +277,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -269,7 +293,9 @@
      "after": [
       "step:s9"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s11",
@@ -279,7 +305,9 @@
      ],
      "result": "feet",
      "reason": "the sides are in feet, so the distance around is in feet",
-     "aux": {}
+     "aux": {
+      "op": "unit.perimeter"
+     }
     },
     {
      "id": "s12",
@@ -293,7 +321,9 @@
       "feet"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -314,7 +344,9 @@
       5
      ],
      "reason": "a rectangle has two sides of 7 and two of 5",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s2",
@@ -331,7 +363,9 @@
       5
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s3",
@@ -342,7 +376,9 @@
      ],
      "result": 12,
      "reason": "add the length and the width: 7 + 5",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s4",
@@ -356,7 +392,8 @@
      ],
      "reason": "write a length and a width, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -369,7 +406,8 @@
      "result": 4,
      "reason": "add the ones digits: 2 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -387,7 +425,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -403,7 +442,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -421,7 +461,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -436,7 +477,9 @@
      "after": [
       "step:s8"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s10",
@@ -446,7 +489,9 @@
      ],
      "result": "feet",
      "reason": "the sides are in feet, so the distance around is in feet",
-     "aux": {}
+     "aux": {
+      "op": "unit.perimeter"
+     }
     },
     {
      "id": "s11",
@@ -460,7 +505,9 @@
       "feet"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

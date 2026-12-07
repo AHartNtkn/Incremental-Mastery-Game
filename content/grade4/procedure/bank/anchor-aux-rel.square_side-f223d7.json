@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-rel.square_side-f223d7",
  "family": "step:aux:rel.square_side",
- "numbers": "written (the work of square_side.cba45280 before step s2)",
+ "numbers": "sampled (the work of square_side.cba45280 before step s2)",
  "params": {
   "inputs": [
    "given:story#0",
    "given:s1"
-  ]
+  ],
+  "rule": "rel.square_side"
  },
  "givens": {
   "P": 120,
@@ -45,7 +46,9 @@
       4
      ],
      "reason": "a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_side"
+     }
     }
    ]
   }

@@ -101,7 +101,9 @@
      "after": [
       "step:s1"
      ],
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s3",
@@ -113,7 +115,8 @@
      "result": 3,
      "reason": "add the next of the parts: 1 + 2",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -126,7 +129,8 @@
      "result": 5,
      "reason": "add the next of the parts: 3 + 2",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -143,7 +147,9 @@
       5
      ],
      "reason": "equal groups, 4 and 5, and the total is wanted: it is the product of the two (4 × 5/5)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s6",
@@ -154,7 +160,9 @@
      ],
      "result": 20,
      "reason": "multiply the days by the parts in one day: 4 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s7",
@@ -172,7 +180,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -188,7 +197,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -201,7 +211,8 @@
      "result": 20,
      "reason": "4 groups of 5 use up 20",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -214,7 +225,8 @@
      "result": 0,
      "reason": "take what is used from what there is: 20 − 20: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0"
+      "key": "divide:fact_or_one,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -225,7 +237,9 @@
      ],
      "result": 4,
      "reason": "4 wholes and no parts over: 4",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -269,7 +283,9 @@
      "after": [
       "step:s1"
      ],
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s3",
@@ -285,7 +301,9 @@
       1
      ],
      "reason": "equal groups, 4 and 1, and the total is wanted: it is the product of the two (4 × 1/5)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s4",
@@ -296,7 +314,9 @@
      ],
      "result": 4,
      "reason": "4 × 1 is 4",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s5",
@@ -312,7 +332,9 @@
       2
      ],
      "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s6",
@@ -323,7 +345,9 @@
      ],
      "result": 8,
      "reason": "multiply the days by the parts in one run: 4 × 2",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s7",
@@ -339,7 +363,9 @@
       2
      ],
      "reason": "equal groups, 4 and 2, and the total is wanted: it is the product of the two (4 × 2/5)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s8",
@@ -350,7 +376,9 @@
      ],
      "result": 8,
      "reason": "multiply the days by the parts in one run: 4 × 2",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s9",
@@ -362,7 +390,8 @@
      "result": 12,
      "reason": "add the next of the parts: 4 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -375,7 +404,8 @@
      "result": 20,
      "reason": "add the next of the parts: 12 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -394,7 +424,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -410,7 +441,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -423,7 +455,8 @@
      "result": 20,
      "reason": "4 groups of 5 use up 20",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -436,7 +469,8 @@
      "result": 0,
      "reason": "take what is used from what there is: 20 − 20: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0"
+      "key": "divide:fact_or_one,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -447,7 +481,9 @@
      ],
      "result": 4,
      "reason": "4 wholes and no parts over: 4",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

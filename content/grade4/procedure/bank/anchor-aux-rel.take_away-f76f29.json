@@ -1,14 +1,15 @@
 {
  "id": "anchor-aux-rel.take_away-f76f29",
  "family": "step:aux:rel.take_away",
- "numbers": "written (the work of frac_from_whole_story.155b7c57 before step s3)",
+ "numbers": "sampled (the work of frac_from_whole_story.155b7c57 before step s3)",
  "params": {
   "inputs": [
    "given:story#0",
    "given:s1#0",
    "given:nums#0",
    "given:nums#1"
-  ]
+  ],
+  "rule": "rel.take_away"
  },
  "givens": {
   "nums": [
@@ -58,7 +59,9 @@
       4
      ],
      "reason": "3 and 4 taken from 8: what is left is the other part of 8 (1 = 8/8)",
-     "aux": {}
+     "aux": {
+      "op": "rel.take_away"
+     }
     }
    ]
   }

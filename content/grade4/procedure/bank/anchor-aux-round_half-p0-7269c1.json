@@ -1,0 +1,82 @@
+{
+ "id": "anchor-aux-round_half-p0-7269c1",
+ "family": "step:aux:round_half:p0",
+ "numbers": "sampled (the work of estimate_total.5e616103 before step s15)",
+ "params": {
+  "inputs": [
+   "given:nums#2"
+  ],
+  "rule": "pv.split"
+ },
+ "givens": {
+  "nums": [
+   648,
+   352,
+   715
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       600,
+       400,
+       700
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   8,
+   4,
+   6
+  ],
+  "s2": 2,
+  "s3": "round down",
+  "s4": 0,
+  "s5": 0,
+  "s6": 6,
+  "s7": 600,
+  "s8": [
+   2,
+   5,
+   3
+  ],
+  "s9": 2,
+  "s10": "round up",
+  "s11": 4,
+  "s12": 0,
+  "s13": 0,
+  "s14": 400
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      5,
+      1,
+      7
+     ],
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "round_half:p0",
+      "op": "pv.split"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_half:p0"
+}

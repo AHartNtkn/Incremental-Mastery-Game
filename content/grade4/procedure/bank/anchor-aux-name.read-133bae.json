@@ -1,34 +1,18 @@
 {
  "id": "anchor-aux-name.read-133bae",
  "family": "step:aux:name.read",
- "numbers": "written (the work of expanded_words_test.64737db5 before step s7)",
+ "numbers": "sampled (the work of from_words.0bb9c523 before step s2)",
  "params": {
   "inputs": [
-   "given:s6#0"
-  ]
+   "given:s1#0"
+  ],
+  "rule": "name.read"
  },
  "givens": {
-  "coefs": [
-   4,
-   2,
-   9,
-   3
-  ],
-  "units": [
-   1000,
-   100,
-   10,
-   1
-  ],
-  "words": "four thousand, two hundred ninety-three",
-  "s1": 4000,
-  "s2": 200,
-  "s3": 90,
-  "s4": 3,
-  "s5": 4293,
-  "s6": [
-   "four",
-   "two hundred ninety-three"
+  "words": "forty-one thousand, two hundred seventy",
+  "s1": [
+   "forty-one",
+   "two hundred seventy"
   ]
  },
  "traces": [
@@ -40,11 +24,13 @@
      "id": "s1",
      "rule": "name.read",
      "inputs": [
-      "given:s6#0"
+      "given:s1#0"
      ],
-     "result": 4,
-     "reason": "read the thousands: “four”",
-     "aux": {}
+     "result": 41,
+     "reason": "read the thousands: “forty-one”",
+     "aux": {
+      "op": "name.read"
+     }
     }
    ]
   }

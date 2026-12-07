@@ -38,7 +38,9 @@
       64
      ],
      "reason": "87 in all, and 64 of it known: the rest is the missing part",
-     "aux": {}
+     "aux": {
+      "op": "rel.missing_part"
+     }
     },
     {
      "id": "s2",
@@ -52,7 +54,8 @@
      ],
      "reason": "write the whole, 87, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -67,7 +70,8 @@
      ],
      "reason": "write the known part, 64, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -86,7 +90,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -102,7 +107,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -121,7 +127,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -137,7 +144,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -149,7 +157,9 @@
      ],
      "result": 23,
      "reason": "read the difference off the chart: 23",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     }
    ]
   }

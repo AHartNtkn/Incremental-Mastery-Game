@@ -1,13 +1,14 @@
 {
  "id": "anchor-aux-eq.write_product-ce3202",
  "family": "step:aux:eq.write_product",
- "numbers": "written (the work of equations_mul_div.c56f8d8c before step s7)",
+ "numbers": "sampled (the work of equations_mul_div.c56f8d8c before step s7)",
  "params": {
   "inputs": [
    "given:s1#1",
    "given:s1#2",
    "given:s6"
-  ]
+  ],
+  "rule": "eq.write_product"
  },
  "givens": {
   "a": 4,
@@ -69,7 +70,9 @@
      ],
      "result": "4 × 12 = 48",
      "reason": "write the first equation, with the number of cards found",
-     "aux": {}
+     "aux": {
+      "op": "eq.write_product"
+     }
     }
    ]
   }

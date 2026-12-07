@@ -1,0 +1,81 @@
+{
+ "id": "anchor-aux-column_add_many-p0-95f018",
+ "family": "step:aux:column_add_many:p0[]",
+ "numbers": "sampled (the work of convert_compound.5d5f4676 before step s9)",
+ "params": {
+  "inputs": [
+   "given:s8#0",
+   "given:s7#0"
+  ],
+  "rule": "pv.bring_down"
+ },
+ "givens": {
+  "q": 4,
+  "from": "min",
+  "to": "s",
+  "extra": 39,
+  "story": [
+   {
+    "text": "A race takes 4 minutes and 39 seconds. How many seconds long is the race?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       240,
+       39
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": 60,
+  "s2": [
+   "×",
+   4,
+   60
+  ],
+  "s3": [
+   0,
+   6
+  ],
+  "s4": 24,
+  "s5": 240,
+  "s6": [
+   "+",
+   240,
+   39
+  ],
+  "s7": [
+   0,
+   4,
+   2
+  ],
+  "s8": [
+   9,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "given:s8#0",
+      "given:s7#0"
+     ],
+     "result": 9,
+     "reason": "9 and a 0 in the ones: bring the 9 down",
+     "aux": {
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:column_add_many:p0[]"
+}

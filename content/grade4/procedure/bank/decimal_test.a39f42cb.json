@@ -40,7 +40,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -56,7 +57,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -70,7 +72,8 @@
      "result": "=",
      "reason": "same-size parts: 5 = 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -81,7 +84,9 @@
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   },
@@ -110,7 +115,8 @@
      "result": 10,
      "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -125,7 +131,8 @@
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -137,7 +144,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -152,7 +160,8 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -164,7 +173,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -177,7 +187,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -195,7 +206,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -211,7 +223,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -229,7 +242,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -245,7 +259,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -269,7 +284,8 @@
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -281,7 +297,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -305,7 +322,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -318,7 +336,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -336,7 +355,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -352,7 +372,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -370,7 +391,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -386,7 +408,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -399,7 +422,8 @@
      "result": "=",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -410,7 +434,9 @@
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   }

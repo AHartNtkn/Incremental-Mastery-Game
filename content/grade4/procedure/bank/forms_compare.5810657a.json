@@ -39,7 +39,8 @@
      ],
      "feature": "the digit in this place is not 0",
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -54,7 +55,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.term"
      }
     },
     {
@@ -72,7 +74,8 @@
      ],
      "feature": "the digit in this place is not 0",
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -93,7 +96,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -108,7 +112,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.term"
      }
     },
     {
@@ -126,7 +131,8 @@
      ],
      "feature": "the digit in this place is not 0",
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -161,7 +167,8 @@
      ],
      "feature": "the digit in this place is not 0",
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -176,7 +183,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.term"
      }
     },
     {
@@ -194,7 +202,8 @@
      ],
      "feature": "the digit in this place is not 0",
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -215,7 +224,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -230,7 +240,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.term"
      }
     },
     {
@@ -248,7 +259,8 @@
      ],
      "feature": "the digit in this place is not 0",
      "aux": {
-      "key": "expanded:p0[]"
+      "key": "expanded:p0[]",
+      "op": "pv.decide_no_term"
      }
     },
     {
@@ -263,7 +275,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -275,7 +288,8 @@
      "result": 4,
      "reason": "count the places of the second number: 4",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -288,7 +302,8 @@
      "result": "=",
      "reason": "4 places and 4 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -306,7 +321,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -322,7 +338,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -340,7 +357,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -356,7 +374,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -374,7 +393,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -390,7 +410,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -408,7 +429,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -428,7 +450,9 @@
      "after": [
       "step:s24"
      ],
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     },
     {
      "id": "s26",
@@ -444,7 +468,9 @@
       4
      ],
      "reason": "the second number in expanded form, in its answer box",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     },
     {
      "id": "s27",
@@ -468,7 +494,9 @@
       "<"
      ],
      "reason": "both forms and the comparison",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

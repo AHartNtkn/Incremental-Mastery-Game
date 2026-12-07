@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-pv.count_places-602a27",
  "family": "step:aux:pv.count_places",
- "numbers": "written (the work of W-round_cards-card.decide_places_free before step s18)",
+ "numbers": "sampled (the work of W-round_cards-card.decide_places_free before step s18)",
  "params": {
   "inputs": [
    "given:s17"
-  ]
+  ],
+  "rule": "pv.count_places"
  },
  "givens": {
   "cards": [
@@ -64,7 +65,9 @@
      ],
      "result": 5,
      "reason": "count the places of the greatest number in the range: 5",
-     "aux": {}
+     "aux": {
+      "op": "pv.count_places"
+     }
     }
    ]
   }

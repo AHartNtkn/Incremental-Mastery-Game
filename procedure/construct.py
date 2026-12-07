@@ -410,12 +410,15 @@ def pick_keys(s):
 
 def aux_key(s):
     """A step's where-to-apply unit (P §7.15 item 6; note 147 §4), or None. One rule makes one binding
-    skill (note 151 §4): keyed by the taught method's rule where a method fixed the inputs (aux.key), else
-    by the operation alone; what the step is for is not in the key."""
+    skill (note 151 §4): keyed by the taught method and the inputs' positions in its layout where a method
+    fixed the inputs (aux.key, `aux:<method>:<positions>`), else by the operation alone (`aux:<operation>`);
+    what the step is for is not in the key."""
     ax = s.get("aux")
     if not isinstance(ax, dict):
         return None
-    return f"aux:{s.get('rule')}:{ax['key']}" if ax.get("key") else f"aux:{s.get('rule')}"
+    # a taught method fixes the inputs: the method and the positions are the rule (the operation done on them is
+    # its own unit, and which one the values call for is not the binding's); otherwise the operation as written
+    return f"aux:{ax['key']}" if ax.get("key") else f"aux:{ax.get('op') or s.get('rule')}"
 
 
 def step_types(steps, P):

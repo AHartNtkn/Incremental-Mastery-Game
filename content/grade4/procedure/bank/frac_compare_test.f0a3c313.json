@@ -73,7 +73,8 @@
      "result": ">",
      "reason": "both in twenty-fourths: compare how many, 8 and 6",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -87,7 +88,8 @@
      "result": ">",
      "reason": "same-size parts: 8 > 6, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -99,7 +101,9 @@
      ],
      "result": false,
      "reason": "the statement says <; the fractions say >",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

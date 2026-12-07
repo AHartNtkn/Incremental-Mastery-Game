@@ -1,0 +1,42 @@
+{
+ "id": "anchor-aux-partial_products-fact_or_one-d31e22",
+ "family": "step:aux:partial_products:fact_or_one",
+ "numbers": "sampled (the work of mul_tens_by_ones.dd8c7055 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s2"
+  ],
+  "rule": "pv.term_tens"
+ },
+ "givens": {
+  "x": 50,
+  "y": 8,
+  "s1": [
+   0,
+   5
+  ],
+  "s2": 40
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "given:s2"
+     ],
+     "result": 400,
+     "reason": "5 tens × 8 = 40 tens, which is 400",
+     "aux": {
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:fact_or_one"
+}

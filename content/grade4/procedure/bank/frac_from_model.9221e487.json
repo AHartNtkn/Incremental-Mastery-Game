@@ -34,7 +34,9 @@
      ],
      "result": 8,
      "reason": "count the equal parts of shape 1: that is the denominator",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s2",
@@ -44,7 +46,9 @@
      ],
      "result": 8,
      "reason": "count the equal parts of shape 2",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s3",
@@ -62,7 +66,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s4",
@@ -75,7 +81,9 @@
      "after": [
       "step:s3"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s5",
@@ -93,7 +101,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s6",
@@ -106,7 +116,9 @@
      "after": [
       "step:s5"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s7",
@@ -124,7 +136,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s8",
@@ -137,7 +151,9 @@
      "after": [
       "step:s7"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s9",
@@ -147,7 +163,9 @@
      ],
      "result": 8,
      "reason": "count the shaded parts of shape 2",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s10",
@@ -157,7 +175,9 @@
      ],
      "result": 8,
      "reason": "count the shaded parts of shape 3",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s11",
@@ -167,7 +187,9 @@
      ],
      "result": 3,
      "reason": "count the shaded parts of shape 4",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s12",
@@ -179,7 +201,8 @@
      "result": 16,
      "reason": "add the next of the shaded parts: 8 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -192,7 +215,8 @@
      "result": 24,
      "reason": "add the next of the shaded parts: 16 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -205,7 +229,8 @@
      "result": 27,
      "reason": "add the next of the shaded parts: 24 + 3",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -220,7 +245,9 @@
       8
      ],
      "reason": "27 parts of size 1/8 is 27/8",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   }

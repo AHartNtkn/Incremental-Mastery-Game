@@ -49,7 +49,9 @@
       15
      ],
      "reason": "equal groups, 8 and 15, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s2",
@@ -63,7 +65,8 @@
      ],
      "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -76,7 +79,8 @@
      "result": 8,
      "reason": "1 × 8 is 8",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -88,7 +92,8 @@
      "result": 80,
      "reason": "1 ten × 8 = 8 tens, which is 80",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -101,7 +106,8 @@
      "result": 40,
      "reason": "the ones digit of the pencils in a box times the ones digit of the boxes: 5 × 8 = 40",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -116,7 +122,8 @@
      ],
      "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -131,7 +138,8 @@
      ],
      "reason": "write the second of the partial products, 40, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -144,7 +152,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -157,7 +166,8 @@
      "result": 12,
      "reason": "add the tens digits: 8 + 4",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -175,7 +185,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -190,7 +201,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -202,7 +214,8 @@
      "result": 1,
      "reason": "the 1 ten of 12 goes to the hundreds as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -214,7 +227,8 @@
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
      "aux": {
-      "key": "column_add_many:pv.tens"
+      "key": "column_add_many:pv.tens",
+      "op": "copy"
      }
     },
     {
@@ -228,7 +242,8 @@
      "result": 120,
      "reason": "read the sum off the chart: 120",
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -245,7 +260,9 @@
       6
      ],
      "reason": "120 shared equally among 6: one share times 6 makes 120, so the share is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.share_equally"
+     }
     },
     {
      "id": "s16",
@@ -260,7 +277,8 @@
      ],
      "reason": "write the pencils, 120, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -279,7 +297,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -295,7 +314,8 @@
       "step:s17"
      ],
      "aux": {
-      "key": "divide:p0[]"
+      "key": "divide:p0[]",
+      "op": "pv.compose"
      }
     },
     {
@@ -314,7 +334,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -330,7 +351,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -343,7 +365,8 @@
      "result": 12,
      "reason": "2 × 6 = 12 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -356,7 +379,8 @@
      "result": 0,
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -369,7 +393,8 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -382,7 +407,8 @@
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -395,7 +421,8 @@
      "result": 20,
      "reason": "read the quotient: the groups from each place off the chart: 20",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     }
    ]

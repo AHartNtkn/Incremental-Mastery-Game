@@ -35,7 +35,9 @@
      ],
      "result": 1,
      "reason": "find the 9 in the first number: it is in the tens",
-     "aux": {}
+     "aux": {
+      "op": "pv.place_of"
+     }
     },
     {
      "id": "s3",
@@ -46,7 +48,9 @@
      ],
      "result": 90,
      "reason": "a 9 in the tens is worth 90",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_tens"
+     }
     },
     {
      "id": "s4",
@@ -72,7 +76,9 @@
      ],
      "result": 3,
      "reason": "find the 9 in the second number: it is in the thousands",
-     "aux": {}
+     "aux": {
+      "op": "pv.place_of"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +89,9 @@
      ],
      "result": 9000,
      "reason": "a 9 in the thousands is worth 9,000",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_thousands"
+     }
     },
     {
      "id": "s7",
@@ -94,7 +102,9 @@
      ],
      "result": 100,
      "reason": "9,000 is 100 times 90: each place is ten times the one to its right",
-     "aux": {}
+     "aux": {
+      "op": "pv.place_ratio"
+     }
     },
     {
      "id": "s8",
@@ -105,7 +115,9 @@
      ],
      "result": true,
      "reason": "it is 100 times; the statement says 100 times",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

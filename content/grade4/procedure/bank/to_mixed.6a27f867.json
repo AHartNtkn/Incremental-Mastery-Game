@@ -49,7 +49,8 @@
      "result": 12,
      "reason": "4 groups of 3 use up 12",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -76,7 +77,8 @@
      ],
      "reason": "write what is used, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -95,7 +97,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -111,7 +114,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -130,7 +134,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -146,7 +151,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -161,7 +167,9 @@
       3
      ],
      "reason": "the 1 part over, of size 1/3, is 1/3",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s11",
@@ -178,7 +186,9 @@
       ]
      ],
      "reason": "4 1/3",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

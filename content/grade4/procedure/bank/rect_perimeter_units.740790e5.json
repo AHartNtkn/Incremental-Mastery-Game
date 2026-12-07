@@ -41,7 +41,9 @@
       4
      ],
      "reason": "a rectangle has two sides of 5 and two of 4",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s2",
@@ -58,7 +60,9 @@
       4
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s3",
@@ -70,7 +74,8 @@
      "result": 9,
      "reason": "add the next of the sides: 5 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -83,7 +88,8 @@
      "result": 14,
      "reason": "add the next of the sides: 9 + 5",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -96,7 +102,8 @@
      "result": 18,
      "reason": "add the next of the sides: 14 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -107,7 +114,9 @@
      ],
      "result": "inches",
      "reason": "the sides are in inches, so the distance around is in inches",
-     "aux": {}
+     "aux": {
+      "op": "unit.perimeter"
+     }
     },
     {
      "id": "s7",
@@ -121,7 +130,9 @@
       "inches"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -142,7 +153,9 @@
       4
      ],
      "reason": "a rectangle has two sides of 5 and two of 4",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s2",
@@ -159,7 +172,9 @@
       4
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s3",
@@ -170,7 +185,9 @@
      ],
      "result": 10,
      "reason": "add the length and the same again: 5 + 5",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s4",
@@ -181,7 +198,9 @@
      ],
      "result": 8,
      "reason": "add the width and the same again: 4 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s5",
@@ -192,7 +211,9 @@
      ],
      "result": 18,
      "reason": "add two lengths and two widths: 10 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s6",
@@ -202,7 +223,9 @@
      ],
      "result": "inches",
      "reason": "the sides are in inches, so the distance around is in inches",
-     "aux": {}
+     "aux": {
+      "op": "unit.perimeter"
+     }
     },
     {
      "id": "s7",
@@ -216,7 +239,9 @@
       "inches"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -237,7 +262,9 @@
       4
      ],
      "reason": "a rectangle has two sides of 5 and two of 4",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s2",
@@ -254,7 +281,9 @@
       4
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s3",
@@ -265,7 +294,9 @@
      ],
      "result": 9,
      "reason": "add the length and the width: 5 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s4",
@@ -276,7 +307,9 @@
      ],
      "result": 18,
      "reason": "add a length and a width and the same again: 9 + 9",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s5",
@@ -286,7 +319,9 @@
      ],
      "result": "inches",
      "reason": "the sides are in inches, so the distance around is in inches",
-     "aux": {}
+     "aux": {
+      "op": "unit.perimeter"
+     }
     },
     {
      "id": "s6",
@@ -300,7 +335,9 @@
       "inches"
      ],
      "reason": "the perimeter and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

@@ -244,7 +244,10 @@ class Trace:
             out = ["row"]
         return self.runs[self.stack[-1]]["name"] + ":" + ",".join(out)
 
-    def step(self, rule, inputs, reason, decision=None, result=None, inplace=False, row=False):
+    def step(self, rule, inputs, reason, decision=None, result=None, inplace=False, row=False, site=None):
+        """`site`: the operation as the method's text names it where the text picks the rule by the values (a
+        special case of a law, one digit or several, a place's term): the where-step is keyed by it, since the
+        rule that chooses the inputs cannot look at values (note 151 §4). By default the rule as written."""
         vals = [i.value for i in inputs]
         raw = rule
         rule = P.canonical(rule, vals)      # the one step type for these inputs (P §7.3 "Ingredients")
@@ -276,7 +279,7 @@ class Trace:
         self.pending = sid if st.get("kind") == "decision" else None
         # choosing the inputs is a step of its own unless the statement hands them all over (note 151 §1, §4)
         if not all(i.ref.startswith("given:") and "#" not in i.ref for i in inputs):
-            st["aux"] = {"key": self._key(inputs, row)} if self.stack else {}
+            st["aux"] = {"key": self._key(inputs, row), "op": site or raw} if self.stack else {"op": site or raw}
         self.vals[sid] = vals
         self.raw[sid] = raw
         if self.stack:
@@ -326,6 +329,7 @@ REL_WHY = {
     "add_to_make": lambda v: f"what is added to {_n(v[1])} to make {_n(v[0])} is the missing part",
     "equation_addend": lambda v: f"the equation: {_n(v[1])} and the unknown make {_n(v[0])}, so the unknown is the missing part",
     "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
+    "times_as_many": lambda v: f"one quantity is {_n(v[0])} times as many as {_n(v[1])}: it is the product of the two",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
 }
 
@@ -414,7 +418,7 @@ def term(t, digit, k, reason=None):
     """A digit (or a count of units) in place k, written as a number."""
     if k == 0:
         return digit
-    return t.step(TERM[k], [digit], reason or f"{digit.value} {PLACE[k]} is {digit.value * 10 ** k:,}")
+    return t.step(TERM[k], [digit], reason or f"{digit.value} {PLACE[k]} is {digit.value * 10 ** k:,}", site="pv.term")
 
 
 @taught
@@ -443,17 +447,17 @@ def count_places(t, n, what):
 
 
 # ------------------------------------------------------------------ addition and subtraction
-def _bring_down(t, cell, place, others=()):
+def _bring_down(t, cell, place, others=(), site="add.fact"):
     """A digit written into the answer row unchanged: nothing, or only 0s, to add to it or take from it.
     Every addition and subtraction writes its answer in a new row, so the digit is always written
     (LOG item 31). The 0s that leave it unchanged are its inputs: they license the result (review 8 L-1)."""
     others = list(others)
     if not others:
-        return t.step("copy", [cell], f"nothing else in the {place}: bring the {cell.value} down")
+        return t.step("copy", [cell], f"nothing else in the {place}: bring the {cell.value} down", site=site)
     if cell.value == 0:
-        return t.step("pv.all_zero", [cell, *others], f"every digit in the {place} is 0: write 0")
+        return t.step("pv.all_zero", [cell, *others], f"every digit in the {place} is 0: write 0", site=site)
     zs = "a 0" if len(others) == 1 else "only 0s"
-    return t.step("pv.bring_down", [cell, *others], f"{cell.value} and {zs} in the {place}: bring the {cell.value} down")
+    return t.step("pv.bring_down", [cell, *others], f"{cell.value} and {zs} in the {place}: bring the {cell.value} down", site=site)
 
 
 def column_add(t, a, b, wa="the first number", wb="the second number"):
@@ -532,7 +536,7 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
             if db is None and k == len(top) - 1 and k > 0 and top[k].value == 0:
                 out.append(top[k])      # a 0 left at the front is not written (review 6 L-6)
                 continue
-            out.append(_bring_down(t, top[k], place, [db] if db is not None else []))
+            out.append(_bring_down(t, top[k], place, [db] if db is not None else [], site="sub.fact"))
             continue
         if top[k].value < db.value:
             t.step("sub.decide_no_regroup", [top[k], db], f"{top[k].value} is less than {db.value}, so take a ten from the next place", opts)
@@ -575,11 +579,11 @@ def disjoint(vals):
     return True
 
 
-def combine(t, refs):
+def combine(t, refs, site=None):
     """Numbers whose digits fill different places are added by writing each digit in its place
     (review 3 M5): one step."""
     v = sum(r.value for r in refs)
-    return t.step("pv.combine", refs, f"no two of them share a place: write each digit in its place, {v:,}")
+    return t.step("pv.combine", refs, f"no two of them share a place: write each digit in its place, {v:,}", site=site)
 
 
 def add_any(t, a, b, wa="the first number", wb="the second number"):
@@ -588,14 +592,14 @@ def add_any(t, a, b, wa="the first number", wb="the second number"):
     if _fact("add.fact", a.value, b.value):
         return t.step("add.fact", [a, b], f"add {wa} and {wb}: {a.value} + {b.value}")
     if disjoint([a.value, b.value]):
-        return combine(t, [a, b])
+        return combine(t, [a, b], site="add.fact")
     return as_number(t, column_add(t, a, b, wa, wb), "the sum")
 
 
 def sub_digits(t, a, b, lead="take one number from the other: "):
     """a − b within the facts; a number minus itself is 0 whatever its size (sub.self; review 3 M6)."""
     if a.value == b.value:
-        return t.step("sub.self", [a, b], f"{lead}{a.value} − {a.value}: nothing is left")
+        return t.step("sub.self", [a, b], f"{lead}{a.value} − {a.value}: nothing is left", site="sub.fact")
     return t.step("sub.fact", [a, b], f"{lead}{a.value} − {b.value}")
 
 
@@ -624,7 +628,7 @@ def add_many(t, refs, what="the parts"):
     if len(refs) == 1:
         return refs[0]
     if disjoint([r.value for r in refs]) and not (len(refs) == 2 and _fact("add.fact", *sorted((r.value for r in refs), reverse=True))):
-        return combine(t, refs)
+        return combine(t, refs, site="add.fact")
     if len(refs) == 2:
         return add_any(t, refs[0], refs[1], "the first of " + what, "the second of " + what)
     if all(r.value <= 9 for r in refs):
@@ -640,15 +644,15 @@ def _pow10(x):
     return x in (10, 100, 1000)
 
 
-def times_one(t, a, b, tail=""):
+def times_one(t, a, b, tail="", site=None):
     """A number times 1, or 1 times a number, is that number (review 3 M5, L2)."""
     one, other = (a, b) if a.value == 1 else (b, a)
-    return t.step("mul.one", [other, one], f"{a.value:,} × {b.value:,} is {other.value:,}{tail}")
+    return t.step("mul.one", [other, one], f"{a.value:,} × {b.value:,} is {other.value:,}{tail}", site=site)
 
 
 def fact_or_one(t, a, b, reason, tail=""):
     if 1 in (a.value, b.value):
-        return times_one(t, a, b, tail)
+        return times_one(t, a, b, tail, site="mul.fact")
     return t.step("mul.fact", [a, b], reason)
 
 
@@ -658,13 +662,13 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     nonzero place of the other, then added. Where both places are above the ones, which place the
     product lands in is its own step (tens × tens make hundreds)."""
     if 1 in (a.value, b.value):
-        return times_one(t, a, b)
+        return times_one(t, a, b, site="mul.fact")
     if a.value <= 9 and b.value <= 9:
         return t.step("mul.fact", [a, b], f"multiply {wa} by {wb}: {a.value} × {b.value}")
     if _pow10(a.value) or _pow10(b.value):
         p, other = (a, b) if _pow10(a.value) else (b, a)
         if other.value <= 9_999:
-            return t.step("pv.times_pow10", [other, p], f"{other.value:,} × {p.value:,}: each digit moves {len(str(p.value)) - 1} place{'s' if p.value > 10 else ''} up")
+            return t.step("pv.times_pow10", [other, p], f"{other.value:,} × {p.value:,}: each digit moves {len(str(p.value)) - 1} place{'s' if p.value > 10 else ''} up", site="mul.fact")
     if b.value > 9 and a.value <= 9:
         a, b, wa, wb = b, a, wb, wa
     return partial_products(t, a, b, wa, wb)
@@ -675,6 +679,7 @@ def partial_products(t, a, b, wa, wb):
     """a × b by partial products, a the factor with more digits (written on top)."""
     A = chart(t, a, wa)
     B = [b] if b.value <= 9 else chart(t, b, wb)
+    t.charts.setdefault(b.ref, B)    # a one-digit factor is its own one-cell row: its digit is taken by the same rule
 
     def places(C, what):
         """The places that hold a digit other than 0: a 0 place gives no partial product, with nothing
@@ -696,7 +701,7 @@ def partial_products(t, a, b, wa, wb):
                 va, vb = value(ka, da, "a"), value(kb, db, "b")
                 u = t.step("pv.unit_product", [va, vb], f"{PLACE[ka]} times {PLACE[kb]} make {PLACE[ka + kb]}")
                 # a count of the place's units is its term key, with the place found as an input (LOG items 70, 74)
-                p = t.step(TERM[ka + kb], [p, u], f"{p.value} {PLACE[ka + kb]}: {va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}")
+                p = t.step(TERM[ka + kb], [p, u], f"{p.value} {PLACE[ka + kb]}: {va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}", site="pv.term")
             elif ka or kb:
                 k = ka + kb
                 say = f"{da.value} {PLACE[k]} × {db.value}" if ka else f"{da.value} × {db.value} {PLACE[k]}"   # review 8 L-3
@@ -757,12 +762,12 @@ def quotient(t, a, b, what="the number being divided"):
     """An exact quotient: by 1, or a number by itself, at once (review 3 M5); a fact when it is one;
     otherwise place by place."""
     if b.value == 1:
-        return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}")
+        return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}", site="div.fact")
     if a.value == b.value:
-        return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
+        return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1", site="div.fact")
     ok = lambda rule, v: P.PRODUCTIONS[rule]["in_bounds"](v)
     if ok("pv.div10", [a.value, b.value]):
-        return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
+        return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}", site="div.fact")
     if ok("div.fact", [a.value, b.value]):
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)

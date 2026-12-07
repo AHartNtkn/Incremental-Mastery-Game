@@ -41,7 +41,9 @@
       30
      ],
      "reason": "125 in all, and 45 and 30 of it known: the rest is the missing part",
-     "aux": {}
+     "aux": {
+      "op": "rel.missing_part"
+     }
     },
     {
      "id": "s2",
@@ -56,7 +58,8 @@
      ],
      "reason": "write what is left so far, 125, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -71,7 +74,8 @@
      ],
      "reason": "write the next of the known parts, 45, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -90,7 +94,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -106,7 +111,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -125,7 +131,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -146,7 +153,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -161,7 +169,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -173,7 +182,8 @@
      "result": 12,
      "reason": "the ten you took joins the tens: 2 becomes 12",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -186,7 +196,8 @@
      "result": 8,
      "reason": "subtract the tens digits: 12 − 4",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -201,7 +212,8 @@
      ],
      "reason": "write the next of the known parts, 30, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -214,7 +226,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -233,7 +246,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -249,7 +263,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -262,7 +277,8 @@
      "result": 50,
      "reason": "read what is left off the chart: 50",
      "aux": {
-      "key": "sub_many:column_sub"
+      "key": "sub_many:column_sub",
+      "op": "pv.compose"
      }
     }
    ]
@@ -284,7 +300,9 @@
       30
      ],
      "reason": "125 in all, and 45 and 30 of it known: the rest is the missing part",
-     "aux": {}
+     "aux": {
+      "op": "rel.missing_part"
+     }
     },
     {
      "id": "s2",
@@ -298,7 +316,8 @@
      ],
      "reason": "write the first of the known parts, 45, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -313,7 +332,8 @@
      ],
      "reason": "write the second of the known parts, 30, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -326,7 +346,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -339,7 +360,8 @@
      "result": 7,
      "reason": "add the tens digits: 4 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -357,7 +379,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -373,7 +396,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -389,7 +413,8 @@
      ],
      "reason": "write the whole, 125, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -408,7 +433,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -424,7 +450,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -443,7 +470,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -464,7 +492,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -479,7 +508,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -491,7 +521,8 @@
      "result": 12,
      "reason": "the ten you took joins the tens: 2 becomes 12",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -504,7 +535,8 @@
      "result": 5,
      "reason": "subtract the tens digits: 12 − 7",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -517,7 +549,8 @@
      "result": 50,
      "reason": "read the difference off the chart: 50",
      "aux": {
-      "key": "missing_part_of:column_sub"
+      "key": "missing_part_of:column_sub",
+      "op": "pv.compose"
      }
     }
    ]

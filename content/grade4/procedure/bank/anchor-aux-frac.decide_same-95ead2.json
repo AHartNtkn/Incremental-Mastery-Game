@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-frac.decide_same-95ead2",
  "family": "step:aux:frac.decide_same",
- "numbers": "written (the work of frac_from_model.9221e487 before step s3)",
+ "numbers": "sampled (the work of frac_from_model.9221e487 before step s3)",
  "params": {
   "inputs": [
    "given:s2",
    "given:s1"
-  ]
+  ],
+  "rule": "frac.decide_same"
  },
  "givens": {
   "shapes": [
@@ -51,7 +52,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     }
    ]
   }

@@ -408,11 +408,19 @@ class Checker:
             return by_atom.get(a)   # None: the subject wrote none for a, so the construction tries the next atom
         try:
             written_ids = {k.split("/")[0] for k in self.written_rows}
+            sampled_ids = {k.split("/")[0] for k in sampled}
             inputs = construct.decision_inputs([q for i, q in self.problems.items() if i not in written_ids], self.P)
             built = construct.anchor_order(sampled, atom_of, write, self.P, inputs=inputs)
         except ConstructionError as e:
             self.fail(str(e))
             return
+        # a sampled problem that does the step alone places its atom in the order but may not stand as its
+        # anchor (note 147 C5: nothing sampled crosses): the subject's written problem for that atom stands in
+        for a in built["order"]:
+            got = an.get("anchors", {}).get(a)
+            if (built["anchors"][a] != got and built["anchors"][a] in sampled_ids
+                    and (self.problems.get(got) or {}).get("written_anchor") == a):
+                built["anchors"][a] = got
         if an.get("order") != built["order"] or an.get("anchors") != built["anchors"]:
             diff = [a for a in built["order"] if an.get("anchors", {}).get(a) != built["anchors"][a]]
             self.fail(f"Anchor: anchors.json is not construct.anchor_order of the stored traces"

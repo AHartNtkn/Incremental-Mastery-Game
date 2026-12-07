@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-test.relation-1dab86",
  "family": "step:aux:test.relation",
- "numbers": "written (the work of frac_compare_test.0867a477 before step s15)",
+ "numbers": "sampled (the work of frac_compare_test.0867a477 before step s15)",
  "params": {
   "inputs": [
    "given:s14",
    "given:op"
-  ]
+  ],
+  "rule": "test.relation"
  },
  "givens": {
   "a_n": 3,
@@ -49,7 +50,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

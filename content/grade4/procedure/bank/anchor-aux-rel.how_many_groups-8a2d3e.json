@@ -1,30 +1,21 @@
 {
  "id": "anchor-aux-rel.how_many_groups-8a2d3e",
  "family": "step:aux:rel.how_many_groups",
- "numbers": "written (the work of equation_div.737cf918 before step s1)",
+ "numbers": "sampled (the work of whole_times_missing.0ba7048c before step s3)",
  "params": {
   "inputs": [
-   "given:story#0"
-  ]
+   "given:s2",
+   "given:a_n"
+  ],
+  "rule": "qty.how_many"
  },
  "givens": {
-  "total": 36,
-  "each": 4,
-  "letter": "b",
-  "story": [
-   {
-    "text": "Pens cost $4 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
-    "asks": [
-     {
-      "situation": "how_many_groups",
-      "q": [
-       36,
-       4
-      ]
-     }
-    ]
-   }
-  ]
+  "a_n": 3,
+  "d": 6,
+  "m": 15,
+  "c_n": 1,
+  "s1": "already the same",
+  "s2": 15
  },
  "traces": [
   {
@@ -33,17 +24,20 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.how_many_groups",
+     "rule": "qty.how_many",
      "inputs": [
-      "given:story#0"
+      "given:s2",
+      "given:a_n"
      ],
      "result": [
       "÷",
-      36,
-      4
+      15,
+      3
      ],
-     "reason": "36 in groups of 4: 4 times the number of groups makes 36, so that number is the missing factor",
-     "aux": {}
+     "reason": "15 parts of size 1/6 on the right, in groups of 3 parts on the left: the number of groups is the missing factor",
+     "aux": {
+      "op": "rel.how_many_groups"
+     }
     }
    ]
   }

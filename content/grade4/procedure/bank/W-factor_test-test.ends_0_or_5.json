@@ -32,7 +32,9 @@
      ],
      "result": false,
      "reason": "the ones digit is 4: a number is a multiple of 5 when its ones digit is 0 or 5",
-     "aux": {}
+     "aux": {
+      "op": "test.ends_0_or_5"
+     }
     }
    ]
   },
@@ -68,7 +70,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -84,7 +87,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -97,7 +101,8 @@
      "result": 5,
      "reason": "1 × 5 is 5 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -110,7 +115,8 @@
      "result": 2,
      "reason": "take the tens used from the tens there are: 7 − 5",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -123,7 +129,8 @@
      "result": 24,
      "reason": "2 tens left and 4 ones make 24 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -142,7 +149,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -158,7 +166,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -171,7 +180,8 @@
      "result": 20,
      "reason": "4 × 5 = 20 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -186,7 +196,8 @@
      ],
      "reason": "write the ones used, 20, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -199,7 +210,8 @@
      "result": 4,
      "reason": "4 and a 0 in the ones: bring the 4 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -218,7 +230,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -234,7 +247,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -245,7 +259,9 @@
      ],
      "result": false,
      "reason": "4 left over: it does not divide",
-     "aux": {}
+     "aux": {
+      "op": "test.zero"
+     }
     }
    ]
   }

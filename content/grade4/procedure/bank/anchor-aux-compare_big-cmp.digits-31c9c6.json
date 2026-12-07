@@ -1,0 +1,58 @@
+{
+ "id": "anchor-aux-compare_big-cmp.digits-31c9c6",
+ "family": "step:aux:compare_big:cmp.digits",
+ "numbers": "sampled (the work of frac_compare_half.6568f063 before step s9)",
+ "params": {
+  "inputs": [
+   "given:s8"
+  ],
+  "rule": "cmp.decide_more_places"
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 5,
+  "c_n": 4,
+  "c_d": 10,
+  "s1": 6,
+  "s2": ">",
+  "s3": 8,
+  "s4": [
+   8
+  ],
+  "s5": 1,
+  "s6": [
+   0,
+   1
+  ],
+  "s7": 2,
+  "s8": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "given:s8"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "aux": {
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:compare_big:cmp.digits"
+}

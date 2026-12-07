@@ -10,7 +10,7 @@
     "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
     "asks": [
      {
-      "situation": "equal_groups_total",
+      "situation": "times_as_many",
       "q": [
        3,
        8
@@ -52,7 +52,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.equal_groups_total",
+     "rule": "rel.times_as_many",
      "inputs": [
       "given:story#0"
      ],
@@ -61,8 +61,10 @@
       3,
       8
      ],
-     "reason": "equal groups, 3 and 8, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "reason": "one quantity is 3 times as many as 8: it is the product of the two",
+     "aux": {
+      "op": "rel.times_as_many"
+     }
     },
     {
      "id": "s2",
@@ -73,7 +75,9 @@
      ],
      "result": 24,
      "reason": "multiply the times as many by Ana's pretzels: 3 × 8",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -90,7 +94,9 @@
       24
      ],
      "reason": "8 and 24 are put together: the total is their sum",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s4",
@@ -101,7 +107,9 @@
      ],
      "result": 32,
      "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s5",
@@ -118,7 +126,9 @@
       5
      ],
      "reason": "32 in groups of 5: 5 times the number of groups makes 32, so that number is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.how_many_groups"
+     }
     },
     {
      "id": "s6",
@@ -130,7 +140,8 @@
      "result": 6,
      "reason": "how many 5s fit in 32? 6",
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -143,7 +154,8 @@
      "result": 30,
      "reason": "6 groups of 5 use up 30",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -158,7 +170,8 @@
      ],
      "reason": "write what there is, 32, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -173,7 +186,8 @@
      ],
      "reason": "write what is used, 30, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -186,7 +200,8 @@
      "result": 2,
      "reason": "2 and a 0 in the ones: bring the 2 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -205,7 +220,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -221,7 +237,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -238,8 +255,10 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item",
-     "aux": {}
+     "feature": "the question needs every item held, and some are left over",
+     "aux": {
+      "op": "rem.decide_drop"
+     }
     },
     {
      "id": "s14",
@@ -252,7 +271,9 @@
      "after": [
       "step:s13"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.next"
+     }
     }
    ]
   }

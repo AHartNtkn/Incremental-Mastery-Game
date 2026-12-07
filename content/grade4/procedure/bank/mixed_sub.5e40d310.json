@@ -83,7 +83,8 @@
      "result": 6,
      "reason": "add one whole's parts and the parts: 5 + 1",
      "aux": {
-      "key": "mixed_sub:frac.whole_as#0,p1"
+      "key": "mixed_sub:frac.whole_as#0,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -96,7 +97,8 @@
      "result": 2,
      "reason": "take the wholes taken away from the wholes: 4 − 2",
      "aux": {
-      "key": "mixed_sub:p0,p2"
+      "key": "mixed_sub:p0,p2",
+      "op": "sub.fact"
      }
     },
     {
@@ -109,7 +111,8 @@
      "result": 3,
      "reason": "take the parts taken away from the parts: 6 − 3",
      "aux": {
-      "key": "mixed_sub:add_any,p3"
+      "key": "mixed_sub:add_any,p3",
+      "op": "sub.fact"
      }
     },
     {
@@ -124,7 +127,9 @@
       5
      ],
      "reason": "the 3 parts over, of size 1/5, are 3/5",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s9",
@@ -141,7 +146,9 @@
       ]
      ],
      "reason": "2 3/5",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -191,7 +198,8 @@
      "result": 25,
      "reason": "multiply the wholes by the parts in one whole: 5 × 5",
      "aux": {
-      "key": "to_improper:p0,whole_as#0"
+      "key": "to_improper:p0,whole_as#0",
+      "op": "mul.fact"
      }
     },
     {
@@ -204,7 +212,8 @@
      "result": 26,
      "reason": "add the parts in the wholes and the extra parts: 25 + 1",
      "aux": {
-      "key": "to_improper:multiply,p1"
+      "key": "to_improper:multiply,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -217,7 +226,8 @@
      "result": 10,
      "reason": "multiply the wholes by the parts in one whole: 2 × 5",
      "aux": {
-      "key": "to_improper:p0,whole_as#0"
+      "key": "to_improper:p0,whole_as#0",
+      "op": "mul.fact"
      }
     },
     {
@@ -230,7 +240,8 @@
      "result": 13,
      "reason": "add the parts in the wholes and the extra parts: 10 + 3",
      "aux": {
-      "key": "to_improper:multiply,p1"
+      "key": "to_improper:multiply,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -245,7 +256,8 @@
      ],
      "reason": "write the first number's parts, 26, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -260,7 +272,8 @@
      ],
      "reason": "write the parts taken away, 13, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -279,7 +292,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -295,7 +309,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -314,7 +329,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -330,7 +346,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -342,7 +359,9 @@
      ],
      "result": 13,
      "reason": "read the difference off the chart: 13",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s14",
@@ -360,7 +379,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -376,7 +396,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -389,7 +410,8 @@
      "result": 10,
      "reason": "2 groups of 5 use up 10",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -404,7 +426,8 @@
      ],
      "reason": "write what is used, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -417,7 +440,8 @@
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -436,7 +460,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -452,7 +477,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -467,7 +493,9 @@
       5
      ],
      "reason": "the 3 parts over, of size 1/5, are 3/5",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s22",
@@ -484,7 +512,9 @@
       ]
      ],
      "reason": "2 3/5",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

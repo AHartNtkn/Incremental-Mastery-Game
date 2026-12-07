@@ -49,7 +49,9 @@
      "after": [
       "step:s1"
      ],
-     "aux": {}
+     "aux": {
+      "op": "frac.as_whole"
+     }
     },
     {
      "id": "s3",
@@ -60,7 +62,9 @@
      ],
      "result": 1,
      "reason": "6/6 is 1 whole",
-     "aux": {}
+     "aux": {
+      "op": "frac.as_whole"
+     }
     },
     {
      "id": "s4",
@@ -72,7 +76,8 @@
      "result": 2,
      "reason": "add the first of the wholes and the second of the wholes: 1 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -85,7 +90,8 @@
      "result": 2,
      "reason": "add the next of the parts: 1 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -98,7 +104,8 @@
      "result": 3,
      "reason": "add the next of the parts: 2 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -111,7 +118,8 @@
      "result": 4,
      "reason": "add the next of the parts: 3 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -130,7 +138,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -145,7 +154,9 @@
      "after": [
       "step:s8"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s10",
@@ -156,7 +167,9 @@
      ],
      "result": true,
      "reason": "4 parts over and 4 parts over",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s11",
@@ -167,7 +180,9 @@
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match",
-     "aux": {}
+     "aux": {
+      "op": "logic.and"
+     }
     }
    ]
   },
@@ -205,7 +220,8 @@
       "step:s1"
      ],
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -218,7 +234,8 @@
      "result": 13,
      "reason": "add the next of the parts: 12 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -231,7 +248,8 @@
      "result": 14,
      "reason": "add the next of the parts: 13 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -244,7 +262,8 @@
      "result": 15,
      "reason": "add the next of the parts: 14 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -257,7 +276,8 @@
      "result": 16,
      "reason": "add the next of the parts: 15 + 1",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -282,7 +302,8 @@
      "result": 12,
      "reason": "multiply the wholes by the parts in one whole: 2 × 6",
      "aux": {
-      "key": "to_improper:p0,whole_as#0"
+      "key": "to_improper:p0,whole_as#0",
+      "op": "mul.fact"
      }
     },
     {
@@ -295,7 +316,8 @@
      "result": 16,
      "reason": "add the parts in the wholes and the extra parts: 12 + 4",
      "aux": {
-      "key": "to_improper:multiply,p1"
+      "key": "to_improper:multiply,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -307,7 +329,9 @@
      ],
      "result": true,
      "reason": "16 parts and 16 parts",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

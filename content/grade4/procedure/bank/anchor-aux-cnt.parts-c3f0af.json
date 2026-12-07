@@ -1,21 +1,22 @@
 {
  "id": "anchor-aux-cnt.parts-c3f0af",
  "family": "step:aux:cnt.parts",
- "numbers": "written (the work of frac_compare_model.f71f1ebf before step s1)",
+ "numbers": "sampled (the work of frac_compare_model.39e148ed before step s1)",
  "params": {
   "inputs": [
    "given:models#0"
-  ]
+  ],
+  "rule": "cnt.parts"
  },
  "givens": {
   "models": [
    [
-    5,
-    2
+    4,
+    3
    ],
    [
-    10,
-    4
+    6,
+    2
    ]
   ]
  },
@@ -30,9 +31,11 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 5,
+     "result": 4,
      "reason": "count the equal parts of the first model",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     }
    ]
   }

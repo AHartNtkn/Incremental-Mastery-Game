@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-fac.decide_go_on-15d936",
  "family": "step:aux:fac.decide_go_on",
- "numbers": "written (the work of other_rectangle.9d84c0cf before step s15)",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s15)",
  "params": {
   "inputs": [
    "given:s14"
-  ]
+  ],
+  "rule": "fac.decide_go_on"
  },
  "givens": {
   "A": 36,
@@ -47,7 +48,9 @@
       "go on"
      ],
      "feature": "the number tried divides with nothing left",
-     "aux": {}
+     "aux": {
+      "op": "fac.decide_go_on"
+     }
     }
    ]
   }

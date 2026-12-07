@@ -51,7 +51,9 @@
       1
      ],
      "reason": "equal groups, 9 and 1, and the total is wanted: it is the product of the two (9 × 1/4)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s2",
@@ -62,7 +64,9 @@
      ],
      "result": 9,
      "reason": "9 × 1 is 9",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -85,7 +89,9 @@
      ],
      "result": 16,
      "reason": "multiply the pounds by the parts in one pound: 4 × 4",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s5",
@@ -102,7 +108,9 @@
       9
      ],
      "reason": "9 taken from 16: what is left is the other part of 16",
-     "aux": {}
+     "aux": {
+      "op": "rel.take_away"
+     }
     },
     {
      "id": "s6",
@@ -113,7 +121,9 @@
      ],
      "result": 7,
      "reason": "take the parts used from the parts the cook had: 16 − 9",
-     "aux": {}
+     "aux": {
+      "op": "sub.fact"
+     }
     },
     {
      "id": "s7",
@@ -131,7 +141,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -147,7 +158,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -160,7 +172,8 @@
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -173,7 +186,8 @@
      "result": 3,
      "reason": "take what is used from what there is: 7 − 4",
      "aux": {
-      "key": "divide:fact_or_one,p0"
+      "key": "divide:fact_or_one,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -188,7 +202,9 @@
       4
      ],
      "reason": "the 3 parts over, of size 1/4, are 3/4",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s12",
@@ -205,7 +221,9 @@
       ]
      ],
      "reason": "1 3/4",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

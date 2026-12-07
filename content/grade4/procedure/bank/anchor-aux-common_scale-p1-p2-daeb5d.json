@@ -1,0 +1,59 @@
+{
+ "id": "anchor-aux-common_scale-p1-p2-daeb5d",
+ "family": "step:aux:common_scale:p1,p2",
+ "numbers": "sampled (the work of order_fractions.eb80f902 before step s11)",
+ "params": {
+  "inputs": [
+   "given:f3#1",
+   "given:f1#0"
+  ],
+  "rule": "mul.one"
+ },
+ "givens": {
+  "f1": [
+   1,
+   2
+  ],
+  "f2": [
+   4,
+   10
+  ],
+  "f3": [
+   3,
+   5
+  ],
+  "s1": "scale one fraction",
+  "s2": 5,
+  "s3": 5,
+  "s4": "<",
+  "s5": "<",
+  "s6": "go lower",
+  "s7": 0,
+  "s8": "use the product of the denominators",
+  "s9": 10,
+  "s10": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:f3#1",
+      "given:f1#0"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5",
+     "aux": {
+      "key": "common_scale:p1,p2",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:common_scale:p1,p2"
+}

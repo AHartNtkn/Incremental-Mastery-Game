@@ -1,0 +1,48 @@
+{
+ "id": "anchor-aux-divide-p0-p1-d0b313",
+ "family": "step:aux:divide:p0,p1",
+ "numbers": "sampled (the work of mixed_sum_test.7bdfda94 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s2",
+   "given:d"
+  ],
+  "rule": "div.self"
+ },
+ "givens": {
+  "wholes": 1,
+  "nums": [
+   2,
+   3
+  ],
+  "d": 5,
+  "t_w": 2,
+  "t_n": 0,
+  "s1": "already the same",
+  "s2": 5,
+  "s3": "make a whole"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.self",
+     "inputs": [
+      "given:s2",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 5? 1",
+     "aux": {
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:p0,p1"
+}

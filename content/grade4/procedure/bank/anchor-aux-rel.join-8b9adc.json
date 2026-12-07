@@ -1,14 +1,15 @@
 {
  "id": "anchor-aux-rel.join-8b9adc",
  "family": "step:aux:rel.join",
- "numbers": "written (the work of W-sum_times-gate before step s2)",
+ "numbers": "sampled (the work of W-sum_times-gate before step s2)",
  "params": {
   "inputs": [
    "given:story#0",
    "given:nums#0",
    "given:nums#1",
    "given:nums#2"
-  ]
+  ],
+  "rule": "rel.join"
  },
  "givens": {
   "nums": [
@@ -89,7 +90,9 @@
       2
      ],
      "reason": "1 and 2 and 2 are put together: the total is their sum (1/5 + 2/5 + 2/5)",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     }
    ]
   }

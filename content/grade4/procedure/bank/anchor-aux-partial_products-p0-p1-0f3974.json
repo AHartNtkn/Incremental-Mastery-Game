@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-partial_products-p0-p1-0f3974",
+ "family": "step:aux:partial_products:p0[],p1[]",
+ "numbers": "sampled (the work of mul_tens_by_ones.dd8c7055 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:y"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "x": 50,
+  "y": 8,
+  "s1": [
+   0,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s1#1",
+      "given:y"
+     ],
+     "result": 40,
+     "reason": "the tens digit of the first factor times the ones digit of the second factor: 5 × 8 = 40",
+     "aux": {
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:p0[],p1[]"
+}

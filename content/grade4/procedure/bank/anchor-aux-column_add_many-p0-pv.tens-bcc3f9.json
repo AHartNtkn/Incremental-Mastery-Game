@@ -1,0 +1,57 @@
+{
+ "id": "anchor-aux-column_add_many-p0-pv.tens-bcc3f9",
+ "family": "step:aux:column_add_many:p0[],pv.tens",
+ "numbers": "sampled (the work of add_multi.39d643bd before step s8)",
+ "params": {
+  "inputs": [
+   "given:s7",
+   "given:s6"
+  ],
+  "rule": "add.fact"
+ },
+ "givens": {
+  "a": 68713,
+  "b": 4529,
+  "s1": [
+   3,
+   1,
+   7,
+   8,
+   6
+  ],
+  "s2": [
+   9,
+   2,
+   5,
+   4
+  ],
+  "s3": 12,
+  "s4": "carry",
+  "s5": 2,
+  "s6": 1,
+  "s7": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:s7",
+      "given:s6"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the tens: 3 + 1",
+     "aux": {
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:column_add_many:p0[],pv.tens"
+}

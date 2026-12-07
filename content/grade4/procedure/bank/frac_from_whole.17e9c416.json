@@ -55,7 +55,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "sub_many:p0,p1"
+      "key": "sub_many:p0,p1",
+      "op": "sub.fact"
      }
     },
     {
@@ -68,7 +69,8 @@
      "result": 2,
      "reason": "take the next of the parts taken away from what is left: 3 − 1",
      "aux": {
-      "key": "sub_many:p0,p1"
+      "key": "sub_many:p0,p1",
+      "op": "sub.fact"
      }
     },
     {
@@ -83,7 +85,9 @@
       8
      ],
      "reason": "2 parts of size 1/8 are left: 2/8",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   },
@@ -133,7 +137,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -146,7 +151,8 @@
      "result": 2,
      "reason": "take the known parts together from the whole: 8 − 6",
      "aux": {
-      "key": "missing_part_of:add_many,p0"
+      "key": "missing_part_of:add_many,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -161,7 +167,9 @@
       8
      ],
      "reason": "2 parts of size 1/8 are left: 2/8",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   }

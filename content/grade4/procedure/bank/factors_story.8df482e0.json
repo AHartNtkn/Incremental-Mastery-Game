@@ -30,7 +30,9 @@
      ],
      "result": 24,
      "reason": "24 chairs in equal rows with none left over: the rows times the chairs in each row make 24, so a row can hold any factor of 24",
-     "aux": {}
+     "aux": {
+      "op": "rel.arrays"
+     }
     },
     {
      "id": "s2",
@@ -44,7 +46,8 @@
      ],
      "reason": "1 is a factor of every number: 1 × 24 = 24",
      "aux": {
-      "key": "factor_pairs:p0"
+      "key": "factor_pairs:p0",
+      "op": "fac.one"
      }
     },
     {
@@ -56,7 +59,8 @@
      "result": 2,
      "reason": "the next number to try: 2",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -75,7 +79,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -93,7 +98,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "factor_pairs:p0"
+      "key": "factor_pairs:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -105,7 +111,8 @@
      "result": true,
      "reason": "the ones digit is 4: a number is a multiple of 2 when its ones digit is even",
      "aux": {
-      "key": "factor_pairs:p0[]"
+      "key": "factor_pairs:p0[]",
+      "op": "test.even"
      }
     },
     {
@@ -123,7 +130,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -145,7 +153,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -161,7 +170,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -174,7 +184,8 @@
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -187,7 +198,8 @@
      "result": 0,
      "reason": "take the tens used from the tens there are: 2 − 2: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -200,7 +212,8 @@
      "result": 4,
      "reason": "nothing left over, so the ones are just the 4 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -219,7 +232,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -235,7 +249,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -248,7 +263,8 @@
      "result": 4,
      "reason": "2 × 2 = 4 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -261,7 +277,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 4 − 4: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -274,7 +291,8 @@
      "result": 12,
      "reason": "read the quotient: the groups from each place off the chart: 12",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -286,7 +304,8 @@
      "result": 3,
      "reason": "the next number to try: 3",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -305,7 +324,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -321,7 +341,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "test.divides"
      }
     },
     {
@@ -339,7 +360,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -355,7 +377,8 @@
       "step:s21"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "div.fact"
      }
     },
     {
@@ -367,7 +390,8 @@
      "result": 4,
      "reason": "the next number to try: 4",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -386,7 +410,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -402,7 +427,8 @@
       "step:s24"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "test.divides"
      }
     },
     {
@@ -420,7 +446,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -436,7 +463,8 @@
       "step:s26"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "div.fact"
      }
     },
     {
@@ -448,7 +476,8 @@
      "result": 5,
      "reason": "the next number to try: 5",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -467,7 +496,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -483,7 +513,8 @@
       "step:s29"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "test.divides"
      }
     },
     {
@@ -501,7 +532,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -516,7 +548,8 @@
       "step:s31"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -535,7 +568,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -565,7 +599,9 @@
      "after": [
       "step:s33"
      ],
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -581,7 +617,9 @@
      ],
      "result": 24,
      "reason": "24 chairs in equal rows with none left over: the rows times the chairs in each row make 24, so a row can hold any factor of 24",
-     "aux": {}
+     "aux": {
+      "op": "rel.arrays"
+     }
     },
     {
      "id": "s2",
@@ -595,7 +633,8 @@
      ],
      "reason": "1 is a factor of every number: 1 × 24 = 24",
      "aux": {
-      "key": "factor_pairs:p0"
+      "key": "factor_pairs:p0",
+      "op": "fac.one"
      }
     },
     {
@@ -607,7 +646,8 @@
      "result": 2,
      "reason": "the next number to try: 2",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -626,7 +666,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -644,7 +685,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -663,7 +705,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -679,7 +722,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -692,7 +736,8 @@
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -705,7 +750,8 @@
      "result": 0,
      "reason": "take the tens used from the tens there are: 2 − 2: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -718,7 +764,8 @@
      "result": 4,
      "reason": "nothing left over, so the ones are just the 4 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -737,7 +784,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -753,7 +801,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -766,7 +815,8 @@
      "result": 4,
      "reason": "2 × 2 = 4 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -779,7 +829,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 4 − 4: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -791,7 +842,8 @@
      "result": true,
      "reason": "0 left over: nothing left, so it divides",
      "aux": {
-      "key": "factor_pairs:divide"
+      "key": "factor_pairs:divide",
+      "op": "test.zero"
      }
     },
     {
@@ -809,7 +861,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -825,7 +878,8 @@
       "step:s16"
      ],
      "aux": {
-      "key": "factor_pairs:divide"
+      "key": "factor_pairs:divide",
+      "op": "pv.compose"
      }
     },
     {
@@ -837,7 +891,8 @@
      "result": 3,
      "reason": "the next number to try: 3",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -856,7 +911,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -872,7 +928,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "test.divides"
      }
     },
     {
@@ -890,7 +947,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -906,7 +964,8 @@
       "step:s21"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "div.fact"
      }
     },
     {
@@ -918,7 +977,8 @@
      "result": 4,
      "reason": "the next number to try: 4",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -937,7 +997,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -953,7 +1014,8 @@
       "step:s24"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "test.divides"
      }
     },
     {
@@ -971,7 +1033,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -987,7 +1050,8 @@
       "step:s26"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "div.fact"
      }
     },
     {
@@ -999,7 +1063,8 @@
      "result": 5,
      "reason": "the next number to try: 5",
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -1018,7 +1083,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -1034,7 +1100,8 @@
       "step:s29"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0,p0"
+      "key": "factor_pairs:fac.one#0,p0",
+      "op": "test.divides"
      }
     },
     {
@@ -1052,7 +1119,8 @@
      ],
      "feature": "the number tried divides with nothing left",
      "aux": {
-      "key": "factor_pairs:divides"
+      "key": "factor_pairs:divides",
+      "op": "fac.decide_go_on"
      }
     },
     {
@@ -1067,7 +1135,8 @@
       "step:s31"
      ],
      "aux": {
-      "key": "factor_pairs:fac.one#0"
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
      }
     },
     {
@@ -1086,7 +1155,8 @@
      ],
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": {
-      "key": "factor_pairs:fac.one#0,fac.one#1"
+      "key": "factor_pairs:fac.one#0,fac.one#1",
+      "op": "fac.decide_stop"
      }
     },
     {
@@ -1116,7 +1186,9 @@
      "after": [
       "step:s33"
      ],
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

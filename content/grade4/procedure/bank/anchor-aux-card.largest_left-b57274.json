@@ -1,14 +1,15 @@
 {
  "id": "anchor-aux-card.largest_left-b57274",
  "family": "step:aux:card.largest_left",
- "numbers": "written (the work of round_cards.d1981499 before step s15)",
+ "numbers": "sampled (the work of round_cards.d1981499 before step s15)",
  "params": {
   "inputs": [
    "given:cards#0",
    "given:cards#1",
    "given:cards#2",
    "given:cards#3"
-  ]
+  ],
+  "rule": "card.largest_left"
  },
  "givens": {
   "cards": [
@@ -65,7 +66,9 @@
      ],
      "result": 9,
      "reason": "the largest card not yet tried here: 9",
-     "aux": {}
+     "aux": {
+      "op": "card.largest_left"
+     }
     }
    ]
   }

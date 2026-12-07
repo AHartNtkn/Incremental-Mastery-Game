@@ -36,7 +36,9 @@
       4
      ],
      "reason": "5,172 shared equally among 4: one share times 4 makes 5,172, so the share is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.share_equally"
+     }
     },
     {
      "id": "s2",
@@ -52,7 +54,8 @@
      ],
      "reason": "write the stickers, 5,172, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -71,7 +74,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -87,7 +91,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -100,7 +105,8 @@
      "result": 4,
      "reason": "1 × 4 is 4 thousands used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -113,7 +119,8 @@
      "result": 1,
      "reason": "take the thousands used from the thousands there are: 5 − 4",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -126,7 +133,8 @@
      "result": 11,
      "reason": "1 thousand left and 1 hundred make 11 hundreds",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -145,7 +153,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -161,7 +170,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -174,7 +184,8 @@
      "result": 8,
      "reason": "2 × 4 = 8 hundreds used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -187,7 +198,8 @@
      "result": 3,
      "reason": "take the hundreds used from the hundreds there are: 11 − 8",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -200,7 +212,8 @@
      "result": 37,
      "reason": "3 hundreds left and 7 tens make 37 tens",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -219,7 +232,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -235,7 +249,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -248,7 +263,8 @@
      "result": 36,
      "reason": "9 × 4 = 36 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -263,7 +279,8 @@
      ],
      "reason": "write the tens used, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -282,7 +299,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -298,7 +316,8 @@
       "step:s17"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -317,7 +336,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -333,7 +353,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -346,7 +367,8 @@
      "result": 12,
      "reason": "1 ten left and 2 ones make 12 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -365,7 +387,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -381,7 +404,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -394,7 +418,8 @@
      "result": 12,
      "reason": "3 × 4 = 12 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -407,7 +432,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 12 − 12: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -422,7 +448,8 @@
      "result": 1293,
      "reason": "read the quotient: the groups from each place off the chart: 1293",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     }
    ]

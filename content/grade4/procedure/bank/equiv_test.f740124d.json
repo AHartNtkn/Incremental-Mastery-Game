@@ -52,7 +52,8 @@
      "result": 10,
      "reason": "multiply the numerator by the scale: 5 × 2",
      "aux": {
-      "key": "common_scale:p0,quotient"
+      "key": "common_scale:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -67,7 +68,8 @@
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -79,7 +81,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -103,7 +106,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -116,7 +120,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -134,7 +139,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -150,7 +156,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -168,7 +175,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -184,7 +192,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -198,7 +207,8 @@
      "result": "=",
      "reason": "same-size parts: 10 = 10, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big"
+      "key": "frac_compare:common_scale,compare_big",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -209,7 +219,9 @@
      ],
      "result": true,
      "reason": "the fractions are equivalent only if the relation is =: it is",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   },
@@ -257,7 +269,8 @@
      "result": 10,
      "reason": "multiply the numerator by the scale: 5 × 2",
      "aux": {
-      "key": "frac_compare:p0,quotient"
+      "key": "frac_compare:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -270,7 +283,8 @@
      "result": 8,
      "reason": "multiply the denominator by the scale: 4 × 2",
      "aux": {
-      "key": "frac_compare:p1,quotient"
+      "key": "frac_compare:p1,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -285,7 +299,8 @@
      "result": "=",
      "reason": "the same number of parts, and both in eighths: the parts are the same size, so the fractions are equal",
      "aux": {
-      "key": "frac_compare:multiply,p2,p3"
+      "key": "frac_compare:multiply,p2,p3",
+      "op": "frac.via_numerators"
      }
     },
     {
@@ -296,7 +311,9 @@
      ],
      "result": true,
      "reason": "the fractions are equivalent only if the relation is =: it is",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   }

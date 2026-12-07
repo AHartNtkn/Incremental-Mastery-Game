@@ -1,13 +1,14 @@
 {
  "id": "anchor-aux-eq.write_difference-56ad2d",
  "family": "step:aux:eq.write_difference",
- "numbers": "written (the work of angle_equation.b64b7c04 before step s2)",
+ "numbers": "sampled (the work of angle_equation.b64b7c04 before step s2)",
  "params": {
   "inputs": [
    "given:s1#1",
    "given:s1#2",
    "given:letter"
-  ]
+  ],
+  "rule": "eq.write_difference"
  },
  "givens": {
   "whole": 135,
@@ -50,7 +51,9 @@
      ],
      "result": "135 − 48 = x",
      "reason": "write the equation, with the letter x for the unknown angle",
-     "aux": {}
+     "aux": {
+      "op": "eq.write_difference"
+     }
     }
    ]
   }

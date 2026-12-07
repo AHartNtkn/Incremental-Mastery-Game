@@ -1,14 +1,15 @@
 {
  "id": "anchor-aux-card.smallest_left-2667eb",
  "family": "step:aux:card.smallest_left",
- "numbers": "written (the work of W-round_cards-card.decide_too_small before step s15)",
+ "numbers": "sampled (the work of W-round_cards-card.decide_too_small before step s15)",
  "params": {
   "inputs": [
    "given:cards#0",
    "given:cards#1",
    "given:cards#2",
    "given:cards#3"
-  ]
+  ],
+  "rule": "card.smallest_left"
  },
  "givens": {
   "cards": [
@@ -64,7 +65,9 @@
      ],
      "result": 0,
      "reason": "the smallest card not yet tried here: 0",
-     "aux": {}
+     "aux": {
+      "op": "card.smallest_left"
+     }
     }
    ]
   }

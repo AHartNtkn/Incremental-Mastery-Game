@@ -53,7 +53,8 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "aux": {
-      "key": "common_scale:p2,quotient"
+      "key": "common_scale:p2,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -66,7 +67,8 @@
      "result": ">",
      "reason": "both in sixths: compare how many, 4 and 2",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -80,7 +82,8 @@
      "result": ">",
      "reason": "same-size parts: 4 > 2, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -92,7 +95,9 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -132,7 +137,8 @@
      "result": "<",
      "reason": "each is 2 parts short of a whole: sixths are smaller than thirds, so the first piece missing is smaller",
      "aux": {
-      "key": "frac_compare:missing_part_fact,p1,p3"
+      "key": "frac_compare:missing_part_fact,p1,p3",
+      "op": "frac.via_numerators"
      }
     },
     {
@@ -144,7 +150,8 @@
      "result": ">",
      "reason": "the larger the piece missing from the whole, the smaller the fraction",
      "aux": {
-      "key": "frac_compare:frac.via_numerators"
+      "key": "frac_compare:frac.via_numerators",
+      "op": "frac.via_gap"
      }
     },
     {
@@ -156,7 +163,9 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -183,7 +192,8 @@
      "result": ">",
      "reason": "8 against the 6 parts of the whole: the first fraction is more than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -205,7 +215,8 @@
      "result": "<",
      "reason": "2 against the 3 parts of the whole: the second fraction is less than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -218,7 +229,8 @@
      "result": ">",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -230,7 +242,9 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

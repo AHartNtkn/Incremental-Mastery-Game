@@ -322,6 +322,35 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
+_ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
+
+
+def _where_title(v, types):
+    """A where-step's title in words: the method and where in its layout the inputs stand, or, where no method
+    fixes them, the operation they are chosen for (note 151 §4 (a): a parameter of the run, a digit of one, what a helper
+    or an inner method handed back, or what an earlier step of the method wrote)."""
+    _, head, *where = v.split(":", 2)
+    if not where:
+        return f"{types.get(head, head)}: choosing the inputs"
+    method, pos = head, where[0]
+
+    def say(p):
+        m = re.fullmatch(r"p(\d+)(\[\])?", p)
+        if m:
+            k = int(m.group(1))
+            what = f"the {_ORD[k] if k < len(_ORD) else str(k + 1) + 'th'} number given to it"
+            return f"a digit of {what}" if m.group(2) else what
+        if p == "row":
+            return "the row it wrote"
+        base, _, comp = p.partition("#")
+        base = base.replace("[]", "")
+        said = f"what {types.get(base, base).replace('_', ' ')} gave" if "." in base else f"what {base.replace('_', ' ')} gave"
+        if base == "given":
+            said = "a number the problem gives"
+        return said + (f" (part {int(comp) + 1})" if comp else "") + (", a digit of it" if p.endswith("[]") and base != p else "")
+    return f"{method.replace('_', ' ')}: which inputs ({'; '.join(say(x) for x in pos.split(',') if x)})"
+
+
 def choose_methods(items, aof, base):
     """One method per problem (P "how skills are found"; note 144). A skill is one way of doing something:
     where a problem has several methods, each is a different skill, and a method is in the bag only when some
@@ -329,9 +358,9 @@ def choose_methods(items, aof, base):
     the set of units that lets every sampled problem be solved by one of its methods with the fewest units,
     then the fewest steps over the bank (every unit is a lesson and its reviews for life; a longer method costs
     only its execution). Each problem then keeps its shortest method within that set, and a single-step anchor
-    (family `step:<rule>`) is kept only for a unit in it. Returns (items, units kept, units dropped); raises
-    DagError if two sets tie on both counts, which no rule here settles."""
-    import itertools
+    (family `step:<rule>`) is kept only for a unit in it. Returns (items, units kept, units dropped). Sets that tie
+    on both counts are equal by every measure the objective has: the first by name is taken and the tie is
+    recorded in `choose_methods.ties` (note 144 §2)."""
     # a method's units are its step types (construct.step_types: a pick or a where-step is one of its own)
     units = lambda m: frozenset(aof[t] for s in m["steps"] for t in [s["rule"], *(s.get("pick") or []), s.get("aux")]
                                 if t and t not in base)
@@ -636,12 +665,13 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     # A coupled choice ships the feasible tuple found, its nodes marked provisional with the reason: a playable
     # DAG now is worth more than a least tuple later (decision 2026-12-01 "Process has to earn its place").
     coupled_fams = {F for F, _ in coupled}
-    # dag.json names no problem (procedure/tasks.md §3): a note names the family, never the realization
-    notes = [f"family {F}: a realization was passed over only under the other families' current choices, so this "
-             f"tuple may not be the least (note 67 C2)" for F in sorted(coupled_fams)]
+    # dag.json names nothing sampled, families included (they are problems of the domain, note 147 C5;
+    # procedure/tasks.md §4): a note gives counts; which families they are follows from the bank on the skill side
+    notes = [f"{len(coupled_fams)} families: a realization was passed over only under the other families' current "
+             f"choices, so the tuple may not be the least (note 67 C2)"] if coupled_fams else []
     if readings:
         notes.append(f"{len(readings)} families are readings only, with no step to teach: problems of the domain, "
-                     f"not skills ({', '.join(readings)})")
+                     f"not skills")
     if choose_methods.ties:
         T = choose_methods.ties
         notes.append(f"methods tied on units and steps (note 144 §2): of the unit sets {T}, the first is taught; "
@@ -689,8 +719,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         step_name = names.get("types", {}).get(v)
         if v.startswith("aux:") and step_name is None:
             # a where-step is named by the step it chooses the inputs of, and the method whose layout they are in
-            _, op, *where = v.split(":")
-            step_name = f"{names.get('types', {}).get(op, op)}: which inputs" + (f", in {where[0].replace('_', ' ')} ({where[1]})" if where else "")
+            step_name = _where_title(v, names.get("types", {}))
         node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}

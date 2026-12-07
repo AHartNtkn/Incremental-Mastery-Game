@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-rel.area-b532b7",
  "family": "step:aux:rel.area",
- "numbers": "written (the work of rect_area_units.0dc20a24 before step s1)",
+ "numbers": "sampled (the work of rect_area_units.0dc20a24 before step s1)",
  "params": {
   "inputs": [
    "given:story#0"
-  ]
+  ],
+  "rule": "rel.area"
  },
  "givens": {
   "l": 6,
@@ -44,7 +45,9 @@
       6
      ],
      "reason": "a rectangle 6 by 6 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {}
+     "aux": {
+      "op": "rel.area"
+     }
     }
    ]
   }

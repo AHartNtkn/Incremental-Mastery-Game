@@ -35,7 +35,9 @@
      ],
      "result": 5,
      "reason": "count the equal parts of shape 1: that is the denominator",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s3",
@@ -45,7 +47,9 @@
      ],
      "result": 5,
      "reason": "count the equal parts of shape 2",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s4",
@@ -63,7 +67,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s5",
@@ -76,7 +82,9 @@
      "after": [
       "step:s4"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s6",
@@ -86,7 +94,9 @@
      ],
      "result": 4,
      "reason": "count the shaded parts of shape 2",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s7",
@@ -97,7 +107,9 @@
      ],
      "result": true,
      "reason": "shape 2 has 4 shaded, the same as shape 1",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s8",
@@ -111,7 +123,9 @@
       5
      ],
      "reason": "each shape: 4 parts of size 1/5 is 4/5",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s9",
@@ -128,7 +142,9 @@
       ]
      ],
      "reason": "2 equal groups of 4/5: 2 × 4/5",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

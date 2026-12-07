@@ -115,9 +115,10 @@ def where_step(q, method, st, atom):
     # a file name: the key's punctuation is dropped, and a digest of the key keeps two keys apart
     name = re.sub(r"[^A-Za-z0-9_.-]+", "-", atom).strip("-") + "-" + hashlib.sha1(atom.encode()).hexdigest()[:6]
     return {"id": f"anchor-{name}", "family": f"step:{atom}",
-            "numbers": f"written (the work of {q['id']} before step {st['id']})",
-            # the inputs the method chooses, which the checker accepts: not on the page
-            "params": {"inputs": step["inputs"]}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}
+            "numbers": f"sampled (the work of {q['id']} before step {st['id']})",
+            # the inputs the method chooses, which the checker accepts, and the operation done on them: not on
+            # the page (the key names the operation as the method's text writes it, note 151 §4)
+            "params": {"inputs": step["inputs"], "rule": st["rule"]}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}
 
 
 # Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,

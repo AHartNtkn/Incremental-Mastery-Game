@@ -49,7 +49,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -65,7 +66,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "div.fact"
      }
     },
     {
@@ -78,7 +80,8 @@
      "result": 8,
      "reason": "multiply the numerator by the scale: 2 × 4",
      "aux": {
-      "key": "common_scale:p0,quotient"
+      "key": "common_scale:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -91,7 +94,8 @@
      "result": "=",
      "reason": "both in twelfths: compare how many, 8 and 8",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -105,7 +109,8 @@
      "result": "=",
      "reason": "same-size parts: 8 = 8, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -116,7 +121,9 @@
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   },
@@ -159,7 +166,8 @@
      ],
      "feature": "the numerators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "frac_compare:p0,p2"
+      "key": "frac_compare:p0,p2",
+      "op": "frac.decide_num_same"
      }
     },
     {
@@ -175,7 +183,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "frac_compare:p0,p2"
+      "key": "frac_compare:p0,p2",
+      "op": "div.fact"
      }
     },
     {
@@ -188,7 +197,8 @@
      "result": 8,
      "reason": "multiply the numerator by the scale: 2 × 4",
      "aux": {
-      "key": "frac_compare:p0,quotient"
+      "key": "frac_compare:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -201,7 +211,8 @@
      "result": 12,
      "reason": "multiply the denominator by the scale: 3 × 4",
      "aux": {
-      "key": "frac_compare:p1,quotient"
+      "key": "frac_compare:p1,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -216,7 +227,8 @@
      "result": "=",
      "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal",
      "aux": {
-      "key": "frac_compare:multiply,p2,p3"
+      "key": "frac_compare:multiply,p2,p3",
+      "op": "frac.via_numerators"
      }
     },
     {
@@ -227,7 +239,9 @@
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   }

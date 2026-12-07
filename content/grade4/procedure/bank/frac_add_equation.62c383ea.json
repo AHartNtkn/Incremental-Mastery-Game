@@ -61,7 +61,9 @@
      "after": [
       "step:s1"
      ],
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s3",
@@ -73,7 +75,8 @@
      "result": 5,
      "reason": "add the first of the parts and the second of the parts: 3 + 2",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -87,7 +90,9 @@
      ],
      "result": "3/7 + 2/7 = 5/7",
      "reason": "same-size parts: 3/7 + 2/7 = 5/7",
-     "aux": {}
+     "aux": {
+      "op": "eq.write_frac_sum"
+     }
     }
    ]
   }

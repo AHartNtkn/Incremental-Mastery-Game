@@ -76,7 +76,9 @@
      "after": [
       "step:s2"
      ],
-     "aux": {}
+     "aux": {
+      "op": "rel.take_away"
+     }
     },
     {
      "id": "s4",
@@ -88,7 +90,8 @@
      "result": 4,
      "reason": "take the next of the parts used from what is left: 6 − 2",
      "aux": {
-      "key": "sub_many:p0,p1"
+      "key": "sub_many:p0,p1",
+      "op": "sub.fact"
      }
     },
     {
@@ -101,7 +104,8 @@
      "result": 1,
      "reason": "take the next of the parts used from what is left: 4 − 3",
      "aux": {
-      "key": "sub_many:p0,p1"
+      "key": "sub_many:p0,p1",
+      "op": "sub.fact"
      }
     },
     {
@@ -116,7 +120,9 @@
       6
      ],
      "reason": "1 part of size 1/6 is left: 1/6",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   },
@@ -172,7 +178,9 @@
      "after": [
       "step:s2"
      ],
-     "aux": {}
+     "aux": {
+      "op": "rel.take_away"
+     }
     },
     {
      "id": "s4",
@@ -184,7 +192,8 @@
      "result": 5,
      "reason": "add the second of the parts used and the first of the parts used: 3 + 2",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -197,7 +206,8 @@
      "result": 1,
      "reason": "take the known parts together from the whole: 6 − 5",
      "aux": {
-      "key": "missing_part_of:add_many,p0"
+      "key": "missing_part_of:add_many,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -212,7 +222,9 @@
       6
      ],
      "reason": "1 part of size 1/6 is left: 1/6",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   }

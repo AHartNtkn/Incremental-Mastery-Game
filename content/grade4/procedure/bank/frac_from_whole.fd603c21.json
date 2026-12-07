@@ -57,7 +57,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -71,7 +72,8 @@
      ],
      "reason": "write the next of the parts taken away, 2, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -90,7 +92,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -106,7 +109,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -118,7 +122,8 @@
      "result": 1,
      "reason": "nothing else in the tens: bring the 1 down",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -132,7 +137,8 @@
      ],
      "reason": "write the next of the parts taken away, 7, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -151,7 +157,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -172,7 +179,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -187,7 +195,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -199,7 +208,8 @@
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -212,7 +222,8 @@
      "result": 3,
      "reason": "subtract the ones digits: 10 − 7",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -227,7 +238,9 @@
       12
      ],
      "reason": "3 parts of size 1/12 are left: 3/12",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   },
@@ -277,7 +290,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -290,7 +304,8 @@
      "result": 3,
      "reason": "take the known parts together from the whole: 12 − 9",
      "aux": {
-      "key": "missing_part_of:add_many,p0"
+      "key": "missing_part_of:add_many,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -305,7 +320,9 @@
       12
      ],
      "reason": "3 parts of size 1/12 are left: 3/12",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   }

@@ -50,7 +50,9 @@
       10
      ],
      "reason": "equal groups, 8 and 10, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s2",
@@ -61,7 +63,9 @@
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -77,7 +81,9 @@
       3
      ],
      "reason": "80 in groups of 3: 3 times the number of groups makes 80, so that number is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.how_many_groups"
+     }
     },
     {
      "id": "s4",
@@ -91,7 +97,8 @@
      ],
      "reason": "write the plants, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -110,7 +117,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -126,7 +134,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -139,7 +148,8 @@
      "result": 6,
      "reason": "2 × 3 = 6 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -152,7 +162,8 @@
      "result": 2,
      "reason": "take the tens used from the tens there are: 8 − 6",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -165,7 +176,8 @@
      "result": 20,
      "reason": "2 tens left and 0 ones make 20 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -184,7 +196,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -200,7 +213,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -213,7 +227,8 @@
      "result": 18,
      "reason": "6 × 3 = 18 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -228,7 +243,8 @@
      ],
      "reason": "write the ones used, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -247,7 +263,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -268,7 +285,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -283,7 +301,8 @@
       "step:s15"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -295,7 +314,8 @@
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -308,7 +328,8 @@
      "result": 2,
      "reason": "subtract the ones digits: 10 − 8",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -327,7 +348,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -343,7 +365,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -356,7 +379,8 @@
      "result": 26,
      "reason": "read the quotient: the groups from each place off the chart: 26",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -373,8 +397,10 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item",
-     "aux": {}
+     "feature": "the question needs every item held, and some are left over",
+     "aux": {
+      "op": "rem.decide_drop"
+     }
     },
     {
      "id": "s23",
@@ -387,7 +413,9 @@
      "after": [
       "step:s22"
      ],
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

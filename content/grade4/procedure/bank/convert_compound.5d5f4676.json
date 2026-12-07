@@ -49,7 +49,9 @@
       60
      ],
      "reason": "4 of the large unit is 4 groups of 60 of the small unit",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s3",
@@ -63,7 +65,8 @@
      ],
      "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -76,7 +79,8 @@
      "result": 24,
      "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 4 = 24",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -88,7 +92,8 @@
      "result": 240,
      "reason": "6 tens × 4 = 24 tens, which is 240",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -104,7 +109,9 @@
       39
      ],
      "reason": "240 and 39 are put together: the total is their sum",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s7",
@@ -119,7 +126,8 @@
      ],
      "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -134,7 +142,8 @@
      ],
      "reason": "write the extra minutes, 39, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -147,7 +156,8 @@
      "result": 9,
      "reason": "9 and a 0 in the ones: bring the 9 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -160,7 +170,8 @@
      "result": 7,
      "reason": "add the tens digits: 4 + 3",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -178,7 +189,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -193,7 +205,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -206,7 +219,9 @@
      ],
      "result": 279,
      "reason": "read the sum off the chart: 279",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     }
    ]
   }

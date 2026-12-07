@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-mul.square_fact-110ac6",
  "family": "step:aux:mul.square_fact",
- "numbers": "written (the work of larger_perimeter.43f0e847 before step s9)",
+ "numbers": "sampled (the work of larger_perimeter.43f0e847 before step s9)",
  "params": {
   "inputs": [
    "given:s8#1"
-  ]
+  ],
+  "rule": "mul.square_fact"
  },
  "givens": {
   "A1": 32,
@@ -92,7 +93,9 @@
      ],
      "result": 5,
      "reason": "which number times itself is 25? 5 × 5 = 25",
-     "aux": {}
+     "aux": {
+      "op": "mul.square_fact"
+     }
     }
    ]
   }

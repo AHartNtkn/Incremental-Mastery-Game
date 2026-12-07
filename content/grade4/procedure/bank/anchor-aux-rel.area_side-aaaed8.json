@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-rel.area_side-aaaed8",
  "family": "step:aux:rel.area_side",
- "numbers": "written (the work of side_from_area.3fc98f63 before step s1)",
+ "numbers": "sampled (the work of side_from_area.3fc98f63 before step s1)",
  "params": {
   "inputs": [
    "given:story#0"
-  ]
+  ],
+  "rule": "rel.area_side"
  },
  "givens": {
   "A": 42,
@@ -42,7 +43,9 @@
       6
      ],
      "reason": "a rectangle covers 42 square units and one side is 6: that side times the other makes the area, so the other side is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.area_side"
+     }
     }
    ]
   }

@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-geo.is_square-ad6b8b",
  "family": "step:aux:geo.is_square",
- "numbers": "written (the work of other_rectangle.9d84c0cf before step s9)",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s9)",
  "params": {
   "inputs": [
    "given:s2#0",
    "given:s2#1"
-  ]
+  ],
+  "rule": "geo.is_square"
  },
  "givens": {
   "A": 36,
@@ -42,7 +43,9 @@
      ],
      "result": "square",
      "reason": "the new rectangle is 6 by 6: length and width are equal, so it is a square",
-     "aux": {}
+     "aux": {
+      "op": "geo.is_square"
+     }
     }
    ]
   }

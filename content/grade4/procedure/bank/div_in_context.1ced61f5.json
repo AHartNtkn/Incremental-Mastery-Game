@@ -37,7 +37,9 @@
       6
      ],
      "reason": "254 in groups of 6: 6 times the number of groups makes 254, so that number is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.how_many_groups"
+     }
     },
     {
      "id": "s2",
@@ -52,7 +54,8 @@
      ],
      "reason": "write the number being divided, 254, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -71,7 +74,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -87,7 +91,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "divide:p0[]"
+      "key": "divide:p0[]",
+      "op": "pv.compose"
      }
     },
     {
@@ -106,7 +111,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -122,7 +128,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -135,7 +142,8 @@
      "result": 24,
      "reason": "4 × 6 = 24 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -150,7 +158,8 @@
      ],
      "reason": "write the tens used, 24, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -169,7 +178,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -185,7 +195,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -204,7 +215,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -220,7 +232,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -233,7 +246,8 @@
      "result": 14,
      "reason": "1 ten left and 4 ones make 14 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -252,7 +266,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -268,7 +283,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -281,7 +297,8 @@
      "result": 12,
      "reason": "2 × 6 = 12 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -296,7 +313,8 @@
      ],
      "reason": "write the ones used, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -315,7 +333,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -331,7 +350,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -350,7 +370,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -366,7 +387,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -379,7 +401,8 @@
      "result": 42,
      "reason": "read the quotient: the groups from each place off the chart: 42",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -396,8 +419,10 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item",
-     "aux": {}
+     "feature": "the question needs every item held, and some are left over",
+     "aux": {
+      "op": "rem.decide_drop"
+     }
     },
     {
      "id": "s24",
@@ -410,7 +435,9 @@
      "after": [
       "step:s23"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.next"
+     }
     }
    ]
   }

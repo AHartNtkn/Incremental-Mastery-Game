@@ -38,7 +38,9 @@
       10
      ],
      "reason": "a rectangle 12 by 10 is covered by rows of unit squares: its area is the product of the length and the width",
-     "aux": {}
+     "aux": {
+      "op": "rel.area"
+     }
     },
     {
      "id": "s2",
@@ -49,7 +51,9 @@
      ],
      "result": 120,
      "reason": "12 × 10: each digit moves 1 place up",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s3",
@@ -59,7 +63,9 @@
      ],
      "result": "square feet",
      "reason": "the sides are in feet, so the area is in square feet",
-     "aux": {}
+     "aux": {
+      "op": "unit.area"
+     }
     },
     {
      "id": "s4",
@@ -73,7 +79,9 @@
       "square feet"
      ],
      "reason": "the area and its unit",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

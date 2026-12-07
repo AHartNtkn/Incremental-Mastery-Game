@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-cnt.next-04c063",
  "family": "step:aux:cnt.next",
- "numbers": "written (the work of compare_sum_group.d06fb467 before step s14)",
+ "numbers": "sampled (the work of compare_sum_group.d06fb467 before step s14)",
  "params": {
   "inputs": [
    "given:s6"
-  ]
+  ],
+  "rule": "cnt.next"
  },
  "givens": {
   "a": 8,
@@ -16,7 +17,7 @@
     "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
     "asks": [
      {
-      "situation": "equal_groups_total",
+      "situation": "times_as_many",
       "q": [
        3,
        8
@@ -95,7 +96,9 @@
      ],
      "result": 7,
      "reason": "6 + 1",
-     "aux": {}
+     "aux": {
+      "op": "cnt.next"
+     }
     }
    ]
   }

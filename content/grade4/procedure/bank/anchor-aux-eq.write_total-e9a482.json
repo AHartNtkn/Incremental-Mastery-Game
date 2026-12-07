@@ -1,13 +1,14 @@
 {
  "id": "anchor-aux-eq.write_total-e9a482",
  "family": "step:aux:eq.write_total",
- "numbers": "written (the work of equation_product.5a08293e before step s2)",
+ "numbers": "sampled (the work of equation_product.5a08293e before step s2)",
  "params": {
   "inputs": [
    "given:s1#1",
    "given:s1#2",
    "given:letter"
-  ]
+  ],
+  "rule": "eq.write_total"
  },
  "givens": {
   "k": 3,
@@ -48,7 +49,9 @@
      ],
      "result": "3 × 12 = n",
      "reason": "equal groups: the total is the product, so write 3 × 12 = n",
-     "aux": {}
+     "aux": {
+      "op": "eq.write_total"
+     }
     }
    ]
   }

@@ -1,0 +1,64 @@
+{
+ "id": "anchor-aux-compare_big-p0-p1-042870",
+ "family": "step:aux:compare_big:p0[],p1[]",
+ "numbers": "sampled (the work of W-dec_compare-gate before step s12)",
+ "params": {
+  "inputs": [
+   "given:s6#2",
+   "given:s8#2"
+  ],
+  "rule": "cmp.digits"
+ },
+ "givens": {
+  "x": "6.08",
+  "y": "6.8",
+  "s1": [
+   608,
+   100
+  ],
+  "s2": [
+   68,
+   10
+  ],
+  "s3": "scale one fraction",
+  "s4": 10,
+  "s5": 680,
+  "s6": [
+   8,
+   0,
+   6
+  ],
+  "s7": 3,
+  "s8": [
+   0,
+   8,
+   6
+  ],
+  "s9": 3,
+  "s10": "=",
+  "s11": "line up the places"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s6#2",
+      "given:s8#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 6 and 6",
+     "aux": {
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:compare_big:p0[],p1[]"
+}

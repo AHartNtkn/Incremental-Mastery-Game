@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-test.is_equal-f19d80",
  "family": "step:aux:test.is_equal",
- "numbers": "written (the work of equiv_test.65c100b9 before step s15)",
+ "numbers": "sampled (the work of equiv_test.65c100b9 before step s15)",
  "params": {
   "inputs": [
    "given:s14"
-  ]
+  ],
+  "rule": "test.is_equal"
  },
  "givens": {
   "a_n": 5,
@@ -46,7 +47,9 @@
      ],
      "result": true,
      "reason": "the fractions are equivalent only if the relation is =: it is",
-     "aux": {}
+     "aux": {
+      "op": "test.is_equal"
+     }
     }
    ]
   }

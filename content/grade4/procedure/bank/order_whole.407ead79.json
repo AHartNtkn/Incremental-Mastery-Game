@@ -85,7 +85,8 @@
      "result": 6,
      "reason": "count the places of a number: 6",
      "aux": {
-      "key": "line_up:p0"
+      "key": "line_up:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -97,7 +98,8 @@
      "result": 6,
      "reason": "count the places of a number: 6",
      "aux": {
-      "key": "line_up:p0"
+      "key": "line_up:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -109,7 +111,8 @@
      "result": 6,
      "reason": "count the places of a number: 6",
      "aux": {
-      "key": "line_up:p0"
+      "key": "line_up:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -121,7 +124,8 @@
      "result": 6,
      "reason": "count the places of a number: 6",
      "aux": {
-      "key": "line_up:p0"
+      "key": "line_up:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -141,7 +145,8 @@
      ],
      "reason": "order them by how many places they have: fewer places, smaller number",
      "aux": {
-      "key": "line_up:count_places"
+      "key": "line_up:count_places",
+      "op": "ord.by_places"
      }
     },
     {
@@ -159,7 +164,8 @@
      ],
      "feature": "some numbers are still tied",
      "aux": {
-      "key": "line_up:ord.by_places"
+      "key": "line_up:ord.by_places",
+      "op": "ord.decide_next_place"
      }
     },
     {
@@ -182,7 +188,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "line_up:p0[]"
+      "key": "line_up:p0[]",
+      "op": "ord.by_digit"
      }
     },
     {
@@ -200,7 +207,8 @@
      ],
      "feature": "some numbers are still tied",
      "aux": {
-      "key": "line_up:ord.by_digit"
+      "key": "line_up:ord.by_digit",
+      "op": "ord.decide_next_place"
      }
     },
     {
@@ -223,7 +231,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "line_up:p0[]"
+      "key": "line_up:p0[]",
+      "op": "ord.by_digit"
      }
     },
     {
@@ -241,7 +250,8 @@
      ],
      "feature": "some numbers are still tied",
      "aux": {
-      "key": "line_up:ord.by_digit"
+      "key": "line_up:ord.by_digit",
+      "op": "ord.decide_next_place"
      }
     },
     {
@@ -260,7 +270,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "line_up:p0[]"
+      "key": "line_up:p0[]",
+      "op": "ord.by_digit"
      }
     },
     {
@@ -278,7 +289,8 @@
      ],
      "feature": "some numbers are still tied",
      "aux": {
-      "key": "line_up:ord.by_digit"
+      "key": "line_up:ord.by_digit",
+      "op": "ord.decide_next_place"
      }
     },
     {
@@ -297,7 +309,8 @@
       "step:s16"
      ],
      "aux": {
-      "key": "line_up:p0[]"
+      "key": "line_up:p0[]",
+      "op": "ord.by_digit"
      }
     },
     {
@@ -315,7 +328,8 @@
      ],
      "feature": "some numbers are still tied",
      "aux": {
-      "key": "line_up:ord.by_digit"
+      "key": "line_up:ord.by_digit",
+      "op": "ord.decide_next_place"
      }
     },
     {
@@ -334,7 +348,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "line_up:p0[]"
+      "key": "line_up:p0[]",
+      "op": "ord.by_digit"
      }
     },
     {
@@ -352,7 +367,8 @@
      ],
      "feature": "some numbers are still tied",
      "aux": {
-      "key": "line_up:ord.by_digit"
+      "key": "line_up:ord.by_digit",
+      "op": "ord.decide_next_place"
      }
     },
     {
@@ -375,7 +391,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "line_up:ord.by_digit,ord.by_places,p0"
+      "key": "line_up:ord.by_digit,ord.by_places,p0",
+      "op": "ord.next"
      }
     },
     {
@@ -394,7 +411,8 @@
      "result": 508412,
      "reason": "508,412 comes next",
      "aux": {
-      "key": "line_up:ord.by_digit,ord.by_places,p0"
+      "key": "line_up:ord.by_digit,ord.by_places,p0",
+      "op": "ord.next"
      }
     },
     {
@@ -411,7 +429,8 @@
      "result": 580142,
      "reason": "580,142 comes next",
      "aux": {
-      "key": "line_up:ord.by_digit,ord.by_places,p0"
+      "key": "line_up:ord.by_digit,ord.by_places,p0",
+      "op": "ord.next"
      }
     },
     {
@@ -430,7 +449,9 @@
       581024
      ],
      "reason": "least to greatest",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -463,7 +484,8 @@
      "result": 6,
      "reason": "count the places of the new number: 6",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -491,7 +513,8 @@
      "result": 6,
      "reason": "count the places of a placed number: 6",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -504,7 +527,8 @@
      "result": "=",
      "reason": "6 places and 6 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -522,7 +546,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -538,7 +563,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -556,7 +582,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -572,7 +599,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -590,7 +618,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -611,7 +640,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -628,7 +658,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -656,7 +687,8 @@
      "result": 6,
      "reason": "count the places of the new number: 6",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -669,7 +701,8 @@
      "result": "=",
      "reason": "6 places and 6 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -687,7 +720,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -703,7 +737,8 @@
       "step:s16"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -721,7 +756,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -737,7 +773,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -755,7 +792,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -776,7 +814,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -792,7 +831,8 @@
       "step:s21"
      ],
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -810,7 +850,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -826,7 +867,8 @@
       "step:s23"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -844,7 +886,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -860,7 +903,8 @@
       "step:s25"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -878,7 +922,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -894,7 +939,8 @@
       "step:s27"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -912,7 +958,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -928,7 +975,8 @@
       "step:s29"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -946,7 +994,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -967,7 +1016,8 @@
       "step:s31"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -986,7 +1036,8 @@
       "step:s32"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -1014,7 +1065,8 @@
      "result": 6,
      "reason": "count the places of the new number: 6",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -1027,7 +1079,8 @@
      "result": "=",
      "reason": "6 places and 6 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1045,7 +1098,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -1061,7 +1115,8 @@
       "step:s37"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1079,7 +1134,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -1095,7 +1151,8 @@
       "step:s39"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1113,7 +1170,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -1129,7 +1187,8 @@
       "step:s41"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1147,7 +1206,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -1168,7 +1228,8 @@
       "step:s43"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -1187,7 +1248,8 @@
       "step:s44"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {

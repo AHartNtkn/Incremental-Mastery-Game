@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-card.decide_places_free-ea0ab0",
  "family": "step:aux:card.decide_places_free",
- "numbers": "written (the work of W-round_cards-card.decide_places_free before step s21)",
+ "numbers": "sampled (the work of W-round_cards-card.decide_places_free before step s21)",
  "params": {
   "inputs": [
    "given:s20"
-  ]
+  ],
+  "rule": "card.decide_places_free"
  },
  "givens": {
   "cards": [
@@ -73,7 +74,9 @@
       "no longer binds"
      ],
      "feature": "the cards make fewer places than the greatest number in the range",
-     "aux": {}
+     "aux": {
+      "op": "card.decide_places_free"
+     }
     }
    ]
   }

@@ -1,24 +1,25 @@
 {
  "id": "anchor-aux-cnt.shaded-4ec6b3",
  "family": "step:aux:cnt.shaded",
- "numbers": "written (the work of frac_compare_model.f71f1ebf before step s2)",
+ "numbers": "sampled (the work of frac_compare_model.39e148ed before step s2)",
  "params": {
   "inputs": [
    "given:models#0"
-  ]
+  ],
+  "rule": "cnt.shaded"
  },
  "givens": {
   "models": [
    [
-    5,
-    2
+    4,
+    3
    ],
    [
-    10,
-    4
+    6,
+    2
    ]
   ],
-  "s1": 5
+  "s1": 4
  },
  "traces": [
   {
@@ -31,9 +32,11 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 2,
+     "result": 3,
      "reason": "count the shaded parts of the first model",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     }
    ]
   }

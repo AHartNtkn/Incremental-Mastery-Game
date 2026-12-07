@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-pv.term_hundreds-788afd",
  "family": "step:aux:pv.term_hundreds",
- "numbers": "written (the work of digit_ratio.b6577297 before step s3)",
+ "numbers": "sampled (the work of digit_ratio.b6577297 before step s3)",
  "params": {
   "inputs": [
    "given:s1#2",
    "given:s2"
-  ]
+  ],
+  "rule": "pv.term_hundreds"
  },
  "givens": {
   "a": 48624,
@@ -35,7 +36,9 @@
      ],
      "result": 600,
      "reason": "a 6 in the hundreds is worth 600",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_hundreds"
+     }
     }
    ]
   }

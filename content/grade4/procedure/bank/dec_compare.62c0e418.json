@@ -50,7 +50,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s4",
@@ -68,7 +70,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -80,7 +83,8 @@
      "result": 3,
      "reason": "count the places of one number: 3",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -96,7 +100,8 @@
      ],
      "reason": "write the other number, 195, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -108,7 +113,8 @@
      "result": 3,
      "reason": "count the places of the other number: 3",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -121,7 +127,8 @@
      "result": "=",
      "reason": "3 places and 3 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -139,7 +146,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -155,7 +163,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -173,7 +182,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -189,7 +199,9 @@
      "after": [
       "step:s11"
      ],
-     "aux": {}
+     "aux": {
+      "op": "frac.cmp_like"
+     }
     }
    ]
   }

@@ -34,7 +34,8 @@
      "result": 42,
      "reason": "the thousands digit of the first factor times the ones digit of the second factor: 6 × 7 = 42",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -46,7 +47,8 @@
      "result": 42000,
      "reason": "6 thousands × 7 = 42 thousands, which is 42,000",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -59,7 +61,8 @@
      "result": 14,
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 2 × 7 = 14",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -71,7 +74,8 @@
      "result": 1400,
      "reason": "2 hundreds × 7 = 14 hundreds, which is 1,400",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -84,7 +88,8 @@
      "result": 28,
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 4 × 7 = 28",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -96,7 +101,8 @@
      "result": 280,
      "reason": "4 tens × 7 = 28 tens, which is 280",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -109,7 +115,8 @@
      "result": 21,
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 3 × 7 = 21",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -127,7 +134,8 @@
      ],
      "reason": "write one of the partial products, 42,000, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -144,7 +152,8 @@
      ],
      "reason": "write one of the partial products, 1,400, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -160,7 +169,8 @@
      ],
      "reason": "write one of the partial products, 280, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -175,7 +185,8 @@
      ],
      "reason": "write one of the partial products, 21, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -190,7 +201,8 @@
      "result": 1,
      "reason": "1 and only 0s in the ones: bring the 1 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -203,7 +215,8 @@
      "result": 10,
      "reason": "add the tens digits: 8 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -221,7 +234,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -236,7 +250,8 @@
       "step:s15"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -248,7 +263,8 @@
      "result": 1,
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -261,7 +277,8 @@
      "result": 6,
      "reason": "add the hundreds digits: 4 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -274,7 +291,8 @@
      "result": 7,
      "reason": "and the 1 carried into the hundreds: 6 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -292,7 +310,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -308,7 +327,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -326,7 +346,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -341,7 +362,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -357,7 +379,8 @@
      "result": 43701,
      "reason": "read the sum off the chart: 43701",
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     }
    ]

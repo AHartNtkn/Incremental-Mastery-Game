@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-mul.fact-63bdf4",
  "family": "step:aux:mul.fact",
- "numbers": "written (the work of W-equiv_denominator-gate before step s2)",
+ "numbers": "sampled (the work of W-equiv_denominator-gate before step s2)",
  "params": {
   "inputs": [
    "given:a_d",
    "given:s1"
-  ]
+  ],
+  "rule": "mul.fact"
  },
  "givens": {
   "a_n": 2,
@@ -28,7 +29,9 @@
      ],
      "result": 15,
      "reason": "multiply the denominator by the scale: 5 × 3",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     }
    ]
   }

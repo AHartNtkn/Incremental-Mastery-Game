@@ -31,7 +31,9 @@
      ],
      "result": 90,
      "reason": "read the thousands: “ninety”",
-     "aux": {}
+     "aux": {
+      "op": "name.read"
+     }
     },
     {
      "id": "s3",
@@ -41,7 +43,9 @@
      ],
      "result": 90000,
      "reason": "90 thousand is 90,000",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_thousands"
+     }
     },
     {
      "id": "s4",
@@ -51,7 +55,9 @@
      ],
      "result": 412,
      "reason": "read the rest: “four hundred twelve”",
-     "aux": {}
+     "aux": {
+      "op": "name.read"
+     }
     },
     {
      "id": "s5",
@@ -62,7 +68,9 @@
      ],
      "result": 90412,
      "reason": "add the thousands and the rest: 90000 + 412",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s6",
@@ -79,7 +87,8 @@
      ],
      "reason": "write the number named, 90,412, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -91,7 +100,8 @@
      "result": 5,
      "reason": "count the places of the number named: 5",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -118,7 +128,8 @@
      "result": 5,
      "reason": "count the places of the other number: 5",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -131,7 +142,8 @@
      "result": "=",
      "reason": "5 places and 5 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -149,7 +161,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -165,7 +178,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -183,7 +197,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -199,7 +214,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -217,7 +233,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -233,7 +250,8 @@
       "step:s15"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -251,7 +269,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -266,7 +285,9 @@
      "after": [
       "step:s17"
      ],
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

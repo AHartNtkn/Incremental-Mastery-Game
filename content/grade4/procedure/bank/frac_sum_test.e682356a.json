@@ -45,7 +45,8 @@
       "step:s1"
      ],
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -58,7 +59,8 @@
      "result": 6,
      "reason": "add the next of the parts: 4 + 2",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -70,7 +72,9 @@
      ],
      "result": false,
      "reason": "6 parts and 5 parts",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

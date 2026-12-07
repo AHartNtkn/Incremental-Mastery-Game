@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-unit.factor-0e69a0",
  "family": "step:aux:unit.factor",
- "numbers": "written (the work of order_lengths.c150836f before step s1)",
+ "numbers": "sampled (the work of order_lengths.c150836f before step s1)",
  "params": {
   "inputs": [
    "given:units#1",
    "given:mid"
-  ]
+  ],
+  "rule": "unit.factor"
  },
  "givens": {
   "qs": [
@@ -38,7 +39,9 @@
      ],
      "result": 3,
      "reason": "how many feet in one yard?",
-     "aux": {}
+     "aux": {
+      "op": "unit.factor"
+     }
     }
    ]
   }

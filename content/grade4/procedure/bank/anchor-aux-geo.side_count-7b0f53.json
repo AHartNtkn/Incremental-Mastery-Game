@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-geo.side_count-7b0f53",
  "family": "step:aux:geo.side_count",
- "numbers": "written (the work of other_rectangle.9d84c0cf before step s10)",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s10)",
  "params": {
   "inputs": [
    "given:s9"
-  ]
+  ],
+  "rule": "geo.side_count"
  },
  "givens": {
   "A": 36,
@@ -41,7 +42,9 @@
      ],
      "result": 4,
      "reason": "a square has 4 equal sides",
-     "aux": {}
+     "aux": {
+      "op": "geo.side_count"
+     }
     }
    ]
   }

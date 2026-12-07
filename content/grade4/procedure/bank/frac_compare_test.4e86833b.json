@@ -55,7 +55,8 @@
      "result": 8,
      "reason": "1 × 8 is 8",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -67,7 +68,8 @@
      "result": 80,
      "reason": "1 ten × 8 = 8 tens, which is 80",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -80,7 +82,8 @@
      "result": 16,
      "reason": "the ones digit of the first denominator times the ones digit of the second denominator: 2 × 8 = 16",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -95,7 +98,8 @@
      ],
      "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -110,7 +114,8 @@
      ],
      "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -123,7 +128,8 @@
      "result": 6,
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -136,7 +142,8 @@
      "result": 9,
      "reason": "add the tens digits: 8 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -154,7 +161,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -170,7 +178,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -193,7 +202,8 @@
      "result": 4,
      "reason": "1 × 4 is 4",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -205,7 +215,8 @@
      "result": 40,
      "reason": "1 ten × 4 = 4 tens, which is 40",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -218,7 +229,8 @@
      "result": 8,
      "reason": "the ones digit of the first denominator times the ones digit of the second numerator: 2 × 4 = 8",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -231,7 +243,8 @@
      "result": 48,
      "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -246,7 +259,8 @@
      ],
      "reason": "write one number, 40, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -258,7 +272,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -273,7 +288,8 @@
      ],
      "reason": "write the other number, 48, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -285,7 +301,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -298,7 +315,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -316,7 +334,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -332,7 +351,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -350,7 +370,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -366,7 +387,8 @@
       "step:s24"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -380,7 +402,8 @@
      "result": "<",
      "reason": "same-size parts: 40 < 48, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:common_scale,compare_big"
+      "key": "frac_compare:common_scale,compare_big",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -392,7 +415,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -452,7 +477,8 @@
      "result": 4,
      "reason": "1 × 4 is 4",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -464,7 +490,8 @@
      "result": 40,
      "reason": "1 ten × 4 = 4 tens, which is 40",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -477,7 +504,8 @@
      "result": 8,
      "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 4 = 8",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -490,7 +518,8 @@
      "result": 48,
      "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -515,7 +544,8 @@
      "result": "<",
      "reason": "the same number of parts: forty-eighths are smaller than fortieths, so 20/48 is less than 20/40",
      "aux": {
-      "key": "frac_compare:multiply"
+      "key": "frac_compare:multiply",
+      "op": "frac.via_numerators"
      }
     },
     {
@@ -527,7 +557,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -556,7 +588,8 @@
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -568,7 +601,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -592,7 +626,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -605,7 +640,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -623,7 +659,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -639,7 +676,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -657,7 +695,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -673,7 +712,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -695,7 +735,8 @@
      "result": "=",
      "reason": "8 against the 8 parts of the whole: the second fraction is exactly one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -708,7 +749,8 @@
      "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -720,7 +762,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

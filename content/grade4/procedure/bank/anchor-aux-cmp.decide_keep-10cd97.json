@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-cmp.decide_keep-10cd97",
  "family": "step:aux:cmp.decide_keep",
- "numbers": "written (the work of W-closest_left-cmp.decide_more_places before step s73)",
+ "numbers": "sampled (the work of W-closest_left-cmp.decide_more_places before step s73)",
  "params": {
   "inputs": [
    "given:s71"
-  ]
+  ],
+  "rule": "cmp.decide_keep"
  },
  "givens": {
   "goal": 1004,
@@ -158,7 +159,9 @@
       "keep the one you have"
      ],
      "feature": "the new candidate is closer than the best so far",
-     "aux": {}
+     "aux": {
+      "op": "cmp.decide_keep"
+     }
     }
    ]
   }

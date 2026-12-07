@@ -73,7 +73,8 @@
      "result": "<",
      "reason": "both in tenths: compare how many, 4 and 5",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -87,7 +88,8 @@
      "result": "<",
      "reason": "same-size parts: 4 < 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -99,7 +101,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -126,7 +130,8 @@
      "result": "<",
      "reason": "4 against the 5 parts of the whole: the first fraction is less than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -148,7 +153,8 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -161,7 +167,8 @@
      "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -173,7 +180,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

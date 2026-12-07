@@ -1,0 +1,89 @@
+{
+ "id": "anchor-aux-partial_products-p1-274121",
+ "family": "step:aux:partial_products:p1",
+ "numbers": "sampled (the work of mul_then_add.aff34963 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s2"
+  ],
+  "rule": "pv.split"
+ },
+ "givens": {
+  "n": 15,
+  "p1": 9,
+  "p2": 4,
+  "story": [
+   {
+    "text": "A club buys 15 pens at $9 each",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       15,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and 15 notebooks at $4 each.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       15,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many dollars does it spend in all?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       135,
+       60
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   15,
+   9,
+   4
+  ],
+  "s2": 13,
+  "s3": [
+   5,
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s2"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "partial_products:p1",
+      "op": "pv.split"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:partial_products:p1"
+}

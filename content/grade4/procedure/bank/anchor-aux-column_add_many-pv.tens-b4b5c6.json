@@ -1,0 +1,72 @@
+{
+ "id": "anchor-aux-column_add_many-pv.tens-b4b5c6",
+ "family": "step:aux:column_add_many:pv.tens",
+ "numbers": "sampled (the work of mul_test.263fe151 before step s17)",
+ "params": {
+  "inputs": [
+   "given:s16"
+  ],
+  "rule": "copy"
+ },
+ "givens": {
+  "a": 1508,
+  "b": 7,
+  "c": 10556,
+  "s1": [
+   8,
+   0,
+   5,
+   1
+  ],
+  "s2": 7,
+  "s3": 7000,
+  "s4": 35,
+  "s5": 3500,
+  "s6": 56,
+  "s7": [
+   0,
+   0,
+   0,
+   7
+  ],
+  "s8": [
+   0,
+   0,
+   5,
+   3
+  ],
+  "s9": [
+   6,
+   5
+  ],
+  "s10": 6,
+  "s11": 5,
+  "s12": 5,
+  "s13": 10,
+  "s14": "carry",
+  "s15": 0,
+  "s16": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "copy",
+     "inputs": [
+      "given:s16"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the ten-thousands",
+     "aux": {
+      "key": "column_add_many:pv.tens",
+      "op": "copy"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:column_add_many:pv.tens"
+}

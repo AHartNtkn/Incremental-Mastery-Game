@@ -61,7 +61,9 @@
       9
      ],
      "reason": "equal groups, 15 and 9, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s2",
@@ -75,7 +77,8 @@
      ],
      "reason": "write the number bought, 15, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -88,7 +91,8 @@
      "result": 9,
      "reason": "1 × 9 is 9",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -100,7 +104,8 @@
      "result": 90,
      "reason": "1 ten × 9 = 9 tens, which is 90",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -113,7 +118,8 @@
      "result": 45,
      "reason": "the ones digit of the number bought times the ones digit of the price of a pen: 5 × 9 = 45",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -128,7 +134,8 @@
      ],
      "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -143,7 +150,8 @@
      ],
      "reason": "write the second of the partial products, 45, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -156,7 +164,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -169,7 +178,8 @@
      "result": 13,
      "reason": "add the tens digits: 9 + 4",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -187,7 +197,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -202,7 +213,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -214,7 +226,8 @@
      "result": 1,
      "reason": "the 1 ten of 13 goes to the hundreds as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -226,7 +239,8 @@
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
      "aux": {
-      "key": "column_add_many:pv.tens"
+      "key": "column_add_many:pv.tens",
+      "op": "copy"
      }
     },
     {
@@ -240,7 +254,8 @@
      "result": 135,
      "reason": "read the sum off the chart: 135",
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -256,7 +271,9 @@
       4
      ],
      "reason": "equal groups, 15 and 4, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s16",
@@ -270,7 +287,8 @@
      ],
      "reason": "write the number bought, 15, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -283,7 +301,8 @@
      "result": 4,
      "reason": "1 × 4 is 4",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -295,7 +314,8 @@
      "result": 40,
      "reason": "1 ten × 4 = 4 tens, which is 40",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -308,7 +328,8 @@
      "result": 20,
      "reason": "the ones digit of the number bought times the ones digit of the price of a notebook: 5 × 4 = 20",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -323,7 +344,8 @@
      ],
      "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -338,7 +360,8 @@
      ],
      "reason": "write the second of the partial products, 20, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -351,7 +374,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -364,7 +388,8 @@
      "result": 6,
      "reason": "add the tens digits: 4 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -382,7 +407,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -398,7 +424,8 @@
       "step:s24"
      ],
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -417,7 +444,9 @@
       60
      ],
      "reason": "135 and 60 are put together: the total is their sum",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s27",
@@ -432,7 +461,8 @@
      ],
      "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -447,7 +477,8 @@
      ],
      "reason": "write the cost of the notebooks, 60, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -460,7 +491,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -473,7 +505,8 @@
      "result": 9,
      "reason": "add the tens digits: 3 + 6",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -491,7 +524,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -506,7 +540,8 @@
       "step:s31"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -519,7 +554,9 @@
      ],
      "result": 195,
      "reason": "read the sum off the chart: 195",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     }
    ]
   },
@@ -541,7 +578,9 @@
       4
      ],
      "reason": "15 pens and 15 notebooks: 15 groups of one pen and one notebook",
-     "aux": {}
+     "aux": {
+      "op": "rel.same_count"
+     }
     },
     {
      "id": "s2",
@@ -552,7 +591,9 @@
      ],
      "result": 13,
      "reason": "add the price of a pen and the price of a notebook: 9 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s3",
@@ -566,7 +607,8 @@
      ],
      "reason": "write the number of pairs, 15, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -581,7 +623,8 @@
      ],
      "reason": "write the price of a pair, 13, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p1"
+      "key": "partial_products:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -594,7 +637,8 @@
      "result": 1,
      "reason": "1 × 1 is 1",
      "aux": {
-      "key": "partial_products:p0[],p1[]"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -606,7 +650,8 @@
      "result": 10,
      "reason": "1 ten is 10",
      "aux": {
-      "key": "partial_products:p0[]"
+      "key": "partial_products:p0[]",
+      "op": "pv.term"
      }
     },
     {
@@ -618,7 +663,8 @@
      "result": 10,
      "reason": "1 ten is 10",
      "aux": {
-      "key": "partial_products:p1[]"
+      "key": "partial_products:p1[]",
+      "op": "pv.term"
      }
     },
     {
@@ -631,7 +677,8 @@
      "result": 100,
      "reason": "tens times tens make hundreds",
      "aux": {
-      "key": "partial_products:value"
+      "key": "partial_products:value",
+      "op": "pv.unit_product"
      }
     },
     {
@@ -644,7 +691,8 @@
      "result": 100,
      "reason": "1 hundred: 10 × 10 = 100",
      "aux": {
-      "key": "partial_products:fact_or_one,pv.unit_product"
+      "key": "partial_products:fact_or_one,pv.unit_product",
+      "op": "pv.term"
      }
     },
     {
@@ -657,7 +705,8 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "aux": {
-      "key": "partial_products:p0[],p1[]"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -669,7 +718,8 @@
      "result": 30,
      "reason": "1 ten × 3 = 3 tens, which is 30",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -682,7 +732,8 @@
      "result": 5,
      "reason": "5 × 1 is 5",
      "aux": {
-      "key": "partial_products:p0[],p1[]"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -694,7 +745,8 @@
      "result": 50,
      "reason": "5 × 1 ten = 5 tens, which is 50",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -707,7 +759,8 @@
      "result": 15,
      "reason": "the ones digit of the number of pairs times the ones digit of the price of a pair: 5 × 3 = 15",
      "aux": {
-      "key": "partial_products:p0[],p1[]"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -723,7 +776,8 @@
      ],
      "reason": "write one of the partial products, 100, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -738,7 +792,8 @@
      ],
      "reason": "write one of the partial products, 30, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -753,7 +808,8 @@
      ],
      "reason": "write one of the partial products, 50, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -768,7 +824,8 @@
      ],
      "reason": "write one of the partial products, 15, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -783,7 +840,8 @@
      "result": 5,
      "reason": "5 and only 0s in the ones: bring the 5 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -796,7 +854,8 @@
      "result": 8,
      "reason": "add the tens digits: 3 + 5",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -809,7 +868,8 @@
      "result": 9,
      "reason": "and the next tens digit: 8 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -827,7 +887,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -842,7 +903,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -856,7 +918,8 @@
      "result": 195,
      "reason": "read the sum off the chart: 195",
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     }
    ]

@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-frac_compare-p0-quotient-ea7cf1",
+ "family": "step:aux:frac_compare:p0,quotient",
+ "numbers": "sampled (the work of W-equiv_test-gate before step s3)",
+ "params": {
+  "inputs": [
+   "given:a_n",
+   "given:s2"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a_n": 7,
+  "a_d": 4,
+  "c_n": 14,
+  "c_d": 10,
+  "s1": "scale one fraction",
+  "s2": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:s2"
+     ],
+     "result": 14,
+     "reason": "multiply the numerator by the scale: 7 × 2",
+     "aux": {
+      "key": "frac_compare:p0,quotient",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:p0,quotient"
+}

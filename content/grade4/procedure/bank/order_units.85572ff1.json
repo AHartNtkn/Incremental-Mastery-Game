@@ -24,7 +24,8 @@
      "result": ">",
      "reason": "is a km shorter or longer than a m?",
      "aux": {
-      "key": "insert_all:p0"
+      "key": "insert_all:p0",
+      "op": "unit.compare"
      }
     },
     {
@@ -42,7 +43,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -59,7 +61,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -72,7 +75,8 @@
      "result": "<",
      "reason": "is a mm shorter or longer than a km?",
      "aux": {
-      "key": "insert_all:p0"
+      "key": "insert_all:p0",
+      "op": "unit.compare"
      }
     },
     {
@@ -90,7 +94,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -106,7 +111,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "insert_all:p0"
+      "key": "insert_all:p0",
+      "op": "unit.compare"
      }
     },
     {
@@ -124,7 +130,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -143,7 +150,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -156,7 +164,8 @@
      "result": "<",
      "reason": "is a cm shorter or longer than a km?",
      "aux": {
-      "key": "insert_all:p0"
+      "key": "insert_all:p0",
+      "op": "unit.compare"
      }
     },
     {
@@ -174,7 +183,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -190,7 +200,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "insert_all:p0"
+      "key": "insert_all:p0",
+      "op": "unit.compare"
      }
     },
     {
@@ -208,7 +219,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -224,7 +236,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "insert_all:p0"
+      "key": "insert_all:p0",
+      "op": "unit.compare"
      }
     },
     {
@@ -242,7 +255,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -263,7 +277,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -282,7 +297,9 @@
       "km"
      ],
      "reason": "smallest to largest",
-     "aux": {},
+     "aux": {
+      "op": "ans.state"
+     },
      "after": [
       "step:s3",
       "step:s8",

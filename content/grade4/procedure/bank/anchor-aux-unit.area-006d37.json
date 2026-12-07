@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-unit.area-006d37",
  "family": "step:aux:unit.area",
- "numbers": "written (the work of rect_area_units.0dc20a24 before step s3)",
+ "numbers": "sampled (the work of rect_area_units.0dc20a24 before step s3)",
  "params": {
   "inputs": [
    "given:story#0"
-  ]
+  ],
+  "rule": "unit.area"
  },
  "givens": {
   "l": 6,
@@ -46,7 +47,9 @@
      ],
      "result": "square inches",
      "reason": "the sides are in inches, so the area is in square inches",
-     "aux": {}
+     "aux": {
+      "op": "unit.area"
+     }
     }
    ]
   }

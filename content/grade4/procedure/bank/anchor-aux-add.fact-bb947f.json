@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-add.fact-bb947f",
  "family": "step:aux:add.fact",
- "numbers": "written (the work of mixed_sum_test.7bdfda94 before step s7)",
+ "numbers": "sampled (the work of mixed_sum_test.7bdfda94 before step s7)",
  "params": {
   "inputs": [
    "given:wholes",
    "given:s4"
-  ]
+  ],
+  "rule": "add.fact"
  },
  "givens": {
   "wholes": 1,
@@ -38,7 +39,9 @@
      ],
      "result": 2,
      "reason": "add the whole given and the wholes the parts make: 1 + 1",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     }
    ]
   }

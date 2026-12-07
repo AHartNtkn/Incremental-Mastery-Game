@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-dec.in_units-675856",
  "family": "step:aux:dec.in_units",
- "numbers": "written (the work of dec_plot.0a83b502 before step s2)",
+ "numbers": "sampled (the work of dec_plot.0a83b502 before step s2)",
  "params": {
   "inputs": [
    "given:end",
    "given:s1#1"
-  ]
+  ],
+  "rule": "dec.in_units"
  },
  "givens": {
   "x": "0.4",
@@ -34,7 +35,9 @@
      ],
      "result": 10,
      "reason": "the end, 1, is 10 tenths",
-     "aux": {}
+     "aux": {
+      "op": "dec.in_units"
+     }
     }
    ]
   }

@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-pv.split-43d1ab",
  "family": "step:aux:pv.split",
- "numbers": "written (the work of round_cards.99f4ada2 before step s14)",
+ "numbers": "sampled (the work of round_cards.99f4ada2 before step s14)",
  "params": {
   "inputs": [
    "given:s13"
-  ]
+  ],
+  "rule": "pv.split"
  },
  "givens": {
   "cards": [
@@ -57,7 +58,9 @@
       9
      ],
      "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place",
-     "aux": {}
+     "aux": {
+      "op": "pv.split"
+     }
     }
    ]
   }

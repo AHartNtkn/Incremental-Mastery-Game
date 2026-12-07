@@ -38,7 +38,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -54,7 +55,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -67,7 +69,8 @@
      "result": 7,
      "reason": "1 × 7 is 7 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -80,7 +83,8 @@
      "result": 1,
      "reason": "take the tens used from the tens there are: 8 − 7",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -93,7 +97,8 @@
      "result": 14,
      "reason": "1 ten left and 4 ones make 14 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -112,7 +117,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -128,7 +134,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -141,7 +148,8 @@
      "result": 14,
      "reason": "2 × 7 = 14 ones used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -154,7 +162,8 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 14 − 14: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -165,7 +174,9 @@
      ],
      "result": true,
      "reason": "0 left over: nothing left, so it divides",
-     "aux": {}
+     "aux": {
+      "op": "test.zero"
+     }
     }
    ]
   }

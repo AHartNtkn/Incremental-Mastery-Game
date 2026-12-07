@@ -37,7 +37,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -53,7 +54,8 @@
       "step:s1"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "div.fact"
      }
     },
     {
@@ -66,7 +68,8 @@
      "result": 5,
      "reason": "1 × 5 is 5",
      "aux": {
-      "key": "common_scale:p2,quotient"
+      "key": "common_scale:p2,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -79,7 +82,8 @@
      "result": "<",
      "reason": "both in tenths: compare how many, 4 and 5",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -93,7 +97,8 @@
      "result": "<",
      "reason": "same-size parts: 4 < 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -111,7 +116,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -128,7 +134,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -148,7 +155,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -164,7 +172,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "mul.fact"
      }
     },
     {
@@ -177,7 +186,8 @@
      "result": 6,
      "reason": "multiply the first numerator by the second denominator: 3 × 2",
      "aux": {
-      "key": "common_scale:p0,p3"
+      "key": "common_scale:p0,p3",
+      "op": "mul.fact"
      }
     },
     {
@@ -190,7 +200,8 @@
      "result": 5,
      "reason": "1 × 5 is 5",
      "aux": {
-      "key": "common_scale:p1,p2"
+      "key": "common_scale:p1,p2",
+      "op": "mul.fact"
      }
     },
     {
@@ -203,7 +214,8 @@
      "result": ">",
      "reason": "both in tenths: compare how many, 6 and 5",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -217,7 +229,8 @@
      "result": ">",
      "reason": "same-size parts: 6 > 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -235,7 +248,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -253,7 +267,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -307,7 +322,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -323,7 +339,8 @@
       "step:s1"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "div.fact"
      }
     },
     {
@@ -336,7 +353,8 @@
      "result": 5,
      "reason": "1 × 5 is 5",
      "aux": {
-      "key": "common_scale:p2,quotient"
+      "key": "common_scale:p2,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -349,7 +367,8 @@
      "result": "<",
      "reason": "both in tenths: compare how many, 4 and 5",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -363,7 +382,8 @@
      "result": "<",
      "reason": "same-size parts: 4 < 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -381,7 +401,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -398,7 +419,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -410,7 +432,8 @@
      "result": 6,
      "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -423,7 +446,8 @@
      "result": ">",
      "reason": "6 against the 5 parts of the whole: the first fraction is more than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -435,7 +459,8 @@
      "result": 2,
      "reason": "the second fraction against one half: double its 1 part, 1 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -448,7 +473,8 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -461,7 +487,8 @@
      "result": ">",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -479,7 +506,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -497,7 +525,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -543,7 +572,8 @@
      "result": 8,
      "reason": "the first fraction against one half: double its 4 parts, 4 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -557,7 +587,8 @@
      ],
      "reason": "write one number, 8, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -569,7 +600,8 @@
      "result": 1,
      "reason": "count the places of one number: 1",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -584,7 +616,8 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -596,7 +629,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -609,7 +643,8 @@
      "result": "<",
      "reason": "1 place and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -627,7 +662,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -642,7 +678,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -655,7 +692,8 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -668,7 +706,8 @@
      "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -686,7 +725,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -703,7 +743,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -723,7 +764,8 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "frac.decide_same"
      }
     },
     {
@@ -739,7 +781,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "common_scale:p1,p3"
+      "key": "common_scale:p1,p3",
+      "op": "mul.fact"
      }
     },
     {
@@ -752,7 +795,8 @@
      "result": 6,
      "reason": "multiply the first numerator by the second denominator: 3 × 2",
      "aux": {
-      "key": "common_scale:p0,p3"
+      "key": "common_scale:p0,p3",
+      "op": "mul.fact"
      }
     },
     {
@@ -765,7 +809,8 @@
      "result": 5,
      "reason": "1 × 5 is 5",
      "aux": {
-      "key": "common_scale:p1,p2"
+      "key": "common_scale:p1,p2",
+      "op": "mul.fact"
      }
     },
     {
@@ -778,7 +823,8 @@
      "result": ">",
      "reason": "both in tenths: compare how many, 6 and 5",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -792,7 +838,8 @@
      "result": ">",
      "reason": "same-size parts: 6 > 5, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -810,7 +857,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -828,7 +876,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -874,7 +923,8 @@
      "result": 8,
      "reason": "the first fraction against one half: double its 4 parts, 4 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -888,7 +938,8 @@
      ],
      "reason": "write one number, 8, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -900,7 +951,8 @@
      "result": 1,
      "reason": "count the places of one number: 1",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -915,7 +967,8 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -927,7 +980,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -940,7 +994,8 @@
      "result": "<",
      "reason": "1 place and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -958,7 +1013,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -973,7 +1029,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -986,7 +1043,8 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -999,7 +1057,8 @@
      "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -1017,7 +1076,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -1034,7 +1094,8 @@
       "step:s11"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -1046,7 +1107,8 @@
      "result": 6,
      "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
      "aux": {
-      "key": "against_half:p0"
+      "key": "against_half:p0",
+      "op": "mul.double"
      }
     },
     {
@@ -1059,7 +1121,8 @@
      "result": ">",
      "reason": "6 against the 5 parts of the whole: the first fraction is more than one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1072,7 +1135,8 @@
      "result": ">",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -1090,7 +1154,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -1108,7 +1173,8 @@
       "step:s16"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {

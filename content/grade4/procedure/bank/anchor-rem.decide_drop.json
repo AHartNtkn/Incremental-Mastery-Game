@@ -1,23 +1,23 @@
 {
  "id": "anchor-rem.decide_drop",
  "family": "step:rem.decide_drop",
- "numbers": "written (the inputs of compare_sum_group.d06fb467 step s13)",
+ "numbers": "written (the inputs of add_then_div.984e00d7 step s21)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "How many bags of 5 do they need to hold every pretzel?",
+   "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
    "asks": [
     {
      "situation": "how_many_groups",
      "q": [
-      32,
-      5
+      33,
+      4
      ],
-     "leftover": "must_fit"
+     "leftover": "drop"
     }
    ]
   },
-  "in1": 2
+  "in1": 1
  },
  "traces": [
   {
@@ -31,14 +31,14 @@
       "given:in0",
       "given:in1"
      ],
-     "result": "one more for what is left",
-     "reason": "2 are left over and every one must go somewhere: one more",
+     "result": "drop what is left",
+     "reason": "the 1 left over cannot fill another, and only full ones count",
      "kind": "decision",
      "options": [
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item"
+     "feature": "the question needs every item held, and some are left over"
     }
    ]
   }

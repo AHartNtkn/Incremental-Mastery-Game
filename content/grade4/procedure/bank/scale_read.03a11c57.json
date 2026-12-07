@@ -35,7 +35,9 @@
       4
      ],
      "reason": "200 cut into 4 equal intervals: one interval times 4 makes 200",
-     "aux": {}
+     "aux": {
+      "op": "rel.share_equally"
+     }
     },
     {
      "id": "s3",
@@ -50,7 +52,8 @@
      ],
      "reason": "write the label, 200, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -69,7 +72,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -85,7 +89,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[]"
+      "key": "divide:p0[]",
+      "op": "pv.compose"
      }
     },
     {
@@ -104,7 +109,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -120,7 +126,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -133,7 +140,8 @@
      "result": 20,
      "reason": "5 × 4 = 20 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -146,7 +154,8 @@
      "result": 0,
      "reason": "take the tens used from the tens there are: 20 − 20: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -159,7 +168,8 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -172,7 +182,8 @@
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -185,7 +196,8 @@
      "result": 50,
      "reason": "read the quotient: the groups from each place off the chart: 50",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     },
     {
@@ -210,7 +222,9 @@
       50
      ],
      "reason": "3 intervals of 50 each",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s15",
@@ -224,7 +238,8 @@
      ],
      "reason": "write the amount in each, 50, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -237,7 +252,8 @@
      "result": 15,
      "reason": "the tens digit of the amount in each times the ones digit of the intervals: 5 × 3 = 15",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -249,7 +265,8 @@
      "result": 150,
      "reason": "5 tens × 3 = 15 tens, which is 150",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     }
    ]

@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-dist.decide_from_candidate-4e1c39",
  "family": "step:aux:dist.decide_from_candidate",
- "numbers": "written (the work of W-closest_left-cmp.decide_more_places before step s38)",
+ "numbers": "sampled (the work of W-closest_left-cmp.decide_more_places before step s38)",
  "params": {
   "inputs": [
    "given:s36"
-  ]
+  ],
+  "rule": "dist.decide_from_candidate"
  },
  "givens": {
   "goal": 1004,
@@ -113,7 +114,9 @@
       "take it from the number"
      ],
      "feature": "the candidate is above the number",
-     "aux": {}
+     "aux": {
+      "op": "dist.decide_from_candidate"
+     }
     }
    ]
   }

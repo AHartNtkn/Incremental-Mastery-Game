@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-card.decide_fits_high-8ad9c5",
  "family": "step:aux:card.decide_fits_high",
- "numbers": "written (the work of round_cards.99f4ada2 before step s18)",
+ "numbers": "sampled (the work of round_cards.99f4ada2 before step s18)",
  "params": {
   "inputs": [
    "given:s17"
-  ]
+  ],
+  "rule": "card.decide_fits_high"
  },
  "givens": {
   "cards": [
@@ -67,7 +68,9 @@
       "too big"
      ],
      "feature": "the card is at most the digit of the greatest number in this place",
-     "aux": {}
+     "aux": {
+      "op": "card.decide_fits_high"
+     }
     }
    ]
   }

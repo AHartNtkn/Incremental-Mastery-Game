@@ -61,7 +61,9 @@
       3
      ],
      "reason": "equal groups, 80 and 3, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s2",
@@ -75,7 +77,8 @@
      ],
      "reason": "write the number bought, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -88,7 +91,8 @@
      "result": 24,
      "reason": "the tens digit of the number bought times the ones digit of the price of a pen: 8 × 3 = 24",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -100,7 +104,8 @@
      "result": 240,
      "reason": "8 tens × 3 = 24 tens, which is 240",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -116,7 +121,9 @@
       2
      ],
      "reason": "equal groups, 80 and 2, and the total is wanted: it is the product of the two",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s6",
@@ -130,7 +137,8 @@
      ],
      "reason": "write the number bought, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -143,7 +151,8 @@
      "result": 16,
      "reason": "the tens digit of the number bought times the ones digit of the price of a notebook: 8 × 2 = 16",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -155,7 +164,8 @@
      "result": 160,
      "reason": "8 tens × 2 = 16 tens, which is 160",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -174,7 +184,9 @@
       160
      ],
      "reason": "240 and 160 are put together: the total is their sum",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s10",
@@ -189,7 +201,8 @@
      ],
      "reason": "write the cost of the pens, 240, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -205,7 +218,8 @@
      ],
      "reason": "write the cost of the notebooks, 160, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -218,7 +232,8 @@
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -231,7 +246,8 @@
      "result": 10,
      "reason": "add the tens digits: 4 + 6",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -249,7 +265,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -264,7 +281,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -276,7 +294,8 @@
      "result": 1,
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -289,7 +308,8 @@
      "result": 3,
      "reason": "add the hundreds digits: 2 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -302,7 +322,8 @@
      "result": 4,
      "reason": "and the 1 carried into the hundreds: 3 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -320,7 +341,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -336,7 +358,9 @@
      "after": [
       "step:s19"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     }
    ]
   },
@@ -358,7 +382,9 @@
       2
      ],
      "reason": "80 pens and 80 notebooks: 80 groups of one pen and one notebook",
-     "aux": {}
+     "aux": {
+      "op": "rel.same_count"
+     }
     },
     {
      "id": "s2",
@@ -369,7 +395,9 @@
      ],
      "result": 5,
      "reason": "add the price of a pen and the price of a notebook: 3 + 2",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s3",
@@ -383,7 +411,8 @@
      ],
      "reason": "write the number of pairs, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -396,7 +425,8 @@
      "result": 40,
      "reason": "the tens digit of the number of pairs times the ones digit of the price of a pair: 8 × 5 = 40",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -408,7 +438,8 @@
      "result": 400,
      "reason": "8 tens × 5 = 40 tens, which is 400",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     }
    ]

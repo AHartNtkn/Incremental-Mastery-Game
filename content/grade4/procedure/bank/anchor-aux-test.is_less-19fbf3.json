@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-test.is_less-19fbf3",
  "family": "step:aux:test.is_less",
- "numbers": "written (the work of W-between_test-gate before step s3)",
+ "numbers": "sampled (the work of W-between_test-gate before step s3)",
  "params": {
   "inputs": [
    "given:s1"
-  ]
+  ],
+  "rule": "test.is_less"
  },
  "givens": {
   "lo": [
@@ -39,7 +40,9 @@
      ],
      "result": true,
      "reason": "is the lower number less than the middle one?",
-     "aux": {}
+     "aux": {
+      "op": "test.is_less"
+     }
     }
    ]
   }

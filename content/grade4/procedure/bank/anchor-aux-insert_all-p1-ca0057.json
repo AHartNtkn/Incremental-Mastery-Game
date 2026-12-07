@@ -1,0 +1,58 @@
+{
+ "id": "anchor-aux-insert_all-p1-ca0057",
+ "family": "step:aux:insert_all:p1",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s6)",
+ "params": {
+  "inputs": [
+   "given:s5"
+  ],
+  "rule": "ins.decide_here"
+ },
+ "givens": {
+  "f1": [
+   2,
+   3
+  ],
+  "f2": [
+   3,
+   8
+  ],
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the numerators",
+  "s2": 6,
+  "s3": 16,
+  "s4": 9,
+  "s5": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "given:s5"
+     ],
+     "result": "go lower",
+     "reason": "3/8 is less than 2/3: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "aux": {
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:insert_all:p1"
+}

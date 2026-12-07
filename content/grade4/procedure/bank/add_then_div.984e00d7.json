@@ -50,7 +50,9 @@
       17
      ],
      "reason": "16 and 17 are put together: the total is their sum",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s2",
@@ -64,7 +66,8 @@
      ],
      "reason": "write the second box, 17, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -79,7 +82,8 @@
      ],
      "reason": "write the first box, 16, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -92,7 +96,8 @@
      "result": 13,
      "reason": "add the ones digits: 7 + 6",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -110,7 +115,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -125,7 +131,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -137,7 +144,8 @@
      "result": 1,
      "reason": "the 1 ten of 13 goes to the tens as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -150,7 +158,8 @@
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -163,7 +172,8 @@
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -181,7 +191,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -196,7 +207,9 @@
      "after": [
       "step:s10"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s12",
@@ -212,7 +225,9 @@
       4
      ],
      "reason": "33 in groups of 4: 4 times the number of groups makes 33, so that number is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.how_many_groups"
+     }
     },
     {
      "id": "s13",
@@ -224,7 +239,8 @@
      "result": 8,
      "reason": "how many 4s fit in 33? 8",
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -237,7 +253,8 @@
      "result": 32,
      "reason": "8 groups of 4 use up 32",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -252,7 +269,8 @@
      ],
      "reason": "write what there is, 33, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -267,7 +285,8 @@
      ],
      "reason": "write what is used, 32, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -286,7 +305,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -302,7 +322,8 @@
       "step:s17"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -321,7 +342,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -337,7 +359,8 @@
       "step:s19"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -354,8 +377,10 @@
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "what the question says about every item",
-     "aux": {}
+     "feature": "the question needs every item held, and some are left over",
+     "aux": {
+      "op": "rem.decide_drop"
+     }
     },
     {
      "id": "s22",
@@ -368,7 +393,9 @@
      "after": [
       "step:s21"
      ],
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

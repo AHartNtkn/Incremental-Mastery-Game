@@ -29,7 +29,9 @@
       10
      ],
      "reason": "the first model is cut into 10 equal parts: count the shaded ones",
-     "aux": {}
+     "aux": {
+      "op": "dec.read_model"
+     }
     },
     {
      "id": "s2",
@@ -42,7 +44,9 @@
       100
      ],
      "reason": "the second model is cut into 100 equal parts: count the shaded ones",
-     "aux": {}
+     "aux": {
+      "op": "dec.read_model"
+     }
     },
     {
      "id": "s3",
@@ -60,7 +64,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s4",
@@ -74,7 +80,9 @@
      "after": [
       "step:s3"
      ],
-     "aux": {}
+     "aux": {
+      "op": "div.fact"
+     }
     },
     {
      "id": "s5",
@@ -85,7 +93,9 @@
      ],
      "result": 90,
      "reason": "9 × 10: each digit moves 1 place up",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s6",
@@ -99,7 +109,9 @@
       6
      ],
      "reason": "90/100 + 6/100",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -118,7 +130,9 @@
       10
      ],
      "reason": "the first model is cut into 10 equal parts: count the shaded ones",
-     "aux": {}
+     "aux": {
+      "op": "dec.read_model"
+     }
     },
     {
      "id": "s2",
@@ -131,7 +145,9 @@
       100
      ],
      "reason": "the second model is cut into 100 equal parts: count the shaded ones",
-     "aux": {}
+     "aux": {
+      "op": "dec.read_model"
+     }
     },
     {
      "id": "s3",
@@ -149,7 +165,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s4",
@@ -162,7 +180,9 @@
      "after": [
       "step:s3"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.tenths_as_hundredths"
+     }
     },
     {
      "id": "s5",
@@ -176,7 +196,9 @@
       6
      ],
      "reason": "90/100 + 6/100",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

@@ -1,0 +1,40 @@
+{
+ "id": "anchor-aux-divide-div.qdigit-p1-29f4e5",
+ "family": "step:aux:divide:div.qdigit,p1",
+ "numbers": "sampled (the work of div_exact.89d1ed80 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1",
+   "given:b"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a": 36,
+  "b": 4,
+  "s1": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s1",
+      "given:b"
+     ],
+     "result": 36,
+     "reason": "9 groups of 4 use up 36",
+     "aux": {
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:div.qdigit,p1"
+}

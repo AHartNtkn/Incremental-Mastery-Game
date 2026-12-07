@@ -41,7 +41,9 @@
       28
      ],
      "reason": "65 and 49 and 28 are put together: the total is their sum",
-     "aux": {}
+     "aux": {
+      "op": "rel.join"
+     }
     },
     {
      "id": "s2",
@@ -55,7 +57,8 @@
      ],
      "reason": "write one of the parts, 65, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -70,7 +73,8 @@
      ],
      "reason": "write one of the parts, 49, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -85,7 +89,8 @@
      ],
      "reason": "write one of the parts, 28, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -98,7 +103,8 @@
      "result": 14,
      "reason": "add the ones digits: 5 + 9",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -111,7 +117,8 @@
      "result": 22,
      "reason": "and the next ones digit: 14 + 8",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -129,7 +136,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -144,7 +152,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -156,7 +165,8 @@
      "result": 2,
      "reason": "the 2 tens of 22 go to the tens as 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -169,7 +179,8 @@
      "result": 10,
      "reason": "add the tens digits: 6 + 4",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -182,7 +193,8 @@
      "result": 12,
      "reason": "and the next tens digit: 10 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -195,7 +207,8 @@
      "result": 14,
      "reason": "and the 2 carried into the tens: 12 + 2",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens"
+      "key": "column_add_many:p0[],pv.tens",
+      "op": "add.fact"
      }
     },
     {
@@ -213,7 +226,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -228,7 +242,8 @@
       "step:s13"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -240,7 +255,8 @@
      "result": 1,
      "reason": "the 1 ten of 14 goes to the hundreds as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -252,7 +268,8 @@
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
      "aux": {
-      "key": "column_add_many:pv.tens"
+      "key": "column_add_many:pv.tens",
+      "op": "copy"
      }
     },
     {
@@ -266,7 +283,8 @@
      "result": 142,
      "reason": "read the sum off the chart: 142",
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     }
    ]

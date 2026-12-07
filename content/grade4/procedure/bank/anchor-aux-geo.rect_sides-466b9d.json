@@ -1,49 +1,24 @@
 {
  "id": "anchor-aux-geo.rect_sides-466b9d",
  "family": "step:aux:geo.rect_sides",
- "numbers": "written (the work of W-area_perimeter-gate before step s3)",
+ "numbers": "sampled (the work of other_rectangle.9d84c0cf before step s5)",
  "params": {
   "inputs": [
-   "given:story#1",
-   "given:story#0"
-  ]
+   "given:l",
+   "given:s1"
+  ],
+  "rule": "geo.rect_sides_from"
  },
  "givens": {
-  "l": 7,
-  "w": 3,
-  "story": [
-   {
-    "text": "A rectangle is 7 units long and 3 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
-    "asks": [
-     {
-      "situation": "area",
-      "q": [
-       7,
-       3
-      ]
-     },
-     {
-      "situation": "perimeter",
-      "q": [
-       7,
-       3,
-       7,
-       3
-      ]
-     }
-    ]
-   }
+  "A": 36,
+  "l": 4,
+  "s1": 9,
+  "s2": [
+   1,
+   36
   ],
-  "s1": [
-   "×",
-   7,
-   3
-  ],
-  "s2": 21
+  "s3": false,
+  "s4": false
  },
  "traces": [
   {
@@ -52,19 +27,21 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "geo.rect_sides",
+     "rule": "geo.rect_sides_from",
      "inputs": [
-      "given:story#1",
-      "given:story#0"
+      "given:l",
+      "given:s1"
      ],
      "result": [
-      7,
-      3,
-      7,
-      3
+      4,
+      9,
+      4,
+      9
      ],
-     "reason": "a rectangle has two sides of 7 and two of 3",
-     "aux": {}
+     "reason": "the first rectangle has two sides of 4 and two of 9",
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     }
    ]
   }

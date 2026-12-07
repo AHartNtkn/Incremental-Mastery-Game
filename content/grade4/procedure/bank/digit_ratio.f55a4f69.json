@@ -35,7 +35,9 @@
      ],
      "result": 2,
      "reason": "find the 4 in the first number: it is in the hundreds",
-     "aux": {}
+     "aux": {
+      "op": "pv.place_of"
+     }
     },
     {
      "id": "s3",
@@ -46,7 +48,9 @@
      ],
      "result": 400,
      "reason": "a 4 in the hundreds is worth 400",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_hundreds"
+     }
     },
     {
      "id": "s4",
@@ -72,7 +76,9 @@
      ],
      "result": 3,
      "reason": "find the 4 in the second number: it is in the thousands",
-     "aux": {}
+     "aux": {
+      "op": "pv.place_of"
+     }
     },
     {
      "id": "s6",
@@ -83,7 +89,9 @@
      ],
      "result": 4000,
      "reason": "a 4 in the thousands is worth 4,000",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_thousands"
+     }
     },
     {
      "id": "s7",
@@ -94,7 +102,9 @@
      ],
      "result": 10,
      "reason": "4,000 is 10 times 400: each place is ten times the one to its right",
-     "aux": {}
+     "aux": {
+      "op": "pv.place_ratio"
+     }
     }
    ]
   }

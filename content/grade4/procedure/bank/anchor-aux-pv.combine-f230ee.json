@@ -1,7 +1,7 @@
 {
  "id": "anchor-aux-pv.combine-f230ee",
  "family": "step:aux:pv.combine",
- "numbers": "written (the work of from_expanded.e58bfa29 before step s1)",
+ "numbers": "sampled (the work of from_expanded.e58bfa29 before step s1)",
  "params": {
   "inputs": [
    "given:terms#0",
@@ -9,7 +9,8 @@
    "given:terms#2",
    "given:terms#3",
    "given:terms#4"
-  ]
+  ],
+  "rule": "pv.combine"
  },
  "givens": {
   "terms": [
@@ -37,7 +38,9 @@
      ],
      "result": 705219,
      "reason": "no two of them share a place: write each digit in its place, 705,219",
-     "aux": {}
+     "aux": {
+      "op": "pv.combine"
+     }
     }
    ]
   }

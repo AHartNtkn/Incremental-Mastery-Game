@@ -1,0 +1,56 @@
+{
+ "id": "anchor-aux-column_sub-p0-p1-cbf6a2",
+ "family": "step:aux:column_sub:p0[],p1[]",
+ "numbers": "sampled (the work of to_mixed.6a27f867 before step s6)",
+ "params": {
+  "inputs": [
+   "given:s4#0",
+   "given:s5#0"
+  ],
+  "rule": "sub.decide_no_regroup"
+ },
+ "givens": {
+  "n": 13,
+  "d": 3,
+  "s1": "make a whole",
+  "s2": 4,
+  "s3": 12,
+  "s4": [
+   3,
+   1
+  ],
+  "s5": [
+   2,
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "given:s4#0",
+      "given:s5#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": {
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:column_sub:p0[],p1[]"
+}

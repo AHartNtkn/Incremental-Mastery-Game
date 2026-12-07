@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-dec.read_model-effb92",
  "family": "step:aux:dec.read_model",
- "numbers": "written (the work of th_expr_model.47a4af3e before step s1)",
+ "numbers": "sampled (the work of th_expr_model.47a4af3e before step s1)",
  "params": {
   "inputs": [
    "given:models#0"
-  ]
+  ],
+  "rule": "dec.read_model"
  },
  "givens": {
   "models": [
@@ -35,7 +36,9 @@
       10
      ],
      "reason": "the first model is cut into 10 equal parts: count the shaded ones",
-     "aux": {}
+     "aux": {
+      "op": "dec.read_model"
+     }
     }
    ]
   }

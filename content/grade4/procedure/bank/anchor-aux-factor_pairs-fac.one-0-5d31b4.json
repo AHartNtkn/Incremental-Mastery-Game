@@ -1,0 +1,40 @@
+{
+ "id": "anchor-aux-factor_pairs-fac.one-0-5d31b4",
+ "family": "step:aux:factor_pairs:fac.one#0",
+ "numbers": "sampled (the work of W-factors-test.ends_0_or_5 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#0"
+  ],
+  "rule": "cnt.next"
+ },
+ "givens": {
+  "n": 77,
+  "s1": [
+   1,
+   77
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": {
+      "key": "factor_pairs:fac.one#0",
+      "op": "cnt.next"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:factor_pairs:fac.one#0"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "anchor-aux-frac_compare-missing_part_fact-p1-p3-1b3d78",
+ "family": "step:aux:frac_compare:missing_part_fact,p1,p3",
+ "numbers": "sampled (the work of frac_compare_test.0867a477 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1",
+   "given:a_d",
+   "given:s2",
+   "given:c_d"
+  ],
+  "rule": "frac.via_numerators"
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 4,
+  "op": "<",
+  "c_n": 4,
+  "c_d": 5,
+  "s1": 1,
+  "s2": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:s1",
+      "given:a_d",
+      "given:s2",
+      "given:c_d"
+     ],
+     "result": ">",
+     "reason": "each is 1 part short of a whole: fourths are larger than fifths, so the first piece missing is larger",
+     "aux": {
+      "key": "frac_compare:missing_part_fact,p1,p3",
+      "op": "frac.via_numerators"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:missing_part_fact,p1,p3"
+}

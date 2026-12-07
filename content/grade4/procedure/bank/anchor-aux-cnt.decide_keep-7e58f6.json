@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-cnt.decide_keep-7e58f6",
  "family": "step:aux:cnt.decide_keep",
- "numbers": "written (the work of dec_less_model.4b0db178 before step s5)",
+ "numbers": "sampled (the work of dec_less_model.4b0db178 before step s5)",
  "params": {
   "inputs": [
    "given:s4"
-  ]
+  ],
+  "rule": "cnt.decide_keep"
  },
  "givens": {
   "model": [
@@ -39,7 +40,9 @@
       "try another"
      ],
      "feature": "the number is above the lower bound and below the upper one",
-     "aux": {}
+     "aux": {
+      "op": "cnt.decide_keep"
+     }
     }
    ]
   }

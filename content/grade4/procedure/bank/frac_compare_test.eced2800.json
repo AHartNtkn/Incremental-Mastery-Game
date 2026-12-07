@@ -53,7 +53,8 @@
      "result": 6,
      "reason": "1 × 6 is 6",
      "aux": {
-      "key": "common_scale:p2,quotient"
+      "key": "common_scale:p2,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -66,7 +67,8 @@
      "result": "<",
      "reason": "both in twelfths: compare how many, 5 and 6",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -80,7 +82,8 @@
      "result": "<",
      "reason": "same-size parts: 5 < 6, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -92,7 +95,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -121,7 +126,8 @@
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -133,7 +139,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -157,7 +164,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -170,7 +178,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -188,7 +197,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -204,7 +214,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -222,7 +233,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -238,7 +250,8 @@
       "step:s9"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -260,7 +273,8 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "aux": {
-      "key": "against_half:mul.double,p1"
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
      }
     },
     {
@@ -273,7 +287,8 @@
      "result": "<",
      "reason": "where each falls against one half settles it",
      "aux": {
-      "key": "frac_compare:against_half"
+      "key": "frac_compare:against_half",
+      "op": "frac.via_benchmark"
      }
     },
     {
@@ -285,7 +300,9 @@
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

@@ -30,7 +30,9 @@
      ],
      "result": 60000,
      "reason": "6 of the 10,000s: 6 × 10,000 = 60,000, each digit moved 4 places up",
-     "aux": {}
+     "aux": {
+      "op": "pv.times_pow10"
+     }
     },
     {
      "id": "s2",
@@ -41,7 +43,9 @@
      ],
      "result": 300,
      "reason": "3 of the 100s: 3 × 100 = 300, each digit moved 2 places up",
-     "aux": {}
+     "aux": {
+      "op": "pv.times_pow10"
+     }
     },
     {
      "id": "s3",
@@ -52,7 +56,9 @@
      ],
      "result": 80,
      "reason": "8 of the 10s: 8 × 10 = 80, each digit moved 1 place up",
-     "aux": {}
+     "aux": {
+      "op": "pv.times_pow10"
+     }
     },
     {
      "id": "s4",
@@ -63,7 +69,9 @@
      ],
      "result": 1,
      "reason": "1 × 1 is 1",
-     "aux": {}
+     "aux": {
+      "op": "mul.one"
+     }
     },
     {
      "id": "s5",
@@ -77,7 +85,8 @@
      "result": 60381,
      "reason": "no two of them share a place: write each digit in its place, 60,381",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -100,7 +109,9 @@
      ],
      "result": 60,
      "reason": "read the thousands: “sixty”",
-     "aux": {}
+     "aux": {
+      "op": "name.read"
+     }
     },
     {
      "id": "s8",
@@ -110,7 +121,9 @@
      ],
      "result": 60000,
      "reason": "60 thousand is 60,000",
-     "aux": {}
+     "aux": {
+      "op": "pv.term_thousands"
+     }
     },
     {
      "id": "s9",
@@ -120,7 +133,9 @@
      ],
      "result": 381,
      "reason": "read the rest: “three hundred eighty-one”",
-     "aux": {}
+     "aux": {
+      "op": "name.read"
+     }
     },
     {
      "id": "s10",
@@ -131,7 +146,9 @@
      ],
      "result": 60381,
      "reason": "add the thousands and the rest: 60000 + 381",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s11",
@@ -142,7 +159,9 @@
      ],
      "result": true,
      "reason": "60,381 and 60,381",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

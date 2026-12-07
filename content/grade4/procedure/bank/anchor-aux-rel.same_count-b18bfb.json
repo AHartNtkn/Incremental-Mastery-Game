@@ -1,13 +1,14 @@
 {
  "id": "anchor-aux-rel.same_count-b18bfb",
  "family": "step:aux:rel.same_count",
- "numbers": "written (the work of mul_then_add.eb4008c6 before step s1)",
+ "numbers": "sampled (the work of mul_then_add.eb4008c6 before step s1)",
  "params": {
   "inputs": [
    "given:story#0",
    "given:story#1",
    "given:story#2"
-  ]
+  ],
+  "rule": "rel.same_count"
  },
  "givens": {
   "n": 80,
@@ -71,7 +72,9 @@
       2
      ],
      "reason": "80 pens and 80 notebooks: 80 groups of one pen and one notebook",
-     "aux": {}
+     "aux": {
+      "op": "rel.same_count"
+     }
     }
    ]
   }

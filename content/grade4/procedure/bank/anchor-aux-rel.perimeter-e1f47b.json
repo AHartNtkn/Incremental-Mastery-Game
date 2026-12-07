@@ -1,13 +1,14 @@
 {
  "id": "anchor-aux-rel.perimeter-e1f47b",
  "family": "step:aux:rel.perimeter",
- "numbers": "written (the work of W-area_perimeter-gate before step s4)",
+ "numbers": "sampled (the work of W-area_perimeter-gate before step s4)",
  "params": {
   "inputs": [
    "given:story#1",
    "given:story#0",
    "given:s3"
-  ]
+  ],
+  "rule": "rel.perimeter"
  },
  "givens": {
   "l": 7,
@@ -73,7 +74,9 @@
       3
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     }
    ]
   }

@@ -1,0 +1,73 @@
+{
+ "id": "anchor-aux-frac_compare-against_one-09ecb0",
+ "family": "step:aux:frac_compare:against_one",
+ "numbers": "sampled (the work of whole_times_test.173ddda0 before step s17)",
+ "params": {
+  "inputs": [
+   "given:s7",
+   "given:s15"
+  ],
+  "rule": "frac.via_benchmark"
+ },
+ "givens": {
+  "k": 5,
+  "a_n": 3,
+  "a_d": 4,
+  "m": 1,
+  "c_n": 15,
+  "c_d": 20,
+  "s1": 15,
+  "s2": [
+   15,
+   4
+  ],
+  "s3": [
+   5,
+   1
+  ],
+  "s4": 2,
+  "s5": [
+   4
+  ],
+  "s6": 1,
+  "s7": ">",
+  "s8": "more places wins",
+  "s9": [
+   5,
+   1
+  ],
+  "s10": 2,
+  "s11": [
+   0,
+   2
+  ],
+  "s12": 2,
+  "s13": "=",
+  "s14": "line up the places",
+  "s15": "<",
+  "s16": "settled"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "given:s7",
+      "given:s15"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "aux": {
+      "key": "frac_compare:against_one",
+      "op": "frac.via_benchmark"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac_compare:against_one"
+}

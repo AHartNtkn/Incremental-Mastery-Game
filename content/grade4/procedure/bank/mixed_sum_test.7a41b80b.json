@@ -46,7 +46,8 @@
       "step:s1"
      ],
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -65,7 +66,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -90,7 +92,9 @@
      ],
      "result": true,
      "reason": "7 parts over and 7 parts over",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s6",
@@ -101,7 +105,9 @@
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match",
-     "aux": {}
+     "aux": {
+      "op": "logic.and"
+     }
     }
    ]
   },
@@ -151,7 +157,8 @@
      "result": 12,
      "reason": "add the next of the parts: 8 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -164,7 +171,8 @@
      "result": 15,
      "reason": "add the next of the parts: 12 + 3",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -177,7 +185,8 @@
      "result": 15,
      "reason": "add the parts in the wholes and the extra parts: 8 + 7",
      "aux": {
-      "key": "to_improper:p1,whole_as#0"
+      "key": "to_improper:p1,whole_as#0",
+      "op": "add.fact"
      }
     },
     {
@@ -189,7 +198,9 @@
      ],
      "result": true,
      "reason": "15 parts and 15 parts",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

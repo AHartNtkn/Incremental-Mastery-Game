@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-round_half-p0-0cd13d",
+ "family": "step:aux:round_half:p0[]",
+ "numbers": "sampled (the work of round.fd6a37fc before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#0"
+  ],
+  "rule": "pv.zero_out"
+ },
+ "givens": {
+  "n": 231198,
+  "unit": 1000,
+  "s1": [
+   8,
+   9,
+   1,
+   1,
+   3,
+   2
+  ],
+  "s2": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "given:s1#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones",
+     "aux": {
+      "key": "round_half:p0[]",
+      "op": "pv.zero_out"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:round_half:p0[]"
+}

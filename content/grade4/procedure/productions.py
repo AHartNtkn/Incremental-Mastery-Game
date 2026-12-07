@@ -279,7 +279,10 @@ PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "p
            "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
            "area_side": "factor", "square_side": "factor", "square_area": "square",
            # an equation with an unknown addend, read as a missing part (review 9 M-5); a square's perimeter, 4 × side
-           "equation_addend": "part", "square_perimeter": "product", "add_to_make": "part"}
+           "equation_addend": "part", "square_perimeter": "product", "add_to_make": "part",
+           # "k times as many as a": a comparison of two quantities, not groups (one quantity is a multiple of the
+           # other), so its own recognition, though it finds its unknown by the same operation (LOG item 45)
+           "times_as_many": "product"}
 INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷", "square": "√"}
 
 def _missing_mul(k, total):
@@ -609,13 +612,12 @@ PRODUCTIONS = {
     "card.largest_left": dict(role="recognize", arity=None, run=lambda v: max(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
     "card.smallest_left": dict(role="recognize", arity=None, run=lambda v: min(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
     # whether a bound of the range still limits the places below (input: the card against the bound's digit)
-    "card.decide_low_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", ">")),
-    "card.decide_low_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", ">")),
-    "card.decide_high_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", "<")),
+    # (one decision for either bound: the same feature, options and rule, the card equal to the bound's digit)
+    "card.decide_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("<", "=", ">")),
+    "card.decide_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("<", "=", ">")),
     # the greatest number in the range has more places than the cards fill: it limits no place (input: the
     # count of cards against the bound's places; review 22 L-3)
     "card.decide_places_free": _decision(lambda v: "no longer binds" if v[0] == "<" else "still binds", "no longer binds", 1, lambda v: v[0] in ("<", "=", ">")),
-    "card.decide_high_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", "<")),
     "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
                                  check=lambda v, r: r == "compare the sizes of the parts" and _numerators_apply(*v)),
     # the same number of parts (inputs: the two denominators): the fewer the parts in a whole, the larger each
@@ -820,10 +822,9 @@ for _k, _v in PRODUCTIONS.items():
 
 
 def _where_step(name):
-    """A where-step's single-step problem (family step:aux:<operation>[:<method>:<positions>], note 151 §5): the
+    """A where-step's single-step problem (family step:aux:<method>:<positions> or step:aux:<operation>, note 151 §5): the
     work so far is on the page and the operation's inputs are to be chosen; a choice is accepted when the
     operation on it gives what it gives on the inputs the method chooses (the problem's params)."""
-    prod = PRODUCTIONS[name.split(":")[2]]
 
     def value(g, ref):
         _, _, rest = ref.partition(":")
@@ -831,6 +832,7 @@ def _where_step(name):
         return g[k][int(comp)] if comp else g[k]
 
     def chk(g, p, r):
+        prod = PRODUCTIONS[p["rule"]]       # the operation the method did on its inputs (the key names its call)
         vals = [value(g, ref) for ref in p["inputs"]]
         return prod["run"](vals) == r if "run" in prod else prod["check"](vals, r)
     return chk
@@ -856,8 +858,7 @@ ONE_DECISION = {
     'ang.decide_inner': ['ang.decide_inner', 'ang.decide_outer'],
     'card.decide_fits_high': ['card.decide_fits_high', 'card.decide_too_big'],
     'card.decide_fits_low': ['card.decide_fits_low', 'card.decide_too_small'],
-    'card.decide_high_binds': ['card.decide_high_binds', 'card.decide_high_free'],
-    'card.decide_low_binds': ['card.decide_low_binds', 'card.decide_low_free'],
+    'card.decide_binds': ['card.decide_binds', 'card.decide_free'],
     'cmp.decide_keep': ['cmp.decide_keep', 'cmp.decide_take'],
     'cmp.decide_more_places': ['cmp.decide_more_places', 'cmp.decide_same_places'],
     'cmp.decide_next_place': ['cmp.decide_next_place', 'cmp.decide_settled'],
@@ -894,7 +895,7 @@ PRODUCTIONS["cnt.decide_keep"]["domain"] = [[a] for a in "<=>"] + [[a, b] for a 
 _CARRIERS = {"sign": ["<", "=", ">"], "truth": [True, False], "side": ["left", "right"], "digit": list(range(10))}
 for _rule, (_carrier, _arity) in {
         "card.decide_places_free": ("sign", 1), "card.decide_fits_high": ("sign", 1), "card.decide_fits_low": ("sign", 1),
-        "card.decide_high_binds": ("sign", 1), "card.decide_low_binds": ("sign", 1), "cmp.decide_keep": ("sign", 1),
+        "card.decide_binds": ("sign", 1), "cmp.decide_keep": ("sign", 1),
         "cmp.decide_more_places": ("sign", 1), "cmp.decide_next_place": ("sign", 1), "dist.decide_from_candidate": ("sign", 1),
         "frac.via_gap": ("sign", 1), "ins.decide_here": ("sign", 1), "mix.decide_wholes_differ": ("sign", 1),
         "rnd.decide_down_half": ("sign", 1), "test.is_equal": ("sign", 1), "test.is_greater": ("sign", 1),
@@ -968,10 +969,8 @@ PORTS = {
     'ans.state': [["decimal*"], ["number", "number", "word*"], ["number", "numbers", "word*"], ["number", "numbers*"], ["number", "word*"], ["number*"], ["numbers", "number", "word*"], ["numbers", "numbers", "word*"], ["numbers*"], ["word", "number*"], ["word*"]],
     'card.decide_fits_high': [["word"]],
     'card.decide_fits_low': [["word"]],
-    'card.decide_high_binds': [["word"]],
-    'card.decide_high_free': [["word"]],
-    'card.decide_low_binds': [["word"]],
-    'card.decide_low_free': [["word"]],
+    'card.decide_binds': [["word"]],
+    'card.decide_free': [["word"]],
     'card.decide_places_free': [["word"]],
     'card.decide_too_big': [["word"]],
     'card.decide_too_small': [["word"]],
@@ -1117,6 +1116,7 @@ PORTS = {
     'rel.area_side': [["clause*"]],
     'rel.arrays': [["clause"]],
     'rel.equal_groups_total': [["clause", "clause", "number*"], ["clause", "number*"], ["clause*"], ["number*"]],
+    'rel.times_as_many': [["clause", "clause", "number*"], ["clause", "number*"], ["clause*"], ["number*"]],
     'rel.equation_addend': [["clause*"]],
     'rel.how_many_groups': [["clause", "clause", "number*"], ["clause*"], ["number*"], ["clause", "clause", "clause", "number*"]],
     'rel.join': [["clause", "clause", "clause", "number*"], ["clause", "number*"], ["clause*"], ["clause", "clause", "number*"]],

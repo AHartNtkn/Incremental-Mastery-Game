@@ -39,7 +39,9 @@
       90
      ],
      "reason": "135 in all, and 90 of it known: the rest is the missing part",
-     "aux": {}
+     "aux": {
+      "op": "rel.missing_part"
+     }
     },
     {
      "id": "s2",
@@ -51,7 +53,9 @@
      ],
      "result": "135 − 90 = x",
      "reason": "write the equation, with the letter x for the unknown angle",
-     "aux": {}
+     "aux": {
+      "op": "eq.write_difference"
+     }
     },
     {
      "id": "s3",
@@ -66,7 +70,8 @@
      ],
      "reason": "write the whole, 135, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -81,7 +86,8 @@
      ],
      "reason": "write the known part, 90, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -94,7 +100,8 @@
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -113,7 +120,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -134,7 +142,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.decide_lend_here"
      }
     },
     {
@@ -149,7 +158,8 @@
       "step:s7"
      ],
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.lend"
      }
     },
     {
@@ -161,7 +171,8 @@
      "result": 13,
      "reason": "the ten you took joins the tens: 3 becomes 13",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "pv.add_ten"
      }
     },
     {
@@ -174,7 +185,8 @@
      "result": 4,
      "reason": "subtract the tens digits: 13 − 9",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -186,7 +198,9 @@
      ],
      "result": 45,
      "reason": "read the difference off the chart: 45",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s12",
@@ -200,7 +214,9 @@
       45
      ],
      "reason": "the equation and the measure",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

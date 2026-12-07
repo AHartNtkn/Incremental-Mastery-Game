@@ -26,7 +26,9 @@
      ],
      "result": 8,
      "reason": "count the equal parts of shape 1: that is the denominator",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s2",
@@ -36,7 +38,9 @@
      ],
      "result": 8,
      "reason": "count the equal parts of shape 2",
-     "aux": {}
+     "aux": {
+      "op": "cnt.parts"
+     }
     },
     {
      "id": "s3",
@@ -54,7 +58,9 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
-     "aux": {}
+     "aux": {
+      "op": "frac.decide_same"
+     }
     },
     {
      "id": "s4",
@@ -67,7 +73,9 @@
      "after": [
       "step:s3"
      ],
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s5",
@@ -77,7 +85,9 @@
      ],
      "result": 2,
      "reason": "count the shaded parts of the second model",
-     "aux": {}
+     "aux": {
+      "op": "cnt.shaded"
+     }
     },
     {
      "id": "s6",
@@ -88,7 +98,9 @@
      ],
      "result": 5,
      "reason": "take the parts taken away from the parts: 7 − 2",
-     "aux": {}
+     "aux": {
+      "op": "sub.fact"
+     }
     },
     {
      "id": "s7",
@@ -102,7 +114,9 @@
       8
      ],
      "reason": "5 parts of size 1/8 is 5/8",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     }
    ]
   }

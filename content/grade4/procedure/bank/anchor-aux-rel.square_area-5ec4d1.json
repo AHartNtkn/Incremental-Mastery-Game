@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-rel.square_area-5ec4d1",
  "family": "step:aux:rel.square_area",
- "numbers": "written (the work of larger_perimeter.43f0e847 before step s8)",
+ "numbers": "sampled (the work of larger_perimeter.43f0e847 before step s8)",
  "params": {
   "inputs": [
    "given:story#0"
-  ]
+  ],
+  "rule": "rel.square_area"
  },
  "givens": {
   "A1": 32,
@@ -91,7 +92,9 @@
       25
      ],
      "reason": "a square covers 25 square units: its side times itself makes 25",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_area"
+     }
     }
    ]
   }

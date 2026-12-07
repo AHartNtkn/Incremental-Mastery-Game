@@ -65,7 +65,9 @@
       4
      ],
      "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.area_side"
+     }
     },
     {
      "id": "s2",
@@ -76,7 +78,9 @@
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32",
-     "aux": {}
+     "aux": {
+      "op": "div.fact"
+     }
     },
     {
      "id": "s3",
@@ -93,7 +97,9 @@
       8
      ],
      "reason": "a rectangle has two sides of 4 and two of 8",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s4",
@@ -111,7 +117,9 @@
       8
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s5",
@@ -123,7 +131,8 @@
      "result": 12,
      "reason": "add the next of the sides: 4 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -136,7 +145,8 @@
      "result": 16,
      "reason": "add the next of the sides: 12 + 4",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -149,7 +159,8 @@
      "result": 24,
      "reason": "add the next of the sides: 16 + 8",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -163,7 +174,9 @@
       25
      ],
      "reason": "a square covers 25 square units: its side times itself makes 25",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_area"
+     }
     },
     {
      "id": "s9",
@@ -173,7 +186,9 @@
      ],
      "result": 5,
      "reason": "which number times itself is 25? 5 × 5 = 25",
-     "aux": {}
+     "aux": {
+      "op": "mul.square_fact"
+     }
     },
     {
      "id": "s10",
@@ -199,7 +214,9 @@
       5
      ],
      "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_perimeter"
+     }
     },
     {
      "id": "s12",
@@ -210,7 +227,9 @@
      ],
      "result": 20,
      "reason": "multiply the sides by the side: 4 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s13",
@@ -224,7 +243,8 @@
      ],
      "reason": "write one number, 24, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -236,7 +256,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -251,7 +272,8 @@
      ],
      "reason": "write the other number, 20, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -263,7 +285,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -276,7 +299,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -294,7 +318,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -310,7 +335,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -328,7 +354,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -344,7 +371,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -361,7 +389,9 @@
       ">"
      ],
      "reason": "both perimeters and which is larger",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -381,7 +411,9 @@
       4
      ],
      "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.area_side"
+     }
     },
     {
      "id": "s2",
@@ -392,7 +424,9 @@
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32",
-     "aux": {}
+     "aux": {
+      "op": "div.fact"
+     }
     },
     {
      "id": "s3",
@@ -409,7 +443,9 @@
       8
      ],
      "reason": "a rectangle has two sides of 4 and two of 8",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s4",
@@ -427,7 +463,9 @@
       8
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s5",
@@ -438,7 +476,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s6",
@@ -449,7 +489,9 @@
      ],
      "result": 16,
      "reason": "add the width and the same again: 8 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s7",
@@ -460,7 +502,9 @@
      ],
      "result": 24,
      "reason": "add two widths and two lengths: 16 + 8",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s8",
@@ -473,7 +517,9 @@
       25
      ],
      "reason": "a square covers 25 square units: its side times itself makes 25",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_area"
+     }
     },
     {
      "id": "s9",
@@ -483,7 +529,9 @@
      ],
      "result": 5,
      "reason": "which number times itself is 25? 5 × 5 = 25",
-     "aux": {}
+     "aux": {
+      "op": "mul.square_fact"
+     }
     },
     {
      "id": "s10",
@@ -509,7 +557,9 @@
       5
      ],
      "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_perimeter"
+     }
     },
     {
      "id": "s12",
@@ -520,7 +570,9 @@
      ],
      "result": 20,
      "reason": "multiply the sides by the side: 4 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s13",
@@ -534,7 +586,8 @@
      ],
      "reason": "write one number, 24, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -546,7 +599,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -561,7 +615,8 @@
      ],
      "reason": "write the other number, 20, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -573,7 +628,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -586,7 +642,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -604,7 +661,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -620,7 +678,8 @@
       "step:s18"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -638,7 +697,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -654,7 +714,8 @@
       "step:s20"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -671,7 +732,9 @@
       ">"
      ],
      "reason": "both perimeters and which is larger",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -691,7 +754,9 @@
       4
      ],
      "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.area_side"
+     }
     },
     {
      "id": "s2",
@@ -702,7 +767,9 @@
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32",
-     "aux": {}
+     "aux": {
+      "op": "div.fact"
+     }
     },
     {
      "id": "s3",
@@ -719,7 +786,9 @@
       8
      ],
      "reason": "a rectangle has two sides of 4 and two of 8",
-     "aux": {}
+     "aux": {
+      "op": "geo.rect_sides"
+     }
     },
     {
      "id": "s4",
@@ -737,7 +806,9 @@
       8
      ],
      "reason": "the distance around is the sum of the 4 sides",
-     "aux": {}
+     "aux": {
+      "op": "rel.perimeter"
+     }
     },
     {
      "id": "s5",
@@ -748,7 +819,9 @@
      ],
      "result": 12,
      "reason": "add the width and the length: 8 + 4",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s6",
@@ -762,7 +835,8 @@
      ],
      "reason": "write a length and a width, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -775,7 +849,8 @@
      "result": 4,
      "reason": "add the ones digits: 2 + 2",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -793,7 +868,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -809,7 +885,8 @@
       "step:s8"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -827,7 +904,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -842,7 +920,9 @@
      "after": [
       "step:s10"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s12",
@@ -855,7 +935,9 @@
       25
      ],
      "reason": "a square covers 25 square units: its side times itself makes 25",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_area"
+     }
     },
     {
      "id": "s13",
@@ -865,7 +947,9 @@
      ],
      "result": 5,
      "reason": "which number times itself is 25? 5 × 5 = 25",
-     "aux": {}
+     "aux": {
+      "op": "mul.square_fact"
+     }
     },
     {
      "id": "s14",
@@ -891,7 +975,9 @@
       5
      ],
      "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_perimeter"
+     }
     },
     {
      "id": "s16",
@@ -902,7 +988,9 @@
      ],
      "result": 20,
      "reason": "multiply the sides by the side: 4 × 5",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s17",
@@ -916,7 +1004,8 @@
      ],
      "reason": "write one number, 24, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -928,7 +1017,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -943,7 +1033,8 @@
      ],
      "reason": "write the other number, 20, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -955,7 +1046,8 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -968,7 +1060,8 @@
      "result": "=",
      "reason": "2 places and 2 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -986,7 +1079,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -1002,7 +1096,8 @@
       "step:s22"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1020,7 +1115,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -1036,7 +1132,8 @@
       "step:s24"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1053,7 +1150,9 @@
       ">"
      ],
      "reason": "both perimeters and which is larger",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

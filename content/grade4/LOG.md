@@ -1266,19 +1266,18 @@ failed the translation on one high finding and three medium ones.
     inputs are not all whole givens: inside a taught method (`@taught` in
     `tools/teacher.py`) keyed by the method and the inputs' positions in
     its layout, read off the method's text; outside every method by the
-    operation alone. 268 where-step types on the 374 sampled problems;
-    each is anchored by the step on the work it came from, the earlier
-    steps done. With them the bag is 327 skills (124 one-step, 203
-    where-steps) and 197 edges, each where-step after the step it
-    chooses the inputs of. Two methods for a whole less several known
-    parts (take each away in turn, add the known parts first) now differ
-    by one where-step each and tie on units and steps; the first by name
-    is taught (note 144 §2).
+    operation as the text's call names it. Each is anchored by the step
+    on the sampled work it came from, the earlier steps done (item 92
+    gives the counts).
 
 91. **The third independent review of the bag** (2026-12-07). Nine findings;
     what was done with each:
-    - *Steps passable by copying an input.* A step whose result is one of
-      its inputs, or its inputs in order, is a reading (P §7.16 rule 9):
+    - *Steps passable by copying an input.* A step whose result is its
+      input on its whole domain, of the same sort and written nowhere new,
+      is a reading (P §7.16 rule 9); a step that holds only on a law's
+      special premise (× 1, + 0, a number less itself, same-size parts
+      compared as their counts) is a step, since the premise is what the
+      learner must know:
       a numerator read as a count of parts (`frac.unit_count`), counting
       ticks on to a count already found (`line.count_on`), one interval up
       a scale (`scale.one_interval`) and an angle's degrees read from its
@@ -1301,9 +1300,10 @@ failed the translation on one high finding and three medium ones.
       `pv.hundredths_as_tenths`, item 78); a count of tens as a number is
       `pv.term_tens`; `pv.times10` is gone.
     - *Nodes titled from families and anchored by sampled problems.* Every
-      atom's anchor is a problem written for its step alone
-      (`construct.anchor_order`, note 147 C5), and a node is titled by its
-      step's name.
+      one-step atom's anchor is a problem written for its step alone
+      (`construct.anchor_order`, note 147 C5); a where-step's anchor is its
+      step on the sampled work it came from (item 90), which stays on the
+      skill side. A node is titled by its step's name.
     - *A declared family equivalence with a false reason.* Removed:
       under ruling 10 no family is a node.
     - *A sampled trace's chart crossing as a step's layout.* Grade 4 has
@@ -1324,3 +1324,46 @@ failed the translation on one high finding and three medium ones.
       stated symbol; and each `test.is_*` has its own conclusion
       predicate.
     - *No edges, all nodes provisional.* The where-steps are note 151's.
+
+92. **The fourth and fifth independent reviews of the bag** (2026-12-07).
+    What was done with each finding:
+    - *A where-step split by the values.* A where-step chosen by a taught
+      method is keyed `aux:<method>:<positions>` (note 151 §4): which
+      operation the values call for (a fact, a digit added on to a larger
+      number, + 0; rounding down or up) is not the binding's. Outside
+      every method the key is the operation as the text's call names it
+      (`teacher.step`'s `site`). A one-digit factor is its own one-cell
+      row, so its digit is taken by the same rule as a longer factor's.
+    - *One move under two names.* `card.decide_low_binds` and
+      `card.decide_high_binds` are one decision, `card.decide_binds`
+      (same feature, options and rule). The per-place terms stay apart:
+      x ↦ 10x and x ↦ 100x are two schemas (item 70). Counting back by one
+      (`cnt.prev`) is one schema whatever the number's size, so lending
+      one and the number just before 10,500 are one type (P §7.3).
+    - *A multiplicative comparison read as equal groups.* "k times as
+      many as a" is its own recognition, `rel.times_as_many`.
+    - *Assumed structure.* `card.put`'s place is counted from the ones
+      (the cards not yet placed, less one), for any number of cards.
+      `geo.name_angle` names every figure: `geo.name_figure`.
+    - *Sampled material on the problem side.* The families' checkers are
+      in `checkers.py`, the families in `tools/catalog.py` (the ordering
+      methods moved to `tools/teacher.py`), and both are excluded from the
+      problem side (procedure/tasks.md §4). `names.json` holds step names
+      only, and `dag.json`'s notes count families without naming them.
+    - *Reasons and titles.* Every one-step anchor's reason is written in
+      the learner's terms (`tools/single_step.py`), and a where-step's
+      title says in words where its inputs stand.
+    - *Steps passable by copying an input* (× 1, + 0, the same-size
+      comparison, a number by itself). Kept: each holds only on a law's
+      special premise (P §7.16 rule 9; item 91). That a problem of such a
+      step can be passed by copying is the problem side's to rule out
+      (its guess bound), not a reason to drop the skill.
+    - *No node is a whole method.* Kept: a whole problem is a problem of
+      the domain, and a combination is a skill only for the step it
+      needs beyond its parts (ruling 10); in a taught method that step is
+      the choice of inputs, which the where-steps are.
+    The bag: 264 skills (124 one-step, 140 where-steps, 79 of them
+    `aux:<operation>`) and 137 edges, each where-step after the operation
+    its anchor does. 193 where-step types on the sampled problems (88
+    `aux:<operation>`). Eight unit sets of 264 tie on units; steps pick
+    one (note 144 §4).

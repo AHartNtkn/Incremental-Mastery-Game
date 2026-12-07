@@ -53,7 +53,8 @@
      "result": 4,
      "reason": "multiply the numerator by the scale: 2 × 2",
      "aux": {
-      "key": "common_scale:p0,quotient"
+      "key": "common_scale:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -66,7 +67,8 @@
      "result": "=",
      "reason": "both in sixths: compare how many, 4 and 4",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -80,7 +82,8 @@
      "result": "=",
      "reason": "same-size parts: 4 = 4, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -92,7 +95,9 @@
      ],
      "result": true,
      "reason": "the statement says =; the fractions say =",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -140,7 +145,8 @@
      "result": 4,
      "reason": "multiply the numerator by the scale: 2 × 2",
      "aux": {
-      "key": "frac_compare:p0,quotient"
+      "key": "frac_compare:p0,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -153,7 +159,8 @@
      "result": 6,
      "reason": "multiply the denominator by the scale: 3 × 2",
      "aux": {
-      "key": "frac_compare:p1,quotient"
+      "key": "frac_compare:p1,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -168,7 +175,8 @@
      "result": "=",
      "reason": "the same number of parts, and both in sixths: the parts are the same size, so the fractions are equal",
      "aux": {
-      "key": "frac_compare:multiply,p2,p3"
+      "key": "frac_compare:multiply,p2,p3",
+      "op": "frac.via_numerators"
      }
     },
     {
@@ -180,7 +188,9 @@
      ],
      "result": true,
      "reason": "the statement says =; the fractions say =",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

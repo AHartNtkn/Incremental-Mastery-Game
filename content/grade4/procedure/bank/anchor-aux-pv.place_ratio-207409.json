@@ -1,35 +1,36 @@
 {
  "id": "anchor-aux-pv.place_ratio-207409",
  "family": "step:aux:pv.place_ratio",
- "numbers": "written (the work of digit_ratio.b6577297 before step s7)",
+ "numbers": "sampled (the work of digit_ratio.33414317 before step s7)",
  "params": {
   "inputs": [
    "given:s6",
    "given:s3"
-  ]
+  ],
+  "rule": "pv.place_ratio"
  },
  "givens": {
-  "a": 48624,
-  "b": 56273,
-  "digit": 6,
+  "a": 17960,
+  "b": 72305,
+  "digit": 7,
   "s1": [
-   4,
-   2,
+   0,
    6,
-   8,
-   4
-  ],
-  "s2": 2,
-  "s3": 600,
-  "s4": [
-   3,
+   9,
    7,
-   2,
-   6,
-   5
+   1
   ],
-  "s5": 3,
-  "s6": 6000
+  "s2": 3,
+  "s3": 7000,
+  "s4": [
+   5,
+   0,
+   3,
+   2,
+   7
+  ],
+  "s5": 4,
+  "s6": 70000
  },
  "traces": [
   {
@@ -44,8 +45,10 @@
       "given:s3"
      ],
      "result": 10,
-     "reason": "6,000 is 10 times 600: each place is ten times the one to its right",
-     "aux": {}
+     "reason": "70,000 is 10 times 7,000: each place is ten times the one to its right",
+     "aux": {
+      "op": "pv.place_ratio"
+     }
     }
    ]
   }

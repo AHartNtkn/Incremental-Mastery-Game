@@ -31,7 +31,9 @@
      ],
      "result": 3,
      "reason": "how many feet in one yard?",
-     "aux": {}
+     "aux": {
+      "op": "unit.factor"
+     }
     },
     {
      "id": "s2",
@@ -46,7 +48,9 @@
       3
      ],
      "reason": "3 of the large unit is 3 groups of 3 of the small unit",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s3",
@@ -57,7 +61,9 @@
      ],
      "result": 9,
      "reason": "multiply the number of big units by the small units in one: 3 × 3",
-     "aux": {}
+     "aux": {
+      "op": "mul.fact"
+     }
     },
     {
      "id": "s4",
@@ -82,7 +88,9 @@
       12
      ],
      "reason": "9 of the large unit is 9 groups of 12 of the small unit",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s6",
@@ -96,7 +104,8 @@
      ],
      "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -109,7 +118,8 @@
      "result": 9,
      "reason": "1 × 9 is 9",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -121,7 +131,8 @@
      "result": 90,
      "reason": "1 ten × 9 = 9 tens, which is 90",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -134,7 +145,8 @@
      "result": 18,
      "reason": "the ones digit of the small units in one times the ones digit of the number of big units: 2 × 9 = 18",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -149,7 +161,8 @@
      ],
      "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -164,7 +177,8 @@
      ],
      "reason": "write the second of the partial products, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -177,7 +191,8 @@
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -190,7 +205,8 @@
      "result": 10,
      "reason": "add the tens digits: 9 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -208,7 +224,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -223,7 +240,8 @@
       "step:s14"
      ],
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
      }
     },
     {
@@ -235,7 +253,8 @@
      "result": 1,
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens"
      }
     },
     {
@@ -247,7 +266,8 @@
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
      "aux": {
-      "key": "column_add_many:pv.tens"
+      "key": "column_add_many:pv.tens",
+      "op": "copy"
      }
     },
     {
@@ -261,7 +281,8 @@
      "result": 108,
      "reason": "read the sum off the chart: 108",
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -277,7 +298,9 @@
       12
      ],
      "reason": "8 of the large unit is 8 groups of 12 of the small unit",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s20",
@@ -291,7 +314,8 @@
      ],
      "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
      "aux": {
-      "key": "partial_products:p0"
+      "key": "partial_products:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -304,7 +328,8 @@
      "result": 8,
      "reason": "1 × 8 is 8",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -316,7 +341,8 @@
      "result": 80,
      "reason": "1 ten × 8 = 8 tens, which is 80",
      "aux": {
-      "key": "partial_products:fact_or_one"
+      "key": "partial_products:fact_or_one",
+      "op": "pv.term"
      }
     },
     {
@@ -329,7 +355,8 @@
      "result": 16,
      "reason": "the ones digit of the small units in one times the ones digit of the number of big units: 2 × 8 = 16",
      "aux": {
-      "key": "partial_products:p0[],p1"
+      "key": "partial_products:p0[],p1[]",
+      "op": "mul.fact"
      }
     },
     {
@@ -344,7 +371,8 @@
      ],
      "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -359,7 +387,8 @@
      ],
      "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_add_many:p0"
+      "key": "column_add_many:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -372,7 +401,8 @@
      "result": 6,
      "reason": "6 and a 0 in the ones: bring the 6 down",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -385,7 +415,8 @@
      "result": 9,
      "reason": "add the tens digits: 8 + 1",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
      }
     },
     {
@@ -403,7 +434,8 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "aux": {
-      "key": "column_add_many:p0[]"
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
      }
     },
     {
@@ -419,7 +451,8 @@
       "step:s28"
      ],
      "aux": {
-      "key": "add_many:column_add_many"
+      "key": "add_many:column_add_many",
+      "op": "pv.compose"
      }
     },
     {
@@ -435,7 +468,8 @@
      ],
      "reason": "write one number, 108, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -447,7 +481,8 @@
      "result": 3,
      "reason": "count the places of one number: 3",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -463,7 +498,8 @@
      ],
      "reason": "write the other number, 120, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -475,7 +511,8 @@
      "result": 3,
      "reason": "count the places of the other number: 3",
      "aux": {
-      "key": "compare_big:p1"
+      "key": "compare_big:p1",
+      "op": "pv.count_places"
      }
     },
     {
@@ -488,7 +525,8 @@
      "result": "=",
      "reason": "3 places and 3 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -506,7 +544,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -522,7 +561,8 @@
       "step:s35"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -540,7 +580,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -556,7 +597,8 @@
       "step:s37"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -574,7 +616,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -595,7 +638,8 @@
       "step:s39"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -612,7 +656,8 @@
       "step:s40"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -627,7 +672,8 @@
      ],
      "reason": "write one number, 96, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -639,7 +685,8 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -652,7 +699,8 @@
      "result": "<",
      "reason": "2 places and 3 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -670,7 +718,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -691,7 +740,8 @@
       "step:s45"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -707,7 +757,8 @@
       "step:s46"
      ],
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -725,7 +776,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -746,7 +798,8 @@
       "step:s48"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -765,7 +818,8 @@
       "step:s49"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -781,7 +835,8 @@
      ],
      "reason": "write one number, 100, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -793,7 +848,8 @@
      "result": 3,
      "reason": "count the places of one number: 3",
      "aux": {
-      "key": "compare_big:p0"
+      "key": "compare_big:p0",
+      "op": "pv.count_places"
      }
     },
     {
@@ -806,7 +862,8 @@
      "result": "=",
      "reason": "3 places and 3 places",
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -824,7 +881,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -840,7 +898,8 @@
       "step:s54"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -858,7 +917,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -874,7 +934,8 @@
       "step:s56"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -892,7 +953,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -913,7 +975,8 @@
       "step:s58"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -929,7 +992,8 @@
       "step:s59"
      ],
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -947,7 +1011,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -963,7 +1028,8 @@
       "step:s61"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -981,7 +1047,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -997,7 +1064,8 @@
       "step:s63"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1015,7 +1083,8 @@
      ],
      "feature": "the digits compared so far are equal",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_next_place"
      }
     },
     {
@@ -1031,7 +1100,8 @@
       "step:s65"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]"
+      "key": "compare_big:p0[],p1[]",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1049,7 +1119,8 @@
      ],
      "feature": "the new one is less than the one compared",
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -1065,7 +1136,8 @@
       "step:s67"
      ],
      "aux": {
-      "key": "compare_big:count_places"
+      "key": "compare_big:count_places",
+      "op": "cmp.digits"
      }
     },
     {
@@ -1083,7 +1155,8 @@
      ],
      "feature": "one number has more places",
      "aux": {
-      "key": "compare_big:cmp.digits"
+      "key": "compare_big:cmp.digits",
+      "op": "cmp.decide_more_places"
      }
     },
     {
@@ -1104,7 +1177,8 @@
       "step:s69"
      ],
      "aux": {
-      "key": "insert_all:p1"
+      "key": "insert_all:p1",
+      "op": "ins.decide_here"
      }
     },
     {
@@ -1125,7 +1199,8 @@
       "step:s70"
      ],
      "aux": {
-      "key": "insert_all:p0,p1"
+      "key": "insert_all:p0,p1",
+      "op": "ord.place"
      }
     },
     {
@@ -1144,7 +1219,9 @@
       120
      ],
      "reason": "least to greatest, in inches",
-     "aux": {},
+     "aux": {
+      "op": "ans.state"
+     },
      "after": [
       "step:s41",
       "step:s50",

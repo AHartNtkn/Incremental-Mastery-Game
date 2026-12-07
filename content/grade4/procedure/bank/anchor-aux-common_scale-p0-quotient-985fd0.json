@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-common_scale-p0-quotient-985fd0",
+ "family": "step:aux:common_scale:p0,quotient",
+ "numbers": "sampled (the work of frac_compare_half.6568f063 before step s3)",
+ "params": {
+  "inputs": [
+   "given:a_n",
+   "given:s2"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 5,
+  "c_n": 4,
+  "c_d": 10,
+  "s1": "scale one fraction",
+  "s2": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:s2"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "aux": {
+      "key": "common_scale:p0,quotient",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:common_scale:p0,quotient"
+}

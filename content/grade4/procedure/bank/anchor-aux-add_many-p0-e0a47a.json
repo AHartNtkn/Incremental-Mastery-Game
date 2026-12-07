@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-add_many-p0-e0a47a",
+ "family": "step:aux:add_many:p0",
+ "numbers": "sampled (the work of frac_add_like.17e9c416 before step s2)",
+ "params": {
+  "inputs": [
+   "given:nums#0",
+   "given:nums#1"
+  ],
+  "rule": "add.fact"
+ },
+ "givens": {
+  "nums": [
+   5,
+   1
+  ],
+  "d": 8,
+  "s1": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 6,
+     "reason": "add the first of the parts and the second of the parts: 5 + 1",
+     "aux": {
+      "key": "add_many:p0",
+      "op": "add.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:add_many:p0"
+}

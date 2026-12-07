@@ -1,0 +1,48 @@
+{
+ "id": "anchor-aux-divide-fact_or_one-p0-4a0748",
+ "family": "step:aux:divide:fact_or_one,p0[]",
+ "numbers": "sampled (the work of div_1digit.4e7e7a26 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s1#3",
+   "given:s4"
+  ],
+  "rule": "sub.self"
+ },
+ "givens": {
+  "a": 4523,
+  "b": 4,
+  "s1": [
+   3,
+   2,
+   5,
+   4
+  ],
+  "s2": "divide",
+  "s3": 1,
+  "s4": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.self",
+     "inputs": [
+      "given:s1#3",
+      "given:s4"
+     ],
+     "result": 0,
+     "reason": "take the thousands used from the thousands there are: 4 − 4: nothing is left",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:divide:fact_or_one,p0[]"
+}

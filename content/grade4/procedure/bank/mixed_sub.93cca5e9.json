@@ -83,7 +83,8 @@
      "result": 5,
      "reason": "add one whole's parts and the parts: 4 + 1",
      "aux": {
-      "key": "mixed_sub:frac.whole_as#0,p1"
+      "key": "mixed_sub:frac.whole_as#0,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -96,7 +97,8 @@
      "result": 1,
      "reason": "take the wholes taken away from the wholes: 3 − 2",
      "aux": {
-      "key": "mixed_sub:p0,p2"
+      "key": "mixed_sub:p0,p2",
+      "op": "sub.fact"
      }
     },
     {
@@ -109,7 +111,8 @@
      "result": 3,
      "reason": "take the parts taken away from the parts: 5 − 2",
      "aux": {
-      "key": "mixed_sub:add_any,p3"
+      "key": "mixed_sub:add_any,p3",
+      "op": "sub.fact"
      }
     },
     {
@@ -124,7 +127,9 @@
       4
      ],
      "reason": "the 3 parts over, of size 1/4, are 3/4",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s9",
@@ -141,7 +146,9 @@
       ]
      ],
      "reason": "1 3/4",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   },
@@ -191,7 +198,8 @@
      "result": 16,
      "reason": "multiply the wholes by the parts in one whole: 4 × 4",
      "aux": {
-      "key": "to_improper:p0,whole_as#0"
+      "key": "to_improper:p0,whole_as#0",
+      "op": "mul.fact"
      }
     },
     {
@@ -204,7 +212,8 @@
      "result": 17,
      "reason": "add the parts in the wholes and the extra parts: 16 + 1",
      "aux": {
-      "key": "to_improper:multiply,p1"
+      "key": "to_improper:multiply,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -217,7 +226,8 @@
      "result": 8,
      "reason": "multiply the wholes by the parts in one whole: 2 × 4",
      "aux": {
-      "key": "to_improper:p0,whole_as#0"
+      "key": "to_improper:p0,whole_as#0",
+      "op": "mul.fact"
      }
     },
     {
@@ -230,7 +240,8 @@
      "result": 10,
      "reason": "add the parts in the wholes and the extra parts: 8 + 2",
      "aux": {
-      "key": "to_improper:multiply,p1"
+      "key": "to_improper:multiply,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -245,7 +256,8 @@
      ],
      "reason": "write the first number's parts, 17, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -260,7 +272,8 @@
      ],
      "reason": "write the parts taken away, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -273,7 +286,8 @@
      "result": 7,
      "reason": "7 and a 0 in the ones: bring the 7 down",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -292,7 +306,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -308,7 +323,8 @@
       "step:s10"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -327,7 +343,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -343,7 +360,8 @@
       "step:s12"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -356,7 +374,8 @@
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -369,7 +388,8 @@
      "result": 3,
      "reason": "take what is used from what there is: 7 − 4",
      "aux": {
-      "key": "divide:fact_or_one,p0"
+      "key": "divide:fact_or_one,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -384,7 +404,9 @@
       4
      ],
      "reason": "the 3 parts over, of size 1/4, are 3/4",
-     "aux": {}
+     "aux": {
+      "op": "frac.of_parts"
+     }
     },
     {
      "id": "s17",
@@ -401,7 +423,9 @@
       ]
      ],
      "reason": "1 3/4",
-     "aux": {}
+     "aux": {
+      "op": "ans.state"
+     }
     }
    ]
   }

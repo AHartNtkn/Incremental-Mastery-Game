@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-rel.equal_groups_total-77d189",
  "family": "step:aux:rel.equal_groups_total",
- "numbers": "written (the work of whole_times_story.1414675c before step s1)",
+ "numbers": "sampled (the work of whole_times_story.1414675c before step s1)",
  "params": {
   "inputs": [
    "given:story#0",
    "given:a_n"
-  ]
+  ],
+  "rule": "rel.equal_groups_total"
  },
  "givens": {
   "k": 7,
@@ -45,7 +46,9 @@
       8
      ],
      "reason": "equal groups, 7 and 8, and the total is wanted: it is the product of the two (7 × 8/10)",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     }
    ]
   }

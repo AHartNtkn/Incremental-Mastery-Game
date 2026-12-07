@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-fac.is_prime-35a12c",
  "family": "step:aux:fac.is_prime",
- "numbers": "written (the work of W-prime_test-test.ends_0_or_5 before step s96)",
+ "numbers": "sampled (the work of W-prime_test-test.ends_0_or_5 before step s96)",
  "params": {
   "inputs": [
    "given:s1#0",
    "given:s1#1"
-  ]
+  ],
+  "rule": "fac.is_prime"
  },
  "givens": {
   "n": 83,
@@ -135,7 +136,9 @@
      ],
      "result": true,
      "reason": "the only factors written are 1 and 83, so 83 is prime",
-     "aux": {}
+     "aux": {
+      "op": "fac.is_prime"
+     }
     }
    ]
   }

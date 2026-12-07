@@ -53,7 +53,8 @@
      "result": 6,
      "reason": "multiply the numerator by the scale: 3 × 2",
      "aux": {
-      "key": "common_scale:p2,quotient"
+      "key": "common_scale:p2,quotient",
+      "op": "mul.fact"
      }
     },
     {
@@ -66,7 +67,8 @@
      "result": "<",
      "reason": "both in eighths: compare how many, 5 and 6",
      "aux": {
-      "key": "frac_compare:common_scale"
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
      }
     },
     {
@@ -80,7 +82,8 @@
      "result": "<",
      "reason": "same-size parts: 5 < 6, so the fractions compare the same way",
      "aux": {
-      "key": "frac_compare:cmp.digits,common_scale"
+      "key": "frac_compare:cmp.digits,common_scale",
+      "op": "frac.cmp_like"
      }
     },
     {
@@ -92,7 +95,9 @@
      ],
      "result": false,
      "reason": "the statement says >; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   },
@@ -162,7 +167,8 @@
      "result": "<",
      "reason": "the same number of parts: twenty-fourths are smaller than twentieths, so 15/24 is less than 15/20",
      "aux": {
-      "key": "frac_compare:multiply"
+      "key": "frac_compare:multiply",
+      "op": "frac.via_numerators"
      }
     },
     {
@@ -174,7 +180,9 @@
      ],
      "result": false,
      "reason": "the statement says >; the fractions say <",
-     "aux": {}
+     "aux": {
+      "op": "test.relation"
+     }
     }
    ]
   }

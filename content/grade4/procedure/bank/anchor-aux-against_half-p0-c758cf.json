@@ -1,0 +1,45 @@
+{
+ "id": "anchor-aux-against_half-p0-c758cf",
+ "family": "step:aux:against_half:p0",
+ "numbers": "sampled (the work of equiv_test_model.1632b366 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s2"
+  ],
+  "rule": "mul.double"
+ },
+ "givens": {
+  "a_n": 1,
+  "a_d": 2,
+  "model": [
+   4,
+   2
+  ],
+  "s1": 4,
+  "s2": 2,
+  "s3": 2,
+  "s4": "="
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:s2"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": {
+      "key": "against_half:p0",
+      "op": "mul.double"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:against_half:p0"
+}

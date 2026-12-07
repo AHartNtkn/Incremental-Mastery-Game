@@ -1,12 +1,13 @@
 {
  "id": "anchor-aux-cmp.digits-59aab6",
  "family": "step:aux:cmp.digits",
- "numbers": "written (the work of more_than_one.e3f23353 before step s3)",
+ "numbers": "sampled (the work of more_than_one.e3f23353 before step s3)",
  "params": {
   "inputs": [
    "given:s1",
    "given:s2#0"
-  ]
+  ],
+  "rule": "cmp.digits"
  },
  "givens": {
   "k": 5,
@@ -32,7 +33,9 @@
      ],
      "result": ">",
      "reason": "5 parts against the 2 parts in one whole",
-     "aux": {}
+     "aux": {
+      "op": "cmp.digits"
+     }
     }
    ]
   }

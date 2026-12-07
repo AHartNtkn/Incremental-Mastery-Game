@@ -34,7 +34,9 @@
       1000
      ],
      "reason": "2 of the large unit is 2 groups of 1,000 of the small unit",
-     "aux": {}
+     "aux": {
+      "op": "rel.equal_groups_total"
+     }
     },
     {
      "id": "s3",
@@ -45,7 +47,9 @@
      ],
      "result": 2000,
      "reason": "2 groups of 1,000: 2 × 1,000, each digit moves 3 places up",
-     "aux": {}
+     "aux": {
+      "op": "pv.times_pow10"
+     }
     }
    ]
   }

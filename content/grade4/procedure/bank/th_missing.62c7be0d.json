@@ -38,7 +38,9 @@
       3
      ],
      "reason": "the equation: 3 and the unknown make 73, so the unknown is the missing part",
-     "aux": {}
+     "aux": {
+      "op": "rel.equation_addend"
+     }
     },
     {
      "id": "s2",
@@ -72,7 +74,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -86,7 +89,8 @@
      ],
      "reason": "write the hundredths given, 3, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -105,7 +109,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -121,7 +126,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -133,7 +139,8 @@
      "result": 7,
      "reason": "nothing else in the tens: bring the 7 down",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -145,7 +152,9 @@
      ],
      "result": 70,
      "reason": "read the difference off the chart: 70",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s9",
@@ -186,7 +195,9 @@
      ],
      "result": 7,
      "reason": "70 ÷ 10: each digit moves one place down, 7",
-     "aux": {}
+     "aux": {
+      "op": "div.fact"
+     }
     }
    ]
   },
@@ -206,7 +217,9 @@
       3
      ],
      "reason": "the equation: 3 and the unknown make 73, so the unknown is the missing part",
-     "aux": {}
+     "aux": {
+      "op": "rel.equation_addend"
+     }
     },
     {
      "id": "s2",
@@ -240,7 +253,8 @@
       "step:s2"
      ],
      "aux": {
-      "key": "column_sub:p0"
+      "key": "column_sub:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -254,7 +268,8 @@
      ],
      "reason": "write the hundredths given, 3, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p1"
+      "key": "column_sub:p1",
+      "op": "pv.split"
      }
     },
     {
@@ -273,7 +288,8 @@
      ],
      "feature": "the top digit is smaller than the digit taken away",
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.decide_no_regroup"
      }
     },
     {
@@ -289,7 +305,8 @@
       "step:s5"
      ],
      "aux": {
-      "key": "column_sub:p0[],p1[]"
+      "key": "column_sub:p0[],p1[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -301,7 +318,8 @@
      "result": 7,
      "reason": "nothing else in the tens: bring the 7 down",
      "aux": {
-      "key": "column_sub:p0[]"
+      "key": "column_sub:p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -313,7 +331,9 @@
      ],
      "result": 70,
      "reason": "read the difference off the chart: 70",
-     "aux": {}
+     "aux": {
+      "op": "pv.compose"
+     }
     },
     {
      "id": "s9",
@@ -343,7 +363,9 @@
      "after": [
       "step:s9"
      ],
-     "aux": {}
+     "aux": {
+      "op": "pv.hundredths_as_tenths"
+     }
     }
    ]
   }

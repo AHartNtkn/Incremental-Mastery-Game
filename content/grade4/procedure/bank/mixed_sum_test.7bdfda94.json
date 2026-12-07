@@ -46,7 +46,8 @@
       "step:s1"
      ],
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -65,7 +66,8 @@
      ],
      "feature": "the parts make at least one whole",
      "aux": {
-      "key": "make_wholes:p0,p1"
+      "key": "make_wholes:p0,p1",
+      "op": "mix.decide_keep"
      }
     },
     {
@@ -81,7 +83,8 @@
       "step:s3"
      ],
      "aux": {
-      "key": "divide:p0,p1"
+      "key": "divide:p0,p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -94,7 +97,8 @@
      "result": 5,
      "reason": "1 × 5 is 5: that is what is used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -107,7 +111,8 @@
      "result": 0,
      "reason": "take what is used from what there is: 5 − 5: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0"
+      "key": "divide:fact_or_one,p0",
+      "op": "sub.fact"
      }
     },
     {
@@ -119,7 +124,9 @@
      ],
      "result": 2,
      "reason": "add the whole given and the wholes the parts make: 1 + 1",
-     "aux": {}
+     "aux": {
+      "op": "add.fact"
+     }
     },
     {
      "id": "s8",
@@ -130,7 +137,9 @@
      ],
      "result": true,
      "reason": "2 wholes and 2 wholes",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s9",
@@ -141,7 +150,9 @@
      ],
      "result": true,
      "reason": "0 parts over and 0 parts over",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     },
     {
      "id": "s10",
@@ -152,7 +163,9 @@
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match",
-     "aux": {}
+     "aux": {
+      "op": "logic.and"
+     }
     }
    ]
   },
@@ -202,7 +215,8 @@
      "result": 7,
      "reason": "add the next of the parts: 5 + 2",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -215,7 +229,8 @@
      "result": 10,
      "reason": "add the next of the parts: 7 + 3",
      "aux": {
-      "key": "add_many:p0"
+      "key": "add_many:p0",
+      "op": "add.fact"
      }
     },
     {
@@ -228,7 +243,8 @@
      "result": 10,
      "reason": "multiply the wholes by the parts in one whole: 2 × 5",
      "aux": {
-      "key": "to_improper:p0,whole_as#0"
+      "key": "to_improper:p0,whole_as#0",
+      "op": "mul.fact"
      }
     },
     {
@@ -241,7 +257,8 @@
      "result": 10,
      "reason": "add the parts in the wholes and the extra parts: 10 + 0",
      "aux": {
-      "key": "to_improper:multiply,p1"
+      "key": "to_improper:multiply,p1",
+      "op": "add.fact"
      }
     },
     {
@@ -253,7 +270,9 @@
      ],
      "result": true,
      "reason": "10 parts and 10 parts",
-     "aux": {}
+     "aux": {
+      "op": "test.equal"
+     }
     }
    ]
   }

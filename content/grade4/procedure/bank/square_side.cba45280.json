@@ -46,7 +46,9 @@
       4
      ],
      "reason": "a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor",
-     "aux": {}
+     "aux": {
+      "op": "rel.square_side"
+     }
     },
     {
      "id": "s3",
@@ -61,7 +63,8 @@
      ],
      "reason": "write the perimeter, 120, in the place-value chart, one digit per place",
      "aux": {
-      "key": "divide:p0"
+      "key": "divide:p0",
+      "op": "pv.split"
      }
     },
     {
@@ -80,7 +83,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -96,7 +100,8 @@
       "step:s4"
      ],
      "aux": {
-      "key": "divide:p0[]"
+      "key": "divide:p0[]",
+      "op": "pv.compose"
      }
     },
     {
@@ -115,7 +120,8 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
      }
     },
     {
@@ -131,7 +137,8 @@
       "step:s6"
      ],
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -144,7 +151,8 @@
      "result": 12,
      "reason": "3 × 4 = 12 tens used",
      "aux": {
-      "key": "divide:div.qdigit,p1"
+      "key": "divide:div.qdigit,p1",
+      "op": "mul.fact"
      }
     },
     {
@@ -157,7 +165,8 @@
      "result": 0,
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
      "aux": {
-      "key": "divide:fact_or_one,p0[]"
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
      }
     },
     {
@@ -170,7 +179,8 @@
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
      "aux": {
-      "key": "divide:p0[],sub_any"
+      "key": "divide:p0[],sub_any",
+      "op": "pv.compose"
      }
     },
     {
@@ -183,7 +193,8 @@
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
      "aux": {
-      "key": "divide:p0[],p1"
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
      }
     },
     {
@@ -196,7 +207,8 @@
      "result": 30,
      "reason": "read the quotient: the groups from each place off the chart: 30",
      "aux": {
-      "key": "divide:div.qdigit"
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
      }
     }
    ]

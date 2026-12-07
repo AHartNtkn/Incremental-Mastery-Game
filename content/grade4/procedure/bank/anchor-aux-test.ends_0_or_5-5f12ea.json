@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-test.ends_0_or_5-5f12ea",
  "family": "step:aux:test.ends_0_or_5",
- "numbers": "written (the work of W-factor_test-test.ends_0_or_5 before step s2)",
+ "numbers": "sampled (the work of W-factor_test-test.ends_0_or_5 before step s2)",
  "params": {
   "inputs": [
    "given:s1#0"
-  ]
+  ],
+  "rule": "test.ends_0_or_5"
  },
  "givens": {
   "n": 74,
@@ -28,7 +29,9 @@
      ],
      "result": false,
      "reason": "the ones digit is 4: a number is a multiple of 5 when its ones digit is 0 or 5",
-     "aux": {}
+     "aux": {
+      "op": "test.ends_0_or_5"
+     }
     }
    ]
   }

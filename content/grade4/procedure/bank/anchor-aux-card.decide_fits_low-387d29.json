@@ -1,11 +1,12 @@
 {
  "id": "anchor-aux-card.decide_fits_low-387d29",
  "family": "step:aux:card.decide_fits_low",
- "numbers": "written (the work of round_cards.99f4ada2 before step s16)",
+ "numbers": "sampled (the work of round_cards.99f4ada2 before step s16)",
  "params": {
   "inputs": [
    "given:s15"
-  ]
+  ],
+  "rule": "card.decide_fits_low"
  },
  "givens": {
   "cards": [
@@ -65,7 +66,9 @@
       "too small"
      ],
      "feature": "the card is at least the digit of the least number in this place",
-     "aux": {}
+     "aux": {
+      "op": "card.decide_fits_low"
+     }
     }
    ]
   }
