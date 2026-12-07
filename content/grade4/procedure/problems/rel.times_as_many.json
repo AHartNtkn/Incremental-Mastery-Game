@@ -358,6 +358,86 @@
     }
    ],
    "why": "\"Times\" in another sense on the page: every sentence says how many times a child has read a book, so \"times\" after a number is most often a count of readings, and only the number whose \"times\" goes with \"as many ... as\" is a multiplier. The page is four children's books in four sentences: Kai's comparison (\"Kai has read his comic book 5 times, and it has 4 times as many pages as Ruby's storybook\"), Theo's book (38 pages, read three times), Ruby's book (read 7 times, 16 pages) and Ava's comparison last (\"Ava has looked through her atlas 9 times, and it has 6 times as many pages as Theo's dragon book\"). Kai's comparison is read with the third sentence, Ruby's 16 pages, [\"×\", 4, 16]; Ava's with the second, Theo's 38 pages, [\"×\", 6, 38] (the factors in either order); the problem is right only when both are. Taking the first number before \"times\" in a comparison gives the readings, 5 and 9, and fails; taking the number before \"times\" in the named book's sentence gives 4 × 7 and 6 × 3 and fails. Theo's sentence gives the pages first and Ruby's gives them last, so taking the same place in the named sentence every time (the first number, or the last) gets one comparison wrong whichever place it is. Repeating the worked example's move, looking back before the comparison for the named book, finds nothing before Kai's comparison and fails. Pairing the comparisons with the books in the order they come gives Theo's book for Kai, and taking the book nearest each comparison gives Theo's for Kai and Ruby's for Ava, so both fail. Multiplying every number shown because the page says \"times\" fails; the number of the \"times as many\" phrase with another number shown at random passes each comparison 1 time in 7, the problem 1 in 49; pressing × and two of the eight numbers passes each 1 in 28, the problem 1 in 784. Reading \"times as many\" as \"more\" gives + and fails. 4 × 16 and 6 × 38 are not recalled facts, so the page asks for the relations, not products the player already knows."
+  },
+  {
+   "page": [
+    {
+     "text": "On Saturday the dinosaur hall had 4 times as many visitors as the ocean room.",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        4,
+        1875
+       ]
+      }
+     ]
+    },
+    {
+     "text": "The movie dome had 3 times as many visitors as the space room.",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        3,
+        2350
+       ]
+      }
+     ]
+    },
+    {
+     "text": "The robot lab had 2 times as many visitors as the bug room.",
+     "asks": [
+      {
+       "situation": "times_as_many",
+       "q": [
+        2,
+        1206
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Saturday's visitor count: space room 2,350, bug room 1,206, ocean room 1,875.",
+     "asks": []
+    }
+   ],
+   "steps": [
+    {
+     "inputs": [
+      0,
+      3
+     ],
+     "result": [
+      "×",
+      4,
+      1875
+     ]
+    },
+    {
+     "inputs": [
+      1,
+      3
+     ],
+     "result": [
+      "×",
+      3,
+      2350
+     ]
+    },
+    {
+     "inputs": [
+      2,
+      3
+     ],
+     "result": [
+      "×",
+      2,
+      1206
+     ]
+    }
+   ],
+   "why": "Large quantities, thousands written with commas: the counts the comparisons name are four-digit numbers, and the page writes them as a posted count does, the rooms one after another with a comma between them, so a comma inside a number (2,350) stands next to commas between rooms, and the reading has to take each number whole. The page is three comparisons, then the count they read: the dinosaur hall's (\"4 times as many visitors as the ocean room\"), the movie dome's (\"3 times as many visitors as the space room\"), the robot lab's (\"2 times as many visitors as the bug room\"), and last \"Saturday's visitor count: space room 2,350, bug room 1,206, ocean room 1,875.\" Each comparison is read with the count, finding its room by name: [\"×\", 4, 1875], [\"×\", 3, 2350], [\"×\", 2, 1206] (the factors in either order); the problem asks all three and is right only when all three are, so it takes three correct readings rather than two. The rooms are named in the count in an order no positional reading follows: the first comparison takes the last room, the second the first, the third the middle. Repeating the worked example's moves, reading each comparison with the first sentence of the page, reads a comparison with another comparison and fails; taking the second count for the first comparison and the first for the second, as the worked example does, gives the bug room for the dinosaur hall and fails. Pairing the comparisons with the rooms in the order they come gives 4 × 2,350 and fails every comparison, and taking one room's count for every comparison (the first written, the last, or any) gets at least two of them wrong. Splitting a number at its comma reads 1,875 as 1 and 875 and fails. Multiplying every number shown because the page says \"times\" fails; the number of the \"times as many\" phrase with another number shown at random passes each comparison 1 time in 5, the problem 1 in 125; pressing × and two of the six numbers passes each 1 in 15, the problem 1 in 3,375. Reading \"times as many\" as \"more\" gives + and fails. 4 × 1,875, 3 × 2,350 and 2 × 1,206 are not recalled facts, so the page asks for the relations, not products the player already knows."
   }
  ]
 }

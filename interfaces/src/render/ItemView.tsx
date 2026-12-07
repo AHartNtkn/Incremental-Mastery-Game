@@ -287,9 +287,9 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     return () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
   });
 
-  const carrier = (c: Carrier) => (
+  const carrier = (c: Carrier, text?: string) => (
     <button key={c.id} type="button" className={`carrier c-${c.template}${picked.includes(c.id) ? " on" : ""}`} onPointerDown={pressOn(c.id)}>
-      {face(c.template, c.value)}
+      {text ?? face(c.template, c.value)}
     </button>
   );
   const isPart = (c: Carrier) => /#\d+$/.test(c.id);
@@ -307,7 +307,10 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     // the sign applied to the quantities, each quantity its own carrier
     if (Array.isArray(whole) && relSigns.has(members[0] as string)) {
       const sign = String(members[0]);
-      const qs = members.slice(1).map((v, i) => { const c = parts.find((x) => x.id === `${g.id}#${i + 1}`); return c ? carrier(c) : <span key={i} className="static">{face(g.template, v)}</span>; });
+      // each quantity is written as the editor wrote it while it was built, a whole number with its thousands
+      // separated by commas as the page writes them (RelationEditor)
+      const written = (v: unknown) => (typeof v === "number" && Number.isInteger(v) ? v.toLocaleString("en-US") : undefined);
+      const qs = members.slice(1).map((v, i) => { const c = parts.find((x) => x.id === `${g.id}#${i + 1}`); return c ? carrier(c, written(v)) : <span key={i} className="static">{written(v) ?? face(g.template, v)}</span>; });
       // where the page has more than one clause, the relation is written beside the clause it was read from,
       // so each unknown is known by the sentence that asks it
       const from = g.reads?.length ? display.find((c) => c.id === g.reads![0] && c.template === "phrase-card") : undefined;
