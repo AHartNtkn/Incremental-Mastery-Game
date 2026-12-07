@@ -152,6 +152,16 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 02:50 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV2jgou1hmPHGzR3sattbYMh`). *Answering (ours):* `docs/constraints.md` as it stood.
+
+> A lot of the constraints are just natural language descriptions; ambiguously phrased. It would probably be a good idea to phrase them more clearly.
+
+**2026-12-07 02:51 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVLXERhbwu1miagPj9FR9Acs`).
+
+> A lot of these also aren't constraints. " No published number is trusted because it is published" isn't something we can use to calculate.
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**

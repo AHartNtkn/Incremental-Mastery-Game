@@ -130,11 +130,16 @@ done.
     fewer than its skills ... that's not a good rule" (23:11). The count is
     the most the leave-one-out wall allows (A9, note 142).
 9. **Nothing a deeper principle determines gets its own decision, and no
-    published number is trusted for being published.** Tolerances such as
-    the pass threshold and the guess bound are derived from the
-    scheduler's objective; each published memory-model number goes to him
-    case by case with what it is used for and why it applies
-    ([`docs/constraints.md`](docs/constraints.md) K3–K5, 12-06 23:21).
+    published number is trusted for being published.** "Anything
+    determined by a deeper principle shouldn't be given a separate
+    decision; that would lead to an overall inconsistent system"; "I do
+    NOT want to trust something just because it's an aesthetically
+    similar system to ours and is published. Application may not be
+    appropriate, or the published thing could simply be wrong" (12-06
+    23:21). So a lesson's pass rule has no tolerance of its own (note 154),
+    and each memory-model number goes to him case by case with what it is
+    used for and why it applies (design.md Part B, "Memory-model numbers").
+
 10. **A combination is a skill only when it needs something new.** A
     problem whose steps are all skills already held, with no step beyond
     them, is a problem of the subject, not a skill; a combination's skill
@@ -512,6 +517,15 @@ it prevents. Anything not listed here has no standing; remove it if found.
 - With the project lead: explain before acting, and when something he
   said is unclear, ask rather than reply "understood". Treat advice,
   his included, as advice: think it through before acting on it.
+- A constraint put to him comes with its concrete consequences for the
+  game and the realistic alternatives, each with its consequences. K3
+  was agreed without either, and the consequence it hid (every skill due
+  every day once the budget went, overriding FSRS's own schedule, which
+  he had already agreed to) surfaced a day later (12-07). Trial: dropped
+  if the next ten constraints put to him this way surface nothing he
+  would have answered differently. `docs/constraints.md` holds only
+  conditions on what the game computes or does; rules about how we work
+  live here and in the locked sections (12-07 02:51).
 - `procedure/env-setup.sh` sets `pull.rebase`, points git at
   `procedure/githooks`, and installs the game's and the interfaces' npm
   packages; `node_modules/` is never tracked.
