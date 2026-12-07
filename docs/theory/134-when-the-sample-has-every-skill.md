@@ -63,7 +63,11 @@ target's content. Its worked solution is any valid one: the item is in
 when it has a solution whose statement and every step use only the
 target's own definitions, postulates, axioms and propositions, and its
 stored worked solution is then the shortest such solution (the intended
-solution, §7.16). A notion the item's statement uses that another part of
+solution, §7.16) among those the statement admits. A method the statement
+asks for (prove it as a named proposition does, or without a named
+result) is part of the problem, not the form of its answer, so the
+solutions it admits are those keeping to it, and note 55's grants and the
+family's mask (G2) say which those are. A notion the item's statement uses that another part of
 the text defines enters the solution by its definition: applying that
 definition is a step (its own production and key), and every property of
 the notion the solution needs is proved inside it from the target (design
