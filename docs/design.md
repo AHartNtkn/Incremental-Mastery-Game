@@ -26,7 +26,7 @@
 
 **Learning always comes first.** When a lesson or review is available, nothing coins can buy is worth more to the player than doing it.
 
-**Performance pays.** A building's daily harvest grows with how well its skill is known. So a good review, which pushes the next review further off, makes that building pay more every day after, and a failed review makes it pay less. A faster player earns better ratings, so their buildings pay more, by a factor worked out from the game's other constraints.
+**Performance pays.** The town's income grows with how well all its skills are known. A good review, which pushes the next review further off, raises income from then on, and a failed review lowers it. A faster player earns better ratings, so the town earns more, by a factor worked out from the game's other constraints.
 
 **Waiting is never the best strategy.** Each purchase makes every later purchase more expensive by the same factor, so coins saved up without playing buy little, and a player who stops studying falls behind. Anything can eventually be bought just by waiting, but only after a wait no reasonable player would sit through. How long that is gets worked out by a well-defined method, not picked. That wait is the only barrier: nothing is ever locked outright.
 
@@ -36,7 +36,7 @@
 
 **Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
 
-**The start.** The first lesson is free, and the player starts with enough inspiration to keep buying skills until their first harvests come in. From then on, the usual rule in A4 applies.
+**The start.** The first lesson is free, and the player starts with enough inspiration for the first 24 skills on grade 4 (about 930). That's the smallest start for which, from then on, one day's income never buys two skills at once, even for a player whose skills are all newly learned. So the choice A4 describes, of which skill to build first, always matters.
 
 **The scale.** Each subject has an end point: a round, easy-to-read number for one day's harvest once every skill is mastered. It's chosen for that subject with its number of skills in mind, so that every new skill still adds a noticeable amount and the numbers never grow absurdly large. For grade 4 and Book I it's a billion. The first lesson earns 1, and every price and rate in between is worked out to fit that range. The end point is a judgment call, and it can be adjusted subject by subject.
 
@@ -85,15 +85,17 @@
 
 ### A3. Where inspiration comes from
 
-**Where inspiration comes from.** Every skill you've learned is a building, and each building produces inspiration on its own, every day, whether or not you play. It fills the building's harvest bar over one day. When the bar is full, the harvest waits for you to collect it, and the next one starts filling once you do, so a building never holds more than one harvest. How big each harvest is depends on how well you know that building's skill: the longer until its next review, the bigger the harvest. A good review makes it bigger and a failed review makes it smaller. You never have to do a review to collect a harvest. The exact amounts are worked out from the economy's rules, not picked by hand. The harvest bar is separate from the bar that shows when the building's next review comes up.
+**Where inspiration comes from.** Every skill you've learned is a building, and every building adds to the town's income all the time, whether or not you play. The income gathers at the town center until you collect it. The town center holds up to one day's income, and stops filling when full until you collect. You never have to do a review to collect. The exact amounts are worked out from the economy's rules, not picked by hand.
 
-**Reviews grow income.** The better you know a skill, the more inspiration its building makes per day. Each good review raises that rate, and a failed review lowers it.
+**Reviews grow income.** The better you know a skill, the more its building adds to the town's income. Each good review raises that, and a failed review lowers it. Every skill counts the same, so reviewing an old skill pays as much as reviewing a new one.
 
-**How big a harvest is.** A building's harvest is proportional to ln(1 + the number of days until its skill's next review). So it keeps growing as a skill is known better, but ever more slowly. A skill next due in a month pays about five times as much per harvest as one due tomorrow.
+**How much a building adds.** A building adds in proportion to ln(1 + the number of days between its skill's last review and its next). So it keeps growing as a skill is known better, but ever more slowly. A skill reviewed monthly adds about five times as much as one reviewed daily. Each new building makes every building add more, by the same factor.
 
 ### A4. Buying skills
 
 **Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost inspiration, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day. Prices should be set so that, as closely as possible, a player who keeps up with reviews can afford a new skill soon after one becomes available.
+
+**Who prices are set for.** Prices are set for a player who keeps up with reviews, collects once a day, and has every skill due again the next day. For that player one day's income always buys the next skill, and not much more.
 
 **A failed lesson isn't paid for twice.** If you fail a skill's lesson, you retake it later without buying the skill again.
 
