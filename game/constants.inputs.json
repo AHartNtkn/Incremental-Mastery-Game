@@ -1,5 +1,5 @@
 {
- "about": "Chosen inputs of the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12). Only values a person chooses or a document fixes are written here, each with the document it comes from. Values a rule determines are computed by game/tools/constants.py, which writes game/src/core/constants.generated.ts through `python3 procedure/pipeline.py run game constants`. 'sourced': fixed by a governing document or the model the scheduler plans over. 'provisional': a stopgap with no derivation, listed with the game/README.md 'Choices made here' item it comes from; the generated file marks it, and everything computed from it, provisional. A sourced value whose source is code gives 'read': the module-level name the generator reads from that file (a declared input of the stage), instead of a copied 'value'. A value is a number, a string holding an exact rational ('1/180'), or a list of numbers. A dotted name ('TUNING.ripenDays') is a field of an exported object.",
+ "about": "Chosen inputs of the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12). Only values a person chooses or a document fixes are written here, each with the document it comes from. Values a rule determines are computed by game/tools/constants.py, which writes game/src/core/constants.generated.ts through `python3 procedure/pipeline.py run game constants`. 'sourced': fixed by a governing document or the model the scheduler plans over. 'provisional': a stopgap with no derivation, listed with the game/README.md 'Choices made here' item it comes from; the generated file marks it, and everything computed from it, provisional. A sourced value whose source is code gives 'read': the module-level name the generator reads from that file (a declared input of the stage), instead of a copied 'value'. A value is a number, a string holding an exact rational ('1/180'), or a list of numbers. A dotted name ('TUNING.centerDays') is a field of an exported object.",
  "sourced": [
   {
    "name": "W",
@@ -65,7 +65,7 @@
    "name": "FIRST_LESSON_EARNS",
    "value": 1,
    "source": "docs/design.md",
-   "why": "design.md 'The scale' (economy philosophy): 'The first lesson earns 1'. The first building's first harvest (theory/160 §3)."
+   "why": "design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a day (theory/160 §3)."
   },
   {
    "name": "END_HARVEST",
@@ -74,10 +74,10 @@
    "why": "design.md 'The scale' (economy philosophy): one day's harvest once every skill is mastered; 'For grade 4 and Book I it's a billion' (theory/160 §3)."
   },
   {
-   "name": "TUNING.ripenDays",
+   "name": "TUNING.centerDays",
    "value": 1,
    "source": "docs/design.md",
-   "why": "design.md A3 'Where inspiration comes from': each building's harvest 'fills the building's harvest bar over one day'."
+   "why": "design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5)."
   },
   {
    "name": "REMEMBER_BOUND",

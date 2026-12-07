@@ -33,7 +33,7 @@ export const COIN_RETURN_DAYS = 1;
 /** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (the project lead's words (file removed 2026-12-07; see git history) §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
 export const COIN_GATE_LEAD_DAYS = 7;
 
-/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1'. The first building's first harvest (theory/160 §3). Source: docs/design.md. */
+/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a day (theory/160 §3). Source: docs/design.md. */
 export const FIRST_LESSON_EARNS = 1;
 
 /** sourced: design.md 'The scale' (economy philosophy): one day's harvest once every skill is mastered; 'For grade 4 and Book I it's a billion' (theory/160 §3). Source: docs/design.md. */
@@ -100,8 +100,8 @@ export const LESSON_WRONG_ANSWERS = 3;
 export const POOL_PROBLEMS = 16;
 
 export const TUNING = {
-  /** sourced: design.md A3 'Where inspiration comes from': each building's harvest 'fills the building's harvest bar over one day'. Source: docs/design.md. */
-  ripenDays: 1,
+  /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */
+  centerDays: 1,
   /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (design.md A10: no daily goal; the planner assumes recent study time, at least 15 minutes). Source: docs/design.md. */
   standardDayMin: 15,
 } as const;

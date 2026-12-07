@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize, resolveItem } from "../content/schema";
 import { Model } from "../core/planner";
-import { collect, daysUntil, isRipe, nextRipe, rates, ripe as ripeOf, setSkillEconomy, skillEconomy, TUNING } from "../core/economy";
+import { capOf, collect, daysUntil, daysUntilFull, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
   DAY_MS, advance, buildReward, nowDays, perDayOf, settle, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
@@ -94,10 +94,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const choices = lessonChoices(g, nodes, model);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
-  const ripe = ripeOf(g.purse);
-  const rateById = rates(nodes, g.sites, g.mem);
+  const ripe = g.purse.center;
   const perDay = perDayOf(g, nodes);
-  const nextHarvest = nextRipe(g.purse, rateById);
+  const untilFull = daysUntilFull(g.purse, perDay);
+  const collectAll = () => { setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse) }; }); };
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
   // day per slice whenever the state the planner reads changes; the last answer stays up meanwhile.
@@ -119,9 +119,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let bubble: Bubble | undefined;
-    const harvest = g.purse.harvests[n.id];
     if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.harvest} +${inspiration(reviewReward(g, n, nodes).perDay)} a day` };
-    else if (site === "built" && harvest && isRipe(harvest)) bubble = { kind: "harvest", label: `${ICON.harvest} +${inspiration(harvest.amount)}` };
     else if (site !== "built" && choices.includes(n.id)) {
       // The bubble is the whole offer: what it costs and how much more the town then makes each day. Tapping it builds.
       const pays = `${ICON.harvest} +${inspiration(buildReward(g, n, nodes).perDay)} a day`;
@@ -132,13 +130,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const researching = bubble?.kind === "research";
     const next = site === "built" && !researching ? nextResearch.get(n.id) : undefined;
     const bar = m && next !== undefined ? researchBar(g, m.last, next) : undefined;
-    // The harvest bar, apart from the research bar: it fills over a day and then waits to be collected.
-    const filled = harvest?.filled ?? 0, harvestLeft = (TUNING.ripenDays - filled) * DAY_MS;
     return [{
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: researching ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !researching && forecastDone ? `${ICON.research} –` : undefined,
-      harvestFill: site === "built" ? filled / TUNING.ripenDays : undefined,
-      harvestLabel: site === "built" && rateById[n.id] !== undefined ? (harvestLeft > 0 ? `${ICON.harvest} ${countdown(harvestLeft)}` : `${ICON.harvest} ready`) : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
       flourishes: flourishesOf(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
@@ -149,27 +143,23 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     setPeek(null);
     setNote(null);
     setMonument(null);
-    if (id === "hall")
-      return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's research is chosen.` });
+    if (id === "hall") {
+      if (ripe >= 0.5) return collectAll();
+      return setNote({ title: "Town center", text: `The town's income gathers here. A new day starts in ${countdown(day.left)}, and that's when the day's research is chosen.` });
+    }
     if (id.startsWith("monument:")) return setMonument(id.slice(9));
     const n = byId.get(id)!;
-    if (g.sites[id] === "built") {
-      if (reviews.includes(id)) return setOpen({ id, kind: "research", first: false });
-      const h = g.purse.harvests[id];
-      if (!h || !isRipe(h)) return;
-      setGain({ text: `+${inspiration(h.amount)}`, k: Date.now() });
-      return setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse, id) }; });
-    }
+    if (g.sites[id] === "built") return setOpen({ id, kind: "research", first: false });
     const paid = unstarted(g);
     if (paid !== undefined && paid !== id)
       return setNote({ title: n.title, text: `First take the lesson you paid for: ${byId.get(paid)!.title}.` });
     if (!canAfford(g, n)) {
-      const wait = daysUntil(g.purse, rateById, price - g.purse.store);
+      const wait = daysUntil(g.purse, perDay, price - g.purse.store);
       return setNote({
         title: n.title,
-        text: wait === 0 ? "Collect the harvests that are ready to pay for it."
-          : Number.isFinite(wait) ? `Enough is harvested within ${countdown(wait * DAY_MS)}. Then collect it.`
-          : `It needs ${inspiration(price - g.purse.store - ripe)} more than the next harvests bring. They come in every day, and research makes them bigger.`,
+        text: wait === 0 ? "Collect at the town center to pay for it."
+          : Number.isFinite(wait) ? `The town center has enough in ${countdown(wait * DAY_MS)}. Then collect it.`
+          : `It costs ${inspiration(price - g.purse.store - capOf(perDay))} more than the town center holds. Collect and keep learning: research and new buildings raise the town's income.`,
       });
     }
     const first = g.sites[id] !== "laid";
@@ -205,6 +195,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <Town
         plots={plots}
         town={town}
+        hall={ripe >= 0.5 ? { kind: "harvest", label: `${ICON.harvest} +${inspiration(ripe)}` } : undefined}
         monuments={town.monuments.map((m) => {
           const open = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));
           const label = coinsShown() ? monumentLabel(g, m.id, m.puzzle) : undefined;
@@ -219,15 +210,15 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         <div className="purse" aria-live="polite">
           {inspiration(g.purse.store)}
           {ripe >= 0.5 && (
-            <button className="collect" onClick={() => { setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse) }; }); }}>
+            <button className="collect" onClick={collectAll}>
               {`Collect +${inspiration(ripe)}`}
             </button>
           )}
         </div>
         <div className="rate">
-          {built.length === 0 ? "Each skill you learn becomes a building that makes inspiration every day."
-            : Number.isFinite(nextHarvest) ? `${ICON.harvest} +${inspiration(perDay)} a day. Next harvest in ${countdown(nextHarvest * DAY_MS)}`
-            : `${ICON.harvest} +${inspiration(perDay)} a day. Collect your harvests to start the next ones.`}
+          {built.length === 0 ? "Each skill you learn becomes a building that adds to the town's income."
+            : untilFull > 0 ? `${ICON.harvest} +${inspiration(perDay)} a day. The town center is full in ${countdown(untilFull * DAY_MS)}`
+            : `${ICON.harvest} +${inspiration(perDay)} a day. The town center is full: collect to keep it filling.`}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>

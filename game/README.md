@@ -1,7 +1,7 @@
 # Mastery Town: the dev prototype
 
 A browser prototype of the incremental mastery game: a town whose buildings
-are the skill DAG's lessons, each making inspiration every day, research
+are the skill DAG's lessons, each adding to the town's income, research
 bars as review timers, and the derived day planner deciding what is on offer.
 It reads its content from data: a subject's DAG file and item modules, its
 town folder (`game/content/<subject>/town/`: layout, monuments, a folder per building with its upgrades and SVG art; [TOWN.md](TOWN.md)) and
@@ -25,7 +25,7 @@ by an hour, six hours, a day or a week.
 ## How it plays
 
 The screen is the town and one counter (inspiration and its collect button, how much the
-buildings make a day and when the next harvest is ready, and when the next day starts). There is no menu, panel or log.
+town makes a day and when the town center is full, and when the next day starts). There is no menu, panel or log.
 Text is only what is essential, and the test is that the player can always
 predict what happens next ([design.md](../docs/design.md), "Philosophy: the player's screen"): every bar
 shows a ticking countdown and the icon of what comes when it fills. Anything to do shows as a
@@ -33,12 +33,12 @@ bubble over the town; tapping a bubble is the only way into a task. The
 design is in a brainstorm note (removed 2026-12-07; see git history).
 
 - **Bubbles.** Research over a built building (a review), build over a plot
-  (a lesson, showing its price and what it adds), harvest over a building
-  whose harvest is ready. Each shows what it pays before you start: how much
-  more inspiration (✨) the town then makes a day (🌾). One tap starts it, or
-  collects the harvest; the counter's button collects every ready harvest.
-  A build bubble you can't pay for yet says, when tapped, when enough will
-  have been harvested.
+  (a lesson, showing its price and what it adds), and the harvest over the
+  town center when inspiration has gathered there. Each shows what it pays
+  before you start: how much more inspiration (✨) the town then makes a day
+  (🌾). One tap starts it, or collects; the counter's button collects too. A
+  build bubble you can't pay for yet says, when tapped, when the town center
+  will hold enough.
 - **Today.** At the first visit of each day the game lists the research
   due today: every building whose skill FSRS-6 schedules for review (its
   interval at desired retention 0.9 has run out). Every available plot
@@ -61,12 +61,11 @@ design is in a brainstorm note (removed 2026-12-07; see git history).
   earlier skill is a failed retrieval of it: FSRS's lapse brings its research
   due, and on a later day it takes that skill's mastery away, which closes
   the lesson until research restores it.
-- **Inspiration** (design.md A3; theory note 160). Every built building
-  fills its own harvest bar over a day, under its research bar, at
-  s·q^b·ln(1 + I) a day: b the buildings built, I its skill's review interval
-  in days. A full bar waits to be collected, and the next starts filling
-  when it is. Research pays nothing at once; a good one lengthens the
-  interval and so raises the building's rate.
+- **Inspiration** (design.md A3; theory note 160). Every built building adds
+  s·q^b·ln(1 + I) a day to the town's income: b the buildings built, I its
+  skill's review interval in days. The income gathers at the town center,
+  which holds a day's worth and stops until collected. Research pays nothing
+  at once; a good one lengthens the interval and so raises the income.
 - **Coins** (🪙, choice 14) come in all the time from the buildings whose
   workshop you open, more from buildings whose research is up to date. A
   coin over a building means it has something to buy now. Each building's
@@ -102,7 +101,7 @@ view (its text rendering plus the engine's offered moves as buttons).
 |---|---|
 | `src/core/memory.ts` | Per-unit FSRS-6 with its stability floor and interval rule |
 | `src/core/planner.ts` | The day's plan: FSRS-6's due reviews and every available lesson |
-| `src/core/economy.ts` | Harvest rates, prices, the starting fund, each building's harvest |
+| `src/core/economy.ts` | Building rates, prices, the start, the town center |
 | `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
 | `src/core/blame.ts` | One attempt's log → per-unit outcomes |
 | `src/content/` | The schema, the loader, placeholders, and the stub package |
@@ -138,12 +137,13 @@ These fill gaps no decision covers yet. None is settled design.
    course when it loads ("The scale").
 3. **Price** (no longer a choice, same note): the first skill is free and
    the next after n bought costs P₁·r^n, so each purchase raises the next.
-   r and P₁ make a day's harvest of the worst-off player who keeps up buy
-   the next skill, as tightly as possible (A4). The town starts with the
-   fund that buys every skill open before the first harvest ("The start").
+   r and P₁ make a day's income of A4's player buy the next skill, as
+   tightly as possible ("Who prices are set for"). The town starts with the
+   fund for the least start after which a day's income never buys two
+   skills ("The start"; 24 on grade 4).
    No share is freed on a first attempt. The store has no capacity.
-4. **Harvests** fill over one day (TUNING.ripenDays = 1, design.md A3) and
-   wait; a building holds at most one.
+4. **The town center** holds one day's income (TUNING.centerDays = 1,
+   design.md A3) and stops filling until collected.
 5. **The day's plan** (`src/core/planner.ts`; decisions 2026-12-07 "The schedule does not plan around how long a player studies" and "Scheduling is FSRS-6's own, with nothing of ours over it"; theory note 153): a unit is due on the day its FSRS-6 interval since its last practice has run out (`nextInterval`: the age at which recall falls to the desired retention 0.9, rounded, 1 to 36,500 days). The day's reviews retrieve every due unit: skills whose units are all due go first, the most due units per minute first, and each due unit left is reviewed by its own skill. Every available lesson is offered, with no order. Nothing depends on the player's minutes.
 6. **The research bar** fills from the unit's last practice to the day its
    FSRS-6 interval runs out (`researchForecast` in `src/core/game.ts`), and

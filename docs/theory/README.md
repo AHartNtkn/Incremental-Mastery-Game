@@ -55,7 +55,7 @@ Next free number: **161**.
 | [157](157-meetings-and-postulate-five.md) | Claude's research | In progress | rec.meets reads a meeting only on one of its two finite straight lines; a meeting beyond both is Postulate 5's (post.5), as in Euclid's I.44; Book I's Π holds Post. 5 and Def. I.23 |
 | [158](158-route-search-over-the-step-library.md) | Claude's research | Rule (P §7.15 item 12) | procedure/routes.py; node status in procedure/dag.py (P §7.15 items 7, 10, 12; §7.16 rule 11) |
 | [159](159-recall-of-a-solved-problem.md) | Claude's research | Open | POOL_PROBLEMS (note 129 §3) under A5's 1-in-10 bound |
-| [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Settled | `game/src/core/economy.ts`: each building's daily harvest, skill prices and the starting fund under design.md A3, A4 and the economy philosophy |
+| [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Settled | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |
 
 ## Interfaces
 

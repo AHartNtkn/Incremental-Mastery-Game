@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collect, economy, harvestRate, openBeforeHarvest, ripe, ripen, skillEconomy, skillPrice, TUNING } from "./economy";
+import { buildingRate, collect, daysUntil, economy, gather, skillEconomy, skillPrice, TUNING } from "./economy";
 import { MAX_INTERVAL, nextInterval, recall, S0, sLapse, STABILITY_MIN, TARGET, W } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
@@ -17,25 +17,20 @@ describe("memory", () => {
   });
 });
 
-describe("harvests (design.md A3)", () => {
-  it("fill over one day at the building's rate, then wait to be collected", () => {
-    const p = ripen({ store: 0, harvests: {} }, { a: 10 }, 0.5);
-    expect(p.harvests.a.amount).toBeCloseTo(5);
-    expect(ripe(p)).toBe(0);
-    const q = ripen(p, { a: 10 }, 30);
-    // a building holds at most one harvest: a month away still brings one day's worth
-    expect(q.harvests.a.amount).toBeCloseTo(10 * TUNING.ripenDays);
-    expect(ripe(q)).toBeCloseTo(10);
-    const c = collect(q);
-    expect(c.store).toBeCloseTo(10);
-    expect(c.harvests.a).toEqual({ amount: 0, filled: 0 });
+describe("the town center (design.md A3)", () => {
+  it("gathers the town's income and stops when it holds a day's worth", () => {
+    const p = gather({ store: 0, center: 0 }, 10, 0.5);
+    expect(p.center).toBeCloseTo(5);
+    const q = gather(p, 10, 30);
+    expect(q.center).toBeCloseTo(10 * TUNING.centerDays);
+    expect(collect(q)).toEqual({ store: q.center, center: 0 });
+    // a center over a lower cap keeps what it holds
+    expect(gather(q, 1, 1).center).toBeCloseTo(q.center);
   });
-  it("collect one building, or every full one", () => {
-    const p = ripen(ripen({ store: 0, harvests: {} }, { a: 1 }, 0.5), { a: 1, b: 2 }, 0.5);
-    expect(ripe(p)).toBeCloseTo(1);
-    expect(collect(p, "b")).toEqual(p);
-    expect(collect(p, "a").store).toBeCloseTo(1);
-    expect(collect(p, "a").harvests.b.amount).toBeCloseTo(1);
+  it("says when it will hold an amount, or that it can't", () => {
+    expect(daysUntil({ store: 0, center: 2 }, 10, 7)).toBeCloseTo(0.5);
+    expect(daysUntil({ store: 0, center: 8 }, 10, 7)).toBe(0);
+    expect(daysUntil({ store: 0, center: 0 }, 10, 11)).toBe(Infinity);
   });
 });
 
@@ -94,24 +89,23 @@ describe("a few days of play", () => {
         g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, nodes).g;
         built++;
       }
-      const before = g.purse.store + ripe(g.purse);
       g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
-      // every built building brought at most one day's harvest at its rate
-      expect(g.purse.store + ripe(g.purse) - before).toBeLessThanOrEqual(perDayOf(g, nodes) * TUNING.ripenDays * (1 + 1e-12));
+      // the town center holds at most a day's income
+      expect(g.purse.center).toBeLessThanOrEqual(perDayOf(g, nodes) * TUNING.centerDays * (1 + 1e-12));
       g = { ...g, purse: collect(g.purse) };
     }
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);
     expect(g.purse.store).toBeGreaterThan(0);
   });
-  it("pays a harvest without a review: a building whose review is overdue still fills", () => {
+  it("pays without a review: a building whose review is overdue still adds to the town center", () => {
     let g: GameState = advance(newGame("stub", nodes), nodes, model);
     const n = nodes.find((x) => x.prereqs.length === 0)!;
     g = finishLesson(buy(g, n), n, { pass: true, units: { [n.unit]: true } }, nodes).g;
     g = advance({ ...g, offsetMs: g.offsetMs + 10 * DAY_MS }, nodes, model);
     expect(pendingReviews(g)).toContain(n.id);
-    // its first harvest: one building at a taught lesson's interval earns 1 ("The scale")
-    expect(ripe(g.purse)).toBeCloseTo(1, 9);
+    // one building at a taught lesson's interval earns 1 a day ("The scale"), and the center holds one day of it
+    expect(g.purse.center).toBeCloseTo(1, 9);
   }, 30000);
 });
 
@@ -200,15 +194,24 @@ describe("skill economy (theory/160)", () => {
     // the first lesson earns 1, and a day's harvest with everything just mastered is a billion
     expect(e.s * e.q * m0).toBeCloseTo(1, 12);
     expect((e.s * e.q ** N * N * mM) / 1e9).toBeCloseTo(1, 9);
-    expect(harvestRate(1, S0)).toBeCloseTo(1, 12);
-    // the worst player who keeps up affords the next skill from a day's harvest at every stage the fund does not
-    // cover, exactly at both ends
-    expect(e.R).toBe(Math.min(openBeforeHarvest(nodes), N - 1));
+    expect(buildingRate(1, S0)).toBeCloseTo(1, 12);
+    // who prices are set for: after the start, a day's income at worst buys the next skill, exactly at both ends,
+    // and never two
     const rho = (n: number) => (e.s * e.q ** n * n * m0) / (e.P1 * e.r ** n);
+    const worst = (R: number) => { let m = 0; for (let n = R; n < N; n++) m = Math.max(m, rho(n)); return m; };
     for (let n = e.R; n < N; n++) expect(rho(n)).toBeGreaterThan(1 - 1e-9);
     expect(rho(e.R)).toBeCloseTo(1, 9);
     expect(rho(N - 1)).toBeCloseTo(1, 9);
-    // the fund buys every skill open before the first harvest
+    expect(worst(e.R)).toBeLessThan(1 + e.r);
+    // the start is the smallest that does this: one skill fewer, priced the same way, lets a day buy two
+    if (e.R > 1) {
+      const R = e.R - 1, r = e.q * ((N - 1) / R) ** (1 / (N - 1 - R));
+      const rhoR = (n: number) => (n * (e.q / r) ** n) / (R * (e.q / r) ** R);
+      let m = 0;
+      for (let n = R; n < N; n++) m = Math.max(m, rhoR(n));
+      expect(m).toBeGreaterThanOrEqual(1 + r);
+    }
+    // the fund buys the start's skills after the free first
     let cost = 0;
     for (let n = 1; n < e.R; n++) cost += e.P1 * e.r ** n;
     expect(e.fund).toBeCloseTo(cost, 9);

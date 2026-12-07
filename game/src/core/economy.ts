@@ -1,12 +1,11 @@
 // The inspiration economy (design.md A3, A4 and the economy philosophy; derived in docs/theory/160):
-// - Every built building fills its own harvest bar over one day at its rate, s·q^b·ln(1 + I), b the buildings
-//   built and I its skill's review interval in days (FSRS-6's scheduled interval). A full bar waits to be
-//   collected, and the next harvest starts filling when it is, so a building holds at most one harvest.
+// - Every built building adds s·q^b·ln(1 + I) a day to the town's income, b the buildings built and I its skill's
+//   review interval in days (FSRS-6's scheduled interval). The income gathers at the town center, which holds up
+//   to one day's income and stops filling when full until it is collected.
 // - The skill bought after n purchases costs P₁·r^n; the first is free.
-// - s and q come from "The scale" (the first lesson earns 1, the end point a day's harvest with everything
-//   just mastered); r and P₁ from A4 (the worst player who keeps up affords the next skill from each day's
-//   harvest, as tightly as possible); the starting fund from "The start" (every skill open before the first
-//   harvest). Nothing here is typed: skillEconomy computes it from the course when it loads.
+// - s and q come from "The scale"; r and P₁ from A4 "Who prices are set for"; the start's size R from "The start"
+//   (the smallest for which, from then on, one day's income never buys two skills). Nothing here is typed:
+//   skillEconomy computes it from the course when it loads.
 
 import type { Memory } from "./memory";
 import { nextInterval } from "./memory";
@@ -15,37 +14,31 @@ import { END_HARVEST, FIRST_LESSON_EARNS, S0, S_MASTERED, TUNING } from "./const
 export { TUNING };
 
 /** The skill economy of one course (theory/160): the rate scale s and income factor q, the price factor r and
- *  first price P₁, the starting fund, and R, the skills open before the first harvest. */
+ *  first price P₁, the starting fund, and R, the skills the start buys (the free first among them). */
 export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number };
 
-/** The skills open before any harvest has come in, the free first among them (theory/160 §5): from nothing
- *  learned, every skill with no prerequisites whose problems' own prerequisites are met by skills learned so far. */
-export function openBeforeHarvest(nodes: { id: string; prereqs: string[]; opens?: string[][] }[]): number {
-  const learned = new Set<string>();
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const n of nodes) {
-      if (learned.has(n.id) || n.prereqs.length) continue;
-      if (!n.opens?.length || n.opens.some((set) => set.every((p) => learned.has(p)))) { learned.add(n.id); grew = true; }
-    }
-  }
-  return learned.size;
+/** theory/160 §4 for a start of R skills on N: the price factor over the income factor, e^a, and the most a
+ *  day's income buys in next prices at the worst stage after the start, ρ_max. */
+function pricesFrom(N: number, R: number): { a: number; rhoMax: number } {
+  if (R >= N - 1) return { a: 0, rhoMax: 1 };
+  const a = Math.log((N - 1) / R) / (N - 1 - R), nStar = 1 / a;
+  return { a, rhoMax: R < nStar && nStar < N - 1 ? (nStar / R) * Math.exp(a * R - 1) : 1 };
 }
 
 /** theory/160 §§3–5 on the course. */
-export function skillEconomy(nodes: { id: string; prereqs: string[]; opens?: string[][] }[]): SkillEconomy {
+export function skillEconomy(nodes: unknown[]): SkillEconomy {
   const N = nodes.length;
   if (N < 1 + 1) throw new Error("a skill economy needs at least two skills");
   const m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
   // The scale: s·q·m₀ = FIRST_LESSON_EARNS and s·q^N·N·m_M = END_HARVEST.
   const q = Math.pow((END_HARVEST * m0) / (FIRST_LESSON_EARNS * N * mM), 1 / (N - 1));
   const s = FIRST_LESSON_EARNS / (q * m0);
-  // A4: ρ_n = s·q^n·n·m₀ / (P₁·r^n) equal to 1 at n = R and n = N − 1, the ends of the stages the fund does not
-  // cover; between them it is at most (n*/R)·e^(aR − 1), n* = 1/a.
-  const R = Math.max(1, Math.min(openBeforeHarvest(nodes), N - 1));
-  const r = R < N - 1 ? q * Math.pow((N - 1) / R, 1 / (N - 1 - R)) : q;
+  // The start: the least R for which a day's income at worst stays below two next skills, ρ_max < 1 + r.
+  let R = 1;
+  while (R < N - 1 && pricesFrom(N, R).rhoMax >= 1 + q * Math.exp(pricesFrom(N, R).a)) R++;
+  // Who prices are set for: ρ_n = s·q^n·n·m₀ / (P₁·r^n) is 1 at n = R and n = N − 1 and at least 1 between.
+  const r = q * Math.exp(pricesFrom(N, R).a);
   const P1 = (s * m0 * R * Math.pow(q, R)) / Math.pow(r, R);
-  // The start: the fund buys every other skill open before the first harvest.
   let fund = 0;
   for (let n = 1; n < R; n++) fund += P1 * Math.pow(r, n);
   return { s, q, r, P1, fund, R };
@@ -70,71 +63,39 @@ export const builtCount = (sites: Record<string, unknown>) => Object.values(site
 export const skillPrice = (n: number) => (n === 0 ? 0 : economy().P1 * Math.pow(economy().r, n));
 
 /** A building's inspiration per day with `b` buildings built, its skill's unit at stability `stab`. */
-export const harvestRate = (b: number, stab: number) => economy().s * Math.pow(economy().q, b) * Math.log1p(nextInterval(stab));
+export const buildingRate = (b: number, stab: number) => economy().s * Math.pow(economy().q, b) * Math.log1p(nextInterval(stab));
 
 /** Each built building's rate per day, by node id. */
 export function rates(nodes: { id: string; unit: string }[], sites: Record<string, unknown>, mem: Memory): Record<string, number> {
   const b = builtCount(sites), out: Record<string, number> = {};
-  for (const n of nodes) if (sites[n.id] === "built" && mem[n.unit]) out[n.id] = harvestRate(b, mem[n.unit].s);
+  for (const n of nodes) if (sites[n.id] === "built" && mem[n.unit]) out[n.id] = buildingRate(b, mem[n.unit].s);
   return out;
 }
 
 /** The town's inspiration per day: every building's rate. */
 export const dailyRate = (r: Record<string, number>) => Object.values(r).reduce((a, x) => a + x, 0);
 
-/** One building's harvest: what it holds, and how much of its day it has filled (0 to ripenDays). */
-export type Harvest = { amount: number; filled: number };
-/** store: inspiration to spend. harvests: each built building's harvest, by node id. */
-export type Purse = { store: number; harvests: Record<string, Harvest> };
+/** store: inspiration to spend. center: what has gathered at the town center, waiting to be collected. */
+export type Purse = { store: number; center: number };
 
-export const isRipe = (h: Harvest) => h.filled >= TUNING.ripenDays;
+/** The most the town center holds: one day's income at today's rate (design.md A3). */
+export const capOf = (perDay: number) => perDay * TUNING.centerDays;
 
-/** Fill every building's harvest for `dt` days at its rate: a building fills until its day is full and then
- *  waits. A building not yet in the purse starts empty. Exact while the rates hold. */
-export function ripen(p: Purse, r: Record<string, number>, dt: number): Purse {
-  const harvests: Record<string, Harvest> = { ...p.harvests };
-  for (const [id, rate] of Object.entries(r)) {
-    const h = harvests[id] ?? { amount: 0, filled: 0 };
-    const add = Math.max(0, Math.min(dt, TUNING.ripenDays - h.filled));
-    harvests[id] = { amount: h.amount + rate * add, filled: h.filled + add };
-  }
-  return { ...p, harvests };
+/** Gather `dt` days of income at `perDay` into the town center, which stops when it holds a day's income. A center
+ *  over the cap (the rate fell) keeps what it holds. Exact while the rate holds. */
+export function gather(p: Purse, perDay: number, dt: number): Purse {
+  const cap = capOf(perDay);
+  return p.center >= cap ? p : { ...p, center: Math.min(cap, p.center + perDay * Math.max(0, dt)) };
 }
 
-/** Inspiration in full bars, waiting to be collected. */
-export const ripe = (p: Purse) => Object.values(p.harvests).reduce((a, h) => a + (isRipe(h) ? h.amount : 0), 0);
+/** Collect the town center into the store. */
+export const collect = (p: Purse): Purse => ({ store: p.store + p.center, center: 0 });
 
-/** Collect every full bar (or only building `id`'s): its harvest goes to the store and its next one starts. */
-export function collect(p: Purse, id?: string): Purse {
-  let store = p.store;
-  const harvests: Record<string, Harvest> = { ...p.harvests };
-  for (const [k, h] of Object.entries(p.harvests)) {
-    if ((id !== undefined && k !== id) || !isRipe(h)) continue;
-    store += h.amount;
-    harvests[k] = { amount: 0, filled: 0 };
-  }
-  return { store, harvests };
+/** Days until the town center holds `need`, at `perDay`: 0 when it does, Infinity when it can't before it is full. */
+export function daysUntil(p: Purse, perDay: number, need: number): number {
+  if (p.center >= need) return 0;
+  return need <= capOf(perDay) && perDay > 0 ? (need - p.center) / perDay : Infinity;
 }
 
-/** Days until the full bars, collected as they fill, cover `need` more than the store holds: 0 when they already
- *  do, Infinity when every bar together won't. At today's rates. */
-export function daysUntil(p: Purse, r: Record<string, number>, need: number): number {
-  let have = ripe(p);
-  if (have >= need) return 0;
-  const coming = Object.entries(r).map(([id, rate]) => {
-    const h = p.harvests[id] ?? { amount: 0, filled: 0 };
-    return isRipe(h) ? undefined : { at: TUNING.ripenDays - h.filled, amount: h.amount + rate * (TUNING.ripenDays - h.filled) };
-  }).filter((x): x is { at: number; amount: number } => !!x).sort((a, b) => a.at - b.at);
-  for (const c of coming) {
-    have += c.amount;
-    if (have >= need) return c.at;
-  }
-  return Infinity;
-}
-
-/** The next bar to fill: days until it does (Infinity if none is filling). */
-export const nextRipe = (p: Purse, r: Record<string, number>) =>
-  Object.keys(r).reduce((a, id) => {
-    const h = p.harvests[id];
-    return h && isRipe(h) ? a : Math.min(a, TUNING.ripenDays - (h?.filled ?? 0));
-  }, Infinity);
+/** Days until the town center is full and stops (0 when it is). */
+export const daysUntilFull = (p: Purse, perDay: number) => (perDay > 0 ? Math.max(0, (capOf(perDay) - p.center) / perDay) : Infinity);

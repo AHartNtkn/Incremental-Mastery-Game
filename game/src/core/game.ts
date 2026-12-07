@@ -4,7 +4,7 @@
 import { S0, expose, firstStability, observe, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
-import { bought, collect, dailyRate, economy, rates, ripen, setSkillEconomy, skillEconomy, skillPrice, type Purse } from "./economy";
+import { bought, collect, dailyRate, economy, gather, rates, setSkillEconomy, skillEconomy, skillPrice, type Purse } from "./economy";
 import { Model, SimState, frontier, nextDueDays, planDay } from "./planner";
 import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
 import { LESSON_AGREEING_SCORED } from "./constants.generated";
@@ -95,7 +95,7 @@ export function dayKey(ms: number): string {
 /** A new town on the course `nodes`, whose skill economy it puts in force and whose starting fund it holds. */
 export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
-    content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, harvests: {} }, tick: 0,
+    content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, center: 0 }, tick: 0,
     doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0, problems: {},
   };
   g.tick = nowDays(g);
@@ -116,16 +116,16 @@ export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 /** Whether the player has learned a skill, by its node id: its lesson passed. */
 export const learnedIn = (g: GameState) => (skill: string) => g.sites[skill] === "built";
 
-/** Fill every building's harvest up to now at the rates in force since the last tick. */
+/** Gather the town's income at the town center up to now, at the rate in force since the last tick. */
 export function settle(g: GameState, nodes: Node[]): GameState {
   const t = nowDays(g);
-  return { ...g, purse: ripen(g.purse, rates(nodes, g.sites, g.mem), t - g.tick), tick: t };
+  return { ...g, purse: gather(g.purse, perDayOf(g, nodes), t - g.tick), tick: t };
 }
 
 /** The town's inspiration per day now. */
 export const perDayOf = (g: GameState, nodes: Node[]) => dailyRate(rates(nodes, g.sites, g.mem));
 
-/** Bring the state up to the current time: fill the harvests and, on a new day, plan. */
+/** Bring the state up to the current time: gather the income and, on a new day, plan. */
 export function advance(g: GameState, nodes: Node[], model: Model): GameState {
   g = { ...settle(g, nodes), coins: accrue(g.coins, g.mem, nodes, nowLattice(g)) };
   const key = dayKey(nowMs(g));
@@ -277,7 +277,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[])
   practise(mem, [out], 0, day, n.unit, cp.before);
   if (out.pass) mem[n.unit] = { s: lessonStability(out), last: day.stamp, mastered: lessonMasters(out) };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
-  // A passed lesson builds the building, which starts filling its harvest; a failed one builds nothing.
+  // A passed lesson builds the building, which adds to the town's income from now on; a failed one builds nothing.
   const next: GameState = studied({ ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 }, n.lessonMin);
   const perDay = perDayOf(next, nodes) - perDayOf(g, nodes);
   const failedUnits = out.pass ? [] : Object.entries(out.units).filter(([u, ok]) => !ok && u !== n.unit).map(([u]) => u);
@@ -353,8 +353,8 @@ export function buyCoins(g: GameState, nodes: Node[], item: CoinItem): GameState
 /** Every unit of a node succeeds: the outcome on the forecast path. */
 export const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) });
 
-/** Finish what is left of today's plan on the forecast path: the player collects every full
- *  harvest, does every due research and builds every affordable available lesson,
+/** Finish what is left of today's plan on the forecast path: the player collects the town
+ *  center, does every due research and builds every affordable available lesson,
  *  and every task succeeds. */
 export function completeToday(g: GameState, nodes: Node[]): GameState {
   const byId = new Map(nodes.map((n) => [n.id, n]));
