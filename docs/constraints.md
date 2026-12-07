@@ -47,9 +47,8 @@ academy does is actually the correct thing" (11-24 19:44).
 the player decides how many due reviews to do.** *Agreed* (12-07 02:30,
 on a card: "When recall would drop to 90%", FSRS's published default
 desired retention; with the budget gone since 02:26 the earlier goal,
-maximise long-run recall, made every skill due every day). Lessons are
-ordered by what they add to that; a player who does fewer reviews than are
-due bears the cost (I12).
+maximise long-run recall, made every skill due every day). A player who
+does fewer reviews than are due bears the cost (I12, 12-07 02:26).
 
 **K4. Nothing a deeper principle determines gets a decision of its own.**
 How sure a lesson must be before it passes, and how often a player without
