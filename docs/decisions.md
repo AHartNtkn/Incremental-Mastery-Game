@@ -654,7 +654,7 @@ records a judgment for each entry. It does not check its own outputs.
 - **Item gates run as a stage** (`interfaces/scripts/run_gates.ts`, the
   gates stage after interfaces): P, G1–G5, G8–G14, G16.
 
-**Why.** Measured on grade 4's stored bank (docs/tools/item-compiler-and-gates.md
+**Why.** Measured on grade 4's stored bank (the compiler guide (removed 2026-12-07; see git history)
 §1): 241 of 262 problems compiled and G10 passed 19 of 218 exhausted items.
 Every failure traced to the compiler or G10 misreading §7.16 rules 4, 5 and
 11 (decisions are commits; consumption is the step's inputs; one commit per
@@ -1513,7 +1513,7 @@ The module (index_source.ts) compiles an instance when it is first posed, and ru
 
 The Session poses the item at its seed (Item.at), with that instance's givens, budget, script and grade. `scriptOf` reads the posed script. G16 replays `atTheta(θ)` whole and skips a θ with no instance. A preview writes an empty instances.json.
 
-**Why.** G4's copy and recognition tests and G16 failed on every compiled item (250 and 287 of 287, gates report 2026-12-01). A compiled item posed one stored problem, so every seed was that problem and no θ could be replayed. docs/tools/item-compiler-and-gates.md §8 records that instances need their own stored, step-checked traces, which only the subject's trace builder writes (note 56 §4: items are compiled from the traces, never written). G4 replays fresh instances (brainstorm 08 §4; P §7.9 item 9), and G16 replays the recorded parameter support (§7.18 rule 12). Each instance's budget is its own methods' length (note 110 3d), so the session runs the posed one. What it cannot enforce: the merged catalog checks that a move kind's static fields agree only across the bank items, not across instances compiled at load; and the game's bundle carries every instance.
+**Why.** G4's copy and recognition tests and G16 failed on every compiled item (250 and 287 of 287, gates report 2026-12-01). A compiled item posed one stored problem, so every seed was that problem and no θ could be replayed. the compiler guide (removed 2026-12-07; see git history) §8 records that instances need their own stored, step-checked traces, which only the subject's trace builder writes (note 56 §4: items are compiled from the traces, never written). G4 replays fresh instances (brainstorm 08 §4; P §7.9 item 9), and G16 replays the recorded parameter support (§7.18 rule 12). Each instance's budget is its own methods' length (note 110 3d), so the session runs the posed one. What it cannot enforce: the merged catalog checks that a move kind's static fields agree only across the bank items, not across instances compiled at load; and the game's bundle carries every instance.
 
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/engine/compile.ts (posedFamily); Session; G4; G16; items.json budget_max
 
