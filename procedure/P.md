@@ -53,6 +53,8 @@
 
 **Step 3: sort the steps into skills.** Group the steps of all the solutions by the rule each one applies, and count each kind of choice between methods as its own rule. Each rule is a skill. Two rules become one skill only if it can be shown that no problem could ever need one without the other. It isn't enough that none of the collected problems separates them, because a problem outside the collection might. Every step of every solution is then labelled with its skill. Steps the subject assumes every student can already do aren't skills and get no label.
 
+**Step 4: connect the skills.** Skill A comes before skill B when every use of B in the solutions involves A. That means following a use of B back through the steps it builds on, as far as what the problem gives, always passes through A. Only then is an edge drawn from A to B, and only once every collected problem has been solved, since an unsolved one could show B used without A. Nothing else adds an edge. If a use of B can't actually be carried out without A, but its solution shows no A step, that solution is missing a step, and the fix is to add that step, not the edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
+
 ## 7. Identifying the skills, and their grain
 
 Revised 2026-11-24 after the project lead's follow-ups. Before anything can be
@@ -1144,43 +1146,9 @@ The rule:
    route, if one exists. Count a use elsewhere as execution of that host
    only with a witness for the host’s whole skill. Other uses are local
    practice. [Construction, host test and proofs](../docs/theory/archive/35-containment-gate-answer.md)
-2. **Edges.** a → b iff a's node is executed on **every** admitted route
-   of b's gate problem, with transparent tools expanded (§7.12 item 5).
-   A sub-skill used on only some routes is not an edge; the gate
-   certifies only what all routes share (§7.11 item 8). A gate written
-   to pose one step, with the work before it supplied (a single step on
-   given inputs, a choice on a page whose earlier results are given), is
-   a lesson format (item 4) and hides those edges, so the edges are read
-   off the solutions of the problems that cover the subject (the
-   sampled ones and those written to extend the bank): a → b when a's
-   unit is involved in every use of b in them, a use involving the
-   units, choices included, of the steps whose products it reads,
-   followed back to the givens, and of the decisions it follows. What a
-   written anchor does beyond that is its own prerequisite, posed once
-   held, not an edge
-   ([note 156](../docs/theory/156-edges-from-uses.md) §5). This holds
-   only where every problem of the domain is traced, which the subject
-   declares (`DOMAIN_TRACED`) from its screen; on a sample the
-   intersection is a superset, and only the gates' own edges are read. Publish the transitive reduction. Containment cannot create a cycle unless the
-   bank has a circular call, which is a construction error.
-3. **Nothing else adds an edge.** Pairs that containment leaves unordered
-   stay unordered; the player chooses among them on the frontier. The
-   pricing rules of §§7.10–7.12 apply only to the choices containment
-   leaves open (which problem is a node's gate, merging, anchor choice,
-   width and topic grouping), never to adding or ordering edges.
 4. **Lessons may supply work.** Partly worked examples and single-step
    practice are lesson formats. They change what a lesson costs, never the
    edges.
-5. **Only containment edges (decision 2026-11-25).** There is no other
-   kind of edge. If B seems to need A without any route of B's gate
-   executing A (B's explanation would make no sense without A), the trace
-   is missing a step. Find the unrecorded step and add it if the gate
-   grades it. A choice among options with foils grades the applicability
-   check of each option, positive for the chosen one and negative for the
-   rest, so those checks belong on the trace. If no graded step exists,
-   the edge is not real, or the lesson leans on something its problem
-   does not need, and the lesson should change.
-
 ### 7.14 Choosing the gates, and what a gate certifies
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): item 2's required-method gates (forcing a method by a cap) and item 5 (pricing the open choices) are withdrawn. Edges are the calls common to the routes the bounded search finds.
