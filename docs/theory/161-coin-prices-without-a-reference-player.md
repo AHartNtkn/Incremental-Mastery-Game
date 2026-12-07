@@ -101,3 +101,13 @@ course's length in days (for example a rate that scales with the player's own le
 grow with the player's elapsed time, or (i) and (ii) holding only for the fastest pace served. Which of these
 the game takes is a choice among the accepted paragraphs ("Two currencies, two jobs", A8 "What coins buy",
 "Play time doesn't matter").
+
+## 5. A rate that follows learning pace
+
+The project lead chose the first way out of §4 (2026-12-07): coin income stays a real-time rate, scaled by
+how fast the player is learning. A first candidate scales X by φ(t) = n(t)/t, the skills learned per day
+played so far. On §4's set-up, Σ X·φ to the mastery day is 2.32·10⁵, 2.29·10⁵, 2.32·10⁵, 2.88·10⁵ and
+3.15·10⁵ coin-days at 15, 30, 60, 120 and 180 minutes a day: a 1.4-fold spread in place of 10.3-fold. The
+remaining spread comes from fast players' early days, when n/t is high. Next: derive the φ that makes the
+total exactly independent of pace from the course's own quantities, then price (U, ℓ), the gates and the
+monuments on that income.
