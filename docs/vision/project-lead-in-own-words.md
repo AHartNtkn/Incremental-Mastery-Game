@@ -162,6 +162,19 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 03:00 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVATPBMRa8i8RNKXJDKsNgW6`). *Answering (ours):* our two batches of readings of `docs/constraints.md`: 1 K1 (A: a review starts only when due, no review-now button; B: some early reviews within a limit), 2 L1 (A: Easy's multiple is each step's own spread between expert and careful speed; B: one fixed multiple for every problem, such as 2×), 3 I4 (A: ripening exactly one day, so a once-a-day player loses nothing; B: shorter, so players return more than once a day), 4 I6 (A: a new skill affordable within one ripening window; B: immediately, every time), 5 C11 (A: a review raises the building's coin rate; B: its inspiration rate only), 6 C4 (A: "several upgrades of a new building" is an example; B: a condition such as at least 3), 7 C5 (A: everything bought within 7 days of the last skill mastered; B: by that day), 8 C9 (A: the coin rules hold for a weekly player who collects less; B: a weekly player loses nothing).
+
+> 1. A 
+> 2. B, though there should be a standard procedure for calculating par from a specified solution trace so this is meaningful. 
+> 3. Ripening is based on a timer, not based on when visits happen. There's no guarantee harvests will be synced. Bs more right than A, but I think this question is making wrong assumptions. 
+> 4. This quote has been superseded by many conversations. A is closer to the truth, but the question is wrong.
+> 5. A, except it's not permanent, it could be undone with poor review performances.
+> 6.  A
+> 7. A
+> 8. A player that plays only once a week should not seriously be considered.
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**

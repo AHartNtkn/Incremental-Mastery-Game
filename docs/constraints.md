@@ -34,9 +34,9 @@ design.md Part B as having no derivation, and is provisional in the code.
 
 ## Learning and memory
 
-**K1. Constraint. The player does not have full control over when
-reviews are available; the game schedules them (K3).** A precise reading
-is with him (batch 1). *Agreed.* "It's very
+**K1. Constraint. A review can be started only when it is due (K3);
+there is no way to review a skill early.** *Agreed*; his reading, 12-07
+03:00 ("1. A"). Source: "It's very
 important that the player doesn't have full control over when reviews
 are available" (11-23 20:48).
 
@@ -55,11 +55,14 @@ to fuck up our own design to compensate" (12-07 02:26).
 ## Lessons, grading and reviews
 
 **L1. Constraint. A lesson or review item is rated by its time t against
-the time the intended solution should take, par.** Undo does not give
-time back. Easy is t ≤ r·par for "a small multiple" r (what fixes r is with
-him, batch 1); on a log scale
-Medium's upper edge is as far past Easy's as Easy's is past par (t ≤ r²·par);
-Hard is past that. *Agreed.* "the speed and the efficiency with which a
+par, the time its intended solution should take, computed from the
+solution trace by one standard procedure.** Undo does not give time
+back. Easy is t ≤ r·par, with one multiple r for every problem; on a log
+scale Medium's upper edge is as far past Easy's as Easy's is past par
+(t ≤ r²·par); Hard is past that. *Agreed*; one r for every problem and par
+by a standard procedure are his reading, 12-07 03:00 ("2. B, though there
+should be a standard procedure for calculating par from a specified
+solution trace so this is meaningful"). The procedure and r: note 155. "the speed and the efficiency with which a
 player does a particular lesson should be used to calculate how well they
 did, mapping onto analogs of, easy, medium, and hard Anki ratings ... If
 they get within a small multiple of that, or better, it's considered easy
@@ -151,23 +154,29 @@ actually do the opposite" (11-24 17:39). **Example:** "a fast player does
 actually have 3 times the rate as the slow player" (11-24 16:47), an
 illustration of the effect, not a ratio to meet.
 
-**I4. Constraint. One town-wide ripening window of about a day.** Each
-building's accrued inspiration ripens over the window and stops at its
-total. Whether "about a day" means exactly one day is with him (batch 1). *Agreed.* "I'll accept your recommendation" (11-24 17:39), on one
+**I4. Constraint. Inspiration ripens on a timer, not on the player's
+visits.** What a lesson or review earns comes in at a steady rate over one
+town-wide window W of about a day from the moment it is earned, each on
+its own timer, so harvests are not synced; what has come in waits, with
+no cap, until the player collects it (the cap is each award's own total,
+I1). W = 1 day (`ripenDays`). His correction, 12-07 03:00: "Ripening is
+based on a timer, not based on when visits happen. There's no guarantee
+harvests will be synced." *Agreed.* "I'll accept your recommendation" (11-24 17:39), on one
 town-wide window of about a day.
 
 **I5. Constraint. A failed lesson earns no inspiration.** *Agreed.* "We
 can accept that as a design decision" (11-24 19:40).
 
-**I6. Constraint. The player chooses which skills to buy, and can always
-afford at least one when any is available, not necessarily all.** How
-soon "always" means is with him (batch 1).
-*Agreed.* "it is actually important that players have to purchase the
-topics ... they should always be able to afford to purchase at least one
-new skill when they become available. But if they have multiple skills
-available for purchase, they may not be able to purchase all of them"
-(11-23 21:00); "Them picking what to build when there are multiple
-options is natural" (11-24 19:55).
+**I6. Constraint. The player buys skills and chooses which; when several
+are available, not all need be affordable.** When one is affordable is
+I10's rule, which replaced his 11-23 wording ("This quote has been
+superseded by many conversations", 12-07 03:00). *Agreed.* "it is
+actually important that players have to purchase the topics" (11-23
+21:00); "Them picking what to build when there are multiple options is
+natural" (11-24 19:55); "if they idled long enough to harvest enough to
+pay for all available lessons, the price on all the other lessons would
+jump after the first purchase so they are no longer all affordable"
+(12-01 20:47).
 
 **I7. Constraint. After n skills bought, the next costs P₁·qⁿ, one
 multiplier q for the whole town; banked inspiration has no cap.**
@@ -221,8 +230,8 @@ day t. **C** is the total price of every upgrade and monument.
 
 **C1. Constraint. Coins accrue continuously in real time; there is no
 harvest, and no lesson or review pays coins directly.** Town income is
-F·Σ (each building's coin rate), F from Z2. Whether reviews may change a
-building's coin rate (C11) is with him (batch 2). *Agreed.* "it would
+F·Σ (each building's coin rate), F from Z2; reviews change a building's
+coin rate (C11) without paying coins. *Agreed.* "it would
 make sense not to use bubbles and harvesting for the secondary currency
 ... You can just have a real-time game" (11-26 19:26); "The secondary
 currency has nothing to do with lessons" (12-01 20:24).
@@ -243,17 +252,17 @@ matter, mechanically" (11-27 00:36).
 
 **C4. Constraint. The j-th upgrade bought costs θ·g^U, U the number of
 upgrades bought town-wide before it, one g for the town** (monuments are
-priced by Z3). Whether "several" upgrades of a new building must be
-affordable at once is with him (batch 2). *Agreed.* "a uniform cost
+priced by Z3). **Example:** "several" upgrades of a new building
+affordable at once is what the town-wide multiplier gives, not a number
+to meet (his reading, 12-07 03:00, "6. A"). *Agreed.* "a uniform cost
 multiplier for subsequent upgrades based on what's already been
 purchased" (11-26 22:07); "when I buy a new building, I should be able
 to immediately buy several of its upgrades" (11-26 22:20).
 
 **C5. Constraint. Every player who masters every skill and completes every
 puzzle can buy everything soon after T_end, and no player can before T_end
-without an unreasonable wait:** C ≤ E(T_end + w), with w the completion
-window (7 days is our reading; with him, batch 2), and the second half
-the C6 kind of wait. *Agreed.* "around the time that the player finishes
+without an unreasonable wait:** C ≤ E(T_end + w), w = 7 days (his reading, 12-07 03:00,
+"7. A"), and the second half the C6 kind of wait. *Agreed.* "around the time that the player finishes
 mastering all of the skills ... it shouldn't take that long to finish
 buying all of the upgrades" (11-26 22:20); "you generally cannot purchase
 everything before them, not without waiting an exceptionally long period
@@ -280,9 +289,10 @@ later, raises coin income.** *Agreed.* "there's always some incentive to
 build them up ... regardless of what state they might be in" (11-26
 21:42).
 
-**C9. Constraint. The coin rules hold for a player who returns at least
-every 7 days.** Whether such a player must also lose nothing is with him
-(batch 2). *Agreed.* "if you can guarantee at least 7 days, that's better
+**C9. Constraint. The coin rules hold through an absence of up to 7
+days; a player who plays only once a week is not a design case.** "A
+player that plays only once a week should not seriously be considered"
+(12-07 03:00). *Agreed.* "if you can guarantee at least 7 days, that's better
 than I would actually ask for" (11-27 00:12).
 
 **C10. Constraint. Every coin number is a function of the course data
@@ -291,9 +301,11 @@ to be calculated from the town data model" (11-30 18:03); "there is no
 reference anywhere. That completely undermines the entire philosophy
 here" (12-02 00:25).
 
-**C11. Constraint. A passed review permanently raises its building's
-rate, and a poor one lowers it.** Which rate is with him (batch 2).
-*Agreed.* "it is actually important that reviews earn something. And
+**C11. Constraint. A passed review raises its building's coin rate, and
+a poor one lowers it again;** the raise lasts only while reviews keep it.
+*Agreed*; the coin rate and "not permanent" are his reading, 12-07 03:00
+("5. A, except it's not permanent, it could be undone with poor review
+performances"). Source: "it is actually important that reviews earn something. And
 what they earn it makes sense that it would be permanent upgrades to the
 rate at which a building earns. And at the same time, if you do poorly,
 it should punish that rate, right? That is actually an intended

@@ -236,8 +236,11 @@ available, they should dominate the other options" (11-26 18:58).
   matter, here. I'm starting to think asking about daily play time in the
   first place was a mistake since it's impossible to even know how much a
   player can accomplish in that time" (12-02 00:56).
-- **It ripens over about a day.** The project lead accepted one town-wide ripening
+- **It ripens on a timer over about a day.** The project lead accepted one town-wide ripening
   window of about a day (11-24 17:39, "I'll accept your recommendation").
+  Each award comes in over the window from the moment it is earned, on its
+  own timer: "Ripening is based on a timer, not based on when visits
+  happen. There's no guarantee harvests will be synced" (12-07 03:00).
 - **A building stops being worth wringing.** "as you get more and more
   boosts ... the research bar fills up slower and slower. And so
   intrinsically, you have to move on to new things in order to get more
