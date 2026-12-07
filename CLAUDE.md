@@ -115,15 +115,7 @@ These come from [`docs/decisions.md`](docs/decisions.md) (2026-11-25
 entries unless dated otherwise). The decision text is the authority; this
 is a pointer to it.
 
-1. **Research, procedures and decisions are binding.** Find what governs a
-   piece of work and follow it exactly. Never substitute a shortcut, a
-   familiar convention or an invention, however standard it is elsewhere.
 2. **Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold mathematics and research only. Rules for how the work is done don't go in them.
-3. **Done means the governing procedure produced the work** and you
-   checked it against the governing documents yourself. No review
-   requirement exists. Ask another thread for a read only when you have a
-   specific doubt that a fresh read would settle; one read, and its
-   findings are advice, not a gate.
 4. **Skills come only from procedure P** (P §7.3, in the order of
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
