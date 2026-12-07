@@ -41,9 +41,9 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    meeting only where it falls on one of the two finite straight lines; beyond both, the order of the
    drawn points does not imply it, so it is proved by `post.5` as Euclid proves it in I.44 (note 157).
    Π holds Postulate 5 and Definition 23. `ax.whole_part_seg` is applied by no trace or sketch, so it
-   is not a skill (`dag.json` `unused_productions`). Definition 23 closes ten of the screen's sketches;
-   the family `perpendicular_off_the_middle` traces it, and is a skill once the sampled statements name
-   that family for its part (until then `def.I.23` is an open key). It reads the point on each parallel
+   is not a skill (`dag.json` `unused_productions`). Definition 23 closes ten of the screen's sketches,
+   and the sampled family `perpendicular_off_the_middle` traces it, so it is a skill; its pick stays open
+   until a trace shows it among rivals. It reads the point on each parallel
    as every incidence is read, and takes no stated line, since a supposition's steps read positions and
    never take them as inputs (note 157 R4).
 
@@ -60,7 +60,7 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
 
 10. **The route search runs on Book I** (note 158; `tools/routes_hook.py`): its `apply` applies a
     production as the step builder does, reading with no margin, so its results include every result the
-    builder gives (it reproduces each of the bank's top-level stored steps). Each of the 275 gates'
+    builder gives (it reproduces each of the bank's top-level stored steps). Each of the 276 gates'
     searches reaches the limit of 20,000 moves with no shortcut, so every node stays provisional
     (`procedure/routes.json`). A finished search would still certify nothing while a gate's mask allows a
     step that takes a place from a continuum (`FREE`) or the traces open suppositions, which the search
@@ -69,7 +69,7 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
 Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage
 writes into dag.json (`open_keys`, with `complete` false while any remain): the five picks note 134 C10
 discusses; `ax.not_not`'s pick, open until a trace concludes through a double denial a kind with a rival;
-Definition 23 and its pick (item 7); and two where-steps, I.25 and I.43, whose every traced use has only the one binding where it
+Definition 23's pick (item 7); and two where-steps, I.25 and I.43, whose every traced use has only the one binding where it
 is made, so no trace yet shows the choice (note 147 §4; I.43's witness to trace is the sampled statement
 note 134 C7 names). The 67 parts the model test admits have no bound on their pick and where-to-apply
 keys until each has a written solution (note 134 C9; `dag.json` `unscreened_parts`). Whether a supposition and

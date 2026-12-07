@@ -7149,145 +7149,6 @@
   "checker": "aux"
  },
  {
-  "id": "anchor.c.I9",
-  "kind": "anchor",
-  "rule": "c.I9",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "d1",
-   "d2",
-   "d3"
-  ],
-  "about": "one application of c.I9 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "pt": "D",
-   "at": [
-    0.626943542336,
-    0.583253178425
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "a:ABD"
-     ],
-     [
-      "a:CBD"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.pick:any:c.I9",
-  "kind": "anchor",
-  "rule": "c.I9",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "d1",
-   "d2",
-   "d3"
-  ],
-  "about": "one application of c.I9 on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "pt": "D",
-   "at": [
-    0.626943542336,
-    0.583253178425
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "a:ABD"
-     ],
-     [
-      "a:CBD"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
-  "id": "anchor.aux:c.I9",
-  "kind": "anchor",
-  "rule": "c.I9",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "E",
-   "d1",
-   "d2",
-   "d3",
-   "o1"
-  ],
-  "about": "c.I9 with what it is made for, and the steps between, on given premises (note 147 §4)",
-  "requested": null,
-  "goal": {
-   "pt": "G",
-   "at": [
-    0.494485258,
-    0.39
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:BGF"
-     ]
-    ]
-   ]
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "aux"
- },
- {
-  "id": "anchor.rec.meets",
-  "kind": "anchor",
-  "rule": "rec.meets",
-  "givens": [
-   "A",
-   "B",
-   "C",
-   "E",
-   "O",
-   "d1",
-   "d2",
-   "d3",
-   "l1"
-  ],
-  "about": "one application of rec.meets on given premises (P step 4 anchor, outside the support of D)",
-  "requested": null,
-  "goal": {
-   "decide": "where the straight line EO meets the straight line AB: between E and O, beyond O, beyond E or at either, and between A and B, beyond either end or at either",
-   "plan": false
-  },
-  "params": {},
-  "constraints": [],
-  "fixed": {},
-  "checker": "anchor"
- },
- {
   "id": "anchor.c.I10",
   "kind": "anchor",
   "rule": "c.I10",
@@ -7387,6 +7248,60 @@
   "constraints": [],
   "fixed": {},
   "checker": "aux"
+ },
+ {
+  "id": "anchor.def.I.23",
+  "kind": "anchor",
+  "rule": "def.I.23",
+  "givens": [
+   "h1",
+   "h2"
+  ],
+  "about": "one application of suppose on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": [
+   "not",
+   [
+    "=",
+    [
+     "s:AX"
+    ],
+    [
+     "s:BX"
+    ]
+   ]
+  ],
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "within": "suppose",
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.rec.meets",
+  "kind": "anchor",
+  "rule": "rec.meets",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "O",
+   "d1",
+   "d2",
+   "d3",
+   "l1"
+  ],
+  "about": "one application of rec.meets on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "decide": "where the straight line EO meets the straight line AB: between E and O, beyond O, beyond E or at either, and between A and B, beyond either end or at either",
+   "plan": false
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
  },
  {
   "id": "anchor.pick:=:s:I.4",
@@ -7953,6 +7868,119 @@
   "constraints": [],
   "fixed": {},
   "checker": "anchor"
+ },
+ {
+  "id": "anchor.c.I9",
+  "kind": "anchor",
+  "rule": "c.I9",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "d1",
+   "d2",
+   "d3"
+  ],
+  "about": "one application of c.I9 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "pt": "D",
+   "at": [
+    0.626943542336,
+    0.583253178425
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:ABD"
+     ],
+     [
+      "a:CBD"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.pick:any:c.I9",
+  "kind": "anchor",
+  "rule": "c.I9",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "d1",
+   "d2",
+   "d3"
+  ],
+  "about": "one application of c.I9 on given premises (P step 4 anchor, outside the support of D)",
+  "requested": null,
+  "goal": {
+   "pt": "D",
+   "at": [
+    0.626943542336,
+    0.583253178425
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:ABD"
+     ],
+     [
+      "a:CBD"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "anchor"
+ },
+ {
+  "id": "anchor.aux:c.I9",
+  "kind": "anchor",
+  "rule": "c.I9",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "d1",
+   "d2",
+   "d3",
+   "o1"
+  ],
+  "about": "c.I9 with what it is made for, and the steps between, on given premises (note 147 §4)",
+  "requested": null,
+  "goal": {
+   "pt": "G",
+   "at": [
+    0.494485258,
+    0.39
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BGF"
+     ]
+    ]
+   ]
+  },
+  "params": {},
+  "constraints": [],
+  "fixed": {},
+  "checker": "aux"
  },
  {
   "id": "anchor.c.I1",

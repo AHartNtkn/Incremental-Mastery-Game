@@ -42,9 +42,9 @@
    "weight": 1.0
   },
   "D17ecf2a3ba42": {
-   "in_scope": false,
+   "in_scope": true,
    "kind": "domain",
-   "weight": 0.0
+   "weight": 1.0
   },
   "D19341d166113": {
    "in_scope": true,
@@ -2898,6 +2898,19 @@
    "rule": "c.I9",
    "weight": 0.0
   },
+  "anchor.def.I.23": {
+   "about": "one application of suppose on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "def.I.23",
+   "weight": 0.0,
+   "within": "suppose"
+  },
   "anchor.def.II.1": {
    "about": "one application of def.II.1 on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -5376,6 +5389,9 @@
   "D14fea3f83032": [
    "e20bbca528c47f5ca8bb90e7f9226e285365b940ef202886aad9edb1a557d51d"
   ],
+  "D17ecf2a3ba42": [
+   "07cc4d94bf63df3872578a4be13d6e4f287c52214adffe62ace3f2792b6d35af"
+  ],
   "D19341d166113": [
    "3aec4a414435e64ac9e7238adec052c1760289f8e46bbb3f760d338db13e6c91"
   ],
@@ -6782,6 +6798,12 @@
   "c.I9": {
    "step": {
     "rule": "c.I9"
+   }
+  },
+  "def.I.23": {
+   "step": {
+    "kind": "suppose",
+    "rule": "suppose"
    }
   },
   "def.II.1": {
