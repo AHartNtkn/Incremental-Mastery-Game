@@ -239,7 +239,8 @@ def method_of(problem, trace):
                 if st.get("pick"):
                     row["pick"] = f"pick:{st['pick']['goal']}:{st['rule']}"
                 if st.get("aux"):
-                    row["aux"] = f"aux:{st['rule']}:{st['aux']['for']}"
+                    k = st["aux"].get("key")
+                    row["aux"] = f"aux:{st['rule']}:{k}" if k else f"aux:{st['rule']}"
                 out.append(row)
             sig_of[st["id"]] = sig
 

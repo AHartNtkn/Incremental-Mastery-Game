@@ -403,9 +403,10 @@ def step_types(steps, P):
             if t not in out:
                 out.append(t)
         if isinstance(s.get("aux"), dict):
-            # where to make a construction, and what for, is a step of its own (P §7.15 item 6; note 147 §4):
-            # keyed by the construction and the step it is made for
-            t = f"aux:{s.get('rule')}:{s['aux'].get('for')}"
+            # choosing a step's inputs is a step of its own (P §7.15 item 6; note 151 §4): keyed by the rule
+            # that makes the choice, the operation alone where no taught method fixes the inputs
+            k = s["aux"].get("key")
+            t = f"aux:{s.get('rule')}:{k}" if k else f"aux:{s.get('rule')}"
             if t not in out:
                 out.append(t)
     return out
