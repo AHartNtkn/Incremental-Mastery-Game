@@ -325,6 +325,10 @@ def _relation(sit):
 QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perimeter": "qty.groups_total",
                 "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
                 "geo.rect_sides": "geo.rect_sides_from"}
+# Every in-scope problem of grade 4's domain is traced (note 156 §4, the domain screen), so the uses in the bank
+# are all the uses there are and procedure/dag.py reads edges off them.
+DOMAIN_TRACED = True
+
 # names a solution's text writes for a move another name covers whatever the values (P §7.3): one type
 RENAMED = {"pv.tens": "pv.tens_count", "sub.lend": "cnt.prev"}
 

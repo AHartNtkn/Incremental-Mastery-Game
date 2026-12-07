@@ -1214,7 +1214,10 @@ The rule:
    followed back to the givens, and of the decisions it follows. What a
    written anchor does beyond that is its own prerequisite, posed once
    held, not an edge
-   ([note 156](../docs/theory/156-edges-from-uses.md) §5). Publish the transitive reduction. Containment cannot create a cycle unless the
+   ([note 156](../docs/theory/156-edges-from-uses.md) §5). This holds
+   only where every problem of the domain is traced, which the subject
+   declares (`DOMAIN_TRACED`) from its screen; on a sample the
+   intersection is a superset, and only the gates' own edges are read. Publish the transitive reduction. Containment cannot create a cycle unless the
    bank has a circular call, which is a construction error.
 3. **Nothing else adds an edge.** Pairs that containment leaves unordered
    stay unordered; the player chooses among them on the frontier. The

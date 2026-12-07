@@ -499,6 +499,10 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     # problems that cover the subject (the sampled ones and those written to extend the bank), never a problem
     # written to pose one skill, which is a presentation. A step's units are its own and the choices and picks
     # recorded on it (fifteenth review: a method's earlier choices were missed).
+    # "Always" over the bank is "always" over the subject only when every problem of its domain is traced, which
+    # the subject declares from its domain screen (DOMAIN_TRACED, note 156 §4); otherwise the bank's uses are a
+    # sample, their intersection a superset of the edges, and only the gates' own edges are read.
+    traced = bool(getattr(P, "DOMAIN_TRACED", False))
     involves = {}
     for i, it in items.items():
         if it.get("anchor") or i not in routes:
@@ -602,7 +606,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             # which no other use shares) are not edges: the skill comes after only what every use involves
             # (P, locked; design A5)
             pred[v] = ps - beyond_of(n)
-            if n["kind"] == "step" and n["unit"] in involves:
+            if traced and n["kind"] == "step" and n["unit"] in involves:
                 # a skill comes after what every use of it in the solutions involves, never after what the problem
                 # written to pose it happens to do (fifteenth review: an anchor's form of the operation was an edge)
                 pred[v] = {u for u in involves[n["unit"]] if u in nodes and u != v}
@@ -640,7 +644,8 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             n = nodes[v]
             M = set().union(*[K[u] for u in closure[v]]) if closure[v] else set()
             # the gate is posed once the player also holds its own extra prerequisites (and what they contain)
-            for b in beyond_of(n) | extra.get(v, set()):
+            # a gate cannot need first what needs it: such a unit is left to C8 to refuse, never held as given
+            for b in beyond_of(n) | {b for b in extra.get(v, set()) if v not in closure.get(b, ())}:
                 M |= K.get(b, {b}) | set().union(*[K[u] for u in closure.get(b, ())])
             if n["generated"]:
                 new[v] = {n["unit"]}
