@@ -205,14 +205,31 @@ first non-base step it reaches, and 75 of the 300 traced where-to-apply
 keys are such pairs; note 147 §4 says such a step has none, since its
 instance is the goal's and its pick tests it. The screen follows the rule.
 
-**C10. Picks are not yet screened.** A pick key's card is a production of
-S, and its goal is made of the kinds of statement the card concludes: on
-Book I every traced pick of a card with declared conclusions
-(`productions.DECL`) has a goal joined from those kinds, and the cards
-whose conclusions are undeclared, the common notions and the like, take any
-kind of magnitude. Whether a pick arises also needs a rival card at that
-point, which a production sketch does not show. So the bound for picks is
-those goals for the cards of S, and it has not been computed against the
-178 traced picks yet. Until it is, the screen is complete for production
-and where-to-apply keys only.
+**C10. Picks are not yet screened, and a production sketch barely bounds
+them.** On every stored trace a pick's card is the step's own rule (no
+trace records a rejected card as a pick), so a pick key is
+`pick:<goal>:<rule>`, where the goal is the set of kinds of the step's
+conclusions that later steps use (`tools/menus.py`). The rule is in S, but
+the goal is not: it can be any nonempty set of the kinds the rule
+concludes. For the common notions, whose conclusions `productions.DECL`
+leaves undeclared, it can be any relation on any magnitude, and the
+magnitudes include sums (of squares and rectangles, and so on). On Book I
+(2026-12-07, 106 traced problems) there are 178 pick keys over 95 rules.
+54 of them occur in one problem only, so Good–Turing expects about 0.5 new
+keys per problem traced, and Chao2 gives at least 230. The common notions
+hold 84 of the 178 keys: ax.subst alone has 17 goals, one for each
+magnitude and sum it was cited for.
 
+So the bound does not clear parts. Take B(S) to be every subset of a
+rule's declared conclusions, and every relation on lines, angles or areas
+for an undeclared one. It clears 242 of the 6,441 sketched parts, even with
+a goal's magnitudes read only as lines, angles or areas. Screening picks at
+the current grain would mean a goal sketch of nearly every in-D part. Two
+inputs would decide how far that shrinks:
+1. Declared conclusion kinds for the common notions.
+2. An answer to whether a pick's goal carries the sum a magnitude is made
+   of. This is the question note 151 §4 answered for where-to-apply keys:
+   whether one card cited for a sum of squares and for a single square is
+   one skill.
+Until then the screen is complete for production and where-to-apply keys
+only.
