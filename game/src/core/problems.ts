@@ -5,12 +5,15 @@
 // once every one has been met, the one the player is least likely to recall now, by the game's memory model
 // applied to each problem (the project lead, 14:27: "if the last time a player saw a problem was a month ago, it's
 // highly unlikely that they remember that problem"; 14:28: "We're literally modeling forgetting curves").
+// Only problems the player can be posed are drawn from: one with prerequisites of its own waits until the
+// player has learned all of them (P, locked, "Made for this skill"; engine/skillfree.ts posable). Each
+// function takes the posable seeds as `open`.
 import { recall, type UnitMem } from "./memory";
 import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
 import { memberRate, type Draw } from "../../../interfaces/src/engine/skillfree";
 
-export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, random: () => number = Math.random): number {
-  const all = Array.from({ length: (stored ?? 0) + 1 }, (_, k) => k);
+export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, open: (seed: number) => boolean, random: () => number = Math.random): number {
+  const all = Array.from({ length: (stored ?? 0) + 1 }, (_, k) => k).filter(open);
   const fresh = all.filter((s) => !met[s]);
   if (fresh.length) return fresh[Math.floor(random() * fresh.length)];
   let best = 0, low = Infinity;
@@ -27,21 +30,21 @@ export function pickSeed(stored: number | undefined, met: Readonly<Record<number
  *  member by recalling it (r, the game's memory model, note 129 §3) or else with at most the skill-free rate
  *  of one member (engine/skillfree.ts memberRate: an answer chosen without the skill, or random play), so
  *  members are added until the product of r + (1 − r)·rate is at most `bound`. */
-export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, random: () => number = Math.random): number[] {
+export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, open: (seed: number) => boolean, random: () => number = Math.random): number[] {
   const out: number[] = [];
   // a step with a declared finite domain is posed whole, in a random order (theory/137)
   if (draw.whole) {
-    const all = draw.classes.map((_, s) => s);
+    const all = draw.classes.map((_, s) => s).filter(open);
     while (all.length) out.push(all.splice(Math.floor(random() * all.length), 1)[0]);
     return out;
   }
   let product = 1;
   const r = (s: number) => (met[s] ? recall(met[s].s, Math.max(0, t - met[s].last)) : 0);
   while (product > bound) {
-    const avail = [...new Set(draw.classes.filter((_, s) => !out.includes(s)))].sort((a, b) => a - b);
+    const avail = [...new Set(draw.classes.filter((_, s) => open(s) && !out.includes(s)))].sort((a, b) => a - b);
     if (!avail.length) break;
     const c = avail[Math.floor(random() * avail.length)];
-    const left = draw.classes.map((x, s) => s).filter((s) => draw.classes[s] === c && !out.includes(s));
+    const left = draw.classes.map((x, s) => s).filter((s) => draw.classes[s] === c && open(s) && !out.includes(s));
     const low = Math.min(...left.map(r));
     const tied = left.filter((s) => r(s) === low);
     const s = tied[Math.floor(random() * tied.length)];
@@ -55,15 +58,16 @@ export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, 
 /** How many stored problems a scored posing of an item needs now, for the day's minutes (game.ts withGroups):
  *  scoredSeeds' rule with its members taken least-recalled first, whatever their class, as the draw takes
  *  them when its classes fall on the least-recalled problems. */
-export function groupSize(draw: Draw | undefined, met: Readonly<Record<number, UnitMem>> | undefined, t: number): number {
+export function groupSize(draw: Draw | undefined, met: Readonly<Record<number, UnitMem>> | undefined, t: number, open: (seed: number) => boolean): number {
   if (!draw) return 1;
-  if (draw.whole) return draw.classes.length;
+  const seeds = draw.classes.map((_, s) => s).filter(open);
+  if (draw.whole) return seeds.length;
   const r = (s: number) => (met?.[s] ? recall(met[s].s, Math.max(0, t - met[s].last)) : 0);
-  const order = draw.classes.map((_, s) => s).sort((a, b) => r(a) - r(b) || a - b);
+  const order = seeds.sort((a, b) => r(a) - r(b) || a - b);
   let product = 1, n = 0;
   for (const s of order) {
     if (product <= MAX_GUESS) break;
-    const avail = [...new Set(draw.classes.filter((_, k) => !order.slice(0, n).includes(k)))];
+    const avail = [...new Set(order.slice(n).map((k) => draw.classes[k]))];
     product *= r(s) + (1 - r(s)) * memberRate(draw, avail);
     n++;
   }

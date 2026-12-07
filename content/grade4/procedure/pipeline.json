@@ -80,7 +80,7 @@
      "tools/problems.py"
     ]
    ],
-   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs; any tool may help the writer) and its well-known wrong methods in wrong.py, each with its source. The tool builds every worked solution by the taught methods, step-checked, refuses a problem that needs a skill the node does not contain, that a listed wrong method passes, or that repeats one, reports the skill's cases no problem shows and a set short of POOL_PROBLEMS, and computes the evidence the record needs over the set.",
+   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs; any tool may help the writer) and its well-known wrong methods in wrong.py, each with its source. The tool builds every worked solution by the taught methods, step-checked, computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is a problem of a skill among them, that a listed wrong method passes, or that repeats one, reports the skill's cases no problem shows and a set short of POOL_PROBLEMS, and computes the evidence the record needs over the set.",
    "outputs": [
     "solved/*.json"
    ]

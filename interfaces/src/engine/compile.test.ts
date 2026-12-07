@@ -3,7 +3,7 @@
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
 import { compileItem, componentOf, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
-import { freshSize, freshWorst, memberRate } from "./skillfree";
+import { atLesson, freshSize, freshWorst, memberRate, within } from "./skillfree";
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
@@ -573,6 +573,15 @@ describe("skill-free pass of a group (theory/136)", () => {
   });
   it("an answer right on two classes counts both", () => {
     expect(memberRate({ classes: [0, 1, 2], accepts: [[0], [0, 1], [2]], g1: 0, sheet: true }, [0, 1, 2])).toBeCloseTo(2 / 3);
+  });
+  it("a group posed at the lesson is sized on the problems that need nothing beyond the skill's prerequisites", () => {
+    // the odd seeds, all of class 1, need another skill: at the lesson only class 0 is posable, so one answer
+    // passes every member and no group meets the bound, though one would over all twenty
+    const needs = Object.fromEntries(Array.from({ length: 10 }, (_, k) => [2 * k + 1, ["other"]]));
+    const gated = { ...even, needs };
+    expect(freshSize(gated, 0.05)).toBe(5);
+    expect(within(gated, atLesson(gated)).classes).toEqual(Array.from({ length: 10 }, () => 0));
+    expect(freshSize(within(gated, atLesson(gated)), 0.05)).toBeUndefined();
   });
 });
 

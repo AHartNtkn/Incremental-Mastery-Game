@@ -19,19 +19,22 @@ solution is checked (tools/sweep.py findings: the replay of every step, the figu
 checker; the menus at inference sites, tools/menus.py; every gesture a commit the published conventions can
 make), refusing a problem loudly with the reason, for the writer to rewrite:
 
-  - Made for this skill: every worked solution uses only the node's own unit and the skills it contains (its
-    prerequisites, transitively, and the base), and a family's problem is not already a problem of a skill
-    the node contains.
+  - Made for this skill: each problem has its own prerequisite skills, the node's own and any others its
+    worked solutions use (procedure/prereqs.py needs_of computes them and they are stored with the problem
+    as `needs`, the skills beyond the node's own prerequisites; the game poses it only once all are
+    learned), and a family's problem is not already a problem of a skill in that set.
   - No problem repeats another of the set, and none is a sampled problem (those are examined only to find
     skills): compared by digest with skills.json's "sampled", never by reading the bank, which the problem
     side never sees (procedure/tasks.md). A step's problem taken from a sampled figure is refused too.
 
 Over the set it reports, without refusing, the cases of the skill no problem shows (every unit it contains,
-every option of every decision in it, every taught method) and SHORT by n where it holds fewer than
-POOL_PROBLEMS problems (theory/129).
+every option of every decision in it, every taught method) and SHORT by n where fewer than POOL_PROBLEMS
+problems need nothing beyond the node's own prerequisites (theory/129): only those are posable from the lesson
+on, whatever else the player has learned.
 
 solved/<node>.json holds each problem's worked solutions in the bank's format, as seeds 1..n. Seed 1, the
-worked example, is the problem that shows the most of the skill, lettered as the family states it; every
+worked example, is the problem that shows the most of the skill among those that need nothing beyond its own
+prerequisites (it is shown at the lesson; a set with none is refused), lettered as the family states it; every
 other problem's points are renamed (tools/relabel.py: a set that letters every figure alike is passed by
 copying the worked example's gestures, note 139), with its family's statement renamed the same way
 (`posed`) and replayed by the same checks. A step's problem states its own goal (`own`).
@@ -53,6 +56,7 @@ import menus as M              # noqa: E402
 import anchors as AN           # noqa: E402
 import relabel as RL           # noqa: E402
 import construct               # noqa: E402
+import prereqs as PR           # noqa: E402
 from definitions import digest  # noqa: E402
 
 solve, P = sweep.solve, sweep.P
@@ -75,17 +79,6 @@ def key(x):
 def dag():
     d = json.loads((PROC.parent / "dag.json").read_text())
     return {n["id"]: n for n in d["nodes"]}, set(d["base"])
-
-
-def below(nodes, nid):
-    """Every node the node contains (its prerequisites, transitively)."""
-    out, todo = set(), list(nodes[nid]["prereqs"])
-    while todo:
-        x = todo.pop()
-        if x not in out:
-            out.add(x)
-            todo += nodes[x]["prereqs"]
-    return out
 
 
 def is_step(fid):
@@ -184,21 +177,21 @@ def check(job):
 # ---- the set
 
 def contained(node, nodes, base, stored):
-    """Refuses a problem whose worked solutions are not made for the node (module doc)."""
+    """The problem's prerequisites beyond the node's own (procedure/prereqs.py needs_of); refuses a problem
+    whose worked solutions are not made for the node (module doc)."""
     nid = node["id"]
-    inside = below(nodes, nid)
-    allowed = set(node["components"]) | base | {node["newUnit"]}
-    for x in inside:
-        allowed |= set(nodes[x]["components"]) | {nodes[x]["newUnit"]}
-    lower = [nodes[x] for x in inside if nodes[x]["composite"]]
+    try:
+        needs, inside = PR.needs_of(nodes, base, nid, {u for tr in stored["traces"] for u in construct.step_types(tr["steps"], P)})
+    except PR.Refused as e:
+        raise Refused(str(e))
+    lower = [nodes[x] for x in sorted(inside) if nodes[x]["composite"]]
     for tr in stored["traces"]:
         used = set(construct.step_types(tr["steps"], P))
-        if used - allowed:
-            raise Refused(f"method {tr['method']!r} uses {', '.join(sorted(used - allowed))}, which the skill does not contain")
         if node["composite"]:
             for y in lower:
                 if used <= set(y["components"]) | base | {y["newUnit"]}:
-                    raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which the skill contains")
+                    raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which is in the problem's prerequisites")
+    return needs
 
 
 def shows(e):
@@ -273,22 +266,25 @@ def build(node, nodes, base, written, got):
         try:
             if isinstance(r, str):
                 raise Refused(r)
-            contained(node, nodes, base, r)
+            needs = contained(node, nodes, base, r)
             if key(r["givens"]) in seen:
                 raise Refused("it repeats an earlier problem of the set")
             seen.add(key(r["givens"]))
-            seeds.append({**r, "why": p.get("why", "")})
+            seeds.append({**r, "why": p.get("why", ""), **({"needs": needs} if needs else {})})
         except Refused as e:
             refused.append(f"problem {k + 1} ({p.get('why', '')[:60]}): {e}")
-    if seeds:
-        first = max(range(len(seeds)), key=lambda i: (len(shows(seeds[i])), -i))
+    own = [i for i, e in enumerate(seeds) if not e.get("needs")]
+    if seeds and not own:
+        refused.append("every problem needs skills beyond the skill's own prerequisites, so the lesson has no worked example")
+    if own:
+        first = max(own, key=lambda i: (len(shows(seeds[i])), -i))
         seeds = [seeds[first]] + seeds[:first] + seeds[first + 1:]
     seeds = [{"seed": k, **e} for k, e in enumerate(seeds, 1)]
     cases = cases_of(node, seeds)
     seeds = relabelled(fid, seeds)
     return {"node": node["id"], "family": fid, "seeds": seeds,
             "uncovered": sorted(c for c, v in cases.items() if not v),
-            **({"short": POOL_PROBLEMS - len(seeds)} if len(seeds) < POOL_PROBLEMS else {})}, refused
+            **({"short": POOL_PROBLEMS - posable} if (posable := sum(not e.get("needs") for e in seeds)) < POOL_PROBLEMS else {})}, refused
 
 
 
@@ -328,8 +324,10 @@ def main(argv):
             continue
         (OUT / f"{nid}.json").write_text(json.dumps(rec, separators=(",", ":"), ensure_ascii=False) + "\n")
         note = []
+        if (k := sum(bool(e.get("needs")) for e in rec["seeds"])):
+            note.append(f"{k} with prerequisites of their own")
         if rec.get("short"):
-            note.append(f"SHORT by {rec['short']}")
+            note.append(f"SHORT by {rec['short']} posable from the lesson")
         if rec["uncovered"]:
             note.append("cases no problem shows: " + "; ".join(rec["uncovered"]))
         print(f"{nid:40} {len(rec['seeds']):>3} problems" + ("  " + "  ".join(note) if note else ""))

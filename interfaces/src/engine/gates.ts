@@ -5,7 +5,7 @@ import { annotated, scriptOf } from "./annotate";
 import { enumerateRoutes, isDecisionEvent, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { MAX_GUESS } from "./presentation";
-import { freshWorst } from "./skillfree";
+import { atLesson, freshWorst, within } from "./skillfree";
 import { Session, type Catalog } from "./session";
 import type { Item, Move, Translation } from "./types";
 
@@ -185,8 +185,11 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
   // posable, game/src/core/problems.ts scoredSeeds), the best mix passes with at most freshWorst, held to
   // MAX_GUESS. The copy replay below is the same test on moves rather than answers: the worked example's
   // moves, replayed on each stored problem alone, pass a share of the classes, and a fresh group of n is
-  // copied with that share to the n.
+  // copied with that share to the n. Both are held at the lesson, where n is posed: over the problems that
+  // need nothing beyond the skill's own prerequisites (engine/skillfree.ts atLesson). Later posings are
+  // sized as they are drawn (problems.ts scoredSeeds), on whatever the player can be posed by then.
   const n = it.members?.length ?? 1;
+  const open = it.draw ? atLesson(it.draw) : () => true;
   let unitCopy = false;
   const ex = it.one?.(0) ?? it;
   if (!ex.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit)) && !ex.script.every((st) => constant.has(cat.spec(st.move.kind).unit))) {
@@ -242,8 +245,8 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
     const copiedAll = () => { for (let seed = 1; seed <= fresh; seed++) if (!copiedAt(seed)) return false; return true; };
     if (ownPiece && copiedAll()) unitCopy = true;
     else if (it.draw) {
-      const classes = new Set(it.draw.classes), copied = new Set<number>();
-      for (let seed = 1; seed <= fresh; seed++) if (copiedAt(seed)) copied.add(it.draw.classes[seed]);
+      const classes = new Set(it.draw.classes.filter((_, s) => open(s))), copied = new Set<number>();
+      for (let seed = 1; seed <= fresh; seed++) if (open(seed) && copiedAt(seed)) copied.add(it.draw.classes[seed]);
       // a whole posing holds every class, so copying passes it only where it passes every class (theory/137)
       const rate = it.draw.whole ? (copied.size === classes.size ? 1 : 0) : (copied.size / classes.size) ** n;
       if (rate > MAX_GUESS) f.push(`the worked example's moves pass ${copied.size} of ${classes.size} answer classes, so a fresh group of ${n} with probability ${rate.toFixed(3)}`);
@@ -255,7 +258,7 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
   }
   // an answer sheet is not a skill-free strategy where the commit it carries is the unit (theory/135 §2)
   if (it.draw && !unitCopy) {
-    const w = freshWorst(it.draw, n);
+    const w = freshWorst(within(it.draw, open), n);
     if (w > MAX_GUESS) f.push(`a player without the skill passes a fresh group of ${n} with probability ${w.toFixed(3)} (theory/136)`);
   }
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern

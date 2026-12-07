@@ -34,6 +34,7 @@ import type { Exposure, UnitMem } from "../core/memory";
 import { pickSeed, scoredSeeds as scoredDraw } from "../core/problems";
 import type { Item } from "../../../interfaces/src/engine/types";
 import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
+import { posable } from "../../../interfaces/src/engine/skillfree";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
@@ -53,6 +54,9 @@ export function Card(props: {
   problems: Record<string, Record<number, UnitMem>>;
   /** Game time in days, for the problems' recall. */
   now: number;
+  /** Whether the player has learned a skill (its lesson passed): a problem with prerequisites of its own is
+   *  posed only once all of them are (engine/skillfree.ts posable). */
+  learned: (skill: string) => boolean;
   /** A problem was met, and how (note 129 §3): solved at a grade, or "again" when its solution was shown. */
   onMet: (item: string, seed: number, how: Exposure) => void;
   /** One kind sentence for a miss that says what happens next. */
@@ -86,12 +90,13 @@ export function Card(props: {
     for (const q of before) if (q?.id === id) for (const s of q.seeds) met[s] = { s: Number.MAX_VALUE, last: props.now };
     if (!it?.at) { const s = seed(); return { id, item: it!, seed: s, seeds: [] }; }
     if (walk) return { id, item: it, seed: 0, seeds: it.members ?? [0] };
+    const open = it.draw ? posable(it.draw, props.learned) : () => true;
     if (it.draw && it.group) {
-      const drawn = scoredDraw(it.draw, met, props.now, MAX_GUESS);
+      const drawn = scoredDraw(it.draw, met, props.now, MAX_GUESS, open);
       const g = drawn.length > 1 ? it.group(drawn) : undefined;
       return g && g.seeds.length > 1 ? { id, item: g.item, seed: 0, seeds: g.seeds } : { id, item: it, seed: drawn[0], seeds: drawn.slice(0, 1) };
     }
-    const s = pickSeed(it.stored, met, props.now);
+    const s = pickSeed(it.stored, met, props.now, open);
     return { id, item: it, seed: s, seeds: [s] };
   };
   // the problems recorded so far: the worked example's as shown once it is on screen, each answered one by its

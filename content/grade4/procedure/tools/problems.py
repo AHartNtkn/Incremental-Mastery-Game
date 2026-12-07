@@ -19,9 +19,10 @@ This tool writes nothing a writer types. For every problem it builds the worked 
 methods (tools/teacher.py, every step step-checked as it is written) and checks the problem against the
 locked section, refusing it loudly with the reason, for the writer to rewrite:
 
-  - Made for this skill: every worked solution uses only the node's own unit and the skills it contains
-    (its components and the base), and a family's problem uses the node's new unit, that is, it is not
-    already a problem of a skill the node contains.
+  - Made for this skill: each problem has its own prerequisite skills, the node's own and any others its
+    worked solutions use (procedure/prereqs.py needs_of computes them and they are stored with the problem
+    as `needs`, the skills beyond the node's own prerequisites; the game poses it only once all are
+    learned), and it is not already a problem of a skill in that set.
   - It must take the skill to pass: no well-known wrong method of the skill (wrong.py, each with its
     source) reaches a passing answer on it.
   - The checker accepts the worked answer and refuses some perturbation of it.
@@ -33,7 +34,10 @@ Over the set it reports, without refusing:
 
   - the cases of the skill no problem shows (every unit the skill contains, every option of every
     decision in it, every taught method), and
-  - SHORT by n where the set holds fewer than POOL_PROBLEMS problems (theory/129).
+  - SHORT by n where fewer than POOL_PROBLEMS problems need nothing beyond the node's own prerequisites
+    (theory/129): only those are posable from the lesson on, whatever else the player has learned.
+
+The worked example (seed 1) is one of those, since it is shown at the lesson; a set with none is refused.
 
 solved/<node>.json holds each problem's worked solutions in the bank's format, as seeds 1..n.
 """
@@ -48,6 +52,8 @@ import catalog as C          # noqa: E402
 import wrong as W            # noqa: E402
 import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
+sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+import prereqs as PR         # noqa: E402
 
 SRC = PROC / "problems"
 # the skill side's handoff (procedure/definitions.py): the families, each step posed alone, the sampled digests
@@ -64,17 +70,6 @@ class Refused(Exception):
 def dag():
     d = json.loads((PROC.parent / "dag.json").read_text())
     return {n["id"]: n for n in d["nodes"]}, set(d["base"])
-
-
-def below(nodes, nid):
-    """Every node the node contains (its prerequisites, transitively)."""
-    out, todo = set(), list(nodes[nid]["prereqs"])
-    while todo:
-        x = todo.pop()
-        if x not in out:
-            out.add(x)
-            todo += nodes[x]["prereqs"]
-    return out
 
 
 def key(x):
@@ -292,8 +287,6 @@ def build(nid, nodes, base, sampled):
     src = json.loads((SRC / f"{nid}.json").read_text())
     if src.get("node") != nid:
         raise SystemExit(f"problems/{nid}.json: names node {src.get('node')!r}")
-    allowed = set(node["components"]) | base | {node["newUnit"]}
-    lower = [nodes[x] for x in below(nodes, nid) if nodes[x]["composite"]]
     step = not node["composite"] and node["families"][0].startswith("step:")
     fid = node["families"][0]
     wrongs = W.WRONG.get(nid, [])
@@ -310,14 +303,17 @@ def build(nid, nodes, base, sampled):
                     raise Refused("it is a sampled problem; those are examined only to find skills")
             if k in seen:
                 raise Refused("it repeats an earlier problem of the set")
-            for tr in traces:
-                used = {s["rule"] for s in tr["steps"]}
-                if used - allowed:
-                    raise Refused(f"method {tr['method']!r} uses {', '.join(sorted(used - allowed))}, which the skill does not contain")
-                if node["composite"]:
-                    for y in lower:
+            # the problem's own prerequisites: every skill any of its worked solutions uses
+            try:
+                needs, inside = PR.needs_of(nodes, base, nid, {s["rule"] for tr in traces for s in tr["steps"]})
+            except PR.Refused as e:
+                raise Refused(str(e))
+            if node["composite"]:
+                for tr in traces:
+                    used = {s["rule"] for s in tr["steps"]}
+                    for y in (nodes[x] for x in sorted(inside) if nodes[x]["composite"]):
                         if used <= set(y["components"]) | base:
-                            raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which the skill contains")
+                            raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which is in the problem's prerequisites")
             arg = p["inputs"] if step else g
             for w in wrongs:
                 try:
@@ -327,15 +323,19 @@ def build(nid, nodes, base, sampled):
                 if a is not None and passes(a):
                     raise Refused(f"the wrong method '{w['name']}' passes it (answer {a!r})")
             seen.add(k)
-            seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", "")})
+            seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", ""), **({"needs": needs} if needs else {})})
         except Refused as e:
             refused.append(f"problem {i} {json.dumps(p.get('inputs', p.get('givens')), ensure_ascii=False)}: {e}")
     # the worked example (seed 1) is the problem that shows the most of the skill: the most of its units and
-    # decision outcomes; the rest keep the order written
+    # decision outcomes, among those that need nothing beyond the skill's own prerequisites, since it is shown
+    # at the lesson; the rest keep the order written
     def shows(e):
         return len({(st["rule"], st["result"] if st.get("kind") == "decision" else None) for tr in e["traces"] for st in tr["steps"]})
-    if seeds:
-        first = max(range(len(seeds)), key=lambda i: (shows(seeds[i]), -i))
+    own = [i for i, e in enumerate(seeds) if not e.get("needs")]
+    if seeds and not own:
+        refused.append("every problem needs skills beyond the skill's own prerequisites, so the lesson has no worked example")
+    if own:
+        first = max(own, key=lambda i: (shows(seeds[i]), -i))
         seeds = [seeds[first]] + seeds[:first] + seeds[first + 1:]
         for k, e in enumerate(seeds, 1):
             e["seed"] = k
@@ -346,7 +346,7 @@ def build(nid, nodes, base, sampled):
     return {"node": nid, "family": fid, "seeds": seeds, "evidence": evidence(probs),
             "uncovered": sorted(c for c, v in cases.items() if not v),
             "wrong": [w["name"] for w in wrongs],
-            **({"short": POOL_PROBLEMS - len(seeds)} if len(seeds) < POOL_PROBLEMS else {})}, refused
+            **({"short": POOL_PROBLEMS - posable} if (posable := sum(not s.get("needs") for s in seeds)) < POOL_PROBLEMS else {})}, refused
 
 
 def main(argv):
@@ -370,8 +370,10 @@ def main(argv):
             continue
         (OUT / f"{nid}.json").write_text(json.dumps(rec, separators=(",", ":"), ensure_ascii=False) + "\n")
         note = []
+        if (k := sum(bool(e.get("needs")) for e in rec["seeds"])):
+            note.append(f"{k} with prerequisites of their own")
         if rec.get("short"):
-            note.append(f"SHORT by {rec['short']}")
+            note.append(f"SHORT by {rec['short']} posable from the lesson")
         if rec["uncovered"]:
             note.append("cases no problem shows: " + "; ".join(rec["uncovered"]))
         print(f"{nid:30} {len(rec['seeds']):>3} problems, {len(rec['wrong'])} wrong methods" + ("  " + "  ".join(note) if note else ""))

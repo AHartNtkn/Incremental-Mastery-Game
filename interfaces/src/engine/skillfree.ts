@@ -22,7 +22,25 @@
  *  results on steps that are not constant), per class the answers (any stored solution's) some problem of
  *  the class accepts, one problem's random-play rate, and whether an answer sheet is a skill-free strategy
  *  at all (not where every step is constant, theory/135, or a construction is copied, G4). */
-export type Draw = { classes: number[]; accepts: number[][]; g1: number; sheet: boolean; whole?: boolean };
+export type Draw = { classes: number[]; accepts: number[][]; g1: number; sheet: boolean; whole?: boolean;
+  /** Per seed whose problem has prerequisites of its own (P, locked, "Made for this skill"): the skills beyond
+   *  the item's skill and its prerequisites that the problem needs (content/<subject>/procedure/solved,
+   *  procedure/prereqs.py). It is posed only once the player has learned all of them; a seed not listed
+   *  needs none. The worked example (seed 0) and its group are never listed: they are shown at the lesson. */
+  needs?: Record<number, string[]> };
+
+/** Which seeds can be posed to a player who has learned exactly the skills `learned` accepts. */
+export const posable = (d: Draw, learned: (skill: string) => boolean) => (seed: number): boolean => (d.needs?.[seed] ?? []).every(learned);
+
+/** Which seeds can be posed at the skill's lesson, whatever else the player has learned: those that need
+ *  nothing beyond the skill's own prerequisites. */
+export const atLesson = (d: Draw) => (seed: number): boolean => !d.needs?.[seed]?.length;
+
+/** The draw restricted to the seeds `open` accepts, for the counts over its problems (freshWorst, freshSize,
+ *  wholeRate): its seeds are renumbered, so it never names a problem. */
+export function within(d: Draw, open: (seed: number) => boolean): Draw {
+  return { classes: d.classes.filter((_, s) => open(s)), accepts: d.accepts, g1: d.g1, sheet: d.sheet, ...(d.whole ? { whole: true } : {}) };
+}
 
 /** A whole posing's skill-free rate (theory/137): the most of 1 over the ways to give its classes their
  *  counts, and random play on every member. */

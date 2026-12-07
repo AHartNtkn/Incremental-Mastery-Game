@@ -85,7 +85,7 @@
   {
    "id": "problems",
    "governs": "procedure/P.md \"A skill's problems\" (locked); P §7.18 rule 12; procedure/tasks.md rows 6-7",
-   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs, written by problem-writing threads; any tool may help the writer): a family's figure in its declared parameters, or one step posed alone, taken from a figure of any family. The tool writes every worked solution by the taught methods, checks it as every stored worked solution is checked, refuses a problem the skill does not contain, that repeats one, or that is a sampled problem (by digest, skills.json), and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It reads the skill side only through dag.json, skills.json, the step library and the taught methods.",
+   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs, written by problem-writing threads; any tool may help the writer): a family's figure in its declared parameters, or one step posed alone, taken from a figure of any family. The tool writes every worked solution by the taught methods, checks it as every stored worked solution is checked, computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is a problem of a skill among them, that repeats one, or that is a sampled problem (by digest, skills.json), and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It reads the skill side only through dag.json, skills.json, the step library and the taught methods.",
    "run": [
     [
      "python3",

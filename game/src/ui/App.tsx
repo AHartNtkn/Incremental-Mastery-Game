@@ -4,7 +4,7 @@ import { normalize, resolveItem } from "../content/schema";
 import { Model } from "../core/planner";
 import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, nowDays, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, buildReward, nowDays, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -269,6 +269,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           reviewTree={g.day?.reviewTrees[card.id]}
           problems={g.problems}
           now={nowDays(g)}
+          learned={learnedIn(g)}
           onMet={(item, seed, how) => setG((x) => recordProblem(x, item, seed, how, nowDays(x)))}
           missedText={missedText}
           onScored={(out) => {

@@ -33,7 +33,7 @@ import { pathToFileURL } from "node:url";
 import { LESSON_WRONG_ANSWERS } from "../../game/src/core/constants.generated";
 import { chartOf, compileItem, componentOf, placeIn, together, writtenInOf, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
-import { freshSize, type Draw } from "../src/engine/skillfree";
+import { atLesson, freshSize, within, type Draw } from "../src/engine/skillfree";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
 import type { Item } from "../src/engine/types";
@@ -159,7 +159,9 @@ const portRecord = (rules: string[], values: string[]) => {
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
-type InstanceFile = { family: string; node?: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"]; posed?: { requested?: string; goal?: unknown } }[] };
+// `needs`: the skills beyond the node's own prerequisites a problem needs (procedure/prereqs.py; P, locked,
+// "Made for this skill"), absent where it needs none
+type InstanceFile = { family: string; node?: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"]; posed?: { requested?: string; goal?: unknown }; needs?: string[] }[] };
 // The game poses each skill's own problems (procedure/solved/<node>.json, the problems stage; P "A skill's
 // problems"), never a sampled one: one item per skill, its first problem the worked example and every other
 // one posed. A subject whose skills have no problems yet compiles no items.
@@ -187,6 +189,12 @@ const bank: (BankProblem & { node?: string; posed?: Posed })[] = solvedFiles.fil
   .map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family), ...(f.seeds[0].posed ? { posed: f.seeds[0].posed } : {}) }) as BankProblem & { node?: string; posed?: Posed })
   .filter((q) => !onlyFamily || q.family === onlyFamily);
 if (onlyFamily && !bank.length) refuse(`no problems of family ${onlyFamily}`);
+// the worked example is shown at the lesson, so it needs nothing beyond the skill's own prerequisites; a step
+// posed whole poses its whole domain together, so none of its problems can wait for other skills (theory/137)
+for (const f of solvedFiles) {
+  if (f.seeds[0]?.needs?.length) refuse(`${f.family}: the worked example (the first problem of solved/${f.node ?? f.family}.json) needs ${f.seeds[0].needs.join(", ")}, beyond the skill's own prerequisites; the problems stage puts one that needs none first`);
+  if (f.whole && f.seeds.some((x) => x.needs?.length)) refuse(`${f.family}: a step posed whole has a problem with prerequisites of its own`);
+}
 
 // a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
 // its certify stage counts the chart with: procedure/tools/chart.py place_of(traces, keys) -> one
@@ -319,16 +327,21 @@ for (const q of bank) {
       const steps = pool.flatMap((p) => p.traces.flatMap((t) => t.steps));
       const sheet = !steps.some((st) => base.includes(st.rule)) && steps.some((st) => !constantSet.has(st.rule));
       // a step with a declared finite domain is posed whole, every stored problem together (theory/137)
-      draw = { classes, accepts: accepts.map((a) => a.sort((x, y) => x - y)), g1: g, sheet, ...(inst?.whole ? { whole: true } : {}) };
-      const distinct = new Set(pool.map((p) => JSON.stringify(p.givens))).size;
-      let n = freshSize(draw, MAX_GUESS) ?? (g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1);
+      // a problem with prerequisites of its own is drawn only once they are learned (engine/skillfree.ts posable)
+      const needs = Object.fromEntries([undefined, ...others.map((x) => x.needs)].flatMap((x, k) => (x?.length ? [[k, x]] : [])));
+      draw = { classes, accepts: accepts.map((a) => a.sort((x, y) => x - y)), g1: g, sheet, ...(inst?.whole ? { whole: true } : {}), ...(Object.keys(needs).length ? { needs } : {}) };
+      // the worked example's group is posed at the lesson, so it is sized on the problems posable there and
+      // drawn from them
+      const open = atLesson(draw);
+      const distinct = new Set(pool.filter((_, k) => open(k)).map((p) => JSON.stringify(p.givens))).size;
+      let n = freshSize(within(draw, open), MAX_GUESS) ?? (g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1);
       const chart = chartFamilies.has(q.family);
       if (n >= 2 && distinct >= 2) {
         // the worked example's group: the worked example, then the first unused problem of each next class
-        const order: number[] = [0], ks = [...new Set(classes)];
-        for (let i = 1; order.length < Math.min(n, pool.length); i++) {
+        const order: number[] = [0], ks = [...new Set(classes.filter((_, k) => open(k)))];
+        for (let i = 1; order.length < Math.min(n, pool.filter((_, k) => open(k)).length); i++) {
           const c = ks[(ks.indexOf(classes[0]) + i) % ks.length];
-          const k = classes.findIndex((x, j) => x === c && !order.includes(j));
+          const k = classes.findIndex((x, j) => x === c && open(j) && !order.includes(j));
           if (k >= 0) order.push(k);
         }
         n = order.length;

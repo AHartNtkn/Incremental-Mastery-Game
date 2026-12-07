@@ -11,7 +11,7 @@ import { courseSchedule } from "./course-schedule";
 import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
 import { LESSON_AGREEING_SCORED, PLANNER_HORIZON_DAYS, RECENT_DAYS } from "./constants.generated";
 import { groupSize } from "./problems";
-import type { Draw } from "../../../interfaces/src/engine/skillfree";
+import { posable, type Draw } from "../../../interfaces/src/engine/skillfree";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -124,6 +124,8 @@ export const recordProblem = (g: GameState, item: string, seed: number, how: Exp
   ({ ...g, problems: { ...g.problems, [item]: { ...g.problems[item], [seed]: expose(g.problems[item]?.[seed], how, t) } } });
 
 export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
+/** Whether the player has learned a skill, by its node id: its lesson passed. */
+export const learnedIn = (g: GameState) => (skill: string) => g.sites[skill] === "built";
 
 /** The study budget the planner assumes: mean of recent study days, 15 minutes for a new player. */
 export function assumedBudget(g: GameState, today: string): number {
@@ -142,7 +144,9 @@ export type DrawOf = (item: string) => { draw: Draw; n: number } | undefined;
  *  is posed as a group of stored problems, each member past the item's own n (its standard minutes' group) a
  *  1/n share of a scored item's time, so a review costs (m − n)/n more items and a lesson as much more for each
  *  of its LESSON_AGREEING_SCORED scored items, m the group the problems' recall needs on that day (groupSize at the day's start, the memories as they stand now; later
- *  meetings in a rollout are not tracked). Today's plan prices today's groups; each later rollout day prices
+ *  meetings in a rollout are not tracked). The problems drawn from are those posable as the town stands now:
+ *  one with prerequisites of its own counts once all of them are learned (engine/skillfree.ts posable), and
+ *  skills learned later in a rollout are not tracked either. Today's plan prices today's groups; each later rollout day prices
  *  that day's, so a retry left to fade costs less (planner.ts continuation). The standard model is unchanged. */
 export function withGroups(g: GameState, nodes: Node[], model: Model, drawOf?: DrawOf): Model {
   if (!drawOf) return model;
@@ -151,13 +155,14 @@ export function withGroups(g: GameState, nodes: Node[], model: Model, drawOf?: D
   const sized = items.map(([gi, ri]) => [gi && drawOf(gi), ri && drawOf(ri)] as const);
   if (!items.some(([gi, ri]) => (gi && g.problems[gi]) || (ri && g.problems[ri]))) return model;
   const days = new Map<number, Model>();
+  const learned = learnedIn(g);
   const view = (lessonMin: number[], reviewMin: number[]): Model =>
     Object.assign(Object.create(Object.getPrototypeOf(std)) as Model, std, { lessonMin, reviewMin, standard: std, dayModel });
   const dayModel = (t: number): Model => {
     const d = Math.floor(t);
     if (!days.has(d)) {
       // t is the planner's town day (townState); the problems' memories are kept in game days
-      const extra = (k: number, j: 0 | 1) => { const it = items[k][j]; const z = sized[k][j]; return it && z ? Math.max(0, groupSize(z.draw, g.problems[it], d + g.founded) - z.n) / z.n : 0; };
+      const extra = (k: number, j: 0 | 1) => { const it = items[k][j]; const z = sized[k][j]; return it && z ? Math.max(0, groupSize(z.draw, g.problems[it], d + g.founded, posable(z.draw, learned)) - z.n) / z.n : 0; };
       const lessonMin = nodes.map((_, i) => std.lessonMin[i] + extra(i, 0) * LESSON_AGREEING_SCORED * std.reviewMin[i]);
       const reviewMin = nodes.map((_, i) => std.reviewMin[i] * (1 + extra(i, 1)));
       days.set(d, view(lessonMin, reviewMin));
