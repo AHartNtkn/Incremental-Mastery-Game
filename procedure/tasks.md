@@ -173,12 +173,13 @@ no sampled family before a problem-side thread runs it. Row 9 also excludes `pro
 (`interfaces/src/<subject>/items.json`, `instances.json`), and reads
 `gate_work.json`.
 Rows 2–3 exclude the sources and the item table (all of `domain/`
-but `domain/statements.json`: grade 4's `sources.csv`, `items.csv`,
+but `domain/statements.json` and Book I's `domain/screen.json`: grade 4's `sources.csv`, `items.csv`,
 `mapping.py`, `transcribed.json`, `statements.py`, `README.md` and
 `LOG.md`; Book I's `sources.csv`, `items.csv`, `dropped.csv`,
 `forms.json`, `screen/`, `search/`, `bank_params.json`, `build.py` and
 `README.md`) and read
-`domain/statements.json`, and they exclude everything the problem side
+`domain/statements.json` (and Book I's `domain/screen.json`, the screen
+by problem id, so the skill side can check completeness), and they exclude everything the problem side
 writes: `problems/`, `solved/`, `translation*.json`, `bounds.json`,
 `gates/`, `gate_work.json`, `instance_commits.json`, `durations*.json`,
 `puzzles/`, the kits and compiled items. A
@@ -204,7 +205,10 @@ stages run, and Book I's commits (instances) stage too. The lines are
 held by these tools:
 
 - the sample stage writes only what the skill side reads of the domain,
-  `domain/statements.json` (grade 4's `domain/statements.py`, Book I's
+  `domain/statements.json` and Book I's `domain/screen.json` (each
+  in-scope part's problem id, production sketch and the keys its screen
+  bound holds, never its source; `domain/screen/screen.py --record`), and
+  for `domain/statements.json` (grade 4's `domain/statements.py`, Book I's
   `domain/build.py`: each sampled problem's id, family, givens or figure
   and weight, and Book I's untraced requested results in our words; never
   the item table's sources, standards, headings, references, tags or

@@ -328,5 +328,45 @@ def main():
     return 1 if bad or unknown else 0
 
 
+def record():
+    """domain/screen.json: the screen as the skill side may read it (procedure/tasks.md rows 1-2; note 134
+    C7, C10). One entry per in-scope part, by the id statements.json gives its problem (its family, or the
+    digest of its requested result), with the productions its sketch applies, every where-to-apply and pick
+    key its bound holds (or, for a part sketched at the grain of its choices, the keys that sketch has
+    beyond those a full trace already has), and nothing of its source. "absent" lists keys shown never to
+    occur (note 134 C7, C10). A part is complete when each of its keys is a unit of the split or shown absent."""
+    import hashlib
+    fam_of = {spec["item"]: spec["family"]
+              for spec in json.loads((HERE.parent / "bank_params.json").read_text()).values()}
+    P = productions()
+    several = several_kinds(P)
+    ch = choices()
+    out = []
+    for r in rows():
+        if not r["verdict"].startswith("D:"):
+            continue
+        fam = fam_of.get(f"{r['form']} {r['item']}{r['part']}")
+        pid = fam or "u" + hashlib.sha256(r["result"].encode()).hexdigest()[:10]
+        sk = sketch_keys(r)
+        key = (r["doc"], r["form"], r["item"], r["part"])
+        e = {"id": pid, "sketch": sk}
+        if not sk:
+            e["aux"] = e["pick"] = None
+        else:
+            e["aux"] = sorted(ch[key]) if key in ch else sorted(bound(sk, P))
+            e["aux_from"] = "choices" if key in ch else "bound"
+            e["pick"] = sorted(pick_bound(sk, P, several))
+        out.append(e)
+    out.sort(key=lambda e: (e["id"], json.dumps(e, sort_keys=True)))
+    doc = {"about": " ".join(record.__doc__.split()),
+           "absent": {"pick": sorted(ABSENT), "aux": sorted(f"aux:{k}" for k in NEVER_REACHED)},
+           "parts": out}
+    (HERE.parent / "screen.json").write_text(json.dumps(doc, indent=0) + "\n")
+    print(f"wrote domain/screen.json: {len(out)} in-scope parts")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--record"]:
+        record()
+        sys.exit(0)
     sys.exit(main())
