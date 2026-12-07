@@ -75,36 +75,6 @@
 
 **Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 
-**How this file is built.** The locked sections above govern; under them
-the design has three layers:
-
-1. **Goals** (Part A): what the project lead wants the game to be and do,
-   in his words with the date and time (UTC). They set the constraints.
-   [`constraints.md`](constraints.md) lists those constraints one by one,
-   each sourced, with what he has not yet agreed to listed at its end.
-2. **Research** (Part R): the resolved results that settle the design
-   within those goals, our notes and the outside researchers' answers
-   (archived in [`theory/archive/`](theory/archive/)). Where a result
-   applies, it governs: his words are not a higher authority than a
-   derivation from his goals ("the research is a much bigger authority
-   than me", 12-01 21:08).
-3. **The design**: every mechanism and number is one of his goals or is
-   computed from them by a procedure the research gives. Part B lists what
-   is in use with neither; a value the constraints leave free stays there
-   until he picks an extra goal that fixes it. Part D lists what no
-   research covers yet; each becomes a research note
-   (`procedure/note.py new`).
-
-Sources for Part A, read in full on 2026-12-01: his project-chat and
-thread messages (`understanding/project-lead-project-chat-complete.md`,
-`understanding/project-lead-threads-complete.md` in the project folder) and
-[`vision/`](vision/). Quotes are exact. A decision, note, registry answer
-or piece of code that contradicts this file is fixed to agree with it,
-after the locked philosophy sections. Part A
-changes by a new statement of his goals; the design changes by a resolved
-result.
-
-
 **Words used in this file.** One word for each thing.
 - **Skill**: one node of the DAG of skills the project lead described ("a directed
   acyclic graph of all of the different skills", 11-23). It is what the
@@ -140,48 +110,7 @@ result.
 
 ---
 
-## Part A. Goals, from the project lead's words
-
-### A1. What the game is
-
-- An incremental game whose shallow outer loop is driven by an inner
-  mastery-learning loop. The player "can learn a new topic that's just past
-  the competency frontier that they're waiting for, or they can review a
-  topic that has come up based on the spaced repetition system. And we want
-  to make sure that those two options hook in to the outer incremental game
-  loop in such a way that they have a strong determinant for the rate at
-  which the number goes up" (11-23 20:28).
-- The model is the racing game: doing the activity itself well is the best
-  way to raise income, which gives "intrinsic encouragement to do the
-  activity over and over again" (11-23 20:28).
-- The outer loop is a town. "you build up a town. The town gives you
-  different resources, and you can use that resource to upgrade stuff in
-  the town and then further build on it" (11-23 20:48).
-- "There should be an obvious reward to actually performing well" (11-24
-  16:47).
-- "we don't necessarily want to be harsh. What we want is to be honest"
-  (11-23 21:08).
-- Why the player keeps going is A12, the motivation principles every
-  economy mechanic is checked against.
-
-### A2. Two currencies
-
-There are exactly two, and they are different mechanics on purpose.
-
-| | Inspiration (the learning currency) | Coins (the secondary currency) |
-|---|---|---|
-| Name | "something like inspiration or ambition. And then once you collect enough of that, then you can expand the town" (11-26 19:52). Not a physical good: "trying to physicalize the unit into something like timber is probably misguided" (same). | "think of coins as being the secondary currency, since you're just purchasing things outright with it. It's just growing steadily over time" (11-26 19:45). |
-| Where it comes from | Built up by the town and harvested (A3). Not earned by doing lessons: "inspiration currency doesn't come from lessons either. It's built up and harvested. Like, that was already agreed on" (12-01 20:24). | Real-time production from coin upgrades, multiplied by puzzle bonuses (A8, A9). "The secondary currency has nothing to do with lessons" (12-01 20:24). |
-| How it arrives | Grow and harvest (A3). | Continuously, no harvest: "it would make sense not to use bubbles and harvesting for the secondary currency ... You can just have a real-time game, and that gives a cleaner separation in the player's mind between how they interact with the two currencies" (11-26 19:26). |
-| What it buys | New skills, that is, new buildings and the town's expansion (A4). "new buildings and essential infrastructure are tied to learning" (11-26 19:29). | Upgrades of buildings (mostly aesthetic flourishes) and monuments (A8, A9). |
-
-The secondary currency must not become the same mechanic as the first:
-"It fundamentally just makes the first and the secondary currency like more
-closer to the same mechanic. And for the same reason that it doesn't make
-sense to harvest the secondary currency, it doesn't make sense to have it
-tied to learning that way" (11-26 19:47). Learning still dominates:
-"actually learning material and reviewing material, when those options are
-available, they should dominate the other options" (11-26 18:58).
+## Part A. The design
 
 ### A3. Where inspiration comes from
 
