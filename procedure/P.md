@@ -51,6 +51,8 @@
 
 **Step 2: write out a full solution to every problem.** For each problem collected in step 1, write the solution a careful teacher would show a student, with every step a student actually takes. That includes the easy steps and every point where the student must choose between methods. The later steps find the skills by comparing these steps, so a step left out is a skill that may never be found. Each step records what it works on (what the problem gives, or the results of earlier steps), the one rule it applies, what it produces, and why it's done. A choice records the options and what about the problem decides between them. Each step is checked by applying its rule to what it works on, and the solution must actually reach the answer, so a solution that only states the answer can't be stored. Steps the subject assumes every student can already do stay in the solution; they just aren't taught. Where a step uses another skill as a whole, it counts as one step, with that skill's own solution written out beneath it.
 
+**Step 3: sort the steps into skills.** Group the steps of all the solutions by the rule each one applies, and count each kind of choice between methods as its own rule. Each rule is a skill. Two rules become one skill only if it can be shown that no problem could ever need one without the other. It isn't enough that none of the collected problems separates them, because a problem outside the collection might. Every step of every solution is then labelled with its skill. Steps the subject assumes every student can already do aren't skills and get no label.
+
 ## 7. Identifying the skills, and their grain
 
 Revised 2026-11-24 after the project lead's follow-ups. Before anything can be
@@ -268,24 +270,6 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    (§7.18 rule 12).
 2. *Trace.* Write τ(q) for every q in the bank, at the grain of a person's
    steps, and verify each.
-3. *Split.* Group the steps in Σ_D into candidate atoms by co-occurrence in
-   the bank. For each pair of steps in one candidate, try to write a
-   problem in 𝒬 whose trace contains one and not the other; if one exists,
-   add it to the bank and split the candidate. Repeat until no candidate
-   splits. (Each split strictly refines a partition of the finite set Σ_D,
-   so this terminates.) Co-occurrence only proposes candidates: a merge
-   stands only with a stopping certificate that no problem in 𝒬 separates
-   the pair (hypothesis (A), §7.4; §7.8 item 6). Executions, inferences and
-   recognitions always have a separating problem, their own single-step
-   gate (§7.15 items 9–10), so they are never merged (§7.17 item 2).
-   A step whose whole input domain V is finite and declared is a unit
-   like any other, and its item poses all of V together: recall is the
-   skill there, and a player who knows how many tuples give each result
-   passes that posing with g* = Π_o n_o! / |V|!, the least of any posing
-   ([note 137](../docs/theory/137-finite-steps-are-not-units.md) §2).
-   Where g* > MAX_GUESS no posing of the step holds a player without it
-   to the bound; what certifies such a step is open
-   ([note 145](../docs/theory/145-steps-no-posing-certifies.md)).
 4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
    anchors where missing. The order is a *requirement* order relative to
    the declared problem formats, not a learning-gate order; the edges
