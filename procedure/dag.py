@@ -279,8 +279,8 @@ def method_of(problem, trace):
 
 def traced_problems(trace_dir):
     """{problem id: {"family", "methods"}} for every traced sampled problem and anchor: the routes this
-    builder reads. The route search over the step library that P §7.3 seeds with them is not built yet,
-    so every node is provisional (ROUTES_SEARCHED)."""
+    builder reads. The routes the step library admits beyond them are searched by procedure/routes.py
+    (`build`'s `separate`; note 158)."""
     items = {}
     for f in sorted(pathlib.Path(trace_dir).glob("*.json")):
         q = json.loads(f.read_text())
@@ -289,9 +289,6 @@ def traced_problems(trace_dir):
                           **({"extends": True} if q.get("extends") else {}),
                           **({"beyond": q["beyond"]} if q.get("beyond") else {})}
     return {"items": items}
-
-
-ROUTES_SEARCHED = False
 
 
 # ---------------------------------------------------------------- the construction
@@ -415,8 +412,13 @@ def choose_methods(items, aof, base):
     return out, S, every - S
 
 
-def build(items_record, split_record, P, subject="?", equivalences=None, names=None):
+def build(items_record, split_record, P, subject="?", equivalences=None, names=None, separate=None):
     """The DAG dict, or DagError listing every refusal.
+
+    `separate` is the route search (note 158; `run` gives procedure/routes.py): separate(jobs) -> {(node, item):
+    result}, each job (node, gate item, its new unit, the units the player holds when the gate is posed). A
+    node is certified only when every one of its gate items separates its unit (`routes.separation`); without
+    `separate` every node is provisional. The results are returned under "_routes" for the skill-side record.
 
     `equivalences` is the declared registry equivalence (note 35 L1; note 67 C5): {family: family it is the same
     task as}. Declared-equivalent families are one problem class: one node, whose realizations are both families'."""
@@ -639,7 +641,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             closure[v] = c
         K = {v: ({nodes[v]["unit"]} if nodes[v]["generated"] else set().union(*[frozenset.intersection(*U[i]) for i in nodes[v]["items"]]))
              for v in nodes}
-        new = {}
+        new, held = {}, {}
         for v in topo:
             n = nodes[v]
             M = set().union(*[K[u] for u in closure[v]]) if closure[v] else set()
@@ -647,6 +649,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             # a gate cannot need first what needs it: such a unit is left to C8 to refuse, never held as given
             for b in beyond_of(n) | {b for b in extra.get(v, set()) if v not in closure.get(b, ())}:
                 M |= K.get(b, {b}) | set().union(*[K[u] for u in closure.get(b, ())])
+            held[v] = set(M)        # what a player holds when the gate is posed: its mask (P §7.15 item 10)
             if n["generated"]:
                 new[v] = {n["unit"]}
                 continue
@@ -665,7 +668,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                 for F in n["families"]:
                     bad.setdefault(F, f"step node {v}: new units {sorted(nv)}, not its atom")
             new[v] = nv
-        return (nodes, gen, pred, topo, closure, K, new), bad
+        return (nodes, gen, pred, topo, closure, K, new, held), bad
 
     def refuted_alone(F, i):
         """True when realization i of F fails C7 or C8 under every choice of the other families: tested with
@@ -744,7 +747,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     if dead:
         # A family none of whose realizations can ship refuses the build, saying why for each.
         raise DagError([f"family {F}: {tried[F][-1]}" for F in sorted(dead)])
-    nodes, gen, pred, topo, closure, K, new = pieces
+    nodes, gen, pred, topo, closure, K, new, held = pieces
     # C2: a combination is a skill only when it needs something new (the project lead, 12-07 00:18; note 147).
     # A class whose gate adds no unit over the nodes it calls is a problem of D, not a node. Its units are each
     # taught, and K of such a class lies within its predecessors' units (some route's units are mastered there),
@@ -771,6 +774,11 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         if any(i in written for i in n["items"]):
             n["items"] = [i for i in n["items"] if i in written]
             n["families"] = [F for F in n["families"] if any(items[i]["family"] == F for i in n["items"])]
+    # the route search (note 158): does each gate separate its node's new unit, under the mask of what a player
+    # holds when it is posed (P §7.15 items 10, 12)? Generated gates have no problem to search.
+    jobs = [(v, i, sorted(new[v])[0], sorted(held[v])) for v in topo for i in nodes[v]["items"]
+            if not nodes[v]["generated"] and len(new[v]) == 1]
+    searched = separate(jobs) if separate is not None else {}
     out_nodes = []
     for v in topo:
         n = nodes[v]
@@ -781,9 +789,11 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         if v.startswith("aux:") and step_name is None:
             # a where-step is named by the step it chooses the inputs of, and the method whose layout they are in
             step_name = _where_title(v, names)
+        seps = [searched.get((v, i), {}).get("status") for i in n["items"]]
         node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
-                "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
+                "status": "provisional" if (n["generated"] or not seps or any(x != "separated" for x in seps)
+                                            or coupled_fams & set(n["families"] or ())) else "certified"}
         if n["generated"]:
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
         if n["families"]:
@@ -798,10 +808,15 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                      f"not traced whole, so the edges between are undecided (P §7.13 item 2; note 156 §4, §5)")
     prov = sum(n["status"] == "provisional" for n in out_nodes)
     if prov:
-        notes.append(f"{prov} of {len(out_nodes)} nodes are provisional, not certified: "
-                     + ("the route search over the step library that P §7.3 seeds with the traces is not built "
-                        "(ROUTES_SEARCHED), so no gate is shown to separate its unit on every route; " if not ROUTES_SEARCHED else "")
-                     + "a generated gate stays provisional until an item realizes it (P §7.15 item 7)")
+        import collections
+        why = collections.Counter(r.get("status") for r in searched.values())
+        said = {"shortcut": "a route found without the node's unit passes its gate (a shortcut; fixed by choosing the "
+                            "problem, §7.16 rule 11)",
+                "stopped": "the search reached its limit before its closure was complete",
+                "unsearched": "the search cannot judge every valid derivation of the gate (procedure/routes.json says why)"}
+        notes.append(f"{prov} of {len(out_nodes)} nodes are provisional, not certified (P §7.15 items 7, 12; note 158): "
+                     + ("; ".join(f"{why[k]} gate items: {t}" for k, t in said.items() if why[k]) or
+                        "no route search was run") + "; a generated gate stays provisional until an item realizes it")
     used = set().union(*K.values()) if K else set()
     # a where-step's unit is a choice of inputs (note 151): titled as its node, with role "where"
     unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names)
@@ -809,7 +824,8 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                      "role": "where" if a.startswith("aux:") else P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")}
                  for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,
-            "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
+            "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3; routes: procedure/routes.py, note 158)",
+            "_routes": searched,
             "base": sorted(P.BASE), "units": unit_rows, "nodes": out_nodes,
             **({"notes": notes} if notes else {})}
 
@@ -834,7 +850,16 @@ def run(subject):
             eq[F] = canon
     names_path = subject / "names.json"            # player-facing titles, when the subject writes them
     names = json.loads(names_path.read_text()) if names_path.exists() else {}
-    dag = build(rec, json.loads((proc / "split.json").read_text()), P, name, eq, names)
+    split = json.loads((proc / "split.json").read_text())
+    import routes
+    dag = build(rec, split, P, name, eq, names, separate=lambda jobs: routes.separate_all(proc, P, split, jobs))
+    # the route search's findings stay on the skill side: a route is the gate's own figure and values
+    searched = dag.pop("_routes")
+    (proc / "routes.json").write_text(json.dumps(
+        {"about": "procedure/routes.py (note 158): for each node's gate, whether a route without its unit passes",
+         "limit": routes.LIMIT,
+         "gates": [dict(node=v, item=i, **r) for (v, i), r in sorted(searched.items())]},
+        indent=1, ensure_ascii=False, default=str) + "\n")
     # dag.json is read by the problem side and the game (procedure/tasks.md §3): it names no sampled problem.
     # Which bank problems define each node is a skill-side record of its own.
     # The bag is complete only when every key the subject's domain screen bounds is a unit of the split or

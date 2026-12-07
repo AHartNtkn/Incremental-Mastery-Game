@@ -400,7 +400,8 @@ PRODUCTIONS = {
                  base="moving a value, unchanged, to another place; which value and where are separate steps"),
     "ans.state": dict(role="execute", arity=None, run=lambda v: v[0] if len(v) == 1 else list(v),
                       gesture="write the answer's parts in the answer boxes",
-                      base="putting an answer already reached into the answer boxes"),
+                      base="putting an answer already reached into the answer boxes",
+                      ends="what it writes is the answer, the end state; no step reads the answer boxes"),
 
     # ---- place value
     "pv.split": dict(role="execute", arity=1, run=lambda v: _split(v[0]),

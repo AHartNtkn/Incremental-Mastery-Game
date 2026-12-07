@@ -1427,6 +1427,18 @@ rules that close them:
     all is real: a shortcut lets a player pass without the skill. The
     reason it was exhaustive was not: no recorded failure needed it, and it
     made one gates run take over 16 minutes.
+    Built on the skill side as `procedure/routes.py` ([note 158](../docs/theory/158-route-search-over-the-step-library.md)):
+    for each node, its gate is searched under its mask (item 10) for a
+    route that never makes the node's new unit and passes the gate's end
+    state; the search grows the closure of the givens under the step
+    library, seeded by the traces (the lengths a `<sort>*` port takes, the
+    results a production that only checks may give, and the answer boxes an
+    `ends` production fills), to LIMIT moves. A gate item's route set is
+    certified when that search finishes with no such route and its closure
+    is every valid derivation (no scope the search does not open, no step
+    the step builder completes, no production whose results it cannot
+    list); a node is certified when all its gate items are. A shortcut
+    found is reported in the subject's `procedure/routes.json`.
 14. **A statement is one production per separable case** (2026-12-07,
     from the locked "a skill is anything a learner can get wrong on its
     own"). A statement whose cases differ in their hypotheses (two triangles

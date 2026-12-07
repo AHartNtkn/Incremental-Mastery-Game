@@ -64,6 +64,23 @@ class Build(unittest.TestCase):
         self.assertTrue(any("note 147" in x for x in d["notes"]))
         self.assertNotIn("c", n)                                  # a unit no route uses is not a node
 
+    def test_status_follows_the_route_search(self):
+        # certified only where every gate item separates its unit (note 158); no search, no certificate
+        items = {"pa": item("FA", A), "pab": item("FAB", AB)}
+        n = {x["id"]: x for x in self.build(items)["nodes"]}
+        self.assertEqual(n["a"]["status"], "provisional")
+        seen = []
+
+        def sep(jobs):
+            seen.extend(jobs)
+            return {(v, i): {"status": "separated" if v == "a" else "shortcut"} for v, i, _, _ in jobs}
+        d = dag.build({"items": items}, SPLIT, P, "fx", None, separate=sep)
+        n = {x["id"]: x for x in d["nodes"]}
+        self.assertEqual(n["a"]["status"], "certified")
+        self.assertEqual(n["b"]["status"], "provisional")          # generated gate: nothing to search
+        self.assertEqual([(v, i, u) for v, i, u, _ in seen], [("a", "pa", "a")])
+        self.assertIn(("a", "pa"), d["_routes"])
+
     def test_least_realization_and_practice(self):
         d = self.build({"pab": item("F", AB), "pabb": item("F", ABBS)})
         n = {x["id"]: x for x in d["nodes"]}

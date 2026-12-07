@@ -1,0 +1,102 @@
+"""The bounded route search (procedure/routes.py; note 158): the closure, shortcuts, the answer step, the seeds,
+and what may and may not certify."""
+import pathlib, sys, types, unittest
+
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE.parent))
+import routes  # noqa: E402
+
+num = lambda v: isinstance(v, int) and not isinstance(v, bool)
+P = types.SimpleNamespace(
+    BASE={"copy", "ans"},
+    SORTS={"number": num, "numbers": lambda v: isinstance(v, list) and all(num(x) for x in v)},
+    PRODUCTIONS={
+        "copy": {"role": "execute", "arity": 1, "run": lambda v: v[0], "ports": [["number"]], "base": "moving a value"},
+        "ans": {"role": "execute", "arity": None, "run": lambda v: v[0] if len(v) == 1 else list(v),
+                "ports": [["number*"]], "base": "writing the answer", "ends": "the answer is the end state"},
+        "add": {"role": "execute", "arity": 2, "run": lambda v: v[0] + v[1], "ports": [["number", "number"]],
+                "in_bounds": lambda v: all(0 <= x <= 9 for x in v)},
+        "inc": {"role": "execute", "arity": 1, "run": lambda v: v[0] + 1, "ports": [["number"]],
+                "in_bounds": lambda v: 0 <= v[0] <= 20},
+        "dbl": {"role": "execute", "arity": 1, "run": lambda v: 2 * v[0], "ports": [["number"]],
+                "in_bounds": lambda v: 0 <= v[0] <= 9},
+        "pick": {"role": "recognize", "arity": 1, "check": lambda v, r: r == v[0] % 2, "ports": [["number"]]},
+    },
+    CHECKERS={"is7": lambda g, p, r: r == 7, "pair": lambda g, p, r: r == [3, 4],
+              "bysteps": lambda g, p, r, family=None, steps=None: True},
+)
+
+
+def problem(givens, *steps):
+    return {"id": "q", "family": "F", "givens": givens, "traces": [{"method": "m", "steps": list(steps)}]}
+
+
+ADD = {"id": "s1", "rule": "add", "inputs": ["given:a", "given:b"], "result": 7}
+BANK = [problem({"a": 3, "b": 4}, ADD), problem({"x": 1}, {"id": "s1", "rule": "ans", "inputs": ["given:x", "given:x"], "result": [1, 1]})]
+
+
+class Search(unittest.TestCase):
+    def setUp(self):
+        self.lib = routes.Library(P, BANK)
+
+    def sep(self, givens, allowed, made_by, checker="is7", traced=ADD, limit=routes.LIMIT):
+        return routes.separation(self.lib, P, None, problem(givens, traced), {"id": "F", "checker": checker},
+                                 allowed, made_by, limit)
+
+    def test_separated_when_the_closure_finishes_without_a_pass(self):
+        r = self.sep({"a": 3, "b": 4}, {"copy", "ans", "add"}, {"add"})
+        self.assertEqual(r["status"], "separated")
+
+    def test_shortcut_through_held_steps(self):
+        # 3 + 4 by counting on from 3 four times: a player without `add` passes
+        r = self.sep({"a": 3, "b": 4}, {"copy", "ans", "add", "inc"}, {"add"})
+        self.assertEqual(r["status"], "shortcut")
+        self.assertEqual(r["route"][-1]["result"], 7)
+        self.assertFalse(routes.stored(r["route"], problem({"a": 3, "b": 4}, ADD)))
+
+    def test_answer_on_the_page_is_a_shortcut(self):
+        # the answer is a given: copying it passes, a step whose result is already displayed (§7.16 rule 9)
+        r = self.sep({"a": 7, "b": 0}, {"copy", "ans", "add"}, {"add"})
+        self.assertEqual(r["status"], "shortcut")
+        self.assertEqual(r["route"][0]["rule"], "copy")
+
+    def test_answer_step_fills_the_problems_boxes(self):
+        two = {"id": "s1", "rule": "ans", "inputs": ["given:a", "given:b"], "result": [3, 4]}
+        r = self.sep({"a": 3, "b": 4}, {"copy", "ans", "add"}, {"add"}, checker="pair", traced=two)
+        self.assertEqual(r["status"], "shortcut")
+        self.assertEqual(r["route"][-1]["rule"], "ans")
+
+    def test_limit_stops_without_certifying(self):
+        r = self.sep({"a": 1, "b": 1}, {"copy", "ans", "inc"}, {"add"}, limit=3)
+        self.assertEqual(r["status"], "stopped")
+
+    def test_checker_reading_the_steps_is_not_searched(self):
+        r = self.sep({"a": 3, "b": 4}, {"copy", "ans", "add"}, {"add"}, checker="bysteps")
+        self.assertEqual(r["status"], "unsearched")
+
+    def test_unlisted_results_do_not_certify(self):
+        # `pick` checks a result it does not compute and lists none: only its stored results are tried
+        r = self.sep({"a": 3, "b": 4}, {"copy", "ans", "add", "pick"}, {"add"})
+        self.assertEqual(r["status"], "unsearched")
+
+    def test_scoped_traces_do_not_certify(self):
+        bank = BANK + [problem({"x": 1}, {"id": "s1", "rule": "suppose", "kind": "suppose", "inputs": [], "expansion": []})]
+        r = routes.separation(routes.Library(P, bank), P, None, problem({"a": 3, "b": 4}, ADD),
+                              {"id": "F", "checker": "is7"}, {"copy", "ans", "add"}, {"add"})
+        self.assertEqual(r["status"], "unsearched")
+
+    def test_cells_are_read_once(self):
+        cl = routes.Closure(self.lib, {"g": [[1, 2], 3]}, {"copy"})
+        self.assertIn(routes._key([1, 2]), cl.keys)
+        self.assertNotIn(routes._key(1), cl.keys)        # a cell of a cell is not on the page
+
+    def test_unit_steps(self):
+        split = {"atoms": {"add": {"steps": ["add"]}}}
+        self.assertEqual(routes.unit_steps("add", split, []), {"add"})
+        self.assertEqual(routes.unit_steps("pick:any:I.4", split, []), {"I.4"})
+        st = [{"id": "s1", "rule": "copy", "inputs": [], "result": 1, "aux": [{"op": "add"}]}]
+        self.assertEqual(routes.unit_steps("aux:add", split, st), {"add"})
+
+
+if __name__ == "__main__":
+    unittest.main()
