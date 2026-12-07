@@ -1,0 +1,186 @@
+{
+ "id": "anchor.aux:c.I46:I.47",
+ "family": "anchor.aux:c.I46:I.47",
+ "item": null,
+ "anchor_of": "c.I46",
+ "written_anchor": "aux:c.I46:I.47",
+ "taken_from": "square_diagonal_less_than_rectangle",
+ "params": {},
+ "givens": {
+  "E": {
+   "pt": "E",
+   "at": [
+    0.635714286,
+    0.511967462
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.635714286,
+    0.828195228
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.635714286,
+    0.311967462
+   ]
+  },
+  "d1": {
+   "seg": "DH"
+  },
+  "l1": [
+   "line",
+   "DEH"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.635714286,
+    0.711967462
+   ],
+   "on": [
+    {
+     "seg": "DH"
+    },
+    {
+     "seg": "FL"
+    }
+   ]
+  },
+  "l2": [
+   "line",
+   "DMH"
+  ],
+  "l3": [
+   "line",
+   "DEMH"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I46",
+     "inputs": [
+      "given:E",
+      "given:H"
+     ],
+     "result": {
+      "points": {
+       "X": [
+        0.31948652,
+        0.828195228
+       ],
+       "Y": [
+        0.31948652,
+        0.511967462
+       ]
+      },
+      "facts": [
+       [
+        "sq",
+        "EHXY"
+       ]
+      ]
+     },
+     "reason": "on EH describe the square EHXY, the square equal to the rectangle (II.14), so that: EHX is right-angled at H: the square on EX equals the squares on EH, HX",
+     "aux": {
+      "for": "I.47",
+      "at": "s125"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s1#Y"
+     ],
+     "result": {
+      "seg": "EY"
+     },
+     "reason": "join EY"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:H",
+      "step:s1#X"
+     ],
+     "result": {
+      "seg": "HX"
+     },
+     "reason": "join HX"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1#X",
+      "step:s1#Y"
+     ],
+     "result": {
+      "seg": "XY"
+     },
+     "reason": "join XY"
+    },
+    {
+     "id": "s5",
+     "rule": "def.square",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EHX"
+      ]
+     ],
+     "reason": "EHXY is a square, so its angle EHX is a right angle"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s1#X"
+     ],
+     "result": {
+      "seg": "EX"
+     },
+     "reason": "join EX, the diagonal of the square, so that: EHX is right-angled at H: the square on EX equals the squares on EH, HX"
+    },
+    {
+     "id": "s7",
+     "rule": "I.47",
+     "inputs": [
+      "step:s5",
+      "given:E",
+      "given:H",
+      "step:s1#X"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH",
+       "S:HX"
+      ],
+      [
+       "S:EX"
+      ]
+     ],
+     "reason": "EHX is right-angled at H: the square on EX equals the squares on EH, HX, so that: the greater square stands on the greater straight line: the diagonal BD of the rectangle is greater than the diagonal EX of the square"
+    }
+   ]
+  }
+ ]
+}

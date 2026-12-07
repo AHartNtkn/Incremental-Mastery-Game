@@ -1,0 +1,279 @@
+{
+ "id": "anchor.aux:lem.square_figure:ax.subst",
+ "family": "anchor.aux:lem.square_figure:ax.subst",
+ "item": null,
+ "anchor_of": "lem.square_figure",
+ "written_anchor": "aux:lem.square_figure:ax.subst",
+ "taken_from": "rectangle_whole_and_part",
+ "params": {},
+ "givens": {
+  "h1": [
+   "sq",
+   "BCDE"
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.54,
+    0.5
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.72,
+    0.5
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "q:ABEF"
+   ],
+   [
+    "q:ACDF",
+    "q:BCDE"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24,
+    0.5
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.54,
+    0.68
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.72,
+    0.68
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.24,
+    0.68
+   ],
+   "on": [
+    {
+     "seg": "AK"
+    },
+    {
+     "ray": [
+      "E",
+      "D"
+     ]
+    }
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "q:ABEF"
+   ],
+   [
+    "r:ABBE"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "r:ABBC"
+   ],
+   [
+    "r:ABBE"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "q:ACDF"
+   ],
+   [
+    "r:ACCD"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "r:ACBC"
+   ],
+   [
+    "r:ACCD"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BE"
+  },
+  "d3": {
+   "seg": "DE"
+  },
+  "d4": {
+   "seg": "CD"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.24,
+    0.98
+   ]
+  },
+  "d5": {
+   "seg": "AK"
+  },
+  "d6": {
+   "seg": "EF"
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ],
+  "l2": [
+   "line",
+   "AFK"
+  ],
+  "l3": [
+   "line",
+   "EDF"
+  ],
+  "d7": {
+   "seg": "EF"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "given:h1",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BC"
+      ],
+      [
+       "q:BCDE"
+      ]
+     ],
+     "reason": "the figure CBED is the square on CB, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s45"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h2",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ACDF",
+       "q:BCDE"
+      ],
+      [
+       "r:ABBE"
+      ]
+     ],
+     "reason": "put the rectangle AB, BE for ABEF"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2",
+      "given:h4"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ACDF",
+       "q:BCDE"
+      ],
+      [
+       "r:ABBC"
+      ]
+     ],
+     "reason": "and the rectangle AB, BC for the rectangle AB, BE"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "given:h5"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCDE",
+       "r:ACCD"
+      ],
+      [
+       "r:ABBC"
+      ]
+     ],
+     "reason": "put the rectangle AC, CD for ACDF"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "given:h6"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCDE",
+       "r:ACBC"
+      ],
+      [
+       "r:ABBC"
+      ]
+     ],
+     "reason": "and the rectangle AC, CB for the rectangle AC, CD"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BC",
+       "r:ACBC"
+      ],
+      [
+       "r:ABBC"
+      ]
+     ],
+     "reason": "put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB"
+    }
+   ]
+  }
+ ]
+}

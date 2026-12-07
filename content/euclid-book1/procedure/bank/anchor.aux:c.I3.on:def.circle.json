@@ -1,0 +1,202 @@
+{
+ "id": "anchor.aux:c.I3.on:def.circle",
+ "family": "anchor.aux:c.I3.on:def.circle",
+ "item": null,
+ "anchor_of": "c.I3.on",
+ "written_anchor": "aux:c.I3.on:def.circle",
+ "taken_from": "chord_equal_to_line",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.274221517,
+    0.61105859
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.774221517,
+    0.61105859
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.299221517,
+    0.27355859
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.628113934,
+    0.39326564
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "s:AB"
+   ],
+   [
+    "s:XY"
+   ]
+  ],
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.524221517,
+    0.61105859
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "XY"
+  },
+  "l1": [
+   "line",
+   "AOB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I3.on",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:X",
+      "given:Y",
+      "given:h1"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.424221517315,
+       0.61105859
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BE"
+        ],
+        [
+         "s:XY"
+        ]
+       ]
+      ]
+     },
+     "reason": "the diameter BA is greater than XY: from B along BA cut off BE equal to XY, so that: F is on the circle with centre B through E, so BF equals BE",
+     "aux": {
+      "for": "def.circle",
+      "at": "s5"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.circle",
+     "inputs": [
+      "given:B",
+      "step:s1"
+     ],
+     "result": {
+      "circle": [
+       "B",
+       "E"
+      ]
+     },
+     "reason": "with centre B and distance BE describe a circle, so that: F is on the circle with centre B through E, so BF equals BE"
+    },
+    {
+     "id": "s3",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s2",
+      "given:o1",
+      "given:B",
+      "step:s1",
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.529221517,
+       0.361108595
+      ],
+      "on": [
+       {
+        "circle": [
+         "B",
+         "E"
+        ]
+       },
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       }
+      ]
+     },
+     "reason": "mark F where the two circles meet, so that: F is on the circle with centre B through E, so BF equals BE",
+     "free": "either meeting of the circles: the same argument"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "BF"
+     },
+     "reason": "join BF, so that: F is on the circle with centre B through E, so BF equals BE"
+    },
+    {
+     "id": "s5",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s2",
+      "given:B",
+      "step:s1",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BE"
+      ],
+      [
+       "s:BF"
+      ]
+     ],
+     "reason": "F is on the circle with centre B through E, so BF equals BE"
+    }
+   ]
+  }
+ ]
+}

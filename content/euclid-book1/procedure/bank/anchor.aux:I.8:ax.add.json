@@ -1,0 +1,165 @@
+{
+ "id": "anchor.aux:I.8:ax.add",
+ "family": "anchor.aux:I.8:ax.add",
+ "item": null,
+ "anchor_of": "I.8",
+ "written_anchor": "aux:I.8:ax.add",
+ "taken_from": "equilateral_in_circle_is_equiangular",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BO"
+   ],
+   [
+    "s:CO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:CO"
+   ],
+   [
+    "s:DO"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.323664424,
+    0.257294902
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.214683045,
+    0.592705098
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.676335576,
+    0.257294902
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "a:ABO"
+   ],
+   [
+    "a:BCO"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.5,
+    0.8
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d5": {
+   "seg": "AO"
+  },
+  "d6": {
+   "seg": "BO"
+  },
+  "d7": {
+   "seg": "CO"
+  },
+  "d8": {
+   "seg": "DO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:C",
+      "given:B",
+      "given:O",
+      "given:D",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBO"
+      ],
+      [
+       "a:DCO"
+      ]
+     ],
+     "reason": "in the triangles OBC, OCD: OB, BC equal OC, CD, and the bases OC, OD are equal: the angle OBC equals the angle OCD, so that: add: the angles OBA, OBC together equal the angles OCB, OCD together",
+     "aux": {
+      "for": "ax.add",
+      "at": "s20"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.add",
+     "inputs": [
+      "given:h4",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO",
+       "a:CBO"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "add: the angles OBA, OBC together equal the angles OCB, OCD together"
+    }
+   ]
+  }
+ ]
+}

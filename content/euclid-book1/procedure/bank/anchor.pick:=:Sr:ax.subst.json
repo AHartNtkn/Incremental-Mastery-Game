@@ -4,26 +4,28 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:=:Sr:ax.subst",
- "taken_from": "isosceles_double_angle_circles_equal",
+ "taken_from": "right_angle_from_mean_rectangle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:CG",
-    "r:ABBC"
+    "S:BD",
+    "S:CD",
+    "r:BDCD",
+    "r:BDCD"
    ],
    [
-    "q:BGPQ"
+    "q:BCYX"
    ]
   ],
   "h2": [
    "=",
    [
-    "S:BG"
+    "S:BC"
    ],
    [
-    "q:BGPQ"
+    "q:BCYX"
    ]
   ]
  },
@@ -41,14 +43,16 @@
      "result": [
       "=",
       [
-       "S:BG"
+       "S:BC"
       ],
       [
-       "S:CG",
-       "r:ABBC"
+       "S:BD",
+       "S:CD",
+       "r:BDCD",
+       "r:BDCD"
       ]
      ],
-     "reason": "the square on GB is the rectangle AB, BC with the square on GC",
+     "reason": "the square on BC equals the squares on BD, DC with twice the rectangle BD, DC",
      "pick": {
       "goal": "=:Sr",
       "menu": [

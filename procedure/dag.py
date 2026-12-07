@@ -604,6 +604,14 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         closure = {v: {u for u in closure[v] if u not in gone} for v in topo}
         notes.append(f"{len(gone)} families add no unit over the skills they call: problems of the domain, not skills (note 147)")
     reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
+    # dag.json crosses to the problem side, which never sees a sampled problem (procedure/tasks.md §3): where a
+    # node is gated by written problems, only those are named; a sampled family that also isolates the atom
+    # stays here
+    written = {i for i, it in items.items() if it.get("anchor")}
+    for n in nodes.values():
+        if any(i in written for i in n["items"]):
+            n["items"] = [i for i in n["items"] if i in written]
+            n["families"] = [F for F in n["families"] if any(items[i]["family"] == F for i in n["items"])]
     out_nodes = []
     for v in topo:
         n = nodes[v]

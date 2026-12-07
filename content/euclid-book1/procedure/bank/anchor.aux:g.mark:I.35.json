@@ -1,0 +1,271 @@
+{
+ "id": "anchor.aux:g.mark:I.35",
+ "family": "anchor.aux:g.mark:I.35",
+ "item": null,
+ "anchor_of": "g.mark",
+ "written_anchor": "aux:g.mark:I.35",
+ "taken_from": "parallelograms_on_two_sides",
+ "params": {},
+ "givens": {
+  "o1": {
+   "ray": [
+    "L",
+    "A"
+   ]
+  },
+  "o2": {
+   "seg": "DE"
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.28,
+    0.03
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.235555556,
+    0.363333333
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.035555556,
+    0.463333333
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.235555556,
+    0.763333333
+   ]
+  },
+  "h1": [
+   "par",
+   "AB",
+   "DE"
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.435555556,
+    0.663333333
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.391111111,
+    0.996666667
+   ]
+  },
+  "h2": [
+   "par",
+   "AL",
+   "BH"
+  ],
+  "h3": [
+   "par",
+   "AB",
+   "DE"
+  ],
+  "h4": [
+   "pg",
+   "ABDE"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BD"
+  },
+  "d3": {
+   "seg": "AE"
+  },
+  "d4": {
+   "seg": "DH"
+  },
+  "d5": {
+   "seg": "BH"
+  },
+  "d6": {
+   "seg": "AL"
+  },
+  "d7": {
+   "seg": "BH"
+  },
+  "l1": [
+   "line",
+   "EDH"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:L",
+      "given:A",
+      "given:E",
+      "given:D"
+     ],
+     "result": {
+      "pt": "X",
+      "at": [
+       0.191111112,
+       0.696666667
+      ],
+      "on": [
+       {
+        "ray": [
+         "L",
+         "A"
+        ]
+       },
+       {
+        "seg": "DE"
+       }
+      ]
+     },
+     "reason": "mark X where it meets ED, so that: the parallelograms ABDE and ABHX are on the same base AB and between the same parallels AB and EH: they are equal",
+     "aux": {
+      "for": "I.35",
+      "at": "s22"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AX"
+     },
+     "reason": "join AX"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h1",
+      "given:D",
+      "given:E",
+      "given:H"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "DH"
+     ],
+     "reason": "H is on ED produced, so DH is parallel to AB"
+    },
+    {
+     "id": "s4",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s3",
+      "given:H",
+      "given:D",
+      "step:s1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "HX"
+     ],
+     "reason": "X is on the same straight line, so HX is parallel to AB"
+    },
+    {
+     "id": "s5",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h2",
+      "given:A",
+      "given:L",
+      "step:s1"
+     ],
+     "result": [
+      "par",
+      "AX",
+      "BH"
+     ],
+     "reason": "X is on LA produced, so AX is parallel to BH"
+    },
+    {
+     "id": "s6",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:H",
+      "step:s1",
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      "pg",
+      "ABHX"
+     ],
+     "reason": "AB is parallel to HX and AX to BH: ABHX is a parallelogram"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AB"
+      ]
+     ],
+     "reason": "AB is the base of both parallelograms ABDE and ABHX"
+    },
+    {
+     "id": "s8",
+     "rule": "I.35",
+     "inputs": [
+      "step:s7",
+      "given:h3",
+      "given:h4",
+      "step:s6",
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:E",
+      "given:A",
+      "given:B",
+      "given:H",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABDE"
+      ],
+      [
+       "q:ABHX"
+      ]
+     ],
+     "reason": "the parallelograms ABDE and ABHX are on the same base AB and between the same parallels AB and EH: they are equal, so that: so the parallelogram ABDE equals AMNL"
+    }
+   ]
+  }
+ ]
+}

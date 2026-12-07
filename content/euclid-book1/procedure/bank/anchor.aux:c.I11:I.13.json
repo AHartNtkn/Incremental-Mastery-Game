@@ -1,0 +1,113 @@
+{
+ "id": "anchor.aux:c.I11:I.13",
+ "family": "anchor.aux:c.I11:I.13",
+ "item": null,
+ "anchor_of": "c.I11",
+ "written_anchor": "aux:c.I11:I.13",
+ "taken_from": "no_common_segment",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.442546667,
+    0.451790929
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.142546667,
+    0.451790929
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.742546667,
+    0.451790929
+   ]
+  },
+  "d1": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "ABC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I11",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.442546667,
+       1.051790929
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:ABE"
+        ]
+       ]
+      ]
+     },
+     "reason": "at B draw BE at right angles to AC, so that: EB stands on the straight line AC: the angles EBA and EBC together equal two right angles",
+     "free": "either side of AC: the same argument",
+     "aux": {
+      "for": "I.13",
+      "at": "s3"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join BE"
+    },
+    {
+     "id": "s3",
+     "rule": "I.13",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABE",
+       "a:CBE"
+      ]
+     ],
+     "reason": "EB stands on the straight line AC: the angles EBA and EBC together equal two right angles, so that: if ABD were a straight line, EB standing on it would make the angles EBA and EBD together equal two right angles"
+    }
+   ]
+  }
+ ]
+}

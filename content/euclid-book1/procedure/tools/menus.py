@@ -246,7 +246,8 @@ def search(rule, sig, a, goal, budget, split=None):
             rs = try_rule(rule, tup, a["pt"])
             if P.READING.get("log") and any(P.within_margin(d) for _, d, _ in P.READING["log"]):
                 return False
-            return any(goal <= kinds_of(r) for r in rs)
+            # goal: the kinds a result must have, or a test of the result itself (note 149's negative commit)
+            return any(goal(r) if callable(goal) else goal <= kinds_of(r) for r in rs)
         except NeedPoint as e:
             i = e.args[0]
             if sig[i] == "pt":

@@ -79,7 +79,11 @@
        ]
       ]
      },
-     "reason": "at A draw AK at right angles to AC, on the side away from B",
+     "reason": "at A draw AK at right angles to AC, on the side away from B, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC",
+     "aux": {
+      "for": "I.47",
+      "at": "s9"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -155,7 +159,11 @@
        }
       ]
      },
-     "reason": "mark D where the circle meets AK"
+     "reason": "mark D where the circle meets AK, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC",
+     "aux": {
+      "for": "I.47",
+      "at": "s9"
+     }
     },
     {
      "id": "s5",
@@ -305,7 +313,11 @@
        "S:CD"
       ]
      ],
-     "reason": "CAD is right-angled at A: the square on CD equals the squares on AD and AC",
+     "reason": "CAD is right-angled at A: the square on CD equals the squares on AD and AC, so that: the greater square stands on the greater straight line: BC is greater than CD",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s13"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -329,7 +341,11 @@
        "S:AD"
       ]
      ],
-     "reason": "AD equals AB, so the squares on them are equal",
+     "reason": "AD equals AB, so the squares on them are equal, so that: the greater square stands on the greater straight line: BC is greater than CD",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s13"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -411,7 +427,11 @@
        "s:CD"
       ]
      ],
-     "reason": "the greater square stands on the greater straight line: BC is greater than CD",
+     "reason": "the greater square stands on the greater straight line: BC is greater than CD, so that: the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC",
+     "aux": {
+      "for": "I.25",
+      "at": "s15"
+     },
      "pick": {
       "goal": ">:s",
       "menu": [
@@ -477,7 +497,11 @@
        "a:CAD"
       ]
      ],
-     "reason": "the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC",
+     "reason": "the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC, so that: and the angle DAC is a right angle: so the angle BAC is greater than a right angle, that is, obtuse",
+     "aux": {
+      "for": "ax.trans_unequal",
+      "at": "s16"
+     },
      "pick": {
       "goal": ">:a",
       "menu": [

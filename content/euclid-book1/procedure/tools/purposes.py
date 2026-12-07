@@ -28,7 +28,15 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from trace import P  # noqa: E402
 
-CONSTRUCTIONS = ("g.join", "g.produce", "g.circle", "g.point")
+CONSTRUCTIONS = ("g.join", "g.produce", "g.circle", "g.point", "g.mark")
+
+
+def chooses(rule):
+    """Whether a step of this rule chooses where it applies (note 147 §4-§5): a base gesture (which points
+    to join, which meeting to mark), or a proposition, taught construction or lemma (which instance of it
+    to bring about: its binding). A restatement's instance is fixed by the statement it is wanted for, which
+    its pick unit tests (note 149)."""
+    return rule in CONSTRUCTIONS or P.PURPOSEFUL(rule)
 
 
 def _nodes(steps, givens, scope=(), outer=None, args=None):
@@ -129,7 +137,7 @@ def annotate(q):
         nodes = _nodes(tr["steps"], q["givens"])
         bykey = {key: st for key, st, _, _ in nodes}
         for n, (key, s, _, _) in enumerate(nodes):
-            if s["rule"] not in CONSTRUCTIONS:
+            if not chooses(s["rule"]):
                 continue
             got = purpose(nodes, n)
             s.pop("aux", None)

@@ -1,0 +1,171 @@
+{
+ "id": "anchor.aux:lem.sq_greater:I.25",
+ "family": "anchor.aux:lem.sq_greater:I.25",
+ "item": null,
+ "anchor_of": "lem.sq_greater",
+ "written_anchor": "aux:lem.sq_greater:I.25",
+ "taken_from": "obtuse_from_greater_square",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "S:BC"
+   ],
+   [
+    "S:CD"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.435218188,
+    0.424474351
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.735218188,
+    0.424474351
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AD"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.329563623,
+    0.651051298
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.435218188,
+    0.174474351
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "seg": "AK"
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.435218188,
+    0.124474351
+   ]
+  },
+  "d4": {
+   "seg": "AK"
+  },
+  "d5": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "d6": {
+   "seg": "CD"
+  },
+  "l1": [
+   "line",
+   "ADK"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "s:BC"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "the greater square stands on the greater straight line: BC is greater than CD, so that: the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC",
+     "aux": {
+      "for": "I.25",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AC"
+      ]
+     ],
+     "reason": "AC is common to the triangles BAC and DAC"
+    },
+    {
+     "id": "s3",
+     "rule": "I.25",
+     "inputs": [
+      "given:h2",
+      "step:s2",
+      "step:s1",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:C",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      ">",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "the triangles BAC and DAC have BA, AC equal to DA, AC, and the base BC greater than the base DC: the angle BAC is greater than the angle DAC, so that: and the angle DAC is a right angle: so the angle BAC is greater than a right angle, that is, obtuse"
+    }
+   ]
+  }
+ ]
+}

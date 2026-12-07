@@ -1,0 +1,149 @@
+{
+ "id": "anchor.aux:I.37:ax.subst",
+ "family": "anchor.aux:I.37:ax.subst",
+ "item": null,
+ "anchor_of": "I.37",
+ "written_anchor": "aux:I.37:ax.subst",
+ "taken_from": "trapezium_diagonal_triangles",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.27625,
+    0.31625
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.77625,
+    0.31625
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.32625,
+    0.66625
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.62625,
+    0.66625
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.495,
+    0.535
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  },
+  "d6": {
+   "seg": "BD"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.37",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ABD"
+      ]
+     ],
+     "reason": "the triangles ABD and ABC are on the same base AB and between the same parallels AB and DC: they are equal, so that: put ABO and AOD for the triangle ABD",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s4"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD"
+      ],
+      [
+       "t:ABO",
+       "t:ADO"
+      ]
+     ],
+     "reason": "O is on BD: the triangle ABD is made up of ABO and AOD"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ABO",
+       "t:ADO"
+      ]
+     ],
+     "reason": "put ABO and AOD for the triangle ABD"
+    }
+   ]
+  }
+ ]
+}

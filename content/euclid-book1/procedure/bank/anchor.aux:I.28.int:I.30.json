@@ -1,0 +1,205 @@
+{
+ "id": "anchor.aux:I.28.int:I.30",
+ "family": "anchor.aux:I.28.int:I.30",
+ "item": null,
+ "anchor_of": "I.28.int",
+ "written_anchor": "aux:I.28.int:I.30",
+ "taken_from": "rectangle_point_squares_oblong",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "R",
+    "R"
+   ],
+   [
+    "a:ABC",
+    "a:BAD"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.247,
+    0.288
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.247,
+    0.688
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.797,
+    0.288
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.797,
+    0.688
+   ]
+  },
+  "h2": [
+   "par",
+   "AD",
+   "EP"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.412,
+    0.288
+   ],
+   "on": [
+    {
+     "ray": [
+      "K",
+      "P"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.412,
+    0.548
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AP"
+  },
+  "d6": {
+   "seg": "BP"
+  },
+  "d7": {
+   "seg": "CP"
+  },
+  "d8": {
+   "seg": "DP"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.412,
+    0.948
+   ]
+  },
+  "d9": {
+   "seg": "KP"
+  },
+  "d10": {
+   "seg": "EK"
+  },
+  "l1": [
+   "line",
+   "EPK"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.412,
+    0.688
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "l3": [
+   "line",
+   "PGK"
+  ],
+  "l4": [
+   "line",
+   "CGD"
+  ],
+  "d11": {
+   "seg": "EP"
+  },
+  "l5": [
+   "line",
+   "KGPE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.28.int",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "the interior angles DAB and ABC together equal two right angles: AD is parallel to BC, so that: EG and BC are both parallel to AD, so EG is parallel to BC",
+     "aux": {
+      "for": "I.30",
+      "at": "s37"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.30",
+     "inputs": [
+      "given:h2",
+      "step:s1",
+      "given:A",
+      "given:D",
+      "given:E",
+      "given:P",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "EP"
+     ],
+     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC, so that: its opposite sides are equal"
+    }
+   ]
+  }
+ ]
+}

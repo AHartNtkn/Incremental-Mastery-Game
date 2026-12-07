@@ -1,0 +1,156 @@
+{
+ "id": "anchor.aux:lem.equal_squares:ax.subst",
+ "family": "anchor.aux:lem.equal_squares:ax.subst",
+ "item": null,
+ "anchor_of": "lem.equal_squares",
+ "written_anchor": "aux:lem.equal_squares:ax.subst",
+ "taken_from": "equally_distant_chords_equal",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "S:AE"
+   ],
+   [
+    "S:BE"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.202326586,
+    0.464843469
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.297895275138,
+    0.410376730706
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.393463965,
+    0.355909992
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.362074331,
+    0.522986893
+   ]
+  },
+  "d2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d3": {
+   "seg": "EO"
+  },
+  "d4": {
+   "seg": "AO"
+  },
+  "d5": {
+   "seg": "BO"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines: AE equals EB, so that: EB equals AE: so AB is twice AE",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s43"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE",
+       "s:BE"
+      ]
+     ],
+     "reason": "E is on AB: AB is AE and EB together"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE",
+       "s:AE"
+      ]
+     ],
+     "reason": "EB equals AE: so AB is twice AE"
+    }
+   ]
+  }
+ ]
+}

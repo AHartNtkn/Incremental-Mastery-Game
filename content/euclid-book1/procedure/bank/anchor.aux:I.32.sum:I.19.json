@@ -1,0 +1,223 @@
+{
+ "id": "anchor.aux:I.32.sum:I.19",
+ "family": "anchor.aux:I.32.sum:I.19",
+ "item": null,
+ "anchor_of": "I.32.sum",
+ "written_anchor": "aux:I.32.sum:I.19",
+ "taken_from": "perpendicular_shortest",
+ "params": {},
+ "givens": {
+  "P": {
+   "pt": "P",
+   "at": [
+    0.44,
+    0.64
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.44,
+    0.465
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.74,
+    0.465
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:PQR"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:PQR"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    -0.01,
+    0.465
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.89,
+    0.465
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "PQ"
+  },
+  "d3": {
+   "seg": "PR"
+  },
+  "l1": [
+   "line",
+   "BQC"
+  ],
+  "l2": [
+   "line",
+   "BRC"
+  ],
+  "l3": [
+   "line",
+   "BQRC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:P",
+      "given:Q",
+      "given:R"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:PQR",
+       "a:PRQ",
+       "a:QPR"
+      ]
+     ],
+     "reason": "the three angles of the triangle PQR together equal two right angles, so that: the greater angle has the greater side opposite it: PR is greater than PQ",
+     "aux": {
+      "for": "I.19",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:PRQ",
+       "a:QPR"
+      ]
+     ],
+     "reason": "the angle PQR is a right angle"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:PRQ",
+       "a:QPR"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles PRQ and QPR together equal a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "R"
+       ],
+       [
+        "a:PRQ"
+       ]
+      ],
+      [
+       ">",
+       [
+        "R"
+       ],
+       [
+        "a:QPR"
+       ]
+      ]
+     ],
+     "reason": "a right angle, the whole, is greater than its part PRQ"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4#0",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "a:PQR"
+      ],
+      [
+       "a:PRQ"
+      ]
+     ],
+     "reason": "so the angle PQR, a right angle, is greater than the angle PRQ"
+    },
+    {
+     "id": "s6",
+     "rule": "I.19",
+     "inputs": [
+      "step:s5",
+      "given:P",
+      "given:Q",
+      "given:R"
+     ],
+     "result": [
+      ">",
+      [
+       "s:PR"
+      ],
+      [
+       "s:PQ"
+      ]
+     ],
+     "reason": "the greater angle has the greater side opposite it: PR is greater than PQ"
+    }
+   ]
+  }
+ ]
+}

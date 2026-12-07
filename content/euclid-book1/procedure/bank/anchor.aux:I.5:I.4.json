@@ -1,0 +1,285 @@
+{
+ "id": "anchor.aux:I.5:I.4",
+ "family": "anchor.aux:I.5:I.4",
+ "item": null,
+ "anchor_of": "I.5",
+ "written_anchor": "aux:I.5:I.4",
+ "taken_from": "isosceles_least_perimeter",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.1875,
+    0.35
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.4375,
+    0.65
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.6875,
+    0.35
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "a:BAC"
+   ],
+   [
+    "a:DBE"
+   ]
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.6875,
+    0.65
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6875,
+    0.95
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:BE"
+     ]
+    ]
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "a:ACB"
+   ],
+   [
+    "a:CBD"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "d1": {
+   "seg": "AC"
+  },
+  "d2": {
+   "seg": "AB"
+  },
+  "d3": {
+   "seg": "BC"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "CD"
+  },
+  "d6": {
+   "seg": "BD"
+  },
+  "d7": {
+   "seg": "AE"
+  },
+  "d8": {
+   "seg": "DE"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "d9": {
+   "seg": "BE"
+  },
+  "l2": [
+   "line",
+   "CDE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.5",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "AB equals BC, so the angles at the base AC of the triangle ABC are equal, so that: the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC",
+     "aux": {
+      "for": "I.4",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:DBE"
+      ]
+     ],
+     "reason": "so the angle EBD equals the angle BCA"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBD"
+      ],
+      [
+       "a:DBE"
+      ]
+     ],
+     "reason": "and so the angle EBD equals the angle DBC"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:E",
+      "given:h4"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     "reason": "BE equals AB, which equals BC: so BE equals BC"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.common",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "BD is a side of both triangles EBD and CBD"
+    },
+    {
+     "id": "s6",
+     "rule": "I.4",
+     "inputs": [
+      "step:s4",
+      "step:s5",
+      "step:s3",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:B",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:CD"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCD"
+       ],
+       [
+        "a:BED"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BDC"
+       ],
+       [
+        "a:BDE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCD"
+       ],
+       [
+        "t:BDE"
+       ]
+      ]
+     ],
+     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC, so that: put DC for its equal DE: AD and DC together are greater than AB and BC"
+    }
+   ]
+  }
+ ]
+}

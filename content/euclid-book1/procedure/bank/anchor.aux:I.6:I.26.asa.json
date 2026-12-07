@@ -1,0 +1,774 @@
+{
+ "id": "anchor.aux:I.6:I.26.asa",
+ "family": "anchor.aux:I.6:I.26.asa",
+ "item": null,
+ "anchor_of": "I.6",
+ "written_anchor": "aux:I.6:I.26.asa",
+ "taken_from": "isosceles_double_angle_circles_equal",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:BCD"
+   ],
+   [
+    "a:CBD"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.753593371,
+    0.54126087
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.557988565,
+    0.506770465
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.602715692,
+    0.825020514
+   ]
+  },
+  "h2": [
+   "circle_about",
+   "OA",
+   "ABD"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24149334,
+    0.450963818
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.48287371,
+    0.579308038
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h3": [
+   "circle_about",
+   "OA",
+   "ABD"
+  ],
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CAD",
+    "a:DCF"
+   ]
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.361335322,
+    0.696676295
+   ]
+  },
+  "h5": [
+   "=",
+   [
+    "a:CDF"
+   ],
+   [
+    "a:DCF"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "BD"
+  },
+  "d5": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "d6": {
+   "circle": [
+    "F",
+    "A"
+   ]
+  },
+  "d7": {
+   "seg": "AF"
+  },
+  "d8": {
+   "seg": "CF"
+  },
+  "d9": {
+   "seg": "DF"
+  },
+  "d10": {
+   "seg": "BF"
+  },
+  "d11": {
+   "seg": "AO"
+  },
+  "d12": {
+   "seg": "BO"
+  },
+  "d13": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.3997409525,
+    0.4788671415
+   ]
+  },
+  "l2": [
+   "line",
+   "AGC"
+  ],
+  "d14": {
+   "seg": "FG"
+  },
+  "l3": [
+   "line",
+   "AGCB"
+  ],
+  "l4": [
+   "line",
+   "COF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.6",
+     "inputs": [
+      "given:h1",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "the angles at B and C of the triangle DBC are equal: DC equals DB, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects",
+     "aux": {
+      "for": "I.26.asa",
+      "at": "s205"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:h2",
+      "given:B"
+     ],
+     "result": [
+      "on",
+      "B",
+      "OA"
+     ],
+     "reason": "the circle is described about the triangle ABD, so it passes through its angle B (IV Def. 6)"
+    },
+    {
+     "id": "s3",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:A",
+      "given:B",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "B is on the circle with centre O: OB equals OA"
+    },
+    {
+     "id": "s4",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:h3",
+      "given:D"
+     ],
+     "result": [
+      "on",
+      "D",
+      "OA"
+     ],
+     "reason": "and it passes through the angle D"
+    },
+    {
+     "id": "s5",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o2",
+      "given:O",
+      "given:A",
+      "given:D",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "D is on the circle: OD equals OA"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OB and OD both equal OA: they are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "I.5",
+     "inputs": [
+      "step:s3",
+      "given:A",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "OB equals OA: the angles OBA, OAB at the base of the triangle OBA are equal, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects"
+    },
+    {
+     "id": "s8",
+     "rule": "I.5",
+     "inputs": [
+      "step:s5",
+      "given:A",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADO"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "OD equals OA: the angles ODA, OAD are equal, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects"
+    },
+    {
+     "id": "s9",
+     "rule": "I.5",
+     "inputs": [
+      "step:s6",
+      "given:B",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDO"
+      ],
+      [
+       "a:DBO"
+      ]
+     ],
+     "reason": "OB equals OD: the angles OBD, ODB are equal, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects"
+    },
+    {
+     "id": "s10",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "O is within the angle BAD: it is the angles BAO, OAD together"
+    },
+    {
+     "id": "s11",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:ABO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "O is within the angle ABD: it is the angles ABO, OBD together"
+    },
+    {
+     "id": "s12",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADB"
+      ],
+      [
+       "a:ADO",
+       "a:BDO"
+      ]
+     ],
+     "reason": "O is within the angle ADB: it is the angles ADO, ODB together"
+    },
+    {
+     "id": "s13",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABD",
+       "a:ADB",
+       "a:BAD"
+      ]
+     ],
+     "reason": "the three angles of the triangle ABD together equal two right angles, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects"
+    },
+    {
+     "id": "s14",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s13",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABD",
+       "a:ADB",
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the angle at A is the angles BAO, OAD"
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s14",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ADB",
+       "a:BAO",
+       "a:DAO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angle at B is the angles ABO, OBD"
+    },
+    {
+     "id": "s16",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s15",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ADO",
+       "a:BAO",
+       "a:BDO",
+       "a:DAO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angle at D is the angles ADO, ODB"
+    },
+    {
+     "id": "s17",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s16",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:BAO",
+       "a:BAO",
+       "a:BDO",
+       "a:DAO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angle ABO equals the angle BAO"
+    },
+    {
+     "id": "s18",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s17",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:BAO",
+       "a:BDO",
+       "a:DAO",
+       "a:DAO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angle ADO equals the angle OAD"
+    },
+    {
+     "id": "s19",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s18",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:BAO",
+       "a:DAO",
+       "a:DAO",
+       "a:DBO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angle ODB equals the angle OBD: twice the angles BAO, OAD, OBD together are two right angles"
+    },
+    {
+     "id": "s20",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:DAO",
+       "a:DBO"
+      ]
+     ],
+     "reason": "halves of equals: the angles BAO, OAD, OBD together are a right angle"
+    },
+    {
+     "id": "s21",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s20",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD",
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angles BAO, OAD are the angle BAD: it and the angle OBD together are a right angle"
+    },
+    {
+     "id": "s22",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "C is on AB, so the angle BAD is the angle CAD"
+    },
+    {
+     "id": "s23",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h4",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD",
+       "a:DCF"
+      ]
+     ],
+     "reason": "so the angle BAD and the angle FCD together are a right angle"
+    },
+    {
+     "id": "s24",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD",
+       "a:DBO"
+      ],
+      [
+       "a:BAD",
+       "a:DCF"
+      ]
+     ],
+     "reason": "the angle BAD with the angle OBD, and with the angle FCD, makes a right angle"
+    },
+    {
+     "id": "s25",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DBO"
+      ],
+      [
+       "a:DCF"
+      ]
+     ],
+     "reason": "take away the angle BAD: the angle OBD equals the angle FCD"
+    },
+    {
+     "id": "s26",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h5",
+      "step:s25"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDF"
+      ],
+      [
+       "a:DBO"
+      ]
+     ],
+     "reason": "the angle FDC equals the angle FCD, which equals the angle OBD"
+    },
+    {
+     "id": "s27",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s26",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDO"
+      ],
+      [
+       "a:CDF"
+      ]
+     ],
+     "reason": "and the angle OBD equals the angle ODB: the angle FDC equals the angle ODB"
+    },
+    {
+     "id": "s28",
+     "rule": "I.26.asa",
+     "inputs": [
+      "step:s25",
+      "step:s27",
+      "step:s1",
+      "given:O",
+      "given:B",
+      "given:D",
+      "given:F",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BO"
+       ],
+       [
+        "s:CF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:DF"
+       ],
+       [
+        "s:DO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BOD"
+       ],
+       [
+        "a:CFD"
+       ]
+      ]
+     ],
+     "reason": "the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects, so that: OA equals OB, which equals FC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "id": "anchor.aux:c.I3:I.15",
+ "family": "anchor.aux:c.I3:I.15",
+ "item": null,
+ "anchor_of": "c.I3",
+ "written_anchor": "aux:c.I3:I.15",
+ "taken_from": "midpoints_line_parallel",
+ "params": {},
+ "givens": {
+  "o1": {
+   "ray": [
+    "D",
+    "E"
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.475
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.65,
+    0.45
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.75
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.45,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "DE"
+  },
+  "l1": [
+   "line",
+   "ADB"
+  ],
+  "l2": [
+   "line",
+   "AEC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I3",
+     "inputs": [
+      "given:o1",
+      "given:D",
+      "given:E",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       1.0,
+       0.425
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:DE"
+        ],
+        [
+         "s:EF"
+        ]
+       ]
+      ]
+     },
+     "reason": "from DE produced cut off EF equal to DE, so that: DF and AC cut at E: the vertical angles DEA and FEC are equal",
+     "aux": {
+      "for": "I.15",
+      "at": "s5"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "EF"
+     },
+     "reason": "join EF"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "CF"
+     },
+     "reason": "join CF, so that: DF and AC cut at E: the vertical angles DEA and FEC are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "I.15",
+     "inputs": [
+      "given:D",
+      "step:s1",
+      "given:A",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:CEF"
+      ]
+     ],
+     "reason": "DF and AC cut at E: the vertical angles DEA and FEC are equal, so that: AE, ED equal CE, EF and contain equal angles: the triangles AED and CEF are equal in every respect"
+    }
+   ]
+  }
+ ]
+}

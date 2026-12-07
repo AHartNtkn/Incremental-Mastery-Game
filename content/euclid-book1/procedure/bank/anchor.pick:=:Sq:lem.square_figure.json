@@ -4,30 +4,41 @@
  "item": null,
  "anchor_of": "lem.square_figure",
  "written_anchor": "pick:=:Sq:lem.square_figure",
- "taken_from": "square_midpoint_squares",
+ "taken_from": "square_equal_to_gnomon",
  "params": {},
  "givens": {
   "h1": [
    "sq",
-   "EFGH"
+   "AEKH"
   ],
-  "F": {
-   "pt": "F",
+  "A": {
+   "pt": "A",
    "at": [
-    0.703919252,
-    0.595089109
+    0.25,
+    0.25
    ]
   },
-  "G": {
-   "pt": "G",
+  "E": {
+   "pt": "E",
    "at": [
-    0.404910891,
-    0.703919252
+    0.5,
+    0.25
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.75,
+    0.25
    ]
   },
   "d1": {
-   "seg": "FG"
-  }
+   "seg": "AB"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ]
  },
  "traces": [
   {
@@ -38,24 +49,26 @@
      "rule": "lem.square_figure",
      "inputs": [
       "given:h1",
-      "given:F",
-      "given:G"
+      "given:A",
+      "given:E"
      ],
      "result": [
       "=",
       [
-       "S:FG"
+       "S:AE"
       ],
       [
-       "q:EFGH"
+       "q:AEKH"
       ]
      ],
-     "reason": "the figure EFGH is the square on FG",
+     "reason": "the figure AEKH is the square on AE, so that: and AEKH the square on AE: the square on AB is the square on AE with the gnomon",
      "pick": {
       "goal": "=:Sq",
       "menu": [
        "ax.add",
        "ax.doubles",
+       "ax.subst",
+       "ax.trans",
        "lem.square_figure"
       ]
      }

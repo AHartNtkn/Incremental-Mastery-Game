@@ -49,6 +49,23 @@ def occurrences(q):
         yield from _walk(t["steps"], q["givens"], {}, None, None, drawn)
 
 
+def suppositions(q):
+    """Like `occurrences`, for each supposition made at the top level of q's traces (which `_walk` enters
+    rather than yields)."""
+    for t in q["traces"]:
+        drawn = [v for v in q["givens"].values() if _is_drawn(v)]
+        byid = {}
+        for st in t["steps"]:
+            if st.get("kind") == "suppose":
+                try:
+                    yield st, _values(st, q["givens"], byid), None, list(drawn)
+                except (ValueError, KeyError):
+                    pass
+            byid[st["id"]] = st
+            if _is_drawn(st.get("result")):
+                drawn.append(st["result"])
+
+
 def _is_drawn(v):
     return isinstance(v, dict) and any(k in v for k in ("seg", "ray", "circle"))
 
@@ -177,6 +194,12 @@ def build(bank, atom, t, o, qid):
                 o = ["line", P.order_on_line(sorted(L), {k: tuple(where[k]["at"]) for k in L})]
                 if not any(set(o[1]) <= set(m[1]) for m in lines):
                     lines.append(o)
+    # nothing given speaks of a point the slice itself makes: that would give the point away
+    ours = {x["pt"] for y in [st] + tail for x in P.result_points(y.get("result"))} if tail else set()
+    if ours:
+        lines = [L for L in lines if not set(L[1]) & ours]
+        drawn = [d for d in drawn if not points_in(d) & ours]
+        where = {k: v for k, v in where.items() if k not in ours}
     have = {k for k, v in givens.items() if P.is_point(v)}
     nd = nl = 0
     grew = True
@@ -251,6 +274,12 @@ def build(bank, atom, t, o, qid):
     for k in ("kind", "options", "feature", "pick", "free", "aux"):
         if k in st:
             step[k] = st[k]
+    if st.get("kind") == "suppose":
+        # a supposition is posed whole: what it supposes, its figure and its argument (note 51)
+        for k in ("supposed", "figure"):
+            if k in st:
+                step[k] = copy.deepcopy(st[k])
+        step["expansion"] = _bring_in(st["expansion"], bank[qid]["givens"], givens)
     if not t.startswith("pick:"):
         step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
     if not t.startswith("aux:"):
@@ -310,7 +339,8 @@ def build(bank, atom, t, o, qid):
            "requested": None,
            "goal": {"decide": step.get("feature") or "", "plan": step["rule"] == "plan"}
            if step.get("kind") == "decision" else (tail[-1] if tail else step).get("result"),
-           "params": {}, "constraints": [], "fixed": {}, "checker": "aux" if t.startswith("aux:") else "anchor"}
+           "params": {}, "constraints": [], "fixed": {},
+           "checker": "aux" if t.startswith("aux:") else "suppose" if t == "suppose" else "anchor"}
     return problem, fam
 
 
@@ -324,6 +354,41 @@ def _values(x, givens, byid):
             raise ValueError("a supposition within a supposition reads its scope's own inputs")
         v = givens[name] if kind == "given" else byid[name]["result"]
         out.append((P.component(v, comp) if isinstance(v, dict) else v[int(comp)]) if comp else v)
+    return out
+
+
+def _fresh(pre, givens):
+    """The next name o# or h# not yet among the givens."""
+    n = 1
+    while f"{pre}{n}" in givens:
+        n += 1
+    return f"{pre}{n}"
+
+
+def _bring_in(expansion, source, givens):
+    """A copy of a scope's steps, which read the source problem's givens by name, reading them under this
+    figure's names instead: each one comes in as a given here (a point by its letter, an object or a fact
+    under the next free o# or h#, or the name it already has)."""
+    out = copy.deepcopy(expansion)
+
+    def rename(sts):
+        for z in sts:
+            for n_, ref in enumerate(z.get("inputs") or []):
+                r, _, comp = str(ref).partition("#")
+                if not r.startswith("given:"):
+                    continue
+                v = source[r[6:]]
+                if P.is_point(v):
+                    name = v["pt"]
+                    v = {q: v[q] for q in ("pt", "at", "on") if q in v}
+                else:
+                    name = next((k for k, w in givens.items() if w == v), None)
+                    if name is None:
+                        name = _fresh("o" if isinstance(v, dict) else "h", givens)
+                givens.setdefault(name, v)
+                z["inputs"][n_] = f"given:{name}" + (f"#{comp}" if comp else "")
+            rename(z.get("expansion") or [])
+    rename(out)
     return out
 
 
@@ -364,8 +429,6 @@ def _slice(bank, qid, st, givens, where, holds, drawn):
     k = next(n for n, x in enumerate(src) if x is st)
     ids = {st["id"]: "s1"}
     steps = [None]
-    nf = sum(1 for g in givens if re.fullmatch(r"h\d+", g))
-    no = sum(1 for g in givens if re.fullmatch(r"o\d+", g))
     for x in src[k + 1:]:
         # the steps the purpose reads, and the base drawing on what the slice has made before it (the lines the
         # purpose speaks of through the construction's points, drawn as the source drew them)
@@ -380,15 +443,14 @@ def _slice(bank, qid, st, givens, where, holds, drawn):
                 ins.append(f"step:{ids[r[5:]]}" + (f"#{comp}" if comp else ""))
                 continue
             if isinstance(v, dict) and "pt" in v:
+                # a point a construction made comes with the facts it guarantees, which a later step may read
                 name = v["pt"]
-                v = {q: v[q] for q in ("pt", "at", "on") if q in v}
-            elif isinstance(v, dict):
-                no += 1
-                name = f"o{no}"
+                v = {q: v[q] for q in ("pt", "at", "on", "facts") if q in v}
             else:
-                nf += 1
-                name = f"h{nf}"
+                name = _fresh("o" if isinstance(v, dict) else "h", givens)
             givens.setdefault(name, v)
+            if isinstance(v, dict) and v.get("facts") and P.is_point(givens[name]):
+                givens[name].setdefault("facts", v["facts"])   # the point given before without them
             ins.append(f"given:{name}")
             # the points a given fact speaks of are on the figure, so the lines it speaks of can be drawn there
             spoken = set(re.findall(r"[A-Z]", json.dumps(v))) if isinstance(v, list) else set()
@@ -402,32 +464,7 @@ def _slice(bank, qid, st, givens, where, holds, drawn):
             if q in x:
                 y[q] = copy.deepcopy(x[q])
         if x.get("expansion"):
-            # the scope's own steps read the problem's givens by name: each comes in under this figure's name
-            def rename(sts):
-                nonlocal nf, no
-                for z in sts:
-                    for n_, ref in enumerate(z.get("inputs") or []):
-                        r, _, comp = str(ref).partition("#")
-                        if not r.startswith("given:"):
-                            continue
-                        v = bank[qid]["givens"][r[6:]]
-                        if P.is_point(v):
-                            name = v["pt"]
-                            v = {q: v[q] for q in ("pt", "at", "on") if q in v}
-                        else:
-                            name = next((k for k, w in givens.items() if w == v), None)
-                            if name is None:
-                                if isinstance(v, dict):
-                                    no += 1
-                                    name = f"o{no}"
-                                else:
-                                    nf += 1
-                                    name = f"h{nf}"
-                        givens.setdefault(name, v)
-                        z["inputs"][n_] = f"given:{name}" + (f"#{comp}" if comp else "")
-                    rename(z.get("expansion") or [])
-            y["expansion"] = copy.deepcopy(x["expansion"])
-            rename(y["expansion"])
+            y["expansion"] = _bring_in(x["expansion"], bank[qid]["givens"], givens)
         steps.append(y)
         if x["id"] == at:
             # what was drawn before the step it is for, less what the slice itself draws
@@ -453,18 +490,25 @@ def main():
     spl = construct.split(rws, P)
 
     def write(atom, row, t):
-        if t == "suppose":
-            return None     # a scope has steps of its own: no single-step anchor (note 51)
         qid, method = row.split("/", 1)
         q = bank[qid]
-        # the row's own occurrences first, then the bank's
-        cands = [(qid, o) for o in occurrences({**q, "traces": [x for x in q["traces"] if x.get("method", "?") == method]})
-                 if _matches(o[0], t) and _usable(o[1])]
-        cands += [(k, o) for k in sorted(bank) for o in occurrences(bank[k]) if _matches(o[0], t) and _usable(o[1])]
+        if t == "suppose":
+            # supposing the contrary is posed with the argument it opens: each supposition made at the top of
+            # a stored solution, its premises given (note 51); the one holding the fewest other skills is taken
+            cands = [(k, o) for k in sorted(bank) for o in suppositions(bank[k])]
+        else:
+            # the row's own occurrences first, then the bank's
+            cands = [(qid, o) for o in occurrences({**q, "traces": [x for x in q["traces"] if x.get("method", "?") == method]})
+                     if _matches(o[0], t) and _usable(o[1])]
+            cands += [(k, o) for k in sorted(bank) for o in occurrences(bank[k]) if _matches(o[0], t) and _usable(o[1])]
         # the first occurrence whose anchor replays cleanly on its own figure
         # (at its own scale a reading the source made can fall within the
         # margin); the first one otherwise, for the check to report
-        built, first = None, None
+        # A choice made for a later step (note 147 §4) is posed by the clean occurrence whose slice holds the
+        # fewest other skills: what lies between the choice and what it is for differs from one occurrence to
+        # the next, and the skill comes after only what doing it always involves (P, locked: "A comes before
+        # B when doing B always involves doing A").
+        built, first, best = None, None, None
         for k, o in cands:
             try:
                 built = build(bank, atom, t, o, k)
@@ -472,9 +516,13 @@ def main():
                 continue        # an occurrence that cannot be posed alone (a construction inside a scope)
             first = first or built
             if not _findings(built[0]):
-                break
+                if not (t.startswith("aux:") or t == "suppose"):
+                    break
+                n = len(construct.step_types(built[0]["traces"][0]["steps"], P))
+                if best is None or n < best[0]:
+                    best = (n, built)
         else:
-            built = first
+            built = best[1] if best else first
         if built is None:
             return None
         fams.append(built[1])

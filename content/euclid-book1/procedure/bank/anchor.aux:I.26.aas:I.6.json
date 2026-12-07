@@ -1,0 +1,266 @@
+{
+ "id": "anchor.aux:I.26.aas:I.6",
+ "family": "anchor.aux:I.26.aas:I.6",
+ "item": null,
+ "anchor_of": "I.26.aas",
+ "written_anchor": "aux:I.26.aas:I.6",
+ "taken_from": "isosceles_perpendiculars_bisect",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:BEC"
+   ],
+   [
+    "a:BFC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:BCE"
+   ],
+   [
+    "a:CBF"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.28377338,
+    0.286589478
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.654975318,
+    0.546507874
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.776177256,
+    0.373413567
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.338464207,
+    0.490698425
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.509731949,
+    0.444807372
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.436877889,
+    0.857983283
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "BC"
+  },
+  "d4": {
+   "seg": "BE"
+  },
+  "d5": {
+   "seg": "CF"
+  },
+  "d6": {
+   "seg": "AO"
+  },
+  "l1": [
+   "line",
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "AFB"
+  ],
+  "l3": [
+   "line",
+   "BOE"
+  ],
+  "l4": [
+   "line",
+   "COF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.26.aas",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:E",
+      "given:C",
+      "given:C",
+      "given:F",
+      "given:B"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BE"
+       ],
+       [
+        "s:CF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BF"
+       ],
+       [
+        "s:CE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCF"
+       ],
+       [
+        "a:CBE"
+       ]
+      ]
+     ],
+     "reason": "the triangles BEC and CFB have the right angles at E and F equal, the angles at C and B equal, and the side BC, opposite the right angles, common: so the remaining angles EBC and FCB are equal, so that: the angles OBC and OCB of the triangle OBC are equal, so the sides OB and OC opposite them are equal",
+     "aux": {
+      "for": "I.6",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:E",
+      "given:B",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBE"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "O is on BE, so the angle EBC is the angle OBC"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:F",
+      "given:C",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCF"
+      ],
+      [
+       "a:BCO"
+      ]
+     ],
+     "reason": "O is on CF, so the angle FCB is the angle OCB"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s1#2",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCF"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "so the angle OBC equals the angle FCB"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCO"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "and so equals the angle OCB"
+    },
+    {
+     "id": "s6",
+     "rule": "I.6",
+     "inputs": [
+      "step:s5",
+      "given:B",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "the angles OBC and OCB of the triangle OBC are equal, so the sides OB and OC opposite them are equal, so that: the triangles ABO and ACO have AB, AO equal to AC, AO, and the bases BO, CO equal: the angles BAO and CAO are equal, so AO bisects the angle at the vertex"
+    }
+   ]
+  }
+ ]
+}

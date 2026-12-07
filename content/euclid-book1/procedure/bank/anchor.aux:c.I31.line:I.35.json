@@ -1,0 +1,245 @@
+{
+ "id": "anchor.aux:c.I31.line:I.35",
+ "family": "anchor.aux:c.I31.line:I.35",
+ "item": null,
+ "anchor_of": "c.I31.line",
+ "written_anchor": "aux:c.I31.line:I.35",
+ "taken_from": "parallelogram_rectangle_base_altitude",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.740833443,
+    0.309675365
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.240833443,
+    0.309675365
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.240833443,
+    0.62688309
+   ]
+  },
+  "o1": {
+   "seg": "CD"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.888749835,
+    0.62688309
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.388749835,
+    0.62688309
+   ]
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ],
+  "h2": [
+   "pg",
+   "ABCD"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AD"
+  },
+  "d4": {
+   "seg": "AF"
+  },
+  "d5": {
+   "seg": "DF"
+  },
+  "l1": [
+   "line",
+   "CDF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:F"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.740833443,
+       0.7854869525
+      ],
+      "facts": [
+       [
+        "par",
+        "AF",
+        "BK"
+       ]
+      ]
+     },
+     "reason": "through B draw BK parallel to AF, so that: the parallelograms ABCD and ABGF are on the same base AB and between the same parallels AB and DC: they are equal",
+     "aux": {
+      "for": "I.35",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "BK"
+     },
+     "reason": "join BK"
+    },
+    {
+     "id": "s3",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s2",
+      "given:o1",
+      "given:B",
+      "step:s1",
+      "given:D",
+      "given:C"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.740833443,
+       0.62688309
+      ],
+      "on": [
+       {
+        "seg": "BK"
+       },
+       {
+        "seg": "CD"
+       }
+      ]
+     },
+     "reason": "mark G where it meets DC, so that: the parallelograms ABCD and ABGF are on the same base AB and between the same parallels AB and DC: they are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s1#0",
+      "given:B",
+      "step:s1",
+      "step:s3"
+     ],
+     "result": [
+      "par",
+      "AF",
+      "BG"
+     ],
+     "reason": "G is on the parallel through B, so BG is parallel to AF"
+    },
+    {
+     "id": "s5",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "the opposite sides AB and DC of the parallelogram are parallel"
+    },
+    {
+     "id": "s6",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "step:s3",
+      "given:F",
+      "step:s5",
+      "step:s4",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "pg",
+      "ABGF"
+     ],
+     "reason": "AB is parallel to FG, which is on DC, and AF to BG: ABGF is a parallelogram"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AB"
+      ]
+     ],
+     "reason": "AB is the base of both parallelograms"
+    },
+    {
+     "id": "s8",
+     "rule": "I.35",
+     "inputs": [
+      "step:s7",
+      "step:s5",
+      "given:h2",
+      "step:s6",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:A",
+      "given:B",
+      "step:s3",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:ABGF"
+      ]
+     ],
+     "reason": "the parallelograms ABCD and ABGF are on the same base AB and between the same parallels AB and DC: they are equal, so that: so the parallelogram ABCD equals the rectangle contained by its base AB and its altitude AF"
+    }
+   ]
+  }
+ ]
+}

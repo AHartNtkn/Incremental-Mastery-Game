@@ -62,8 +62,12 @@
        ]
       ]
      },
-     "reason": "on XY describe the equilateral triangle XYZ",
+     "reason": "on XY describe the equilateral triangle XYZ, so that: bisect XZ at N",
      "free": "either side of XY: the same construction",
+     "aux": {
+      "for": "c.I10",
+      "at": "s5"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -122,7 +126,11 @@
        ]
       ]
      },
-     "reason": "bisect XY at M",
+     "reason": "bisect XY at M, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -162,7 +170,11 @@
        ]
       ]
      },
-     "reason": "bisect XZ at N",
+     "reason": "bisect XZ at N, so that: the two sides XV, VZ of the triangle XVZ are together greater than XZ",
+     "aux": {
+      "for": "I.20",
+      "at": "s48"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -203,7 +215,11 @@
        ]
       ]
      },
-     "reason": "bisect YZ at L",
+     "reason": "bisect YZ at L, so that: L is on YZ: YZ is YL and LZ together",
+     "aux": {
+      "for": "fig.seg_sum",
+      "at": "s14"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -1166,7 +1182,11 @@
        "s:XY"
       ]
      ],
-     "reason": "the two sides XU, UY of the triangle XUY are together greater than XY",
+     "reason": "the two sides XU, UY of the triangle XUY are together greater than XY, so that: so XU, UY together are greater than XM, MY together",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s40"
+     },
      "pick": {
       "goal": ">:s",
       "menu": [
@@ -1433,7 +1453,11 @@
        "s:XZ"
       ]
      ],
-     "reason": "the two sides XV, VZ of the triangle XVZ are together greater than XZ",
+     "reason": "the two sides XV, VZ of the triangle XVZ are together greater than XZ, so that: so XV, VZ together are greater than XN, NZ together",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s50"
+     },
      "pick": {
       "goal": ">:s",
       "menu": [
@@ -1743,7 +1767,11 @@
        "s:YZ"
       ]
      ],
-     "reason": "the two sides YW, WZ of the triangle YWZ are together greater than YZ",
+     "reason": "the two sides YW, WZ of the triangle YWZ are together greater than YZ, so that: so YW, WZ together are greater than YL, LZ together",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s61"
+     },
      "pick": {
       "goal": ">:s",
       "menu": [

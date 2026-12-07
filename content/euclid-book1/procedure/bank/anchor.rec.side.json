@@ -7,24 +7,24 @@
  "taken_from": "isosceles_least_perimeter",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
+  "C": {
+   "pt": "C",
    "at": [
-    0.1875,
+    0.6875,
     0.35
    ]
   },
   "E": {
    "pt": "E",
    "at": [
-    0.6875,
+    0.1875,
     0.95
    ],
    "facts": [
     [
      "=",
      [
-      "s:AB"
+      "s:BC"
      ],
      [
       "s:BE"
@@ -39,10 +39,10 @@
     0.65
    ]
   },
-  "C": {
-   "pt": "C",
+  "A": {
+   "pt": "A",
    "at": [
-    0.6875,
+    0.1875,
     0.35
    ]
   },
@@ -57,34 +57,30 @@
    ]
   },
   "d2": {
-   "seg": "AB"
-  },
-  "d3": {
    "seg": "BC"
   },
-  "d4": {
+  "d3": {
    "seg": "AD"
   },
-  "d5": {
+  "d4": {
    "seg": "CD"
   },
-  "d6": {
+  "d5": {
    "seg": "BD"
   },
-  "d7": {
-   "seg": "AE"
+  "d6": {
+   "seg": "CE"
   },
-  "d8": {
+  "d7": {
    "seg": "DE"
   },
   "l1": [
    "line",
-   "ABE"
+   "EBC"
   ],
-  "l2": [
-   "line",
-   "CDE"
-  ]
+  "d8": {
+   "seg": "AB"
+  }
  },
  "traces": [
   {
@@ -94,19 +90,19 @@
      "id": "s1",
      "rule": "rec.side",
      "inputs": [
-      "given:A",
+      "given:C",
       "given:E",
       "given:D",
-      "given:C"
+      "given:A"
      ],
-     "result": "same",
-     "reason": "D is on the same side of AE as C: BD lies inside the angle EBC",
+     "result": "opposite",
+     "reason": "D is on the other side of the straight line CE from A",
      "kind": "decision",
      "options": [
       "same",
       "opposite"
      ],
-     "feature": "whether D lies on the same side of the straight line AE as C, or on the other side"
+     "feature": "whether D lies on the same side of the straight line CE as A, or on the other side"
     }
    ]
   }

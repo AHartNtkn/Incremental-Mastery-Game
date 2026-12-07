@@ -1,0 +1,205 @@
+{
+ "id": "anchor.aux:c.I10:I.8",
+ "family": "anchor.aux:c.I10:I.8",
+ "item": null,
+ "anchor_of": "c.I10",
+ "written_anchor": "aux:c.I10:I.8",
+ "taken_from": "isosceles_double_angle_circles_equal",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24149334,
+    0.450963818
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.557988565,
+    0.506770465
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.361335322,
+    0.696676295
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AF"
+   ],
+   [
+    "s:CF"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.753593371,
+    0.54126087
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "d3": {
+   "circle": [
+    "F",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "AF"
+  },
+  "d5": {
+   "seg": "CF"
+  },
+  "d6": {
+   "seg": "BF"
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.3997409525,
+       0.4788671415
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AG"
+        ],
+        [
+         "s:CG"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect AC at G, so that: FG, GA equal FG, GC and the bases FA, FC are equal: the angles FGA and FGC are equal",
+     "aux": {
+      "for": "I.8",
+      "at": "s30"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:F",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "FG"
+     },
+     "reason": "join FG, so that: FG, GA equal FG, GC and the bases FA, FC are equal: the angles FGA and FGC are equal"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.common",
+     "inputs": [
+      "given:F",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:FG"
+      ],
+      [
+       "s:FG"
+      ]
+     ],
+     "reason": "FG is common to the triangles FGA and FGC"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.common",
+     "inputs": [
+      "given:F",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AF"
+      ],
+      [
+       "s:AF"
+      ]
+     ],
+     "reason": "FA equals itself"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AF"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "FC equals FA"
+    },
+    {
+     "id": "s6",
+     "rule": "I.8",
+     "inputs": [
+      "step:s3",
+      "step:s1#0",
+      "step:s5",
+      "given:A",
+      "step:s1",
+      "given:F",
+      "given:C",
+      "step:s1",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AGF"
+      ],
+      [
+       "a:CGF"
+      ]
+     ],
+     "reason": "FG, GA equal FG, GC and the bases FA, FC are equal: the angles FGA and FGC are equal, so that: FGB is right-angled at G: the square on FB equals the squares on FG and GB"
+    }
+   ]
+  }
+ ]
+}

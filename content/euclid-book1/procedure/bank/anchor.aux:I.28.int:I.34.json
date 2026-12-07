@@ -1,0 +1,293 @@
+{
+ "id": "anchor.aux:I.28.int:I.34",
+ "family": "anchor.aux:I.28.int:I.34",
+ "item": null,
+ "anchor_of": "I.28.int",
+ "written_anchor": "aux:I.28.int:I.34",
+ "taken_from": "rectangle_point_squares_oblong",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "R",
+    "R"
+   ],
+   [
+    "a:ADC",
+    "a:BAD"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.247,
+    0.288
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.797,
+    0.288
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.247,
+    0.688
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.797,
+    0.688
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.412,
+    0.288
+   ],
+   "on": [
+    {
+     "ray": [
+      "K",
+      "P"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.412,
+    0.688
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "h2": [
+   "par",
+   "AD",
+   "EP"
+  ],
+  "P": {
+   "pt": "P",
+   "at": [
+    0.412,
+    0.548
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AP"
+  },
+  "d6": {
+   "seg": "BP"
+  },
+  "d7": {
+   "seg": "CP"
+  },
+  "d8": {
+   "seg": "DP"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.412,
+    0.948
+   ]
+  },
+  "d9": {
+   "seg": "KP"
+  },
+  "d10": {
+   "seg": "EK"
+  },
+  "l1": [
+   "line",
+   "EPK"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "l3": [
+   "line",
+   "PGK"
+  ],
+  "l4": [
+   "line",
+   "CGD"
+  ],
+  "d11": {
+   "seg": "EP"
+  },
+  "l5": [
+   "line",
+   "KGPE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.28.int",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "the interior angles BAD and ADC together equal two right angles: AB is parallel to DC, so that: its opposite sides are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s36"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "seg": "DE"
+     },
+     "reason": "join DE"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:G"
+     ],
+     "result": {
+      "seg": "AG"
+     },
+     "reason": "join AG"
+    },
+    {
+     "id": "s4",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:G",
+      "given:D",
+      "step:s1",
+      "given:h2",
+      "given:B",
+      "given:C",
+      "given:P"
+     ],
+     "result": [
+      "pg",
+      "ADGE"
+     ],
+     "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
+    },
+    {
+     "id": "s5",
+     "rule": "I.34",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:EG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AE"
+       ],
+       [
+        "s:DG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DAE"
+       ],
+       [
+        "a:DGE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ADG"
+       ],
+       [
+        "a:AEG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ADG"
+       ],
+       [
+        "t:AEG"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ADE"
+       ],
+       [
+        "t:DEG"
+       ]
+      ]
+     ],
+     "reason": "its opposite sides are equal, so that: AE equals DG, so the squares on them are equal"
+    }
+   ]
+  }
+ ]
+}

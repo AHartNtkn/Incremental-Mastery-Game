@@ -4,117 +4,126 @@
  "item": null,
  "anchor_of": "g.join",
  "written_anchor": "aux:g.join:c.I12",
- "taken_from": "touching_circles_common_tangent",
+ "taken_from": "twice_as_far_on_the_line",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.322707428,
-    0.466325912
+    0.35,
+    0.384529946
    ]
   },
-  "T": {
-   "pt": "T",
+  "L": {
+   "pt": "L",
    "at": [
-    0.519668979,
-    0.501055547
+    0.6,
+    0.601036297
    ],
-   "on": [
-    {
-     "circle": [
-      "A",
-      "P"
+   "facts": [
+    [
+     "=",
+     [
+      "s:BL"
+     ],
+     [
+      "s:EL"
      ]
-    },
-    {
-     "circle": [
-      "B",
-      "Q"
-     ]
-    },
-    {
-     "seg": "UV"
-    }
-   ]
-  },
-  "o1": {
-   "seg": "UV"
-  },
-  "U": {
-   "pt": "U",
-   "at": [
-    0.477993416,
-    0.737409408
-   ]
-  },
-  "V": {
-   "pt": "V",
-   "at": [
-    0.554398614,
-    0.304093997
+    ]
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.677238219,
-    0.528839256
-   ]
-  },
-  "o2": {
-   "circle": [
-    "A",
-    "P"
-   ]
-  },
-  "P": {
-   "pt": "P",
-   "at": [
-    0.125745878,
-    0.501055547
-   ]
-  },
-  "h1": [
-   "touch",
-   "AP",
-   "TU"
-  ],
-  "o3": {
-   "circle": [
-    "A",
-    "P"
-   ]
-  },
-  "Q": {
-   "pt": "Q",
-   "at": [
-    0.822247465,
-    0.461220334
+    0.6,
+    0.384529946
    ]
   },
   "d1": {
-   "circle": [
-    "B",
-    "Q"
-   ]
+   "seg": "AB"
   },
   "d2": {
-   "seg": "BT"
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6,
+    0.817542648
+   ],
+   "on": [
+    {
+     "circle": [
+      "F",
+      "A"
+     ]
+    },
+    {
+     "ray": [
+      "A",
+      "C"
+     ]
+    }
+   ]
   },
   "d3": {
-   "seg": "AP"
+   "seg": "BE"
   },
-  "d4": {
-   "seg": "BQ"
+  "C": {
+   "pt": "C",
+   "at": [
+    0.55,
+    0.730940108
+   ]
   },
   "l1": [
    "line",
-   "UTV"
+   "ACE"
   ],
   "l2": [
    "line",
-   "BTA"
+   "BLE"
+  ],
+  "d4": {
+   "seg": "AC"
+  },
+  "d5": {
+   "seg": "AE"
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.475,
+    0.601036297
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "seg": "AC"
+    }
+   ]
+  },
+  "d6": {
+   "circle": [
+    "F",
+    "A"
+   ]
+  },
+  "l3": [
+   "line",
+   "AFC"
+  ],
+  "l4": [
+   "line",
+   "AFCE"
   ]
  },
  "traces": [
@@ -126,403 +135,109 @@
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "given:T"
+      "given:L"
      ],
      "result": {
-      "seg": "AT"
+      "seg": "AL"
      },
-     "reason": "join AT, so that: from A draw AY perpendicular to TU",
+     "reason": "join AL, so that: from P draw PM perpendicular to AB",
      "aux": {
       "for": "c.I12",
-      "at": "s12/s1"
+      "at": "s13"
      }
     },
     {
      "id": "s2",
-     "rule": "g.point",
+     "rule": "g.produce",
      "inputs": [
-      "given:o1",
-      "given:U",
-      "given:V"
+      "step:s1",
+      "given:A",
+      "given:L"
      ],
      "result": {
-      "pt": "Y",
-      "at": [
-       0.494663641,
-       0.642867864
-      ],
-      "on": [
-       {
-        "seg": "UV"
-       }
+      "ray": [
+       "A",
+       "L"
       ]
      },
-     "reason": "take any point Y of the common tangent other than T, so that: the greater angle has the greater side opposite it: AT is greater than AY",
-     "free": "any point of the tangent other than T, on either side of T: the same argument"
+     "reason": "produce AL beyond L, so that: from P draw PM perpendicular to AB"
     },
     {
      "id": "s3",
-     "rule": "g.join",
+     "rule": "g.point",
      "inputs": [
+      "step:s2",
       "given:A",
-      "step:s2"
+      "given:L"
      ],
      "result": {
-      "seg": "AY"
+      "pt": "P",
+      "at": [
+       0.7,
+       0.687638837
+      ],
+      "on": [
+       {
+        "ray": [
+         "A",
+         "L"
+        ]
+       }
+      ]
      },
-     "reason": "join AY, so that: the greater angle has the greater side opposite it: AT is greater than AY"
+     "reason": "take any point P on AL produced, so that: from P draw PM perpendicular to AB"
     },
     {
      "id": "s4",
-     "rule": "g.join",
+     "rule": "c.I12",
      "inputs": [
-      "given:B",
-      "step:s2"
+      "step:s3",
+      "given:A",
+      "given:B"
      ],
      "result": {
-      "seg": "BY"
-     },
-     "reason": "join BY, so that: the greater angle has the greater side opposite it: BT is greater than BY"
-    },
-    {
-     "id": "s5",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o2",
-      "given:A",
-      "given:P",
-      "given:T"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AP"
+      "pt": "M",
+      "at": [
+       0.7,
+       0.384529946
       ],
-      [
-       "s:AT"
-      ]
-     ],
-     "reason": "T is on the circle with centre A: AT equals AP"
-    },
-    {
-     "id": "s6",
-     "rule": "def.III.2",
-     "inputs": [
-      "given:h1",
-      "given:T",
-      "given:U",
-      "step:s2"
-     ],
-     "result": [
-      "not",
-      [
-       "in",
-       "Y",
-       "AP"
-      ]
-     ],
-     "reason": "TU touches the circle with centre A at T, and Y is a point of it other than T: Y is not within the circle"
-    },
-    {
-     "id": "s7",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o3",
-      "given:A",
-      "given:P",
-      "step:s2",
-      "step:s6"
-     ],
-     "result": [
-      "not",
-      [
-       ">",
+      "facts": [
        [
-        "s:AP"
-       ],
-       [
-        "s:AY"
-       ]
-      ]
-     ],
-     "reason": "so AY is not less than AP, the radius"
-    },
-    {
-     "id": "s8",
-     "rule": "suppose",
-     "inputs": [
-      "step:s7",
-      "step:s5"
-     ],
-     "result": [
-      "not",
-      [
-       ">",
-       [
-        "R"
-       ],
-       [
-        "a:ATU"
-       ]
-      ]
-     ],
-     "reason": "suppose the angle ATU were less than a right angle",
-     "kind": "suppose",
-     "supposed": [
-      ">",
-      [
-       "R"
-      ],
-      [
-       "a:ATU"
-      ]
-     ],
-     "figure": {
-      "A": {
-       "pt": "A",
-       "at": [
-        0.2,
-        0.2
-       ]
-      },
-      "T": {
-       "pt": "T",
-       "at": [
-        0.6,
-        0.2
-       ]
-      },
-      "U": {
-       "pt": "U",
-       "at": [
-        0.45,
-        0.75
-       ]
-      },
-      "P": {
-       "pt": "P",
-       "at": [
-        0.05,
-        0.45
-       ]
-      }
-     },
-     "expansion": [
-      {
-       "id": "s1",
-       "rule": "c.I12",
-       "inputs": [
-        "fig:A",
-        "fig:T",
-        "fig:U"
-       ],
-       "result": {
-        "pt": "Y",
-        "at": [
-         0.572307692308,
-         0.301538461538
-        ],
-        "facts": [
-         [
-          "=",
-          [
-           "R"
-          ],
-          [
-           "a:AYT"
-          ]
-         ]
-        ]
-       },
-       "reason": "from A draw AY perpendicular to TU",
-       "pick": {
-        "goal": "=:a",
-        "menu": [
-         "I.32.cor1",
-         "I.32.sum",
-         "I.5",
-         "ax.common",
-         "c.I11",
-         "c.I12",
-         "c.I23",
-         "c.I42",
-         "c.I44",
-         "c.I45",
-         "c.I9",
-         "fig.ang_sum"
-        ]
-       }
-      },
-      {
-       "id": "s2",
-       "rule": "fig.same_angle",
-       "inputs": [
-        "fig:U",
-        "fig:T",
-        "fig:A",
-        "step:s1"
-       ],
-       "result": [
         "=",
-        [
-         "a:ATU"
-        ],
-        [
-         "a:ATY"
-        ]
-       ],
-       "reason": "Y is on TU on the side of U: the angle ATU is the angle ATY",
-       "pick": {
-        "goal": "=:a",
-        "menu": [
-         "I.13",
-         "I.32.cor1",
-         "I.32.ext",
-         "I.32.sum",
-         "I.5",
-         "ax.add",
-         "ax.common",
-         "ax.doubles",
-         "c.I11",
-         "c.I12",
-         "c.I23",
-         "c.I42",
-         "c.I44",
-         "c.I45",
-         "c.I9",
-         "fig.ang_sum",
-         "fig.same_angle"
-        ]
-       }
-      },
-      {
-       "id": "s3",
-       "rule": "ax.subst",
-       "inputs": [
-        "arg:0",
-        "step:s2"
-       ],
-       "result": [
-        ">",
         [
          "R"
         ],
         [
-         "a:ATY"
+         "a:AMP"
         ]
-       ],
-       "reason": "so a right angle is greater than the angle ATY",
-       "pick": {
-        "goal": ">:a",
-        "menu": [
-         "I.16",
-         "I.17",
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_ang"
-        ]
-       }
-      },
-      {
-       "id": "s4",
-       "rule": "ax.subst",
-       "inputs": [
-        "step:s3",
-        "step:s1#0"
-       ],
-       "result": [
-        ">",
-        [
-         "a:AYT"
-        ],
-        [
-         "a:ATY"
-        ]
-       ],
-       "reason": "and the angle AYT is a right angle: it is greater than the angle ATY",
-       "pick": {
-        "goal": ">:a",
-        "menu": [
-         "I.16",
-         "I.17",
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_ang"
-        ]
-       }
-      },
-      {
-       "id": "s5",
-       "rule": "I.19",
-       "inputs": [
-        "step:s4",
-        "fig:A",
-        "fig:T",
-        "step:s1"
-       ],
-       "result": [
-        ">",
-        [
-         "s:AT"
-        ],
-        [
-         "s:AY"
-        ]
-       ],
-       "reason": "the greater angle has the greater side opposite it: AT is greater than AY",
-       "pick": {
-        "goal": ">:s",
-        "menu": [
-         "I.19",
-         "I.20",
-         "ax.whole_part_seg"
-        ]
-       }
-      },
-      {
-       "id": "s6",
-       "rule": "ax.subst",
-       "inputs": [
-        "step:s5",
-        "arg:2"
-       ],
-       "result": [
-        ">",
-        [
-         "s:AP"
-        ],
-        [
-         "s:AY"
-        ]
-       ],
-       "reason": "AT is the radius: so AY is less than the radius",
-       "pick": {
-        "goal": ">:s",
-        "menu": [
-         "I.19",
-         "I.20",
-         "ax.add_unequal",
-         "ax.subst",
-         "ax.trans_unequal",
-         "ax.whole_part_seg"
-        ]
-       }
-      },
-      {
-       "id": "s7",
-       "rule": "ax.absurd",
-       "inputs": [
-        "step:s6",
-        "arg:1"
-       ],
-       "result": [
-        "absurd"
-       ],
-       "reason": "but AY is not less than the radius: impossible"
-      }
-     ]
+       ]
+      ]
+     },
+     "reason": "from P draw PM perpendicular to AB, so that: the triangles ARS and APM have two angles equal and the sides AR, AP opposite the right angles equal: RS equals PM"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "MP"
+     },
+     "reason": "join MP"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": {
+      "seg": "AM"
+     },
+     "reason": "join AM"
     }
    ]
   }

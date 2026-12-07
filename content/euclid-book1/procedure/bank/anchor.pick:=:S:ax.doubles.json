@@ -4,17 +4,17 @@
  "item": null,
  "anchor_of": "ax.doubles",
  "written_anchor": "pick:=:S:ax.doubles",
- "taken_from": "square_eight_times",
+ "taken_from": "squares_sum_constant_circle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:AB",
-    "S:AB"
+    "S:NO",
+    "S:NP"
    ],
    [
-    "S:AC"
+    "S:OP"
    ]
   ]
  },
@@ -31,17 +31,17 @@
      "result": [
       "=",
       [
-       "S:AB",
-       "S:AB",
-       "S:AB",
-       "S:AB"
+       "S:NO",
+       "S:NO",
+       "S:NP",
+       "S:NP"
       ],
       [
-       "S:AC",
-       "S:AC"
+       "S:OP",
+       "S:OP"
       ]
      ],
-     "reason": "doubles of equals are equal: twice the square on AC is four times the square on AB",
+     "reason": "doubles of equals: twice the square on PO is twice the squares on PN, NO",
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -49,6 +49,7 @@
        "ax.add",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "lem.sq_of_equal"
       ]

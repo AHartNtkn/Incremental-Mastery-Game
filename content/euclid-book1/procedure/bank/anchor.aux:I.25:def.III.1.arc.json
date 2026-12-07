@@ -1,0 +1,238 @@
+{
+ "id": "anchor.aux:I.25:def.III.1.arc",
+ "family": "anchor.aux:I.25:def.III.1.arc",
+ "item": null,
+ "anchor_of": "I.25",
+ "written_anchor": "aux:I.25:def.III.1.arc",
+ "taken_from": "greater_chord_greater_arc",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BO"
+   ],
+   [
+    "s:EO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:CO"
+   ],
+   [
+    "s:FO"
+   ]
+  ],
+  "h3": [
+   ">",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.659252772,
+    0.735353664
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.534252772,
+    0.518847313
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.288050834,
+    0.562259358
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.342741662,
+    0.358150411
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.534252772,
+    0.268847313
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.784252772,
+    0.518847313
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.428598207,
+    0.74542426
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.428598207,
+    0.292270367
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "EF"
+  },
+  "d3": {
+   "seg": "AO"
+  },
+  "d4": {
+   "seg": "BO"
+  },
+  "d5": {
+   "seg": "CO"
+  },
+  "d6": {
+   "seg": "EO"
+  },
+  "d7": {
+   "seg": "FO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.25",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:O",
+      "given:C",
+      "given:E",
+      "given:O",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:EOF"
+      ]
+     ],
+     "reason": "the triangles BOC, EOF have OB, OC equal to OE, OF, and the base BC greater than the base EF: the angle BOC is greater than the angle EOF, so that: apply the circle to itself so that the angle EOF falls on the angle BOC: the less angle falls within the greater, so the arc EYF falls on a part of the arc BXC: the arc BXC is greater than the arc EYF",
+     "aux": {
+      "for": "def.III.1.arc",
+      "at": "s13"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.III.1.arc",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:o2",
+      "given:O",
+      "step:s1",
+      "given:B",
+      "given:X",
+      "given:C",
+      "given:E",
+      "given:Y",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "u:OABXC"
+      ],
+      [
+       "u:OAEYF"
+      ]
+     ],
+     "reason": "apply the circle to itself so that the angle EOF falls on the angle BOC: the less angle falls within the greater, so the arc EYF falls on a part of the arc BXC: the arc BXC is greater than the arc EYF"
+    }
+   ]
+  }
+ ]
+}

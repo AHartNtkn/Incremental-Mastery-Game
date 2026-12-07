@@ -7,8 +7,9 @@ dag.json, the step library (productions.py) and the taught methods. It carries n
 
   families   each written anchor's family (anchor_families.json; no family of families.json crosses, since
              no family declaration is a skill's definition, note 147 C5): its givens' names, requested
-             result, checker and the rest of its schema; a family of families.json crosses as its kind
-             "domain", its weight and whether it is in scope, nothing more; each with its
+             result, checker and the rest of its schema; a family of families.json crosses under an
+             opaque name (its id describes a sampled problem) as its kind "domain", its weight and
+             whether it is in scope, nothing more; each with its
              in-scope weight (domain/statements.json, or domain/items.csv where the subject writes no
              statements) under "weight" and whether an in-scope item names it under
              "in_scope"; "weight_of" is the whole in-scope weight. A written anchor's family is declared
@@ -16,11 +17,12 @@ dag.json, the step library (productions.py) and the taught methods. It carries n
              problem, so it stays on the skill side, and each of the step's problems states its own.
   steps      for each unit posed alone (a written anchor of the bank, keyed by its unit): the step as its
              definition states it, never its inputs, result or reason: its rule, and its kind, options
-             and deciding feature where every occurrence of the rule in the stored worked solutions has
-             the same one (one that differs between occurrences belongs to a figure, a sampled one
-             included, and each problem of the step states its own); a subject's
+             and deciding feature where the rule occurs at least twice in the stored worked solutions
+             and every occurrence has the same one (one that differs between occurrences, or that only
+             one occurrence shows, belongs to a figure, a sampled one included, and each problem of the
+             step states its own); a subject's
              tools/definitions_hook.py may add what its layout needs (step_extra(anchor, proc) -> dict).
-  sampled    per family, the SHA-256 digest of each sampled problem's givens (the problems tool refuses an
+  sampled    per family (under its opaque name), the SHA-256 digest of each sampled problem's givens (the problems tool refuses an
              equal problem by digest, never by reading the bank).
 
 Nothing here is typed: rerun the stage when the bank, the families or the anchors change.
@@ -51,6 +53,11 @@ def walk(steps):
 def digest(givens):
     """The digest a sampled problem's givens are compared by (the problems tool computes the same)."""
     return hashlib.sha256(key({k: v for k, v in givens.items() if k != "plan"}).encode()).hexdigest()
+
+
+def opaque(fid):
+    """The name a traced family crosses under: its id hashed, since the id describes a sampled problem."""
+    return "D" + hashlib.sha256(str(fid).encode()).hexdigest()[:12]
 
 
 def hook(proc):
@@ -101,17 +108,20 @@ def build(subject):
                           "in_scope": f["id"] in in_scope} for f in fams}
     # a traced family crosses as its weight in D alone, for the accounting of D's mass the problem side
     # keeps (P §7.18 rule 7(d)); its declaration stays here (note 147 C5)
+    # under an opaque name: a traced family's id says in words what its sampled problem is
     for f in json.loads((proc / "families.json").read_text()):
-        families.setdefault(f["id"], {"kind": "domain", "weight": weight.get(f["id"], 0.0),
-                                      "in_scope": f["id"] in in_scope})
+        families.setdefault(opaque(f["id"]), {"kind": "domain", "weight": weight.get(f["id"], 0.0),
+                                              "in_scope": f["id"] in in_scope})
     h = hook(proc)
     steps, sampled = {}, {}
     bank = [json.loads(f.read_text()) for f in sorted((proc / "bank").glob("*.json"))]
     # each rule's value of every field at every occurrence, scopes included
     seen = {}
+    count = {}
     for q in bank:
         for t in q["traces"]:
             for st in walk(t["steps"]):
+                count[st["rule"]] = count.get(st["rule"], 0) + 1
                 for k in STEP_FIELDS:
                     seen.setdefault((st["rule"], k), set()).add(key(st.get(k)))
     for q in bank:
@@ -119,13 +129,17 @@ def build(subject):
             continue
         if q.get("written_anchor"):
             # keyed by the unit it anchors; its step is the one of that rule, or the anchor's last
+            # (a written anchor poses its step first; a step made for a later one is followed by what it is for)
             ss = q["traces"][0]["steps"]
-            st = next((x for x in ss if x["rule"] == q["written_anchor"]), ss[-1])
+            st = next((x for x in ss if x["rule"] == q["written_anchor"]), ss[0])
+            # a field crosses only where at least two occurrences agree on it: one occurrence's wording is
+            # its figure's, a sampled one's included
             steps[q["written_anchor"]] = {"step": {k: st[k] for k in STEP_FIELDS
-                                                   if k in st and len(seen[(st["rule"], k)]) == 1},
+                                                   if k in st and (k == "rule" or (count[st["rule"]] >= 2
+                                                                   and len(seen[(st["rule"], k)]) == 1))},
                                           **(h.step_extra(q, proc) if h else {})}
         else:
-            sampled.setdefault(q.get("family"), set()).add(digest(q.get("givens") or {}))
+            sampled.setdefault(opaque(q.get("family")), set()).add(digest(q.get("givens") or {}))
     return {"schema": "skill-definitions/1", "subject": subject.resolve().name,
             "build": "procedure/definitions.py (procedure/tasks.md §3)",
             "weight_of": total, "families": families, "steps": steps,

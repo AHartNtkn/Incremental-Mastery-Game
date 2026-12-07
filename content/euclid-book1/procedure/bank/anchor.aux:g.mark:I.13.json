@@ -1,0 +1,256 @@
+{
+ "id": "anchor.aux:g.mark:I.13",
+ "family": "anchor.aux:g.mark:I.13",
+ "item": null,
+ "anchor_of": "g.mark",
+ "written_anchor": "aux:g.mark:I.13",
+ "taken_from": "square_on_diagonal",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "o2": {
+   "ray": [
+    "F",
+    "O"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.51,
+    0.475
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.55
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.66,
+    0.895
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AOF"
+     ]
+    ]
+   ]
+  },
+  "o3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "o4": {
+   "ray": [
+    "F",
+    "O"
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72,
+    0.4
+   ]
+  },
+  "d1": {
+   "seg": "AC"
+  },
+  "d2": {
+   "seg": "FO"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:O",
+      "given:A",
+      "given:F",
+      "given:O"
+     ],
+     "result": {
+      "pt": "B",
+      "at": [
+       0.585,
+       0.685
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "F",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark B where the circle meets OF, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s22"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o3",
+      "given:o4",
+      "given:O",
+      "given:A",
+      "given:F",
+      "given:O"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.435,
+       0.265
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "F",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark D where the circle meets FO produced, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:O"
+     ],
+     "result": {
+      "seg": "DO"
+     },
+     "reason": "join DO"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AB"
+     },
+     "reason": "join AB, so that: AO stands on the straight line BD: the angles AOB and AOD together equal two right angles"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "given:C"
+     ],
+     "result": {
+      "seg": "BC"
+     },
+     "reason": "join BC, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "CD"
+     },
+     "reason": "join CD, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AD"
+     },
+     "reason": "join DA, so that: AO stands on the straight line BD: the angles AOB and AOD together equal two right angles"
+    },
+    {
+     "id": "s8",
+     "rule": "I.13",
+     "inputs": [
+      "given:C",
+      "given:O",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BOC",
+       "a:COD"
+      ]
+     ],
+     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles, so that: BO, OC equal DO, OC and contain equal angles: BC equals DC"
+    }
+   ]
+  }
+ ]
+}

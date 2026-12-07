@@ -1,0 +1,182 @@
+{
+ "id": "anchor.aux:I.4:ax.doubles",
+ "family": "anchor.aux:I.4:ax.doubles",
+ "item": null,
+ "anchor_of": "I.4",
+ "written_anchor": "aux:I.4:ax.doubles",
+ "taken_from": "parallelograms_two_sides_and_angle",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:EH"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:BAD"
+   ],
+   [
+    "a:FEH"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.106396933,
+    0.377360191
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.401839258,
+    0.429454644
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.158160742,
+    0.570545356
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.665843685,
+    0.294462555
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.858679968,
+    0.524275888
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.581320032,
+    0.475724112
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AD"
+  },
+  "d3": {
+   "seg": "EF"
+  },
+  "d4": {
+   "seg": "EH"
+  },
+  "d5": {
+   "seg": "BD"
+  },
+  "d6": {
+   "seg": "FH"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.4",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:E",
+      "given:F",
+      "given:H"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BD"
+       ],
+       [
+        "s:FH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABD"
+       ],
+       [
+        "a:EFH"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ADB"
+       ],
+       [
+        "a:EHF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:EFH"
+       ]
+      ]
+     ],
+     "reason": "the triangles ABD and EFH have AB, AD equal to EF, EH and the included angles equal: the triangles are equal, so that: doubles of equals: twice the triangle ABD equals twice the triangle EFH",
+     "aux": {
+      "for": "ax.doubles",
+      "at": "s25"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD",
+       "t:ABD"
+      ],
+      [
+       "t:EFH",
+       "t:EFH"
+      ]
+     ],
+     "reason": "doubles of equals: twice the triangle ABD equals twice the triangle EFH"
+    }
+   ]
+  }
+ ]
+}

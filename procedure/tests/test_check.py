@@ -6,6 +6,8 @@ sys.path.insert(0, str(HERE.parent))
 from check import Checker, joint_best, brute_best  # noqa: E402
 import definitions  # noqa: E402
 
+O = definitions.opaque     # a traced family crosses to the problem side under its opaque name
+
 
 class PlantedViolations(unittest.TestCase):
     def setUp(self):
@@ -22,7 +24,14 @@ class PlantedViolations(unittest.TestCase):
             q = json.loads(f.read_text())
             by.setdefault(q["family"], []).append({"seed": len(by.get(q["family"], [])) + 1, "givens": q["givens"], "traces": q["traces"]})
         for fam, seeds in by.items():
-            (solved / f"{fam}.json").write_text(json.dumps({"node": fam, "family": fam, "seeds": seeds}))
+            (solved / f"{O(fam)}.json").write_text(json.dumps({"node": fam, "family": O(fam), "seeds": seeds}))
+        # the problem side's record names the families as the skill definitions do
+        def opaque(d):
+            d["families"] = {O(k): v for k, v in d.get("families", {}).items()}
+            lay = d.get("candidates", {}).get("layouts")
+            if lay:
+                d["candidates"]["layouts"] = {O(k): v for k, v in lay.items()}
+        self.edit("translation.json", opaque)
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -246,11 +255,11 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("output of the build", "translate")
 
     def test_uncertified_support(self):
-        self.edit("translation.json", lambda d: d["families"]["add2"].update(support={"status": "sampled"}))
+        self.edit("translation.json", lambda d: d["families"][O("add2")].update(support={"status": "sampled"}))
         self.assertFails("outstanding obligation", "translate")
 
     def test_support_method_must_be_known(self):
-        self.edit("translation.json", lambda d: d["families"]["add2"].update(support={"status": "certified", "method": "seeds"}))
+        self.edit("translation.json", lambda d: d["families"][O("add2")].update(support={"status": "certified", "method": "seeds"}))
         self.assertFails("must be its stored pool", "translate")
 
     def test_choice_as_medium(self):
@@ -262,7 +271,7 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("cannot discharge a choice", "translate")
 
     def test_family_without_record(self):
-        self.edit("translation.json", lambda d: d["families"].pop("add1"))
+        self.edit("translation.json", lambda d: d["families"].pop(O("add1")))
         self.assertFails("has no translation record", "translate")
 
 
@@ -277,13 +286,13 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("the joint selection gives drag/tile-to-slot", "translate")
 
     def test_selection_not_optimal_layout(self):
-        self.edit("translation.json", lambda d: d["families"]["add2"].update(layout_id="stack"))
+        self.edit("translation.json", lambda d: d["families"][O("add2")].update(layout_id="stack"))
         self.assertFails("the joint selection gives 'row'", "translate")
 
     def test_selection_respects_shared_template(self):
         # a layout that needs u.carry as a field leaves no feasible build: fields are never selected
         def f(d):
-            for l in d["candidates"]["layouts"]["add2"]:
+            for l in d["candidates"]["layouts"][O("add2")]:
                 l["requires"] = {"u.carry": "digit-field"}
         self.edit("translation.json", f)
         self.assertFails("no recorded joint candidate is feasible", "translate")
@@ -326,7 +335,7 @@ class PlantedViolations(unittest.TestCase):
                 c["e"] = 0
             d["types"]["u.compose"]["min_evidence"] = 0
             d["refused"] = {"types": {"u.compose": "rule 7(d): no template separates (planted)"},
-                            "families": {k: {"reason": "rule 7(d): uses u.compose", "types": ["u.compose"]} for k in fams},
+                            "families": {O(k): {"reason": "rule 7(d): uses u.compose", "types": ["u.compose"]} for k in fams},
                             "lost_mass": dict(zip(("weight", "of", "share"), lost))}
         self.edit("translation.json", f)
 
@@ -335,7 +344,7 @@ class PlantedViolations(unittest.TestCase):
         self.assertEqual(self.errs("translate"), [])
         c = Checker(self.tmp / "s", "translate")
         c.run()
-        self.assertTrue(any("family add2 refused" in o for o in c.outstanding), c.outstanding)
+        self.assertTrue(any(f"family {O('add2')} refused" in o for o in c.outstanding), c.outstanding)
         self.assertTrue(any("lost in-scope weight 3.0000 of 4.0000" in o for o in c.outstanding), c.outstanding)
 
     def test_a_type_only_refused_families_use_needs_no_template(self):
@@ -370,7 +379,7 @@ class PlantedViolations(unittest.TestCase):
 
     def test_a_refused_family_must_use_a_refused_type(self):
         self._refuse(fams=("add2", "add1"))
-        self.assertFails("family add1 is refused but its traces use no refused type", "translate")
+        self.assertFails(f"family {O('add1')} is refused but its traces use no refused type", "translate")
 
     def test_the_lost_mass_is_recomputed(self):
         self._refuse(lost=(1.0, 4.0, 0.25))
@@ -390,7 +399,7 @@ class PlantedViolations(unittest.TestCase):
 
 
     def translate_findings(self):
-        return [x for x in self.errs("translate") if "add2" in x]
+        return [x for x in self.errs("translate") if O("add2") in x]
 
 
 

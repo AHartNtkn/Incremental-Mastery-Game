@@ -1,0 +1,111 @@
+{
+ "id": "anchor.aux:c.I3.on:fig.seg_sum",
+ "family": "anchor.aux:c.I3.on:fig.seg_sum",
+ "item": null,
+ "anchor_of": "c.I3.on",
+ "written_anchor": "aux:c.I3.on:fig.seg_sum",
+ "taken_from": "difference_of_two_sides",
+ "params": {},
+ "givens": {
+  "C": {
+   "pt": "C",
+   "at": [
+    0.746190539,
+    0.427495377
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.326190539,
+    0.427495377
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.427618922,
+    0.645009246
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "s:AC"
+   ],
+   [
+    "s:AB"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I3.on",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:A",
+      "given:B",
+      "given:h1"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.566190539178,
+       0.427495377
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AB"
+        ],
+        [
+         "s:AD"
+        ]
+       ]
+      ]
+     },
+     "reason": "AC is the greater: from AC cut off AD equal to AB; DC is the difference of AC and AB, so that: D is on AC: AC is AD and DC together",
+     "aux": {
+      "for": "fig.seg_sum",
+      "at": "s3"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AD",
+       "s:CD"
+      ]
+     ],
+     "reason": "D is on AC: AC is AD and DC together"
+    }
+   ]
+  }
+ ]
+}

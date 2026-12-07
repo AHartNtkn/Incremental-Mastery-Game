@@ -55,7 +55,11 @@
        ]
       ]
      },
-     "reason": "bisect AC at O",
+     "reason": "bisect AC at O, so that: AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal",
+     "aux": {
+      "for": "I.8",
+      "at": "s9"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -99,8 +103,12 @@
        ]
       ]
      },
-     "reason": "on AC describe the equilateral triangle AFC",
+     "reason": "on AC describe the equilateral triangle AFC, so that: AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal",
      "free": "either side of AC: the same argument",
+     "aux": {
+      "for": "I.8",
+      "at": "s9"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -241,7 +249,11 @@
        "a:COF"
       ]
      ],
-     "reason": "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal",
+     "reason": "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal, so that: AO, OB equal CO, OB and contain equal angles: AB equals CB",
+     "aux": {
+      "for": "I.4",
+      "at": "s40"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -390,7 +402,11 @@
        }
       ]
      },
-     "reason": "mark B where the circle meets OF"
+     "reason": "mark B where the circle meets OF, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s25"
+     }
     },
     {
      "id": "s14",
@@ -424,7 +440,11 @@
        }
       ]
      },
-     "reason": "mark D where the circle meets FO produced"
+     "reason": "mark D where the circle meets FO produced, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s25"
+     }
     },
     {
      "id": "s15",
@@ -772,7 +792,11 @@
        "a:COD"
       ]
      ],
-     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles, so that: BO, OC equal DO, OC and contain equal angles: BC equals DC",
+     "aux": {
+      "for": "I.4",
+      "at": "s41"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -918,7 +942,11 @@
        "a:AOD"
       ]
      ],
-     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles",
+     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles, so that: CO, OD equal AO, OD and contain equal angles: CD equals AD",
+     "aux": {
+      "for": "I.4",
+      "at": "s42"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1447,7 +1475,11 @@
        ]
       ]
      ],
-     "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB"
+     "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC",
+     "aux": {
+      "for": "def.square_from",
+      "at": "s83"
+     }
     },
     {
      "id": "s41",
@@ -1501,7 +1533,11 @@
        ]
       ]
      ],
-     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC"
+     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC",
+     "aux": {
+      "for": "def.square_from",
+      "at": "s83"
+     }
     },
     {
      "id": "s42",
@@ -1555,7 +1591,11 @@
        ]
       ]
      ],
-     "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD"
+     "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC",
+     "aux": {
+      "for": "def.square_from",
+      "at": "s83"
+     }
     },
     {
      "id": "s43",
@@ -1577,7 +1617,11 @@
        "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOB together equal two right angles",
+     "reason": "the three angles of the triangle AOB together equal two right angles, so that: the angle AOB is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s44"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1732,7 +1776,11 @@
        "a:BAO"
       ]
      ],
-     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal",
+     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal, so that: put the angle OBA for its equal OAB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s47"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1888,7 +1936,11 @@
        "a:CBO"
       ]
      ],
-     "reason": "the three angles of the triangle COB together equal two right angles",
+     "reason": "the three angles of the triangle COB together equal two right angles, so that: the angle COB is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s50"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -2043,7 +2095,11 @@
        "a:CBO"
       ]
      ],
-     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal",
+     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal, so that: put the angle OBC for its equal OCB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s53"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -2199,7 +2255,11 @@
        "a:DCO"
       ]
      ],
-     "reason": "the three angles of the triangle COD together equal two right angles",
+     "reason": "the three angles of the triangle COD together equal two right angles, so that: the angle COD is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s56"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -2354,7 +2414,11 @@
        "a:DCO"
       ]
      ],
-     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal",
+     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal, so that: put the angle ODC for its equal OCD",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s59"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -2510,7 +2574,11 @@
        "a:DAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOD together equal two right angles",
+     "reason": "the three angles of the triangle AOD together equal two right angles, so that: the angle AOD is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s62"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -2665,7 +2733,11 @@
        "a:DAO"
       ]
      ],
-     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal",
+     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal, so that: put the angle ODA for its equal OAD",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s65"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -3702,7 +3774,11 @@
        ]
       ]
      },
-     "reason": "bisect AC at O",
+     "reason": "bisect AC at O, so that: at O draw OF at right angles to AC",
+     "aux": {
+      "for": "c.I11",
+      "at": "s3"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -3738,8 +3814,12 @@
        ]
       ]
      },
-     "reason": "at O draw OF at right angles to AC",
+     "reason": "at O draw OF at right angles to AC, so that: FO stands on the straight line AC: the angles AOF and COF together equal two right angles",
      "free": "either side of AC: the same argument",
+     "aux": {
+      "for": "I.13",
+      "at": "s5"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -3780,7 +3860,11 @@
        "a:COF"
       ]
      ],
-     "reason": "FO stands on the straight line AC: the angles AOF and COF together equal two right angles",
+     "reason": "FO stands on the straight line AC: the angles AOF and COF together equal two right angles, so that: AO, OB equal CO, OB and contain equal angles: AB equals CB",
+     "aux": {
+      "for": "I.4",
+      "at": "s37"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -3956,7 +4040,11 @@
        }
       ]
      },
-     "reason": "mark B where the circle meets OF"
+     "reason": "mark B where the circle meets OF, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s22"
+     }
     },
     {
      "id": "s11",
@@ -3990,7 +4078,11 @@
        }
       ]
      },
-     "reason": "mark D where the circle meets FO produced"
+     "reason": "mark D where the circle meets FO produced, so that: CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s22"
+     }
     },
     {
      "id": "s12",
@@ -4330,7 +4422,11 @@
        "a:COD"
       ]
      ],
-     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles, so that: BO, OC equal DO, OC and contain equal angles: BC equals DC",
+     "aux": {
+      "for": "I.4",
+      "at": "s38"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -4470,7 +4566,11 @@
        "a:AOD"
       ]
      ],
-     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles",
+     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles, so that: CO, OD equal AO, OD and contain equal angles: CD equals AD",
+     "aux": {
+      "for": "I.4",
+      "at": "s39"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -4979,7 +5079,11 @@
        ]
       ]
      ],
-     "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB"
+     "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC",
+     "aux": {
+      "for": "def.square_from",
+      "at": "s80"
+     }
     },
     {
      "id": "s38",
@@ -5033,7 +5137,11 @@
        ]
       ]
      ],
-     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC"
+     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC",
+     "aux": {
+      "for": "def.square_from",
+      "at": "s80"
+     }
     },
     {
      "id": "s39",
@@ -5087,7 +5195,11 @@
        ]
       ]
      ],
-     "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD"
+     "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD, so that: ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC",
+     "aux": {
+      "for": "def.square_from",
+      "at": "s80"
+     }
     },
     {
      "id": "s40",
@@ -5109,7 +5221,11 @@
        "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOB together equal two right angles",
+     "reason": "the three angles of the triangle AOB together equal two right angles, so that: the angle AOB is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s41"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -5264,7 +5380,11 @@
        "a:BAO"
       ]
      ],
-     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal",
+     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal, so that: put the angle OBA for its equal OAB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s44"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -5420,7 +5540,11 @@
        "a:CBO"
       ]
      ],
-     "reason": "the three angles of the triangle COB together equal two right angles",
+     "reason": "the three angles of the triangle COB together equal two right angles, so that: the angle COB is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s47"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -5575,7 +5699,11 @@
        "a:CBO"
       ]
      ],
-     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal",
+     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal, so that: put the angle OBC for its equal OCB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s50"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -5731,7 +5859,11 @@
        "a:DCO"
       ]
      ],
-     "reason": "the three angles of the triangle COD together equal two right angles",
+     "reason": "the three angles of the triangle COD together equal two right angles, so that: the angle COD is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s53"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -5886,7 +6018,11 @@
        "a:DCO"
       ]
      ],
-     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal",
+     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal, so that: put the angle ODC for its equal OCD",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s56"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -6042,7 +6178,11 @@
        "a:DAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOD together equal two right angles",
+     "reason": "the three angles of the triangle AOD together equal two right angles, so that: the angle AOD is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s59"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -6197,7 +6337,11 @@
        "a:DAO"
       ]
      ],
-     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal",
+     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal, so that: put the angle ODA for its equal OAD",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s62"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [

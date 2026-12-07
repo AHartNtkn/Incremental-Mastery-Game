@@ -1,0 +1,190 @@
+{
+ "id": "anchor.aux:g.mark:I.47",
+ "family": "anchor.aux:g.mark:I.47",
+ "item": null,
+ "anchor_of": "g.mark",
+ "written_anchor": "aux:g.mark:I.47",
+ "taken_from": "obtuse_from_greater_square",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "A",
+    "B"
+   ]
+  },
+  "o2": {
+   "seg": "AK"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.435218188,
+    0.424474351
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.329563623,
+    0.651051298
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.435218188,
+    0.124474351
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CAK"
+     ]
+    ]
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.735218188,
+    0.424474351
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CAK"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:A",
+      "given:B",
+      "given:A",
+      "given:K"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.435218188,
+       0.174474351
+      ],
+      "on": [
+       {
+        "circle": [
+         "A",
+         "B"
+        ]
+       },
+       {
+        "seg": "AK"
+       }
+      ]
+     },
+     "reason": "mark D where the circle meets AK, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC",
+     "aux": {
+      "for": "I.47",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:K",
+      "given:A",
+      "given:C",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAD"
+      ],
+      [
+       "a:CAK"
+      ]
+     ],
+     "reason": "D is on AK, so the angle CAD is the angle CAK"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "so the angle CAD is a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "CD"
+     },
+     "reason": "join CD, so that: CAD is right-angled at A: the square on CD equals the squares on AD and AC"
+    },
+    {
+     "id": "s5",
+     "rule": "I.47",
+     "inputs": [
+      "step:s3",
+      "given:A",
+      "given:C",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AC",
+       "S:AD"
+      ],
+      [
+       "S:CD"
+      ]
+     ],
+     "reason": "CAD is right-angled at A: the square on CD equals the squares on AD and AC, so that: the greater square stands on the greater straight line: BC is greater than CD"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "id": "anchor.aux:c.I31.line:I.13",
+ "family": "anchor.aux:c.I31.line:I.13",
+ "item": null,
+ "anchor_of": "c.I31.line",
+ "written_anchor": "aux:c.I31.line:I.13",
+ "taken_from": "isosceles_equal_to_triangle",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.8
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.2
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.3
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.25
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:BD"
+     ],
+     [
+      "s:CD"
+     ]
+    ]
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "BDC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       1.0,
+       0.9
+      ],
+      "facts": [
+       [
+        "par",
+        "AF",
+        "BC"
+       ]
+      ]
+     },
+     "reason": "through A draw the straight line AF parallel to BC, so that: ED stands on BC: the angles EDB and EDC together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s12"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I11",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.4,
+       0.95
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:BDK"
+        ]
+       ]
+      ]
+     },
+     "reason": "at D draw DK at right angles to BC, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "join DK"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "join AF"
+    },
+    {
+     "id": "s5",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "given:D",
+      "step:s2",
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.419,
+       0.817
+      ],
+      "on": [
+       {
+        "seg": "DK"
+       },
+       {
+        "seg": "AF"
+       }
+      ]
+     },
+     "reason": "mark E where it meets AF, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s5"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join EB, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s5"
+     ],
+     "result": {
+      "seg": "CE"
+     },
+     "reason": "join EC, so that: ED stands on BC: the angles EDB and EDC together equal two right angles"
+    },
+    {
+     "id": "s8",
+     "rule": "I.13",
+     "inputs": [
+      "step:s5",
+      "given:D",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BDE",
+       "a:CDE"
+      ]
+     ],
+     "reason": "ED stands on BC: the angles EDB and EDC together equal two right angles, so that: BD, DE equal CD, DE and contain equal angles: EB equals EC"
+    }
+   ]
+  }
+ ]
+}

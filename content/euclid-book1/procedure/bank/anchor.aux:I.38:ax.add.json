@@ -1,0 +1,213 @@
+{
+ "id": "anchor.aux:I.38:ax.add",
+ "family": "anchor.aux:I.38:ax.add",
+ "item": null,
+ "anchor_of": "I.38",
+ "written_anchor": "aux:I.38:ax.add",
+ "taken_from": "trapezium_midline_halves",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AM"
+   ],
+   [
+    "s:BM"
+   ]
+  ],
+  "h2": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.225,
+    0.325
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.525,
+    0.325
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AM"
+     ],
+     [
+      "s:BM"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.825,
+    0.325
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.675
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.625,
+    0.675
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "s:CN"
+   ],
+   [
+    "s:DN"
+   ]
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.475,
+    0.675
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:CN"
+     ],
+     [
+      "s:DN"
+     ]
+    ]
+   ]
+  },
+  "h4": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "MN"
+  },
+  "d6": {
+   "seg": "DM"
+  },
+  "d7": {
+   "seg": "CM"
+  },
+  "l1": [
+   "line",
+   "AMB"
+  ],
+  "l2": [
+   "line",
+   "CND"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.38",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:M",
+      "given:M",
+      "given:B",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADM"
+      ],
+      [
+       "t:BCM"
+      ]
+     ],
+     "reason": "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal, so that: add the equals: AMD and DNM together equal MBC and NCM together",
+     "aux": {
+      "for": "ax.add",
+      "at": "s8"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.38",
+     "inputs": [
+      "given:h3",
+      "given:h4",
+      "given:D",
+      "given:N",
+      "given:N",
+      "given:C",
+      "given:M",
+      "given:M",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "t:CMN"
+      ],
+      [
+       "t:DMN"
+      ]
+     ],
+     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal, so that: add the equals: AMD and DNM together equal MBC and NCM together"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADM",
+       "t:DMN"
+      ],
+      [
+       "t:BCM",
+       "t:CMN"
+      ]
+     ],
+     "reason": "add the equals: AMD and DNM together equal MBC and NCM together"
+    }
+   ]
+  }
+ ]
+}

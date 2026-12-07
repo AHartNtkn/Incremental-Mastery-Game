@@ -1,0 +1,203 @@
+{
+ "id": "anchor.aux:g.mark:c.I31.line",
+ "family": "anchor.aux:g.mark:c.I31.line",
+ "item": null,
+ "anchor_of": "g.mark",
+ "written_anchor": "aux:g.mark:c.I31.line",
+ "taken_from": "equal_rectangles_common_angle",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "AH"
+  },
+  "o2": {
+   "seg": "BC"
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    1,
+    1
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.4,
+    0
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.4,
+    1
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    1,
+    0
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0,
+    1
+   ]
+  },
+  "d2": {
+   "seg": "CD"
+  },
+  "d3": {
+   "seg": "AD"
+  },
+  "d4": {
+   "seg": "BE"
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    1,
+    0.3
+   ]
+  },
+  "d5": {
+   "seg": "EF"
+  },
+  "d6": {
+   "seg": "FH"
+  },
+  "d7": {
+   "seg": "CH"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0,
+    0.3
+   ]
+  },
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "l3": [
+   "line",
+   "EFH"
+  ],
+  "l4": [
+   "line",
+   "DCH"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.4,
+    0.3
+   ]
+  },
+  "l5": [
+   "line",
+   "GKF"
+  ],
+  "l6": [
+   "line",
+   "BKC"
+  ],
+  "d8": {
+   "seg": "FG"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:A",
+      "given:H",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.4,
+       0.4
+      ],
+      "on": [
+       {
+        "seg": "AH"
+       },
+       {
+        "seg": "BC"
+       }
+      ]
+     },
+     "reason": "mark M where it meets BC, so that: through M draw a straight line parallel to AE",
+     "aux": {
+      "for": "c.I31.line",
+      "at": "s14/s4"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I31.line",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:E"
+     ],
+     "result": {
+      "pt": "X",
+      "at": [
+       1.4,
+       0.4
+      ],
+      "facts": [
+       [
+        "par",
+        "AE",
+        "MX"
+       ]
+      ]
+     },
+     "reason": "through M draw a straight line parallel to AE, so that: MP and DH are both parallel to AE, so they are parallel to one another"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "MX"
+     },
+     "reason": "join MX"
+    }
+   ]
+  }
+ ]
+}

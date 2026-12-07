@@ -4,16 +4,16 @@
  "item": null,
  "anchor_of": "lem.sq_of_equal",
  "written_anchor": "pick:=:S:lem.sq_of_equal",
- "taken_from": "rectangle_point_squares",
+ "taken_from": "kite_right_angles",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AE"
+    "s:AB"
    ],
    [
-    "s:DG"
+    "s:AD"
    ]
   ]
  },
@@ -30,19 +30,21 @@
      "result": [
       "=",
       [
-       "S:AE"
+       "S:AB"
       ],
       [
-       "S:DG"
+       "S:AD"
       ]
      ],
-     "reason": "AE equals DG, so the squares on them are equal",
+     "reason": "AB equals AD, so the squares on them are equal, so that: equal squares stand on equal straight lines, so CB equals CD",
      "pick": {
       "goal": "=:S",
       "menu": [
        "I.47",
        "ax.add",
        "ax.doubles",
+       "ax.subst",
+       "ax.trans",
        "lem.sq_of_equal"
       ]
      }

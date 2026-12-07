@@ -4,80 +4,71 @@
  "item": null,
  "anchor_of": "g.join",
  "written_anchor": "aux:g.join:I.8",
- "taken_from": "equilateral_in_circle_is_equiangular",
+ "taken_from": "equilateral_parallelogram_greatest",
  "params": {},
  "givens": {
-  "O": {
-   "pt": "O",
-   "at": [
-    0.5,
-    0.5
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.5,
-    0.8
-   ]
-  },
-  "h1": [
-   "in_circle",
-   "ABCDE",
-   "OA"
-  ],
-  "B": {
-   "pt": "B",
-   "at": [
-    0.214683045,
-    0.592705098
+    0.131532893,
+    0.321004212
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.323664424,
-    0.257294902
+    0.700580198,
+    0.683527327
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.531532893,
+    0.321004212
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.676335576,
-    0.257294902
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.785316955,
-    0.592705098
-   ]
-  },
-  "o1": {
-   "circle": [
-    "O",
-    "A"
+    0.300580198,
+    0.683527327
    ]
   },
   "h2": [
-   "in_circle",
-   "ABCDE",
-   "OA"
-  ],
-  "o2": {
-   "circle": [
-    "O",
-    "A"
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AD"
    ]
-  },
+  ],
   "h3": [
    "=",
    [
     "s:AB"
    ],
    [
-    "s:BC"
+    "s:CD"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AD"
    ]
   ],
   "d1": {
@@ -90,22 +81,60 @@
    "seg": "CD"
   },
   "d4": {
-   "seg": "DE"
+   "seg": "AD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.671532893,
+    0.321004212
+   ]
   },
   "d5": {
-   "seg": "AE"
+   "seg": "BE"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "G": {
+   "pt": "G",
+   "at": [
+    0.241413641,
+    0.556644237
+   ]
+  },
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.641413641,
+    0.556644237
+   ]
+  },
+  "l3": [
+   "line",
+   "BKC"
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.781413641,
+    0.556644237
+   ]
   },
   "d6": {
-   "seg": "BO"
+   "seg": "FG"
   },
+  "l4": [
+   "line",
+   "GKF"
+  ],
   "d7": {
-   "seg": "CO"
-  },
-  "d8": {
-   "seg": "DO"
-  },
-  "d9": {
-   "seg": "EO"
+   "seg": "EF"
   }
  },
  "traces": [
@@ -116,130 +145,96 @@
      "id": "s1",
      "rule": "g.join",
      "inputs": [
-      "given:O",
-      "given:A"
+      "given:A",
+      "given:C"
      ],
      "result": {
-      "seg": "AO"
+      "seg": "AC"
      },
-     "reason": "join OA, so that: in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB",
+     "reason": "join AC, the diameter, so that: the triangles BAC and DAC have AB, AC equal to AD, AC and the base BC equal to DC: the angle BAC equals the angle DAC",
      "aux": {
       "for": "I.8",
-      "at": "s15"
+      "at": "s16"
      }
     },
     {
      "id": "s2",
-     "rule": "def.IV.3",
+     "rule": "ax.trans",
      "inputs": [
       "given:h1",
-      "given:B"
+      "given:h2"
      ],
      "result": [
-      "on",
-      "B",
-      "OA"
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:BC"
+      ]
      ],
-     "reason": "the figure is inscribed in the circle: its angle B lies on the circumference"
+     "reason": "BC equals AD, which equals AB"
     },
     {
      "id": "s3",
-     "rule": "def.circle",
+     "rule": "ax.trans",
      "inputs": [
-      "given:o1",
-      "given:O",
-      "given:A",
-      "given:B",
-      "step:s2"
+      "step:s2",
+      "given:h3"
      ],
      "result": [
       "=",
       [
-       "s:AO"
+       "s:BC"
       ],
       [
-       "s:BO"
+       "s:CD"
       ]
      ],
-     "reason": "B is on the circle: OB equals OA"
+     "reason": "and AB equals CD: BC equals CD"
     },
     {
      "id": "s4",
-     "rule": "def.IV.3",
+     "rule": "ax.common",
      "inputs": [
-      "given:h2",
+      "given:A",
       "given:C"
      ],
      "result": [
-      "on",
-      "C",
-      "OA"
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AC"
+      ]
      ],
-     "reason": "the figure is inscribed in the circle: its angle C lies on the circumference"
+     "reason": "AC is a side of both triangles ABC and ADC"
     },
     {
      "id": "s5",
-     "rule": "def.circle",
-     "inputs": [
-      "given:o2",
-      "given:O",
-      "given:A",
-      "given:C",
-      "step:s4"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AO"
-      ],
-      [
-       "s:CO"
-      ]
-     ],
-     "reason": "C is on the circle: OC equals OA"
-    },
-    {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BO"
-      ],
-      [
-       "s:CO"
-      ]
-     ],
-     "reason": "OB and OC both equal OA: OB equals OC"
-    },
-    {
-     "id": "s7",
      "rule": "I.8",
      "inputs": [
-      "step:s6",
-      "given:h3",
+      "given:h4",
+      "step:s4",
       "step:s3",
+      "given:B",
       "given:A",
-      "given:B",
-      "given:O",
-      "given:B",
       "given:C",
-      "given:O"
+      "given:C",
+      "given:A",
+      "given:D"
      ],
      "result": [
       "=",
       [
-       "a:ABO"
+       "a:BAC"
       ],
       [
-       "a:BCO"
+       "a:CAD"
       ]
      ],
-     "reason": "in the triangles OBA, OCB: OB, BA equal OC, CB, and the bases OA, OB are equal: the angle OBA equals the angle OCB"
+     "reason": "the triangles BAC and DAC have AB, AC equal to AD, AC and the base BC equal to DC: the angle BAC equals the angle DAC, so that: the angles GAL, GLA of the triangle AGL are equal: GL equals GA"
     }
    ]
   }

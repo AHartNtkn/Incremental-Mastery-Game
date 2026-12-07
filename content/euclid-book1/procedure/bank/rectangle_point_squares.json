@@ -135,8 +135,12 @@
        ]
       ]
      },
-     "reason": "through P draw a straight line parallel to AD",
+     "reason": "through P draw a straight line parallel to AD, so that: AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles",
      "free": "the parallel to either pair of sides: to AD (meeting AB and DC) or to AB (meeting AD and BC)",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s18"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -243,7 +247,11 @@
        }
       ]
      },
-     "reason": "mark E where it meets AB"
+     "reason": "mark E where it meets AB, so that: AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s18"
+     }
     },
     {
      "id": "s7",
@@ -332,7 +340,11 @@
        }
       ]
      },
-     "reason": "mark G where it meets DC"
+     "reason": "mark G where it meets DC, so that: AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles",
+     "aux": {
+      "for": "I.29.int",
+      "at": "s18"
+     }
     },
     {
      "id": "s10",
@@ -423,7 +435,11 @@
        "a:BAD"
       ]
      ],
-     "reason": "AD falls on the parallels AB and DC: the interior angles BAD and ADC together equal two right angles",
+     "reason": "AD falls on the parallels AB and DC: the interior angles BAD and ADC together equal two right angles, so that: CGP is right-angled at G: the square on PC equals the squares on PG and GC",
+     "aux": {
+      "for": "I.47",
+      "at": "s43"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -668,7 +684,11 @@
        "a:DAE"
       ]
      ],
-     "reason": "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles",
+     "reason": "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles, so that: AEP is right-angled at E: the square on PA equals the squares on PE and EA",
+     "aux": {
+      "for": "I.47",
+      "at": "s41"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -915,7 +935,11 @@
        "a:BEP"
       ]
      ],
-     "reason": "PE stands on the straight line AB: the angles PEA and PEB together equal two right angles",
+     "reason": "PE stands on the straight line AB: the angles PEA and PEB together equal two right angles, so that: BEP is right-angled at E: the square on PB equals the squares on PE and EB",
+     "aux": {
+      "for": "I.47",
+      "at": "s42"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1166,7 +1190,11 @@
        "a:DGE"
       ]
      ],
-     "reason": "DG falls on the parallels DA and GE: the interior angles ADG and DGE together equal two right angles",
+     "reason": "DG falls on the parallels DA and GE: the interior angles ADG and DGE together equal two right angles, so that: CGP is right-angled at G: the square on PC equals the squares on PG and GC",
+     "aux": {
+      "for": "I.47",
+      "at": "s43"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1413,7 +1441,11 @@
        "a:DGP"
       ]
      ],
-     "reason": "PG stands on the straight line DC: the angles PGD and PGC together equal two right angles",
+     "reason": "PG stands on the straight line DC: the angles PGD and PGC together equal two right angles, so that: CGP is right-angled at G: the square on PC equals the squares on PG and GC",
+     "aux": {
+      "for": "I.47",
+      "at": "s43"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1633,7 +1665,11 @@
        ]
       ]
      ],
-     "reason": "its opposite sides are equal",
+     "reason": "its opposite sides are equal, so that: AE equals DG, so the squares on them are equal",
+     "aux": {
+      "for": "lem.sq_of_equal",
+      "at": "s45"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -1665,7 +1701,11 @@
       "BC",
       "EP"
      ],
-     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC",
+     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC, so that: its opposite sides are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s40"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1769,7 +1809,11 @@
        ]
       ]
      ],
-     "reason": "its opposite sides are equal",
+     "reason": "its opposite sides are equal, so that: EB equals GC, so the squares on them are equal",
+     "aux": {
+      "for": "lem.sq_of_equal",
+      "at": "s46"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -1806,7 +1850,11 @@
        "S:AP"
       ]
      ],
-     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA",
+     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA, so that: add: the squares on PA and PC equal the squares on PE, EA, PG and GC",
+     "aux": {
+      "for": "ax.add",
+      "at": "s47"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1834,7 +1882,11 @@
        "S:BP"
       ]
      ],
-     "reason": "BEP is right-angled at E: the square on PB equals the squares on PE and EB",
+     "reason": "BEP is right-angled at E: the square on PB equals the squares on PE and EB, so that: add: the squares on PB and PD equal the squares on PE, EB, PG and GD",
+     "aux": {
+      "for": "ax.add",
+      "at": "s49"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1864,7 +1916,11 @@
        "S:CP"
       ]
      ],
-     "reason": "CGP is right-angled at G: the square on PC equals the squares on PG and GC",
+     "reason": "CGP is right-angled at G: the square on PC equals the squares on PG and GC, so that: add: the squares on PA and PC equal the squares on PE, EA, PG and GC",
+     "aux": {
+      "for": "ax.add",
+      "at": "s47"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1894,7 +1950,11 @@
        "S:DP"
       ]
      ],
-     "reason": "DGP is right-angled at G: the square on PD equals the squares on PG and GD",
+     "reason": "DGP is right-angled at G: the square on PD equals the squares on PG and GD, so that: add: the squares on PB and PD equal the squares on PE, EB, PG and GD",
+     "aux": {
+      "for": "ax.add",
+      "at": "s49"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1920,7 +1980,11 @@
        "S:DG"
       ]
      ],
-     "reason": "AE equals DG, so the squares on them are equal",
+     "reason": "AE equals DG, so the squares on them are equal, so that: put the square on AE for its equal, the square on DG",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s50"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1946,7 +2010,11 @@
        "S:CG"
       ]
      ],
-     "reason": "EB equals GC, so the squares on them are equal",
+     "reason": "EB equals GC, so the squares on them are equal, so that: put the square on EB for its equal, the square on GC",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s48"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [

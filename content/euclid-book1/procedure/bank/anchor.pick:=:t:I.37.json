@@ -4,62 +4,40 @@
  "item": null,
  "anchor_of": "I.37",
  "written_anchor": "pick:=:t:I.37",
- "taken_from": "isosceles_equal_to_triangle",
+ "taken_from": "trapezium_diagonal_triangles",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "AF",
-   "BC"
+   "AB",
+   "CD"
   ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.27625,
+    0.31625
+   ]
+  },
   "B": {
    "pt": "B",
    "at": [
-    0.15,
-    0.2
+    0.77625,
+    0.31625
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.32625,
+    0.66625
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.85,
-    0.3
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.3,
-    0.8
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.419,
-    0.817
-   ],
-   "on": [
-    {
-     "seg": "DK"
-    },
-    {
-     "seg": "AF"
-    }
-   ]
-  },
-  "F": {
-   "pt": "F",
-   "at": [
-    1.0,
-    0.9
-   ],
-   "facts": [
-    [
-     "par",
-     "AF",
-     "BC"
-    ]
+    0.62625,
+    0.66625
    ]
   },
   "d1": {
@@ -69,46 +47,32 @@
    "seg": "BC"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "AF"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "BE"
+   "seg": "AC"
   },
   "d6": {
-   "seg": "CE"
+   "seg": "BD"
   },
-  "D": {
-   "pt": "D",
+  "O": {
+   "pt": "O",
    "at": [
-    0.5,
-    0.25
+    0.495,
+    0.535
    ]
   },
   "l1": [
    "line",
-   "BDC"
+   "AOC"
   ],
-  "K": {
-   "pt": "K",
-   "at": [
-    0.4,
-    0.95
-   ]
-  },
   "l2": [
    "line",
-   "DEK"
-  ],
-  "l3": [
-   "line",
-   "AEF"
-  ],
-  "d7": {
-   "seg": "DK"
-  }
+   "BOD"
+  ]
  },
  "traces": [
   {
@@ -119,11 +83,10 @@
      "rule": "I.37",
      "inputs": [
       "given:h1",
-      "given:B",
-      "given:C",
       "given:A",
-      "given:E",
-      "given:F"
+      "given:B",
+      "given:D",
+      "given:C"
      ],
      "result": [
       "=",
@@ -131,19 +94,15 @@
        "t:ABC"
       ],
       [
-       "t:BCE"
+       "t:ABD"
       ]
      ],
-     "reason": "the triangles ABC and EBC are on the same base BC and between the same parallels BC and AF: they are equal",
+     "reason": "the triangles ABD and ABC are on the same base AB and between the same parallels AB and DC: they are equal, so that: put ABO and AOD for the triangle ABD",
      "pick": {
       "goal": "=:t",
       "menu": [
        "I.37",
-       "I.38",
-       "I.4",
-       "ax.add",
        "ax.common_figure",
-       "ax.doubles",
        "fig.area_split",
        "fig.area_split_tri"
       ]

@@ -1,0 +1,107 @@
+{
+ "id": "anchor.aux:c.I10:c.I11",
+ "family": "anchor.aux:c.I10:c.I11",
+ "item": null,
+ "anchor_of": "c.I10",
+ "written_anchor": "aux:c.I10:c.I11",
+ "taken_from": "square_on_diagonal",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.55
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72,
+    0.4
+   ]
+  },
+  "d1": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.51,
+       0.475
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:CO"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect AC at O, so that: at O draw OF at right angles to AC",
+     "aux": {
+      "for": "c.I11",
+      "at": "s3"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I11",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.66,
+       0.895
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AOF"
+        ]
+       ]
+      ]
+     },
+     "reason": "at O draw OF at right angles to AC, so that: FO stands on the straight line AC: the angles AOF and COF together equal two right angles",
+     "free": "either side of AC: the same argument"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "FO"
+     },
+     "reason": "join FO"
+    }
+   ]
+  }
+ ]
+}

@@ -4,87 +4,113 @@
  "item": null,
  "anchor_of": "g.join",
  "written_anchor": "aux:g.join:I.38",
- "taken_from": "quadrilateral_half_the_triangle",
+ "taken_from": "trapezium_midline_halves",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
+  "M": {
+   "pt": "M",
    "at": [
-    0.455,
-    0.35
+    0.525,
+    0.325
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AM"
+     ],
+     [
+      "s:BM"
+     ]
+    ]
    ]
   },
-  "E": {
-   "pt": "E",
+  "N": {
+   "pt": "N",
    "at": [
-    0.35,
-    0.575
-   ]
-  },
-  "A": {
-   "pt": "A",
-   "at": [
-    0.455,
-    0.8
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.245,
-    0.35
+    0.475,
+    0.675
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:CN"
+     ],
+     [
+      "s:DN"
+     ]
+    ]
    ]
   },
   "h1": [
    "=",
    [
-    "s:AE"
+    "s:CN"
    ],
    [
-    "s:BE"
+    "s:DN"
    ]
   ],
-  "d1": {
-   "seg": "AB"
-  },
   "C": {
    "pt": "C",
    "at": [
-    0.845,
-    0.35
+    0.625,
+    0.675
    ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.675
+   ]
+  },
+  "h2": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.225,
+    0.325
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.825,
+    0.325
+   ]
+  },
+  "d1": {
+   "seg": "AB"
   },
   "d2": {
    "seg": "BC"
   },
   "d3": {
-   "seg": "AC"
+   "seg": "CD"
   },
   "d4": {
    "seg": "AD"
   },
+  "d5": {
+   "seg": "DM"
+  },
+  "d6": {
+   "seg": "CM"
+  },
   "l1": [
    "line",
-   "BDC"
+   "AMB"
   ],
   "l2": [
    "line",
-   "AEB"
-  ],
-  "F": {
-   "pt": "F",
-   "at": [
-    0.65,
-    0.575
-   ]
-  },
-  "l3": [
-   "line",
-   "AFC"
-  ],
-  "d5": {
-   "seg": "DF"
-  }
+   "CND"
+  ]
  },
  "traces": [
   {
@@ -94,13 +120,13 @@
      "id": "s1",
      "rule": "g.join",
      "inputs": [
-      "given:D",
-      "given:E"
+      "given:M",
+      "given:N"
      ],
      "result": {
-      "seg": "DE"
+      "seg": "MN"
      },
-     "reason": "join DE, so that: AE equals EB, on one straight line, and D is on the parallel to AB: the triangles AED and EBD are equal",
+     "reason": "join MN, so that: DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal",
      "aux": {
       "for": "I.38",
       "at": "s7"
@@ -108,64 +134,29 @@
     },
     {
      "id": "s2",
-     "rule": "c.I31.line",
-     "inputs": [
-      "given:D",
-      "given:A",
-      "given:B"
-     ],
-     "result": {
-      "pt": "K",
-      "at": [
-       0.245,
-       -0.1
-      ],
-      "facts": [
-       [
-        "par",
-        "AB",
-        "DK"
-       ]
-      ]
-     },
-     "reason": "through D draw a straight line parallel to AB, so that AED and EBD lie between the same parallels"
-    },
-    {
-     "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:D",
-      "step:s2"
-     ],
-     "result": {
-      "seg": "DK"
-     },
-     "reason": "draw the parallel DK"
-    },
-    {
-     "id": "s4",
      "rule": "I.38",
      "inputs": [
       "given:h1",
-      "step:s2#0",
+      "given:h2",
+      "given:D",
+      "given:N",
+      "given:N",
+      "given:C",
+      "given:M",
+      "given:M",
       "given:A",
-      "given:E",
-      "given:E",
-      "given:B",
-      "given:D",
-      "given:D",
-      "step:s2"
+      "given:B"
      ],
      "result": [
       "=",
       [
-       "t:ADE"
+       "t:CMN"
       ],
       [
-       "t:BDE"
+       "t:DMN"
       ]
      ],
-     "reason": "AE equals EB, on one straight line, and D is on the parallel to AB: the triangles AED and EBD are equal"
+     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal, so that: add the equals: AMD and DNM together equal MBC and NCM together"
     }
    ]
   }

@@ -119,7 +119,11 @@
        ]
       ]
      },
-     "reason": "from the centre O draw OE perpendicular to AB",
+     "reason": "from the centre O draw OE perpendicular to AB, so that: OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s10"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -163,7 +167,11 @@
        ]
       ]
      },
-     "reason": "from the centre O draw OF perpendicular to CD",
+     "reason": "from the centre O draw OF perpendicular to CD, so that: OF stands on the straight line CD: the angles OFC and OFD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s22"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -311,7 +319,11 @@
        "a:BEO"
       ]
      ],
-     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles, so that: the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB",
+     "aux": {
+      "for": "I.47",
+      "at": "s14"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -441,7 +453,11 @@
        "S:AO"
       ]
      ],
-     "reason": "the triangle OEA is right-angled at E: the square on OA equals the squares on OE and EA"
+     "reason": "the triangle OEA is right-angled at E: the square on OA equals the squares on OE and EA, so that: equal squares stand on equal straight lines: AE equals EB",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s20"
+     }
     },
     {
      "id": "s14",
@@ -462,7 +478,11 @@
        "S:BO"
       ]
      ],
-     "reason": "the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB",
+     "reason": "the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB, so that: equal squares stand on equal straight lines: AE equals EB",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s20"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -519,7 +539,11 @@
        "S:BO"
       ]
      ],
-     "reason": "so the squares on OB and OA are equal",
+     "reason": "so the squares on OB and OA are equal, so that: equal squares stand on equal straight lines: AE equals EB",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s20"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -635,7 +659,11 @@
        "s:BE"
       ]
      ],
-     "reason": "equal squares stand on equal straight lines: AE equals EB",
+     "reason": "equal squares stand on equal straight lines: AE equals EB, so that: the greater straight line has the greater square: the square on AE is greater than the square on CF",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s42"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -688,7 +716,11 @@
        "a:DFO"
       ]
      ],
-     "reason": "OF stands on the straight line CD: the angles OFC and OFD together equal two right angles",
+     "reason": "OF stands on the straight line CD: the angles OFC and OFD together equal two right angles, so that: the triangle OFD is right-angled at F: the square on OD equals the squares on OF and FD",
+     "aux": {
+      "for": "I.47",
+      "at": "s26"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -827,7 +859,11 @@
        "S:CO"
       ]
      ],
-     "reason": "the triangle OFC is right-angled at F: the square on OC equals the squares on OF and FC",
+     "reason": "the triangle OFC is right-angled at F: the square on OC equals the squares on OF and FC, so that: equal squares stand on equal straight lines: CF equals FD",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s34"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -861,7 +897,11 @@
        "S:DO"
       ]
      ],
-     "reason": "the triangle OFD is right-angled at F: the square on OD equals the squares on OF and FD",
+     "reason": "the triangle OFD is right-angled at F: the square on OD equals the squares on OF and FD, so that: equal squares stand on equal straight lines: CF equals FD",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s34"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -997,7 +1037,11 @@
        "S:DO"
       ]
      ],
-     "reason": "so the squares on OC and OD are equal",
+     "reason": "so the squares on OC and OD are equal, so that: equal squares stand on equal straight lines: CF equals FD",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s34"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1122,7 +1166,11 @@
        "s:DF"
       ]
      ],
-     "reason": "equal squares stand on equal straight lines: CF equals FD",
+     "reason": "equal squares stand on equal straight lines: CF equals FD, so that: the greater straight line has the greater square: the square on AE is greater than the square on CF",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s42"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -1390,7 +1438,11 @@
        "S:CF"
       ]
      ],
-     "reason": "the greater straight line has the greater square: the square on AE is greater than the square on CF",
+     "reason": "the greater straight line has the greater square: the square on AE is greater than the square on CF, so that: the greater square stands on the greater straight line: OF is greater than OE",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s51"
+     },
      "pick": {
       "goal": ">:S",
       "menu": [
@@ -1414,7 +1466,11 @@
        "S:CO"
       ]
      ],
-     "reason": "OC equals OA, so the squares on them are equal",
+     "reason": "OC equals OA, so the squares on them are equal, so that: the greater square stands on the greater straight line: OF is greater than OE",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s51"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1543,7 +1599,11 @@
        "S:EO"
       ]
      ],
-     "reason": "so the square on OE is the square on OE",
+     "reason": "so the square on OE is the square on OE, so that: the greater square stands on the greater straight line: OF is greater than OE",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s51"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1664,7 +1724,11 @@
        "s:EO"
       ]
      ],
-     "reason": "the greater square stands on the greater straight line: OF is greater than OE",
+     "reason": "the greater square stands on the greater straight line: OF is greater than OE, so that: the perpendicular OF from the centre on CD is greater than the perpendicular OE on AB: CD, the less, is farther from the centre (III Def. 5)",
+     "aux": {
+      "for": "def.III.5",
+      "at": "s52"
+     },
      "pick": {
       "goal": ">:s",
       "menu": [

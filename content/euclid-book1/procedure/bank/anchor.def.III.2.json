@@ -4,127 +4,78 @@
  "item": null,
  "anchor_of": "def.III.2",
  "written_anchor": "def.III.2",
- "taken_from": "circle_in_a_triangle",
+ "taken_from": "touching_circles_common_tangent",
  "params": {},
  "givens": {
-  "o1": {
-   "circle": [
-    "F",
-    "G"
-   ]
-  },
-  "F": {
-   "pt": "F",
+  "h1": [
+   "touch",
+   "AP",
+   "TU"
+  ],
+  "T": {
+   "pt": "T",
    "at": [
-    0.494485258,
-    0.502488055
+    0.519668979,
+    0.501055547
    ],
    "on": [
     {
-     "seg": "BD"
+     "circle": [
+      "A",
+      "P"
+     ]
     },
     {
-     "seg": "CE"
+     "circle": [
+      "B",
+      "Q"
+     ]
+    },
+    {
+     "seg": "UV"
     }
    ]
   },
-  "G": {
-   "pt": "G",
+  "U": {
+   "pt": "U",
    "at": [
-    0.494485258,
-    0.39
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:BGF"
-     ]
-    ]
+    0.477993416,
+    0.737409408
    ]
   },
-  "B": {
-   "pt": "B",
+  "Y": {
+   "pt": "Y",
    "at": [
-    0.31,
-    0.39
-   ]
-  },
-  "X": {
-   "pt": "X",
-   "at": [
-    0.402242629,
-    0.39
+    0.494663641,
+    0.642867864
    ],
    "on": [
     {
-     "seg": "BC"
+     "seg": "UV"
     }
    ]
   },
-  "h1": [
-   "out",
-   "X",
-   "FG"
-  ],
-  "C": {
-   "pt": "C",
+  "V": {
+   "pt": "V",
    "at": [
-    0.71,
-    0.39
+    0.554398614,
+    0.304093997
    ]
   },
   "d1": {
-   "seg": "BC"
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.626943542336,
-    0.583253178425
-   ]
-  },
-  "d2": {
-   "seg": "BD"
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.380915642441,
-    0.561765787076
-   ]
-  },
-  "d3": {
-   "seg": "CE"
-  },
-  "d4": {
-   "seg": "FG"
-  },
-  "d5": {
-   "seg": "FX"
+   "seg": "UV"
   },
   "l1": [
    "line",
-   "BFD"
+   "UTV"
   ],
   "l2": [
    "line",
-   "CFE"
+   "UYV"
   ],
   "l3": [
    "line",
-   "BGC"
-  ],
-  "l4": [
-   "line",
-   "BXC"
-  ],
-  "l5": [
-   "line",
-   "BXGC"
+   "UYTV"
   ]
  },
  "traces": [
@@ -135,20 +86,20 @@
      "id": "s1",
      "rule": "def.III.2",
      "inputs": [
-      "given:o1",
-      "given:F",
-      "given:G",
-      "given:G",
-      "given:B",
-      "given:X",
-      "given:h1"
+      "given:h1",
+      "given:T",
+      "given:U",
+      "given:Y"
      ],
      "result": [
-      "touch",
-      "FG",
-      "GB"
+      "not",
+      [
+       "in",
+       "Y",
+       "AP"
+      ]
      ],
-     "reason": "the side meets the circle at G, and any other point of it is without the circle: it meets the circle and does not cut it, so it touches the circle at G"
+     "reason": "TU touches the circle with centre A at T, and Y is a point of it other than T: Y is not within the circle"
     }
    ]
   }

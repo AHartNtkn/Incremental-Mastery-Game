@@ -1,0 +1,133 @@
+{
+ "id": "anchor.aux:I.27:def.parallelogram_from",
+ "family": "anchor.aux:I.27:def.parallelogram_from",
+ "item": null,
+ "anchor_of": "I.27",
+ "written_anchor": "aux:I.27:def.parallelogram_from",
+ "taken_from": "bisecting_diagonals_parallelogram",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:ACB"
+   ],
+   [
+    "a:CAD"
+   ]
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.4,
+    0.326794919
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.2,
+    0.5
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.8,
+    0.5
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.6,
+    0.673205081
+   ]
+  },
+  "h2": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  },
+  "d6": {
+   "seg": "BD"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.27",
+     "inputs": [
+      "given:h1",
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:B",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "AC falls on AD and CB making the alternate angles equal, so AD is parallel to BC, so that: both pairs of opposite sides are parallel, so ABCD is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s15"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "pg",
+      "ABCD"
+     ],
+     "reason": "both pairs of opposite sides are parallel, so ABCD is a parallelogram"
+    }
+   ]
+  }
+ ]
+}

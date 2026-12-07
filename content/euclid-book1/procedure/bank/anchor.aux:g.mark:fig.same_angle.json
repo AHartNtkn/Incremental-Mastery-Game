@@ -1,0 +1,144 @@
+{
+ "id": "anchor.aux:g.mark:fig.same_angle",
+ "family": "anchor.aux:g.mark:fig.same_angle",
+ "item": null,
+ "anchor_of": "g.mark",
+ "written_anchor": "aux:g.mark:fig.same_angle",
+ "taken_from": "segment_containing_angle",
+ "params": {},
+ "givens": {
+  "o1": {
+   "seg": "CF"
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.056299557,
+    0.766575029
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.125071776813,
+    0.244198162538
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:ACF"
+     ],
+     [
+      "a:XYZ"
+     ]
+    ]
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.182486373,
+    0.586361579
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.402486373,
+    0.586361579
+   ]
+  },
+  "d1": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:C",
+      "given:F",
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "pt": "B",
+      "at": [
+       0.107241942,
+       0.379629202
+      ],
+      "on": [
+       {
+        "seg": "CF"
+       },
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       }
+      ]
+     },
+     "reason": "mark B where CF meets the circle again, so that: B is on CF, so the angle ACB is the angle ACF",
+     "aux": {
+      "for": "fig.same_angle",
+      "at": "s7"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AB"
+     },
+     "reason": "join AB, so that: B is on CF, so the angle ACB is the angle ACF"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:F",
+      "given:C",
+      "given:A",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:ACF"
+      ]
+     ],
+     "reason": "B is on CF, so the angle ACB is the angle ACF"
+    }
+   ]
+  }
+ ]
+}

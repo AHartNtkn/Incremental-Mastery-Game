@@ -1,0 +1,223 @@
+{
+ "id": "anchor.aux:I.13:I.28.ext",
+ "family": "anchor.aux:I.13:I.28.ext",
+ "item": null,
+ "anchor_of": "I.13",
+ "written_anchor": "aux:I.13:I.28.ext",
+ "taken_from": "square_opposite_sides_parallel",
+ "params": {},
+ "givens": {
+  "C": {
+   "pt": "C",
+   "at": [
+    0.702789894,
+    0.789613983
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.789613983,
+    0.297210106
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.297210106,
+    0.210386017
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    1.28201786,
+    0.384034195
+   ],
+   "on": [
+    {
+     "ray": [
+      "A",
+      "B"
+     ]
+    }
+   ]
+  },
+  "h1": [
+   "sq",
+   "ABCD"
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.210386017,
+    0.702789894
+   ]
+  },
+  "h2": [
+   "sq",
+   "ABCD"
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AE"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:CBE"
+      ]
+     ],
+     "reason": "CB stands on the straight line AE: the angles ABC and CBE together equal two right angles, so that: AB produced makes the exterior angle EBC equal to the interior opposite angle BAD: BC is parallel to AD",
+     "aux": {
+      "for": "I.28.ext",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: ABC is right"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:CBE"
+      ]
+     ],
+     "reason": "the angle ABC is a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CBE"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle CBE is a right angle"
+    },
+    {
+     "id": "s5",
+     "rule": "def.square",
+     "inputs": [
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: DAB is right"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:CBE"
+      ]
+     ],
+     "reason": "both are right angles: the exterior angle EBC equals the interior opposite angle BAD"
+    },
+    {
+     "id": "s7",
+     "rule": "I.28.ext",
+     "inputs": [
+      "step:s6",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "AB produced makes the exterior angle EBC equal to the interior opposite angle BAD: BC is parallel to AD"
+    }
+   ]
+  }
+ ]
+}

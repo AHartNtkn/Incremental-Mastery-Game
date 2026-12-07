@@ -4,25 +4,27 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:q:ax.trans",
- "taken_from": "parallelograms_on_two_sides",
+ "taken_from": "parallelograms_two_sides_and_angle",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "q:ABDE"
+    "q:ABCD"
    ],
    [
-    "q:ABHX"
+    "t:EFH",
+    "t:EFH"
    ]
   ],
   "h2": [
    "=",
    [
-    "q:ABHX"
+    "q:EFGH"
    ],
    [
-    "q:ALNM"
+    "t:EFH",
+    "t:EFH"
    ]
   ]
  },
@@ -40,25 +42,20 @@
      "result": [
       "=",
       [
-       "q:ABDE"
+       "q:ABCD"
       ],
       [
-       "q:ALNM"
+       "q:EFGH"
       ]
      ],
-     "reason": "so the parallelogram ABDE equals AMNL",
+     "reason": "and so is EFGH: the parallelograms ABCD and EFGH are equal",
      "pick": {
       "goal": "=:q",
       "menu": [
-       "I.35",
-       "I.36",
-       "ax.add",
        "ax.common_figure",
-       "ax.doubles",
        "ax.subst",
        "ax.trans",
-       "c.I45",
-       "fig.area_split"
+       "c.I45"
       ]
      }
     }

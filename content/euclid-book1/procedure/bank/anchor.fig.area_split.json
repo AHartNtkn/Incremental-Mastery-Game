@@ -4,130 +4,80 @@
  "item": null,
  "anchor_of": "fig.area_split",
  "written_anchor": "fig.area_split",
- "taken_from": "square_greater_than_rhombus",
+ "taken_from": "quadrilateral_half_the_triangle",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.237403792,
-    0.248940321
+    0.455,
+    0.8
    ]
   },
-  "B": {
-   "pt": "B",
+  "E": {
+   "pt": "E",
    "at": [
-    0.637403792,
-    0.248940321
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.637403792,
-    0.648940321
+    0.35,
+    0.575
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.237403792,
-    0.648940321
-   ]
-  },
-  "H": {
-   "pt": "H",
-   "at": [
-    0.237403792,
-    0.602119358
-   ],
-   "on": [
-    {
-     "ray": [
-      "E",
-      "F"
-     ]
-    },
-    {
-     "seg": "AD"
-    }
-   ]
-  },
-  "G": {
-   "pt": "G",
-   "at": [
-    0.637403792,
-    0.602119358
-   ],
-   "on": [
-    {
-     "seg": "EF"
-    },
-    {
-     "seg": "BC"
-    }
-   ]
-  },
-  "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "BC"
-  },
-  "d3": {
-   "seg": "CD"
-  },
-  "d4": {
-   "seg": "AD"
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.825192417,
-    0.602119358
+    0.455,
+    0.35
    ]
   },
   "F": {
    "pt": "F",
    "at": [
-    0.425192417,
-    0.602119358
+    0.65,
+    0.575
    ]
   },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.245,
+    0.35
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.845,
+    0.35
+   ]
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "AD"
+  },
   "d5": {
-   "seg": "EF"
+   "seg": "DE"
   },
   "d6": {
-   "seg": "AF"
-  },
-  "d7": {
-   "seg": "AE"
-  },
-  "d8": {
-   "seg": "EH"
+   "seg": "DF"
   },
   "l1": [
    "line",
-   "EFH"
+   "BDC"
   ],
   "l2": [
    "line",
-   "AHD"
+   "AEB"
   ],
   "l3": [
    "line",
-   "EGF"
-  ],
-  "l4": [
-   "line",
-   "BGC"
-  ],
-  "d9": {
-   "seg": "BE"
-  },
-  "l5": [
-   "line",
-   "EGFH"
+   "AFC"
   ]
  },
  "traces": [
@@ -139,23 +89,23 @@
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
-      "given:B",
-      "given:C",
+      "given:E",
       "given:D",
-      "given:H",
-      "given:G"
+      "given:F",
+      "given:A",
+      "given:D"
      ],
      "result": [
       "=",
       [
-       "q:ABCD"
+       "q:AEDF"
       ],
       [
-       "q:ABGH",
-       "q:CDHG"
+       "t:ADE",
+       "t:ADF"
       ]
      ],
-     "reason": "HG cuts the square ABCD into ABGH and HGCD"
+     "reason": "AD cuts the quadrilateral AEDF into AED and AFD"
     }
    ]
   }

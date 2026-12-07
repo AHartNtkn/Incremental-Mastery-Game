@@ -1,0 +1,238 @@
+{
+ "id": "anchor.aux:I.8:def.III.1.arc",
+ "family": "anchor.aux:I.8:def.III.1.arc",
+ "item": null,
+ "anchor_of": "I.8",
+ "written_anchor": "aux:I.8:def.III.1.arc",
+ "taken_from": "greater_arc_greater_chord",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BO"
+   ],
+   [
+    "s:EO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:CO"
+   ],
+   [
+    "s:FO"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.65,
+    0.759807621
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.270186667,
+    0.692836283
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.270186667,
+    0.307163717
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.65,
+    0.240192379
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.8,
+    0.5
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.447905547,
+    0.795442326
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.447905547,
+    0.204557674
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "EF"
+  },
+  "d3": {
+   "seg": "AO"
+  },
+  "d4": {
+   "seg": "BO"
+  },
+  "d5": {
+   "seg": "CO"
+  },
+  "d6": {
+   "seg": "EO"
+  },
+  "d7": {
+   "seg": "FO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:O",
+      "given:C",
+      "given:E",
+      "given:O",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:EOF"
+      ]
+     ],
+     "reason": "then the triangles BOC, EOF would have the three sides equal: the angle BOC would equal the angle EOF, so that: apply the circle to itself so that the angle EOF falls on the angle BOC: the arc EYF would coincide with the arc BXC, and be equal to it",
+     "aux": {
+      "for": "def.III.1.arc",
+      "at": "s12/s2"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.III.1.arc",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:o2",
+      "given:O",
+      "step:s1",
+      "given:B",
+      "given:X",
+      "given:C",
+      "given:E",
+      "given:Y",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "u:OABXC"
+      ],
+      [
+       "u:OAEYF"
+      ]
+     ],
+     "reason": "apply the circle to itself so that the angle EOF falls on the angle BOC: the arc EYF would coincide with the arc BXC, and be equal to it"
+    }
+   ]
+  }
+ ]
+}

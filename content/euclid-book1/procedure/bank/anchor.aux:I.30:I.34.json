@@ -1,0 +1,363 @@
+{
+ "id": "anchor.aux:I.30:I.34",
+ "family": "anchor.aux:I.30:I.34",
+ "item": null,
+ "anchor_of": "I.30",
+ "written_anchor": "aux:I.30:I.34",
+ "taken_from": "equilateral_parallelogram_greatest",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AD",
+   "LN"
+  ],
+  "h2": [
+   "par",
+   "AD",
+   "BC"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.131532893,
+    0.321004212
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.300580198,
+    0.683527327
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.501413642,
+    0.556644237
+   ],
+   "on": [
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "FG"
+    }
+   ]
+  },
+  "N": {
+   "pt": "N",
+   "at": [
+    0.391532894,
+    0.321004212
+   ],
+   "on": [
+    {
+     "ray": [
+      "Y",
+      "L"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.531532893,
+    0.321004212
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.700580198,
+    0.683527327
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.641413641,
+    0.556644237
+   ]
+  },
+  "h3": [
+   "par",
+   "AE",
+   "FG"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.671532893,
+    0.321004212
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.781413641,
+    0.556644237
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.241413641,
+    0.556644237
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "BE"
+  },
+  "d6": {
+   "seg": "EF"
+  },
+  "d7": {
+   "seg": "FG"
+  },
+  "d8": {
+   "seg": "AC"
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.670460947,
+    0.919167352
+   ]
+  },
+  "d9": {
+   "seg": "LY"
+  },
+  "d10": {
+   "seg": "NY"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "l3": [
+   "line",
+   "GKF"
+  ],
+  "l4": [
+   "line",
+   "BKC"
+  ],
+  "l5": [
+   "line",
+   "ALC"
+  ],
+  "l6": [
+   "line",
+   "FLG"
+  ],
+  "l7": [
+   "line",
+   "NLY"
+  ],
+  "l8": [
+   "line",
+   "ANB"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.560580199,
+    0.683527327
+   ],
+   "on": [
+    {
+     "seg": "LY"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "l9": [
+   "line",
+   "LMY"
+  ],
+  "l10": [
+   "line",
+   "CMD"
+  ],
+  "d11": {
+   "seg": "LN"
+  },
+  "l11": [
+   "line",
+   "ANBE"
+  ],
+  "l12": [
+   "line",
+   "FKLG"
+  ],
+  "l13": [
+   "line",
+   "NLMY"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.30",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:D",
+      "given:L",
+      "given:N",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "LN"
+     ],
+     "reason": "LN and BC are both parallel to AD, so they are parallel to one another, so that: the opposite sides of NBKL are equal: NB equals LK",
+     "aux": {
+      "for": "I.34",
+      "at": "s57"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:K",
+      "given:N"
+     ],
+     "result": {
+      "seg": "KN"
+     },
+     "reason": "join KN"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:L"
+     ],
+     "result": {
+      "seg": "BL"
+     },
+     "reason": "join BL"
+    },
+    {
+     "id": "s4",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:N",
+      "given:B",
+      "given:K",
+      "given:L",
+      "given:h3",
+      "step:s1",
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:G",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "BKLN"
+     ],
+     "reason": "NB is parallel to LK and NL to BK: NBKL is a parallelogram"
+    },
+    {
+     "id": "s5",
+     "rule": "I.34",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BK"
+       ],
+       [
+        "s:LN"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BN"
+       ],
+       [
+        "s:KL"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:KBN"
+       ],
+       [
+        "a:KLN"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BKL"
+       ],
+       [
+        "a:BNL"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BKL"
+       ],
+       [
+        "t:BLN"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BKN"
+       ],
+       [
+        "t:KLN"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of NBKL are equal: NB equals LK, so that: NBKL and BEFK are on the equal bases NB and BE, in one straight line, and between the same parallels AE and GF: they are equal"
+    }
+   ]
+  }
+ ]
+}

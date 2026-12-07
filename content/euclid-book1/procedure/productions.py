@@ -2882,6 +2882,40 @@ def _plan(v, r):
 
 
 reg("plan", "choose", arity=0, check=_plan)
+
+
+def _not_card(v, r):
+    """The commit that a card is not the one (note 149 R2): at a site where the card's rule has a binding
+    concluding a statement of the needed statement's kind, none of its bindings concludes the needed
+    statement itself. Inputs: every value accessible at the site (its points, drawn objects and facts);
+    result {"not": <rule>, "needed": <statement>}. Decided by the menus' exhaustive binding search (note 54
+    C1-C3): a search that runs out of budget certifies nothing."""
+    import menus      # tools/menus.py, on the path wherever the step library is read with the trace tools
+    if not (isinstance(r, dict) and r.get("not") in PRODUCTIONS and is_fact(r.get("needed"))):
+        return False
+    rule, need = r["not"], r["needed"]
+    a = {"pt": {}, "obj": [], "fact": []}
+    for x in v:
+        t = menus.value_type(x)
+        if t == "pt":
+            a["pt"][x["pt"]] = {k: x[k] for k in ("pt", "at")}
+        elif t == "obj":
+            a["obj"].append(x)
+        a["fact"].extend(f for f in facts_of(x) if f not in a["fact"])
+    same = lambda f: f == need or (f[0] == "=" == need[0] and [f[2], f[1]] == need[1:])
+    kind = kinds_of(need)
+    found_kind = found_need = False
+    for sig in menus.signatures(rule, len(a["pt"])):
+        k, _ = menus.search(rule, sig, a, kind, menus.LIMIT)
+        n, _ = menus.search(rule, sig, a, lambda res: any(same(f) for f in facts_of(res)), menus.LIMIT)
+        if k is None or n is None:
+            return False
+        found_kind |= k
+        found_need |= n
+    return found_kind and not found_need
+
+
+reg("pick.not", "choose", arity=None, check=_not_card)
 reg("I.32.cor1", "infer", arity=None, run=_I32_cor1)
 reg("rec.on_line", "recognize", arity=None, run=_on_line)
 
@@ -5202,7 +5236,29 @@ def _aux_check(g, params, r, family=None, steps=None):
     return facts <= used
 
 
-CHECKERS = {"family": _family_check, "anchor": _anchor_check, "aux": _aux_check}
+def _suppose_check(g, params, r, family=None, steps=None):
+    """Note 51 with P step 4: supposing the contrary is posed with the argument it opens. The only step
+    outside base gestures at the top is the supposition, every input of it is a given, its result is the
+    family's goal, and every given fact is an input of a step (nothing else is supposed)."""
+    if family is None or not steps:
+        return False
+    top = [x for x in steps if x.get("kind") == "suppose" or x.get("rule") not in BASE]
+    if len(top) != 1 or top[0].get("kind") != "suppose" or top[0].get("result") != family.get("goal"):
+        return False
+    if not all(str(i).split("#")[0].startswith("given:") for i in top[0]["inputs"]):
+        return False
+
+    def inputs(sts):
+        for x in sts:
+            yield from x.get("inputs") or []
+            yield from inputs(x.get("expansion") or [])
+    used = {str(i).split("#")[0][len("given:"):] for i in inputs(steps) if str(i).startswith("given:")}
+    facts = {k for k, v in g.items() if (is_fact(v) and v[0] not in POSITIONAL_FACTS)
+             or (isinstance(v, list) and v and is_fact(v[0]))}
+    return facts <= used
+
+
+CHECKERS = {"family": _family_check, "anchor": _anchor_check, "aux": _aux_check, "suppose": _suppose_check}
 
 
 # ---------------------------------------------------------------- what is drawn

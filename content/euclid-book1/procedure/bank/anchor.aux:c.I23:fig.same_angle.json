@@ -1,0 +1,193 @@
+{
+ "id": "anchor.aux:c.I23:fig.same_angle",
+ "family": "anchor.aux:c.I23:fig.same_angle",
+ "item": null,
+ "anchor_of": "c.I23",
+ "written_anchor": "aux:c.I23:fig.same_angle",
+ "taken_from": "segment_containing_angle",
+ "params": {},
+ "givens": {
+  "C": {
+   "pt": "C",
+   "at": [
+    0.056299557,
+    0.766575029
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.402486373,
+    0.586361579
+   ]
+  },
+  "Z": {
+   "pt": "Z",
+   "at": [
+    0.732486373,
+    0.388361579
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.534486373,
+    0.388361579
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.648054508,
+    0.550553684
+   ]
+  },
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.182486373,
+    0.586361579
+   ]
+  },
+  "d1": {
+   "seg": "XY"
+  },
+  "d2": {
+   "seg": "YZ"
+  },
+  "d3": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I23",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:Z",
+      "given:Y",
+      "given:X"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.125071776813,
+       0.244198162538
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "a:ACF"
+        ],
+        [
+         "a:XYZ"
+        ]
+       ]
+      ]
+     },
+     "reason": "at the point C of CA construct the angle ACF equal to the given angle XYZ, on the side of CA towards the centre, so that: B is on CF, so the angle ACB is the angle ACF",
+     "free": "any point of the arm: the same construction",
+     "aux": {
+      "for": "fig.same_angle",
+      "at": "s7"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "CF"
+     },
+     "reason": "draw CF"
+    },
+    {
+     "id": "s3",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s2",
+      "given:o1",
+      "given:C",
+      "step:s1",
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "pt": "B",
+      "at": [
+       0.107241942,
+       0.379629202
+      ],
+      "on": [
+       {
+        "seg": "CF"
+       },
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       }
+      ]
+     },
+     "reason": "mark B where CF meets the circle again, so that: B is on CF, so the angle ACB is the angle ACF"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "AB"
+     },
+     "reason": "join AB, so that: B is on CF, so the angle ACB is the angle ACF"
+    },
+    {
+     "id": "s5",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s1",
+      "given:C",
+      "given:A",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:ACF"
+      ]
+     ],
+     "reason": "B is on CF, so the angle ACB is the angle ACF"
+    }
+   ]
+  }
+ ]
+}

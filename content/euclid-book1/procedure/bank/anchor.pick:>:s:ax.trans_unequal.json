@@ -4,25 +4,25 @@
  "item": null,
  "anchor_of": "ax.trans_unequal",
  "written_anchor": "pick:>:s:ax.trans_unequal",
- "taken_from": "circle_in_a_triangle",
+ "taken_from": "three_equal_circles_touching",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:FY"
+    "s:VX"
    ],
    [
-    "s:FH"
+    "s:NX"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:FG"
+    "s:MX"
    ],
    [
-    "s:FH"
+    "s:NX"
    ]
   ]
  },
@@ -40,23 +40,24 @@
      "result": [
       ">",
       [
-       "s:FY"
+       "s:VX"
       ],
       [
-       "s:FG"
+       "s:MX"
       ]
      ],
-     "reason": "and FH equals FG, the radius: so FY is greater than FG",
+     "reason": "and XN equals XM, the radius: so XV is greater than XM",
      "pick": {
       "goal": ">:s",
       "menu": [
-       "I.19",
        "I.20",
        "I.21",
        "ax.add_unequal",
        "ax.subst",
+       "ax.subtract_unequal",
        "ax.trans_unequal",
        "ax.whole_part_seg",
+       "ax.whole_part_sum",
        "def.circle"
       ]
      }

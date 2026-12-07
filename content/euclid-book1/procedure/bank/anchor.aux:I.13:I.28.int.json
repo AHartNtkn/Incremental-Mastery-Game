@@ -1,0 +1,269 @@
+{
+ "id": "anchor.aux:I.13:I.28.int",
+ "family": "anchor.aux:I.13:I.28.int",
+ "item": null,
+ "anchor_of": "I.13",
+ "written_anchor": "aux:I.13:I.28.int",
+ "taken_from": "isosceles_perpendiculars_sum",
+ "params": {},
+ "givens": {
+  "D": {
+   "pt": "D",
+   "at": [
+    0.413159597,
+    0.381607969
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.694983827,
+    0.578943419
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.635765639984,
+    0.663515755241
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AGB"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.833159597,
+    0.381607969
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BFD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:AGF"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.233159597,
+    0.381607969
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.35394141,
+    0.466180305
+   ],
+   "on": [
+    {
+     "seg": "DK"
+    },
+    {
+     "seg": "AG"
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.533159597,
+    0.810052371
+   ]
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "DF"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.113159597,
+    0.810052371
+   ]
+  },
+  "d4": {
+   "seg": "DK"
+  },
+  "d5": {
+   "seg": "AG"
+  },
+  "l1": [
+   "line",
+   "ADB"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.292377784,
+    0.466180304
+   ]
+  },
+  "l2": [
+   "line",
+   "AEC"
+  ],
+  "l3": [
+   "line",
+   "BFC"
+  ],
+  "l4": [
+   "line",
+   "BGC"
+  ],
+  "l5": [
+   "line",
+   "DHK"
+  ],
+  "l6": [
+   "line",
+   "AHG"
+  ],
+  "d6": {
+   "seg": "AC"
+  },
+  "d7": {
+   "seg": "DE"
+  },
+  "l7": [
+   "line",
+   "BFGC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:D",
+      "given:F",
+      "given:G",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BFD",
+       "a:DFG"
+      ]
+     ],
+     "reason": "DF stands on the straight line GB: the angles DFG and DFB together equal two right angles, so that: so AG is parallel to FD",
+     "aux": {
+      "for": "I.28.int",
+      "at": "s31"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:DFG"
+      ]
+     ],
+     "reason": "the angle DFB is a right angle"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DFG"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle DFG is a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.add",
+     "inputs": [
+      "given:h2",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AGF",
+       "a:DFG"
+      ]
+     ],
+     "reason": "the interior angles AGF and GFD together make two right angles"
+    },
+    {
+     "id": "s5",
+     "rule": "I.28.int",
+     "inputs": [
+      "step:s4",
+      "given:H",
+      "given:A",
+      "given:F",
+      "given:D",
+      "given:G",
+      "given:F"
+     ],
+     "result": [
+      "par",
+      "AH",
+      "DF"
+     ],
+     "reason": "so AG is parallel to FD, so that: the opposite sides of the parallelogram DHGF are equal"
+    }
+   ]
+  }
+ ]
+}

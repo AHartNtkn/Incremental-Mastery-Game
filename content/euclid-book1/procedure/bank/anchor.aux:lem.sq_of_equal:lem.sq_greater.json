@@ -1,0 +1,385 @@
+{
+ "id": "anchor.aux:lem.sq_of_equal:lem.sq_greater",
+ "family": "anchor.aux:lem.sq_of_equal:lem.sq_greater",
+ "item": null,
+ "anchor_of": "lem.sq_of_equal",
+ "written_anchor": "aux:lem.sq_of_equal:lem.sq_greater",
+ "taken_from": "square_diagonal_less_than_rectangle",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:EH"
+   ],
+   [
+    "s:HX"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "S:EH",
+    "S:HX"
+   ],
+   [
+    "S:EX"
+   ]
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.635714286,
+    0.511967462
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.635714286,
+    0.828195228
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.31948652,
+    0.828195228
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "S:BD"
+   ],
+   [
+    "S:EG",
+    "S:EG",
+    "S:EG",
+    "S:EG",
+    "S:EH",
+    "S:EH"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.135714286,
+    0.511967462
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.635714286,
+    0.311967462
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.485714286,
+    0.511967462
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.835714286,
+    0.511967462
+   ]
+  },
+  "d1": {
+   "seg": "BF"
+  },
+  "d2": {
+   "seg": "DH"
+  },
+  "d3": {
+   "seg": "GH"
+  },
+  "d4": {
+   "circle": [
+    "G",
+    "B"
+   ]
+  },
+  "d5": {
+   "seg": "BD"
+  },
+  "d6": {
+   "seg": "HX"
+  },
+  "d7": {
+   "seg": "EX"
+  },
+  "l1": [
+   "line",
+   "BGF"
+  ],
+  "l2": [
+   "line",
+   "BEF"
+  ],
+  "l3": [
+   "line",
+   "DEH"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.635714286,
+    0.711967462
+   ],
+   "on": [
+    {
+     "seg": "DH"
+    },
+    {
+     "seg": "FL"
+    }
+   ]
+  },
+  "l4": [
+   "line",
+   "DMH"
+  ],
+  "L": {
+   "pt": "L",
+   "at": [
+    0.485714286,
+    0.861967462
+   ],
+   "on": [
+    {
+     "circle": [
+      "G",
+      "B"
+     ]
+    },
+    {
+     "seg": "GK"
+    }
+   ]
+  },
+  "l5": [
+   "line",
+   "FML"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.485714286,
+    1.211967462
+   ]
+  },
+  "d8": {
+   "seg": "GK"
+  },
+  "d9": {
+   "seg": "BL"
+  },
+  "d10": {
+   "seg": "FL"
+  },
+  "d11": {
+   "seg": "BM"
+  },
+  "l6": [
+   "line",
+   "GLK"
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.485714286,
+    0.711967462
+   ],
+   "on": [
+    {
+     "ray": [
+      "P",
+      "M"
+     ]
+    },
+    {
+     "seg": "GK"
+    }
+   ]
+  },
+  "l7": [
+   "line",
+   "GNK"
+  ],
+  "P": {
+   "pt": "P",
+   "at": [
+    1.335714286,
+    0.711967462
+   ]
+  },
+  "d12": {
+   "seg": "MP"
+  },
+  "d13": {
+   "seg": "NP"
+  },
+  "l8": [
+   "line",
+   "NMP"
+  ],
+  "l9": [
+   "line",
+   "BGEF"
+  ],
+  "l10": [
+   "line",
+   "DEMH"
+  ],
+  "l11": [
+   "line",
+   "GNLK"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH"
+      ],
+      [
+       "S:HX"
+      ]
+     ],
+     "reason": "HX equals HE, so the squares on them are equal, so that: the greater square stands on the greater straight line: the diagonal BD of the rectangle is greater than the diagonal EX of the square",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s130"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EH",
+       "S:EH"
+      ],
+      [
+       "S:EX"
+      ]
+     ],
+     "reason": "so the square on EX is twice the square on EH"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h3",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BD"
+      ],
+      [
+       "S:EG",
+       "S:EG",
+       "S:EG",
+       "S:EG",
+       "S:EX"
+      ]
+     ],
+     "reason": "so the square on BD is the square on EX with four times the square on GE"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "S:BD"
+       ],
+       [
+        "S:EG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "S:BD"
+       ],
+       [
+        "S:EG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "S:BD"
+       ],
+       [
+        "S:EG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "S:BD"
+       ],
+       [
+        "S:EG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "S:BD"
+       ],
+       [
+        "S:EX"
+       ]
+      ]
+     ],
+     "reason": "the whole is greater than its part: the square on BD is greater than the square on EX"
+    },
+    {
+     "id": "s5",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "step:s4#4"
+     ],
+     "result": [
+      ">",
+      [
+       "s:BD"
+      ],
+      [
+       "s:EX"
+      ]
+     ],
+     "reason": "the greater square stands on the greater straight line: the diagonal BD of the rectangle is greater than the diagonal EX of the square"
+    }
+   ]
+  }
+ ]
+}

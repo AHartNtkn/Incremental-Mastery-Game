@@ -1,0 +1,571 @@
+{
+ "id": "anchor.aux:I.5:I.47",
+ "family": "anchor.aux:I.5:I.47",
+ "item": null,
+ "anchor_of": "I.5",
+ "written_anchor": "aux:I.5:I.47",
+ "taken_from": "square_diagonal_less_than_rectangle",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BG"
+   ],
+   [
+    "s:GL"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.135714286,
+    0.511967462
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.485714286,
+    0.511967462
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.485714286,
+    0.861967462
+   ],
+   "on": [
+    {
+     "circle": [
+      "G",
+      "B"
+     ]
+    },
+    {
+     "seg": "GK"
+    }
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BLG",
+    "a:GBL"
+   ]
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.835714286,
+    0.511967462
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:FGL"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:FG"
+   ],
+   [
+    "s:GL"
+   ]
+  ],
+  "o1": {
+   "seg": "DH"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.635714286,
+    0.311967462
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.635714286,
+    0.828195228
+   ]
+  },
+  "o2": {
+   "seg": "FL"
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    1.335714286,
+    0.711967462
+   ],
+   "facts": [
+    [
+     "par",
+     "BF",
+     "MP"
+    ]
+   ]
+  },
+  "o3": {
+   "seg": "GK"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.485714286,
+    1.211967462
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BGK"
+     ]
+    ]
+   ]
+  },
+  "d1": {
+   "seg": "BF"
+  },
+  "d2": {
+   "seg": "GH"
+  },
+  "d3": {
+   "circle": [
+    "G",
+    "B"
+   ]
+  },
+  "d4": {
+   "seg": "BL"
+  },
+  "l1": [
+   "line",
+   "BGF"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.635714286,
+    0.511967462
+   ]
+  },
+  "l2": [
+   "line",
+   "BEF"
+  ],
+  "l3": [
+   "line",
+   "DEH"
+  ],
+  "l4": [
+   "line",
+   "GLK"
+  ],
+  "l5": [
+   "line",
+   "BGEF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.5",
+     "inputs": [
+      "given:h1",
+      "given:B",
+      "given:G",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BLG"
+      ],
+      [
+       "a:GBL"
+      ]
+     ],
+     "reason": "GB equals GL, so the angles GBL and GLB at the base are equal, so that: BLM is right-angled at L: the square on BM equals the squares on BL, LM",
+     "aux": {
+      "for": "I.47",
+      "at": "s94"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BLG",
+       "a:BLG"
+      ]
+     ],
+     "reason": "put the angle GLB for its equal GBL"
+    },
+    {
+     "id": "s3",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:F",
+      "given:G",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:FGL",
+       "a:FLG",
+       "a:GFL"
+      ]
+     ],
+     "reason": "the three angles of the triangle FGL together equal two right angles, so that: so the sides EM and EF opposite them are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:FLG",
+       "a:GFL"
+      ]
+     ],
+     "reason": "the angle FGL is a right angle"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:FLG",
+       "a:GFL"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles GFL and GLF together make one right angle"
+    },
+    {
+     "id": "s6",
+     "rule": "I.5",
+     "inputs": [
+      "given:h4",
+      "given:F",
+      "given:G",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FLG"
+      ],
+      [
+       "a:GFL"
+      ]
+     ],
+     "reason": "GF equals GL, so the angles GFL and GLF at the base are equal, so that: so the sides EM and EF opposite them are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:FLG",
+       "a:FLG"
+      ]
+     ],
+     "reason": "put the angle GLF for its equal GFL"
+    },
+    {
+     "id": "s8",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:B",
+      "given:L",
+      "given:F",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BLF"
+      ],
+      [
+       "a:BLG",
+       "a:FLG"
+      ]
+     ],
+     "reason": "G lies inside the angle BLF: it is the angles BLG, GLF together"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s2",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BLG",
+       "a:BLG",
+       "a:FLG",
+       "a:FLG"
+      ]
+     ],
+     "reason": "twice GLB and twice GLF together make two right angles"
+    },
+    {
+     "id": "s10",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BLG",
+       "a:FLG"
+      ]
+     ],
+     "reason": "halving: the angles GLB, GLF together make one right angle"
+    },
+    {
+     "id": "s11",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BLF"
+      ]
+     ],
+     "reason": "so the angle BLF is a right angle"
+    },
+    {
+     "id": "s12",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:D",
+      "given:H",
+      "given:L",
+      "given:F"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.635714286,
+       0.711967462
+      ],
+      "on": [
+       {
+        "seg": "DH"
+       },
+       {
+        "seg": "FL"
+       }
+      ]
+     },
+     "reason": "mark M where it meets LF, so that: through M draw MP parallel to BF"
+    },
+    {
+     "id": "s13",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "step:s12"
+     ],
+     "result": {
+      "seg": "MP"
+     },
+     "reason": "join PM"
+    },
+    {
+     "id": "s14",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s13",
+      "given:P",
+      "step:s12"
+     ],
+     "result": {
+      "ray": [
+       "P",
+       "M"
+      ]
+     },
+     "reason": "produce PM beyond M, towards GK, so that: the opposite sides NM and GE of the parallelogram are equal"
+    },
+    {
+     "id": "s15",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s14",
+      "given:o3",
+      "step:s12",
+      "given:P",
+      "given:G",
+      "given:K"
+     ],
+     "result": {
+      "pt": "N",
+      "at": [
+       0.485714286,
+       0.711967462
+      ],
+      "on": [
+       {
+        "ray": [
+         "P",
+         "M"
+        ]
+       },
+       {
+        "seg": "GK"
+       }
+      ]
+     },
+     "reason": "mark N where it meets GK, so that: the opposite sides NM and GE of the parallelogram are equal"
+    },
+    {
+     "id": "s16",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s12"
+     ],
+     "result": {
+      "seg": "BM"
+     },
+     "reason": "join BM, so that: BLM is right-angled at L: the square on BM equals the squares on BL, LM"
+    },
+    {
+     "id": "s17",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:F",
+      "given:L",
+      "given:B",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BLF"
+      ],
+      [
+       "a:BLM"
+      ]
+     ],
+     "reason": "M is on LF, so the angle BLM is the angle BLF"
+    },
+    {
+     "id": "s18",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s17",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BLM"
+      ]
+     ],
+     "reason": "which is a right angle"
+    },
+    {
+     "id": "s19",
+     "rule": "I.47",
+     "inputs": [
+      "step:s18",
+      "given:B",
+      "given:L",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BL",
+       "S:LM"
+      ],
+      [
+       "S:BM"
+      ]
+     ],
+     "reason": "BLM is right-angled at L: the square on BM equals the squares on BL, LM, so that: the greater square stands on the greater straight line: the diagonal BD of the rectangle is greater than the diagonal EX of the square"
+    }
+   ]
+  }
+ ]
+}

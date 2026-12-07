@@ -205,7 +205,11 @@
        ]
       ]
      },
-     "reason": "through B draw a straight line parallel to AE, so that BAD and BDE lie between the same parallels"
+     "reason": "through B draw a straight line parallel to AE, so that BAD and BDE lie between the same parallels, so that: AD equals DE, on one straight line, and B is on the parallel to AE: the triangles BAD and BDE are equal",
+     "aux": {
+      "for": "I.38",
+      "at": "s8"
+     }
     },
     {
      "id": "s5",
@@ -241,7 +245,11 @@
        ]
       ]
      },
-     "reason": "through C draw a straight line parallel to AE, so that CAD and CDE lie between the same parallels",
+     "reason": "through C draw a straight line parallel to AE, so that CAD and CDE lie between the same parallels, so that: AD equals DE, on one straight line, and C is on the parallel to AE: the triangles CAD and CDE are equal",
+     "aux": {
+      "for": "I.38",
+      "at": "s9"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -285,7 +293,11 @@
        "t:BDE"
       ]
      ],
-     "reason": "AD equals DE, on one straight line, and B is on the parallel to AE: the triangles BAD and BDE are equal",
+     "reason": "AD equals DE, on one straight line, and B is on the parallel to AE: the triangles BAD and BDE are equal, so that: put BDE for its equal BAD: the triangle BAE is twice BDE",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s14"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -320,7 +332,11 @@
        "t:CDE"
       ]
      ],
-     "reason": "AD equals DE, on one straight line, and C is on the parallel to AE: the triangles CAD and CDE are equal",
+     "reason": "AD equals DE, on one straight line, and C is on the parallel to AE: the triangles CAD and CDE are equal, so that: put CDE for its equal CAD: the triangle CAE is twice CDE",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s15"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [

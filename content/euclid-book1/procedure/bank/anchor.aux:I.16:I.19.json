@@ -1,0 +1,183 @@
+{
+ "id": "anchor.aux:I.16:I.19",
+ "family": "anchor.aux:I.16:I.19",
+ "item": null,
+ "anchor_of": "I.16",
+ "written_anchor": "aux:I.16:I.19",
+ "taken_from": "perpendicular_shortest",
+ "params": {},
+ "givens": {
+  "P": {
+   "pt": "P",
+   "at": [
+    0.44,
+    0.64
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.74,
+    0.465
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.44,
+    0.465
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    -0.01,
+    0.465
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BQP"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:PQR"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.89,
+    0.465
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "PQ"
+  },
+  "d3": {
+   "seg": "PR"
+  },
+  "l1": [
+   "line",
+   "BQC"
+  ],
+  "l2": [
+   "line",
+   "BRC"
+  ],
+  "l3": [
+   "line",
+   "BQRC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.16",
+     "inputs": [
+      "given:P",
+      "given:R",
+      "given:Q",
+      "given:B"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "a:BQP"
+       ],
+       [
+        "a:QPR"
+       ]
+      ],
+      [
+       ">",
+       [
+        "a:BQP"
+       ],
+       [
+        "a:PRQ"
+       ]
+      ]
+     ],
+     "reason": "RQ of the triangle PRQ is produced to B: the exterior angle PQB is greater than the interior opposite angle PRQ, so that: the greater angle has the greater side opposite it: PR is greater than PQ",
+     "aux": {
+      "for": "I.19",
+      "at": "s8"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1#1",
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "R"
+      ],
+      [
+       "a:PRQ"
+      ]
+     ],
+     "reason": "the angle PQB is a right angle: so a right angle is greater than the angle PRQ"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "a:PQR"
+      ],
+      [
+       "a:PRQ"
+      ]
+     ],
+     "reason": "so the angle PQR, a right angle, is greater than the angle PRQ"
+    },
+    {
+     "id": "s4",
+     "rule": "I.19",
+     "inputs": [
+      "step:s3",
+      "given:P",
+      "given:Q",
+      "given:R"
+     ],
+     "result": [
+      ">",
+      [
+       "s:PR"
+      ],
+      [
+       "s:PQ"
+      ]
+     ],
+     "reason": "the greater angle has the greater side opposite it: PR is greater than PQ"
+    }
+   ]
+  }
+ ]
+}

@@ -326,7 +326,11 @@
       "AD",
       "BC"
      ],
-     "reason": "AB falls on AD and BC making the interior angles on one side two right angles: AD is parallel to BC",
+     "reason": "AB falls on AD and BC making the interior angles on one side two right angles: AD is parallel to BC, so that: both pairs of opposite sides of ABCD are parallel, so it is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s8"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -400,7 +404,11 @@
       "AB",
       "CD"
      ],
-     "reason": "BC falls on BA and CD making the interior angles on one side two right angles: AB is parallel to DC",
+     "reason": "BC falls on BA and CD making the interior angles on one side two right angles: AB is parallel to DC, so that: both pairs of opposite sides of ABCD are parallel, so it is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s8"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -640,7 +648,11 @@
       "AH",
       "EK"
      ],
-     "reason": "AE falls on AH and EK making the interior angles on one side two right angles: AH is parallel to EK",
+     "reason": "AE falls on AH and EK making the interior angles on one side two right angles: AH is parallel to EK, so that: both pairs of opposite sides of AEKH are parallel, so it is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s16"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -718,7 +730,11 @@
       "AE",
       "HK"
      ],
-     "reason": "EK falls on EA and KH making the interior angles on one side two right angles: AE is parallel to HK",
+     "reason": "EK falls on EA and KH making the interior angles on one side two right angles: AE is parallel to HK, so that: both pairs of opposite sides of AEKH are parallel, so it is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s16"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -964,7 +980,11 @@
       "CG",
       "FK"
      ],
-     "reason": "CF falls on CG and FK making the interior angles on one side two right angles: CG is parallel to FK",
+     "reason": "CF falls on CG and FK making the interior angles on one side two right angles: CG is parallel to FK, so that: both pairs of opposite sides of CFKG are parallel, so it is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s24"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1043,7 +1063,11 @@
       "CF",
       "GK"
      ],
-     "reason": "FK falls on FC and KG making the interior angles on one side two right angles: CF is parallel to GK",
+     "reason": "FK falls on FC and KG making the interior angles on one side two right angles: CF is parallel to GK, so that: both pairs of opposite sides of CFKG are parallel, so it is a parallelogram",
+     "aux": {
+      "for": "def.parallelogram_from",
+      "at": "s24"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1323,7 +1347,11 @@
        "q:ABCD"
       ]
      ],
-     "reason": "the figure ABCD is the square on AB"
+     "reason": "the figure ABCD is the square on AB, so that: the square ABCD is the square on AB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s34"
+     }
     },
     {
      "id": "s33",
@@ -1342,7 +1370,11 @@
        "q:AEKH"
       ]
      ],
-     "reason": "the figure AEKH is the square on AE",
+     "reason": "the figure AEKH is the square on AE, so that: and AEKH the square on AE: the square on AB is the square on AE with the gnomon",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s35"
+     },
      "pick": {
       "goal": "=:Sq",
       "menu": [
@@ -1448,7 +1480,11 @@
        }
       ]
      },
-     "reason": "mark P where the circle meets EG"
+     "reason": "mark P where the circle meets EG, so that: AEP is right-angled at E: the square on AP equals the squares on AE and EP",
+     "aux": {
+      "for": "I.47",
+      "at": "s42"
+     }
     },
     {
      "id": "s38",
@@ -1619,7 +1655,11 @@
        "S:AP"
       ]
      ],
-     "reason": "AEP is right-angled at E: the square on AP equals the squares on AE and EP",
+     "reason": "AEP is right-angled at E: the square on AP equals the squares on AE and EP, so that: put the square on AB for the square on AP",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s44"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1643,7 +1683,11 @@
        "S:AP"
       ]
      ],
-     "reason": "AP equals AB, so the squares on them are equal",
+     "reason": "AP equals AB, so the squares on them are equal, so that: put the square on AB for the square on AP",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s44"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1765,7 +1809,11 @@
        ]
       ]
      },
-     "reason": "on EP describe the square EPLM"
+     "reason": "on EP describe the square EPLM, so that: the figure EPLM is the square on EP",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s51"
+     }
     },
     {
      "id": "s48",
@@ -1820,7 +1868,11 @@
        "q:EMLP"
       ]
      ],
-     "reason": "the figure EPLM is the square on EP",
+     "reason": "the figure EPLM is the square on EP, so that: both equal the square on EP: the square EPLM equals the gnomon",
+     "aux": {
+      "for": "ax.trans",
+      "at": "s52"
+     },
      "pick": {
       "goal": "=:Sq",
       "menu": [

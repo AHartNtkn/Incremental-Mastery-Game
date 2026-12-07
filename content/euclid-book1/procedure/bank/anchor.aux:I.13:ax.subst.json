@@ -1,0 +1,111 @@
+{
+ "id": "anchor.aux:I.13:ax.subst",
+ "family": "anchor.aux:I.13:ax.subst",
+ "item": null,
+ "anchor_of": "I.13",
+ "written_anchor": "aux:I.13:ax.subst",
+ "taken_from": "rectangle_whole_and_part",
+ "params": {},
+ "givens": {
+  "D": {
+   "pt": "D",
+   "at": [
+    0.54,
+    0.68
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.54,
+    0.5
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24,
+    0.5
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.72,
+    0.5
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:BCD"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "CD"
+  },
+  "l1": [
+   "line",
+   "ACB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACD",
+       "a:BCD"
+      ]
+     ],
+     "reason": "DC stands on the straight line AB: the angles DCA, DCB together equal two right angles, so that: the angle DCB is a right angle",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s34"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ACD"
+      ]
+     ],
+     "reason": "the angle DCB is a right angle"
+    }
+   ]
+  }
+ ]
+}

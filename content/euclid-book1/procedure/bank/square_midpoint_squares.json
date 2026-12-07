@@ -1034,7 +1034,11 @@
       "AD",
       "BC"
      ],
-     "reason": "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC",
+     "reason": "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC, so that: AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s31"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1108,7 +1112,11 @@
       "AB",
       "CD"
      ],
-     "reason": "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC",
+     "reason": "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC, so that: AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s30"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1180,7 +1188,11 @@
        "EG"
       ]
      ],
-     "reason": "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel",
+     "reason": "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel, so that: EG and BC are both parallel to AD, so EG is parallel to BC",
+     "aux": {
+      "for": "I.30",
+      "at": "s32"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1220,7 +1232,11 @@
        "FH"
       ]
      ],
-     "reason": "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel",
+     "reason": "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel, so that: HF and DC are both parallel to AB, so HF is parallel to DC",
+     "aux": {
+      "for": "I.30",
+      "at": "s33"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1250,7 +1266,11 @@
       "BC",
       "EG"
      ],
-     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC",
+     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC, so that: AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal",
+     "aux": {
+      "for": "I.36",
+      "at": "s52"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1280,7 +1300,11 @@
       "CD",
       "FH"
      ],
-     "reason": "HF and DC are both parallel to AB, so HF is parallel to DC",
+     "reason": "HF and DC are both parallel to AB, so HF is parallel to DC, so that: EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal",
+     "aux": {
+      "for": "I.36",
+      "at": "s53"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -1318,7 +1342,11 @@
        }
       ]
      },
-     "reason": "mark O where EG and HF cross"
+     "reason": "mark O where EG and HF cross, so that: the opposite sides and angles of the parallelogram AEOH are equal",
+     "aux": {
+      "for": "I.34",
+      "at": "s40"
+     }
     },
     {
      "id": "s35",
@@ -1502,7 +1530,11 @@
        ]
       ]
      ],
-     "reason": "the opposite sides and angles of the parallelogram AEOH are equal"
+     "reason": "the opposite sides and angles of the parallelogram AEOH are equal, so that: so the figure AEOH is the square on AE",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s51"
+     }
     },
     {
      "id": "s41",
@@ -1731,7 +1763,11 @@
        "a:EAH"
       ]
      ],
-     "reason": "AE falls on the parallels AD and EG: the interior angles HAE and AEO together equal two right angles",
+     "reason": "AE falls on the parallels AD and EG: the interior angles HAE and AEO together equal two right angles, so that: so the figure AEOH is the square on AE",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s51"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -2015,7 +2051,11 @@
        "q:AEOH"
       ]
      ],
-     "reason": "so the figure AEOH is the square on AE"
+     "reason": "so the figure AEOH is the square on AE, so that: put the square on AE for its equal AEOH",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s64"
+     }
     },
     {
      "id": "s52",
@@ -2043,7 +2083,11 @@
        "q:BEOF"
       ]
      ],
-     "reason": "AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal",
+     "reason": "AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal, so that: both equal EBFO, so OFCG equals AEOH",
+     "aux": {
+      "for": "ax.trans",
+      "at": "s55"
+     },
      "pick": {
       "goal": "=:q",
       "menu": [
@@ -2080,7 +2124,11 @@
        "q:CFOG"
       ]
      ],
-     "reason": "EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal",
+     "reason": "EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal, so that: both equal EBFO, so OFCG equals AEOH",
+     "aux": {
+      "for": "ax.trans",
+      "at": "s55"
+     },
      "pick": {
       "goal": "=:q",
       "menu": [
@@ -2119,7 +2167,11 @@
        "q:DGOH"
       ]
      ],
-     "reason": "AEOH and HOGD stand on the equal bases HA, DH between the parallels AD, EG: they are equal",
+     "reason": "AEOH and HOGD stand on the equal bases HA, DH between the parallels AD, EG: they are equal, so that: put AEOH for its equal HOGD",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s63"
+     },
      "pick": {
       "goal": "=:q",
       "menu": [
@@ -2772,7 +2824,11 @@
        "S:AH"
       ]
      ],
-     "reason": "AH equals AE, so the squares on them are equal",
+     "reason": "AH equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s103"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -2796,7 +2852,11 @@
        "S:BE"
       ]
      ],
-     "reason": "BE equals AE, so the squares on them are equal",
+     "reason": "BE equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s85"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -2822,7 +2882,11 @@
        "S:BF"
       ]
      ],
-     "reason": "BF equals AE, so the squares on them are equal",
+     "reason": "BF equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s86"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -2850,7 +2914,11 @@
        "S:CF"
       ]
      ],
-     "reason": "CF equals AE, so the squares on them are equal",
+     "reason": "CF equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s92"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -2878,7 +2946,11 @@
        "S:DG"
       ]
      ],
-     "reason": "DG equals AE, so the squares on them are equal",
+     "reason": "DG equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s100"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -2906,7 +2978,11 @@
        "S:CG"
       ]
      ],
-     "reason": "CG equals AE, so the squares on them are equal",
+     "reason": "CG equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s93"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -2934,7 +3010,11 @@
        "S:DH"
       ]
      ],
-     "reason": "DH equals AE, so the squares on them are equal",
+     "reason": "DH equals AE, so the squares on them are equal, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s101"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -3174,7 +3254,11 @@
        "S:EF"
       ]
      ],
-     "reason": "EBF is right-angled at B: the square on EF equals the squares on BE and BF",
+     "reason": "EBF is right-angled at B: the square on EF equals the squares on BE and BF, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s85"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -3478,7 +3562,11 @@
        "S:FG"
       ]
      ],
-     "reason": "FCG is right-angled at C: the square on FG equals the squares on CF and CG",
+     "reason": "FCG is right-angled at C: the square on FG equals the squares on CF and CG, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s92"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -3833,7 +3921,11 @@
        "S:GH"
       ]
      ],
-     "reason": "GDH is right-angled at D: the square on GH equals the squares on DG and DH",
+     "reason": "GDH is right-angled at D: the square on GH equals the squares on DG and DH, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s100"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -3925,7 +4017,11 @@
        "S:EH"
       ]
      ],
-     "reason": "HAE is right-angled at A: the square on HE equals the squares on AH and AE",
+     "reason": "HAE is right-angled at A: the square on HE equals the squares on AH and AE, so that: put the square on AE for its equal",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s103"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -5004,7 +5100,11 @@
       "AD",
       "BC"
      ],
-     "reason": "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC",
+     "reason": "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC, so that: AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s31"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -5078,7 +5178,11 @@
       "AB",
       "CD"
      ],
-     "reason": "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC",
+     "reason": "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC, so that: AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel",
+     "aux": {
+      "for": "I.33",
+      "at": "s30"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -5150,7 +5254,11 @@
        "EG"
       ]
      ],
-     "reason": "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel",
+     "reason": "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel, so that: EG and BC are both parallel to AD, so EG is parallel to BC",
+     "aux": {
+      "for": "I.30",
+      "at": "s32"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -5190,7 +5298,11 @@
        "FH"
       ]
      ],
-     "reason": "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel",
+     "reason": "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel, so that: HF and DC are both parallel to AB, so HF is parallel to DC",
+     "aux": {
+      "for": "I.30",
+      "at": "s33"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -5220,7 +5332,11 @@
       "BC",
       "EG"
      ],
-     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC",
+     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC, so that: the diameter of the parallelogram EBFO bisects it",
+     "aux": {
+      "for": "I.34",
+      "at": "s136"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -5250,7 +5366,11 @@
       "CD",
       "FH"
      ],
-     "reason": "HF and DC are both parallel to AB, so HF is parallel to DC",
+     "reason": "HF and DC are both parallel to AB, so HF is parallel to DC, so that: the diameter of the parallelogram OFCG bisects it",
+     "aux": {
+      "for": "I.34",
+      "at": "s137"
+     },
      "pick": {
       "goal": "par",
       "menu": [
@@ -5288,7 +5408,11 @@
        }
       ]
      },
-     "reason": "mark O where EG and HF cross"
+     "reason": "mark O where EG and HF cross, so that: the diameter of the parallelogram AEOH bisects it",
+     "aux": {
+      "for": "I.34",
+      "at": "s135"
+     }
     },
     {
      "id": "s35",
@@ -6587,7 +6711,11 @@
        ]
       ]
      ],
-     "reason": "the triangles EBF and FCG have two sides equal to two sides and the right angles between them equal: so EF equals FG",
+     "reason": "the triangles EBF and FCG have two sides equal to two sides and the right angles between them equal: so EF equals FG, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -6797,7 +6925,11 @@
        ]
       ]
      ],
-     "reason": "the triangles FCG and GDH have two sides equal to two sides and the right angles between them equal: so FG equals GH",
+     "reason": "the triangles FCG and GDH have two sides equal to two sides and the right angles between them equal: so FG equals GH, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -6968,7 +7100,11 @@
        ]
       ]
      ],
-     "reason": "the triangles GDH and HAE have two sides equal to two sides and the right angles between them equal: so GH equals HE",
+     "reason": "the triangles GDH and HAE have two sides equal to two sides and the right angles between them equal: so GH equals HE, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -7011,7 +7147,11 @@
        "a:AHE"
       ]
      ],
-     "reason": "AH equals AE, so the angles AHE and AEH at the base are equal",
+     "reason": "AH equals AE, so the angles AHE and AEH at the base are equal, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -7068,7 +7208,11 @@
        "a:EAH"
       ]
      ],
-     "reason": "the three angles of the triangle AHE together equal two right angles",
+     "reason": "the three angles of the triangle AHE together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -7385,7 +7529,11 @@
        "a:BFE"
       ]
      ],
-     "reason": "BE equals BF, so the angles BEF and BFE at the base are equal",
+     "reason": "BE equals BF, so the angles BEF and BFE at the base are equal, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -7443,7 +7591,11 @@
        "a:EBF"
       ]
      ],
-     "reason": "the three angles of the triangle BEF together equal two right angles",
+     "reason": "the three angles of the triangle BEF together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -7762,7 +7914,11 @@
        "a:CGF"
       ]
      ],
-     "reason": "CF equals CG, so the angles CFG and CGF at the base are equal",
+     "reason": "CF equals CG, so the angles CFG and CGF at the base are equal, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -7820,7 +7976,11 @@
        "a:FCG"
       ]
      ],
-     "reason": "the three angles of the triangle CFG together equal two right angles",
+     "reason": "the three angles of the triangle CFG together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -8139,7 +8299,11 @@
        "a:DHG"
       ]
      ],
-     "reason": "DG equals DH, so the angles DGH and DHG at the base are equal",
+     "reason": "DG equals DH, so the angles DGH and DHG at the base are equal, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -8197,7 +8361,11 @@
        "a:GDH"
       ]
      ],
-     "reason": "the three angles of the triangle DGH together equal two right angles",
+     "reason": "the three angles of the triangle DGH together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -8589,7 +8757,11 @@
        "a:BEH"
       ]
      ],
-     "reason": "HE stands on the straight line AB: the angles HEA and HEB together equal two right angles",
+     "reason": "HE stands on the straight line AB: the angles HEA and HEB together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -8989,7 +9161,11 @@
        "a:CFE"
       ]
      ],
-     "reason": "EF stands on the straight line BC: the angles EFB and EFC together equal two right angles",
+     "reason": "EF stands on the straight line BC: the angles EFB and EFC together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -9389,7 +9565,11 @@
        "a:DGF"
       ]
      ],
-     "reason": "FG stands on the straight line CD: the angles FGC and FGD together equal two right angles",
+     "reason": "FG stands on the straight line CD: the angles FGC and FGD together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -9789,7 +9969,11 @@
        "a:DHG"
       ]
      ],
-     "reason": "GH stands on the straight line DA: the angles GHD and GHA together equal two right angles",
+     "reason": "GH stands on the straight line DA: the angles GHD and GHA together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -10101,7 +10285,11 @@
        "q:EFGH"
       ]
      ],
-     "reason": "the figure EFGH is the square on EF"
+     "reason": "the figure EFGH is the square on EF, so that: add the square on FG",
+     "aux": {
+      "for": "ax.add",
+      "at": "s132"
+     }
     },
     {
      "id": "s129",
@@ -10120,7 +10308,11 @@
        "q:EFGH"
       ]
      ],
-     "reason": "the figure EFGH is the square on FG",
+     "reason": "the figure EFGH is the square on FG, so that: add the square on FG",
+     "aux": {
+      "for": "ax.add",
+      "at": "s132"
+     },
      "pick": {
       "goal": "=:Sq",
       "menu": [
@@ -10147,7 +10339,11 @@
        "q:EFGH"
       ]
      ],
-     "reason": "the figure EFGH is the square on GH",
+     "reason": "the figure EFGH is the square on GH, so that: add the square on GH",
+     "aux": {
+      "for": "ax.add",
+      "at": "s133"
+     },
      "pick": {
       "goal": "=:Sq",
       "menu": [
@@ -10174,7 +10370,11 @@
        "q:EFGH"
       ]
      ],
-     "reason": "the figure EFGH is the square on HE",
+     "reason": "the figure EFGH is the square on HE, so that: add the square on HE",
+     "aux": {
+      "for": "ax.add",
+      "at": "s134"
+     },
      "pick": {
       "goal": "=:Sq",
       "menu": [
@@ -10340,7 +10540,11 @@
        ]
       ]
      ],
-     "reason": "the diameter of the parallelogram AEOH bisects it",
+     "reason": "the diameter of the parallelogram AEOH bisects it, so that: the diameter bisects AEOH: put AEH for its equal EHO",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s157"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -10420,7 +10624,11 @@
        ]
       ]
      ],
-     "reason": "the diameter of the parallelogram EBFO bisects it",
+     "reason": "the diameter of the parallelogram EBFO bisects it, so that: the diameter bisects EBFO: put EBF for its equal EFO",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s154"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -10500,7 +10708,11 @@
        ]
       ]
      ],
-     "reason": "the diameter of the parallelogram OFCG bisects it",
+     "reason": "the diameter of the parallelogram OFCG bisects it, so that: the diameter bisects OFCG: put FCG for its equal FGO",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s155"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -10580,7 +10792,11 @@
        ]
       ]
      ],
-     "reason": "the diameter of the parallelogram HOGD bisects it",
+     "reason": "the diameter of the parallelogram HOGD bisects it, so that: the diameter bisects HOGD: put GDH for its equal GHO",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s156"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [

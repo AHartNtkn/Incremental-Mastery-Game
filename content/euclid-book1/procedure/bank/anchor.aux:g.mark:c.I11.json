@@ -1,0 +1,126 @@
+{
+ "id": "anchor.aux:g.mark:c.I11",
+ "family": "anchor.aux:g.mark:c.I11",
+ "item": null,
+ "anchor_of": "g.mark",
+ "written_anchor": "aux:g.mark:c.I11",
+ "taken_from": "square_about_a_circle",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "o2": {
+   "ray": [
+    "A",
+    "O"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.401519225,
+    0.482635182
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.598480775,
+    0.517364818
+   ]
+  },
+  "d1": {
+   "seg": "AO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.mark",
+     "inputs": [
+      "given:o1",
+      "given:o2",
+      "given:O",
+      "given:A",
+      "given:A",
+      "given:O"
+     ],
+     "result": {
+      "pt": "C",
+      "at": [
+       0.204557675,
+       0.447905546
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "A",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark C where AO produced meets the circle again: AC is a diameter, so that: at the centre O draw OE at right angles to AC",
+     "aux": {
+      "for": "c.I11",
+      "at": "s4"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I11",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.470978497,
+       0.088712082
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AOE"
+        ]
+       ]
+      ]
+     },
+     "reason": "at the centre O draw OE at right angles to AC, so that: at B draw BM at right angles to the diameter",
+     "free": "either side of AC: the same construction"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:O"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join EO"
+    }
+   ]
+  }
+ ]
+}

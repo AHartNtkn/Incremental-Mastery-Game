@@ -374,6 +374,13 @@ def judge(P, rule, vals, result):
 
 # ---------------------------------------------------------------- Σ_D and the split (§7.3 step 3)
 
+def _negative(s):
+    """A commit that the card named by its pick is not the one: its unit is that card's pick (note 149 R2),
+    and its rule (the subject's negative-commit production) is no step type of its own."""
+    pk = s.get("pick")
+    return isinstance(pk, dict) and pk.get("card") not in (None, s.get("rule"))
+
+
 def step_types(steps, P):
     """The step types a trace uses: calls as their callee node, a supposition as the step of
     supposing plus its argument's steps (note 51), base steps excluded."""
@@ -387,11 +394,12 @@ def step_types(steps, P):
             t = "node:" + s["node"]
             if t not in out:
                 out.append(t)
-        elif s.get("rule") not in P.BASE and s.get("rule") not in out:
+        elif s.get("rule") not in P.BASE and s.get("rule") not in out and not _negative(s):
             out.append(s.get("rule"))
         if isinstance(s.get("pick"), dict):
-            # note 54 C2: a pick among rival results is its own step type, keyed by goal and option
-            t = f"pick:{s['pick'].get('goal')}:{s.get('rule')}"
+            # note 54 C2: a pick among rival results is its own step type, keyed by goal and option; a commit
+            # that a card is not the one is that card's pick, tested both ways (note 149 R2)
+            t = f"pick:{s['pick'].get('goal')}:{s['pick'].get('card') or s.get('rule')}"
             if t not in out:
                 out.append(t)
         if isinstance(s.get("aux"), dict):

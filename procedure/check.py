@@ -269,7 +269,8 @@ class Checker:
             if "pick" in st:
                 pk = st["pick"]
                 menu = pk.get("menu") if isinstance(pk, dict) else None
-                if not isinstance(menu, list) or len(menu) < 2 or st["rule"] not in menu or not str(pk.get("goal", "")).strip():
+                card = pk.get("card") or st["rule"] if isinstance(pk, dict) else st["rule"]
+                if not isinstance(menu, list) or len(menu) < 2 or card not in menu or not str(pk.get("goal", "")).strip():
                     self.fail(f"Trace: {at} records a pick without a goal and a menu of at least two that holds its rule (note 54 C1)")
                 elif pk.get("complete") is False:
                     self.fail(f"Trace: {at} pick menu was not computed to the end; an outstanding obligation (note 54 C3)")

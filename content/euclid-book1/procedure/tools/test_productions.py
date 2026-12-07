@@ -600,3 +600,22 @@ class Trichotomy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NotTheCard(unittest.TestCase):
+    """Note 149 R2: the commit that a card is not the one at a site where it has a binding of the needed
+    statement's kind but none concluding the statement needed."""
+    def site(self):
+        A, B, C = pt("A", 0.1, 0.1), pt("B", 0.5, 0.1), pt("C", 0.2, 0.5)
+        D, E, F = pt("D", 0.6, 0.6), pt("E", 1.0, 0.6), pt("F", 0.7, 1.0)
+        facts = [P.eq(["s:AB"], ["s:DE"]), P.eq(["s:BC"], ["s:EF"]), P.eq(["a:ABC"], ["a:DEF"])]
+        return [A, B, C, D, E, F, {"seg": "AB"}, {"seg": "BC"}, {"seg": "AC"}, {"seg": "DE"}, {"seg": "EF"},
+                {"seg": "DF"}] + facts
+
+    def test_negative_holds(self):
+        r = {"not": "I.4", "needed": P.eq(["s:AB"], ["s:AC"])}
+        self.assertTrue(P.PRODUCTIONS["pick.not"]["check"](self.site(), r))
+
+    def test_positive_refused(self):
+        r = {"not": "I.4", "needed": P.eq(["s:AC"], ["s:DF"])}
+        self.assertFalse(P.PRODUCTIONS["pick.not"]["check"](self.site(), r))

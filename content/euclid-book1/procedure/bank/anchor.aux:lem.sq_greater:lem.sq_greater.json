@@ -1,0 +1,364 @@
+{
+ "id": "anchor.aux:lem.sq_greater:lem.sq_greater",
+ "family": "anchor.aux:lem.sq_greater:lem.sq_greater",
+ "item": null,
+ "anchor_of": "lem.sq_greater",
+ "written_anchor": "aux:lem.sq_greater:lem.sq_greater",
+ "taken_from": "less_chord_farther",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:AE"
+   ],
+   [
+    "s:CF"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:CO"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.233459835,
+    0.401608201
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.684889341,
+    0.612113237
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.46838299,
+    0.487113237
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "S:AE",
+    "S:EO"
+   ],
+   [
+    "S:AO"
+   ]
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.411385937491,
+    0.334957605691
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
+     ]
+    ]
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "S:CF",
+    "S:FO"
+   ],
+   [
+    "S:CO"
+   ]
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.604422566636,
+    0.671485776638
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.589312041,
+    0.26830701
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.523955794,
+    0.730858315
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "seg": "CD"
+  },
+  "d3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "EO"
+  },
+  "d5": {
+   "seg": "AO"
+  },
+  "d6": {
+   "seg": "BO"
+  },
+  "d7": {
+   "seg": "FO"
+  },
+  "d8": {
+   "seg": "CO"
+  },
+  "d9": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ],
+  "l2": [
+   "line",
+   "CFD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "S:AE"
+      ],
+      [
+       "S:CF"
+      ]
+     ],
+     "reason": "the greater straight line has the greater square: the square on AE is greater than the square on CF, so that: the greater square stands on the greater straight line: OF is greater than OE",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s51"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO"
+      ],
+      [
+       "S:CO"
+      ]
+     ],
+     "reason": "OC equals OA, so the squares on them are equal, so that: the greater square stands on the greater straight line: OF is greater than OE"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h3",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:CO"
+      ]
+     ],
+     "reason": "so the square on OC equals the squares on OE and EA"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s3",
+      "given:h4"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:CF",
+       "S:FO"
+      ]
+     ],
+     "reason": "so the squares on OE, EA together equal the squares on OF, FC together"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.common",
+     "inputs": [
+      "given:O",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OE is common"
+    },
+    {
+     "id": "s6",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EO"
+      ],
+      [
+       "S:EO"
+      ]
+     ],
+     "reason": "so the square on OE is the square on OE, so that: the greater square stands on the greater straight line: OF is greater than OE"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s1",
+      "step:s6"
+     ],
+     "result": [
+      ">",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:CF",
+       "S:EO"
+      ]
+     ],
+     "reason": "add the square on OE to both: the squares on AE, OE together are greater than the squares on CF, OE together"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": [
+      ">",
+      [
+       "S:CF",
+       "S:FO"
+      ],
+      [
+       "S:CF",
+       "S:EO"
+      ]
+     ],
+     "reason": "the squares on OE, EA together equal the squares on OF, FC together: so the squares on OF, FC together are greater than the squares on CF, OE together"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      ">",
+      [
+       "S:FO"
+      ],
+      [
+       "S:EO"
+      ]
+     ],
+     "reason": "take the square on CF from both: the square on OF is greater than the square on OE"
+    },
+    {
+     "id": "s10",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      ">",
+      [
+       "s:FO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "the greater square stands on the greater straight line: OF is greater than OE, so that: the perpendicular OF from the centre on CD is greater than the perpendicular OE on AB: CD, the less, is farther from the centre (III Def. 5)"
+    }
+   ]
+  }
+ ]
+}

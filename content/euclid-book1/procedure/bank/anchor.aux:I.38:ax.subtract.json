@@ -1,0 +1,267 @@
+{
+ "id": "anchor.aux:I.38:ax.subtract",
+ "family": "anchor.aux:I.38:ax.subtract",
+ "item": null,
+ "anchor_of": "I.38",
+ "written_anchor": "aux:I.38:ax.subtract",
+ "taken_from": "trapezium_middle_triangles",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BF"
+   ],
+   [
+    "s:CF"
+   ]
+  ],
+  "h2": [
+   "par",
+   "BC",
+   "EK"
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.258088235,
+    0.323529412
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.533088235,
+    0.323529412
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.808088235,
+    0.323529412
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.484558824,
+    0.582352941
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    1.034558824,
+    0.582352941
+   ],
+   "facts": [
+    [
+     "par",
+     "BC",
+     "EK"
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.308088235,
+    0.723529412
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.608088235,
+    0.723529412
+   ]
+  },
+  "h3": [
+   "=",
+   [
+    "t:ACF"
+   ],
+   [
+    "t:BDF"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  },
+  "d6": {
+   "seg": "BD"
+  },
+  "d7": {
+   "seg": "EF"
+  },
+  "d8": {
+   "seg": "AF"
+  },
+  "d9": {
+   "seg": "DF"
+  },
+  "d10": {
+   "seg": "EK"
+  },
+  "l1": [
+   "line",
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "BED"
+  ],
+  "l3": [
+   "line",
+   "BFC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.38",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:B",
+      "given:F",
+      "given:F",
+      "given:C",
+      "given:E",
+      "given:E",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BEF"
+      ],
+      [
+       "t:CEF"
+      ]
+     ],
+     "reason": "BF equals FC, on one straight line, and E is on the parallel to BC: the triangles EBF and EFC are equal, so that: take the equal triangles EFC and EFB away: the triangles AEF and DEF are equal",
+     "aux": {
+      "for": "ax.subtract",
+      "at": "s18"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:F",
+      "given:A",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACF"
+      ],
+      [
+       "t:AEF",
+       "t:CEF"
+      ]
+     ],
+     "reason": "E is on AC: the triangle AFC is made up of AFE and EFC"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:F",
+      "given:D",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDF"
+      ],
+      [
+       "t:BEF",
+       "t:DEF"
+      ]
+     ],
+     "reason": "E is on DB: the triangle DFB is made up of DFE and EFB"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h3",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "t:AEF",
+       "t:CEF"
+      ],
+      [
+       "t:BDF"
+      ]
+     ],
+     "reason": "put AFE and EFC for the triangle AFC"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "t:AEF",
+       "t:CEF"
+      ],
+      [
+       "t:BEF",
+       "t:DEF"
+      ]
+     ],
+     "reason": "put DFE and EFB for the triangle DFB: AFE with EFC equals DFE with EFB"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subtract",
+     "inputs": [
+      "step:s5",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "t:AEF"
+      ],
+      [
+       "t:DEF"
+      ]
+     ],
+     "reason": "take the equal triangles EFC and EFB away: the triangles AEF and DEF are equal"
+    }
+   ]
+  }
+ ]
+}

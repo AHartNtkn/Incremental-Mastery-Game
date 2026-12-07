@@ -4,71 +4,129 @@
  "item": null,
  "anchor_of": "g.join",
  "written_anchor": "aux:g.join:I.13",
- "taken_from": "circle_about_a_triangle",
+ "taken_from": "square_on_diagonal",
  "params": {},
  "givens": {
-  "F": {
-   "pt": "F",
-   "at": [
-    0.51,
-    0.495757576
-   ],
-   "on": [
-    {
-     "seg": "DK"
-    },
-    {
-     "ray": [
-      "L",
-      "E"
-     ]
-    }
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.48,
-    0.72
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.395,
-    0.555
+    0.3,
+    0.55
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.31,
-    0.39
+    0.585,
+    0.685
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    },
+    {
+     "ray": [
+      "F",
+      "O"
+     ]
+    }
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.51,
+    0.475
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.435,
+    0.265
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    },
+    {
+     "ray": [
+      "F",
+      "O"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72,
+    0.4
    ]
   },
   "d1": {
-   "seg": "AB"
+   "seg": "AC"
   },
-  "K": {
-   "pt": "K",
+  "F": {
+   "pt": "F",
    "at": [
-    0.725,
-    0.385
+    0.66,
+    0.895
    ]
   },
   "d2": {
-   "seg": "DK"
+   "seg": "FO"
   },
   "d3": {
-   "seg": "BF"
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "DF"
+  },
+  "d5": {
+   "seg": "BC"
+  },
+  "d6": {
+   "seg": "CD"
+  },
+  "d7": {
+   "seg": "AD"
   },
   "l1": [
    "line",
-   "ADB"
+   "AOC"
   ],
   "l2": [
    "line",
-   "DFK"
+   "FBO"
+  ],
+  "l3": [
+   "line",
+   "DOF"
+  ],
+  "l4": [
+   "line",
+   "FBOD"
   ]
  },
  "traces": [
@@ -79,26 +137,26 @@
      "id": "s1",
      "rule": "g.join",
      "inputs": [
-      "given:F",
-      "given:A"
+      "given:A",
+      "given:B"
      ],
      "result": {
-      "seg": "AF"
+      "seg": "AB"
      },
-     "reason": "join FA, so that: FD stands on AB: the angles FDA and FDB together equal two right angles",
+     "reason": "join AB, so that: AO stands on the straight line BD: the angles AOB and AOD together equal two right angles",
      "aux": {
       "for": "I.13",
-      "at": "s15"
+      "at": "s25"
      }
     },
     {
      "id": "s2",
      "rule": "I.13",
      "inputs": [
-      "given:F",
-      "given:D",
       "given:A",
-      "given:B"
+      "given:O",
+      "given:B",
+      "given:D"
      ],
      "result": [
       "=",
@@ -107,11 +165,11 @@
        "R"
       ],
       [
-       "a:ADF",
-       "a:BDF"
+       "a:AOB",
+       "a:AOD"
       ]
      ],
-     "reason": "FD stands on AB: the angles FDA and FDB together equal two right angles"
+     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles, so that: CO, OD equal AO, OD and contain equal angles: CD equals AD"
     }
    ]
   }

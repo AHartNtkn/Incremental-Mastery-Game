@@ -1,0 +1,204 @@
+{
+ "id": "anchor.aux:c.I1:I.8",
+ "family": "anchor.aux:c.I1:I.8",
+ "item": null,
+ "anchor_of": "c.I1",
+ "written_anchor": "aux:c.I1:I.8",
+ "taken_from": "square_on_diagonal",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.55
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72,
+    0.4
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.51,
+    0.475
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:CO"
+   ]
+  ],
+  "d1": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I1",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.639903810568,
+       0.838730669589
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AC"
+        ],
+        [
+         "s:AF"
+        ]
+       ],
+       [
+        "=",
+        [
+         "s:AC"
+        ],
+        [
+         "s:CF"
+        ]
+       ]
+      ]
+     },
+     "reason": "on AC describe the equilateral triangle AFC, so that: AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal",
+     "free": "either side of AC: the same argument",
+     "aux": {
+      "for": "I.8",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "draw its side AF"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "CF"
+     },
+     "reason": "draw its side CF"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "given:O"
+     ],
+     "result": {
+      "seg": "FO"
+     },
+     "reason": "join FO, so that: AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AF"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "FA and FC both equal AC, so FA equals FC"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "s:FO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "FO is common to the triangles AOF and COF"
+    },
+    {
+     "id": "s7",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "step:s6",
+      "step:s5",
+      "given:A",
+      "given:O",
+      "step:s1",
+      "given:C",
+      "given:O",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOF"
+      ],
+      [
+       "a:COF"
+      ]
+     ],
+     "reason": "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal, so that: AO, OB equal CO, OB and contain equal angles: AB equals CB"
+    }
+   ]
+  }
+ ]
+}

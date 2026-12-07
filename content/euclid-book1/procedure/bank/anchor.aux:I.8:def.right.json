@@ -1,0 +1,150 @@
+{
+ "id": "anchor.aux:I.8:def.right",
+ "family": "anchor.aux:I.8:def.right",
+ "item": null,
+ "anchor_of": "I.8",
+ "written_anchor": "aux:I.8:def.right",
+ "taken_from": "perpendicular_at_middle_through_centre",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:DO"
+   ],
+   [
+    "s:DO"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BO"
+   ],
+   [
+    "s:CO"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.316965638,
+    0.358712295
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.518642459,
+    0.39427336
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.493742333,
+    0.535488991
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72031928,
+    0.429834425
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "BO"
+  },
+  "d3": {
+   "seg": "CO"
+  },
+  "d4": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "BDC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:D",
+      "given:O",
+      "given:C",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDO"
+      ],
+      [
+       "a:CDO"
+      ]
+     ],
+     "reason": "BD, DO equal CD, DO, and the bases OB, OC are equal: the angles BDO and CDO are equal, so that: OD stands on BC making the adjacent angles equal: each is a right angle, so OD is the perpendicular to BC at its middle point D, and it passes through the centre O",
+     "aux": {
+      "for": "def.right",
+      "at": "s12"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.right",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:BDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:CDO"
+       ]
+      ]
+     ],
+     "reason": "OD stands on BC making the adjacent angles equal: each is a right angle, so OD is the perpendicular to BC at its middle point D, and it passes through the centre O"
+    }
+   ]
+  }
+ ]
+}

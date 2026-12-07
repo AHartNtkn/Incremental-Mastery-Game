@@ -84,7 +84,11 @@
        ]
       ]
      },
-     "reason": "bisect AB at M",
+     "reason": "bisect AB at M, so that: AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal",
+     "aux": {
+      "for": "I.38",
+      "at": "s6"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -120,7 +124,11 @@
        ]
       ]
      },
-     "reason": "bisect DC at N",
+     "reason": "bisect DC at N, so that: DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal",
+     "aux": {
+      "for": "I.38",
+      "at": "s7"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -204,7 +212,11 @@
        "t:BCM"
       ]
      ],
-     "reason": "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal",
+     "reason": "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal, so that: add the equals: AMD and DNM together equal MBC and NCM together",
+     "aux": {
+      "for": "ax.add",
+      "at": "s8"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [
@@ -240,7 +252,11 @@
        "t:DMN"
       ]
      ],
-     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal",
+     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal, so that: add the equals: AMD and DNM together equal MBC and NCM together",
+     "aux": {
+      "for": "ax.add",
+      "at": "s8"
+     },
      "pick": {
       "goal": "=:t",
       "menu": [

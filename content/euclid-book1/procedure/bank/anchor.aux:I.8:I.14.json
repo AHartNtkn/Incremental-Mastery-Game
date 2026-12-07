@@ -1,0 +1,247 @@
+{
+ "id": "anchor.aux:I.8:I.14",
+ "family": "anchor.aux:I.8:I.14",
+ "item": null,
+ "anchor_of": "I.8",
+ "written_anchor": "aux:I.8:I.14",
+ "taken_from": "rhombus_diagonal_through_middle",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:CO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:DO"
+   ],
+   [
+    "s:DO"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.234634421,
+    0.27733184
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.371442478,
+    0.653208889
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.765365579,
+    0.72266816
+   ]
+  },
+  "h4": [
+   "=",
+   [
+    "a:AOB"
+   ],
+   [
+    "a:BOC"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.628557522,
+    0.346791111
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  },
+  "d6": {
+   "seg": "BO"
+  },
+  "d7": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:A",
+      "given:O",
+      "given:D",
+      "given:C",
+      "given:O",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOD"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "AO, OD equal CO, OD, and the bases AD, CD are equal: the angles AOD and COD are equal, so that: at the point O of AO, the straight lines OB and OD on opposite sides of it make the adjacent angles together equal to two right angles, so OB and OD are in one straight line",
+     "aux": {
+      "for": "I.14",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.right",
+     "inputs": [
+      "given:h4",
+      "given:A",
+      "given:O",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:AOB"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:BOC"
+       ]
+      ]
+     ],
+     "reason": "BO stands on AC making the adjacent angles equal, so each is a right angle"
+    },
+    {
+     "id": "s3",
+     "rule": "def.right",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:O",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:AOD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:COD"
+       ]
+      ]
+     ],
+     "reason": "DO stands on AC making the adjacent angles equal, so each is a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOB",
+       "a:AOD"
+      ]
+     ],
+     "reason": "adding: the angles AOB and AOD together equal two right angles"
+    },
+    {
+     "id": "s5",
+     "rule": "I.14",
+     "inputs": [
+      "step:s4",
+      "given:A",
+      "given:O",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "line",
+      "BOD"
+     ],
+     "reason": "at the point O of AO, the straight lines OB and OD on opposite sides of it make the adjacent angles together equal to two right angles, so OB and OD are in one straight line"
+    }
+   ]
+  }
+ ]
+}

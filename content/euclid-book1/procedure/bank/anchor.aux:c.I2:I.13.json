@@ -1,0 +1,240 @@
+{
+ "id": "anchor.aux:c.I2:I.13",
+ "family": "anchor.aux:c.I2:I.13",
+ "item": null,
+ "anchor_of": "c.I2",
+ "written_anchor": "aux:c.I2:I.13",
+ "taken_from": "segment_and_sector_on_a_chord",
+ "params": {},
+ "givens": {
+  "X": {
+   "pt": "X",
+   "at": [
+    0.3405,
+    0.5935
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.3745,
+    0.4065
+   ]
+  },
+  "V": {
+   "pt": "V",
+   "at": [
+    0.6045,
+    0.4065
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.5105,
+    0.5935
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:MX"
+     ],
+     [
+      "s:MY"
+     ]
+    ]
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.5105,
+    0.9335
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:KMX"
+     ]
+    ]
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.6805,
+    0.5935
+   ]
+  },
+  "d1": {
+   "seg": "XY"
+  },
+  "d2": {
+   "seg": "UV"
+  },
+  "l1": [
+   "line",
+   "XMY"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I2",
+     "inputs": [
+      "given:X",
+      "given:U",
+      "given:V"
+     ],
+     "result": {
+      "pt": "Z",
+      "at": [
+       0.123955217289,
+       0.671013592876
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:UV"
+        ],
+        [
+         "s:XZ"
+        ]
+       ]
+      ]
+     },
+     "reason": "at the point X place XZ equal to the given radius UV, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s16"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:X",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "XZ"
+     },
+     "reason": "draw XZ"
+    },
+    {
+     "id": "s3",
+     "rule": "g.circle",
+     "inputs": [
+      "given:X",
+      "step:s1"
+     ],
+     "result": {
+      "circle": [
+       "X",
+       "Z"
+      ]
+     },
+     "reason": "with centre X and distance XZ describe a circle, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:M",
+      "given:K"
+     ],
+     "result": {
+      "seg": "KM"
+     },
+     "reason": "draw MK"
+    },
+    {
+     "id": "s5",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "given:X",
+      "step:s1",
+      "given:M",
+      "given:K"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.5105,
+       0.748419334
+      ],
+      "on": [
+       {
+        "circle": [
+         "X",
+         "Z"
+        ]
+       },
+       {
+        "seg": "KM"
+       }
+      ]
+     },
+     "reason": "mark O where the circle meets MK, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "step:s5",
+      "given:X"
+     ],
+     "result": {
+      "seg": "OX"
+     },
+     "reason": "join OX, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "step:s5",
+      "given:Y"
+     ],
+     "result": {
+      "seg": "OY"
+     },
+     "reason": "join OY, so that: OM stands on the straight line XY: the angles OMX and OMY together equal two right angles"
+    },
+    {
+     "id": "s8",
+     "rule": "I.13",
+     "inputs": [
+      "step:s5",
+      "given:M",
+      "given:X",
+      "given:Y"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:OMX",
+       "a:OMY"
+      ]
+     ],
+     "reason": "OM stands on the straight line XY: the angles OMX and OMY together equal two right angles, so that: XM, MO equal YM, MO and contain equal angles: OX equals OY"
+    }
+   ]
+  }
+ ]
+}

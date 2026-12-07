@@ -104,7 +104,11 @@
        "a:BAC"
       ]
      ],
-     "reason": "CA equals CB, so the base angles CAB and CBA of the triangle ABC are equal",
+     "reason": "CA equals CB, so the base angles CAB and CBA of the triangle ABC are equal, so that: the angle ABC equals the angle BAC: so the angle BCD is twice the angle BAC",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s3"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -145,7 +149,11 @@
        "a:BCD"
       ]
      ],
-     "reason": "AC of the triangle BAC is produced to D: the exterior angle BCD equals the interior opposite angles ABC and BAC together",
+     "reason": "AC of the triangle BAC is produced to D: the exterior angle BCD equals the interior opposite angles ABC and BAC together, so that: the angle ABC equals the angle BAC: so the angle BCD is twice the angle BAC",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s3"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -229,7 +237,11 @@
        "a:BDC"
       ]
      ],
-     "reason": "BC equals BD, so the base angles BCD and BDC of the triangle BCD are equal",
+     "reason": "BC equals BD, so the base angles BCD and BDC of the triangle BCD are equal, so that: so the angle BDC is twice the angle BAC",
+     "aux": {
+      "for": "ax.trans",
+      "at": "s5"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -317,7 +329,11 @@
        "a:DBE"
       ]
      ],
-     "reason": "AB of the triangle DAB is produced to E: the exterior angle DBE equals the interior opposite angles ADB and DAB together",
+     "reason": "AB of the triangle DAB is produced to E: the exterior angle DBE equals the interior opposite angles ADB and DAB together, so that: so the angle DBE equals the angles BDC and DAB together",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s9"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [

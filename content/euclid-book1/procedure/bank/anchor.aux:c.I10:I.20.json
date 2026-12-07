@@ -1,0 +1,166 @@
+{
+ "id": "anchor.aux:c.I10:I.20",
+ "family": "anchor.aux:c.I10:I.20",
+ "item": null,
+ "anchor_of": "c.I10",
+ "written_anchor": "aux:c.I10:I.20",
+ "taken_from": "three_equal_circles_touching",
+ "params": {},
+ "givens": {
+  "X": {
+   "pt": "X",
+   "at": [
+    0.37,
+    0.5
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.63,
+    0.5
+   ]
+  },
+  "d1": {
+   "seg": "XY"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:X",
+      "given:Y"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:MX"
+        ],
+        [
+         "s:MY"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect XY at M, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "aux": {
+      "for": "I.20",
+      "at": "s38"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.circle",
+     "inputs": [
+      "given:X",
+      "step:s1"
+     ],
+     "result": {
+      "circle": [
+       "X",
+       "M"
+      ]
+     },
+     "reason": "with centre X and distance XM, half the given diameter, describe a circle, so that: XN equals XM, the radius: N is on the circle with centre X"
+    },
+    {
+     "id": "s3",
+     "rule": "g.circle",
+     "inputs": [
+      "given:Y",
+      "step:s1"
+     ],
+     "result": {
+      "circle": [
+       "Y",
+       "M"
+      ]
+     },
+     "reason": "with centre Y and distance YM describe a circle, so that: the two sides XU, UY of the triangle XUY are together greater than XY"
+    },
+    {
+     "id": "s4",
+     "rule": "g.point",
+     "inputs": [
+      "step:s3",
+      "given:Y",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "U",
+      "at": [
+       0.585537381,
+       0.377839959
+      ],
+      "on": [
+       {
+        "circle": [
+         "Y",
+         "M"
+        ]
+       }
+      ]
+     },
+     "reason": "take any point U of the circle with centre Y other than M, so that: the two sides XU, UY of the triangle XUY are together greater than XY",
+     "free": "any point of the circle but M: the same argument (on the straight line XY produced, XU is XY and YU together, greater still)"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:X",
+      "step:s4"
+     ],
+     "result": {
+      "seg": "UX"
+     },
+     "reason": "join XU, so that: the two sides XU, UY of the triangle XUY are together greater than XY"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:Y",
+      "step:s4"
+     ],
+     "result": {
+      "seg": "UY"
+     },
+     "reason": "join YU, so that: the two sides XU, UY of the triangle XUY are together greater than XY"
+    },
+    {
+     "id": "s7",
+     "rule": "I.20",
+     "inputs": [
+      "given:X",
+      "step:s4",
+      "given:Y"
+     ],
+     "result": [
+      ">",
+      [
+       "s:UX",
+       "s:UY"
+      ],
+      [
+       "s:XY"
+      ]
+     ],
+     "reason": "the two sides XU, UY of the triangle XUY are together greater than XY, so that: so XU, UY together are greater than XM, MY together"
+    }
+   ]
+  }
+ ]
+}

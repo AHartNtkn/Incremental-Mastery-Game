@@ -1,0 +1,129 @@
+{
+ "id": "anchor.aux:I.32.sum:ax.doubles",
+ "family": "anchor.aux:I.32.sum:ax.doubles",
+ "item": null,
+ "anchor_of": "I.32.sum",
+ "written_anchor": "aux:I.32.sum:ax.doubles",
+ "taken_from": "quad_bisectors_angle",
+ "params": {},
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.511656885,
+    0.482373163
+   ],
+   "on": [
+    {
+     "seg": "AK"
+    },
+    {
+     "seg": "BL"
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.15,
+    0.2
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.85,
+    0.2
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.685312785691,
+    0.617959593114
+   ]
+  },
+  "d2": {
+   "seg": "AK"
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.502385619665,
+    0.490110741932
+   ]
+  },
+  "d3": {
+   "seg": "BL"
+  },
+  "l1": [
+   "line",
+   "AOK"
+  ],
+  "l2": [
+   "line",
+   "BOL"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:AOB",
+       "a:BAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOB together equal two right angles, so that: doubling: twice these three angles equal four right angles",
+     "aux": {
+      "for": "ax.doubles",
+      "at": "s24"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:AOB",
+       "a:AOB",
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "doubling: twice these three angles equal four right angles"
+    }
+   ]
+  }
+ ]
+}

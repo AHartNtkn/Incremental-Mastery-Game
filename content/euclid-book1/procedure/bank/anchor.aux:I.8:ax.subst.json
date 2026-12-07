@@ -1,0 +1,234 @@
+{
+ "id": "anchor.aux:I.8:ax.subst",
+ "family": "anchor.aux:I.8:ax.subst",
+ "item": null,
+ "anchor_of": "I.8",
+ "written_anchor": "aux:I.8:ax.subst",
+ "taken_from": "isosceles_perpendiculars_bisect",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AO"
+   ],
+   [
+    "s:AO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:BO"
+   ],
+   [
+    "s:CO"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.436877889,
+    0.857983283
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.509731949,
+    0.444807372
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.28377338,
+    0.286589478
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.776177256,
+    0.373413567
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.338464207,
+    0.490698425
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.654975318,
+    0.546507874
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "BC"
+  },
+  "d4": {
+   "seg": "BE"
+  },
+  "d5": {
+   "seg": "CF"
+  },
+  "d6": {
+   "seg": "AO"
+  },
+  "l1": [
+   "line",
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "AFB"
+  ],
+  "l3": [
+   "line",
+   "BOE"
+  ],
+  "l4": [
+   "line",
+   "COF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.8",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:A",
+      "given:O",
+      "given:B",
+      "given:A",
+      "given:O",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOB"
+      ],
+      [
+       "a:AOC"
+      ]
+     ],
+     "reason": "in the same triangles the angles AOB and AOC, contained by the equal sides about O, are equal, so that: put the angle AOC for its equal AOB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s20"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "given:O",
+      "given:F",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOC",
+       "a:AOF"
+      ]
+     ],
+     "reason": "AO stands on the straight line FC: the angles AOF and AOC together equal two right angles, so that: both equal two right angles"
+    },
+    {
+     "id": "s3",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "given:O",
+      "given:E",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOB",
+       "a:AOE"
+      ]
+     ],
+     "reason": "AO stands on the straight line EB: the angles AOE and AOB together equal two right angles, so that: both equal two right angles"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOB",
+       "a:AOE"
+      ],
+      [
+       "a:AOC",
+       "a:AOF"
+      ]
+     ],
+     "reason": "both equal two right angles"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOC",
+       "a:AOE"
+      ],
+      [
+       "a:AOC",
+       "a:AOF"
+      ]
+     ],
+     "reason": "put the angle AOC for its equal AOB"
+    }
+   ]
+  }
+ ]
+}

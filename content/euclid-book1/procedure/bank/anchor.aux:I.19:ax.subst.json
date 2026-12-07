@@ -1,0 +1,164 @@
+{
+ "id": "anchor.aux:I.19:ax.subst",
+ "family": "anchor.aux:I.19:ax.subst",
+ "item": null,
+ "anchor_of": "I.19",
+ "written_anchor": "aux:I.19:ax.subst",
+ "taken_from": "touching_circles_common_tangent",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "a:AYT"
+   ],
+   [
+    "a:ATY"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.2,
+    0.2
+   ]
+  },
+  "T": {
+   "pt": "T",
+   "at": [
+    0.6,
+    0.2
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.572307692308,
+    0.301538461538
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AYT"
+     ]
+    ]
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "s:AP"
+   ],
+   [
+    "s:AT"
+   ]
+  ],
+  "P": {
+   "pt": "P",
+   "at": [
+    0.05,
+    0.45
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.45,
+    0.75
+   ]
+  },
+  "V": {
+   "pt": "V",
+   "at": [
+    0.554398614,
+    0.304093997
+   ]
+  },
+  "d1": {
+   "seg": "UV"
+  },
+  "d2": {
+   "circle": [
+    "A",
+    "P"
+   ]
+  },
+  "d3": {
+   "seg": "AT"
+  },
+  "d4": {
+   "seg": "AP"
+  },
+  "d5": {
+   "seg": "AY"
+  },
+  "l1": [
+   "line",
+   "UTV"
+  ],
+  "l2": [
+   "line",
+   "UYV"
+  ],
+  "l3": [
+   "line",
+   "TYU"
+  ],
+  "d6": {
+   "seg": "YT"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.19",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:T",
+      "given:Y"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AT"
+      ],
+      [
+       "s:AY"
+      ]
+     ],
+     "reason": "the greater angle has the greater side opposite it: AT is greater than AY, so that: AT is the radius: so AY is less than the radius",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s12/s6"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AP"
+      ],
+      [
+       "s:AY"
+      ]
+     ],
+     "reason": "AT is the radius: so AY is less than the radius"
+    }
+   ]
+  }
+ ]
+}

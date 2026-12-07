@@ -1,0 +1,226 @@
+{
+ "id": "anchor.aux:I.30:I.41",
+ "family": "anchor.aux:I.30:I.41",
+ "item": null,
+ "anchor_of": "I.30",
+ "written_anchor": "aux:I.30:I.41",
+ "taken_from": "two_triangles_half_parallelogram",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AB",
+   "EF"
+  ],
+  "h2": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.149700213,
+    0.323337787
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.699700213,
+    0.323337787
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.197583033,
+    0.454894754
+   ],
+   "on": [
+    {
+     "ray": [
+      "K",
+      "P"
+     ]
+    },
+    {
+     "seg": "AD"
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.747583033,
+    0.454894754
+   ],
+   "on": [
+    {
+     "seg": "KP"
+    },
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.83650827,
+    0.699214836
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.28650827,
+    0.699214836
+   ]
+  },
+  "h3": [
+   "par",
+   "CF",
+   "DE"
+  ],
+  "P": {
+   "pt": "P",
+   "at": [
+    0.527583033,
+    0.454894754
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AP"
+  },
+  "d6": {
+   "seg": "BP"
+  },
+  "d7": {
+   "seg": "CP"
+  },
+  "d8": {
+   "seg": "DP"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    1.077583033,
+    0.454894754
+   ]
+  },
+  "d9": {
+   "seg": "KP"
+  },
+  "d10": {
+   "seg": "EK"
+  },
+  "l1": [
+   "line",
+   "EPK"
+  ],
+  "l2": [
+   "line",
+   "AED"
+  ],
+  "l3": [
+   "line",
+   "PFK"
+  ],
+  "l4": [
+   "line",
+   "BFC"
+  ],
+  "d11": {
+   "seg": "EF"
+  },
+  "l5": [
+   "line",
+   "KFPE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.30",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:A",
+      "given:B",
+      "given:E",
+      "given:F",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "par",
+      "CD",
+      "EF"
+     ],
+     "reason": "EF and DC are both parallel to AB, so they are parallel to one another, so that: the parallelogram DCFE and the triangle PCD are on the same base DC and between the same parallels DC and EF: the parallelogram is double of the triangle",
+     "aux": {
+      "for": "I.41",
+      "at": "s20"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:E",
+      "given:F",
+      "given:C",
+      "given:D",
+      "step:s1",
+      "given:h3"
+     ],
+     "result": [
+      "pg",
+      "CDEF"
+     ],
+     "reason": "EF is parallel to DC and ED to FC: EFCD is a parallelogram"
+    },
+    {
+     "id": "s3",
+     "rule": "I.41",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "given:D",
+      "given:C",
+      "given:F",
+      "given:E",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "q:CDEF"
+      ],
+      [
+       "t:CDP",
+       "t:CDP"
+      ]
+     ],
+     "reason": "the parallelogram DCFE and the triangle PCD are on the same base DC and between the same parallels DC and EF: the parallelogram is double of the triangle, so that: add the equals: the parallelograms ABFE and EFCD together are double of the triangles PAB and PCD together"
+    }
+   ]
+  }
+ ]
+}

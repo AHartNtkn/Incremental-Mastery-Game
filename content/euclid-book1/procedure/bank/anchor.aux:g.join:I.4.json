@@ -4,64 +4,92 @@
  "item": null,
  "anchor_of": "g.join",
  "written_anchor": "aux:g.join:I.4",
- "taken_from": "square_opposite_sides_parallel",
+ "taken_from": "parallelograms_two_sides_and_angle",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
-   "at": [
-    0.297210106,
-    0.210386017
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.702789894,
-    0.789613983
-   ]
-  },
-  "h1": [
-   "sq",
-   "ABCD"
-  ],
   "B": {
    "pt": "B",
    "at": [
-    0.789613983,
-    0.297210106
+    0.401839258,
+    0.429454644
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.210386017,
-    0.702789894
+    0.158160742,
+    0.570545356
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.106396933,
+    0.377360191
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.665843685,
+    0.294462555
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.858679968,
+    0.524275888
    ]
   },
   "h2": [
-   "sq",
-   "ABCD"
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:EH"
+   ]
   ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.581320032,
+    0.475724112
+   ]
+  },
   "h3": [
-   "sq",
-   "ABCD"
-  ],
-  "h4": [
-   "sq",
-   "ABCD"
+   "=",
+   [
+    "a:BAD"
+   ],
+   [
+    "a:FEH"
+   ]
   ],
   "d1": {
    "seg": "AB"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AD"
   },
   "d3": {
-   "seg": "CD"
+   "seg": "EF"
   },
   "d4": {
-   "seg": "AD"
+   "seg": "EH"
+  },
+  "d5": {
+   "seg": "FH"
   }
  },
  "traces": [
@@ -72,158 +100,71 @@
      "id": "s1",
      "rule": "g.join",
      "inputs": [
-      "given:A",
-      "given:C"
+      "given:B",
+      "given:D"
      ],
      "result": {
-      "seg": "AC"
+      "seg": "BD"
      },
-     "reason": "join the diagonal AC, so that: AB, BC equal CD, DA and contain equal angles: the triangles ABC and CDA are equal in every respect",
-     "free": "either diagonal: AC or BD, the same argument with the letters moved round",
+     "reason": "join the diameter BD, so that: the triangles ABD and EFH have AB, AD equal to EF, EH and the included angles equal: the triangles are equal",
      "aux": {
       "for": "I.4",
-      "at": "s8"
+      "at": "s20"
      }
     },
     {
      "id": "s2",
-     "rule": "def.square",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AB"
-      ],
-      [
-       "s:CD"
-      ]
-     ],
-     "reason": "a square has all its sides equal: AB equals CD"
-    },
-    {
-     "id": "s3",
-     "rule": "def.square",
-     "inputs": [
-      "given:h2"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AD"
-      ],
-      [
-       "s:BC"
-      ]
-     ],
-     "reason": "BC equals DA"
-    },
-    {
-     "id": "s4",
-     "rule": "def.square",
-     "inputs": [
-      "given:h3"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABC"
-      ]
-     ],
-     "reason": "a square has all its angles right angles: ABC is right"
-    },
-    {
-     "id": "s5",
-     "rule": "def.square",
-     "inputs": [
-      "given:h4"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ADC"
-      ]
-     ],
-     "reason": "a square has all its angles right angles: CDA is right"
-    },
-    {
-     "id": "s6",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s4",
-      "step:s5"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ADC"
-      ]
-     ],
-     "reason": "both are right angles, so the angles ABC and CDA are equal"
-    },
-    {
-     "id": "s7",
      "rule": "I.4",
      "inputs": [
-      "step:s2",
-      "step:s3",
-      "step:s6",
+      "given:h1",
+      "given:h2",
+      "given:h3",
       "given:A",
       "given:B",
-      "given:C",
-      "given:A",
-      "given:C",
-      "given:D"
+      "given:D",
+      "given:E",
+      "given:F",
+      "given:H"
      ],
      "result": [
       [
        "=",
        [
-        "s:AC"
+        "s:BD"
        ],
        [
-        "s:AC"
+        "s:FH"
        ]
       ],
       [
        "=",
        [
-        "a:ACD"
+        "a:ABD"
        ],
        [
-        "a:BAC"
+        "a:EFH"
        ]
       ],
       [
        "=",
        [
-        "a:ACB"
+        "a:ADB"
        ],
        [
-        "a:CAD"
+        "a:EHF"
        ]
       ],
       [
        "=",
        [
-        "t:ABC"
+        "t:ABD"
        ],
        [
-        "t:ACD"
+        "t:EFH"
        ]
       ]
      ],
-     "reason": "AB, BC equal CD, DA and contain equal angles: the triangles ABC and CDA are equal in every respect"
+     "reason": "the triangles ABD and EFH have AB, AD equal to EF, EH and the included angles equal: the triangles are equal, so that: doubles of equals: twice the triangle ABD equals twice the triangle EFH"
     }
    ]
   }

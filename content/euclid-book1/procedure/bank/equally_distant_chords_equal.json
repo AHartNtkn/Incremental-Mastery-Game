@@ -129,7 +129,11 @@
        ]
       ]
      },
-     "reason": "from the centre O draw OE perpendicular to AB",
+     "reason": "from the centre O draw OE perpendicular to AB, so that: OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s10"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -173,7 +177,11 @@
        ]
       ]
      },
-     "reason": "from the centre P draw PF perpendicular to CD",
+     "reason": "from the centre P draw PF perpendicular to CD, so that: PF stands on the straight line CD: the angles PFC and PFD together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s22"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -321,7 +329,11 @@
        "a:BEO"
       ]
      ],
-     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles, so that: the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB",
+     "aux": {
+      "for": "I.47",
+      "at": "s14"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -451,7 +463,11 @@
        "S:AO"
       ]
      ],
-     "reason": "the triangle OEA is right-angled at E: the square on OA equals the squares on OE and EA"
+     "reason": "the triangle OEA is right-angled at E: the square on OA equals the squares on OE and EA, so that: equal squares stand on equal straight lines: AE equals EB",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s20"
+     }
     },
     {
      "id": "s14",
@@ -472,7 +488,11 @@
        "S:BO"
       ]
      ],
-     "reason": "the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB",
+     "reason": "the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB, so that: equal squares stand on equal straight lines: AE equals EB",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s20"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -530,7 +550,11 @@
        "S:BO"
       ]
      ],
-     "reason": "so the squares on OB and OA are equal",
+     "reason": "so the squares on OB and OA are equal, so that: equal squares stand on equal straight lines: AE equals EB",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s20"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -646,7 +670,11 @@
        "s:BE"
       ]
      ],
-     "reason": "equal squares stand on equal straight lines: AE equals EB",
+     "reason": "equal squares stand on equal straight lines: AE equals EB, so that: EB equals AE: so AB is twice AE",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s43"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -700,7 +728,11 @@
        "a:DFP"
       ]
      ],
-     "reason": "PF stands on the straight line CD: the angles PFC and PFD together equal two right angles",
+     "reason": "PF stands on the straight line CD: the angles PFC and PFD together equal two right angles, so that: the triangle PFD is right-angled at F: the square on PD equals the squares on PF and FD",
+     "aux": {
+      "for": "I.47",
+      "at": "s26"
+     },
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -839,7 +871,11 @@
        "S:CP"
       ]
      ],
-     "reason": "the triangle PFC is right-angled at F: the square on PC equals the squares on PF and FC",
+     "reason": "the triangle PFC is right-angled at F: the square on PC equals the squares on PF and FC, so that: equal squares stand on equal straight lines: CF equals FD",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s32"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -873,7 +909,11 @@
        "S:DP"
       ]
      ],
-     "reason": "the triangle PFD is right-angled at F: the square on PD equals the squares on PF and FD",
+     "reason": "the triangle PFD is right-angled at F: the square on PD equals the squares on PF and FD, so that: equal squares stand on equal straight lines: CF equals FD",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s32"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -939,7 +979,11 @@
        "S:DP"
       ]
      ],
-     "reason": "so the squares on PD and PC are equal",
+     "reason": "so the squares on PD and PC are equal, so that: equal squares stand on equal straight lines: CF equals FD",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s32"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1064,7 +1108,11 @@
        "s:DF"
       ]
      ],
-     "reason": "equal squares stand on equal straight lines: CF equals FD",
+     "reason": "equal squares stand on equal straight lines: CF equals FD, so that: FD equals CF: so CD is twice CF",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s45"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -1170,7 +1218,11 @@
        "S:CP"
       ]
      ],
-     "reason": "OA equals PC, so the squares on them are equal",
+     "reason": "OA equals PC, so the squares on them are equal, so that: equal squares stand on equal straight lines: AE equals CF",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s40"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1265,7 +1317,11 @@
        "S:FP"
       ]
      ],
-     "reason": "OE equals PF, so the squares on them are equal",
+     "reason": "OE equals PF, so the squares on them are equal, so that: equal squares stand on equal straight lines: AE equals CF",
+     "aux": {
+      "for": "lem.equal_squares",
+      "at": "s40"
+     },
      "pick": {
       "goal": "=:S",
       "menu": [
@@ -1326,7 +1382,11 @@
        "s:CF"
       ]
      ],
-     "reason": "equal squares stand on equal straight lines: AE equals CF",
+     "reason": "equal squares stand on equal straight lines: AE equals CF, so that: doubles of equals are equal: twice AE equals twice CF",
+     "aux": {
+      "for": "ax.doubles",
+      "at": "s41"
+     },
      "pick": {
       "goal": "=:s",
       "menu": [

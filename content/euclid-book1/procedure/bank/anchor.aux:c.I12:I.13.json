@@ -1,0 +1,128 @@
+{
+ "id": "anchor.aux:c.I12:I.13",
+ "family": "anchor.aux:c.I12:I.13",
+ "item": null,
+ "anchor_of": "c.I12",
+ "written_anchor": "aux:c.I12:I.13",
+ "taken_from": "equal_chords_equally_distant",
+ "params": {},
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.362074331,
+    0.522986893
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.202326586,
+    0.464843469
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.393463965,
+    0.355909992
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d3": {
+   "seg": "AO"
+  },
+  "d4": {
+   "seg": "BO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I12",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.297895275138,
+       0.410376730706
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AEO"
+        ]
+       ]
+      ]
+     },
+     "reason": "from the centre O draw OE perpendicular to AB, so that: OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "aux": {
+      "for": "I.13",
+      "at": "s10"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join OE"
+    },
+    {
+     "id": "s3",
+     "rule": "I.13",
+     "inputs": [
+      "given:O",
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles, so that: the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB"
+    }
+   ]
+  }
+ ]
+}

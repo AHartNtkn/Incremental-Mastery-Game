@@ -1,0 +1,135 @@
+{
+ "id": "anchor.aux:lem.sq_of_equal:ax.subst",
+ "family": "anchor.aux:lem.sq_of_equal:ax.subst",
+ "item": null,
+ "anchor_of": "lem.sq_of_equal",
+ "written_anchor": "aux:lem.sq_of_equal:ax.subst",
+ "taken_from": "square_eight_times",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "S:AB",
+    "S:BC"
+   ],
+   [
+    "S:AC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.464761527,
+    0.487174245
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.535238473,
+    0.512825755
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.509586963,
+    0.583302701
+   ],
+   "on": [
+    {
+     "circle": [
+      "B",
+      "A"
+     ]
+    },
+    {
+     "seg": "BK"
+    }
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.496761208,
+    0.618541174
+   ]
+  },
+  "d2": {
+   "seg": "BK"
+  },
+  "d3": {
+   "circle": [
+    "B",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "BCK"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB"
+      ],
+      [
+       "S:BC"
+      ]
+     ],
+     "reason": "BC equals BA, so the squares on them are equal, so that: put the square on AB for the square on BC: the square on AC is double the square on AB",
+     "aux": {
+      "for": "ax.subst",
+      "at": "s11"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:AB"
+      ],
+      [
+       "S:AC"
+      ]
+     ],
+     "reason": "put the square on AB for the square on BC: the square on AC is double the square on AB"
+    }
+   ]
+  }
+ ]
+}

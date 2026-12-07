@@ -1,0 +1,353 @@
+{
+ "id": "anchor.aux:I.13:lem.square_figure",
+ "family": "anchor.aux:I.13:lem.square_figure",
+ "item": null,
+ "anchor_of": "I.13",
+ "written_anchor": "aux:I.13:lem.square_figure",
+ "taken_from": "square_midpoint_squares",
+ "params": {},
+ "givens": {
+  "G": {
+   "pt": "G",
+   "at": [
+    0.404910891,
+    0.703919252
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.296080748,
+    0.404910891
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.200991639,
+    0.608830143
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.391169857,
+    0.200991639
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.595089109,
+    0.296080748
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:AHE",
+    "a:DHG"
+   ]
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.703919252,
+    0.595089109
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "s:EF"
+   ],
+   [
+    "s:FG"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:FG"
+   ],
+   [
+    "s:GH"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "s:EH"
+   ],
+   [
+    "s:GH"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:FEH"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:EFG"
+   ]
+  ],
+  "h7": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:FGH"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.799008361,
+    0.391169857
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.608830143,
+    0.799008361
+   ]
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "EF"
+  },
+  "d6": {
+   "seg": "FG"
+  },
+  "d7": {
+   "seg": "GH"
+  },
+  "d8": {
+   "seg": "EH"
+  },
+  "d9": {
+   "seg": "EG"
+  },
+  "d10": {
+   "seg": "FH"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ],
+  "l2": [
+   "line",
+   "BFC"
+  ],
+  "l3": [
+   "line",
+   "CGD"
+  ],
+  "l4": [
+   "line",
+   "DHA"
+  ],
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ],
+   "on": [
+    {
+     "seg": "EG"
+    },
+    {
+     "seg": "FH"
+    }
+   ]
+  },
+  "l5": [
+   "line",
+   "EOG"
+  ],
+  "l6": [
+   "line",
+   "FOH"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:G",
+      "given:H",
+      "given:D",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AHG",
+       "a:DHG"
+      ]
+     ],
+     "reason": "GH stands on the straight line DA: the angles GHD and GHA together equal two right angles, so that: the figure EFGH is the square on EF",
+     "aux": {
+      "for": "lem.square_figure",
+      "at": "s128"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:G",
+      "given:H",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AHE",
+       "a:EHG"
+      ],
+      [
+       "a:AHG"
+      ]
+     ],
+     "reason": "E lies inside the angle GHA, so that angle is made up of GHE and EHA"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AHE",
+       "a:DHG",
+       "a:EHG"
+      ]
+     ],
+     "reason": "put the angles GHE and EHA for GHA"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:EHG"
+      ]
+     ],
+     "reason": "put one right angle for the angles DHG and AHE"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EHG"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle GHE is a right angle"
+    },
+    {
+     "id": "s6",
+     "rule": "def.square_from",
+     "inputs": [
+      "given:E",
+      "given:F",
+      "given:G",
+      "given:H",
+      "given:h2",
+      "given:h3",
+      "given:h4",
+      "given:h5",
+      "given:h6",
+      "given:h7",
+      "step:s5"
+     ],
+     "result": [
+      "sq",
+      "EFGH"
+     ],
+     "reason": "EFGH has its four sides equal and its four angles right angles: it is a square"
+    },
+    {
+     "id": "s7",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "step:s6",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EF"
+      ],
+      [
+       "q:EFGH"
+      ]
+     ],
+     "reason": "the figure EFGH is the square on EF, so that: add the square on FG"
+    }
+   ]
+  }
+ ]
+}

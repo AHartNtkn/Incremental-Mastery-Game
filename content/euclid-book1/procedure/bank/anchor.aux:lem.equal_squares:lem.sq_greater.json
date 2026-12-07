@@ -1,0 +1,350 @@
+{
+ "id": "anchor.aux:lem.equal_squares:lem.sq_greater",
+ "family": "anchor.aux:lem.equal_squares:lem.sq_greater",
+ "item": null,
+ "anchor_of": "lem.equal_squares",
+ "written_anchor": "aux:lem.equal_squares:lem.sq_greater",
+ "taken_from": "less_chord_farther",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "S:CF"
+   ],
+   [
+    "S:DF"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.233459835,
+    0.401608201
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.411385937491,
+    0.334957605691
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AEO"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.589312041,
+    0.26830701
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "h2": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:BE"
+   ]
+  ],
+  "C": {
+   "pt": "C",
+   "at": [
+    0.684889341,
+    0.612113237
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.604422566636,
+    0.671485776638
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CFO"
+     ]
+    ]
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.523955794,
+    0.730858315
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "h3": [
+   ">",
+   [
+    "s:AB"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "CD"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.46838299,
+    0.487113237
+   ]
+  },
+  "d3": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "d4": {
+   "seg": "EO"
+  },
+  "d5": {
+   "seg": "AO"
+  },
+  "d6": {
+   "seg": "BO"
+  },
+  "d7": {
+   "seg": "FO"
+  },
+  "d8": {
+   "seg": "CO"
+  },
+  "d9": {
+   "seg": "DO"
+  },
+  "l1": [
+   "line",
+   "AEB"
+  ],
+  "l2": [
+   "line",
+   "CFD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CF"
+      ],
+      [
+       "s:DF"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines: CF equals FD, so that: the greater straight line has the greater square: the square on AE is greater than the square on CF",
+     "aux": {
+      "for": "lem.sq_greater",
+      "at": "s42"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE",
+       "s:BE"
+      ]
+     ],
+     "reason": "E is on AB: AB is AE and EB together"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE",
+       "s:AE"
+      ]
+     ],
+     "reason": "EB equals AE: so AB is twice AE"
+    },
+    {
+     "id": "s4",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:C",
+      "given:F",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CD"
+      ],
+      [
+       "s:CF",
+       "s:DF"
+      ]
+     ],
+     "reason": "F is on CD: CD is CF and FD together"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CD"
+      ],
+      [
+       "s:CF",
+       "s:CF"
+      ]
+     ],
+     "reason": "FD equals CF: so CD is twice CF"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h3",
+      "step:s3"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE",
+       "s:AE"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "AB is greater than CD: so twice AE is greater than CD"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE",
+       "s:AE"
+      ],
+      [
+       "s:CF",
+       "s:CF"
+      ]
+     ],
+     "reason": "and CD is twice CF"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.halves_unequal",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "the halves of unequals are unequal in the same order: AE is greater than CF"
+    },
+    {
+     "id": "s9",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      ">",
+      [
+       "S:AE"
+      ],
+      [
+       "S:CF"
+      ]
+     ],
+     "reason": "the greater straight line has the greater square: the square on AE is greater than the square on CF, so that: the greater square stands on the greater straight line: OF is greater than OE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "id": "anchor.aux:I.4:I.27",
+ "family": "anchor.aux:I.4:I.27",
+ "item": null,
+ "anchor_of": "I.4",
+ "written_anchor": "aux:I.4:I.27",
+ "taken_from": "square_opposite_sides_parallel",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:ADC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.297210106,
+    0.210386017
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.789613983,
+    0.297210106
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.702789894,
+    0.789613983
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.210386017,
+    0.702789894
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.4",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AC"
+       ],
+       [
+        "s:AC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACD"
+       ],
+       [
+        "a:BAC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACB"
+       ],
+       [
+        "a:CAD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ]
+     ],
+     "reason": "AB, BC equal CD, DA and contain equal angles: the triangles ABC and CDA are equal in every respect, so that: AC falls on AB and CD making the alternate angles BAC and ACD equal: AB is parallel to CD",
+     "aux": {
+      "for": "I.27",
+      "at": "s9"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.27",
+     "inputs": [
+      "step:s1#1",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:D",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "AC falls on AB and CD making the alternate angles BAC and ACD equal: AB is parallel to CD"
+    }
+   ]
+  }
+ ]
+}
