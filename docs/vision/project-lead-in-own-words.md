@@ -650,6 +650,12 @@ it*):
 
 > Approved.
 
+**2026-12-07 01:01 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVFAe8tfhaKhumpoukY1CK1t`). *Answering (ours):* the grade 4 thread's report that the rule for keying input choices (which choices are one skill) was sent to the outside researchers as ask 151.
+
+> So why is it being sent to external researchers? Like, what is the actual formal problem that you don't know how to solve?
+
+*What followed (ours):* the ask's undecided part was a definition we owe, not a mathematical problem; it was withdrawn and note 151 derives the rule.
+
 ## 12. Working arrangements
 
 These are about how the work runs, not the game. Listed so the record is

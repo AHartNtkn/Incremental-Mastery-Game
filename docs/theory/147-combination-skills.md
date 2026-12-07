@@ -117,7 +117,7 @@ records the choice wherever it is made, and its unit is keyed the same way, by t
 step it is for; what counts as base and as proposition-level is each subject's own declaration of its
 productions (Book I: `productions.PURPOSEFUL`).
 
-Whether keying by the step it is for gives one key per move of a method when the operation is not base is open: on grade 4's column methods it gives one move several keys by column ([ask 151](151-binding-skills-ask.md) §3), so grade 4 records no where-steps until that ask is answered.
+Whether keying by the step it is for gives one key per move of a method when the operation is not base is open: on grade 4's column methods it gives one move several keys by column ([note 151](151-binding-skills.md) §3), so grade 4 records no where-steps until note 151 settles it.
 
 This is computed, never typed. Book I's `tools/purposes.py` runs as each worked solution is written,
 stores `aux: {for, at}` on the step and puts the purpose into the step's reason (§7.16 rule 1: "what

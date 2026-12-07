@@ -1363,6 +1363,6 @@ failed the translation on one high finding and three medium ones.
     inputs: the next column, where a carry goes) is on no trace. Note 147
     §4's rule for keying that choice, applied to these traces, gives one
     move of a column method several keys by column, so recording it would
-    put a guess in the bag. The question is ask 151; until it is
+    put a guess in the bag. The question is note 151; until it is
     answered the bag teaches the step skills only, and this gap is the
     one known open item.
