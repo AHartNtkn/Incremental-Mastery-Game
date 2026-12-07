@@ -2088,9 +2088,9 @@ def _I20(v):
     return gt([seg(A, B), seg(B, C)], [seg(A, C)])
 
 
-def _I26(v):
-    """I.26: two angles and one side equal (the side between them, or opposite
-    equal angles): the triangles are equal in all respects. Inputs: two angle
+def _I26(v, case=None):
+    """I.26: two angles and one side equal (the side between them, case "asa", or opposite
+    equal angles, case "aas"): the triangles are equal in all respects. Inputs: two angle
     equalities, one side equality, then the six vertices in correspondence."""
     ps = v[3:]
 
@@ -2153,6 +2153,7 @@ def _I26(v):
     p, q = _match_sides(f3)
     sides = {tuple(sorted(side_of(x, y))): (x, y) for x, y in [(A, B), (B, C), (A, C)]}
     assert tuple(sorted([p, q])) in sides
+    given_side = sides[tuple(sorted([p, q]))]
     out = []
     for x, y in [(A, B), (B, C), (A, C)]:
         s, t = side_of(x, y)
@@ -2161,6 +2162,11 @@ def _I26(v):
     third = [x for x in t1 if x not in got][0]
     a1, a2 = angle_at(third)
     out.append(eq([a1], [a2]))
+    # the two cases are two skills: a problem can need either without the other (P, how skills are
+    # found: "Two steps are one skill only when no problem could ever need one without the other")
+    between = set(given_side) == set(got)
+    if case is not None:
+        assert between == (case == "asa"), "the side is " + ("between" if between else "opposite") + " the angles"
     return out
 
 
@@ -2391,7 +2397,11 @@ reg("I.16", "infer", arity=4, run=_I16)
 _treg("I.18", _I18, 1, 1, _tri_one)
 _treg("I.19", _I19, 1, 1, _tri_one)
 reg("I.20", "infer", arity=3, run=_I20)
-reg("I.26", "infer", arity=9, run=_I26)
+reg("I.26.asa", "infer", arity=9, run=lambda v: _I26(v, "asa"))
+reg("I.26.aas", "infer", arity=9, run=lambda v: _I26(v, "aas"))
+# a statement whose cases are separate skills: the step names the statement, and the case its inputs
+# satisfy is the production applied (tools/trace.py)
+CASES = {"I.26": ("I.26.asa", "I.26.aas")}
 reg("I.27", "infer", arity=7, run=_I27)
 reg("I.28.int", "infer", arity=7, run=_I28_int)
 reg("I.29.alt", "infer", arity=None, extras=7, run=_I29)
@@ -4498,7 +4508,7 @@ DECL = {
     "I.18": ([[F]], {">:a"}),
     "I.19": ([[F]], {">:s"}),
     "I.20": ([_P3], {">:s"}),
-    "I.26": ([["fact:=:a", "fact:=:a", "fact:=:s"] + _P6], {"=:s", "=:a"}),
+    **{r: ([["fact:=:a", "fact:=:a", "fact:=:s"] + _P6], {"=:s", "=:a"}) for r in ("I.26.asa", "I.26.aas")},
     "I.27": ([["fact:=:a"] + _P6], {"par"}),
     "I.28.int": ([[F] + _P6], {"par"}),
     "I.28.ext": ([["fact:=:a"] + _P7], {"par"}),
@@ -4638,7 +4648,7 @@ def _cross(xs, ys):
 
 SHARE = {
     # two triangles may have vertices in common
-    **{r: _cross((3, 4, 5), (6, 7, 8)) for r in ("I.4", "I.8", "I.26")},
+    **{r: _cross((3, 4, 5), (6, 7, 8)) for r in ("I.4", "I.8", "I.26.asa", "I.26.aas")},
     # the straight line AB is named by any two of its points, and E is on it
     # (so with CD and F)
     **{r: _cross((1, 2), (5,)) + _cross((3, 4), (6,))

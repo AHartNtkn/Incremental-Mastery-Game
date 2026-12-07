@@ -106,6 +106,18 @@ class Trace:
         return Ref(f"step:{sid}", result)
 
     def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None, free=None):
+        if rule in P.CASES:
+            # a statement whose cases are separate skills: the case its inputs satisfy is the step's rule
+            fits = []
+            for r in P.CASES[rule]:
+                try:
+                    P.PRODUCTIONS[r]["run"]([i.value for i in inputs])
+                    fits.append(r)
+                except (AssertionError, ValueError, KeyError, IndexError, TypeError):
+                    pass
+            if len(fits) != 1:
+                raise ValueError(f"{rule}: its inputs fit {len(fits)} of its cases {P.CASES[rule]}")
+            rule = fits[0]
         prod = P.PRODUCTIONS[rule]
         if "triangles" in prod and len(inputs) == prod["triangles"][0]:
             # a proposition about a triangle: its vertices follow the facts

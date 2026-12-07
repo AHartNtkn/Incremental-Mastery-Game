@@ -133,8 +133,8 @@
    "rule": "I.25",
    "weight": 0.0
   },
-  "anchor.I.26": {
-   "about": "one application of I.26 on given premises (P step 4 anchor, outside the support of D)",
+  "anchor.I.26.aas": {
+   "about": "one application of I.26.aas on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
    "constraints": [],
    "fixed": {},
@@ -142,7 +142,19 @@
    "kind": "anchor",
    "params": {},
    "requested": null,
-   "rule": "I.26",
+   "rule": "I.26.aas",
+   "weight": 0.0
+  },
+  "anchor.I.26.asa": {
+   "about": "one application of I.26.asa on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "I.26.asa",
    "weight": 0.0
   },
   "anchor.I.27": {
@@ -1561,8 +1573,8 @@
    "rule": "I.34",
    "weight": 0.0
   },
-  "anchor.pick:=:a+=:s:I.26": {
-   "about": "one application of I.26 on given premises (P step 4 anchor, outside the support of D)",
+  "anchor.pick:=:a+=:s:I.26.aas": {
+   "about": "one application of I.26.aas on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
    "constraints": [],
    "fixed": {},
@@ -1570,7 +1582,7 @@
    "kind": "anchor",
    "params": {},
    "requested": null,
-   "rule": "I.26",
+   "rule": "I.26.aas",
    "weight": 0.0
   },
   "anchor.pick:=:a+=:s:I.34": {
@@ -1621,8 +1633,8 @@
    "rule": "I.15",
    "weight": 0.0
   },
-  "anchor.pick:=:a:I.26": {
-   "about": "one application of I.26 on given premises (P step 4 anchor, outside the support of D)",
+  "anchor.pick:=:a:I.26.aas": {
+   "about": "one application of I.26.aas on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
    "constraints": [],
    "fixed": {},
@@ -1630,7 +1642,7 @@
    "kind": "anchor",
    "params": {},
    "requested": null,
-   "rule": "I.26",
+   "rule": "I.26.aas",
    "weight": 0.0
   },
   "anchor.pick:=:a:I.29.alt": {
@@ -2293,8 +2305,8 @@
    "rule": "I.4",
    "weight": 0.0
   },
-  "anchor.pick:=:s:I.26": {
-   "about": "one application of I.26 on given premises (P step 4 anchor, outside the support of D)",
+  "anchor.pick:=:s:I.26.aas": {
+   "about": "one application of I.26.aas on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
    "constraints": [],
    "fixed": {},
@@ -2302,7 +2314,19 @@
    "kind": "anchor",
    "params": {},
    "requested": null,
-   "rule": "I.26",
+   "rule": "I.26.aas",
+   "weight": 0.0
+  },
+  "anchor.pick:=:s:I.26.asa": {
+   "about": "one application of I.26.asa on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "I.26.asa",
    "weight": 0.0
   },
   "anchor.pick:=:s:I.33": {
@@ -5573,7 +5597,8 @@
     "mask": [
      "I.18",
      "I.19",
-     "I.26",
+     "I.26.aas",
+     "I.26.asa",
      "I.6"
     ],
     "why": "the item asks for I.6's manner (an absurdity from supposing two sides unequal, reached by I.6's construction); I.6 is withheld, and so is I.26, which with a triangle paired with itself answers the item by citation (trace review 3 S2; note 55 G2); I.18 and I.19 are withheld because with them the supposition reaches its absurdity by I.18's or I.19's manner, not I.6's (trace review 4 S4; note 55 G2)"
@@ -15044,9 +15069,14 @@
     "rule": "I.25"
    }
   },
-  "I.26": {
+  "I.26.aas": {
    "step": {
-    "rule": "I.26"
+    "rule": "I.26.aas"
+   }
+  },
+  "I.26.asa": {
+   "step": {
+    "rule": "I.26.asa"
    }
   },
   "I.27": {
@@ -15535,896 +15565,1801 @@
    }
   },
   "pick:=:S:I.47": {
+   "outcomes": {
+    "applies": "I.47, on some binding, concludes the statement of kind =:S that is needed; the player commits I.47 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.47 has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that I.47 is not the card"
+   },
    "step": {
     "rule": "I.47"
    }
   },
   "pick:=:S:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:S:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:=:S:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:S:ax.halves": {
+   "outcomes": {
+    "applies": "ax.halves, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.halves with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.halves has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.halves is not the card"
+   },
    "step": {
     "rule": "ax.halves"
    }
   },
   "pick:=:S:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:S:ax.subtract": {
+   "outcomes": {
+    "applies": "ax.subtract, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.subtract with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.subtract is not the card"
+   },
    "step": {
     "rule": "ax.subtract"
    }
   },
   "pick:=:S:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:S that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:S:lem.sq_of_equal": {
+   "outcomes": {
+    "applies": "lem.sq_of_equal, on some binding, concludes the statement of kind =:S that is needed; the player commits lem.sq_of_equal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "lem.sq_of_equal has a binding concluding a statement of kind =:S, but none concluding the one needed; the player commits that lem.sq_of_equal is not the card"
+   },
    "step": {
     "rule": "lem.sq_of_equal"
    }
   },
   "pick:=:Sn:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind =:Sn that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind =:Sn, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:=:Sn:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:Sn that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:Sn, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:Snq:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:Snq that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:Snq, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:Sq:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:Sq that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:Sq, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:Sq:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:Sq that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:Sq, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:Sq:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:Sq that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:Sq, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:Sq:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:Sq that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:Sq, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:Sq:lem.square_figure": {
+   "outcomes": {
+    "applies": "lem.square_figure, on some binding, concludes the statement of kind =:Sq that is needed; the player commits lem.square_figure with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "lem.square_figure has a binding concluding a statement of kind =:Sq, but none concluding the one needed; the player commits that lem.square_figure is not the card"
+   },
    "step": {
     "rule": "lem.square_figure"
    }
   },
   "pick:=:Sqr:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:Sqr that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:Sqr, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:Sr:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:Sr that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:Sr, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:a+=:qt+pg:c.I42": {
+   "outcomes": {
+    "applies": "c.I42, on some binding, concludes the statement of kind =:a+=:qt+pg that is needed; the player commits c.I42 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I42 has a binding concluding a statement of kind =:a+=:qt+pg, but none concluding the one needed; the player commits that c.I42 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:a+=:s+=:t:I.34": {
+   "outcomes": {
+    "applies": "I.34, on some binding, concludes the statement of kind =:a+=:s+=:t that is needed; the player commits I.34 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.34 has a binding concluding a statement of kind =:a+=:s+=:t, but none concluding the one needed; the player commits that I.34 is not the card"
+   },
    "step": {
     "rule": "I.34"
    }
   },
-  "pick:=:a+=:s:I.26": {
+  "pick:=:a+=:s:I.26.aas": {
+   "outcomes": {
+    "applies": "I.26.aas, on some binding, concludes the statement of kind =:a+=:s that is needed; the player commits I.26.aas with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.26.aas has a binding concluding a statement of kind =:a+=:s, but none concluding the one needed; the player commits that I.26.aas is not the card"
+   },
    "step": {
-    "rule": "I.26"
+    "rule": "I.26.aas"
    }
   },
   "pick:=:a+=:s:I.34": {
+   "outcomes": {
+    "applies": "I.34, on some binding, concludes the statement of kind =:a+=:s that is needed; the player commits I.34 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.34 has a binding concluding a statement of kind =:a+=:s, but none concluding the one needed; the player commits that I.34 is not the card"
+   },
    "step": {
     "rule": "I.34"
    }
   },
   "pick:=:a+=:s:I.4": {
+   "outcomes": {
+    "applies": "I.4, on some binding, concludes the statement of kind =:a+=:s that is needed; the player commits I.4 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.4 has a binding concluding a statement of kind =:a+=:s, but none concluding the one needed; the player commits that I.4 is not the card"
+   },
    "step": {
     "rule": "I.4"
    }
   },
   "pick:=:a:I.13": {
+   "outcomes": {
+    "applies": "I.13, on some binding, concludes the statement of kind =:a that is needed; the player commits I.13 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.13 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.13 is not the card"
+   },
    "step": {
     "rule": "I.13"
    }
   },
   "pick:=:a:I.15": {
+   "outcomes": {
+    "applies": "I.15, on some binding, concludes the statement of kind =:a that is needed; the player commits I.15 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.15 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.15 is not the card"
+   },
    "step": {
     "rule": "I.15"
    }
   },
-  "pick:=:a:I.26": {
+  "pick:=:a:I.26.aas": {
+   "outcomes": {
+    "applies": "I.26.aas, on some binding, concludes the statement of kind =:a that is needed; the player commits I.26.aas with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.26.aas has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.26.aas is not the card"
+   },
    "step": {
-    "rule": "I.26"
+    "rule": "I.26.aas"
    }
   },
   "pick:=:a:I.29.alt": {
+   "outcomes": {
+    "applies": "I.29.alt, on some binding, concludes the statement of kind =:a that is needed; the player commits I.29.alt with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.29.alt has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.29.alt is not the card"
+   },
    "step": {
     "rule": "I.29.alt"
    }
   },
   "pick:=:a:I.29.ext": {
+   "outcomes": {
+    "applies": "I.29.ext, on some binding, concludes the statement of kind =:a that is needed; the player commits I.29.ext with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.29.ext has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.29.ext is not the card"
+   },
    "step": {
     "rule": "I.29.ext"
    }
   },
   "pick:=:a:I.29.int": {
+   "outcomes": {
+    "applies": "I.29.int, on some binding, concludes the statement of kind =:a that is needed; the player commits I.29.int with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.29.int has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.29.int is not the card"
+   },
    "step": {
     "rule": "I.29.int"
    }
   },
   "pick:=:a:I.32.cor1": {
+   "outcomes": {
+    "applies": "I.32.cor1, on some binding, concludes the statement of kind =:a that is needed; the player commits I.32.cor1 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.32.cor1 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.32.cor1 is not the card"
+   },
    "step": {
     "rule": "I.32.cor1"
    }
   },
   "pick:=:a:I.32.ext": {
+   "outcomes": {
+    "applies": "I.32.ext, on some binding, concludes the statement of kind =:a that is needed; the player commits I.32.ext with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.32.ext has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.32.ext is not the card"
+   },
    "step": {
     "rule": "I.32.ext"
    }
   },
   "pick:=:a:I.32.sum": {
+   "outcomes": {
+    "applies": "I.32.sum, on some binding, concludes the statement of kind =:a that is needed; the player commits I.32.sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.32.sum has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.32.sum is not the card"
+   },
    "step": {
     "rule": "I.32.sum"
    }
   },
   "pick:=:a:I.34": {
+   "outcomes": {
+    "applies": "I.34, on some binding, concludes the statement of kind =:a that is needed; the player commits I.34 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.34 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.34 is not the card"
+   },
    "step": {
     "rule": "I.34"
    }
   },
   "pick:=:a:I.4": {
+   "outcomes": {
+    "applies": "I.4, on some binding, concludes the statement of kind =:a that is needed; the player commits I.4 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.4 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.4 is not the card"
+   },
    "step": {
     "rule": "I.4"
    }
   },
   "pick:=:a:I.48": {
+   "outcomes": {
+    "applies": "I.48, on some binding, concludes the statement of kind =:a that is needed; the player commits I.48 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.48 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.48 is not the card"
+   },
    "step": {
     "rule": "I.48"
    }
   },
   "pick:=:a:I.5": {
+   "outcomes": {
+    "applies": "I.5, on some binding, concludes the statement of kind =:a that is needed; the player commits I.5 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.5 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.5 is not the card"
+   },
    "step": {
     "rule": "I.5"
    }
   },
   "pick:=:a:I.8": {
+   "outcomes": {
+    "applies": "I.8, on some binding, concludes the statement of kind =:a that is needed; the player commits I.8 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.8 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that I.8 is not the card"
+   },
    "step": {
     "rule": "I.8"
    }
   },
   "pick:=:a:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:a:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:=:a:ax.common": {
+   "outcomes": {
+    "applies": "ax.common, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.common with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.common has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.common is not the card"
+   },
    "step": {
     "rule": "ax.common"
    }
   },
   "pick:=:a:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:a:ax.halves": {
+   "outcomes": {
+    "applies": "ax.halves, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.halves with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.halves has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.halves is not the card"
+   },
    "step": {
     "rule": "ax.halves"
    }
   },
   "pick:=:a:ax.not_unequal": {
+   "outcomes": {
+    "applies": "ax.not_unequal, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.not_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.not_unequal has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.not_unequal is not the card"
+   },
    "step": {
     "rule": "ax.not_unequal"
    }
   },
   "pick:=:a:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:a:ax.subtract": {
+   "outcomes": {
+    "applies": "ax.subtract, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.subtract with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.subtract is not the card"
+   },
    "step": {
     "rule": "ax.subtract"
    }
   },
   "pick:=:a:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:a that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:a:c.I11": {
+   "outcomes": {
+    "applies": "c.I11, on some binding, concludes the statement of kind =:a that is needed; the player commits c.I11 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I11 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that c.I11 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:a:c.I12": {
+   "outcomes": {
+    "applies": "c.I12, on some binding, concludes the statement of kind =:a that is needed; the player commits c.I12 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I12 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that c.I12 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:a:c.I23": {
+   "outcomes": {
+    "applies": "c.I23, on some binding, concludes the statement of kind =:a that is needed; the player commits c.I23 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I23 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that c.I23 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:a:c.I9": {
+   "outcomes": {
+    "applies": "c.I9, on some binding, concludes the statement of kind =:a that is needed; the player commits c.I9 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I9 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that c.I9 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:a:def.III.11": {
+   "outcomes": {
+    "applies": "def.III.11, on some binding, concludes the statement of kind =:a that is needed; the player commits def.III.11 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.11 has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that def.III.11 is not the card"
+   },
    "step": {
     "rule": "def.III.11"
    }
   },
   "pick:=:a:def.right": {
+   "outcomes": {
+    "applies": "def.right, on some binding, concludes the statement of kind =:a that is needed; the player commits def.right with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.right has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that def.right is not the card"
+   },
    "step": {
     "rule": "def.right"
    }
   },
   "pick:=:a:def.square": {
+   "outcomes": {
+    "applies": "def.square, on some binding, concludes the statement of kind =:a that is needed; the player commits def.square with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.square has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that def.square is not the card"
+   },
    "step": {
     "rule": "def.square"
    }
   },
   "pick:=:a:fig.ang_sum": {
+   "outcomes": {
+    "applies": "fig.ang_sum, on some binding, concludes the statement of kind =:a that is needed; the player commits fig.ang_sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.ang_sum has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that fig.ang_sum is not the card"
+   },
    "step": {
     "rule": "fig.ang_sum"
    }
   },
   "pick:=:a:fig.same_angle": {
+   "outcomes": {
+    "applies": "fig.same_angle, on some binding, concludes the statement of kind =:a that is needed; the player commits fig.same_angle with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.same_angle has a binding concluding a statement of kind =:a, but none concluding the one needed; the player commits that fig.same_angle is not the card"
+   },
    "step": {
     "rule": "fig.same_angle"
    }
   },
   "pick:=:c:def.III.1": {
+   "outcomes": {
+    "applies": "def.III.1, on some binding, concludes the statement of kind =:c that is needed; the player commits def.III.1 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.1 has a binding concluding a statement of kind =:c, but none concluding the one needed; the player commits that def.III.1 is not the card"
+   },
    "step": {
     "rule": "def.III.1"
    }
   },
   "pick:=:nq:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:nq that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:nq, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:nq:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:nq that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:nq, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:q:I.35": {
+   "outcomes": {
+    "applies": "I.35, on some binding, concludes the statement of kind =:q that is needed; the player commits I.35 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.35 has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that I.35 is not the card"
+   },
    "step": {
     "rule": "I.35"
    }
   },
   "pick:=:q:I.36": {
+   "outcomes": {
+    "applies": "I.36, on some binding, concludes the statement of kind =:q that is needed; the player commits I.36 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.36 has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that I.36 is not the card"
+   },
    "step": {
     "rule": "I.36"
    }
   },
   "pick:=:q:I.43": {
+   "outcomes": {
+    "applies": "I.43, on some binding, concludes the statement of kind =:q that is needed; the player commits I.43 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.43 has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that I.43 is not the card"
+   },
    "step": {
     "rule": "I.43"
    }
   },
   "pick:=:q:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:q that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:q:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind =:q that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:=:q:ax.common_figure": {
+   "outcomes": {
+    "applies": "ax.common_figure, on some binding, concludes the statement of kind =:q that is needed; the player commits ax.common_figure with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.common_figure has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that ax.common_figure is not the card"
+   },
    "step": {
     "rule": "ax.common_figure"
    }
   },
   "pick:=:q:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:q that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:q:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:q that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:q:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:q that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:q:fig.area_split": {
+   "outcomes": {
+    "applies": "fig.area_split, on some binding, concludes the statement of kind =:q that is needed; the player commits fig.area_split with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.area_split has a binding concluding a statement of kind =:q, but none concluding the one needed; the player commits that fig.area_split is not the card"
+   },
    "step": {
     "rule": "fig.area_split"
    }
   },
   "pick:=:qr:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:qr that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:qr, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:qr:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:qr that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:qr, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:qr:def.II.1": {
+   "outcomes": {
+    "applies": "def.II.1, on some binding, concludes the statement of kind =:qr that is needed; the player commits def.II.1 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.II.1 has a binding concluding a statement of kind =:qr, but none concluding the one needed; the player commits that def.II.1 is not the card"
+   },
    "step": {
     "rule": "def.II.1"
    }
   },
   "pick:=:qt+pg:c.I44": {
+   "outcomes": {
+    "applies": "c.I44, on some binding, concludes the statement of kind =:qt+pg that is needed; the player commits c.I44 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I44 has a binding concluding a statement of kind =:qt+pg, but none concluding the one needed; the player commits that c.I44 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:qt:I.41": {
+   "outcomes": {
+    "applies": "I.41, on some binding, concludes the statement of kind =:qt that is needed; the player commits I.41 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.41 has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that I.41 is not the card"
+   },
    "step": {
     "rule": "I.41"
    }
   },
   "pick:=:qt:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:qt that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:qt:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:qt that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:qt:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:qt that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:qt:ax.subtract": {
+   "outcomes": {
+    "applies": "ax.subtract, on some binding, concludes the statement of kind =:qt that is needed; the player commits ax.subtract with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that ax.subtract is not the card"
+   },
    "step": {
     "rule": "ax.subtract"
    }
   },
   "pick:=:qt:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:qt that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:qt:fig.area_split": {
+   "outcomes": {
+    "applies": "fig.area_split, on some binding, concludes the statement of kind =:qt that is needed; the player commits fig.area_split with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.area_split has a binding concluding a statement of kind =:qt, but none concluding the one needed; the player commits that fig.area_split is not the card"
+   },
    "step": {
     "rule": "fig.area_split"
    }
   },
   "pick:=:r:lem.rect_of_equal": {
+   "outcomes": {
+    "applies": "lem.rect_of_equal, on some binding, concludes the statement of kind =:r that is needed; the player commits lem.rect_of_equal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "lem.rect_of_equal has a binding concluding a statement of kind =:r, but none concluding the one needed; the player commits that lem.rect_of_equal is not the card"
+   },
    "step": {
     "rule": "lem.rect_of_equal"
    }
   },
   "pick:=:s+=:t:I.4": {
+   "outcomes": {
+    "applies": "I.4, on some binding, concludes the statement of kind =:s+=:t that is needed; the player commits I.4 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.4 has a binding concluding a statement of kind =:s+=:t, but none concluding the one needed; the player commits that I.4 is not the card"
+   },
    "step": {
     "rule": "I.4"
    }
   },
-  "pick:=:s:I.26": {
+  "pick:=:s:I.26.aas": {
+   "outcomes": {
+    "applies": "I.26.aas, on some binding, concludes the statement of kind =:s that is needed; the player commits I.26.aas with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.26.aas has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that I.26.aas is not the card"
+   },
    "step": {
-    "rule": "I.26"
+    "rule": "I.26.aas"
+   }
+  },
+  "pick:=:s:I.26.asa": {
+   "outcomes": {
+    "applies": "I.26.asa, on some binding, concludes the statement of kind =:s that is needed; the player commits I.26.asa with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.26.asa has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that I.26.asa is not the card"
+   },
+   "step": {
+    "rule": "I.26.asa"
    }
   },
   "pick:=:s:I.33": {
+   "outcomes": {
+    "applies": "I.33, on some binding, concludes the statement of kind =:s that is needed; the player commits I.33 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.33 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that I.33 is not the card"
+   },
    "step": {
     "rule": "I.33"
    }
   },
   "pick:=:s:I.34": {
+   "outcomes": {
+    "applies": "I.34, on some binding, concludes the statement of kind =:s that is needed; the player commits I.34 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.34 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that I.34 is not the card"
+   },
    "step": {
     "rule": "I.34"
    }
   },
   "pick:=:s:I.4": {
+   "outcomes": {
+    "applies": "I.4, on some binding, concludes the statement of kind =:s that is needed; the player commits I.4 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.4 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that I.4 is not the card"
+   },
    "step": {
     "rule": "I.4"
    }
   },
   "pick:=:s:I.6": {
+   "outcomes": {
+    "applies": "I.6, on some binding, concludes the statement of kind =:s that is needed; the player commits I.6 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.6 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that I.6 is not the card"
+   },
    "step": {
     "rule": "I.6"
    }
   },
   "pick:=:s:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:s:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:=:s:ax.common": {
+   "outcomes": {
+    "applies": "ax.common, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.common with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.common has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.common is not the card"
+   },
    "step": {
     "rule": "ax.common"
    }
   },
   "pick:=:s:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:s:ax.halves": {
+   "outcomes": {
+    "applies": "ax.halves, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.halves with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.halves has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.halves is not the card"
+   },
    "step": {
     "rule": "ax.halves"
    }
   },
   "pick:=:s:ax.not_unequal": {
+   "outcomes": {
+    "applies": "ax.not_unequal, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.not_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.not_unequal has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.not_unequal is not the card"
+   },
    "step": {
     "rule": "ax.not_unequal"
    }
   },
   "pick:=:s:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:s:ax.subtract": {
+   "outcomes": {
+    "applies": "ax.subtract, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.subtract with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.subtract is not the card"
+   },
    "step": {
     "rule": "ax.subtract"
    }
   },
   "pick:=:s:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:s that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:s:c.I1": {
+   "outcomes": {
+    "applies": "c.I1, on some binding, concludes the statement of kind =:s that is needed; the player commits c.I1 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I1 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that c.I1 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:s:c.I10": {
+   "outcomes": {
+    "applies": "c.I10, on some binding, concludes the statement of kind =:s that is needed; the player commits c.I10 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I10 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that c.I10 is not the card"
+   },
    "step": {
     "rule": "c.I10"
    }
   },
   "pick:=:s:c.I2": {
+   "outcomes": {
+    "applies": "c.I2, on some binding, concludes the statement of kind =:s that is needed; the player commits c.I2 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I2 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that c.I2 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:s:c.I22": {
+   "outcomes": {
+    "applies": "c.I22, on some binding, concludes the statement of kind =:s that is needed; the player commits c.I22 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I22 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that c.I22 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:s:c.I3": {
+   "outcomes": {
+    "applies": "c.I3, on some binding, concludes the statement of kind =:s that is needed; the player commits c.I3 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I3 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that c.I3 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:=:s:c.I3.on": {
+   "outcomes": {
+    "applies": "c.I3.on, on some binding, concludes the statement of kind =:s that is needed; the player commits c.I3.on with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I3.on has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that c.I3.on is not the card"
+   },
    "step": {
     "rule": "c.I3.on"
    }
   },
   "pick:=:s:def.III.1": {
+   "outcomes": {
+    "applies": "def.III.1, on some binding, concludes the statement of kind =:s that is needed; the player commits def.III.1 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.1 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that def.III.1 is not the card"
+   },
    "step": {
     "rule": "def.III.1"
    }
   },
   "pick:=:s:def.III.4": {
+   "outcomes": {
+    "applies": "def.III.4, on some binding, concludes the statement of kind =:s that is needed; the player commits def.III.4 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.4 has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that def.III.4 is not the card"
+   },
    "step": {
     "rule": "def.III.4"
    }
   },
   "pick:=:s:def.circle": {
+   "outcomes": {
+    "applies": "def.circle, on some binding, concludes the statement of kind =:s that is needed; the player commits def.circle with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.circle has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that def.circle is not the card"
+   },
    "step": {
     "rule": "def.circle"
    }
   },
   "pick:=:s:def.rhombus": {
+   "outcomes": {
+    "applies": "def.rhombus, on some binding, concludes the statement of kind =:s that is needed; the player commits def.rhombus with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.rhombus has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that def.rhombus is not the card"
+   },
    "step": {
     "rule": "def.rhombus"
    }
   },
   "pick:=:s:def.square": {
+   "outcomes": {
+    "applies": "def.square, on some binding, concludes the statement of kind =:s that is needed; the player commits def.square with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.square has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that def.square is not the card"
+   },
    "step": {
     "rule": "def.square"
    }
   },
   "pick:=:s:fig.seg_sum": {
+   "outcomes": {
+    "applies": "fig.seg_sum, on some binding, concludes the statement of kind =:s that is needed; the player commits fig.seg_sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.seg_sum has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that fig.seg_sum is not the card"
+   },
    "step": {
     "rule": "fig.seg_sum"
    }
   },
   "pick:=:s:lem.equal_squares": {
+   "outcomes": {
+    "applies": "lem.equal_squares, on some binding, concludes the statement of kind =:s that is needed; the player commits lem.equal_squares with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "lem.equal_squares has a binding concluding a statement of kind =:s, but none concluding the one needed; the player commits that lem.equal_squares is not the card"
+   },
    "step": {
     "rule": "lem.equal_squares"
    }
   },
   "pick:=:t:I.34": {
+   "outcomes": {
+    "applies": "I.34, on some binding, concludes the statement of kind =:t that is needed; the player commits I.34 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.34 has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that I.34 is not the card"
+   },
    "step": {
     "rule": "I.34"
    }
   },
   "pick:=:t:I.37": {
+   "outcomes": {
+    "applies": "I.37, on some binding, concludes the statement of kind =:t that is needed; the player commits I.37 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.37 has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that I.37 is not the card"
+   },
    "step": {
     "rule": "I.37"
    }
   },
   "pick:=:t:I.38": {
+   "outcomes": {
+    "applies": "I.38, on some binding, concludes the statement of kind =:t that is needed; the player commits I.38 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.38 has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that I.38 is not the card"
+   },
    "step": {
     "rule": "I.38"
    }
   },
   "pick:=:t:I.4": {
+   "outcomes": {
+    "applies": "I.4, on some binding, concludes the statement of kind =:t that is needed; the player commits I.4 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.4 has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that I.4 is not the card"
+   },
    "step": {
     "rule": "I.4"
    }
   },
   "pick:=:t:ax.add": {
+   "outcomes": {
+    "applies": "ax.add, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.add with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.add is not the card"
+   },
    "step": {
     "rule": "ax.add"
    }
   },
   "pick:=:t:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:=:t:ax.doubles": {
+   "outcomes": {
+    "applies": "ax.doubles, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.doubles with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.doubles has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.doubles is not the card"
+   },
    "step": {
     "rule": "ax.doubles"
    }
   },
   "pick:=:t:ax.halves": {
+   "outcomes": {
+    "applies": "ax.halves, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.halves with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.halves has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.halves is not the card"
+   },
    "step": {
     "rule": "ax.halves"
    }
   },
   "pick:=:t:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:=:t:ax.subtract": {
+   "outcomes": {
+    "applies": "ax.subtract, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.subtract with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.subtract is not the card"
+   },
    "step": {
     "rule": "ax.subtract"
    }
   },
   "pick:=:t:ax.trans": {
+   "outcomes": {
+    "applies": "ax.trans, on some binding, concludes the statement of kind =:t that is needed; the player commits ax.trans with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that ax.trans is not the card"
+   },
    "step": {
     "rule": "ax.trans"
    }
   },
   "pick:=:t:fig.area_split_tri": {
+   "outcomes": {
+    "applies": "fig.area_split_tri, on some binding, concludes the statement of kind =:t that is needed; the player commits fig.area_split_tri with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.area_split_tri has a binding concluding a statement of kind =:t, but none concluding the one needed; the player commits that fig.area_split_tri is not the card"
+   },
    "step": {
     "rule": "fig.area_split_tri"
    }
   },
   "pick:=:u:def.III.1.arc": {
+   "outcomes": {
+    "applies": "def.III.1.arc, on some binding, concludes the statement of kind =:u that is needed; the player commits def.III.1.arc with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.1.arc has a binding concluding a statement of kind =:u, but none concluding the one needed; the player commits that def.III.1.arc is not the card"
+   },
    "step": {
     "rule": "def.III.1.arc"
    }
   },
   "pick:>:S:ax.add_unequal": {
+   "outcomes": {
+    "applies": "ax.add_unequal, on some binding, concludes the statement of kind >:S that is needed; the player commits ax.add_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add_unequal has a binding concluding a statement of kind >:S, but none concluding the one needed; the player commits that ax.add_unequal is not the card"
+   },
    "step": {
     "rule": "ax.add_unequal"
    }
   },
   "pick:>:S:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind >:S that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind >:S, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:>:S:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind >:S that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind >:S, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:>:S:ax.trans_unequal": {
+   "outcomes": {
+    "applies": "ax.trans_unequal, on some binding, concludes the statement of kind >:S that is needed; the player commits ax.trans_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans_unequal has a binding concluding a statement of kind >:S, but none concluding the one needed; the player commits that ax.trans_unequal is not the card"
+   },
    "step": {
     "rule": "ax.trans_unequal"
    }
   },
   "pick:>:S:ax.whole_part_sum": {
+   "outcomes": {
+    "applies": "ax.whole_part_sum, on some binding, concludes the statement of kind >:S that is needed; the player commits ax.whole_part_sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.whole_part_sum has a binding concluding a statement of kind >:S, but none concluding the one needed; the player commits that ax.whole_part_sum is not the card"
+   },
    "step": {
     "rule": "ax.whole_part_sum"
    }
   },
   "pick:>:S:lem.sq_greater": {
+   "outcomes": {
+    "applies": "lem.sq_greater, on some binding, concludes the statement of kind >:S that is needed; the player commits lem.sq_greater with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "lem.sq_greater has a binding concluding a statement of kind >:S, but none concluding the one needed; the player commits that lem.sq_greater is not the card"
+   },
    "step": {
     "rule": "lem.sq_greater"
    }
   },
   "pick:>:a:I.16": {
+   "outcomes": {
+    "applies": "I.16, on some binding, concludes the statement of kind >:a that is needed; the player commits I.16 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.16 has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that I.16 is not the card"
+   },
    "step": {
     "rule": "I.16"
    }
   },
   "pick:>:a:I.17": {
+   "outcomes": {
+    "applies": "I.17, on some binding, concludes the statement of kind >:a that is needed; the player commits I.17 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.17 has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that I.17 is not the card"
+   },
    "step": {
     "rule": "I.17"
    }
   },
   "pick:>:a:I.18": {
+   "outcomes": {
+    "applies": "I.18, on some binding, concludes the statement of kind >:a that is needed; the player commits I.18 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.18 has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that I.18 is not the card"
+   },
    "step": {
     "rule": "I.18"
    }
   },
   "pick:>:a:I.25": {
+   "outcomes": {
+    "applies": "I.25, on some binding, concludes the statement of kind >:a that is needed; the player commits I.25 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.25 has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that I.25 is not the card"
+   },
    "step": {
     "rule": "I.25"
    }
   },
   "pick:>:a:ax.add_unequal": {
+   "outcomes": {
+    "applies": "ax.add_unequal, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.add_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add_unequal has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.add_unequal is not the card"
+   },
    "step": {
     "rule": "ax.add_unequal"
    }
   },
   "pick:>:a:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:>:a:ax.halves_unequal": {
+   "outcomes": {
+    "applies": "ax.halves_unequal, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.halves_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.halves_unequal has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.halves_unequal is not the card"
+   },
    "step": {
     "rule": "ax.halves_unequal"
    }
   },
   "pick:>:a:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:>:a:ax.subtract_unequal": {
+   "outcomes": {
+    "applies": "ax.subtract_unequal, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.subtract_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract_unequal has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.subtract_unequal is not the card"
+   },
    "step": {
     "rule": "ax.subtract_unequal"
    }
   },
   "pick:>:a:ax.trans_unequal": {
+   "outcomes": {
+    "applies": "ax.trans_unequal, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.trans_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans_unequal has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.trans_unequal is not the card"
+   },
    "step": {
     "rule": "ax.trans_unequal"
    }
   },
   "pick:>:a:ax.whole_part_ang": {
+   "outcomes": {
+    "applies": "ax.whole_part_ang, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.whole_part_ang with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.whole_part_ang has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.whole_part_ang is not the card"
+   },
    "step": {
     "rule": "ax.whole_part_ang"
    }
   },
   "pick:>:a:ax.whole_part_sum": {
+   "outcomes": {
+    "applies": "ax.whole_part_sum, on some binding, concludes the statement of kind >:a that is needed; the player commits ax.whole_part_sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.whole_part_sum has a binding concluding a statement of kind >:a, but none concluding the one needed; the player commits that ax.whole_part_sum is not the card"
+   },
    "step": {
     "rule": "ax.whole_part_sum"
    }
   },
   "pick:>:q:ax.add_unequal": {
+   "outcomes": {
+    "applies": "ax.add_unequal, on some binding, concludes the statement of kind >:q that is needed; the player commits ax.add_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add_unequal has a binding concluding a statement of kind >:q, but none concluding the one needed; the player commits that ax.add_unequal is not the card"
+   },
    "step": {
     "rule": "ax.add_unequal"
    }
   },
   "pick:>:q:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind >:q that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind >:q, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:>:q:ax.trans_unequal": {
+   "outcomes": {
+    "applies": "ax.trans_unequal, on some binding, concludes the statement of kind >:q that is needed; the player commits ax.trans_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans_unequal has a binding concluding a statement of kind >:q, but none concluding the one needed; the player commits that ax.trans_unequal is not the card"
+   },
    "step": {
     "rule": "ax.trans_unequal"
    }
   },
   "pick:>:q:ax.whole_part_sum": {
+   "outcomes": {
+    "applies": "ax.whole_part_sum, on some binding, concludes the statement of kind >:q that is needed; the player commits ax.whole_part_sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.whole_part_sum has a binding concluding a statement of kind >:q, but none concluding the one needed; the player commits that ax.whole_part_sum is not the card"
+   },
    "step": {
     "rule": "ax.whole_part_sum"
    }
   },
   "pick:>:qt:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind >:qt that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind >:qt, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:>:s:I.19": {
+   "outcomes": {
+    "applies": "I.19, on some binding, concludes the statement of kind >:s that is needed; the player commits I.19 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.19 has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that I.19 is not the card"
+   },
    "step": {
     "rule": "I.19"
    }
   },
   "pick:>:s:I.20": {
+   "outcomes": {
+    "applies": "I.20, on some binding, concludes the statement of kind >:s that is needed; the player commits I.20 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.20 has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that I.20 is not the card"
+   },
    "step": {
     "rule": "I.20"
    }
   },
   "pick:>:s:I.21": {
+   "outcomes": {
+    "applies": "I.21, on some binding, concludes the statement of kind >:s that is needed; the player commits I.21 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.21 has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that I.21 is not the card"
+   },
    "step": {
     "rule": "I.21"
    }
   },
   "pick:>:s:I.24": {
+   "outcomes": {
+    "applies": "I.24, on some binding, concludes the statement of kind >:s that is needed; the player commits I.24 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.24 has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that I.24 is not the card"
+   },
    "step": {
     "rule": "I.24"
    }
   },
   "pick:>:s:ax.add_unequal": {
+   "outcomes": {
+    "applies": "ax.add_unequal, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.add_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add_unequal has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.add_unequal is not the card"
+   },
    "step": {
     "rule": "ax.add_unequal"
    }
   },
   "pick:>:s:ax.cancel": {
+   "outcomes": {
+    "applies": "ax.cancel, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.cancel with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.cancel has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.cancel is not the card"
+   },
    "step": {
     "rule": "ax.cancel"
    }
   },
   "pick:>:s:ax.halves_unequal": {
+   "outcomes": {
+    "applies": "ax.halves_unequal, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.halves_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.halves_unequal has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.halves_unequal is not the card"
+   },
    "step": {
     "rule": "ax.halves_unequal"
    }
   },
   "pick:>:s:ax.subst": {
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.subst is not the card"
+   },
    "step": {
     "rule": "ax.subst"
    }
   },
   "pick:>:s:ax.subtract_unequal": {
+   "outcomes": {
+    "applies": "ax.subtract_unequal, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.subtract_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.subtract_unequal has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.subtract_unequal is not the card"
+   },
    "step": {
     "rule": "ax.subtract_unequal"
    }
   },
   "pick:>:s:ax.trans_unequal": {
+   "outcomes": {
+    "applies": "ax.trans_unequal, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.trans_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans_unequal has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.trans_unequal is not the card"
+   },
    "step": {
     "rule": "ax.trans_unequal"
    }
   },
   "pick:>:s:ax.trichotomy": {
+   "outcomes": {
+    "applies": "ax.trichotomy, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.trichotomy with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trichotomy has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.trichotomy is not the card"
+   },
    "step": {
     "rule": "ax.trichotomy"
    }
   },
   "pick:>:s:ax.whole_part_sum": {
+   "outcomes": {
+    "applies": "ax.whole_part_sum, on some binding, concludes the statement of kind >:s that is needed; the player commits ax.whole_part_sum with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.whole_part_sum has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that ax.whole_part_sum is not the card"
+   },
    "step": {
     "rule": "ax.whole_part_sum"
    }
   },
   "pick:>:s:def.III.5": {
+   "outcomes": {
+    "applies": "def.III.5, on some binding, concludes the statement of kind >:s that is needed; the player commits def.III.5 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.5 has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that def.III.5 is not the card"
+   },
    "step": {
     "rule": "def.III.5"
    }
   },
   "pick:>:s:lem.sq_greater": {
+   "outcomes": {
+    "applies": "lem.sq_greater, on some binding, concludes the statement of kind >:s that is needed; the player commits lem.sq_greater with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "lem.sq_greater has a binding concluding a statement of kind >:s, but none concluding the one needed; the player commits that lem.sq_greater is not the card"
+   },
    "step": {
     "rule": "lem.sq_greater"
    }
   },
   "pick:>:t:ax.add_unequal": {
+   "outcomes": {
+    "applies": "ax.add_unequal, on some binding, concludes the statement of kind >:t that is needed; the player commits ax.add_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.add_unequal has a binding concluding a statement of kind >:t, but none concluding the one needed; the player commits that ax.add_unequal is not the card"
+   },
    "step": {
     "rule": "ax.add_unequal"
    }
   },
   "pick:>:t:ax.trans_unequal": {
+   "outcomes": {
+    "applies": "ax.trans_unequal, on some binding, concludes the statement of kind >:t that is needed; the player commits ax.trans_unequal with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "ax.trans_unequal has a binding concluding a statement of kind >:t, but none concluding the one needed; the player commits that ax.trans_unequal is not the card"
+   },
    "step": {
     "rule": "ax.trans_unequal"
    }
   },
   "pick:>:u:def.III.1.arc": {
+   "outcomes": {
+    "applies": "def.III.1.arc, on some binding, concludes the statement of kind >:u that is needed; the player commits def.III.1.arc with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.1.arc has a binding concluding a statement of kind >:u, but none concluding the one needed; the player commits that def.III.1.arc is not the card"
+   },
    "step": {
     "rule": "def.III.1.arc"
    }
   },
   "pick:not:in:def.III.2": {
+   "outcomes": {
+    "applies": "def.III.2, on some binding, concludes the statement of kind not:in that is needed; the player commits def.III.2 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.III.2 has a binding concluding a statement of kind not:in, but none concluding the one needed; the player commits that def.III.2 is not the card"
+   },
    "step": {
     "rule": "def.III.2"
    }
   },
   "pick:on:def.IV.3": {
+   "outcomes": {
+    "applies": "def.IV.3, on some binding, concludes the statement of kind on that is needed; the player commits def.IV.3 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.IV.3 has a binding concluding a statement of kind on, but none concluding the one needed; the player commits that def.IV.3 is not the card"
+   },
    "step": {
     "rule": "def.IV.3"
    }
   },
   "pick:on:def.IV.6": {
+   "outcomes": {
+    "applies": "def.IV.6, on some binding, concludes the statement of kind on that is needed; the player commits def.IV.6 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.IV.6 has a binding concluding a statement of kind on, but none concluding the one needed; the player commits that def.IV.6 is not the card"
+   },
    "step": {
     "rule": "def.IV.6"
    }
   },
   "pick:on:def.IV.7": {
+   "outcomes": {
+    "applies": "def.IV.7, on some binding, concludes the statement of kind on that is needed; the player commits def.IV.7 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.IV.7 has a binding concluding a statement of kind on, but none concluding the one needed; the player commits that def.IV.7 is not the card"
+   },
    "step": {
     "rule": "def.IV.7"
    }
   },
   "pick:on:def.circle": {
+   "outcomes": {
+    "applies": "def.circle, on some binding, concludes the statement of kind on that is needed; the player commits def.circle with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.circle has a binding concluding a statement of kind on, but none concluding the one needed; the player commits that def.circle is not the card"
+   },
    "step": {
     "rule": "def.circle"
    }
   },
   "pick:par:I.27": {
+   "outcomes": {
+    "applies": "I.27, on some binding, concludes the statement of kind par that is needed; the player commits I.27 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.27 has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.27 is not the card"
+   },
    "step": {
     "rule": "I.27"
    }
   },
   "pick:par:I.28.ext": {
+   "outcomes": {
+    "applies": "I.28.ext, on some binding, concludes the statement of kind par that is needed; the player commits I.28.ext with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.28.ext has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.28.ext is not the card"
+   },
    "step": {
     "rule": "I.28.ext"
    }
   },
   "pick:par:I.28.int": {
+   "outcomes": {
+    "applies": "I.28.int, on some binding, concludes the statement of kind par that is needed; the player commits I.28.int with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.28.int has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.28.int is not the card"
+   },
    "step": {
     "rule": "I.28.int"
    }
   },
   "pick:par:I.30": {
+   "outcomes": {
+    "applies": "I.30, on some binding, concludes the statement of kind par that is needed; the player commits I.30 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.30 has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.30 is not the card"
+   },
    "step": {
     "rule": "I.30"
    }
   },
   "pick:par:I.33": {
+   "outcomes": {
+    "applies": "I.33, on some binding, concludes the statement of kind par that is needed; the player commits I.33 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.33 has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.33 is not the card"
+   },
    "step": {
     "rule": "I.33"
    }
   },
   "pick:par:I.39": {
+   "outcomes": {
+    "applies": "I.39, on some binding, concludes the statement of kind par that is needed; the player commits I.39 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.39 has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.39 is not the card"
+   },
    "step": {
     "rule": "I.39"
    }
   },
   "pick:par:I.40": {
+   "outcomes": {
+    "applies": "I.40, on some binding, concludes the statement of kind par that is needed; the player commits I.40 with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "I.40 has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that I.40 is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:par:c.I31.line": {
+   "outcomes": {
+    "applies": "c.I31.line, on some binding, concludes the statement of kind par that is needed; the player commits c.I31.line with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "c.I31.line has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that c.I31.line is not the card"
+   },
    "step": {
     "rule": "g.join"
    }
   },
   "pick:par:def.parallelogram": {
+   "outcomes": {
+    "applies": "def.parallelogram, on some binding, concludes the statement of kind par that is needed; the player commits def.parallelogram with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.parallelogram has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that def.parallelogram is not the card"
+   },
    "step": {
     "rule": "def.parallelogram"
    }
   },
   "pick:par:fig.par_on_line": {
+   "outcomes": {
+    "applies": "fig.par_on_line, on some binding, concludes the statement of kind par that is needed; the player commits fig.par_on_line with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "fig.par_on_line has a binding concluding a statement of kind par, but none concluding the one needed; the player commits that fig.par_on_line is not the card"
+   },
    "step": {
     "rule": "fig.par_on_line"
    }
   },
   "pick:pg:def.parallelogram_from": {
+   "outcomes": {
+    "applies": "def.parallelogram_from, on some binding, concludes the statement of kind pg that is needed; the player commits def.parallelogram_from with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.parallelogram_from has a binding concluding a statement of kind pg, but none concluding the one needed; the player commits that def.parallelogram_from is not the card"
+   },
    "step": {
     "rule": "def.parallelogram_from"
    }
   },
   "pick:sq:def.square_from": {
+   "outcomes": {
+    "applies": "def.square_from, on some binding, concludes the statement of kind sq that is needed; the player commits def.square_from with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 148 R2)",
+    "does_not_apply": "def.square_from has a binding concluding a statement of kind sq, but none concluding the one needed; the player commits that def.square_from is not the card"
+   },
    "step": {
     "rule": "def.square_from"
    }

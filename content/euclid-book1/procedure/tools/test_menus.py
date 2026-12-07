@@ -271,7 +271,9 @@ class Menus(unittest.TestCase):
         import solve, json
         f = solve.FAMILIES["midpoints_line_parallel"]
         saved = f["hyp"]["lines"]
-        spec = json.loads((HERE.parent / "domain" / "bank_params.json").read_text())["ont1873a_8"]
+        # the traced problem's own parameters, from the bank (the sample stage's domain/bank_params.json is
+        # outside the skill side's checkout, procedure/tasks.md §4)
+        spec = json.loads((HERE.parent / "bank" / "ont1873a_8.json").read_text())
         try:
             f["hyp"]["lines"] = []
             with self.assertRaises(ValueError):

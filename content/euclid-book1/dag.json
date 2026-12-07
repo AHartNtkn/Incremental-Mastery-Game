@@ -55,8 +55,12 @@
    "title": "I.25",
    "role": "infer"
   },
-  "I.26": {
-   "title": "I.26",
+  "I.26.aas": {
+   "title": "I.26.aas",
+   "role": "infer"
+  },
+  "I.26.asa": {
+   "title": "I.26.asa",
    "role": "infer"
   },
   "I.27": {
@@ -531,8 +535,8 @@
    "title": "pick:=:a+=:s+=:t:I.34",
    "role": null
   },
-  "pick:=:a+=:s:I.26": {
-   "title": "pick:=:a+=:s:I.26",
+  "pick:=:a+=:s:I.26.aas": {
+   "title": "pick:=:a+=:s:I.26.aas",
    "role": null
   },
   "pick:=:a+=:s:I.34": {
@@ -551,8 +555,8 @@
    "title": "pick:=:a:I.15",
    "role": null
   },
-  "pick:=:a:I.26": {
-   "title": "pick:=:a:I.26",
+  "pick:=:a:I.26.aas": {
+   "title": "pick:=:a:I.26.aas",
    "role": null
   },
   "pick:=:a:I.29.alt": {
@@ -775,8 +779,12 @@
    "title": "pick:=:s+=:t:I.4",
    "role": null
   },
-  "pick:=:s:I.26": {
-   "title": "pick:=:s:I.26",
+  "pick:=:s:I.26.aas": {
+   "title": "pick:=:s:I.26.aas",
+   "role": null
+  },
+  "pick:=:s:I.26.asa": {
+   "title": "pick:=:s:I.26.asa",
    "role": null
   },
   "pick:=:s:I.33": {
@@ -1356,17 +1364,31 @@
    ]
   },
   {
-   "id": "I.26",
-   "title": "I.26",
-   "newUnit": "I.26",
+   "id": "I.26.aas",
+   "title": "I.26.aas",
+   "newUnit": "I.26.aas",
    "composite": false,
    "prereqs": [],
    "components": [
-    "I.26"
+    "I.26.aas"
    ],
    "status": "provisional",
    "families": [
-    "anchor.I.26"
+    "anchor.I.26.aas"
+   ]
+  },
+  {
+   "id": "I.26.asa",
+   "title": "I.26.asa",
+   "newUnit": "I.26.asa",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "I.26.asa"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.I.26.asa"
    ]
   },
   {
@@ -3041,54 +3063,71 @@
    ]
   },
   {
-   "id": "pick:=:a+=:s:I.26",
-   "title": "pick:=:a+=:s:I.26",
-   "newUnit": "pick:=:a+=:s:I.26",
+   "id": "pick:=:a+=:s:I.26.aas",
+   "title": "pick:=:a+=:s:I.26.aas",
+   "newUnit": "pick:=:a+=:s:I.26.aas",
    "composite": false,
    "prereqs": [
-    "I.26"
+    "I.26.aas"
    ],
    "components": [
-    "I.26",
-    "pick:=:a+=:s:I.26"
+    "I.26.aas",
+    "pick:=:a+=:s:I.26.aas"
    ],
    "status": "provisional",
    "families": [
-    "anchor.pick:=:a+=:s:I.26"
+    "anchor.pick:=:a+=:s:I.26.aas"
    ]
   },
   {
-   "id": "pick:=:a:I.26",
-   "title": "pick:=:a:I.26",
-   "newUnit": "pick:=:a:I.26",
+   "id": "pick:=:a:I.26.aas",
+   "title": "pick:=:a:I.26.aas",
+   "newUnit": "pick:=:a:I.26.aas",
    "composite": false,
    "prereqs": [
-    "I.26"
+    "I.26.aas"
    ],
    "components": [
-    "I.26",
-    "pick:=:a:I.26"
+    "I.26.aas",
+    "pick:=:a:I.26.aas"
    ],
    "status": "provisional",
    "families": [
-    "anchor.pick:=:a:I.26"
+    "anchor.pick:=:a:I.26.aas"
    ]
   },
   {
-   "id": "pick:=:s:I.26",
-   "title": "pick:=:s:I.26",
-   "newUnit": "pick:=:s:I.26",
+   "id": "pick:=:s:I.26.aas",
+   "title": "pick:=:s:I.26.aas",
+   "newUnit": "pick:=:s:I.26.aas",
    "composite": false,
    "prereqs": [
-    "I.26"
+    "I.26.aas"
    ],
    "components": [
-    "I.26",
-    "pick:=:s:I.26"
+    "I.26.aas",
+    "pick:=:s:I.26.aas"
    ],
    "status": "provisional",
    "families": [
-    "anchor.pick:=:s:I.26"
+    "anchor.pick:=:s:I.26.aas"
+   ]
+  },
+  {
+   "id": "pick:=:s:I.26.asa",
+   "title": "pick:=:s:I.26.asa",
+   "newUnit": "pick:=:s:I.26.asa",
+   "composite": false,
+   "prereqs": [
+    "I.26.asa"
+   ],
+   "components": [
+    "I.26.asa",
+    "pick:=:s:I.26.asa"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:=:s:I.26.asa"
    ]
   },
   {
@@ -6371,7 +6410,7 @@
     "pick:=:qt:ax.subst",
     "pick:=:qt:ax.trans",
     "pick:=:qt:fig.area_split",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:c.I10",
     "pick:=:t:I.34",
     "pick:=:t:I.4",
@@ -6382,7 +6421,7 @@
    ],
    "components": [
     "I.15",
-    "I.26",
+    "I.26.asa",
     "I.29.alt",
     "I.34",
     "I.4",
@@ -6400,7 +6439,7 @@
     "pick:=:qt:ax.subst",
     "pick:=:qt:ax.trans",
     "pick:=:qt:fig.area_split",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:c.I10",
     "pick:=:t:I.34",
     "pick:=:t:I.4",
@@ -6420,7 +6459,7 @@
    "newUnit": "crossed_triangles_equal",
    "composite": true,
    "prereqs": [
-    "pick:=:a+=:s:I.26",
+    "pick:=:a+=:s:I.26.aas",
     "pick:=:a:I.15",
     "pick:=:a:I.8",
     "pick:=:a:ax.trans",
@@ -6429,12 +6468,12 @@
    ],
    "components": [
     "I.15",
-    "I.26",
+    "I.26.aas",
     "I.8",
     "ax.common",
     "ax.trans",
     "fig.same_angle",
-    "pick:=:a+=:s:I.26",
+    "pick:=:a+=:s:I.26.aas",
     "pick:=:a:I.15",
     "pick:=:a:I.8",
     "pick:=:a:ax.trans",
@@ -6511,7 +6550,7 @@
    "composite": true,
    "prereqs": [
     "pick:=:a:I.13",
-    "pick:=:a:I.26",
+    "pick:=:a:I.26.aas",
     "pick:=:a:I.5",
     "pick:=:a:I.8",
     "pick:=:a:ax.cancel",
@@ -6523,7 +6562,7 @@
    ],
    "components": [
     "I.13",
-    "I.26",
+    "I.26.aas",
     "I.5",
     "I.6",
     "I.8",
@@ -6533,7 +6572,7 @@
     "ax.trans",
     "fig.same_angle",
     "pick:=:a:I.13",
-    "pick:=:a:I.26",
+    "pick:=:a:I.26.aas",
     "pick:=:a:I.5",
     "pick:=:a:I.8",
     "pick:=:a:ax.cancel",
@@ -6981,7 +7020,7 @@
     "pick:=:a:c.I12",
     "pick:=:a:c.I9",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.aas",
     "pick:=:s:ax.common",
     "pick:>:a:I.17",
     "pick:>:a:ax.cancel",
@@ -6995,7 +7034,7 @@
     "I.13",
     "I.17",
     "I.19",
-    "I.26",
+    "I.26.aas",
     "ax.cancel",
     "ax.common",
     "ax.subst",
@@ -7014,7 +7053,7 @@
     "pick:=:a:c.I12",
     "pick:=:a:c.I9",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.aas",
     "pick:=:s:ax.common",
     "pick:>:a:I.17",
     "pick:>:a:ax.cancel",
@@ -7250,14 +7289,14 @@
     "pick:=:a:ax.trans",
     "pick:=:a:fig.ang_sum",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:ax.trans",
     "pick:=:s:def.circle",
     "pick:on:def.IV.6",
     "pick:on:def.circle"
    ],
    "components": [
-    "I.26",
+    "I.26.asa",
     "I.32.sum",
     "I.5",
     "ax.cancel",
@@ -7276,7 +7315,7 @@
     "pick:=:a:ax.trans",
     "pick:=:a:fig.ang_sum",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:ax.trans",
     "pick:=:s:def.circle",
     "pick:on:def.IV.6",
@@ -7364,7 +7403,7 @@
     "pick:=:a:fig.ang_sum",
     "pick:=:a:fig.same_angle",
     "pick:=:c:def.III.1",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:ax.common",
     "pick:=:s:ax.trans",
     "pick:=:s:def.circle",
@@ -7373,7 +7412,7 @@
    "components": [
     "I.13",
     "I.15",
-    "I.26",
+    "I.26.asa",
     "I.32.sum",
     "I.5",
     "ax.add",
@@ -7400,7 +7439,7 @@
     "pick:=:a:fig.ang_sum",
     "pick:=:a:fig.same_angle",
     "pick:=:c:def.III.1",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:ax.common",
     "pick:=:s:ax.trans",
     "pick:=:s:def.circle",
@@ -8527,7 +8566,7 @@
     "pick:=:a:ax.trans",
     "pick:=:a:c.I12",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.aas",
     "pick:=:s:I.34",
     "pick:=:s:ax.common",
     "pick:=:s:ax.subst",
@@ -8540,7 +8579,7 @@
    ],
    "components": [
     "I.13",
-    "I.26",
+    "I.26.aas",
     "I.28.int",
     "I.29.ext",
     "I.34",
@@ -8565,7 +8604,7 @@
     "pick:=:a:ax.trans",
     "pick:=:a:c.I12",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.aas",
     "pick:=:s:I.34",
     "pick:=:s:ax.common",
     "pick:=:s:ax.subst",
@@ -8591,7 +8630,7 @@
     "pick:=:a:I.29.ext",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:I.34",
     "pick:=:s:ax.trans",
     "pick:par:fig.par_on_line",
@@ -8599,7 +8638,7 @@
     "rec.meets"
    ],
    "components": [
-    "I.26",
+    "I.26.asa",
     "I.29.ext",
     "I.34",
     "ax.trans",
@@ -8610,7 +8649,7 @@
     "pick:=:a:I.29.ext",
     "pick:=:a:ax.trans",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:I.34",
     "pick:=:s:ax.trans",
     "pick:par:fig.par_on_line",
@@ -9280,7 +9319,7 @@
     "pick:=:qt:ax.subst",
     "pick:=:qt:fig.area_split",
     "pick:=:s+=:t:I.4",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:I.4",
     "pick:=:s:ax.common",
     "pick:=:s:ax.subst",
@@ -9304,7 +9343,7 @@
    "components": [
     "I.13",
     "I.15",
-    "I.26",
+    "I.26.asa",
     "I.29.alt",
     "I.34",
     "I.37",
@@ -9337,7 +9376,7 @@
     "pick:=:qt:ax.subst",
     "pick:=:qt:fig.area_split",
     "pick:=:s+=:t:I.4",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:I.4",
     "pick:=:s:ax.common",
     "pick:=:s:ax.subst",
@@ -9474,7 +9513,7 @@
     "pick:=:a:c.I12",
     "pick:=:a:c.I23",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.aas",
     "pick:=:s:I.34",
     "pick:=:s:ax.subst",
     "pick:=:s:ax.trans",
@@ -9493,7 +9532,7 @@
     "pick:pg:def.parallelogram_from"
    ],
    "components": [
-    "I.26",
+    "I.26.aas",
     "I.28.ext",
     "I.34",
     "I.38",
@@ -9515,7 +9554,7 @@
     "pick:=:a:c.I12",
     "pick:=:a:c.I23",
     "pick:=:a:fig.same_angle",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.aas",
     "pick:=:s:I.34",
     "pick:=:s:ax.subst",
     "pick:=:s:ax.trans",
@@ -9914,7 +9953,7 @@
     "pick:=:q:ax.subst",
     "pick:=:q:fig.area_split",
     "pick:=:qr:ax.subst",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:I.34",
     "pick:=:s:I.6",
     "pick:=:s:ax.common",
@@ -9933,7 +9972,7 @@
     "square_opposite_sides_parallel"
    ],
    "components": [
-    "I.26",
+    "I.26.asa",
     "I.28.int",
     "I.29.ext",
     "I.30",
@@ -9999,7 +10038,7 @@
     "pick:=:q:ax.subst",
     "pick:=:q:fig.area_split",
     "pick:=:qr:ax.subst",
-    "pick:=:s:I.26",
+    "pick:=:s:I.26.asa",
     "pick:=:s:I.34",
     "pick:=:s:I.6",
     "pick:=:s:ax.common",
