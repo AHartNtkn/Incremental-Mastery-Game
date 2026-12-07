@@ -30,10 +30,11 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    Simson's edition from Proclus (Heath on I.32), so the four-angle sum is proved where it is used
    (`tools/solve.py` `quad_angle_sum`), and I.5's second conclusion is a production (`I.5.under`). That
    the greater straight line has the greater square, and the converse, is proved on every trace that
-   needs it (`greater_square`, and `greater_line` by supposing the contrary). Two productions still
-   stand against this rule and are to be replaced by proofs on their traces: `lem.rect_of_equal`
-   (rectangles contained by equal lines are equal, which Book II takes tacitly) and `def.III.1.arc`
-   (arcs compared through their angles at the centre).
+   needs it (`greater_square`, and `greater_line` by supposing the contrary). The rectangle contained by
+   two lines is read as Euclid reads it in II.3 ("for it is contained by AB, BE, and BE is equal to BC"):
+   `def.II.1` takes the equalities that carry one side to another, so no separate lemma stands. Arcs are
+   compared by `ax.coincide.arc`, Common Notions 4 and 5 applied by superposition as I.4's proof applies
+   them.
 
 Open: the pick keys the screen bounds and no trace or argument has settled (note 134 C10 lists them
 and the part that would witness each), and six solvers that fail near their boxes' edges

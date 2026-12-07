@@ -19,6 +19,15 @@
    [
     "a:ACD"
    ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:CD"
+   ]
   ]
  },
  "traces": [
@@ -30,7 +39,8 @@
      "rule": "def.II.1",
      "inputs": [
       "given:h1",
-      "given:h2"
+      "given:h2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -38,10 +48,10 @@
        "q:ACDF"
       ],
       [
-       "r:ACCD"
+       "r:ACBC"
       ]
      ],
-     "reason": "ACDF is right-angled at C: it is the rectangle contained by AC and CD",
+     "reason": "ACDF is right-angled at C: it is contained by AC, CD, and CD equals CB, so it is the rectangle AC, CB",
      "pick": {
       "goal": "any",
       "menu": [

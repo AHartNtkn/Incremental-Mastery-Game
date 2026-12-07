@@ -506,7 +506,6 @@ def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
     u1 = t.step("fig.same_angle", [a, b, H, g], f"{G} is on {B}{A}: the angle {G}{B}{H_} is the angle {A}{B}{H_}")
     u2 = t.step("fig.same_angle", [H, b, a, h], f"{nh} is on {B}{H_}: the angle {A}{B}{nh} is the angle {A}{B}{H_}")
     rb = t.step("ax.trans", [t.step("ax.trans", [u2, u1], f"so the angle {A}{B}{nh} is the angle {G}{B}{H_}"), rH], "a right angle")
-    r4 = t.step("def.II.1", [g4, rb], f"{A}{B}{nh}{nk} is right-angled at {B}: it is the rectangle contained by {A}{B} and {B}{nh}")
     v1 = t.step("I.29.ext", [pbH, h, b, Q, g, h, Q, f], f"{nh}{B} is parallel to {nQ}{G} and {F}{nQ} falls on them: the exterior angle {F}{nh}{B} equals the interior opposite angle {nh}{nQ}{G}")
     v2 = t.step("fig.same_angle", [f, Q, g, h], f"{nh} is on {nQ}{F}: the angle {nh}{nQ}{G} is the angle {F}{nQ}{G}")
     v3 = t.step("fig.same_angle", [g, f, Q, b], f"{B} is on {F}{G}: the angle {B}{F}{nQ} is the angle {G}{F}{nQ}")
@@ -516,9 +515,8 @@ def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
     w = t.step("ax.trans", [w, v3], f"which is the angle {B}{F}{nQ}")
     w = t.step("ax.trans", [w, v4], f"which is the angle {B}{F}{nh}: the angles {B}{nh}{F} and {B}{F}{nh} are equal")
     eBh = t.step("I.6", [w], f"the angles at {nh} and {F} of the triangle {B}{nh}{F} are equal, so the sides opposite them, {B}{F} and {B}{nh}, are equal")
-    cAB = t.step("ax.common", [a, b], f"{A}{B} is a side of both rectangles")
-    rr = t.step("lem.rect_of_equal", [cAB, eBh], f"{A}{B} is {A}{B} and {B}{nh} equals {B}{F}: the rectangle {A}{B}, {B}{nh} is the rectangle {A}{B}, {B}{F}",
-                result=eq([P.rect(A, B, B, nh)], [P.rect(A, B, B, F)]))
+    r4 = t.step("def.II.1", [g4, rb, eBh], f"{A}{B}{nh}{nk} is right-angled at {B}: it is contained by {A}{B}, {B}{nh}, and {B}{nh} equals {B}{F}, "
+                                           f"so it is the rectangle {A}{B}, {B}{F}")
     # the square on gf is made up of four figures
     w1 = t.step("fig.area_split", [g, f, Pp, Q, b, n], f"{B}{nn} cuts the square {G}{F}{nP}{nQ} into {G}{B}{nn}{nQ} and {B}{F}{nP}{nn}")
     w2 = t.step("fig.area_split", [b, n, Q, g, h, l], f"{nh}{nl} cuts {G}{B}{nn}{nQ} into {B}{nh}{nl}{G} and {nh}{nn}{nQ}{nl}")
@@ -531,8 +529,7 @@ def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
     W = t.step("ax.subst", [w4, e36], f"put {G}{F}{nm}{nl} for its equal {A}{G}{nl}{nk}", out=q(A, G, nl, nk))
     W = t.step("ax.subst", [W, w5], f"put {G}{B}{nh}{nl} and {B}{F}{nm}{nh} for {G}{F}{nm}{nl}", out=q(G, F, nm, nl))
     E = t.step("ax.subst", [E, W], f"the two {B}{nh}{nl}{G} with {F}{nm}{nh}{B} are {A}{B}{nh}{nk}")
-    E = t.step("ax.subst", [E, r4], f"which is the rectangle {A}{B}, {B}{nh}", out=q(A, B, nh, nk))
-    E = t.step("ax.subst", [E, rr], f"which is the rectangle {A}{B}, {B}{F}", out=P.rect(A, B, B, nh))
+    E = t.step("ax.subst", [E, r4], f"which is the rectangle {A}{B}, {B}{F}", out=q(A, B, nh, nk))
     E = t.step("ax.subst", [E, fL], f"{nh}{nn}{nQ}{nl} is the square on {nl}{nh}", out=q(nl, nh, nn, nQ))
     E = t.step("ax.subst", [E, sGB], f"which equals the square on {G}{B}", out="S:" + "".join(sorted(nh + nl)))
     fG = t.step("lem.square_figure", [sqf, g, f], f"the figure {G}{F}{nP}{nQ} is the square on {G}{F}")
@@ -617,12 +614,10 @@ def ii14(t, R, A, B, X, Y, pg, rX, perpA=None, names="FGH"):
                  f"so the square on {nG}{nF} is the squares on {nG}{b_} and {b_}{nH}", out="S:" + "".join(sorted(nG + nH)))
     e = t.step("ax.trans", [e5, q47], f"both equal the square on {nG}{nF}: the rectangle {u_}{b_}, {b_}{nF} with the square on {nG}{b_} equals the squares on {nG}{b_} and {b_}{nH}")
     e = t.step("ax.cancel", [e], f"take the square on {nG}{b_} from both: the rectangle {u_}{b_}, {b_}{nF} equals the square on {b_}{nH}")
-    rr = t.step("lem.rect_of_equal", [t.step("ax.common", [U, B], f"{u_}{b_} is a side of both rectangles"), pick(F, eq([seg(b_, nF)], [seg(b_, v_)]))],
-                f"{b_}{nF} equals {b_}{v_}: the rectangle {u_}{b_}, {b_}{nF} is the rectangle {a_}{b_}, {b_}{x_}",
-                result=eq([P.rect(u_, b_, b_, nF)], [P.rect(a_, b_, b_, x_)]))
-    e = t.step("ax.trans", [e, rr], f"so the square on {b_}{nH} equals the rectangle {a_}{b_}, {b_}{x_}")
-    r2 = t.step("def.II.1", [pg, rX], f"{a_}{b_}{x_}{y_} is right-angled at {b_}: it is the rectangle contained by {a_}{b_} and {b_}{x_}")
-    return H, t.step("ax.trans", [e, r2], f"which is {a_}{b_}{x_}{y_}")
+    r2 = t.step("def.II.1", [pg, rX, pick(F, eq([seg(b_, nF)], [seg(b_, v_)]))],
+                f"{a_}{b_}{x_}{y_} is right-angled at {b_}: it is contained by {u_}{b_}, {b_}{v_}, and {b_}{v_} equals {b_}{nF}, "
+                f"so it is the rectangle {u_}{b_}, {b_}{nF}")
+    return H, t.step("ax.trans", [e, r2], f"which is {a_}{b_}{x_}{y_}: the square on {b_}{nH} equals it")
 
 
 @solver("square_equal_to_figure")

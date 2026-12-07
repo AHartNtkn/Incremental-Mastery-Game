@@ -105,7 +105,7 @@
      "reason": "ADB is right-angled at D: the square on AB equals the squares on AD and DB, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      }
     },
     {
@@ -130,7 +130,7 @@
      "reason": "ADC is right-angled at D: the square on AC equals the squares on AD and DC, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      },
      "pick": {
       "goal": "any",
@@ -2961,7 +2961,7 @@
      "reason": "the figure DGKC is the square on DC, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      }
     },
     {
@@ -3529,7 +3529,7 @@
      "reason": "the figure HXFG is the square on HG, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      },
      "pick": {
       "goal": "any",
@@ -3559,7 +3559,7 @@
      "reason": "HG equals BD, so the squares on them are equal, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      },
      "pick": {
       "goal": "any",
@@ -3725,24 +3725,6 @@
     },
     {
      "id": "s89",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s57",
-      "step:s88"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BDGH"
-      ],
-      [
-       "r:BDBH"
-      ]
-     ],
-     "reason": "BDGH is right-angled at B: it is the rectangle contained by BD and BH"
-    },
-    {
-     "id": "s90",
      "rule": "ax.trans",
      "inputs": [
       "step:s60#1",
@@ -3782,69 +3764,26 @@
      }
     },
     {
-     "id": "s91",
-     "rule": "ax.common",
+     "id": "s90",
+     "rule": "def.II.1",
      "inputs": [
-      "given:B",
-      "given:D"
+      "step:s57",
+      "step:s88",
+      "step:s89"
      ],
      "result": [
       "=",
       [
-       "s:BD"
-      ],
-      [
-       "s:BD"
-      ]
-     ],
-     "reason": "BD is a side of both rectangles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "I.6",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum",
-       "lem.equal_squares"
-      ]
-     }
-    },
-    {
-     "id": "s92",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s91",
-      "step:s90"
-     ],
-     "result": [
-      "=",
-      [
-       "r:BDBH"
+       "q:BDGH"
       ],
       [
        "r:BDCD"
       ]
      ],
-     "reason": "BD is BD and BH equals DC: the rectangle BD, BH is the rectangle BD, DC, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
-     "aux": {
-      "for": "I.48",
-      "at": "s113"
-     }
+     "reason": "BDGH is right-angled at B: it is contained by BD, BH, and BH equals DC, so it is the rectangle BD, DC"
     },
     {
-     "id": "s93",
+     "id": "s91",
      "rule": "I.43",
      "inputs": [
       "step:s14",
@@ -3872,12 +3811,11 @@
      "reason": "DGKC and HXFG are the parallelograms about the diameter CX of the square: their complements GKYF and BDGH are equal, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      },
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.43",
        "ax.common_figure",
        "c.I45",
@@ -3886,7 +3824,7 @@
      }
     },
     {
-     "id": "s94",
+     "id": "s92",
      "rule": "fig.area_split",
      "inputs": [
       "given:C",
@@ -3910,7 +3848,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.43",
        "ax.add",
        "ax.common_figure",
@@ -3921,7 +3858,7 @@
      }
     },
     {
-     "id": "s95",
+     "id": "s93",
      "rule": "fig.area_split",
      "inputs": [
       "given:D",
@@ -3945,7 +3882,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.43",
        "ax.add",
        "ax.common_figure",
@@ -3956,7 +3892,7 @@
      }
     },
     {
-     "id": "s96",
+     "id": "s94",
      "rule": "fig.area_split",
      "inputs": [
       "given:C",
@@ -3980,7 +3916,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.43",
        "ax.add",
        "ax.common_figure",
@@ -3992,11 +3927,11 @@
      }
     },
     {
-     "id": "s97",
+     "id": "s95",
      "rule": "ax.subst",
      "inputs": [
-      "step:s94",
-      "step:s95"
+      "step:s92",
+      "step:s93"
      ],
      "result": [
       "=",
@@ -4013,7 +3948,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.43",
        "ax.add",
        "ax.common_figure",
@@ -4025,11 +3959,11 @@
      }
     },
     {
-     "id": "s98",
+     "id": "s96",
      "rule": "ax.subst",
      "inputs": [
-      "step:s97",
-      "step:s96"
+      "step:s95",
+      "step:s94"
      ],
      "result": [
       "=",
@@ -4047,7 +3981,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.43",
        "ax.add",
        "ax.common_figure",
@@ -4060,10 +3993,10 @@
      }
     },
     {
-     "id": "s99",
+     "id": "s97",
      "rule": "ax.subst",
      "inputs": [
-      "step:s98",
+      "step:s96",
       "step:s72"
      ],
      "result": [
@@ -4091,10 +4024,10 @@
      }
     },
     {
-     "id": "s100",
+     "id": "s98",
      "rule": "ax.subst",
      "inputs": [
-      "step:s99",
+      "step:s97",
       "step:s84"
      ],
      "result": [
@@ -4122,10 +4055,10 @@
      }
     },
     {
-     "id": "s101",
+     "id": "s99",
      "rule": "ax.subst",
      "inputs": [
-      "step:s100",
+      "step:s98",
       "step:s85"
      ],
      "result": [
@@ -4153,11 +4086,11 @@
      }
     },
     {
-     "id": "s102",
+     "id": "s100",
      "rule": "ax.subst",
      "inputs": [
-      "step:s101",
-      "step:s93"
+      "step:s99",
+      "step:s91"
      ],
      "result": [
       "=",
@@ -4184,11 +4117,11 @@
      }
     },
     {
-     "id": "s103",
+     "id": "s101",
      "rule": "ax.subst",
      "inputs": [
-      "step:s102",
-      "step:s89"
+      "step:s100",
+      "step:s90"
      ],
      "result": [
       "=",
@@ -4196,13 +4129,13 @@
        "S:BD",
        "S:CD",
        "q:BDGH",
-       "r:BDBH"
+       "r:BDCD"
       ],
       [
        "q:BCYX"
       ]
      ],
-     "reason": "put the rectangle BD, BH for BDGH",
+     "reason": "put the rectangle BD, DC for BDGH",
      "pick": {
       "goal": "any",
       "menu": [
@@ -4212,19 +4145,19 @@
      }
     },
     {
-     "id": "s104",
+     "id": "s102",
      "rule": "ax.subst",
      "inputs": [
-      "step:s103",
-      "step:s89"
+      "step:s101",
+      "step:s90"
      ],
      "result": [
       "=",
       [
        "S:BD",
        "S:CD",
-       "r:BDBH",
-       "r:BDBH"
+       "r:BDCD",
+       "r:BDCD"
       ],
       [
        "q:BCYX"
@@ -4242,67 +4175,7 @@
      }
     },
     {
-     "id": "s105",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s104",
-      "step:s92"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "r:BDBH",
-       "r:BDCD"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "put the rectangle BD, DC for the rectangle BD, BH",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans"
-      ]
-     }
-    },
-    {
-     "id": "s106",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s105",
-      "step:s92"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BD",
-       "S:CD",
-       "r:BDCD",
-       "r:BDCD"
-      ],
-      [
-       "q:BCYX"
-      ]
-     ],
-     "reason": "and for the other",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans"
-      ]
-     }
-    },
-    {
-     "id": "s107",
+     "id": "s103",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s3#0",
@@ -4321,7 +4194,7 @@
      "reason": "the figure CBXY is the square on CB, so that: the square on BC equals the squares on BA and AC: the angle BAC is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s113"
+      "at": "s109"
      },
      "pick": {
       "goal": "any",
@@ -4335,11 +4208,11 @@
      }
     },
     {
-     "id": "s108",
+     "id": "s104",
      "rule": "ax.subst",
      "inputs": [
-      "step:s106",
-      "step:s107"
+      "step:s102",
+      "step:s103"
      ],
      "result": [
       "=",
@@ -4365,10 +4238,10 @@
      }
     },
     {
-     "id": "s109",
+     "id": "s105",
      "rule": "ax.subst",
      "inputs": [
-      "step:s108",
+      "step:s104",
       "given:h3"
      ],
      "result": [
@@ -4395,10 +4268,10 @@
      }
     },
     {
-     "id": "s110",
+     "id": "s106",
      "rule": "ax.subst",
      "inputs": [
-      "step:s109",
+      "step:s105",
       "given:h3"
      ],
      "result": [
@@ -4426,7 +4299,7 @@
      }
     },
     {
-     "id": "s111",
+     "id": "s107",
      "rule": "ax.add",
      "inputs": [
       "step:s1",
@@ -4458,11 +4331,11 @@
      }
     },
     {
-     "id": "s112",
+     "id": "s108",
      "rule": "ax.trans",
      "inputs": [
-      "step:s110",
-      "step:s111"
+      "step:s106",
+      "step:s107"
      ],
      "result": [
       "=",
@@ -4489,10 +4362,10 @@
      }
     },
     {
-     "id": "s113",
+     "id": "s109",
      "rule": "I.48",
      "inputs": [
-      "step:s112",
+      "step:s108",
       "given:A",
       "given:B",
       "given:C"

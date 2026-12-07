@@ -356,11 +356,8 @@ def right_angle_from_rectangle(params):
     c2 = t.step("fig.same_angle", [H, B, D, X], "H is on BX, so the angle DBH is the angle DBX")
     rB = t.step("ax.trans", [t.step("ax.trans", [c2, c1], "so the angle DBH is the angle CBX"), right[ang("C", "B", "X")]],
                 "which is a right angle")
-    r1 = t.step("def.II.1", [gB, rB], "BDGH is right-angled at B: it is the rectangle contained by BD and BH")
     eBH = t.step("ax.trans", [pick(oB, eq([seg("B", "H")], [seg("D", "G")])), eDG], "BH equals DG, which equals DC")
-    cBD = t.step("ax.common", [B, D], "BD is a side of both rectangles")
-    r2 = t.step("lem.rect_of_equal", [cBD, eBH], "BD is BD and BH equals DC: the rectangle BD, BH is the rectangle BD, DC",
-                result=eq([P.rect("B", "D", "B", "H")], [P.rect("B", "D", "D", "C")]))
+    r1 = t.step("def.II.1", [gB, rB, eBH], "BDGH is right-angled at B: it is contained by BD, BH, and BH equals DC, so it is the rectangle BD, DC")
     cpl = t.step("I.43", [pgS, gC, gX, C, Y, X, B, K, F, H, D, G],
                  "DGKC and HXFG are the parallelograms about the diameter CX of the square: their complements GKYF and BDGH are equal")
     # the square on BC is made up of the four figures
@@ -373,10 +370,8 @@ def right_angle_from_rectangle(params):
     w = t.step("ax.subst", [w, fX], "put the square on HG for HXFG", out=P.quad(*"HXFG"))
     w = t.step("ax.subst", [w, sBD], "put the square on BD for the square on HG", out="S:GH")
     w = t.step("ax.subst", [w, cpl], "put BDGH for its equal GFYK", out=P.quad(*"GFYK"))
-    w = t.step("ax.subst", [w, r1], "put the rectangle BD, BH for BDGH", out=P.quad(*"BDGH"))
+    w = t.step("ax.subst", [w, r1], "put the rectangle BD, DC for BDGH", out=P.quad(*"BDGH"))
     w = t.step("ax.subst", [w, r1], "and for the other BDGH", out=P.quad(*"BDGH"))
-    w = t.step("ax.subst", [w, r2], "put the rectangle BD, DC for the rectangle BD, BH", out=P.rect("B", "D", "B", "H"))
-    w = t.step("ax.subst", [w, r2], "and for the other", out=P.rect("B", "D", "B", "H"))
     fB = t.step("lem.square_figure", [sqf, C, B], "the figure CBXY is the square on CB")
     w = t.step("ax.subst", [w, fB], "the square on BC equals the squares on BD, DC with twice the rectangle BD, DC",
                out=P.quad(*"CBXY"))

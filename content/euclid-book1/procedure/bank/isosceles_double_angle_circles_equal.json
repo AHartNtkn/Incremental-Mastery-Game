@@ -333,7 +333,7 @@
      "reason": "FC equals FA: the angles FCA, FAC are equal, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -376,7 +376,7 @@
      "reason": "FD equals FA: the angles FDA, FAD are equal, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -421,7 +421,7 @@
      "reason": "FC equals FD: the angles FCD, FDC are equal, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -597,7 +597,7 @@
      "reason": "the three angles of the triangle ACD together equal two right angles, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -1393,7 +1393,7 @@
      "reason": "FGB is right-angled at G: the square on FB equals the squares on FG and GB, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -1425,7 +1425,7 @@
      "reason": "FGC is right-angled at G: the square on FC equals the squares on FG and GC, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -3136,10 +3136,10 @@
        "s:CH"
       ]
      ],
-     "reason": "the angles CHB and CBH of the triangle CBH are equal, so the sides opposite them, CB and CH, are equal, so that: AB is AB and BM equals BC: the rectangle AB, BM is the rectangle AB, BC",
+     "reason": "the angles CHB and CBH of the triangle CBH are equal, so the sides opposite them, CB and CH, are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
-      "for": "lem.rect_of_equal",
-      "at": "s137"
+      "for": "I.48",
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -4140,7 +4140,7 @@
      "reason": "AN and BQ are both parallel to GP, so they are parallel to one another, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -4269,10 +4269,10 @@
        ]
       ]
      ],
-     "reason": "the opposite sides and angles of the parallelogram CBMH are equal, so that: AB is AB and BM equals BC: the rectangle AB, BM is the rectangle AB, BC",
+     "reason": "the opposite sides and angles of the parallelogram CBMH are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
-      "for": "lem.rect_of_equal",
-      "at": "s137"
+      "for": "I.48",
+      "at": "s157"
      },
      "pick": {
       "goal": "=:s",
@@ -5056,7 +5056,7 @@
      "reason": "the figure LHKP is the square on LH, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      }
     },
     {
@@ -5077,7 +5077,7 @@
      "reason": "LH equals GC, so the squares on them are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -5307,24 +5307,6 @@
     },
     {
      "id": "s134",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s113",
-      "step:s133"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABMN"
-      ],
-      [
-       "r:ABBM"
-      ]
-     ],
-     "reason": "ABMN is right-angled at B: it is the rectangle contained by AB and BM"
-    },
-    {
-     "id": "s135",
      "rule": "ax.trans",
      "inputs": [
       "step:s114#1",
@@ -5365,70 +5347,26 @@
      }
     },
     {
-     "id": "s136",
-     "rule": "ax.common",
+     "id": "s135",
+     "rule": "def.II.1",
      "inputs": [
-      "given:A",
-      "given:B"
+      "step:s113",
+      "step:s133",
+      "step:s134"
      ],
      "result": [
       "=",
       [
-       "s:AB"
+       "q:ABMN"
       ],
-      [
-       "s:AB"
-      ]
-     ],
-     "reason": "AB is a side of both rectangles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "I.6",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.circle",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum",
-       "lem.equal_squares"
-      ]
-     }
-    },
-    {
-     "id": "s137",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s136",
-      "step:s135"
-     ],
-     "result": [
-      "=",
       [
        "r:ABBC"
-      ],
-      [
-       "r:ABBM"
       ]
      ],
-     "reason": "AB is AB and BM equals BC: the rectangle AB, BM is the rectangle AB, BC, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
-     "aux": {
-      "for": "I.48",
-      "at": "s160"
-     }
+     "reason": "ABMN is right-angled at B: it is contained by AB, BM, and BM equals BC, so it is the rectangle AB, BC"
     },
     {
-     "id": "s138",
+     "id": "s136",
      "rule": "I.43",
      "inputs": [
       "step:s47",
@@ -5456,12 +5394,11 @@
      "reason": "CBMH and PLHK are the parallelograms about the diameter BP of the square: their complements GCHL and HMQK are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.common_figure",
@@ -5471,7 +5408,7 @@
      }
     },
     {
-     "id": "s139",
+     "id": "s137",
      "rule": "I.36",
      "inputs": [
       "step:s24#0",
@@ -5501,12 +5438,11 @@
      "reason": "the parallelograms AGLN and GCHL are on the equal bases AG, GC and between the same parallels AB, NM: they are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -5518,7 +5454,7 @@
      }
     },
     {
-     "id": "s140",
+     "id": "s138",
      "rule": "fig.area_split",
      "inputs": [
       "step:s24",
@@ -5542,7 +5478,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -5556,7 +5491,7 @@
      }
     },
     {
-     "id": "s141",
+     "id": "s139",
      "rule": "fig.area_split",
      "inputs": [
       "step:s63",
@@ -5580,7 +5515,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -5594,7 +5528,7 @@
      }
     },
     {
-     "id": "s142",
+     "id": "s140",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
@@ -5618,7 +5552,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -5632,11 +5565,11 @@
      }
     },
     {
-     "id": "s143",
+     "id": "s141",
      "rule": "ax.subst",
      "inputs": [
-      "step:s140",
-      "step:s141"
+      "step:s138",
+      "step:s139"
      ],
      "result": [
       "=",
@@ -5653,7 +5586,74 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s142",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s141",
+      "step:s136"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BGLM",
+       "q:CGLH",
+       "q:HKPL"
+      ],
+      [
+       "q:BGPQ"
+      ]
+     ],
+     "reason": "put GCHL for its equal HMQK",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s143",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s142",
+      "step:s137"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AGLN",
+       "q:BGLM",
+       "q:HKPL"
+      ],
+      [
+       "q:BGPQ"
+      ]
+     ],
+     "reason": "put AGLN for its equal GCHL",
+     "pick": {
+      "goal": "any",
+      "menu": [
        "I.36",
        "I.43",
        "ax.add",
@@ -5671,24 +5671,22 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s143",
-      "step:s138"
+      "step:s140"
      ],
      "result": [
       "=",
       [
-       "q:BGLM",
-       "q:CGLH",
+       "q:ABMN",
        "q:HKPL"
       ],
       [
        "q:BGPQ"
       ]
      ],
-     "reason": "put GCHL for its equal HMQK",
+     "reason": "AGLN and GBML together are ABMN",
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -5706,105 +5704,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s144",
-      "step:s139"
-     ],
-     "result": [
-      "=",
-      [
-       "q:AGLN",
-       "q:BGLM",
-       "q:HKPL"
-      ],
-      [
-       "q:BGPQ"
-      ]
-     ],
-     "reason": "put AGLN for its equal GCHL",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s146",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s145",
-      "step:s142"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABMN",
-       "q:HKPL"
-      ],
-      [
-       "q:BGPQ"
-      ]
-     ],
-     "reason": "AGLN and GBML together are ABMN",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s147",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s146",
-      "step:s134"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BGPQ"
-      ],
-      [
-       "q:HKPL",
-       "r:ABBM"
-      ]
-     ],
-     "reason": "ABMN is the rectangle AB, BM",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "def.II.1"
-      ]
-     }
-    },
-    {
-     "id": "s148",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s147",
-      "step:s137"
+      "step:s135"
      ],
      "result": [
       "=",
@@ -5816,7 +5716,7 @@
        "r:ABBC"
       ]
      ],
-     "reason": "which is the rectangle AB, BC",
+     "reason": "ABMN is the rectangle AB, BC",
      "pick": {
       "goal": "any",
       "menu": [
@@ -5829,10 +5729,10 @@
      }
     },
     {
-     "id": "s149",
+     "id": "s146",
      "rule": "ax.subst",
      "inputs": [
-      "step:s148",
+      "step:s145",
       "step:s128"
      ],
      "result": [
@@ -5855,10 +5755,10 @@
      }
     },
     {
-     "id": "s150",
+     "id": "s147",
      "rule": "ax.subst",
      "inputs": [
-      "step:s149",
+      "step:s146",
       "step:s129"
      ],
      "result": [
@@ -5883,7 +5783,7 @@
      }
     },
     {
-     "id": "s151",
+     "id": "s148",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s36#0",
@@ -5902,7 +5802,7 @@
      "reason": "the figure BGPQ is the square on BG, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -5916,11 +5816,11 @@
      }
     },
     {
-     "id": "s152",
+     "id": "s149",
      "rule": "ax.subst",
      "inputs": [
-      "step:s150",
-      "step:s151"
+      "step:s147",
+      "step:s148"
      ],
      "result": [
       "=",
@@ -5944,10 +5844,10 @@
      }
     },
     {
-     "id": "s153",
+     "id": "s150",
      "rule": "ax.subst",
      "inputs": [
-      "step:s152",
+      "step:s149",
       "given:h1"
      ],
      "result": [
@@ -5973,7 +5873,7 @@
      }
     },
     {
-     "id": "s154",
+     "id": "s151",
      "rule": "lem.sq_of_equal",
      "inputs": [
       "given:h2"
@@ -5990,7 +5890,7 @@
      "reason": "BD equals AC, so the squares on them are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -6004,11 +5904,11 @@
      }
     },
     {
-     "id": "s155",
+     "id": "s152",
      "rule": "ax.subst",
      "inputs": [
-      "step:s153",
-      "step:s154"
+      "step:s150",
+      "step:s151"
      ],
      "result": [
       "=",
@@ -6033,11 +5933,11 @@
      }
     },
     {
-     "id": "s156",
+     "id": "s153",
      "rule": "ax.subst",
      "inputs": [
       "step:s34",
-      "step:s155"
+      "step:s152"
      ],
      "result": [
       "=",
@@ -6064,10 +5964,10 @@
      }
     },
     {
-     "id": "s157",
+     "id": "s154",
      "rule": "ax.subst",
      "inputs": [
-      "step:s156",
+      "step:s153",
       "step:s35"
      ],
      "result": [
@@ -6094,7 +5994,7 @@
      }
     },
     {
-     "id": "s158",
+     "id": "s155",
      "rule": "lem.sq_of_equal",
      "inputs": [
       "step:s8"
@@ -6111,7 +6011,7 @@
      "reason": "FC equals FD, so the squares on them are equal, so that: the square on FB equals the squares on FD and DB: the angle FDB is a right angle",
      "aux": {
       "for": "I.48",
-      "at": "s160"
+      "at": "s157"
      },
      "pick": {
       "goal": "any",
@@ -6126,11 +6026,11 @@
      }
     },
     {
-     "id": "s159",
+     "id": "s156",
      "rule": "ax.subst",
      "inputs": [
-      "step:s157",
-      "step:s158"
+      "step:s154",
+      "step:s155"
      ],
      "result": [
       "=",
@@ -6156,10 +6056,10 @@
      }
     },
     {
-     "id": "s160",
+     "id": "s157",
      "rule": "I.48",
      "inputs": [
-      "step:s159",
+      "step:s156",
       "given:B",
       "given:D",
       "given:F"
@@ -6176,7 +6076,7 @@
      "reason": "the square on FB equals the squares on FD and DB: the angle FDB is a right angle, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -6216,7 +6116,7 @@
      }
     },
     {
-     "id": "s161",
+     "id": "s158",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:F",
@@ -6273,11 +6173,11 @@
      }
     },
     {
-     "id": "s162",
+     "id": "s159",
      "rule": "ax.subst",
      "inputs": [
-      "step:s160",
-      "step:s161"
+      "step:s157",
+      "step:s158"
      ],
      "result": [
       "=",
@@ -6328,11 +6228,11 @@
      }
     },
     {
-     "id": "s163",
+     "id": "s160",
      "rule": "ax.trans",
      "inputs": [
       "step:s23",
-      "step:s162"
+      "step:s159"
      ],
      "result": [
       "=",
@@ -6384,10 +6284,10 @@
      }
     },
     {
-     "id": "s164",
+     "id": "s161",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s163"
+      "step:s160"
      ],
      "result": [
       "=",
@@ -6438,7 +6338,7 @@
      }
     },
     {
-     "id": "s165",
+     "id": "s162",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:B",
@@ -6496,11 +6396,11 @@
      }
     },
     {
-     "id": "s166",
+     "id": "s163",
      "rule": "ax.subst",
      "inputs": [
-      "step:s165",
-      "step:s164"
+      "step:s162",
+      "step:s161"
      ],
      "result": [
       "=",
@@ -6552,7 +6452,7 @@
      }
     },
     {
-     "id": "s167",
+     "id": "s164",
      "rule": "I.32.ext",
      "inputs": [
       "given:D",
@@ -6573,7 +6473,7 @@
      "reason": "AC of the triangle DAC is produced to B: the exterior angle DCB equals the angles CAD, CDA, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -6614,11 +6514,11 @@
      }
     },
     {
-     "id": "s168",
+     "id": "s165",
      "rule": "ax.trans",
      "inputs": [
-      "step:s166",
-      "step:s167"
+      "step:s163",
+      "step:s164"
      ],
      "result": [
       "=",
@@ -6669,7 +6569,7 @@
      }
     },
     {
-     "id": "s169",
+     "id": "s166",
      "rule": "def.IV.7",
      "inputs": [
       "given:h3",
@@ -6691,14 +6591,14 @@
      }
     },
     {
-     "id": "s170",
+     "id": "s167",
      "rule": "def.circle",
      "inputs": [
       "given:k",
       "given:A",
       "given:B",
       "given:D",
-      "step:s169"
+      "step:s166"
      ],
      "result": [
       "=",
@@ -6735,10 +6635,10 @@
      }
     },
     {
-     "id": "s171",
+     "id": "s168",
      "rule": "I.5",
      "inputs": [
-      "step:s170",
+      "step:s167",
       "given:A",
       "given:B",
       "given:D"
@@ -6755,7 +6655,7 @@
      "reason": "AD equals AB: the angles ADB, ABD at the base are equal, so that: the angles at B and C of the triangle DBC are equal: DC equals DB",
      "aux": {
       "for": "I.6",
-      "at": "s175"
+      "at": "s172"
      },
      "pick": {
       "goal": "any",
@@ -6796,7 +6696,7 @@
      }
     },
     {
-     "id": "s172",
+     "id": "s169",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -6853,11 +6753,11 @@
      }
     },
     {
-     "id": "s173",
+     "id": "s170",
      "rule": "ax.trans",
      "inputs": [
-      "step:s172",
-      "step:s171"
+      "step:s169",
+      "step:s168"
      ],
      "result": [
       "=",
@@ -6908,11 +6808,11 @@
      }
     },
     {
-     "id": "s174",
+     "id": "s171",
      "rule": "ax.trans",
      "inputs": [
-      "step:s173",
-      "step:s168"
+      "step:s170",
+      "step:s165"
      ],
      "result": [
       "=",
@@ -6963,10 +6863,10 @@
      }
     },
     {
-     "id": "s175",
+     "id": "s172",
      "rule": "I.6",
      "inputs": [
-      "step:s174",
+      "step:s171",
       "given:B",
       "given:C",
       "given:D"
@@ -6983,7 +6883,7 @@
      "reason": "the angles at B and C of the triangle DBC are equal: DC equals DB, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects",
      "aux": {
       "for": "I.26.asa",
-      "at": "s205"
+      "at": "s202"
      },
      "pick": {
       "goal": "any",
@@ -7010,7 +6910,7 @@
      }
     },
     {
-     "id": "s176",
+     "id": "s173",
      "rule": "g.join",
      "inputs": [
       "given:O",
@@ -7022,11 +6922,11 @@
      "reason": "join OA, so that: OB equals OA: the angles OBA, OAB at the base of the triangle OBA are equal",
      "aux": {
       "for": "I.5",
-      "at": "s184"
+      "at": "s181"
      }
     },
     {
-     "id": "s177",
+     "id": "s174",
      "rule": "g.join",
      "inputs": [
       "given:O",
@@ -7038,11 +6938,11 @@
      "reason": "join OB, so that: OB equals OA: the angles OBA, OAB at the base of the triangle OBA are equal",
      "aux": {
       "for": "I.5",
-      "at": "s184"
+      "at": "s181"
      }
     },
     {
-     "id": "s178",
+     "id": "s175",
      "rule": "g.join",
      "inputs": [
       "given:O",
@@ -7054,11 +6954,11 @@
      "reason": "join OD, so that: OD equals OA: the angles ODA, OAD are equal",
      "aux": {
       "for": "I.5",
-      "at": "s185"
+      "at": "s182"
      }
     },
     {
-     "id": "s179",
+     "id": "s176",
      "rule": "def.IV.6",
      "inputs": [
       "given:h5",
@@ -7080,14 +6980,14 @@
      }
     },
     {
-     "id": "s180",
+     "id": "s177",
      "rule": "def.circle",
      "inputs": [
       "given:kO",
       "given:O",
       "given:A",
       "given:B",
-      "step:s179"
+      "step:s176"
      ],
      "result": [
       "=",
@@ -7124,7 +7024,7 @@
      }
     },
     {
-     "id": "s181",
+     "id": "s178",
      "rule": "def.IV.6",
      "inputs": [
       "given:h5",
@@ -7146,14 +7046,14 @@
      }
     },
     {
-     "id": "s182",
+     "id": "s179",
      "rule": "def.circle",
      "inputs": [
       "given:kO",
       "given:O",
       "given:A",
       "given:D",
-      "step:s181"
+      "step:s178"
      ],
      "result": [
       "=",
@@ -7190,11 +7090,11 @@
      }
     },
     {
-     "id": "s183",
+     "id": "s180",
      "rule": "ax.trans",
      "inputs": [
-      "step:s180",
-      "step:s182"
+      "step:s177",
+      "step:s179"
      ],
      "result": [
       "=",
@@ -7231,10 +7131,10 @@
      }
     },
     {
-     "id": "s184",
+     "id": "s181",
      "rule": "I.5",
      "inputs": [
-      "step:s180",
+      "step:s177",
       "given:A",
       "given:B",
       "given:O"
@@ -7251,7 +7151,7 @@
      "reason": "OB equals OA: the angles OBA, OAB at the base of the triangle OBA are equal, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects",
      "aux": {
       "for": "I.26.asa",
-      "at": "s205"
+      "at": "s202"
      },
      "pick": {
       "goal": "any",
@@ -7292,10 +7192,10 @@
      }
     },
     {
-     "id": "s185",
+     "id": "s182",
      "rule": "I.5",
      "inputs": [
-      "step:s182",
+      "step:s179",
       "given:A",
       "given:D",
       "given:O"
@@ -7312,7 +7212,7 @@
      "reason": "OD equals OA: the angles ODA, OAD are equal, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects",
      "aux": {
       "for": "I.26.asa",
-      "at": "s205"
+      "at": "s202"
      },
      "pick": {
       "goal": "any",
@@ -7353,10 +7253,10 @@
      }
     },
     {
-     "id": "s186",
+     "id": "s183",
      "rule": "I.5",
      "inputs": [
-      "step:s183",
+      "step:s180",
       "given:B",
       "given:D",
       "given:O"
@@ -7373,7 +7273,7 @@
      "reason": "OB equals OD: the angles OBD, ODB are equal, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects",
      "aux": {
       "for": "I.26.asa",
-      "at": "s205"
+      "at": "s202"
      },
      "pick": {
       "goal": "any",
@@ -7414,7 +7314,7 @@
      }
     },
     {
-     "id": "s187",
+     "id": "s184",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:B",
@@ -7472,7 +7372,7 @@
      }
     },
     {
-     "id": "s188",
+     "id": "s185",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -7530,7 +7430,7 @@
      }
     },
     {
-     "id": "s189",
+     "id": "s186",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -7588,7 +7488,7 @@
      }
     },
     {
-     "id": "s190",
+     "id": "s187",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
@@ -7610,7 +7510,7 @@
      "reason": "the three angles of the triangle ABD together equal two right angles, so that: the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects",
      "aux": {
       "for": "I.26.asa",
-      "at": "s205"
+      "at": "s202"
      },
      "pick": {
       "goal": "any",
@@ -7651,11 +7551,11 @@
      }
     },
     {
-     "id": "s191",
+     "id": "s188",
      "rule": "ax.subst",
      "inputs": [
-      "step:s190",
-      "step:s187"
+      "step:s187",
+      "step:s184"
      ],
      "result": [
       "=",
@@ -7710,11 +7610,11 @@
      }
     },
     {
-     "id": "s192",
+     "id": "s189",
      "rule": "ax.subst",
      "inputs": [
-      "step:s191",
-      "step:s188"
+      "step:s188",
+      "step:s185"
      ],
      "result": [
       "=",
@@ -7770,11 +7670,11 @@
      }
     },
     {
-     "id": "s193",
+     "id": "s190",
      "rule": "ax.subst",
      "inputs": [
-      "step:s192",
-      "step:s189"
+      "step:s189",
+      "step:s186"
      ],
      "result": [
       "=",
@@ -7831,11 +7731,11 @@
      }
     },
     {
-     "id": "s194",
+     "id": "s191",
      "rule": "ax.subst",
      "inputs": [
-      "step:s193",
-      "step:s184"
+      "step:s190",
+      "step:s181"
      ],
      "result": [
       "=",
@@ -7892,11 +7792,11 @@
      }
     },
     {
-     "id": "s195",
+     "id": "s192",
      "rule": "ax.subst",
      "inputs": [
-      "step:s194",
-      "step:s185"
+      "step:s191",
+      "step:s182"
      ],
      "result": [
       "=",
@@ -7953,11 +7853,11 @@
      }
     },
     {
-     "id": "s196",
+     "id": "s193",
      "rule": "ax.subst",
      "inputs": [
-      "step:s195",
-      "step:s186"
+      "step:s192",
+      "step:s183"
      ],
      "result": [
       "=",
@@ -8014,10 +7914,10 @@
      }
     },
     {
-     "id": "s197",
+     "id": "s194",
      "rule": "ax.halves",
      "inputs": [
-      "step:s196"
+      "step:s193"
      ],
      "result": [
       "=",
@@ -8070,11 +7970,11 @@
      }
     },
     {
-     "id": "s198",
+     "id": "s195",
      "rule": "ax.subst",
      "inputs": [
-      "step:s197",
-      "step:s187"
+      "step:s194",
+      "step:s184"
      ],
      "result": [
       "=",
@@ -8126,7 +8026,7 @@
      }
     },
     {
-     "id": "s199",
+     "id": "s196",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -8183,11 +8083,11 @@
      }
     },
     {
-     "id": "s200",
+     "id": "s197",
      "rule": "ax.subst",
      "inputs": [
       "step:s22",
-      "step:s199"
+      "step:s196"
      ],
      "result": [
       "=",
@@ -8239,11 +8139,11 @@
      }
     },
     {
-     "id": "s201",
+     "id": "s198",
      "rule": "ax.trans",
      "inputs": [
-      "step:s198",
-      "step:s200"
+      "step:s195",
+      "step:s197"
      ],
      "result": [
       "=",
@@ -8296,10 +8196,10 @@
      }
     },
     {
-     "id": "s202",
+     "id": "s199",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s201"
+      "step:s198"
      ],
      "result": [
       "=",
@@ -8350,11 +8250,11 @@
      }
     },
     {
-     "id": "s203",
+     "id": "s200",
      "rule": "ax.trans",
      "inputs": [
       "step:s11",
-      "step:s202"
+      "step:s199"
      ],
      "result": [
       "=",
@@ -8405,11 +8305,11 @@
      }
     },
     {
-     "id": "s204",
+     "id": "s201",
      "rule": "ax.trans",
      "inputs": [
-      "step:s203",
-      "step:s186"
+      "step:s200",
+      "step:s183"
      ],
      "result": [
       "=",
@@ -8460,12 +8360,12 @@
      }
     },
     {
-     "id": "s205",
+     "id": "s202",
      "rule": "I.26.asa",
      "inputs": [
-      "step:s202",
-      "step:s204",
-      "step:s175",
+      "step:s199",
+      "step:s201",
+      "step:s172",
       "given:O",
       "given:B",
       "given:D",
@@ -8505,7 +8405,7 @@
      "reason": "the triangles OBD, FCD have the angles at B, D equal to the angles at C, D and the sides BD, CD between them equal: they are equal in all respects, so that: the radii are equal: the circle ACD equals the circle about the triangle ABD (III Def. 1)",
      "aux": {
       "for": "goal",
-      "at": "s208"
+      "at": "s205"
      },
      "pick": {
       "goal": "=:s",
@@ -8533,11 +8433,11 @@
      }
     },
     {
-     "id": "s206",
+     "id": "s203",
      "rule": "ax.trans",
      "inputs": [
-      "step:s180",
-      "step:s205#0"
+      "step:s177",
+      "step:s202#0"
      ],
      "result": [
       "=",
@@ -8576,10 +8476,10 @@
      }
     },
     {
-     "id": "s207",
+     "id": "s204",
      "rule": "ax.trans",
      "inputs": [
-      "step:s206",
+      "step:s203",
       "step:s5"
      ],
      "result": [
@@ -8619,12 +8519,12 @@
      }
     },
     {
-     "id": "s208",
+     "id": "s205",
      "rule": "def.III.1",
      "inputs": [
       "given:kF",
       "given:kO",
-      "step:s207"
+      "step:s204"
      ],
      "result": [
       "=",

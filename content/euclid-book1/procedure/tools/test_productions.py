@@ -284,15 +284,15 @@ class CircleDefinitions(unittest.TestCase):
         c = lambda n, deg: self.on(n, 2 * math.cos(math.radians(deg)), 2 * math.sin(math.radians(deg)), k)
         B, X, C, E, Y, F = c("B", 30), c("X", 80), c("C", 130), c("E", 200), c("Y", 220), c("F", 240)
         g = P.gt([P.ang("B", "O", "C")], [P.ang("E", "O", "F")])
-        r = run("def.III.1.arc", [k, O, k, O, g, B, X, C, E, Y, F])
+        r = run("ax.coincide.arc", [k, O, k, O, g, B, X, C, E, Y, F])
         self.assertEqual(r, P.gt(["u:OABXC"], ["u:OAEYF"]))
         self.assertTrue(true_in(r, O, A, B, X, C, E, Y, F))
         with self.assertRaises(AssertionError):      # X not within the angle at the centre: the other arc
-            run("def.III.1.arc", [k, O, k, O, g, B, c("Z", 300), C, E, Y, F])
+            run("ax.coincide.arc", [k, O, k, O, g, B, c("Z", 300), C, E, Y, F])
         with self.assertRaises(AssertionError):      # two circles not given equal
             Q, D = pt("Q", 6, 0), pt("D", 8, 0)
             k2 = self.circle(Q, D)
-            run("def.III.1.arc", [k, O, k2, Q, g, B, X, C, E, Y, F])
+            run("ax.coincide.arc", [k, O, k2, Q, g, B, X, C, E, Y, F])
 
     def test_def_III_10(self):
         O, A = pt("O", 0, 0), pt("A", 2, 0)
@@ -508,6 +508,12 @@ class AreaDefinitions(unittest.TestCase):
             run("def.II.1", [fg, P.eq([P.ang("A", "B", "D")], ["R"])])
         with self.assertRaises(AssertionError):      # not a right angle
             run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], [P.ang("B", "C", "D")])])
+        # contained by AB, AD, and AD equals EF: it is the rectangle AB, EF (Euclid's II.3: "AE is the
+        # rectangle contained by AB, BC, for it is contained by AB, BE, and BE is equal to BC")
+        r = run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("A", "D")], [P.seg("E", "F")])])
+        self.assertEqual(r, P.eq([P.quad("A", "B", "C", "D")], [P.rect("A", "B", "E", "F")]))
+        with self.assertRaises(AssertionError):      # an equality naming no side of the right angle
+            run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("C", "D")], [P.seg("E", "F")])])
 
     def test_def_II_2(self):
         pts = dict(A=(0, 0), B=(4, 0), C=(6, 3), D=(2, 3), E=(1, 0), F=(4.5, 0.75), G=(3, 3), H=(0.5, 0.75), K=(1.5, 0.75))
@@ -523,27 +529,6 @@ class AreaDefinitions(unittest.TestCase):
         with self.assertRaises(AssertionError):      # K off the diameter
             run("def.II.2", facts + ps[:8] + [pt("K", 1.5, 1.5)])
 
-    def test_rect_of_equal(self):
-        # BDGH contained by BD, BH with BH equal to DC: the rectangle BD, BH is the rectangle BD, DC
-        ps = [pt("B", 0, 0), pt("D", 2, 0), pt("C", 5, 0), pt("H", 0, -3), pt("G", 2, -3)]
-        same = P.eq([P.seg("B", "D")], [P.seg("B", "D")])
-        eBH = P.eq([P.seg("B", "H")], [P.seg("C", "D")])
-        r = P.PRODUCTIONS["lem.rect_of_equal"]["options"]([same, eBH])
-        self.assertEqual(r, [P.eq([P.rect("B", "D", "B", "H")], [P.rect("B", "D", "D", "C")])])
-        self.assertEqual(P.fact_kind(r[0]), "=:r")
-        self.assertTrue(true_in(r, *ps))
-        self.assertTrue(P.PRODUCTIONS["lem.rect_of_equal"]["check"]([same, eBH], r[0]))
-        # two equalities: both pairings say something, each true
-        e1, e2 = P.eq([P.seg("B", "D")], [P.seg("G", "H")]), eBH
-        rs = P.PRODUCTIONS["lem.rect_of_equal"]["options"]([e1, e2])
-        self.assertEqual(len(rs), 2)
-        self.assertTrue(true_in(rs, *ps))
-        with self.assertRaises(AssertionError):      # not equalities of straight lines
-            P.PRODUCTIONS["lem.rect_of_equal"]["options"]([same, P.eq([P.ang("B", "D", "G")], ["R"])])
-        with self.assertRaises(AssertionError):      # nothing to say: the rectangles are one
-            P.PRODUCTIONS["lem.rect_of_equal"]["options"]([same, same])
-
-    # --- quad: the common figure and the denial of a denial
     def test_common_figure(self):
         ps = [pt("A", 0, 0), pt("B", 4, 0), pt("C", 5, 3), pt("D", 1, 3)]
         r = run("ax.common_figure", ps)
@@ -571,7 +556,7 @@ class AreaDefinitions(unittest.TestCase):
             self.assertIn("ports", P.PRODUCTIONS[r], r)
 
     def test_area_declared(self):
-        for r in ("def.II.1", "def.II.2", "lem.rect_of_equal"):
+        for r in ("def.II.1", "def.II.2"):
             self.assertIn("ports", P.PRODUCTIONS[r], r)
             self.assertIsNotNone(P.PRODUCTIONS[r]["concludes"], r)
 

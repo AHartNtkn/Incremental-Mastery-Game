@@ -1737,18 +1737,6 @@
    "rule": "lem.equal_squares",
    "weight": 0.0
   },
-  "anchor.aux:lem.rect_of_equal": {
-   "about": "lem.rect_of_equal made for goal, with the steps between, on given premises (note 147 §4)",
-   "checker": "aux",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "lem.rect_of_equal",
-   "weight": 0.0
-  },
   "anchor.aux:lem.sq_of_equal": {
    "about": "lem.sq_of_equal made for suppose, with the steps between, on given premises (note 147 §4)",
    "checker": "aux",
@@ -1819,6 +1807,18 @@
    "params": {},
    "requested": null,
    "rule": "ax.cancel",
+   "weight": 0.0
+  },
+  "anchor.ax.coincide.arc": {
+   "about": "one application of ax.coincide.arc on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "ax.coincide.arc",
    "weight": 0.0
   },
   "anchor.ax.common": {
@@ -2229,18 +2229,6 @@
    "rule": "def.III.1",
    "weight": 0.0
   },
-  "anchor.def.III.1.arc": {
-   "about": "one application of def.III.1.arc on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "def.III.1.arc",
-   "weight": 0.0
-  },
   "anchor.def.III.10": {
    "about": "one application of def.III.10 on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -2575,18 +2563,6 @@
    "params": {},
    "requested": null,
    "rule": "lem.equal_squares",
-   "weight": 0.0
-  },
-  "anchor.lem.rect_of_equal": {
-   "about": "one application of lem.rect_of_equal on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "lem.rect_of_equal",
    "weight": 0.0
   },
   "anchor.lem.sq_of_equal": {
@@ -3165,6 +3141,18 @@
    "rule": "ax.cancel",
    "weight": 0.0
   },
+  "anchor.pick:any:ax.coincide.arc": {
+   "about": "one application of ax.coincide.arc on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "ax.coincide.arc",
+   "weight": 0.0
+  },
   "anchor.pick:any:ax.common": {
    "about": "one application of ax.common on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -3537,18 +3525,6 @@
    "rule": "def.III.1",
    "weight": 0.0
   },
-  "anchor.pick:any:def.III.1.arc": {
-   "about": "one application of def.III.1.arc on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "def.III.1.arc",
-   "weight": 0.0
-  },
   "anchor.pick:any:def.III.11": {
    "about": "one application of def.III.11 on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -3799,18 +3775,6 @@
    "params": {},
    "requested": null,
    "rule": "lem.equal_squares",
-   "weight": 0.0
-  },
-  "anchor.pick:any:lem.rect_of_equal": {
-   "about": "one application of lem.rect_of_equal on given premises (P step 4 anchor, outside the support of D)",
-   "checker": "anchor",
-   "constraints": [],
-   "fixed": {},
-   "in_scope": false,
-   "kind": "anchor",
-   "params": {},
-   "requested": null,
-   "rule": "lem.rect_of_equal",
    "weight": 0.0
   },
   "anchor.pick:any:lem.sq_of_equal": {
@@ -4836,10 +4800,10 @@
      "I.26.asa",
      "I.33",
      "I.36",
+     "I.48",
      "I.5",
      "I.8",
      "goal",
-     "lem.rect_of_equal",
      "lem.sq_of_equal",
      "lem.square_figure"
     ],
@@ -5064,8 +5028,9 @@
     "for": [
      "I.26.asa",
      "I.36",
+     "I.48",
      "I.8",
-     "lem.rect_of_equal",
+     "goal",
      "lem.sq_of_equal",
      "lem.square_figure"
     ],
@@ -5490,9 +5455,9 @@
      "I.17",
      "I.19",
      "I.20",
+     "ax.coincide.arc",
      "c.I12",
      "c.I23",
-     "def.III.1.arc",
      "def.III.6"
     ],
     "skill": "choosing where to apply g.point (which points, lines or premises it takes, or where its object is made) so that the step it is made for can be applied after it; each problem poses the step with what it is for and the readings between them, the inputs of g.point left for the player to choose. The rule's argument is the step it is made for, and it ranges over every step of the step library that g.point's product can serve; for lists the ones the worked solutions use, as evidence, not as the range (note 147 §4; note 151 §4)",
@@ -5554,22 +5519,6 @@
     "rule": "lem.equal_squares"
    }
   },
-  "aux:lem.rect_of_equal": {
-   "aux": {
-    "for": [
-     "I.48",
-     "goal"
-    ],
-    "skill": "choosing where to apply lem.rect_of_equal (which points, lines or premises it takes, or where its object is made) so that the step it is made for can be applied after it; each problem poses the step with what it is for and the readings between them, the inputs of lem.rect_of_equal left for the player to choose. The rule's argument is the step it is made for, and it ranges over every step of the step library that lem.rect_of_equal's product can serve; for lists the ones the worked solutions use, as evidence, not as the range (note 147 §4; note 151 §4)",
-    "step": "lem.rect_of_equal"
-   },
-   "step": {
-    "aux": {
-     "op": "lem.rect_of_equal"
-    },
-    "rule": "lem.rect_of_equal"
-   }
-  },
   "aux:lem.sq_of_equal": {
    "aux": {
     "for": [
@@ -5623,6 +5572,11 @@
   "ax.cancel": {
    "step": {
     "rule": "ax.cancel"
+   }
+  },
+  "ax.coincide.arc": {
+   "step": {
+    "rule": "ax.coincide.arc"
    }
   },
   "ax.common": {
@@ -5795,11 +5749,6 @@
     "rule": "def.III.1"
    }
   },
-  "def.III.1.arc": {
-   "step": {
-    "rule": "def.III.1.arc"
-   }
-  },
   "def.III.10": {
    "step": {
     "rule": "def.III.10"
@@ -5938,11 +5887,6 @@
   "lem.equal_squares": {
    "step": {
     "rule": "lem.equal_squares"
-   }
-  },
-  "lem.rect_of_equal": {
-   "step": {
-    "rule": "lem.rect_of_equal"
    }
   },
   "lem.sq_of_equal": {
@@ -6823,7 +6767,6 @@
   },
   "pick:any:I.36": {
    "menu": [
-    "I.35",
     "I.36",
     "I.43",
     "ax.add",
@@ -6946,7 +6889,6 @@
   },
   "pick:any:I.43": {
    "menu": [
-    "I.35",
     "I.36",
     "I.43",
     "ax.add",
@@ -7311,6 +7253,22 @@
     "rule": "ax.cancel"
    }
   },
+  "pick:any:ax.coincide.arc": {
+   "menu": [
+    "ax.add",
+    "ax.add_unequal",
+    "ax.coincide.arc",
+    "ax.doubles"
+   ],
+   "outcomes": {
+    "applies": "ax.coincide.arc, on some binding, concludes the statement that is needed; the player commits ax.coincide.arc with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
+    "does_not_apply": "ax.coincide.arc has a binding concluding a statement of the needed statement's kind, but none concluding the one needed; the player commits that ax.coincide.arc is not the card (the production pick.not, its step carrying pick.card = ax.coincide.arc)"
+   },
+   "step": {
+    "rule": "ax.coincide.arc"
+   }
+  },
   "pick:any:ax.common": {
    "menu": [
     "I.13",
@@ -7577,7 +7535,6 @@
     "I.32.sum",
     "I.33",
     "I.34",
-    "I.35",
     "I.36",
     "I.37",
     "I.38",
@@ -7735,7 +7692,6 @@
     "I.32.sum",
     "I.33",
     "I.34",
-    "I.35",
     "I.36",
     "I.37",
     "I.38",
@@ -8276,22 +8232,6 @@
    },
    "step": {
     "rule": "def.III.1"
-   }
-  },
-  "pick:any:def.III.1.arc": {
-   "menu": [
-    "ax.add",
-    "ax.add_unequal",
-    "ax.doubles",
-    "def.III.1.arc"
-   ],
-   "outcomes": {
-    "applies": "def.III.1.arc, on some binding, concludes the statement that is needed; the player commits def.III.1.arc with that binding",
-    "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
-    "does_not_apply": "def.III.1.arc has a binding concluding a statement of the needed statement's kind, but none concluding the one needed; the player commits that def.III.1.arc is not the card (the production pick.not, its step carrying pick.card = def.III.1.arc)"
-   },
-   "step": {
-    "rule": "def.III.1.arc"
    }
   },
   "pick:any:def.III.11": {
@@ -8852,21 +8792,6 @@
    },
    "step": {
     "rule": "lem.equal_squares"
-   }
-  },
-  "pick:any:lem.rect_of_equal": {
-   "menu": [
-    "ax.add",
-    "ax.doubles",
-    "lem.rect_of_equal"
-   ],
-   "outcomes": {
-    "applies": "lem.rect_of_equal, on some binding, concludes the statement that is needed; the player commits lem.rect_of_equal with that binding",
-    "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
-    "does_not_apply": "lem.rect_of_equal has a binding concluding a statement of the needed statement's kind, but none concluding the one needed; the player commits that lem.rect_of_equal is not the card (the production pick.not, its step carrying pick.card = lem.rect_of_equal)"
-   },
-   "step": {
-    "rule": "lem.rect_of_equal"
    }
   },
   "pick:any:lem.sq_of_equal": {

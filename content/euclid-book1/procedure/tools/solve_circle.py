@@ -941,7 +941,7 @@ def less_chord_farther(params):
     return g, [("perpendiculars_from_the_centre", t)]
 
 
-# ---------------------------------------------------------------- greater_chord_greater_arc (I.25, def.III.1.arc)
+# ---------------------------------------------------------------- greater_chord_greater_arc (I.25, ax.coincide.arc)
 
 @solver("greater_chord_greater_arc")
 def greater_chord_greater_arc(params):
@@ -964,7 +964,7 @@ def greater_chord_greater_arc(params):
     e2 = t.step("ax.trans", [rad["C"], rad["F"]], "OC and OF both equal OA: they are equal")
     a = t.step("I.25", [e1, e2, t.g("h1")],
                "the triangles BOC, EOF have OB, OC equal to OE, OF, and the base BC greater than the base EF: the angle BOC is greater than the angle EOF")
-    t.step("def.III.1.arc", [k, O, k, O, a, B, X, C, E, Y, F],
+    t.step("ax.coincide.arc", [k, O, k, O, a, B, X, C, E, Y, F],
            "apply the circle to itself so that the angle EOF falls on the angle BOC: the less angle falls within the greater, so the arc EYF falls on a part of the arc BXC: the arc BXC is greater than the arc EYF")
     return g, [("angles_at_the_centre", t)]
 

@@ -3690,10 +3690,14 @@ def _def_II_1(v):
     """Book II Def. 1: any rectangular parallelogram is said to be contained by
     the two straight lines containing the right angle. Inputs: the
     parallelogram, then the right angle at one of its corners (an angle whose
-    arms are the two sides of the figure at that corner); result: the
-    parallelogram is the rectangle contained by those two sides. Nothing more:
-    that rectangles contained by equal straight lines are equal is a theorem
-    (I.4, I.34), not this definition."""
+    arms are the two sides of the figure at that corner), then optionally an
+    equality of one of those sides, or of each, with another straight line;
+    result: the parallelogram is the rectangle contained by those two sides, or
+    by the lines equal to them. Euclid reads the definition so: "AE is the
+    rectangle contained by AB, BC, for it is contained by AB, BE, and BE is
+    equal to BC" (II.3; Heath's text). That two figures contained by equal
+    straight lines are equal is a theorem (I.4, I.34), which no step here
+    takes: the definition names the one figure."""
     fg, fr = one_fact(v[0]), one_fact(v[1])
     assert fg is not None and fg[0] == "pg", "not a parallelogram"
     x, y = eq_sides_of(fr)
@@ -3704,7 +3708,21 @@ def _def_II_1(v):
     nm = fg[1]
     assert all(p in nm for p in (X, V, Y)) and _adjacent(nm, V, X) and _adjacent(nm, V, Y), \
         "not an angle of the parallelogram"
-    return eq([quad(*nm)], [rect(X, V, V, Y)])
+    sides = [seg(X, V), seg(V, Y)]
+    used = [False, False]
+    for f in v[2:]:
+        f = one_fact(f)
+        p, q = _match_sides(f)
+        assert p.startswith("s:") and q.startswith("s:"), "not an equality of straight lines"
+        hit = False
+        for i in (0, 1):
+            if not used[i] and sides[i] in (p, q):
+                sides[i] = q if sides[i] == p else p
+                used[i] = hit = True
+                break
+        assert hit, "the equality names no side of the right angle"
+    (s1, s2) = (letters(z) for z in sides)
+    return eq([quad(*nm)], [rect(s1[0], s1[1], s2[0], s2[1])])
 
 
 def _def_II_2(v):
@@ -3733,79 +3751,9 @@ def _def_II_2(v):
     return eq([gnomon(E_, B, C, D, H_, K_)], [quad(C, F_, K_, G_), quad(E_, B, F_, K_), quad(H_, K_, G_, D)])
 
 
-reg("def.II.1", "infer", arity=2, run=_def_II_1)
+reg("def.II.1", "infer", arity=None, run=_def_II_1)
 reg("def.II.2", "infer", arity=12, run=_def_II_2)
 
-
-def _rect_of_equal_options(v):
-    """Rectangles contained by equal straight lines are equal: from AB = PQ and
-    CD = RS, the rectangle contained by AB, CD equals the one contained by PQ,
-    RS. The rectangle counterpart of lem.sq_of_equal, proved inline by I.4 and
-    I.34 (the rectangles' halves cut off by a diameter are triangles with two
-    sides and a right angle equal). It is a unit of its own because Book II
-    speaks of "the rectangle AC, CB" for any rectangle whose sides are equal to
-    AC and CB (Heath's note on Book II Def. 1), so the step is taken tacitly
-    throughout Book II. Inputs: the two equalities (a line equal to itself by
-    ax.common for a side the rectangles share). Which side of the first goes
-    with which of the second is the learner's reading, so both pairings that
-    say something are options. Nothing more: the rectangle as a figure is
-    def.II.1's."""
-    f1, f2 = one_fact(v[0]), one_fact(v[1])
-    a1, b1 = _match_sides(f1)
-    a2, b2 = _match_sides(f2)
-    assert all(x.startswith("s:") for x in (a1, b1, a2, b2)), "not equalities of straight lines"
-    L = lambda x: letters(x)
-    out = []
-    for p, q in (((a1, a2), (b1, b2)), ((a1, b2), (b1, a2))):
-        x, y = rect(*L(p[0]), *L(p[1])), rect(*L(q[0]), *L(q[1]))
-        if x != y and eq([x], [y]) not in out:
-            out.append(eq([x], [y]))
-    assert out, "the rectangles are one"
-    return out
-
-
-reg("lem.rect_of_equal", "infer", arity=2, options=_rect_of_equal_options,
-    check=lambda v, r: r in _rect_of_equal_options(v))
-
-# --- circle: the notions Books III and IV define, each entered by its
-#     definition (DOMAIN.md, the trace test): a definition production concludes
-#     only what its definition says, and every property a solution needs
-#     beyond it is proved from Book I. A circle is named by its centre and
-#     the point it was drawn through ("OA": centre O, through A), as its drawn
-#     object {"circle": ["O", "A"]} is. A point is on a circle when it is the
-#     point the circle was drawn through, was marked or taken on it (its "on"
-#     names it), or a fact ["on", X, "OA"] says so (a datum or a proof; never
-#     read off the figure). The statement kinds:
-#       ["on", X, "OA"], ["in", X, "OA"], ["out", X, "OA"]
-#                                  X on the circumference, within, without (Def. 15)
-#       "c:OA"                     the circle as a magnitude: ["=", ["c:OA"], ["c:PC"]]
-#                                  says the circles are equal (III Def. 1)
-#       ["touch", "OA", "TU"]      the straight line TU touches the circle at T (III Def. 2)
-#       ["touch_out", c1, c2, "T"] the circles touch at T, each without the other
-#                                  (names sorted); ["touch_in", c1, c2, "T"]: c2
-#                                  touches c1 at T within it (III Def. 3)
-#       ["eqdist", "OAB", "PCD"]   the straight line AB is as far from the centre O
-#                                  as CD from the centre P (sorted; III Def. 4)
-#       ["farther", "PCD", "OAB"]  CD is farther from P than AB from O (III Def. 5)
-#       ["segment", "OA", "ADB"]   the segment cut off by AB whose circumference
-#                                  passes through D, A < B (III Def. 6)
-#       ["angle_in", "a:AEB", "OA", "ADB"]  the angle AEB is an angle in that
-#                                  segment (III Def. 8)
-#       ["similar", ["OA", "ADB"], ["PC", "AEB"]]  similar segments (sorted; III Def. 11)
-#       ["in_fig", "DEF", "ABC"]   DEF inscribed in ABC, its k-th angle on the
-#                                  side from the k-th corner (IV Def. 1)
-#       ["in_circle", "ABC", "OA"] the figure inscribed in the circle (IV Def. 3)
-#       ["about_circle", "ABC", "OA"]  the figure described about it (IV Def. 4)
-#       ["circle_in", "OA", "ABC"] the circle inscribed in the figure (IV Def. 5)
-#       ["circle_about", "OA", "ABC"]  the circle described about it (IV Def. 6)
-#       ["fit", "AB", "OA"]        the straight line AB fitted into the circle (IV Def. 7)
-#       ["sector", "OA", "BXC"]    the sector of the circle OA contained by the radii
-#                                  to B and C and the arc BXC (III Def. 10)
-#       "u:OABXC"                  the arc BXC of the circle OA (ends B, C in order of
-#                                  their letters, X a point of it): a magnitude, so
-#                                  ["=", ["u:OABXC"], ["u:PCEYF"]] says two arcs are
-#                                  equal and [">", ...] that one is greater (def.III.1.arc)
-#     A figure is named as its area is (`fig_name`).
 
 def circ(o):
     """The name of a drawn or given circle: its centre and the point it was drawn through."""
@@ -4260,9 +4208,10 @@ def arc_term(cn, b, x, c):
 
 
 def _arcs(v):
-    """III Def. 1 applied to arcs: equal circles are those whose radii are
-    equal, so when applied centre to centre they coincide (Def. 1 as Euclid
-    uses it, by superposition as in I.4). Apply them so that the angle at the
+    """Common Notions 4 and 5 applied to arcs by superposition, as I.4's proof
+    applies them to triangles: equal circles are those whose radii are equal
+    (III Def. 1, the definition of the notion), so when applied centre to
+    centre they coincide. Apply them so that the angle at the
     one centre falls on the angle at the other: if the angles are equal, their
     arms coincide (Common Notion 4), the ends of the arcs fall on one another
     (the radii are equal) and so do the arcs, the circumferences coinciding;
@@ -4301,7 +4250,7 @@ def _arcs(v):
     return (eq if f[0] == "=" else gt)([arc_term(c1, b["pt"], x["pt"], c["pt"])], [arc_term(c2, e_["pt"], y["pt"], ff["pt"])])
 
 
-reg("def.III.1.arc", "infer", arity=None, run=_arcs)
+reg("ax.coincide.arc", "infer", arity=None, run=_arcs)
 
 
 def _sector(v):
@@ -4640,7 +4589,7 @@ DECL = {
     "def.III.6": ([[OB + ":circle"] + _P3 + ["fact:on"] * k for k in range(4)], {"segment"}),
     "def.III.8": ([["fact:segment"] + _P4 + ["fact:on"] * k for k in range(2)], {"angle_in"}),
     "def.III.10": ([[OB + ":circle", PT] + _P3 + ["fact:on"] * k for k in range(4)], {"sector"}),
-    "def.III.1.arc": ([[OB + ":circle", PT, OB + ":circle", PT, "fact:=:a|>:a"] + _P6,
+    "ax.coincide.arc": ([[OB + ":circle", PT, OB + ":circle", PT, "fact:=:a|>:a"] + _P6,
                        [OB + ":circle", PT, OB + ":circle", PT, "fact:=:c", "fact:=:a|>:a"] + _P6], {"=:u", ">:u"}),
     "def.III.11": ([["fact:similar", "fact:angle_in", "fact:angle_in"], ["fact:angle_in", "fact:angle_in", "fact:=:a"]],
                    {"=:a", "similar"}),
@@ -4651,9 +4600,8 @@ DECL = {
     "def.IV.6": ([["fact:circle_about", PT], [OB + ":circle", "pt{3,None}", "fact*"], [OB + ":circle", "pt{3,None}"]], {"circle_about", "on"}),
     "def.IV.7": ([["fact:fit", PT]] + [[OB + ":circle", PT, PT] + ["fact:on"] * k for k in range(3)], {"fit", "on"}),
     # --- area: Book II Defs. 1, 2
-    "def.II.1": ([[PG, "fact:=:a"]], {"=:qr"}),
+    "def.II.1": ([[PG, "fact:=:a"], [PG, "fact:=:a", "fact:=:s"], [PG, "fact:=:a", "fact:=:s", "fact:=:s"]], {"=:qr"}),
     "def.II.2": ([[PG, PG, PG] + [PT] * 9], {"=:nq"}),
-    "lem.rect_of_equal": ([["fact:=:s", "fact:=:s"]], {"=:r"}),
     # --- quad: the common figure, the denial of a denial
     "ax.common_figure": ([_P3, _P4], {"=:t", "=:q"}),
     "ax.not_not": ([[F]], None),
@@ -4763,7 +4711,7 @@ SHARE = {
     "def.III.5": [{3, 7}] + _cross((5, 6), (9, 10)),
     "def.III.8": [{2, 4}],
     # one circle given twice has one centre; two arcs may share an end or a point
-    "def.III.1.arc": lambda n: [{1, 3}] + _cross(range(n - 6, n - 3), range(n - 3, n)),
+    "ax.coincide.arc": lambda n: [{1, 3}] + _cross(range(n - 6, n - 3), range(n - 3, n)),
 }
 
 

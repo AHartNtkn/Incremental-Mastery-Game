@@ -943,7 +943,7 @@
      "reason": "take any point X on the arc AB that does not contain C, so that: apply the circle to itself so that the angle AOB falls on the equal angle BOC: the arms coincide and so do the arcs: the arc AXB equals the arc BDC",
      "free": "any point of the arc: the same argument",
      "aux": {
-      "for": "def.III.1.arc",
+      "for": "ax.coincide.arc",
       "at": "s23"
      }
     },
@@ -973,13 +973,13 @@
      "reason": "take any point Z on the arc CA that does not contain B, so that: and the angle BOC equals the angle COA: the arc BDC equals the arc CZA",
      "free": "any point of the arc: the same argument",
      "aux": {
-      "for": "def.III.1.arc",
+      "for": "ax.coincide.arc",
       "at": "s24"
      }
     },
     {
      "id": "s23",
-     "rule": "def.III.1.arc",
+     "rule": "ax.coincide.arc",
      "inputs": [
       "given:k",
       "given:O",
@@ -1006,7 +1006,7 @@
     },
     {
      "id": "s24",
-     "rule": "def.III.1.arc",
+     "rule": "ax.coincide.arc",
      "inputs": [
       "given:k",
       "given:O",
@@ -1034,8 +1034,8 @@
       "goal": "any",
       "menu": [
        "ax.add",
-       "ax.doubles",
-       "def.III.1.arc"
+       "ax.coincide.arc",
+       "ax.doubles"
       ]
      }
     },

@@ -446,7 +446,7 @@
      "reason": "join GH, so that: the triangle GAH is right-angled at A: the square on GH is the squares on GA and AH",
      "aux": {
       "for": "I.47",
-      "at": "s123"
+      "at": "s120"
      }
     },
     {
@@ -2138,7 +2138,7 @@
      "reason": "FQMA and LNMP are the parallelograms about the diameter FL: their complements QENM and AMPG are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -2184,7 +2184,7 @@
      "reason": "XGPR and GFQP stand on the equal bases XG, GF in one straight line and between the same parallels: they are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -3317,7 +3317,7 @@
      "reason": "the figure PMNL is the square on PM, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      }
     },
     {
@@ -3427,7 +3427,7 @@
      "reason": "PM equals GA, so the squares on them are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -3639,24 +3639,6 @@
     },
     {
      "id": "s94",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s60",
-      "step:s93"
-     ],
-     "result": [
-      "=",
-      [
-       "q:AMRX"
-      ],
-      [
-       "r:AMAX"
-      ]
-     ],
-     "reason": "XAMR is right-angled at A: it is the rectangle contained by XA and AM"
-    },
-    {
-     "id": "s95",
      "rule": "I.29.ext",
      "inputs": [
       "step:s39",
@@ -3681,7 +3663,7 @@
      "reason": "MA is parallel to LG and FL falls on them: the exterior angle FMA equals the interior opposite angle MLG, so that: the angles at M and F of the triangle AMF are equal, so the sides opposite them, AF and AM, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s103"
+      "at": "s102"
      },
      "pick": {
       "goal": "any",
@@ -3716,7 +3698,7 @@
      }
     },
     {
-     "id": "s96",
+     "id": "s95",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s9",
@@ -3767,7 +3749,7 @@
      }
     },
     {
-     "id": "s97",
+     "id": "s96",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s10",
@@ -3818,7 +3800,7 @@
      }
     },
     {
-     "id": "s98",
+     "id": "s97",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s21#L",
@@ -3869,11 +3851,11 @@
      }
     },
     {
-     "id": "s99",
+     "id": "s98",
      "rule": "ax.trans",
      "inputs": [
-      "step:s95",
-      "step:s96"
+      "step:s94",
+      "step:s95"
      ],
      "result": [
       "=",
@@ -3918,10 +3900,10 @@
      }
     },
     {
-     "id": "s100",
+     "id": "s99",
      "rule": "ax.trans",
      "inputs": [
-      "step:s99",
+      "step:s98",
       "step:s35"
      ],
      "result": [
@@ -3967,11 +3949,11 @@
      }
     },
     {
-     "id": "s101",
+     "id": "s100",
      "rule": "ax.trans",
      "inputs": [
-      "step:s100",
-      "step:s97"
+      "step:s99",
+      "step:s96"
      ],
      "result": [
       "=",
@@ -4016,11 +3998,11 @@
      }
     },
     {
-     "id": "s102",
+     "id": "s101",
      "rule": "ax.trans",
      "inputs": [
-      "step:s101",
-      "step:s98"
+      "step:s100",
+      "step:s97"
      ],
      "result": [
       "=",
@@ -4065,10 +4047,10 @@
      }
     },
     {
-     "id": "s103",
+     "id": "s102",
      "rule": "I.6",
      "inputs": [
-      "step:s102",
+      "step:s101",
       "given:A",
       "step:s9",
       "step:s41"
@@ -4082,10 +4064,10 @@
        "s:AM"
       ]
      ],
-     "reason": "the angles at M and F of the triangle AMF are equal, so the sides opposite them, AF and AM, are equal, so that: XA is XA and AM equals AF: the rectangle XA, AM is the rectangle XA, AF",
+     "reason": "the angles at M and F of the triangle AMF are equal, so the sides opposite them, AF and AM, are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
-      "for": "lem.rect_of_equal",
-      "at": "s105"
+      "for": "goal",
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -4111,69 +4093,26 @@
      }
     },
     {
-     "id": "s104",
-     "rule": "ax.common",
+     "id": "s103",
+     "rule": "def.II.1",
      "inputs": [
-      "step:s3#X",
-      "given:A"
+      "step:s60",
+      "step:s93",
+      "step:s102"
      ],
      "result": [
       "=",
       [
-       "s:AX"
+       "q:AMRX"
       ],
-      [
-       "s:AX"
-      ]
-     ],
-     "reason": "XA is a side of both rectangles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "I.6",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum",
-       "lem.equal_squares"
-      ]
-     }
-    },
-    {
-     "id": "s105",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s104",
-      "step:s103"
-     ],
-     "result": [
-      "=",
       [
        "r:AFAX"
-      ],
-      [
-       "r:AMAX"
       ]
      ],
-     "reason": "XA is XA and AM equals AF: the rectangle XA, AM is the rectangle XA, AF, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
-     "aux": {
-      "for": "goal",
-      "at": "s140"
-     }
+     "reason": "XAMR is right-angled at A: it is contained by XA, AM, and AM equals AF, so it is the rectangle XA, AF"
     },
     {
-     "id": "s106",
+     "id": "s104",
      "rule": "fig.area_split",
      "inputs": [
       "step:s10",
@@ -4197,7 +4136,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4209,7 +4147,7 @@
      }
     },
     {
-     "id": "s107",
+     "id": "s105",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
@@ -4233,7 +4171,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4245,7 +4182,7 @@
      }
     },
     {
-     "id": "s108",
+     "id": "s106",
      "rule": "fig.area_split",
      "inputs": [
       "step:s9",
@@ -4269,7 +4206,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4282,11 +4218,11 @@
      }
     },
     {
-     "id": "s109",
+     "id": "s107",
      "rule": "ax.subst",
      "inputs": [
-      "step:s106",
-      "step:s107"
+      "step:s104",
+      "step:s105"
      ],
      "result": [
       "=",
@@ -4303,7 +4239,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4316,11 +4251,11 @@
      }
     },
     {
-     "id": "s110",
+     "id": "s108",
      "rule": "ax.subst",
      "inputs": [
-      "step:s109",
-      "step:s108"
+      "step:s107",
+      "step:s106"
      ],
      "result": [
       "=",
@@ -4338,7 +4273,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4352,10 +4286,10 @@
      }
     },
     {
-     "id": "s111",
+     "id": "s109",
      "rule": "ax.subst",
      "inputs": [
-      "step:s110",
+      "step:s108",
       "step:s63"
      ],
      "result": [
@@ -4374,7 +4308,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4388,7 +4321,7 @@
      }
     },
     {
-     "id": "s112",
+     "id": "s110",
      "rule": "fig.area_split",
      "inputs": [
       "step:s3#X",
@@ -4412,7 +4345,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4426,7 +4358,7 @@
      }
     },
     {
-     "id": "s113",
+     "id": "s111",
      "rule": "fig.area_split",
      "inputs": [
       "step:s10",
@@ -4450,7 +4382,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4464,10 +4395,10 @@
      }
     },
     {
-     "id": "s114",
+     "id": "s112",
      "rule": "ax.subst",
      "inputs": [
-      "step:s112",
+      "step:s110",
       "step:s64"
      ],
      "result": [
@@ -4484,7 +4415,73 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s113",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s112",
+      "step:s111"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AFQM",
+       "q:AGPM",
+       "q:AGPM"
+      ],
+      [
+       "q:AMRX"
+      ]
+     ],
+     "reason": "put GAMP and AFQM for GFQP",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s114",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s109",
+      "step:s113"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AMRX",
+       "q:LNMP"
+      ],
+      [
+       "q:EFGL"
+      ]
+     ],
+     "reason": "the two AMPG with FQMA are XAMR",
+     "pick": {
+      "goal": "any",
+      "menu": [
        "I.36",
        "I.43",
        "ax.add",
@@ -4502,105 +4499,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s114",
-      "step:s113"
-     ],
-     "result": [
-      "=",
-      [
-       "q:AFQM",
-       "q:AGPM",
-       "q:AGPM"
-      ],
-      [
-       "q:AMRX"
-      ]
-     ],
-     "reason": "put GAMP and AFQM for GFQP",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s116",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s111",
-      "step:s115"
-     ],
-     "result": [
-      "=",
-      [
-       "q:AMRX",
-       "q:LNMP"
-      ],
-      [
-       "q:EFGL"
-      ]
-     ],
-     "reason": "the two AMPG with FQMA are XAMR",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s117",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s116",
-      "step:s94"
-     ],
-     "result": [
-      "=",
-      [
-       "q:EFGL"
-      ],
-      [
-       "q:LNMP",
-       "r:AMAX"
-      ]
-     ],
-     "reason": "which is the rectangle XA, AM",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "def.II.1"
-      ]
-     }
-    },
-    {
-     "id": "s118",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s117",
-      "step:s105"
+      "step:s103"
      ],
      "result": [
       "=",
@@ -4625,10 +4524,10 @@
      }
     },
     {
-     "id": "s119",
+     "id": "s116",
      "rule": "ax.subst",
      "inputs": [
-      "step:s118",
+      "step:s115",
       "step:s87"
      ],
      "result": [
@@ -4651,10 +4550,10 @@
      }
     },
     {
-     "id": "s120",
+     "id": "s117",
      "rule": "ax.subst",
      "inputs": [
-      "step:s119",
+      "step:s116",
       "step:s89"
      ],
      "result": [
@@ -4679,7 +4578,7 @@
      }
     },
     {
-     "id": "s121",
+     "id": "s118",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s21#0",
@@ -4698,7 +4597,7 @@
      "reason": "the figure GFEL is the square on GF, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -4712,11 +4611,11 @@
      }
     },
     {
-     "id": "s122",
+     "id": "s119",
      "rule": "ax.subst",
      "inputs": [
-      "step:s120",
-      "step:s121"
+      "step:s117",
+      "step:s118"
      ],
      "result": [
       "=",
@@ -4732,14 +4631,13 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "ax.add",
        "ax.subst",
        "ax.trans"
       ]
      }
     },
     {
-     "id": "s123",
+     "id": "s120",
      "rule": "I.47",
      "inputs": [
       "step:s18",
@@ -4760,7 +4658,7 @@
      "reason": "the triangle GAH is right-angled at A: the square on GH is the squares on GA and AH, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -4773,7 +4671,7 @@
      }
     },
     {
-     "id": "s124",
+     "id": "s121",
      "rule": "def.circle",
      "inputs": [
       "step:s11",
@@ -4816,10 +4714,10 @@
      }
     },
     {
-     "id": "s125",
+     "id": "s122",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s124"
+      "step:s121"
      ],
      "result": [
       "=",
@@ -4833,7 +4731,7 @@
      "reason": "so the squares on GH and GF are equal, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -4847,11 +4745,11 @@
      }
     },
     {
-     "id": "s126",
+     "id": "s123",
      "rule": "ax.subst",
      "inputs": [
-      "step:s123",
-      "step:s125"
+      "step:s120",
+      "step:s122"
      ],
      "result": [
       "=",
@@ -4877,11 +4775,11 @@
      }
     },
     {
-     "id": "s127",
+     "id": "s124",
      "rule": "ax.trans",
      "inputs": [
-      "step:s122",
-      "step:s126"
+      "step:s119",
+      "step:s123"
      ],
      "result": [
       "=",
@@ -4906,10 +4804,10 @@
      }
     },
     {
-     "id": "s128",
+     "id": "s125",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s127"
+      "step:s124"
      ],
      "result": [
       "=",
@@ -4933,109 +4831,12 @@
      }
     },
     {
-     "id": "s129",
-     "rule": "ax.common",
-     "inputs": [
-      "step:s3#X",
-      "given:A"
-     ],
-     "result": [
-      "=",
-      [
-       "s:AX"
-      ],
-      [
-       "s:AX"
-      ]
-     ],
-     "reason": "XA is a side of both rectangles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "I.6",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum",
-       "lem.equal_squares"
-      ]
-     }
-    },
-    {
-     "id": "s130",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s129",
-      "step:s9#0"
-     ],
-     "result": [
-      "=",
-      [
-       "r:ADAX"
-      ],
-      [
-       "r:AFAX"
-      ]
-     ],
-     "reason": "AF equals AD: the rectangle XA, AF is the rectangle DA, AX, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
-     "aux": {
-      "for": "goal",
-      "at": "s140"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "lem.rect_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s131",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s128",
-      "step:s130"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AH"
-      ],
-      [
-       "r:ADAX"
-      ]
-     ],
-     "reason": "so the square on AH equals the rectangle DA, AX",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.cancel",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans"
-      ]
-     }
-    },
-    {
-     "id": "s132",
+     "id": "s126",
      "rule": "def.II.1",
      "inputs": [
       "step:s3#0",
-      "step:s7"
+      "step:s7",
+      "step:s9#0"
      ],
      "result": [
       "=",
@@ -5043,10 +4844,10 @@
        "q:ADYX"
       ],
       [
-       "r:ADAX"
+       "r:AFAX"
       ]
      ],
-     "reason": "DAXY is right-angled at A: it is the rectangle contained by DA and AX",
+     "reason": "DAXY is right-angled at A: it is contained by XA, AD, and AD equals AF, so it is the rectangle XA, AF",
      "pick": {
       "goal": "any",
       "menu": [
@@ -5059,11 +4860,11 @@
      }
     },
     {
-     "id": "s133",
+     "id": "s127",
      "rule": "ax.trans",
      "inputs": [
-      "step:s131",
-      "step:s132"
+      "step:s125",
+      "step:s126"
      ],
      "result": [
       "=",
@@ -5074,7 +4875,7 @@
        "q:ADYX"
       ]
      ],
-     "reason": "which is DAXY",
+     "reason": "which is DAXY: the square on AH equals it",
      "pick": {
       "goal": "any",
       "menu": [
@@ -5087,10 +4888,10 @@
      }
     },
     {
-     "id": "s134",
+     "id": "s128",
      "rule": "ax.trans",
      "inputs": [
-      "step:s133",
+      "step:s127",
       "step:s3#1"
      ],
      "result": [
@@ -5115,7 +4916,7 @@
      }
     },
     {
-     "id": "s135",
+     "id": "s129",
      "rule": "c.I46",
      "inputs": [
       "given:A",
@@ -5142,7 +4943,7 @@
      "reason": "on AH describe the square AHTU, so that: the figure AHTU is the square on AH",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s138"
+      "at": "s132"
      },
      "pick": {
       "goal": "any",
@@ -5153,11 +4954,11 @@
      }
     },
     {
-     "id": "s136",
+     "id": "s130",
      "rule": "g.join",
      "inputs": [
       "step:s13",
-      "step:s135#T"
+      "step:s129#T"
      ],
      "result": {
       "seg": "HT"
@@ -5165,11 +4966,11 @@
      "reason": "join HT"
     },
     {
-     "id": "s137",
+     "id": "s131",
      "rule": "g.join",
      "inputs": [
-      "step:s135#T",
-      "step:s135#U"
+      "step:s129#T",
+      "step:s129#U"
      ],
      "result": {
       "seg": "TU"
@@ -5177,10 +4978,10 @@
      "reason": "join TU"
     },
     {
-     "id": "s138",
+     "id": "s132",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s135#0",
+      "step:s129#0",
       "given:A",
       "step:s13"
      ],
@@ -5196,7 +4997,7 @@
      "reason": "the figure AHTU is the square on AH, so that: so AHTU is a square, and it is equal to the given rectilineal figure ABCD",
      "aux": {
       "for": "goal",
-      "at": "s140"
+      "at": "s134"
      },
      "pick": {
       "goal": "any",
@@ -5210,11 +5011,11 @@
      }
     },
     {
-     "id": "s139",
+     "id": "s133",
      "rule": "ax.trans",
      "inputs": [
-      "step:s138",
-      "step:s134"
+      "step:s132",
+      "step:s128"
      ],
      "result": [
       "=",
@@ -5229,7 +5030,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -5243,11 +5043,11 @@
      }
     },
     {
-     "id": "s140",
+     "id": "s134",
      "rule": "g.state",
      "inputs": [
-      "step:s135#0",
-      "step:s139"
+      "step:s129#0",
+      "step:s133"
      ],
      "result": [
       [

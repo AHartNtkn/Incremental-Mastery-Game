@@ -361,7 +361,7 @@
      "reason": "BE falls on BC and ED making the interior angles on one side two right angles: CB is parallel to DE, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s45"
+      "at": "s39"
      },
      "pick": {
       "goal": "any",
@@ -585,7 +585,7 @@
      "reason": "AF and BE are both parallel to CD, so they are parallel to one another, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s45"
+      "at": "s39"
      },
      "pick": {
       "goal": "any",
@@ -881,24 +881,6 @@
     },
     {
      "id": "s29",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s24",
-      "step:s28"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ABEF"
-      ],
-      [
-       "r:ABBE"
-      ]
-     ],
-     "reason": "ABEF is right-angled at B: it is the rectangle contained by AB and BE"
-    },
-    {
-     "id": "s30",
      "rule": "def.square",
      "inputs": [
       "step:s1#0"
@@ -929,63 +911,26 @@
      }
     },
     {
-     "id": "s31",
-     "rule": "ax.common",
+     "id": "s30",
+     "rule": "def.II.1",
      "inputs": [
-      "given:A",
-      "given:B"
+      "step:s24",
+      "step:s28",
+      "step:s29"
      ],
      "result": [
       "=",
       [
-       "s:AB"
+       "q:ABEF"
       ],
-      [
-       "s:AB"
-      ]
-     ],
-     "reason": "AB is common",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.34",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum"
-      ]
-     }
-    },
-    {
-     "id": "s32",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s31",
-      "step:s30"
-     ],
-     "result": [
-      "=",
       [
        "r:ABBC"
-      ],
-      [
-       "r:ABBE"
       ]
      ],
-     "reason": "AB is AB and BE equals BC: the rectangle AB, BE is the rectangle AB, BC, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
-     "aux": {
-      "for": "goal",
-      "at": "s45"
-     }
+     "reason": "ABEF is right-angled at B: it is contained by AB, BE, and BE equals BC, so it is the rectangle AB, BC"
     },
     {
-     "id": "s33",
+     "id": "s31",
      "rule": "I.13",
      "inputs": [
       "step:s1#D",
@@ -1007,7 +952,7 @@
      "reason": "DC stands on the straight line AB: the angles DCA, DCB together equal two right angles, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s45"
+      "at": "s39"
      },
      "pick": {
       "goal": "any",
@@ -1040,10 +985,10 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "ax.subst",
      "inputs": [
-      "step:s33",
+      "step:s31",
       "step:s5"
      ],
      "result": [
@@ -1089,10 +1034,10 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s33",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s34"
+      "step:s32"
      ],
      "result": [
       "=",
@@ -1136,35 +1081,7 @@
      }
     },
     {
-     "id": "s36",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s25",
-      "step:s35"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ACDF"
-      ],
-      [
-       "r:ACCD"
-      ]
-     ],
-     "reason": "ACDF is right-angled at C: it is the rectangle contained by AC and CD",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "def.II.1"
-      ]
-     }
-    },
-    {
-     "id": "s37",
+     "id": "s34",
      "rule": "def.square",
      "inputs": [
       "step:s1#0"
@@ -1197,73 +1114,36 @@
      }
     },
     {
-     "id": "s38",
-     "rule": "ax.common",
+     "id": "s35",
+     "rule": "def.II.1",
      "inputs": [
-      "given:A",
-      "given:C"
+      "step:s25",
+      "step:s33",
+      "step:s34"
      ],
      "result": [
       "=",
       [
-       "s:AC"
+       "q:ACDF"
       ],
       [
-       "s:AC"
+       "r:ACBC"
       ]
      ],
-     "reason": "AC is common",
+     "reason": "ACDF is right-angled at C: it is contained by AC, CD, and CD equals CB, so it is the rectangle AC, CB",
      "pick": {
       "goal": "any",
       "menu": [
-       "I.34",
        "ax.add",
-       "ax.common",
        "ax.doubles",
        "ax.subst",
        "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum"
+       "def.II.1"
       ]
      }
     },
     {
-     "id": "s39",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s38",
-      "step:s37"
-     ],
-     "result": [
-      "=",
-      [
-       "r:ACBC"
-      ],
-      [
-       "r:ACCD"
-      ]
-     ],
-     "reason": "AC is AC and CD equals CB: the rectangle AC, CD is the rectangle AC, CB, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
-     "aux": {
-      "for": "goal",
-      "at": "s45"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "lem.rect_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s40",
+     "id": "s36",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s1#0",
@@ -1282,44 +1162,15 @@
      "reason": "the figure CBED is the square on CB, so that: put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
      "aux": {
       "for": "goal",
-      "at": "s45"
+      "at": "s39"
      }
     },
     {
-     "id": "s41",
+     "id": "s37",
      "rule": "ax.subst",
      "inputs": [
       "step:s26",
-      "step:s29"
-     ],
-     "result": [
-      "=",
-      [
-       "q:ACDF",
-       "q:BCDE"
-      ],
-      [
-       "r:ABBE"
-      ]
-     ],
-     "reason": "put the rectangle AB, BE for ABEF",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "def.II.1"
-      ]
-     }
-    },
-    {
-     "id": "s42",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s41",
-      "step:s32"
+      "step:s30"
      ],
      "result": [
       "=",
@@ -1331,7 +1182,7 @@
        "r:ABBC"
       ]
      ],
-     "reason": "and the rectangle AB, BC for the rectangle AB, BE",
+     "reason": "put the rectangle AB, BC for ABEF",
      "pick": {
       "goal": "any",
       "menu": [
@@ -1344,40 +1195,11 @@
      }
     },
     {
-     "id": "s43",
+     "id": "s38",
      "rule": "ax.subst",
      "inputs": [
-      "step:s42",
-      "step:s36"
-     ],
-     "result": [
-      "=",
-      [
-       "q:BCDE",
-       "r:ACCD"
-      ],
-      [
-       "r:ABBC"
-      ]
-     ],
-     "reason": "put the rectangle AC, CD for ACDF",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "def.II.1"
-      ]
-     }
-    },
-    {
-     "id": "s44",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s43",
-      "step:s39"
+      "step:s37",
+      "step:s35"
      ],
      "result": [
       "=",
@@ -1389,7 +1211,7 @@
        "r:ABBC"
       ]
      ],
-     "reason": "and the rectangle AC, CB for the rectangle AC, CD",
+     "reason": "put the rectangle AC, CB for ACDF",
      "pick": {
       "goal": "any",
       "menu": [
@@ -1402,11 +1224,11 @@
      }
     },
     {
-     "id": "s45",
+     "id": "s39",
      "rule": "ax.subst",
      "inputs": [
-      "step:s44",
-      "step:s40"
+      "step:s38",
+      "step:s36"
      ],
      "result": [
       "=",

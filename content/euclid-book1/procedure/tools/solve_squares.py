@@ -149,25 +149,17 @@ def rectangle_whole_and_part(params):
     # ABEF is the rectangle AB, BC
     a = t.step("fig.same_angle", [C, B, Ee, A], "A is on BC produced, so the angle ABE is the angle CBE")
     rB = t.step("ax.trans", [a, right[ang("C", "B", "E")]], "which is a right angle")
-    r1 = t.step("def.II.1", [gB, rB], "ABEF is right-angled at B: it is the rectangle contained by AB and BE")
     eBE = t.step("def.square", [sqf], "BE equals BC, sides of the square", result=eq([seg("B", "C")], [seg("B", "E")]))
-    cAB = t.step("ax.common", [A, B], "AB is common")
-    q1 = t.step("lem.rect_of_equal", [cAB, eBE], "AB is AB and BE equals BC: the rectangle AB, BE is the rectangle AB, BC",
-                result=eq([P.rect("A", "B", "B", "E")], [P.rect("A", "B", "B", "C")]))
+    r1 = t.step("def.II.1", [gB, rB, eBE], "ABEF is right-angled at B: it is contained by AB, BE, and BE equals BC, so it is the rectangle AB, BC")
     # ACDF is the rectangle AC, CB
     x = t.step("I.13", [D, C, A, B], "DC stands on the straight line AB: the angles DCA, DCB together equal two right angles")
     x = t.step("ax.subst", [x, right[ang("D", "C", "B")]], "the angle DCB is a right angle", out=ang("D", "C", "B"))
     rC = t.step("ax.cancel", [x], "take a right angle from both: the angle ACD is a right angle")
-    r2 = t.step("def.II.1", [gC, rC], "ACDF is right-angled at C: it is the rectangle contained by AC and CD")
     eCD = t.step("def.square", [sqf], "CD equals CB, sides of the square", result=eq([seg("B", "C")], [seg("C", "D")]))
-    cAC = t.step("ax.common", [A, C], "AC is common")
-    q2 = t.step("lem.rect_of_equal", [cAC, eCD], "AC is AC and CD equals CB: the rectangle AC, CD is the rectangle AC, CB",
-                result=eq([P.rect("A", "C", "C", "D")], [P.rect("A", "C", "C", "B")]))
+    r2 = t.step("def.II.1", [gC, rC, eCD], "ACDF is right-angled at C: it is contained by AC, CD, and CD equals CB, so it is the rectangle AC, CB")
     f = t.step("lem.square_figure", [sqf, C, B], "the figure CBED is the square on CB")
-    w = t.step("ax.subst", [w, r1], "put the rectangle AB, BE for ABEF", out=P.quad(*"ABEF"))
-    w = t.step("ax.subst", [w, q1], "and the rectangle AB, BC for the rectangle AB, BE", out=P.rect("A", "B", "B", "E"))
-    w = t.step("ax.subst", [w, r2], "put the rectangle AC, CD for ACDF", out=P.quad(*"ACDF"))
-    w = t.step("ax.subst", [w, q2], "and the rectangle AC, CB for the rectangle AC, CD", out=P.rect("A", "C", "C", "D"))
+    w = t.step("ax.subst", [w, r1], "put the rectangle AB, BC for ABEF", out=P.quad(*"ABEF"))
+    w = t.step("ax.subst", [w, r2], "put the rectangle AC, CB for ACDF", out=P.quad(*"ACDF"))
     t.step("ax.subst", [w, f], "put the square on CB for CBED: the rectangle AB, BC equals the rectangle AC, CB with the square on CB",
            out=P.quad(*"CBED"))
     return g, [("square_on_the_part", t)]

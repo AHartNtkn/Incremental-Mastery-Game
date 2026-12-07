@@ -19,6 +19,15 @@
    [
     "a:ABM"
    ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:BM"
+   ]
   ]
  },
  "traces": [
@@ -30,7 +39,8 @@
      "rule": "def.II.1",
      "inputs": [
       "given:h1",
-      "given:h2"
+      "given:h2",
+      "given:h3"
      ],
      "result": [
       "=",
@@ -38,10 +48,10 @@
        "q:ABMN"
       ],
       [
-       "r:ABBM"
+       "r:ABBC"
       ]
      ],
-     "reason": "ABMN is right-angled at B: it is the rectangle contained by AB and BM"
+     "reason": "ABMN is right-angled at B: it is contained by AB, BM, and BM equals BC, so it is the rectangle AB, BC"
     }
    ]
   }

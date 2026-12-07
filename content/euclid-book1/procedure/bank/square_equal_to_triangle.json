@@ -611,7 +611,7 @@
      "reason": "join GH, so that: the triangle GCH is right-angled at C: the square on GH is the squares on GC and CH",
      "aux": {
       "for": "I.47",
-      "at": "s127"
+      "at": "s124"
      }
     },
     {
@@ -2326,7 +2326,7 @@
      "reason": "FTQC and PRQS are the parallelograms about the diameter FP: their complements TNRQ and CQSG are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -2370,7 +2370,7 @@
      "reason": "MGSU and GFTS stand on the equal bases MG, GF in one straight line and between the same parallels: they are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -3522,7 +3522,7 @@
      "reason": "the figure SQRP is the square on SQ, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      }
     },
     {
@@ -3632,7 +3632,7 @@
      "reason": "SQ equals GC, so the squares on them are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -3848,24 +3848,6 @@
     },
     {
      "id": "s98",
-     "rule": "def.II.1",
-     "inputs": [
-      "step:s64",
-      "step:s97"
-     ],
-     "result": [
-      "=",
-      [
-       "q:CMUQ"
-      ],
-      [
-       "r:CMCQ"
-      ]
-     ],
-     "reason": "MCQU is right-angled at C: it is the rectangle contained by MC and CQ"
-    },
-    {
-     "id": "s99",
      "rule": "I.29.ext",
      "inputs": [
       "step:s43",
@@ -3890,7 +3872,7 @@
      "reason": "QC is parallel to PG and FP falls on them: the exterior angle FQC equals the interior opposite angle QPG, so that: the angles at Q and F of the triangle CQF are equal, so the sides opposite them, CF and CQ, are equal",
      "aux": {
       "for": "I.6",
-      "at": "s107"
+      "at": "s106"
      },
      "pick": {
       "goal": "any",
@@ -3926,7 +3908,7 @@
      }
     },
     {
-     "id": "s100",
+     "id": "s99",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s13",
@@ -3978,7 +3960,7 @@
      }
     },
     {
-     "id": "s101",
+     "id": "s100",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s14",
@@ -4030,7 +4012,7 @@
      }
     },
     {
-     "id": "s102",
+     "id": "s101",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s25#P",
@@ -4082,11 +4064,11 @@
      }
     },
     {
-     "id": "s103",
+     "id": "s102",
      "rule": "ax.trans",
      "inputs": [
-      "step:s99",
-      "step:s100"
+      "step:s98",
+      "step:s99"
      ],
      "result": [
       "=",
@@ -4132,10 +4114,10 @@
      }
     },
     {
-     "id": "s104",
+     "id": "s103",
      "rule": "ax.trans",
      "inputs": [
-      "step:s103",
+      "step:s102",
       "step:s39"
      ],
      "result": [
@@ -4182,11 +4164,11 @@
      }
     },
     {
-     "id": "s105",
+     "id": "s104",
      "rule": "ax.trans",
      "inputs": [
-      "step:s104",
-      "step:s101"
+      "step:s103",
+      "step:s100"
      ],
      "result": [
       "=",
@@ -4232,11 +4214,11 @@
      }
     },
     {
-     "id": "s106",
+     "id": "s105",
      "rule": "ax.trans",
      "inputs": [
-      "step:s105",
-      "step:s102"
+      "step:s104",
+      "step:s101"
      ],
      "result": [
       "=",
@@ -4282,10 +4264,10 @@
      }
     },
     {
-     "id": "s107",
+     "id": "s106",
      "rule": "I.6",
      "inputs": [
-      "step:s106",
+      "step:s105",
       "given:C",
       "step:s13",
       "step:s45"
@@ -4299,10 +4281,10 @@
        "s:CQ"
       ]
      ],
-     "reason": "the angles at Q and F of the triangle CQF are equal, so the sides opposite them, CF and CQ, are equal, so that: MC is MC and CQ equals CF: the rectangle MC, CQ is the rectangle MC, CF",
+     "reason": "the angles at Q and F of the triangle CQF are equal, so the sides opposite them, CF and CQ, are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
-      "for": "lem.rect_of_equal",
-      "at": "s109"
+      "for": "goal",
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -4328,69 +4310,26 @@
      }
     },
     {
-     "id": "s108",
-     "rule": "ax.common",
+     "id": "s107",
+     "rule": "def.II.1",
      "inputs": [
-      "step:s3#M",
-      "given:C"
+      "step:s64",
+      "step:s97",
+      "step:s106"
      ],
      "result": [
       "=",
       [
-       "s:CM"
+       "q:CMUQ"
       ],
-      [
-       "s:CM"
-      ]
-     ],
-     "reason": "MC is a side of both rectangles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "I.6",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum",
-       "lem.equal_squares"
-      ]
-     }
-    },
-    {
-     "id": "s109",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s108",
-      "step:s107"
-     ],
-     "result": [
-      "=",
       [
        "r:CFCM"
-      ],
-      [
-       "r:CMCQ"
       ]
      ],
-     "reason": "MC is MC and CQ equals CF: the rectangle MC, CQ is the rectangle MC, CF, so that: so CHWX is a square, and it is equal to the given triangle ABC",
-     "aux": {
-      "for": "goal",
-      "at": "s144"
-     }
+     "reason": "MCQU is right-angled at C: it is contained by MC, CQ, and CQ equals CF, so it is the rectangle MC, CF"
     },
     {
-     "id": "s110",
+     "id": "s108",
      "rule": "fig.area_split",
      "inputs": [
       "step:s14",
@@ -4414,7 +4353,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4426,7 +4364,7 @@
      }
     },
     {
-     "id": "s111",
+     "id": "s109",
      "rule": "fig.area_split",
      "inputs": [
       "given:C",
@@ -4450,7 +4388,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4462,7 +4399,7 @@
      }
     },
     {
-     "id": "s112",
+     "id": "s110",
      "rule": "fig.area_split",
      "inputs": [
       "step:s13",
@@ -4486,7 +4423,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4499,11 +4435,11 @@
      }
     },
     {
-     "id": "s113",
+     "id": "s111",
      "rule": "ax.subst",
      "inputs": [
-      "step:s110",
-      "step:s111"
+      "step:s108",
+      "step:s109"
      ],
      "result": [
       "=",
@@ -4520,7 +4456,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4533,11 +4468,11 @@
      }
     },
     {
-     "id": "s114",
+     "id": "s112",
      "rule": "ax.subst",
      "inputs": [
-      "step:s113",
-      "step:s112"
+      "step:s111",
+      "step:s110"
      ],
      "result": [
       "=",
@@ -4555,7 +4490,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4569,10 +4503,10 @@
      }
     },
     {
-     "id": "s115",
+     "id": "s113",
      "rule": "ax.subst",
      "inputs": [
-      "step:s114",
+      "step:s112",
       "step:s67"
      ],
      "result": [
@@ -4591,7 +4525,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4605,7 +4538,7 @@
      }
     },
     {
-     "id": "s116",
+     "id": "s114",
      "rule": "fig.area_split",
      "inputs": [
       "step:s3#M",
@@ -4629,7 +4562,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4643,7 +4575,7 @@
      }
     },
     {
-     "id": "s117",
+     "id": "s115",
      "rule": "fig.area_split",
      "inputs": [
       "step:s14",
@@ -4667,7 +4599,6 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
        "I.36",
        "I.43",
        "ax.add",
@@ -4681,10 +4612,10 @@
      }
     },
     {
-     "id": "s118",
+     "id": "s116",
      "rule": "ax.subst",
      "inputs": [
-      "step:s116",
+      "step:s114",
       "step:s68"
      ],
      "result": [
@@ -4701,7 +4632,73 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "I.35",
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s117",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s116",
+      "step:s115"
+     ],
+     "result": [
+      "=",
+      [
+       "q:CFTQ",
+       "q:CGSQ",
+       "q:CGSQ"
+      ],
+      [
+       "q:CMUQ"
+      ]
+     ],
+     "reason": "put GCQS and CFTQ for GFTS",
+     "pick": {
+      "goal": "any",
+      "menu": [
+       "I.36",
+       "I.43",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s118",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s113",
+      "step:s117"
+     ],
+     "result": [
+      "=",
+      [
+       "q:CMUQ",
+       "q:PRQS"
+      ],
+      [
+       "q:FGPN"
+      ]
+     ],
+     "reason": "the two CQSG with FTQC are MCQU",
+     "pick": {
+      "goal": "any",
+      "menu": [
        "I.36",
        "I.43",
        "ax.add",
@@ -4719,105 +4716,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s118",
-      "step:s117"
-     ],
-     "result": [
-      "=",
-      [
-       "q:CFTQ",
-       "q:CGSQ",
-       "q:CGSQ"
-      ],
-      [
-       "q:CMUQ"
-      ]
-     ],
-     "reason": "put GCQS and CFTQ for GFTS",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s120",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s115",
-      "step:s119"
-     ],
-     "result": [
-      "=",
-      [
-       "q:CMUQ",
-       "q:PRQS"
-      ],
-      [
-       "q:FGPN"
-      ]
-     ],
-     "reason": "the two CQSG with FTQC are MCQU",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.35",
-       "I.36",
-       "I.43",
-       "ax.add",
-       "ax.common_figure",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I45",
-       "fig.area_split"
-      ]
-     }
-    },
-    {
-     "id": "s121",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s120",
-      "step:s98"
-     ],
-     "result": [
-      "=",
-      [
-       "q:FGPN"
-      ],
-      [
-       "q:PRQS",
-       "r:CMCQ"
-      ]
-     ],
-     "reason": "which is the rectangle MC, CQ",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "def.II.1"
-      ]
-     }
-    },
-    {
-     "id": "s122",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s121",
-      "step:s109"
+      "step:s107"
      ],
      "result": [
       "=",
@@ -4842,10 +4741,10 @@
      }
     },
     {
-     "id": "s123",
+     "id": "s120",
      "rule": "ax.subst",
      "inputs": [
-      "step:s122",
+      "step:s119",
       "step:s91"
      ],
      "result": [
@@ -4868,10 +4767,10 @@
      }
     },
     {
-     "id": "s124",
+     "id": "s121",
      "rule": "ax.subst",
      "inputs": [
-      "step:s123",
+      "step:s120",
       "step:s93"
      ],
      "result": [
@@ -4896,7 +4795,7 @@
      }
     },
     {
-     "id": "s125",
+     "id": "s122",
      "rule": "lem.square_figure",
      "inputs": [
       "step:s25#0",
@@ -4915,7 +4814,7 @@
      "reason": "the figure GFNP is the square on GF, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -4929,11 +4828,11 @@
      }
     },
     {
-     "id": "s126",
+     "id": "s123",
      "rule": "ax.subst",
      "inputs": [
-      "step:s124",
-      "step:s125"
+      "step:s121",
+      "step:s122"
      ],
      "result": [
       "=",
@@ -4949,14 +4848,13 @@
      "pick": {
       "goal": "any",
       "menu": [
-       "ax.add",
        "ax.subst",
        "ax.trans"
       ]
      }
     },
     {
-     "id": "s127",
+     "id": "s124",
      "rule": "I.47",
      "inputs": [
       "step:s22",
@@ -4977,7 +4875,7 @@
      "reason": "the triangle GCH is right-angled at C: the square on GH is the squares on GC and CH, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -4990,7 +4888,7 @@
      }
     },
     {
-     "id": "s128",
+     "id": "s125",
      "rule": "def.circle",
      "inputs": [
       "step:s15",
@@ -5033,10 +4931,10 @@
      }
     },
     {
-     "id": "s129",
+     "id": "s126",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s128"
+      "step:s125"
      ],
      "result": [
       "=",
@@ -5050,7 +4948,7 @@
      "reason": "so the squares on GH and GF are equal, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -5064,11 +4962,11 @@
      }
     },
     {
-     "id": "s130",
+     "id": "s127",
      "rule": "ax.subst",
      "inputs": [
-      "step:s127",
-      "step:s129"
+      "step:s124",
+      "step:s126"
      ],
      "result": [
       "=",
@@ -5094,11 +4992,11 @@
      }
     },
     {
-     "id": "s131",
+     "id": "s128",
      "rule": "ax.trans",
      "inputs": [
-      "step:s126",
-      "step:s130"
+      "step:s123",
+      "step:s127"
      ],
      "result": [
       "=",
@@ -5123,10 +5021,10 @@
      }
     },
     {
-     "id": "s132",
+     "id": "s129",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s131"
+      "step:s128"
      ],
      "result": [
       "=",
@@ -5150,109 +5048,12 @@
      }
     },
     {
-     "id": "s133",
-     "rule": "ax.common",
-     "inputs": [
-      "step:s3#M",
-      "given:C"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CM"
-      ],
-      [
-       "s:CM"
-      ]
-     ],
-     "reason": "MC is a side of both rectangles",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "I.33",
-       "I.34",
-       "I.4",
-       "I.6",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I2",
-       "c.I3",
-       "def.rhombus",
-       "def.square",
-       "fig.seg_sum",
-       "lem.equal_squares"
-      ]
-     }
-    },
-    {
-     "id": "s134",
-     "rule": "lem.rect_of_equal",
-     "inputs": [
-      "step:s133",
-      "step:s13#0"
-     ],
-     "result": [
-      "=",
-      [
-       "r:CECM"
-      ],
-      [
-       "r:CFCM"
-      ]
-     ],
-     "reason": "CF equals CE: the rectangle MC, CF is the rectangle EC, CM, so that: so CHWX is a square, and it is equal to the given triangle ABC",
-     "aux": {
-      "for": "goal",
-      "at": "s144"
-     },
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.doubles",
-       "lem.rect_of_equal"
-      ]
-     }
-    },
-    {
-     "id": "s135",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s132",
-      "step:s134"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CH"
-      ],
-      [
-       "r:CECM"
-      ]
-     ],
-     "reason": "so the square on CH equals the rectangle EC, CM",
-     "pick": {
-      "goal": "any",
-      "menu": [
-       "ax.add",
-       "ax.cancel",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans"
-      ]
-     }
-    },
-    {
-     "id": "s136",
+     "id": "s130",
      "rule": "def.II.1",
      "inputs": [
       "step:s3#0",
-      "step:s11"
+      "step:s11",
+      "step:s13#0"
      ],
      "result": [
       "=",
@@ -5260,10 +5061,10 @@
        "q:CELM"
       ],
       [
-       "r:CECM"
+       "r:CFCM"
       ]
      ],
-     "reason": "ECML is right-angled at C: it is the rectangle contained by EC and CM",
+     "reason": "ECML is right-angled at C: it is contained by MC, CE, and CE equals CF, so it is the rectangle MC, CF",
      "pick": {
       "goal": "any",
       "menu": [
@@ -5276,11 +5077,11 @@
      }
     },
     {
-     "id": "s137",
+     "id": "s131",
      "rule": "ax.trans",
      "inputs": [
-      "step:s135",
-      "step:s136"
+      "step:s129",
+      "step:s130"
      ],
      "result": [
       "=",
@@ -5291,7 +5092,7 @@
        "q:CELM"
       ]
      ],
-     "reason": "which is ECML",
+     "reason": "which is ECML: the square on CH equals it",
      "pick": {
       "goal": "any",
       "menu": [
@@ -5304,10 +5105,10 @@
      }
     },
     {
-     "id": "s138",
+     "id": "s132",
      "rule": "ax.trans",
      "inputs": [
-      "step:s137",
+      "step:s131",
       "step:s3#1"
      ],
      "result": [
@@ -5330,7 +5131,7 @@
      }
     },
     {
-     "id": "s139",
+     "id": "s133",
      "rule": "c.I46",
      "inputs": [
       "given:C",
@@ -5357,7 +5158,7 @@
      "reason": "on CH describe the square CHWX, so that: the figure CHWX is the square on CH",
      "aux": {
       "for": "lem.square_figure",
-      "at": "s142"
+      "at": "s136"
      },
      "pick": {
       "goal": "any",
@@ -5368,11 +5169,11 @@
      }
     },
     {
-     "id": "s140",
+     "id": "s134",
      "rule": "g.join",
      "inputs": [
       "step:s17",
-      "step:s139#W"
+      "step:s133#W"
      ],
      "result": {
       "seg": "HW"
@@ -5380,11 +5181,11 @@
      "reason": "join HW"
     },
     {
-     "id": "s141",
+     "id": "s135",
      "rule": "g.join",
      "inputs": [
-      "step:s139#W",
-      "step:s139#X"
+      "step:s133#W",
+      "step:s133#X"
      ],
      "result": {
       "seg": "WX"
@@ -5392,10 +5193,10 @@
      "reason": "join WX"
     },
     {
-     "id": "s142",
+     "id": "s136",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s139#0",
+      "step:s133#0",
       "given:C",
       "step:s17"
      ],
@@ -5411,7 +5212,7 @@
      "reason": "the figure CHWX is the square on CH, so that: so CHWX is a square, and it is equal to the given triangle ABC",
      "aux": {
       "for": "goal",
-      "at": "s144"
+      "at": "s138"
      },
      "pick": {
       "goal": "any",
@@ -5425,11 +5226,11 @@
      }
     },
     {
-     "id": "s143",
+     "id": "s137",
      "rule": "ax.trans",
      "inputs": [
-      "step:s142",
-      "step:s138"
+      "step:s136",
+      "step:s132"
      ],
      "result": [
       "=",
@@ -5456,11 +5257,11 @@
      }
     },
     {
-     "id": "s144",
+     "id": "s138",
      "rule": "g.state",
      "inputs": [
-      "step:s139#0",
-      "step:s143"
+      "step:s133#0",
+      "step:s137"
      ],
      "result": [
       [

@@ -231,7 +231,7 @@ def perpendicular_at_middle_through_centre(params):
     return g, [("I.8", t)]
 
 
-# ---------------------------------------------------------------- equal_chords_at_a_third_trisect (def.III.1.arc)
+# ---------------------------------------------------------------- equal_chords_at_a_third_trisect (ax.coincide.arc)
 
 @solver("equal_chords_at_a_third_trisect")
 def equal_chords_at_a_third_trisect(params):
@@ -276,15 +276,15 @@ def equal_chords_at_a_third_trisect(params):
                free="any point of the arc: the same argument")
     Z = t.step("g.point", [k, O, A], "take any point Z on the arc CA that does not contain B", result=pt("Z", *_circ_polar(m["O"], r, 240 + turn)),
                free="any point of the arc: the same argument")
-    u1 = t.step("def.III.1.arc", [k, O, k, O, a1, A, X, B, B, D, C],
+    u1 = t.step("ax.coincide.arc", [k, O, k, O, a1, A, X, B, B, D, C],
                 "apply the circle to itself so that the angle AOB falls on the equal angle BOC: the arms coincide and so do the arcs: the arc AXB equals the arc BDC")
-    u2 = t.step("def.III.1.arc", [k, O, k, O, a2, B, D, C, C, Z, A],
+    u2 = t.step("ax.coincide.arc", [k, O, k, O, a2, B, D, C, C, Z, A],
                 "and the angle BOC equals the angle COA: the arc BDC equals the arc CZA")
     t.step("g.state", [u1, u2], "the three arcs AB, BC, CA are equal: A, B and C trisect the circumference")
     return g, [("equilateral_triangle", t)]
 
 
-# ---------------------------------------------------------------- greater_arc_greater_chord (def.III.1.arc, ax.trichotomy)
+# ---------------------------------------------------------------- greater_arc_greater_chord (ax.coincide.arc, ax.trichotomy)
 
 @solver("greater_arc_greater_chord")
 def greater_arc_greater_chord(params):
@@ -324,7 +324,7 @@ def greater_arc_greater_chord(params):
         k_, O_, B_, X_, C_, E_, Y_, F_ = (sub.g(x) for x in ("k", "O", "B", "X", "C", "E", "Y", "F"))
         a = sub.step("I.8", [args[0], args[1], s_],
                      "then the triangles BOC, EOF would have the three sides equal: the angle BOC would equal the angle EOF")
-        u = sub.step("def.III.1.arc", [k_, O_, k_, O_, a, B_, X_, C_, E_, Y_, F_],
+        u = sub.step("ax.coincide.arc", [k_, O_, k_, O_, a, B_, X_, C_, E_, Y_, F_],
                      "apply the circle to itself so that the angle EOF falls on the angle BOC: the arc EYF would coincide with the arc BXC, and be equal to it")
         sub.step("ax.absurd", [u, args[2]], "but the arc BXC is greater than the arc EYF: impossible")
 
@@ -332,7 +332,7 @@ def greater_arc_greater_chord(params):
         k_, O_, B_, X_, C_, E_, Y_, F_ = (sub.g(x) for x in ("k", "O", "B", "X", "C", "E", "Y", "F"))
         a = sub.step("I.25", [args[0], args[1], s_],
                      "then the triangles EOF, BOC would have OE, OF equal to OB, OC, and the base EF greater than the base BC: the angle EOF would be greater than the angle BOC")
-        u = sub.step("def.III.1.arc", [k_, O_, k_, O_, a, E_, Y_, F_, B_, X_, C_],
+        u = sub.step("ax.coincide.arc", [k_, O_, k_, O_, a, E_, Y_, F_, B_, X_, C_],
                      "apply the circle to itself so that the angle BOC falls on the angle EOF: the arc BXC would fall on a part of the arc EYF, and be less than it")
         sub.step("ax.absurd", [u, args[2]], "but the arc BXC is greater than the arc EYF: impossible")
 
@@ -739,11 +739,8 @@ def _segs_ii6(t, A, C, B, G, R):
     c2 = t.step("fig.same_angle", [Q, B, A, M], "M is on BQ, so the angle QBA is the angle MBA")
     rB = t.step("ax.trans", [t.step("ax.trans", [c2, c1], "so the angle ABM is the angle GBQ"), right[ang("G", "B", "Q")]],
                 "which is a right angle")
-    r1 = t.step("def.II.1", [gR, rB], "ABMN is right-angled at B: it is the rectangle contained by AB and BM")
     eBM = t.step("ax.trans", [pick(oC, eq([seg("B", "M")], [seg("C", "H")])), eCH], "BM equals CH, which equals CB")
-    r2 = t.step("lem.rect_of_equal", [t.step("ax.common", [A, B], "AB is a side of both rectangles"), eBM],
-                "AB is AB and BM equals BC: the rectangle AB, BM is the rectangle AB, BC",
-                result=eq([P.rect("A", "B", "B", "M")], [P.rect("A", "B", "B", "C")]))
+    r1 = t.step("def.II.1", [gR, rB, eBM], "ABMN is right-angled at B: it is contained by AB, BM, and BM equals BC, so it is the rectangle AB, BC")
     # the complements, and the parallelograms on the equal bases AG, GC
     cpl = t.step("I.43", [pgS, gC, gP, B, G, Pp, Q, C, L, K, M, H],
                  "CBMH and PLHK are the parallelograms about the diameter BP of the square: their complements GCHL and HMQK are equal")
@@ -753,7 +750,7 @@ def _segs_ii6(t, A, C, B, G, R):
     w1 = t.step("fig.area_split", [G, Pp, Q, B, L, M], "LM cuts the square BGPQ into GLMB and LPQM")
     w2 = t.step("fig.area_split", [L, M, Q, Pp, H, K], "HK cuts LMQP into LHKP and HMQK")
     w3 = t.step("fig.area_split", [A, B, M, N, G, L], "GL cuts ABMN into AGLN and GBML")
-    return dict(w1=w1, w2=w2, w3=w3, cpl=cpl, e36=e36, r1=r1, r2=r2, fL=fL, sLH=sLH, sqf=sqf, right=right)
+    return dict(w1=w1, w2=w2, w3=w3, cpl=cpl, e36=e36, r1=r1, fL=fL, sLH=sLH, sqf=sqf, right=right)
 
 
 @solver("isosceles_double_angle_circles_equal")
@@ -822,8 +819,7 @@ def isosceles_double_angle_circles_equal(params):
     w = t.step("ax.subst", [w, z["e36"]], "put AGLN for its equal GCHL", out=P.quad(*"GCHL"))
     w = t.step("ax.subst", [w, z["w3"]], "AGLN and GBML together are ABMN",
                result=eq([P.quad(*"GPQB")], [P.quad(*"ABMN"), P.quad(*"LHKP")]))
-    w = t.step("ax.subst", [w, z["r1"]], "ABMN is the rectangle AB, BM", out=P.quad(*"ABMN"))
-    w = t.step("ax.subst", [w, z["r2"]], "which is the rectangle AB, BC", out=P.rect("A", "B", "B", "M"))
+    w = t.step("ax.subst", [w, z["r1"]], "ABMN is the rectangle AB, BC", out=P.quad(*"ABMN"))
     w = t.step("ax.subst", [w, z["fL"]], "LHKP is the square on LH", out=P.quad(*"LHKP"))
     w = t.step("ax.subst", [w, z["sLH"]], "which equals the square on GC", out=P.sq("H", "L"))
     fB = t.step("lem.square_figure", [z["sqf"], B, Gp], "the figure BGPQ is the square on BG")

@@ -407,10 +407,6 @@
    "title": "lem.equal_squares: what to use",
    "role": "where"
   },
-  "aux:lem.rect_of_equal": {
-   "title": "lem.rect_of_equal: what to use",
-   "role": "where"
-  },
   "aux:lem.sq_of_equal": {
    "title": "lem.sq_of_equal: what to use",
    "role": "where"
@@ -433,6 +429,10 @@
   },
   "ax.cancel": {
    "title": "ax.cancel",
+   "role": "infer"
+  },
+  "ax.coincide.arc": {
+   "title": "ax.coincide.arc",
    "role": "infer"
   },
   "ax.common": {
@@ -571,10 +571,6 @@
    "title": "def.III.1",
    "role": "infer"
   },
-  "def.III.1.arc": {
-   "title": "def.III.1.arc",
-   "role": "infer"
-  },
   "def.III.10": {
    "title": "def.III.10",
    "role": "infer"
@@ -685,10 +681,6 @@
   },
   "lem.equal_squares": {
    "title": "lem.equal_squares",
-   "role": "infer"
-  },
-  "lem.rect_of_equal": {
-   "title": "lem.rect_of_equal",
    "role": "infer"
   },
   "lem.sq_of_equal": {
@@ -883,6 +875,10 @@
    "title": "pick:any:ax.cancel",
    "role": null
   },
+  "pick:any:ax.coincide.arc": {
+   "title": "pick:any:ax.coincide.arc",
+   "role": null
+  },
   "pick:any:ax.common": {
    "title": "pick:any:ax.common",
    "role": null
@@ -1007,10 +1003,6 @@
    "title": "pick:any:def.III.1",
    "role": null
   },
-  "pick:any:def.III.1.arc": {
-   "title": "pick:any:def.III.1.arc",
-   "role": null
-  },
   "pick:any:def.III.11": {
    "title": "pick:any:def.III.11",
    "role": null
@@ -1093,10 +1085,6 @@
   },
   "pick:any:lem.equal_squares": {
    "title": "pick:any:lem.equal_squares",
-   "role": null
-  },
-  "pick:any:lem.rect_of_equal": {
-   "title": "pick:any:lem.rect_of_equal",
    "role": null
   },
   "pick:any:lem.sq_of_equal": {
@@ -2077,20 +2065,6 @@
    ]
   },
   {
-   "id": "lem.rect_of_equal",
-   "title": "lem.rect_of_equal",
-   "newUnit": "lem.rect_of_equal",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "lem.rect_of_equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.lem.rect_of_equal"
-   ]
-  },
-  {
    "id": "lem.sq_of_equal",
    "title": "lem.sq_of_equal",
    "newUnit": "lem.sq_of_equal",
@@ -2144,6 +2118,20 @@
    "status": "provisional",
    "families": [
     "anchor.ax.cancel"
+   ]
+  },
+  {
+   "id": "ax.coincide.arc",
+   "title": "ax.coincide.arc",
+   "newUnit": "ax.coincide.arc",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "ax.coincide.arc"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.ax.coincide.arc"
    ]
   },
   {
@@ -2567,20 +2555,6 @@
    "status": "provisional",
    "families": [
     "anchor.def.III.1"
-   ]
-  },
-  {
-   "id": "def.III.1.arc",
-   "title": "def.III.1.arc",
-   "newUnit": "def.III.1.arc",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "def.III.1.arc"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.def.III.1.arc"
    ]
   },
   {
@@ -4896,41 +4870,6 @@
    ]
   },
   {
-   "id": "aux:lem.rect_of_equal",
-   "title": "Lem.rect_of_equal: what to use",
-   "newUnit": "aux:lem.rect_of_equal",
-   "composite": false,
-   "prereqs": [
-    "lem.rect_of_equal"
-   ],
-   "components": [
-    "aux:lem.rect_of_equal",
-    "ax.subst",
-    "lem.rect_of_equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.aux:lem.rect_of_equal"
-   ]
-  },
-  {
-   "id": "pick:any:lem.rect_of_equal",
-   "title": "pick:any:lem.rect_of_equal",
-   "newUnit": "pick:any:lem.rect_of_equal",
-   "composite": false,
-   "prereqs": [
-    "lem.rect_of_equal"
-   ],
-   "components": [
-    "lem.rect_of_equal",
-    "pick:any:lem.rect_of_equal"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:any:lem.rect_of_equal"
-   ]
-  },
-  {
    "id": "aux:lem.sq_of_equal",
    "title": "Lem.sq_of_equal: what to use",
    "newUnit": "aux:lem.sq_of_equal",
@@ -5015,6 +4954,23 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:ax.cancel"
+   ]
+  },
+  {
+   "id": "pick:any:ax.coincide.arc",
+   "title": "pick:any:ax.coincide.arc",
+   "newUnit": "pick:any:ax.coincide.arc",
+   "composite": false,
+   "prereqs": [
+    "ax.coincide.arc"
+   ],
+   "components": [
+    "ax.coincide.arc",
+    "pick:any:ax.coincide.arc"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:any:ax.coincide.arc"
    ]
   },
   {
@@ -5423,23 +5379,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:def.III.1"
-   ]
-  },
-  {
-   "id": "pick:any:def.III.1.arc",
-   "title": "pick:any:def.III.1.arc",
-   "newUnit": "pick:any:def.III.1.arc",
-   "composite": false,
-   "prereqs": [
-    "def.III.1.arc"
-   ],
-   "components": [
-    "def.III.1.arc",
-    "pick:any:def.III.1.arc"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:any:def.III.1.arc"
    ]
   },
   {
