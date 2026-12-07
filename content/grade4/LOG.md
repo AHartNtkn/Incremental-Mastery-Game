@@ -1325,7 +1325,7 @@ failed the translation on one high finding and three medium ones.
       the bank's methods only, and a method the solver does not write
       could remove one.
 
-92. **The fourth to thirteenth independent reviews of the bag** (2026-12-07).
+92. **The fourth to fifteenth independent reviews of the bag** (2026-12-07).
     What was done with each finding:
     - *Where-steps split by the values, by the code, or by the
       operation.* A choice a taught method makes is keyed by the method
@@ -1395,9 +1395,8 @@ failed the translation on one high finding and three medium ones.
       instance.
     - *Every where-step has only its operation as a prerequisite* (eighth
       review). Replaced (eleventh and twelfth reviews): a choice a taught
-      method's text fixes comes after what every run of that call reads,
-      back to the givens; a step a problem can pose on stated inputs has
-      no edge but its operation (note 156 §5).
+      method's text fixes, like every skill, comes after what every use
+      of it in the subject's solutions involves (note 156 §5).
     - *A containment cycle.* Multiplying tens by ones is the task of
       multiplying by one digit (`checkers.SAME_TASK`).
     - *Assumed structure.* `card.put`'s place is counted from the ones,
@@ -1457,13 +1456,12 @@ failed the translation on one high finding and three medium ones.
       to pose each skill, which supply the work before it, so the graph
       depended on how a skill is presented (depth 1, against the locked
       "independent of how any skill is presented" and P §7.9 item 1 as
-      §7.13 restricts it). `procedure/dag.py` now reads a method
-      choice's edges off every run of its call on the bank's problems:
-      its whole problem runs the method up to it. A step a problem can
-      pose on stated inputs has its own whole problem, so no edge but its
-      operation enters it (note 156 §5; the twelfth and fourteenth
-      reviews found edges from one family's context when every skill was
-      read so). A choice no learner can get wrong is not
+      §7.13 restricts it). `procedure/dag.py` now reads every
+      skill's edges off its uses in the solutions of the problems that
+      cover the subject (note 156 §5, fifteenth review: "Edges come from
+      the same solutions"); the earlier choices on the steps a use reads
+      count, and what the anchor poses beyond its skill is held before it
+      is posed, not an edge. A choice no learner can get wrong is not
       written: every way to take its inputs from the page that the
       operation applies to gives the method's result (`tools/build.py`
       `no_rival`; the one picture on the page, a digit that becomes 0
@@ -1508,7 +1506,7 @@ failed the translation on one high finding and three medium ones.
       problem side's (design A5), and the anchor is not posed. Titles of an operation's choice say "what to use";
       nine anchors' reasons now say what they show.
     The bag, on 364 problems: 223 skills (120 one-step, 103 where-steps,
-    59 of them `aux:<operation>`) and 156 edges, 2 deep. Two unit sets
+    59 of them `aux:<operation>`) and 238 edges, 9 deep. Two unit sets
     of 223 tie on units; steps pick one (5,561 steps over the bank
     against 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is

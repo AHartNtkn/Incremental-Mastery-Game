@@ -1,12 +1,12 @@
 {
  "id": "anchor-aux-by_ones_digit-ones-3e295f",
  "family": "step:aux:by_ones_digit:ones",
- "numbers": "written to extend the bank (the work of W-factors_story-test.ends_0_or_5 before step s53)",
+ "numbers": "written to extend the bank (the work of W-factors_story-test.ends_0_or_5 before step s6)",
  "params": {
   "inputs": [
    "given:s5#0"
   ],
-  "rule": "test.ends_0_or_5"
+  "rule": "test.even"
  },
  "givens": {
   "n": 70,
@@ -33,57 +33,7 @@
   "s5": [
    0,
    7
-  ],
-  "s6": true,
-  "s7": "write the pair",
-  "s8": "divide",
-  "s9": 3,
-  "s10": 6,
-  "s11": 1,
-  "s12": 10,
-  "s13": "divide",
-  "s14": 5,
-  "s15": 10,
-  "s16": 0,
-  "s17": 35,
-  "s18": 3,
-  "s19": "try it",
-  "s20": "divide",
-  "s21": 2,
-  "s22": 6,
-  "s23": 1,
-  "s24": 10,
-  "s25": "divide",
-  "s26": 3,
-  "s27": 9,
-  "s28": 1,
-  "s29": false,
-  "s30": "go on",
-  "s31": 4,
-  "s32": "try it",
-  "s33": "divide",
-  "s34": 1,
-  "s35": 4,
-  "s36": 3,
-  "s37": 30,
-  "s38": "divide",
-  "s39": 7,
-  "s40": 28,
-  "s41": [
-   8,
-   2
-  ],
-  "s42": "regroup",
-  "s43": "take one here",
-  "s44": 2,
-  "s45": 10,
-  "s46": 2,
-  "s47": "no regroup",
-  "s48": 0,
-  "s49": false,
-  "s50": "go on",
-  "s51": 5,
-  "s52": "try it"
+  ]
  },
  "traces": [
   {
@@ -92,16 +42,16 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "test.ends_0_or_5",
+     "rule": "test.even",
      "inputs": [
       "given:s5#0"
      ],
      "result": true,
-     "reason": "the ones digit is 0: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "reason": "the ones digit is 0: a number is a multiple of 2 when its ones digit is even",
      "aux": [
       {
        "key": "by_ones_digit:ones",
-       "op": "test.ends_0_or_5"
+       "op": "test.even"
       }
      ]
     }

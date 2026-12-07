@@ -23,10 +23,10 @@ The construction, by note 67's clauses:
   C5 u -> v iff u is called on every route of some gate item of v (only then: a step on some routes is
      not an edge), except a gate's own prerequisites beyond its skill's (its problem's `beyond`: the skills a
      choice's posed slice holds that some other use of the choice does not), which are posed, not edges;
-     and, for a choice a taught method's text fixes (whose whole gate runs the method up to it), u -> v iff
-     u's unit is involved in every run of that call on the bank's problems (the units of the steps whose
-     products it reads, followed back to the givens, and of the decisions it follows), so no edge depends on
-     how a gate written to pose v supplies the method's earlier work (note 156 §5) (P, locked: the graph is
+     and, for a step node with uses in the solutions, u -> v iff u's unit is involved in every use of v in the
+     worked solutions of the problems that cover the subject (the units, choices included, of the steps whose
+     products it reads, followed back to the givens, and of the decisions it follows; for a choice, also the
+     step it is made on), never in the problem written to pose v (note 156 §5) (P, locked: the graph is
      independent of how any skill is presented; §7.9 item 1, §7.13 item 4); cycles are refused; the
      published prereqs are the transitive reduction;
   C6 components: the union over gate items of the units on every route;
@@ -495,22 +495,20 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
     # graph is "independent of how any skill is presented"; §7.9 item 1 as restricted by §7.13). A use
     # involves the units of the steps whose products it reads, followed back to the givens, and the decisions
     # it follows; a choice or pick also involves the step it is made on.
-    # Whose uses (note 156 §5): a gate is a whole problem with no supplied work (P §7.13). A one-step skill or a
-    # choice keyed by its operation has one, its step on stated inputs, and doing it there involves nothing
-    # else, so no use elsewhere gives it an edge. A choice a taught method's text fixes has none: its inputs
-    # are the method's own earlier results, so every whole problem that poses it runs the method up to that
-    # call, and what every run of that call involves is an edge. Its runs are read off the bank's problems
-    # (those written to extend the bank too, as D's support, item 87 of grade 4's LOG), never off the problems
-    # written to pose a skill.
-    in_method = lambda a: a.startswith("aux:") and ":" in a[4:]
+    # Whose uses (note 156 §5): "Edges come from the same solutions" (P, locked), the worked solutions of the
+    # problems that cover the subject (the sampled ones and those written to extend the bank), never a problem
+    # written to pose one skill, which is a presentation. A step's units are its own and the choices and picks
+    # recorded on it (fifteenth review: a method's earlier choices were missed).
     involves = {}
     for i, it in items.items():
         if it.get("anchor") or i not in routes:
             continue
         for rt in routes[i]:
-            by = {}
+            by, units_at = {}, {}
             for sig, r, kind, ins, deps in rt:
                 by.setdefault(sig, (r, deps))
+                if r not in base:
+                    units_at.setdefault(sig.split("#")[0], set()).add(aof[r])
             cone = {}
 
             def back(sig):
@@ -519,9 +517,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                     r, deps = by.get(sig, (None, []))
                     acc = set()
                     for d in deps:
-                        rd = by.get(d, (None,))[0]
-                        if rd is not None and rd not in base:
-                            acc.add(aof[rd])
+                        acc |= units_at.get(d, set())
                         acc |= back(d)
                     cone[sig] = acc
                 return cone[sig]
@@ -595,7 +591,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                     # as a generated gate is (C3); otherwise each arity re-introduces the unit
                     prov[v] += [(f"g:{v}:{r}:{kind}:{m}", [(f"gen:{v}", r, kind, [f"given:{k}" for k in range(m)], [])])
                                 for r, kind, m in sorted(forms[v])]
-        pred = {}
+        pred, extra = {}, {}
         for v, n in nodes.items():
             ps = set()
             for i in n["items"]:
@@ -606,8 +602,13 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             # which no other use shares) are not edges: the skill comes after only what every use involves
             # (P, locked; design A5)
             pred[v] = ps - beyond_of(n)
-            if n["kind"] == "step" and in_method(n["unit"]):
-                pred[v] |= {u for u in involves.get(n["unit"], ()) if u in nodes and u != v}
+            if n["kind"] == "step" and n["unit"] in involves:
+                # a skill comes after what every use of it in the solutions involves, never after what the problem
+                # written to pose it happens to do (fifteenth review: an anchor's form of the operation was an edge)
+                pred[v] = {u for u in involves[n["unit"]] if u in nodes and u != v}
+                # what its posed problem does beyond that (one form of the operation the choice is made for) is
+                # that problem's own prerequisite, posed once the player holds it, not an edge (design A5)
+                extra[v] = (ps - beyond_of(n)) - pred[v]
         # A sampled family whose gate and a step node's written anchor each execute the other's whole contract
         # is that step done on a problem of the domain: the step node is the skill, and the family is not a
         # node (note 147 C5: a node is defined by the problem written for its step; ruling 10)
@@ -639,7 +640,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             n = nodes[v]
             M = set().union(*[K[u] for u in closure[v]]) if closure[v] else set()
             # the gate is posed once the player also holds its own extra prerequisites (and what they contain)
-            for b in beyond_of(n):
+            for b in beyond_of(n) | extra.get(v, set()):
                 M |= K.get(b, {b}) | set().union(*[K[u] for u in closure.get(b, ())])
             if n["generated"]:
                 new[v] = {n["unit"]}

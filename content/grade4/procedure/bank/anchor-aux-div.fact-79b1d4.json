@@ -1,51 +1,51 @@
 {
  "id": "anchor-aux-div.fact-79b1d4",
  "family": "step:aux:div.fact",
- "numbers": "sampled (the work of th_missing.ff9670fe before step s10)",
+ "numbers": "sampled (the work of dec_plot.3945a21a before step s12)",
  "params": {
   "inputs": [
-   "given:hundredths",
-   "given:tenths"
+   "given:s11#1",
+   "given:s11#2"
   ],
-  "rule": "pv.units_in"
+  "rule": "div.fact"
  },
  "givens": {
-  "b": 8,
-  "t": 28,
-  "story": [
-   {
-    "text": "□/10 + 8/100 = 28/100. What number goes in the box?",
-    "asks": [
-     {
-      "situation": "equation_addend",
-      "q": [
-       28,
-       8
-      ]
-     }
-    ]
-   }
-  ],
-  "tenths": 10,
-  "hundredths": 100,
+  "x": "0.25",
+  "start": "0.20",
+  "end": "0.30",
+  "line": {
+   "intervals": 2
+  },
   "s1": [
-   "−",
-   28,
-   8
+   25,
+   100
   ],
-  "s2": "already the same",
+  "s2": [
+   20,
+   100
+  ],
   "s3": [
-   8,
-   2
+   30,
+   100
   ],
   "s4": [
-   8
+   0,
+   3
   ],
-  "s5": "no regroup",
+  "s5": [
+   0,
+   2
+  ],
   "s6": 0,
-  "s7": 2,
-  "s8": 20,
-  "s9": "scale one fraction"
+  "s7": "no regroup",
+  "s8": 1,
+  "s9": 10,
+  "s10": 2,
+  "s11": [
+   "÷",
+   10,
+   2
+  ]
  },
  "traces": [
   {
@@ -54,13 +54,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.units_in",
+     "rule": "div.fact",
      "inputs": [
-      "given:hundredths",
-      "given:tenths"
+      "given:s11#1",
+      "given:s11#2"
      ],
-     "result": 10,
-     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
      "aux": [
       {
        "op": "div.fact"

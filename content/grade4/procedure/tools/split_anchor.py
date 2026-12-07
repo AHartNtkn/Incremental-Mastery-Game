@@ -48,7 +48,7 @@ def main():
     R = construct.rows(bank, P)
     spl = construct.split(R, P)
 
-    def write(atom, row, rule, allowed=None):
+    def write(atom, row, rule):
         qid, method = row.split("/", 1)
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
@@ -63,10 +63,6 @@ def main():
             occ = [(b, t["method"], s, k) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
                    for t in b.get("traces") or [] if b is not q or t["method"] == method
                    for k, s in enumerate(t["steps"]) if rule in construct.aux_keys(s)]
-            if allowed is not None:
-                # an anchor's atoms are its atom plus earlier ones (§7.3 step 4): its operation is placed before it
-                # (fourteenth review: an anchor did a fact placed after the choice made for it)
-                occ = [o for o in occ if o[2]["rule"] in P.BASE or aof.get(o[2]["rule"]) in allowed] or occ
             assert occ, (atom, row, rule)
 
             def op_of(s):
@@ -109,9 +105,9 @@ def main():
         hit = next(((q["id"], t["method"], ty) for q in bank if not q.get("written_anchor")
                     for t in q.get("traces") or [] for st in t["steps"] for ty in construct.step_types([st], P) if ty in rules), None)
         if hit:
-            order = an["order"]
-            w = write(atom, f"{hit[0]}/{hit[1]}", hit[2],
-                      allowed=set(order[:order.index(atom) + 1]) if atom in order else None)
+            # what the anchor does beyond its atom (the operation's form it poses) is held before it is posed: the
+            # DAG checks that (procedure/dag.py C8, design A5), so the form most uses take is posed (fifteenth review)
+            w = write(atom, f"{hit[0]}/{hit[1]}", hit[2])
             if all(x["id"] != w["id"] for x in written):
                 written.append(w)
             if atom in an["anchors"]:

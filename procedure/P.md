@@ -1206,15 +1206,14 @@ The rule:
    certifies only what all routes share (§7.11 item 8). A gate written
    to pose one step, with the work before it supplied (a single step on
    given inputs, a choice on a page whose earlier results are given), is
-   a lesson format (item 4) and hides those edges, and the gate is the
-   whole problem that poses the step. A step whose inputs a problem can
-   state is posed on stated inputs, and no edge enters it but, for a
-   choice, the operation it is made on. A choice a taught method's text
-   fixes takes the method's own earlier results, so its whole problem
-   runs the method up to it: a → b when a's unit is involved in every
-   run of that call on the bank's problems, a run involving the units
-   of the steps whose products it reads, followed back to the givens,
-   and of the decisions it follows
+   a lesson format (item 4) and hides those edges, so the edges are read
+   off the solutions of the problems that cover the subject (the
+   sampled ones and those written to extend the bank): a → b when a's
+   unit is involved in every use of b in them, a use involving the
+   units, choices included, of the steps whose products it reads,
+   followed back to the givens, and of the decisions it follows. What a
+   written anchor does beyond that is its own prerequisite, posed once
+   held, not an edge
    ([note 156](../docs/theory/156-edges-from-uses.md) §5). Publish the transitive reduction. Containment cannot create a cycle unless the
    bank has a circular call, which is a construction error.
 3. **Nothing else adds an edge.** Pairs that containment leaves unordered

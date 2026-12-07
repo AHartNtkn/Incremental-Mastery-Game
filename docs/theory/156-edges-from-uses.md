@@ -1,6 +1,6 @@
 # 156. Which edges does a skill have when its gate supplies earlier work?
 
-**Status:** rule (Claude, 2026-12-07), carried into P §7.13 item 2 and built in `procedure/dag.py` (`involves`, `in_method`): §5 settles which problems "always" ranges over. Governs: procedure/dag.py edges read off uses (C5); P §7.13 item 2. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** rule (Claude, 2026-12-07), carried into P §7.13 item 2 and built in `procedure/dag.py` (`involves`): §5 settles which problems "always" ranges over. Governs: procedure/dag.py edges read off uses (C5); P §7.13 item 2. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** P (locked) says A comes before B "when doing B always involves doing A", and
 that the graph is "independent of how any skill is presented". Every grade 4 skill is posed by a
@@ -35,7 +35,7 @@ method's executions is used now (`procedure/dag.py` `involves`, restricted to th
 exact once every path through the method's text to that call is executed in the bank; a static
 reading of the text's dataflow would make it exact by construction.
 
-(b) **Every other unit** (one-step skills, choices keyed by their operation): §5.
+(b) **Every other unit** (one-step skills, choices keyed by their operation): the same, over its uses (§5).
 
 ## 3. What stays open
 
@@ -102,28 +102,27 @@ extend the bank.
 have a use on givens alone and 47 do not (`screen.py` without `--choices` lists each). No witness is
 left to trace: every in-scope problem is already traced.
 
-## 5. Over which problems "always" ranges (settled, fourteenth review)
+## 5. Over which problems "always" ranges (settled, fifteenth review)
 
-Reading E over D's in-scope items for every unit (§4) gave edges no one would call "doing B involves
-doing A": dividing 70 by 10 after a fraction decision, because the one family that divides by ten
-there first compares fractions. The in-scope items are contexts B occurs in, not what doing B is.
-P §7.13 fixes what doing B is: B's gate is "a whole problem with no supplied work", and a → b iff a is
-executed on every route of it. So the question is which whole problems pose B.
+P (locked), under **Edges come from the same solutions**: "A comes before B when doing B always
+involves doing A." The solutions are those of "a set of problems covering the whole subject", ours
+included where sources are thin; a problem written to pose one skill on supplied inputs is a
+presentation, and the graph is "independent of how any skill is presented". So E is read over every
+use of B in the worked solutions of the problems that cover the subject: the sampled problems and
+those written to extend the bank, never the written anchors. §4 shows grade 4's in-scope problems
+are all traced, so the bank's uses are all of them and the intersection is "always" exactly. A use
+involves the units of the steps whose products it reads, back to the givens, with the choices and
+picks recorded on those steps (fifteenth review: a method's earlier choices were missed), and of the
+decisions it follows; a choice also involves the step it is made on, where every use makes it on the
+same unit. What the written anchor does beyond that (one form of the operation the choice is made
+for) is that problem's own prerequisite, posed once the player holds it (design A5), not an edge.
 
-- **A one-step skill, or a choice keyed by its operation**, has a whole problem of its own: its step on
-  inputs the problem states (a column sum of 14: carry or not; 70 ÷ 10). Nothing is supplied, since
-  the inputs are the problem's givens, and doing it executes only that step (and, for a choice, the
-  operation it is made on). So no edge enters it but that one. Where it occurs inside longer work, the
-  work before it is that problem's, not the skill's.
-- **A choice a taught method's text fixes** (`aux:<method>:<inputs>`, `any:row`) has no such problem:
-  its inputs are the method's own earlier results ("this column's sum and the number carried into it"),
-  which exist only once the method has run up to the call. Stating them as givens is supplied work,
-  a lesson format (§7.13 item 4). So its whole problem runs the method up to that call, and what every
-  run of the call involves is an edge: §2 (a), read off the bank's runs.
+Two readings were tried and dropped. Reading edges off the written anchors (depth 1) made them a
+fact about presentation. Exempting every step "a problem can pose on stated inputs" (fourteenth
+review) did the same through a problem nobody poses (fifteenth review). The consequence the
+fourteenth review objected to stays: a skill whose every use in the subject comes inside one family
+comes after what that family always does first (dividing by ten after the fraction steps of the one
+family that divides by ten). Over the subject as covered, that is what "always" says.
 
-The rule follows from §7.13 and the locked "independent of how any skill is presented", and it is the
-same for every skill (ruling 7): what decides is whether the skill's inputs can be a problem's givens.
-`procedure/dag.py` builds it (`involves`, `in_method`). On grade 4 it gives 156 edges, 2 deep: the
-method choices come after what their methods always run before them, and nothing comes before a step
-that a problem can pose on stated inputs. §4's table stays as the screen of D; its "every use involves"
-column is a fact about the in-scope contexts, not an edge.
+`procedure/dag.py` builds it (`involves`; the anchor's extra units in `extra`, checked by C8). On
+grade 4: 238 edges, 9 deep, 80 skills with no prerequisite.
