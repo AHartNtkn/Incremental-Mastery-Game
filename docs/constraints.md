@@ -49,88 +49,11 @@ skill is first mastered (its first review rated medium or easy, the
 locked mastery section); and **E(t)**, the coins the player has earned by
 day t. **C** is the total price of every upgrade and monument.
 
-**C1. Constraint. Coins accrue continuously in real time; there is no
-harvest, and no lesson or review pays coins directly.** Town income is
-F·Σ (each building's coin rate), F from Z2; reviews change a building's
-coin rate (C11) without paying coins. *Agreed.* "it would
-make sense not to use bubbles and harvesting for the secondary currency
-... You can just have a real-time game" (11-26 19:26); "The secondary
-currency has nothing to do with lessons" (12-01 20:24).
-
-**C2. Constraint. A building's next upgrade level opens only once its
-skill passes a learning threshold, reached by a lesson or a review; and
-learning multiplies coin income.** The threshold's form is open (ask
-126). *Agreed.* "ensure that all upgrades related to this secondary
-currency always end up bottoming out at some point, requiring learning
-or reviewing in order to get past that threshold" (11-26 19:00); "having
-it be tied to something that amplifies upgrades, that makes more sense
-... I approve of it" (11-26 19:49).
-
-**C3. Constraint. 12 upgrade levels per building, bought in any order.**
-"About a dozen" read as 12. *Agreed.* "a dozen minor upgrades per
-building is reasonable?" (11-27 00:33); "it's the number of upgrades that
-matter, mechanically" (11-27 00:36).
-
-**C4. Constraint. The j-th upgrade bought costs θ·g^U, U the number of
-upgrades bought town-wide before it, one g for the town** (monuments are
-priced by Z3). **Example:** "several" upgrades of a new building
-affordable at once is what the town-wide multiplier gives, not a number
-to meet (his reading, 12-07 03:00, "6. A"). *Agreed.* "a uniform cost
-multiplier for subsequent upgrades based on what's already been
-purchased" (11-26 22:07); "when I buy a new building, I should be able
-to immediately buy several of its upgrades" (11-26 22:20).
-
-**C5. Constraint. Every player who masters every skill and completes every
-puzzle can buy everything soon after T_end, and no player can before T_end
-without an unreasonable wait:** C ≤ E(T_end + w), w = 7 days (his reading, 12-07 03:00,
-"7. A"), and the second half the C6 kind of wait. *Agreed.* "around the time that the player finishes
-mastering all of the skills ... it shouldn't take that long to finish
-buying all of the upgrades" (11-26 22:20); "you generally cannot purchase
-everything before them, not without waiting an exceptionally long period
-of time" (11-27 00:20).
-
-**C6. Constraint. A player who leaves out one puzzle or one skill cannot
-buy everything without an unreasonable wait:** (1 − δ_p)·E(T_end + W) < C,
-W the unreasonable wait, set by a defined method (note 148). A missing
-skill bites through its building's top level (C2). **Example:** a month
-(12-07 00:06). *Agreed.* "Completing every puzzle but [one] and mastering
-every skill but one shouldn't be sufficient for everything (without
-waiting an unreasonable amount of time)" (11-27 00:31); "We're not
-looking for a hard wall. We're looking for an unreasonable wall" (12-03
-01:59).
-
-**C7. Constraint. In the limit the upgrades multiply income as much as
-the puzzles: k¹¹ = F_max, with k the factor per level; the last few
-levels add little.** *Agreed.* "the minor upgrades are of equal
-importance to the puzzles" (11-27 00:20); "The last few can contribute
-marginally" (11-27 00:33).
-
-**C8. Constraint. In every state, some purchase, affordable now or
-later, raises coin income.** *Agreed.* "there's always some incentive to
-build them up ... regardless of what state they might be in" (11-26
-21:42).
-
 **C9. Constraint. The coin rules hold through an absence of up to 7
 days; a player who plays only once a week is not a design case.** "A
 player that plays only once a week should not seriously be considered"
 (12-07 03:00). *Agreed.* "if you can guarantee at least 7 days, that's better
 than I would actually ask for" (11-27 00:12).
-
-**C10. Constraint. Every coin number is a function of the course data
-alone, never of a stand-in player.** *Agreed.* "the coin economy ... has
-to be calculated from the town data model" (11-30 18:03); "there is no
-reference anywhere. That completely undermines the entire philosophy
-here" (12-02 00:25).
-
-**C11. Constraint. A passed review raises its building's coin rate, and
-a poor one lowers it again;** the raise lasts only while reviews keep it.
-*Agreed*; the coin rate and "not permanent" are his reading, 12-07 03:00
-("5. A, except it's not permanent, it could be undone with poor review
-performances"). Source: "it is actually important that reviews earn something. And
-what they earn it makes sense that it would be permanent upgrades to the
-rate at which a building earns. And at the same time, if you do poorly,
-it should punish that rate, right? That is actually an intended
-mechanic" (12-06 23:57).
 
 ## Puzzles and monuments
 

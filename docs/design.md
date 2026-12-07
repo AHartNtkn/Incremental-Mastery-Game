@@ -111,6 +111,10 @@
 
 **What coins buy.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. An upgrade's price depends both on how many upgrades you've bought in total and on how many its own building already has. So a building's 11th upgrade can cost more than a new building's first, and late in the game you may be able to buy a new building's early upgrades relatively cheaply.
 
+**Twelve upgrades per building.** Each building has twelve coin upgrades.
+
+**Upgrades weigh as much as puzzles.** When every upgrade is bought, the upgrades together multiply the town's coin income by as much as all the puzzles do when every one is solved as well as it can be. The last few upgrades of a building may add only a little.
+
 ### A9. Monuments and puzzles
 
 **How puzzles pay.** Each puzzle earns a bonus that grows with how well it's solved. The bonuses from all puzzles are added together, and the total multiplies the town's whole coin income. So a bit of extra bonus is worth the same whichever puzzle it comes from.
