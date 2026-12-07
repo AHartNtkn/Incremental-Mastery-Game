@@ -128,6 +128,12 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 02:26 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVDt8VidDk2gwiuXpToURMxc`). *Answering (ours):* our report that the rotation certificate is nearly empty for grade 4 "at 15 minutes a day".
+
+> "At 15 minutes a day" I don't understand why we are giving this any consideration. This is entirely player choice, and if a player wants to handicap themselves by not reviewing everything, I don't see why we need to fuck up our own design to compensate.
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**

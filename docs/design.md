@@ -952,8 +952,13 @@ computed from it)
   until the skill first reaches the cap, which the objective does not use,
   so a one-skill course is planned like any course. A bias bound against
   the best achievable schedule, and whether the daily hold rule attains it,
-  is asked in [note 152](theory/152-optimal-gain-and-bias-on-fsrs6-ask.md),
-  with the rotation certificate at periods past 43.
+  was written as [note 152](theory/152-optimal-gain-and-bias-on-fsrs6-ask.md)
+  and is held: the project lead ruled on 12-07 (02:26) that the schedule
+  does not bend to a player who reviews less than it asks, so it stops
+  planning around a daily budget, and the rotation regime and its
+  certificate go once the rule for when a review is due replaces the
+  budget (decision 2026-12-07 "The schedule does not plan around how long
+  a player studies").
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review

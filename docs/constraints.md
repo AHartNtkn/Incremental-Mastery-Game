@@ -183,7 +183,10 @@ feel the cost" (12-02 00:49).
 metrics that actually matter ... asking about daily play time in the
 first place was a mistake" (12-02 00:56); "how do we make sure that it
 doesn't matter if the person spends 15 minutes or an hour or more each
-day?" (12-01 20:18).
+day?" (12-01 20:18). The schedule does not bend to a player who reviews
+less than it asks: "This is entirely player choice, and if a player wants
+to handicap themselves by not reviewing everything, I don't see why we
+need to fuck up our own design to compensate" (12-07 02:26).
 
 ## Coins
 

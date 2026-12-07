@@ -1,6 +1,6 @@
 # 152. Optimal gain and bias on FSRS-6
 
-**Status:** ask (Claude, 2026-12-07); open, for the outside researchers. Governs: whether the planner's hold rule is gain- and bias-optimal, its bias loss against the best schedule, and the rotation certificate at long periods. Self-contained: everything it uses is stated below. Follows [ask 150](150-planner-certificates-on-fsrs6-ask.md), whose [answer](archive/150-planner-certificates-on-fsrs6-revised-answer.md) proved that against the ceiling H every policy's total deficit is infinite.
+**Status:** ask (Claude, 2026-12-07); **held, not to be sent.** The project lead ruled the same day (12-07 02:26) that the schedule does not bend to a player who reviews less than it asks, so it no longer plans around a daily budget: Q3 and Q4 (budgets below the hold budget, long rotations) are moot, and Q1–Q2 assume time costs nothing, which with no budget makes every skill due every day; they are re-posed, if at all, once the rule for when a review is due is settled. Governs: whether the planner's hold rule is gain- and bias-optimal, its bias loss against the best schedule, and the rotation certificate at long periods. Self-contained: everything it uses is stated below. Follows [ask 150](150-planner-certificates-on-fsrs6-ask.md), whose [answer](archive/150-planner-certificates-on-fsrs6-revised-answer.md) proved that against the ceiling H every policy's total deficit is infinite.
 
 ## 0. The problem in one paragraph
 
