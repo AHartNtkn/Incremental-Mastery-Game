@@ -5,6 +5,12 @@ anything (decision 2026-11-25: skills come only from procedure P; done means
 the governing procedure produced the work). It prints the findings of
 check.py and exits 1 when the subject is not compliant.
 
+Why this check exists ("Adding a step to the work", CLAUDE.md):
+  1. Failure: the same as check.py's (a hand-written unit list accepted as the skills).
+  2. Why it isn't prevented instead: it is the prevention for builders: a DAG builder cannot
+     run without check.py running first.
+  3. Cost: one call per build.
+  4. Removal test: removed together with check.py.
 """
 import os, pathlib, sys
 

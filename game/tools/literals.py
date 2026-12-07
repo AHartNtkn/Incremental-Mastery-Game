@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse numeric literals typed into the game's core modules (CLAUDE.md rule 12; decision "Research
+"""Refuse numeric literals typed into the game's core modules (CLAUDE.md "Build, don't type"; decision "Research
 certificates and game constants are written by stages").
 
     python3 procedure/pipeline.py run game literals     # the gate; also run by tools/constants.py
@@ -14,6 +14,13 @@ in constants.inputs.json (sourced or provisional) or derive it in tools/constant
 entry that no longer matches anything is refused too, so the list cannot grow stale.
 
 Literals in comments and strings are ignored; tests and the generated file are not scanned.
+
+Why this check exists ("Adding a step to the work", CLAUDE.md):
+  1. Failure: numbers were typed into the game's core modules instead of computed (2026-11-26).
+  2. Why it isn't prevented instead: the constants stage computes every constant, but nothing
+     stops a thread typing a number directly into a core module.
+  3. Cost: under a second per run, against constants that silently stop following their rules.
+  4. Removal test: removed if its next 20 refusals include no real hand-typed constant.
 """
 import collections, json, pathlib, re, sys
 

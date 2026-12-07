@@ -63,32 +63,6 @@
 
 **No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
 
-## What stays and why
-
-Each piece of process that survived decision 2026-12-01, with the failure
-it prevents. Anything not listed here has no standing; remove it if found.
-
-- **`procedure/check.py`** (seconds): refuses a DAG built on traces whose
-  steps don't run, or units that don't partition the traces. That failure
-  would ship wrong lessons, and it has happened (a hand-written unit list
-  was "certified" before procedure P; decision 2026-11-25).
-- **`procedure/guard.py`**: the DAG builder runs check.py first. Same
-  reason, one line.
-- **The Python tests and the `game/` and `interfaces/` Vitest suites**:
-  run by whoever changes the code they cover, before pushing. Not a gate.
-  They catch regressions in code other threads rely on, at the cost of
-  seconds to a minute or two.
-- **`procedure/note.py`**: allocates theory-note numbers, because
-  concurrent threads picking numbers by hand collided.
-- **`procedure/pipeline.py`**: runs a stage's commands in order. A
-  Makefile, nothing more.
-- **`game/tools/literals.py`** (the game's `literals` stage): refuses
-  numbers typed into core modules instead of computed, which the project lead asked
-  for ("Those should be calculated, not hard coded", 11-26).
-- **One live version of each rule**: two live versions of a rule have
-  repeatedly sent threads in different directions. Old versions are
-  deleted, not bannered ("No outdated information").
-
 ## Repo conventions
 
 - Claude owns this repo's contents: commit and push straight to `main`,

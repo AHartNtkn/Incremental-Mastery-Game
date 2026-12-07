@@ -70,6 +70,14 @@ Usage:  python3 procedure/check.py content/<subject> [--stage translate]
         Steps 1-4 must pass before the translation is built; interfaces
         and their gates require --stage translate.
 Exit 0 when compliant, 1 otherwise, with every failure listed.
+
+Why this check exists ("Adding a step to the work", CLAUDE.md):
+  1. Failure: before procedure P, a hand-written list of units was accepted as a
+     subject's skills (2026-11-25). Lessons built on it would have taught the wrong skills.
+  2. Why it isn't prevented instead: construct.py derives the units from the traces, but the
+     traces are written by threads, and only running every step shows that a trace is sound.
+  3. Cost: seconds per run, against shipping lessons built on wrong skills.
+  4. Removal test: removed if its next 20 refusals include no real fault.
 """
 import csv, inspect, itertools, json, pathlib, sys
 
