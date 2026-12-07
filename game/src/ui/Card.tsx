@@ -219,7 +219,7 @@ export function Card(props: {
           {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === dot ? "on" : stages.indexOf(s) < stages.indexOf(dot) ? "done" : ""} />)}</span>}
           {!busy && <button className="ghost close" aria-label="Close" onClick={close}>×</button>}
         </header>
-        {caption && !(stage === "try" && peek > 0) && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the ones that count</button></>}</p>}
+        {caption && !(stage === "try" && peek > 0) && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the test</button></>}</p>}
         {stage === "walk" && lesson && walk && (
           <ItemRunner key="walk" catalog={lesson.catalog} item={walk!.item} mode="guide" seed={walk!.seed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
