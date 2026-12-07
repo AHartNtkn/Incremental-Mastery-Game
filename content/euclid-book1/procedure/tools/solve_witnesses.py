@@ -162,3 +162,47 @@ def triangle_on_three_sides_perpendiculars(params):
         out.append(pick(foot, P.facts_of(foot.value)[0]))
     t.step("g.state", out, "the triangle FGK has its sides equal to the three given straight lines, and KL, FM, GN are its perpendiculars")
     return g, [("I.22_then_I.12", t)]
+
+
+# ---------------------------------------------------------------- parallels_through_diagonal_joins_parallel
+
+@solver("parallels_through_diagonal_joins_parallel")
+def parallels_through_diagonal_joins_parallel(params):
+    ab, ad, th, k_ = params["AB"], params["AD"], math.radians(params["angle_A_deg"]), params["K_frac"]
+    D0 = (ad * math.cos(th), ad * math.sin(th))
+    C0 = (ab + D0[0], D0[1])
+    pts = [("A", (0, 0)), ("B", (ab, 0)), ("C", C0), ("D", D0), ("H", (k_ * D0[0], k_ * D0[1])), ("K", (k_ * C0[0], k_ * C0[1])),
+           ("L", (ab + k_ * D0[0], k_ * D0[1])), ("E", (k_ * ab, 0)), ("F", (k_ * ab + D0[0], D0[1]))]
+    g = place(pts, params["turn_deg"])
+    g.update(segs("AB", "BC", "CD", "DA", "AC", "HL", "EF"))
+    g.update(h1=["pg", P.fig_name("pg", "ABCD")], h2=P.par("AB", "HL"), h3=P.par("AD", "EF"))
+    t, (A, B, C, D, Ee, F, H, K, L) = setup(g, *"ABCDEFHKL")
+    pAD = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AD and BC of the parallelogram are parallel", result=P.par("AD", "BC"))
+    pAB = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AB and DC of the parallelogram are parallel", result=P.par("AB", "CD"))
+    pEK = t.step("fig.par_on_line", [t.g("h3"), Ee, F, K], "K is on EF, so EK is parallel to AD")
+    pEB = t.step("I.30", i30(t, pEK, pAD), "EK and BC are both parallel to AD, so they are parallel to one another")
+    pHD = t.step("I.30", i30(t, t.g("h2"), pAB), "HL and DC are both parallel to AB, so they are parallel to one another")
+    q1 = t.step("def.parallelogram_from", [A, Ee, K, H, t.g("h2"), pEK], "AE is parallel to HK and AH to EK: AEKH is a parallelogram")
+    q2 = t.step("def.parallelogram_from", [K, L, C, F, pHD, pEB], "KL is parallel to FC and KF to LC: KLCF is a parallelogram")
+    q3 = t.step("def.parallelogram_from", [A, B, L, H, t.g("h2"), pAD], "AB is parallel to HL and AH to BL: ABLH is a parallelogram")
+    q4 = t.step("def.parallelogram_from", [A, Ee, F, D, pAB, t.g("h3")], "AE is parallel to DF and AD to EF: AEFD is a parallelogram")
+    c = t.step("I.43", [t.g("h1"), q1, q2, A, B, C, D, Ee, L, F, H, K],
+               "AEKH and KLCF are the parallelograms about the diameter AC of ABCD: their complements EBLK and HKFD are equal")
+    w1 = t.step("fig.area_split", [A, B, L, H, Ee, K], "EK cuts ABLH into AEKH and EBLK")
+    w2 = t.step("fig.area_split", [A, Ee, F, D, K, H], "HK cuts AEFD into AEKH and HKFD")
+    w = t.step("ax.subst", [w1, c], "put HKFD for its equal EBLK: ABLH is AEKH with HKFD", out=P.quad(*"EBLK"))
+    w = t.step("ax.trans", [w, w2], "both are AEKH with HKFD: the parallelograms ABLH and AEFD are equal")
+    t.step("g.join", [Ee, H], "join EH")
+    t.step("g.join", [Ee, L], "join EL")
+    t.step("g.join", [H, F], "join HF")
+    d1 = t.step("I.41", [t.g("h2"), q3, H, L, B, A, Ee],
+                "the parallelogram HLBA and the triangle HLE are on the same base HL and between the same parallels HL and AB: the parallelogram is double of the triangle")
+    d2 = t.step("I.41", [t.g("h3"), q4, Ee, F, D, A, H],
+                "the parallelogram EFDA and the triangle EFH are on the same base EF and between the same parallels EF and AD: the parallelogram is double of the triangle")
+    w = t.step("ax.trans", [d1, w], "so the triangle HLE twice equals the parallelogram AEFD")
+    w = t.step("ax.trans", [w, d2], "which is the triangle EFH twice")
+    w = t.step("ax.halves", [w], "halves of equals are equal: the triangle HLE equals the triangle EFH")
+    t.step("g.join", [F, L], "join FL")
+    t.step("I.39", [w, w, H, Ee, H, Ee, F, L],
+           "the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL")
+    return g, [("complements", t)]

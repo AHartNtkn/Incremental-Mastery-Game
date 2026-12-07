@@ -11455,5 +11455,118 @@
    "full": true,
    "mask": []
   }
+ },
+ {
+  "id": "parallels_through_diagonal_joins_parallel",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "H",
+   "K",
+   "L"
+  ],
+  "requested": "ABCD a parallelogram, K a point of its diagonal AC, and through K the straight line HKL parallel to AB meeting AD, BC at H, L and the straight line EKF parallel to AD meeting AB, DC at E, F: the joins EH and FL are parallel",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "K_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABCD"
+    ],
+    [
+     "par",
+     "AB",
+     "HL"
+    ],
+    [
+     "par",
+     "AD",
+     "EF"
+    ]
+   ],
+   "lines": [
+    "AHD",
+    "AKC",
+    "BLC",
+    "HKL",
+    "AEB",
+    "DFC",
+    "EKF"
+   ]
+  },
+  "goal": [
+   [
+    "par",
+    "EH",
+    "FL"
+   ]
+  ],
+  "constraints": [
+   "K strictly between A and C (K_frac in (0, 1)): the parallel meets the sides AD, BC themselves, as the statement has it",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  },
+  "kind": "proof",
+  "checker": "family",
+  "method": null,
+  "fixed": {},
+  "bounds": [],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  }
 ]
