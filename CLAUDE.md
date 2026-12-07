@@ -2,6 +2,8 @@
 
 **Documentation.** Documentation should consist only of paragraphs whose exact wording the project lead was shown and explicitly accepted. Any change to a paragraph's wording needs the same acceptance.
 
+**Published isn't proof.** A published number or method is used only when we can say why it applies to this game, never just because it was published.
+
 The locked philosophy sections govern all work: three are below, and
 "Philosophy sections are locked" lists where the rest are. This file
 then says which documents govern each task and how to follow them.
@@ -71,85 +73,6 @@ Locked so far:
 - interfaces: top of [`interfaces/README.md`](interfaces/README.md);
 - what the project is: top of [`README.md`](README.md);
 - puzzle design and quality: top of [note 116](docs/theory/116-puzzle-procedure-stress-test.md).
-
-## The project lead's rulings (read first)
-
-These are his standing rulings that the locked sections do not already state. Each line
-points to the [`docs/design.md`](docs/design.md) section that quotes him in
-full with the date; that quote is the authority, this list is the index.
-Read the quote, not the line, before you rely on it ("Just stop using
-summaries", 11-30). Check your work against every line before calling it
-done.
-
-5. **Coin walls are unreasonable waits, not hard walls.** "We're not
-    looking for a hard wall. We're looking for an unreasonable wall ... the
-    fact that they do have to wait for an extreme amount of time is the
-    wall" (12-03 01:59; design.md A8, "Everything is bought about when the
-    content ends"). A month is his example of such a wait, not its
-    length, which comes from a well-defined method (12-07 00:06). A player
-    who idles to afford something has paid the wall, so leave-one-out and completion are never failed by waiting.
-    Daily playtime is not waiting: the coin rules hold for a player who
-    studies 15 minutes a day as for one who studies an hour or more, the
-    standing question Q-PLAYTIME ("how do we make sure that it doesn't
-    matter if the person spends 15 minutes or an hour or more each day?",
-    12-01 20:18; 11-24 16:51). Never ask him about pace again: it is
-    answered there.
-6. **Everything he has said about coins is in
-    [`docs/vision/coins-in-the-project-leads-words.md`](docs/vision/coins-in-the-project-leads-words.md),**
-    verbatim and dated: what coins are for, what they buy, how prices grow
-    (exponentially with everything already bought, one town-wide
-    multiplier, 11-26 22:07), puzzles, monuments, the completion and
-    leave-one-out walls, pace (section 9) and how numbers are set, with a
-    table of what we added and where it contradicts him. Read it whole
-    before any work on coins, upgrades, puzzles or monuments, and don't ask
-    him anything it answers.
-
-8. **The puzzle count follows from the course, not from how many pass.**
-    "The number of puzzles should be set by the total number of skills"
-    (12-06 23:09); "as many puzzles as can be made distinct and good, always
-    fewer than its skills ... that's not a good rule" (23:11). The count is
-    the most the leave-one-out wall allows (A9, note 142).
-9. **Nothing a deeper principle determines gets its own decision, and no
-    published number is trusted for being published.** "Anything
-    determined by a deeper principle shouldn't be given a separate
-    decision; that would lead to an overall inconsistent system"; "I do
-    NOT want to trust something just because it's an aesthetically
-    similar system to ours and is published. Application may not be
-    appropriate, or the published thing could simply be wrong" (12-06
-    23:21). So a lesson's pass rule has no tolerance of its own (note 154),
-    and each memory-model number goes to him case by case with what it is
-    used for and why it applies (design.md Part B, "Memory-model numbers").
-
-**A ruling is recorded in the turn he gives it.** Whoever receives it
-puts his message, verbatim with the date and time (UTC), in `docs/vision/`,
-states the decision in our own words in the design.md section it
-governs, adds or edits its line above if the locked sections don't
-already state it, and checks the code against it. A ruling that changes
-something built also gets its decision in `docs/decisions.md`. Why this is not
-optional: he has asked four times whether his feedback was kept
-permanently (11-25 17:03, 12-01 20:13, 12-01 20:49, 12-02 16:43), and it
-was not.
-
-## What governs what (read first)
-
-**[`docs/design.md`](docs/design.md) is the game's one design**, in three
-layers: the goals in the project lead's words (Part A), the resolved research that
-settles the design within them (Part R, citing the notes and the archived
-researcher answers), what is in use with neither (Part B), and what no
-research covers yet (Part D). It governs every mechanic, number, screen and
-interface. Check every note, decision, registry answer, brief and piece of
-work against it before you rely on it or call it done. When briefing a
-thread, name the design.md sections that govern its work.
-
-**What governs what, in order:** the locked philosophy sections;
-`docs/design.md` (goals, research, and the design derived from both, with
-`docs/constraints.md` as its goals listed one by one, each sourced, and
-`docs/vision/` as his verbatim words and
-`docs/vision/interfaces-in-the-project-leads-words.md` as its interfaces part);
-`docs/questions.md` (each governing question and its current answer, each
-agreeing with design.md); `procedure/P.md` (how content is built); and
-`docs/theory/`, the research itself (external researchers' responses are
-references in `docs/theory/archive/`).
 
 ## The research archive (read first)
 
