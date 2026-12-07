@@ -670,62 +670,6 @@ This is P's *Translate* step: it runs after *Anchor* and before gates are
 selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 (§1–§7 of the resolution) hold the proofs and the exact tests.
 
-1. **The input is the family, and what is preserved is fixed first.**
-   Preserve the givens, the requested result, relations a source figure
-   encodes, and the checked methods. A publisher's wording, answer blank or
-   multiple-choice format is not preserved (note 39 S5); an assessed act of
-   writing or choosing must come from the family's work. At each parameter
-   θ the translation returns (I, x, goal, ✓_G, b); ✓_G decodes the final
-   response and checks the source claim, including required scored work.
-   A family for which the construction fails has a reportable obstruction;
-   a hands-on translation is not guaranteed to exist. (Resolution intro.)
-2. **Medium steps are declared, never inferred.** A step is *medium* only
-   if its key is a declared transport between declared representations of
-   one value, copying every component unchanged, among forms declared
-   interchangeable for the source claim and all later uses. A transport
-   cannot discharge a production act, choice, applicability test or
-   assessed form. Everything else is competence; with no declarations,
-   every explicit operation is competence. Base membership never permits
-   erasing an operation; a medium step still on the game trace is
-   committed (§7.16 rule 3); free readings have no commit (§7.16 rule 9).
-   If the typing rule puts an assessed production and an incidental copy
-   under one key, refine the signature and re-run *Split*. No procedure
-   recovers the medium class from unannotated traces and checkers (§1).
-3. **Fidelity is tested at the ports.** Trace every input wire back through
-   certified transports to its given or producing occurrence, and match the
-   source and game diagrams per promised method: types, values under
-   decoding, decision options and deciding feature, assessed roles, given
-   versus requested ports, and *binding identity* (which object feeds which
-   port, including repeated uses). The answer relation must agree in both
-   directions on the declared responses. Report both the literal and the
-   transport-contracted verdict. Every promised method has an admitted
-   route; every admitted route matches a source method (§1).
-4. **(Optional, 2026-12-01.)** Only when re-translating a graph that is
-   already published; never required for a new build.
-   **Matching traces does not preserve P's output; check the output.**
-   Identical competence traces preserve the incidence table on a fixed
-   bank, but a translation can still change the selected gate, an anchor,
-   or a whole call (through one changed binding). The necessary and
-   sufficient checks are: the separation bit for every relevant pair of
-   protected keys; the anchor origins (or eligible witness sets) under the
-   actual ranking; and each gate's column
-   E_v = ∪_{compulsory j} ∩_{admitted h at j} C(h) of whole nodes executed
-   in their contracted roles. When an existing graph is translated these
-   must be equal; when P derives a new graph they come from the selected
-   build (§1).
-5. **Inverse forms.** An inverse stands in for a sampled draw only if it
-   passes rule 3, gives the same information before each required choice,
-   matches promised methods and routes in both directions, and carries the
-   sampling law through the correspondence. Showing a result and asking
-   for a preimage generally fails this. Otherwise an inverse is a distinct
-   family: it may serve as practice of a forward component only if every
-   admitted inverse route embeds the declared forward diagram (types,
-   roles, values, wires), and every extra step is isolated by P with its
-   own anchor. The bank keeps one faithful target realization per sampled
-   obligation, with its original mass; an extra form needs its own sampled
-   obligation or a required witness role and carries no source mass.
-   Adding a form can change existing edges; check the columns of rule 4
-   (§2).
 6. **Instrument conventions are published before candidates.** Declare the
    carriers, base readers, one-drag templates (pick, drops, snap and
    rounding, displayed effects), field templates (language, editor, parse),
@@ -747,45 +691,6 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    no preview of a unit's product before commit; (d) one parametrized
    template per step type, used in every occurrence (practice, gates,
    holes), never switched by family.
-8. **Every commit is a drag; there is no text input** (amended
-   2026-12-01; the project lead: "I'm going to be against text input... in the
-   long run, in the grand scheme of mathematics, what we really want are,
-   like, formula builders"). Every step is committed by dragging on its
-   input carriers. Writing a number, a word or a formula is done by
-   building it from draggable pieces, not by typing. A scale that decodes
-   the position the player chose may express a computed value in the same
-   production; a scale that places the mark itself performs the
-   computation. 𝒯 is empty.
-9. **Random input must rarely solve an item** (the project lead, 2026-12-01: "how
-   likely is randomized input actually going to solve the problem? And if
-   it has a very high likelihood, that is an issue"). An attempt passes on
-   any valid derivation of the answer (decision 2026-12-01 "Items are
-   playgrounds, not replays of one stored method";
-   [`docs/vision/interfaces-in-the-project-leads-words.md`](../docs/vision/interfaces-in-the-project-leads-words.md)),
-   so the item's guess rate is the chance that random play reaches a
-   passing end state. Each commit offers m distinct responses of which a
-   are right; the rate is bounded by the sum, over the derivations the
-   bounded route search finds, of each one's product of a/m. A commit
-   where every response is right tests nothing, and an item whose guess
-   rate is above the bound (1 in 10, `MAX_GUESS`: FSRS's own 1 − 0.9, the
-   project lead's choice of goal 12-07, note 154) fails gate G14. The remedy is always to redesign
-   the drag so a guess rarely succeeds, never to switch to typed input.
-   One tool for that is extra interactable pieces that are not useful for
-   the problem (more tiles, cards or marks than the solution uses), so a
-   random pick is likely wrong. Use them where they help and keep them
-   reasonable; they are a design tool, not a required field, and never a
-   multiple-choice list of wrong answers, which is a textbook format.
-   Copying the worked example is a guess too
-   ([note 131](../docs/theory/131-copying-the-worked-example.md)): the
-   share of the posed problems on which the example's answers, copied,
-   are right is held to the same bound (gate G4), and an item posed as
-   several problems side by side takes the fewest that bring both rates
-   to it, posed so that no group is one a copy of the example passes. A
-   step whose answer is the same at every stored occurrence is exempt:
-   remembering it is the skill
-   ([note 135](../docs/theory/135-constant-answer-steps.md)). The
-   withdrawn evidence score e, the bounds ε and N, and the amendments of
-   notes 78, 80, 81 and 91 are history.
 10. **Initial layout.** Place the public givens and the goal on available
     sites, reserve empty places for products, carry the same object
     forward (or through an audited transport). Every initially filled role
@@ -821,41 +726,6 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     (and the note 86 restriction on changing a template that looks wrong)
     are withdrawn. A template that looks wrong when rendered is changed:
     "would you be proud of this?" (the project lead, 2026-11-26) is the test.
-12. **The game's problems are our own.** A skill's pool is the problems
-    the game poses for it, POOL_PROBLEMS of them (note 129): problems
-    written for that skill, each stored with its step-checked worked
-    solutions. No problem of the bank (§7.3 step 1) is posed. The pool is
-    finite and every problem in it has been looked at by us before release
-    (design A7); how it is made is up to us. A pool short of
-    POOL_PROBLEMS is reported short. Every per-template property the build
-    needs (evidence, results, responses, chart sizes) is computed over the
-    stored pool, enumerated in full, and G16 checks that every stored
-    problem has a success.
-13. **The presentation gate.** A *statement-with-fields exercise* has its
-    needed givens only as tokens of incidental text and every required
-    commit as a result field. Every item must pass the replay predicate
-    (§7): (1) every required given and live step input has a visible,
-    model-bound carrier with an occurrence-level binding and a valid
-    reading, and removing the incidental prompt text leaves every operand
-    available; (2) at every offered commit, the step uses a field iff its
-    type is in 𝒯, otherwise the selected drag on its input carriers; the
-    product is a visible representation of what the player supplied; and
-    the combined visible display, carriers and overlays included, has at
-    most two sentences; (3) a within-cap success exists, every admitted
-    route conforms bijectively to its game method and source diagram, and
-    every promised method is witnessed. Through holes the child is checked
-    in the caller's display and state context (overlay sentences, remaining
-    cap); two screens that pass alone do not pass together automatically.
-14. **What a build records per family:** source weight and bindings,
-    checked methods, the selected template per type (hence 𝒯), input and
-    output bindings, initial layout and the posed pool. (Replay
-    certificates, per-step evidence, guess rates, anchor origins and gate
-    columns are no longer recorded, 2026-12-01.) A witness shows realizability; a failed check names the
-    binding, display, move or route; exhaustion proves infeasibility within
-    the declared vocabulary. A translation of sampled instances never
-    authorizes a different target distribution, an unproved family, or an
-    edge inferred from two labels on one trace.
-
 **Enforced in code.** `procedure/check.py --stage translate` checks the
 record of rule 14 (published conventions, declared media, one mode and
 template per step type). In `interfaces/src/engine/`: G14 guess rate
