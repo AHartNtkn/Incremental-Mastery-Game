@@ -96,7 +96,7 @@ export const MAX_SCORED = 3;
 /** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** derived: theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall. From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND. */
+/** derived: theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within MAX_INTERVAL days where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation). From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, MAX_INTERVAL. */
 export const POOL_PROBLEMS = 16;
 
 export const TUNING = {
