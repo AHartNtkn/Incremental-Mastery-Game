@@ -79,11 +79,13 @@ def keyword_times(v):
 
 
 def keyword_times_pair(v):
-    """Direct translation [HMM95] where more numbers are shown than the operation takes: the number written
-    before "times", multiplied by one of the other numbers shown, taken at random."""
+    """Direct translation [HMM95] where more numbers are shown than the operation takes: the number of the
+    keyword phrase ("4 times as many", "twice as long"), or of the first "times" where there is no such phrase,
+    multiplied by one of the other numbers shown, taken at random."""
     import re
     nums, text = _story_numbers(v)
-    m = re.search(r"(\d[\d,]*)\s+times", text)
+    m = (re.search(r"(\d[\d,]*)\s+(?:times\s+)?as\s+(?:many|much|long|tall|high|heavy|far|wide|old|big)\b", text)
+         or re.search(r"(\d[\d,]*)\s+times", text))
     if not m:
         return None
     k = int(m.group(1).replace(",", ""))
