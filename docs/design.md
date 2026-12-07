@@ -189,50 +189,9 @@ available, they should dominate the other options" (11-26 18:58).
 
 **Reviews grow income.** The better you know a skill, the more inspiration its building makes per day. Each good review raises that rate, and a failed review lowers it.
 
-### A4. Buying skills: buildings and lessons
+### A4. Buying skills
 
-- **Skills are bought.** "it is actually important that players have to
-  purchase the topics" (11-23 21:00). A skill becomes buyable once its
-  prerequisites are mastered (11-23 20:48).
-- **The first lesson is the construction.** "your idea of the initial
-  lesson being the construction process, I think that's actually a really
-  good idea. I definitely want to do that" (11-23 21:00).
-- **Money should matter, and waiting should be rare.** "at any given time,
-  they should always be able to afford to purchase at least one new skill
-  when they become available. But if they have multiple skills available
-  for purchase, they may not be able to purchase all of them" (11-23 21:00).
-  He named the cost of paying and accepted it: a player short of money
-  "will essentially not be able to do anything except review until enough
-  builds up", which balance makes rare (same message). The balance is an
-  optimization with "an objectively correct answer, or perhaps, a Pareto
-  front" (11-24 15:59).
-- **Why pay:** "The player is sacrificing something so that they get it ...
-  purchasing something means that they are affirming that what they have
-  gotten is valuable before they even have access to it ... we want them to
-  feel a sunk cost" and "does it really make sense for proper progress,
-  real true progress, to not be bound by the number that progress is
-  helping you build up faster?" (11-23 21:00).
-- **Prices are exponential in what has been bought.** Each purchase raises
-  the price of the next, so a pile saved by waiting buys one ready skill,
-  not all of them, and not building costs growth that compounds (12-01
-  20:47, above). He assumed it from the start: on 11-24 16:43 he spoke of
-  "the issue of the doubling of cost with every layer" as part of the
-  economy under discussion, and on 11-26 22:07 "make each subsequent upgrade exponentially
-  more expensive based on what's already purchased ... adding an upgrade to
-  any part of town will always be more and more expensive over time". No
-  statement of his supports a flat price.
-- **The player chooses what to build.** "the player has to have some
-  control. Them picking what to build when there are multiple options is
-  natural" (11-24 19:55). The choice matters "because you can't have
-  everything" (11-25 15:00).
-- **No cap on lessons.** "The student should be allowed to do as many
-  lessons as they want per day" (12-01 18:41). So nothing but the
-  prerequisites, what the player can pay for (above), and a failed lesson's
-  wait (A6) limits which skills they buy and learn.
-- **One skill per lesson.** "lessons can bundle several skills into one
-  sitting" "defeats the point of mastery learning" (11-25 01:04). A
-  composite skill's lesson teaches that one skill, doing its components
-  together; the components are learned in their own lessons first.
+**Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost inspiration, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day. Prices should be set so that, as closely as possible, a player who keeps up with reviews can afford a new skill soon after one becomes available.
 
 ### A5. Reviews: research bars at each building
 
