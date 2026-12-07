@@ -59,11 +59,17 @@ class Any:
         self.ways = list(ways)
 
 
+# numbers a story may write as words ("three times as many"); "one" is left out, being mostly not a quantity
+_WORDS = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), range(2, 13)))
+
+
 def _story_numbers(v):
-    """The numbers written in a story's clauses, in the order they appear."""
+    """The numbers written in a story's clauses, as numerals or words, in the order they appear; the text
+    with every number word written as its numeral, lower case."""
     import re
-    text = " ".join(x["text"] for x in v if isinstance(x, dict) and "text" in x)
-    return [int(m.replace(",", "")) for m in re.findall(r"\d[\d,]*", text)], text.lower()
+    text = " ".join(x["text"] for x in v if isinstance(x, dict) and "text" in x).lower()
+    text = re.sub(r"[a-z]+", lambda m: str(_WORDS.get(m.group(0), m.group(0))), text)
+    return [int(m.replace(",", "")) for m in re.findall(r"\d[\d,]*", text)], text
 
 
 def keyword_times(v):

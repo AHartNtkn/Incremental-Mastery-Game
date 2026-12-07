@@ -88,6 +88,14 @@ for (const [r, m] of optionsOf) {
 if (components.copy) components.copy.base = true;
 for (const [r, m] of optionsOf) components[r].options = [...m.values()].sort((a, b) => canon(a).localeCompare(canon(b)));
 
+/** Numbers a page may write as words ("twice as many", "three times as many"): shown as much as a numeral is.
+ *  "One" is left out: on a page it is mostly not a quantity ("one of them"). */
+const NUMBER_WORDS: Record<string, number> = Object.fromEntries([
+  ["twice", 2], ["thrice", 3],
+  ..."two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty"
+    .split(" ").map((w, i) => [w, i + 2] as [string, number]),
+]);
+
 /** What guessing passes one act at most. A relation (the relation field: an operation and its quantities) is
  *  guessed by taking the operation the skill's problems use most (an answer sheet) and quantities among the
  *  numbers the page shows, in any order where the operation doesn't care about order (+ and ×): the share of
@@ -104,7 +112,10 @@ function actRate(x: TraceStep, q: SkillProblem, skill: TraceStep[]): number {
   for (const v of texts) {
     if (typeof v === "number") shown.add(v);
     else if (v && typeof v === "object" && typeof (v as { text?: unknown }).text === "string")
-      for (const m of (v as { text: string }).text.matchAll(/\d[\d,]*/g)) shown.add(Number(m[0].replace(/,/g, "")));
+      for (const m of (v as { text: string }).text.matchAll(/\d[\d,]*|[A-Za-z]+/g)) {
+        const w = /^\d/.test(m[0]) ? Number(m[0].replace(/,/g, "")) : NUMBER_WORDS[m[0].toLowerCase()];
+        if (w !== undefined) shown.add(w);
+      }
   }
   const n = shown.size, k = qs.length;
   if (!qs.every((v) => typeof v === "number" && shown.has(v)) || n < k) return base;   // a quantity not shown: typed, so random play
