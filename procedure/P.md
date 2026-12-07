@@ -45,7 +45,11 @@
 
 ## The procedure
 
+**The procedure.** This is how a subject's skills are found, so that the game can be built on them: the skill graph, and each skill's lessons and problems. Whoever builds a subject's content follows it. Its goal is the one in "What the search must produce": every skill a learner needs for the subject, with nothing left out. Each step's output is what the next step works from.
+
 **Step 1: collect problems.** Gather problems for the subject from the material written about it: textbooks, problem sets, exams, and anything else that has problems, especially with full solutions. Each problem is stored with where it came from, what it gives and what it asks for. The source's answer format, such as multiple-choice options or a blank to fill in, isn't kept, because it's how the publisher marks the problem, not part of the problem. Where the material leaves part of the subject without problems, we write our own and mark them as ours.
+
+**Step 2: write out a full solution to every problem.** For each problem collected in step 1, write the solution a careful teacher would show a student, with every step a student actually takes. That includes the easy steps and every point where the student must choose between methods. The later steps find the skills by comparing these steps, so a step left out is a skill that may never be found. Each step records what it works on (what the problem gives, or the results of earlier steps), the one rule it applies, what it produces, and why it's done. A choice records the options and what about the problem decides between them. Each step is checked by applying its rule to what it works on, and the solution must actually reach the answer, so a solution that only states the answer can't be stored. Steps the subject assumes every student can already do stay in the solution; they just aren't taught. Where a step uses another skill as a whole, it counts as one step, with that skill's own solution written out beneath it.
 
 ## 7. Identifying the skills, and their grain
 
@@ -1454,25 +1458,6 @@ with the unit list.
 
 **Rules.**
 
-1. **The trace is the worked solution, stored, and it is the primary
-   artefact.** For every bank problem the trace lists every step a learner
-   takes, base steps and decisions included. Each step records its inputs
-   (givens or earlier steps' results), the one rule or base operation it
-   applies, its result, and its reason in the learner's terms (what the step
-   is for). A decision records the options and the feature of the problem
-   that settles it. Unit ids are labels attached to steps after *Split*;
-   a route of unit ids is a derived view, never the trace.
-2. **A trace is checked step by step before anything is built on it.**
-   Each step's result must follow from its recorded inputs by its recorded
-   rule (executed where executable, by ✓ otherwise), and the last result
-   must pass ✓. A step whose rule is "the answer to this problem" (no rule
-   over stated inputs) fails, so an answer-only trace cannot be stored.
-   Whoever writes the traces reads them with one question: would a
-   careful teacher accept this as showing every step a learner takes?
-3. **Base means "not taught", never "not shown".** A base step stays on the
-   trace and is performed by the player as a commit in the interface. It
-   adds no unit and no edge, and the guide may mark it non-instructional
-   (decision 2026-11-24), but it is not removed from the method.
 4. **The interface is derived from the trace, not the reverse.** The
    trace fixes which components and givens the item offers and is its
    intended solution (decision 2026-12-01 "Items are playgrounds, not
@@ -1509,13 +1494,6 @@ with the unit list.
 review against the governing texts found rules 1–7 apply as written and
 settled six unclear points:
 
-8. **Calls are one step.** A use of another node is one *call step* of the
-   caller's trace (inputs passed, rule "node u on these inputs", result
-   u's output, the caller's reason), with u's trace under it as its
-   expansion. Conformance matches the call step to one commit in the
-   compact form and the expansion's steps in the expanded form. A value a
-   later step uses is the result of some step, so a step folded into
-   another commit, with no commit of its own, fails G10.
 9. **Readings are not steps.** A declared free reading (§7.12 item 8)
    makes a displayed value a step's input and has no commit. Any input
    that is not literally displayed is the result of a step, base or not,
@@ -1537,13 +1515,6 @@ settled six unclear points:
     skip the unit a gate certifies, which are fixed by choosing the
     problem, never by refusing the route. The route search never supplies
     a trace.
-12. **Each step applies one registered production.** A base operation
-    within the base's declared bounds, or one unit. A result another
-    production computes is shown as an earlier step or a call step; a
-    composite rule is a plan and is expanded. The step check executes the
-    production on the recorded inputs and fails on inputs outside its
-    ports or bounds as well as on a wrong result. This is also what "no
-    rule over stated inputs" in rule 2 means.
 13. **This section governs brainstorm 08** wherever that note makes the
     interface the source of a trace.
 
