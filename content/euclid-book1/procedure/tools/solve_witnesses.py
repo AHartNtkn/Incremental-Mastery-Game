@@ -541,15 +541,82 @@ def ii5(t, R, a, f, g, b, hg, H, rH, through_a, V):
                   out=q(G, F, nP, nQ))
 
 
+def ii14(t, R, A, B, X, Y, pg, rX, perpA=None, names="FGH"):
+    """II.14 on the rectangle ABXY, right-angled at B (pg: it is a
+    parallelogram; rX: the angle ABX is right), II.5 proved inline. The
+    greater side is produced by the less ("let BE be the greater"), so that the
+    parallel at the far end of the line it makes is a side of ABXY: produce
+    UB to F with BF equal to BV ({U, V} = {A, X}, BU the greater), bisect UF
+    at G, describe the circle with centre G through F, produce VB to meet it at
+    H. GBH is right, so the square on GH, that is on GF, is the squares on
+    GB, BH (I.47); by II.5 it is also the rectangle UB, BF with the square on
+    GB; so the square on BH is the rectangle UB, BF, which is ABXY. perpA, if
+    given, makes the parallel at A to BH from the right angle ABH (a point K
+    and the fact AK parallel to BH), where producing YA would run along a line
+    already drawn. Returns H and the step concluding the square on BH equal to
+    ABXY."""
+    a_, b_, x_, y_ = (p.value["pt"] for p in (A, B, X, Y))
+    nF, nG, nH = names
+    m = t.coords
+    if P.dist(m[a_], m[b_]) > P.dist(m[b_], m[x_]):
+        U, V = A, X        # produce AB by BX; H on XB produced; the parallel at A
+    else:
+        U, V = X, A        # produce XB by BA; H on AB produced; the parallel at X is XY
+    u_, v_ = U.value["pt"], V.value["pt"]
+    ray = t.produce(U, B, f"produce {u_}{b_} beyond {b_}")
+    F = t.tool("c.I3", [ray, U, B, B, V], nF, f"from {u_}{b_} produced cut off {b_}{nF} equal to {b_}{v_}")
+    G = t.tool("c.I10", [U, F], nG, f"bisect {u_}{nF} at {nG}")
+    R.update({nF: F, nG: G})
+    circ = t.step("g.circle", [G, F], f"with centre {nG} and radius {nG}{nF} describe a circle")
+    ray2 = t.produce(V, B, f"produce {v_}{b_} beyond {b_}")
+    mm = t.coords
+    d = P.sub(mm[b_], mm[v_])
+    d = (d[0] / math.hypot(*d), d[1] / math.hypot(*d))
+    w = P.sub(mm[b_], mm[nG])
+    wd = P.dot(w, d)
+    s_ = -wd + math.sqrt(wd * wd - P.dot(w, w) + P.dist(mm[nG], mm[nF]) ** 2)
+    H = t.step("g.mark", [circ, ray2, G, F, V, B], f"mark {nH} where {v_}{b_} produced meets the circle",
+               result=pt(nH, *P.add_at(mm[b_], d, s_)))
+    R[nH] = H
+    t.step("g.join", [G, H], f"join {nG}{nH}")
+    # the angle GBH is right: it is the angle UBH, the other angle UB makes with the straight line VH
+    s = t.step("I.13", [U, B, V, H], f"{u_}{b_} stands on the straight line {v_}{nH} at {b_}: the angles {u_}{b_}{v_} and {u_}{b_}{nH} together make two right angles")
+    rUBH = t.step("ax.subtract", [s, rX], f"take the right angle {u_}{b_}{v_}: the angle {u_}{b_}{nH} is a right angle",
+                  result=eq([ang(u_, b_, nH)], ["R"]))
+    a1 = t.step("fig.same_angle", [U, B, H, G], f"{nG} is on {b_}{u_}: the angle {nG}{b_}{nH} is the angle {u_}{b_}{nH}")
+    rB = t.step("ax.trans", [a1, rUBH], f"so the angle {nG}{b_}{nH} is a right angle")
+    if U is A and perpA is not None:
+        W, pW = perpA(rUBH)
+    elif U is A:
+        W = Y
+        pW = t.step("def.parallelogram", [pg], f"{a_}{b_}{x_}{y_} is a parallelogram: {a_}{y_} is parallel to {b_}{x_}",
+                    result=P.par(a_ + y_, b_ + x_))
+    else:
+        W = Y
+        pAB = t.step("def.parallelogram", [pg], f"{a_}{b_}{x_}{y_} is a parallelogram: {x_}{y_} is parallel to {a_}{b_}",
+                     result=P.par(a_ + b_, x_ + y_))
+        pW = t.step("fig.par_on_line", [pAB, A, B, H], f"{nH} is on {a_}{b_} produced: {b_}{nH} is parallel to {x_}{y_}")
+    hG = pick(G, eq([seg(u_, nG)], [seg(nF, nG)]))
+    e5 = ii5(t, R, U, F, G, B, hG, H, rB, (W, pW), V)
+    q47 = t.step("I.47", [rB], f"the triangle {nG}{b_}{nH} is right-angled at {b_}: the square on {nG}{nH} is the squares on {nG}{b_} and {b_}{nH}")
+    eH = t.step("def.circle", [circ, G, F, H], f"{nH} is on the circle: {nG}{nH} equals {nG}{nF}")
+    q47 = t.step("ax.subst", [q47, t.step("lem.sq_of_equal", [eH], f"so the squares on {nG}{nH} and {nG}{nF} are equal")],
+                 f"so the square on {nG}{nF} is the squares on {nG}{b_} and {b_}{nH}", out="S:" + "".join(sorted(nG + nH)))
+    e = t.step("ax.trans", [e5, q47], f"both equal the square on {nG}{nF}: the rectangle {u_}{b_}, {b_}{nF} with the square on {nG}{b_} equals the squares on {nG}{b_} and {b_}{nH}")
+    e = t.step("ax.cancel", [e], f"take the square on {nG}{b_} from both: the rectangle {u_}{b_}, {b_}{nF} equals the square on {b_}{nH}")
+    rr = t.step("lem.rect_of_equal", [t.step("ax.common", [U, B], f"{u_}{b_} is a side of both rectangles"), pick(F, eq([seg(b_, nF)], [seg(b_, v_)]))],
+                f"{b_}{nF} equals {b_}{v_}: the rectangle {u_}{b_}, {b_}{nF} is the rectangle {a_}{b_}, {b_}{x_}",
+                result=eq([P.rect(u_, b_, b_, nF)], [P.rect(a_, b_, b_, x_)]))
+    e = t.step("ax.trans", [e, rr], f"so the square on {b_}{nH} equals the rectangle {a_}{b_}, {b_}{x_}")
+    r2 = t.step("def.II.1", [pg, rX], f"{a_}{b_}{x_}{y_} is right-angled at {b_}: it is the rectangle contained by {a_}{b_} and {b_}{x_}")
+    return H, t.step("ax.trans", [e, r2], f"which is {a_}{b_}{x_}{y_}")
+
+
 @solver("square_equal_to_figure")
 def square_equal_to_figure(params):
-    """A square equal to a given rectilineal figure ABCD (II.14, with II.5
-    proved inline). Apply to AB, in a right angle, the parallelogram ABXY
-    equal to the figure (I.45); produce AB to F with BF equal to BX, bisect AF
-    at G, describe the circle with centre G through F, and produce XB to meet
-    it at H. GBH is right, so the square on GH, that is on GF, is the squares
-    on GB, BH (I.47); by II.5 it is also the rectangle AB, BF with the square
-    on GB; so the square on BH is the rectangle AB, BF, which is ABXY."""
+    """A square equal to a given rectilineal figure ABCD: apply to AB, in a
+    right angle, the parallelogram ABXY equal to the figure (I.45), then make
+    the square equal to it (II.14, ii14)."""
     pts = [(k, (params[k + "x"], params[k + "y"])) for k in "ABCD"]
     g = {k: pt(k, *xy) for k, xy in pts}
     g.update(segs("AB", "BC", "CD", "DA"))
@@ -573,58 +640,14 @@ def square_equal_to_figure(params):
     rA = pick(K, eq([ang("B", "A", "K")], ["R"]))
     rX = t.step("ax.trans", [pick(r, eq([ang("A", "B", "X")], [ang("K", "A", "B")])), rA],
                 "its angle ABX equals the right angle KAB, so it is a right angle")
-    # the greater side is produced by the less (II.14: "let BE be the greater"), so that the far end of the
-    # line it makes is the greater side's end and the parallel there is a side of ABXY already drawn
-    if ab > bx:
-        U, V, W, nW = A, X, K, "K"     # produce AB by BX; H on XB produced; the parallel at A is AK
-    else:
-        U, V, W, nW = X, A, Y, "Y"     # produce XB by BA; H on AB produced; the parallel at X is XY
-    u_, v_ = U.value["pt"], V.value["pt"]
-    ray = t.produce(U, B, f"produce {u_}B beyond B")
-    F = t.tool("c.I3", [ray, U, B, B, V], "F", f"from {u_}B produced cut off BF equal to B{v_}")
-    G = t.tool("c.I10", [U, F], "G", f"bisect {u_}F at G")
-    R.update(F=F, G=G)
-    circ = t.step("g.circle", [G, F], "with centre G and radius GF describe a circle")
-    ray2 = t.produce(V, B, f"produce {v_}B beyond B")
-    mm = t.coords
-    d = P.sub(mm["B"], mm[v_])
-    d = (d[0] / math.hypot(*d), d[1] / math.hypot(*d))
-    w = P.sub(mm["B"], mm["G"])
-    wd = P.dot(w, d)
-    s_ = -wd + math.sqrt(wd * wd - P.dot(w, w) + P.dist(mm["G"], mm["F"]) ** 2)
-    H = t.step("g.mark", [circ, ray2, G, F, V, B], f"mark H where {v_}B produced meets the circle",
-               result=pt("H", *P.add_at(mm["B"], d, s_)))
-    R["H"] = H
-    t.step("g.join", [G, H], "join GH")
-    # the angle GBH is right: it is the angle UBH, and UBX... ABX is right
-    s = t.step("I.13", [U, B, V, H], f"{u_}B stands on the straight line {v_}H at B: the angles {u_}B{v_} and {u_}BH together make two right angles")
-    rUBH = t.step("ax.subtract", [s, rX], f"take the right angle {u_}B{v_}: the angle {u_}BH is a right angle",
-                  result=eq([ang(u_, "B", "H")], ["R"]))
-    a1 = t.step("fig.same_angle", [U, B, H, G], f"G is on B{u_}: the angle GBH is the angle {u_}BH")
-    rB = t.step("ax.trans", [a1, rUBH], "so the angle GBH is a right angle")
-    if ab > bx:
-        s3 = t.step("ax.add", [rA, rUBH], "the angles KAB and ABH together make two right angles",
+
+    def perpA(rABH):
+        # YA produced beyond A runs along AK, drawn already: the parallel at A is AK itself
+        s3 = t.step("ax.add", [rA, rABH], "the angles KAB and ABH together make two right angles",
                     result=eq([ang("K", "A", "B"), ang("A", "B", "H")], ["R", "R"]))
-        pW = t.step("I.28.int", [s3, A, K, B, H, A, B],
-                    "AB falls on AK and BH making the interior angles on one side two right angles: AK is parallel to BH")
-    else:
-        pAB = t.step("def.parallelogram", [pick(r, ["pg", P.fig_name("pg", "ABXY")])], "ABXY is a parallelogram: XY is parallel to AB",
-                     result=P.par("AB", "XY"))
-        pW = t.step("fig.par_on_line", [pAB, A, B, H], "H is on AB produced: BH is parallel to XY")
-    hG = pick(G, eq([seg(u_, "G")], [seg("F", "G")]))
-    e5 = ii5(t, R, U, F, G, B, hG, H, rB, (W, pW), V)
-    q47 = t.step("I.47", [rB], "the triangle GBH is right-angled at B: the square on GH is the squares on GB and BH")
-    eH = t.step("def.circle", [circ, G, F, H], "H is on the circle: GH equals GF")
-    q47 = t.step("ax.subst", [q47, t.step("lem.sq_of_equal", [eH], "so the squares on GH and GF are equal")],
-                 "so the square on GF is the squares on GB and BH", out="S:GH")
-    e = t.step("ax.trans", [e5, q47], f"both equal the square on GF: the rectangle {u_}B, BF with the square on GB equals the squares on GB and BH")
-    e = t.step("ax.cancel", [e], f"take the square on GB from both: the rectangle {u_}B, BF equals the square on BH")
-    rr = t.step("lem.rect_of_equal", [t.step("ax.common", [U, B], f"{u_}B is a side of both rectangles"), pick(F, eq([seg("B", "F")], [seg("B", v_)]))],
-                f"BF equals B{v_}: the rectangle {u_}B, BF is the rectangle AB, BX",
-                result=eq([P.rect(u_, "B", "B", "F")], [P.rect("A", "B", "B", "X")]))
-    e = t.step("ax.trans", [e, rr], "so the square on BH equals the rectangle AB, BX")
-    r2 = t.step("def.II.1", [pick(r, ["pg", P.fig_name("pg", "ABXY")]), rX], "ABXY is right-angled at B: it is the rectangle contained by AB and BX")
-    e = t.step("ax.trans", [e, r2], "which is ABXY")
+        return K, t.step("I.28.int", [s3, A, K, B, R["H"], A, B],
+                         "AB falls on AK and BH making the interior angles on one side two right angles: AK is parallel to BH")
+    H, e = ii14(t, R, A, B, X, Y, pick(r, ["pg", P.fig_name("pg", "ABXY")]), rX, perpA)
     e = t.step("ax.trans", [e, pick(r, eq([P.quad(*"ABXY")], [P.quad(*"ABCD")]))], "which equals the figure ABCD: the square on BH equals the figure")
     n1, n2 = fresh_names(t, 2)
     sq = t.tool("c.I46", [B, H], n1 + n2, f"on BH describe the square BH{n1}{n2}")
