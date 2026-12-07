@@ -1526,11 +1526,15 @@ failed the translation on one high finding and three medium ones.
     (`tools/split_anchor.py`) takes, for every skill, the first stored
     occurrence in its order of preference whose anchor the search finds no
     shortcut for, under the units used with the skill and those the anchor
-    does beyond it. Now 161 nodes are certified, 24 searches stop at the
-    limit, and 38 gates have a shortcut no stored occurrence avoids
-    (`procedure/routes.json`): skills whose answer is a given, a part of one
-    or the givens rearranged (29, of them 14 where-steps that choose a value
-    to copy); a digit read off a number written in the chart (`pv.ones`,
+    does beyond it. Pictures given as lists showed their counts as numbers
+    on the page; they are drawn now (`catalog.draw`: a shape is
+    {parts, shaded}, a protractor reading {inner, outer}, two rays
+    {rays}), with the productions and checkers that read them. Now 165
+    nodes are certified, 24 searches stop at the limit, and 34 gates have a
+    shortcut no stored occurrence avoids (`procedure/routes.json`, note
+    158 §4): skills whose answer is a given, a part of one or the givens
+    rearranged (25, of them 14 where-steps that choose a value to copy); a
+    digit read off a number written in the chart (`pv.ones`,
     `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`); and five
     where-steps whose every occurrence shows a value a held step reaches.
     The bag is unchanged: 223 skills, 238 edges.

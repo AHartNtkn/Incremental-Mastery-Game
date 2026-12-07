@@ -13,10 +13,11 @@ problems: every stored problem is sampled or written by hand (written/). A
 family whose problem has several right answers writes one trace per answer
 (`solve_all`).
 
-Givens that are pictures are displayed objects: a shape cut into equal
-parts is [parts, shaded]; a scale or number line is a dict of what is drawn
-on it; a protractor reading is the pair [inner scale, outer scale] where
-the ray crosses. A story is a list of sentences, each with its text and
+Givens that are pictures are displayed objects, dicts of what is drawn, so
+no count of theirs is on the page as a number (`draw`): a shape cut into
+equal parts is {parts, shaded}; a scale or number line is a dict of what is
+drawn on it; a protractor reading is {inner, outer}, where the ray crosses
+the two scales; two rays from a point are {rays: their directions}. A story is a list of sentences, each with its text and
 the situation it describes; recognising what a sentence asks for is a
 step of the trace. Revised after the first trace review
 (the first trace review).
@@ -44,8 +45,9 @@ def family(fid, givens, requested, checker, fixed=None):
         tell = getattr(cls, "tell", None)
 
         def finish(g):
-            """Givens as displayed: the story told from the numbers, and the family's fixed givens."""
-            return {**(tell(g) if tell else g), **fixed}
+            """Givens as displayed: the story told from the numbers, its pictures drawn, and the family's fixed
+            givens."""
+            return {**draw(tell(g) if tell else g), **fixed}
 
         cls.finish = staticmethod(finish)
         if "solve_all" not in cls.__dict__:      # a subclass family runs its own solve
@@ -162,6 +164,22 @@ def rel_mul(t, a, b, why, wa, wb):
 
 def A(situation, q, **kw):
     return {"situation": situation, "q": list(q), **kw}
+
+
+# the givens that are pictures, by name, and how each is drawn from the numbers the sampled record gives
+_SHAPE = lambda v: {"parts": v[0], "shaded": v[1]}
+DRAWN = {"model": _SHAPE, "models": lambda v: [_SHAPE(x) for x in v], "shapes": lambda v: [_SHAPE(x) for x in v],
+         "ray": lambda v: {"inner": v[0], "outer": v[1]}, "figure": lambda v: {"rays": v}}
+
+
+def draw(g):
+    """The givens with each picture drawn (a shape, a protractor reading); a picture already drawn is kept."""
+    out = dict(g)
+    for k, f in DRAWN.items():
+        v = out.get(k)
+        if isinstance(v, list) and v and not any(isinstance(x, dict) for x in v):
+            out[k] = f(v)
+    return out
 
 
 def items(t, name):

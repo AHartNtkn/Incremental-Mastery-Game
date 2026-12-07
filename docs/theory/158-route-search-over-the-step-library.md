@@ -129,15 +129,17 @@ form of it), and a factor's partner read off a quotient already found, which div
 nothing (grade 4's `teacher.partner`). The 12 unsearched recognitions now declare their results (§3).
 
 Now (§3 as above), with the anchor chooser searching every skill's stored occurrences (§3, "Choosing the
-problem"): 161 separated, 38 shortcuts, 24 stopped, so 161 of 223 nodes are certified. No stored occurrence
-avoids the 38. In 29 the answer is a given, a part of one, or the givens rearranged (`mul.one`,
-`pv.bring_down`, `div.zero`, `frac.whole_as`, `geo.rect_sides_from`, `dec.read_model`; `cnt.parts`,
-`cnt.shaded`, `ang.read`, whose picture is given with its counts as cells; 14 where-steps whose operation
-copies the value chosen). In four (`pv.ones`, `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`) it
-is a digit of a number written in the chart. Five where-steps (`aux:divide:part,used`, `aux:frac.cmp_like`,
-`aux:insert_all:placed[i - 1],x`, `aux:logic.and_not`, `aux:partial_products:p,u`) show in every occurrence's
-earlier work values a held step turns into the answer. Each is listed in `content/grade4/procedure/routes.json`.
-They are fixed by how the givens are displayed, or, where the moves are the skill, by the posing (§3).
+problem") and grade 4's pictures drawn (a shape, a protractor reading and two rays are dicts of what is drawn,
+so their counts are not on the page as numbers; they were lists, whose counts the search read as cells): 165
+separated, 34 shortcuts, 24 stopped, so 165 of 223 nodes are certified. No stored occurrence avoids the 34. In
+25 the answer is a given, a part of one, or the givens rearranged (`mul.one`, `pv.bring_down`, `div.zero`,
+`pv.all_zero`, `frac.whole_as`, `geo.rect_sides_from`, `frac.of_parts`, `frac.cmp_like`, `dec.in_units`,
+`card.largest_left`, `card.smallest_left`; 14 where-steps whose operation copies the value chosen). In four
+(`pv.ones`, `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`) it is a digit of a number written in
+the chart. Five where-steps (`aux:divide:part,used`, `aux:frac.cmp_like`, `aux:insert_all:placed[i - 1],x`,
+`aux:logic.and_not`, `aux:partial_products:p,u`) show in every occurrence's earlier work values a held step
+turns into the answer. Each is listed in `content/grade4/procedure/routes.json`; where the moves are the skill,
+the posing settles them (§3).
 
 Book I, 275 gate items: 270 stopped, 5 finished but unsearched (Book I's traces open suppositions), no
 shortcut within the limit. No Book I node is certified, and none can be until its hook gives `apply` and the

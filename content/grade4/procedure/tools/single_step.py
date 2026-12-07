@@ -31,7 +31,7 @@ SAY = {
     "dec.in_units": lambda v, r: f"{v[0]} is {r:,} {'tenths' if v[1] == 10 else 'hundredths'}",
     "add.digit_on": lambda v, r: f"{v[0]} and {v[1]} more: count on from {v[0]} to {r}",
     "ang.read": lambda v, r: f"read the {v[1]} where the other ray crosses it: {r}",
-    "dec.read_model": lambda v, r: f"{v[0][1]} of the {v[0][0]} equal parts are shaded: {r[0]} {'tenths' if r[1] == 10 else 'hundredths'}",
+    "dec.read_model": lambda v, r: f"{v[0]['shaded']} of the {v[0]['parts']} equal parts are shaded: {r[0]} {'tenths' if r[1] == 10 else 'hundredths'}",
     "eq.write_product": lambda v, r: f"{v[0]} groups of {v[1]} make {v[2]}: {r}",
     "eq.write_total": lambda v, r: f"{v[0]} groups of {v[1]}, and the total {v[2]} is unknown: {r}",
     "frac.whole_as": lambda v, r: f"one whole cut into {v[0]} equal parts is all {v[0]} of them: {v[0]}/{v[0]}",

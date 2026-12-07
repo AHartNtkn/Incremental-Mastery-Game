@@ -258,6 +258,12 @@ def _numerators_apply(an, ad, cn, cd):
 # the sides fac.pick_side tries: any whole number from 2 to 9
 _SIDE = (2, 9)
 
+def _shape(x):
+    """A drawn shape cut into equal parts, some shaded: displayed as a picture, so its counts are not on the
+    page as numbers (tools/catalog.py `draw`)."""
+    return isinstance(x, dict) and _int(x.get("parts"), x.get("shaded"))
+
+
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
@@ -667,8 +673,8 @@ PRODUCTIONS = {
                       in_bounds=lambda v: _int(*v) and v[1] in (10, 100) and 0 <= v[0] <= 999),
 
     # ---- pictures: counting and reading
-    "cnt.parts": dict(role="execute", arity=1, run=lambda v: v[0][0], in_bounds=lambda v: isinstance(v[0], list) and 1 <= v[0][0] <= 12),
-    "cnt.shaded": dict(role="execute", arity=1, run=lambda v: v[0][1], in_bounds=lambda v: isinstance(v[0], list) and 0 <= v[0][1] <= v[0][0] <= 12),
+    "cnt.parts": dict(role="execute", arity=1, run=lambda v: v[0]["parts"], in_bounds=lambda v: _shape(v[0]) and 1 <= v[0]["parts"] <= 12),
+    "cnt.shaded": dict(role="execute", arity=1, run=lambda v: v[0]["shaded"], in_bounds=lambda v: _shape(v[0]) and 0 <= v[0]["shaded"] <= v[0]["parts"] <= 12),
     "cnt.items": dict(role="execute", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 12),
     "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
     "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20 and 0 <= v[0].get("level", -1) <= v[0]["intervals"]),
@@ -682,9 +688,10 @@ PRODUCTIONS = {
     "ang.full_turn": dict(role="recognize", arity=1, run=lambda v: 360, in_bounds=lambda v: v[0] == "circle"),
     "ang.decide_inner": _decision(lambda v: "inner scale" if v[0] == "right" else "outer scale", "inner scale", 1, lambda v: v[0] in ("right", "left")),
     "ang.decide_outer": _decision(lambda v: "inner scale" if v[0] == "right" else "outer scale", "outer scale", 1, lambda v: v[0] in ("right", "left")),
-    "ang.read": dict(role="execute", arity=2, run=lambda v: v[0][0] if v[1] == "inner scale" else v[0][1],
-                     in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2 and v[1] in ("inner scale", "outer scale")),
-    "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
+    "ang.read": dict(role="execute", arity=2, run=lambda v: v[0]["inner"] if v[1] == "inner scale" else v[0]["outer"],
+                     in_bounds=lambda v: isinstance(v[0], dict) and {"inner", "outer"} <= set(v[0]) and v[1] in ("inner scale", "outer scale")),
+    "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0]["rays"][0] - v[0]["rays"][1]) == 180,
+                            in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[0].get("rays"), list) and len(v[0]["rays"]) == 2),
     # the named figures, from what the figure is drawn with: point, line, line segment, ray, angle
     "geo.name_figure": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
                            in_bounds=lambda v: isinstance(v[0], dict) and _figure_name(v[0]) is not None),
@@ -772,7 +779,7 @@ PRODUCTIONS = {
     # a straight angle measures 180° (input: the clause that names it)
     "ang.straight": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: _part(v[0]) and any(a.get("named") == "straight" for a in v[0]["asks"])),
     # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
-    "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0][1], v[0][0]], in_bounds=lambda v: isinstance(v[0], list) and v[0][0] in (10, 100) and 0 <= v[0][1] <= v[0][0]),
+    "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0]["shaded"], v[0]["parts"]], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] in (10, 100) and 0 <= v[0]["shaded"] <= v[0]["parts"]),
     # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
     # inputs: the card, the cards not yet placed (it among them), then the checks or decisions that let it go
     # here; the result is the card and its place, counted from the ones (cards fill the places from the
@@ -1082,8 +1089,8 @@ PORTS = {
     'ang.decide_inner': [["word"]],
     'ang.decide_outer': [["word"]],
     'ang.full_turn': [["word"]],
-    'ang.is_straight': [["numbers"]],
-    'ang.read': [["numbers", "word"]],
+    'ang.is_straight': [["figure"]],
+    'ang.read': [["figure", "word"]],
     'ang.straight': [["clause"]],
     'ans.state': [["decimal*"], ["number", "number", "word*"], ["number", "numbers", "word*"], ["number", "numbers*"], ["number", "word*"], ["number*"], ["numbers", "number", "word*"], ["numbers", "numbers", "word*"], ["numbers*"], ["word", "number*"], ["word*"]],
     'card.decide_fits_high': [["word"]],
@@ -1112,13 +1119,13 @@ PORTS = {
     'cnt.meth_choose': [["number*"]],
     'cnt.meth_next': [["number*"]],
     'cnt.next': [["number"]],
-    'cnt.parts': [["numbers"]],
+    'cnt.parts': [["figure"]],
     'cnt.prev': [["number"]],
-    'cnt.shaded': [["numbers"]],
+    'cnt.shaded': [["figure"]],
     'copy': [["number"]],
     'dec.in_units': [["number", "number"]],
     'dec.read': [["decimal"]],
-    'dec.read_model': [["numbers"]],
+    'dec.read_model': [["figure"]],
     'dec.write': [["number", "number"]],
     'dist.decide_from_candidate': [["word"]],
     'dist.decide_from_number': [["word"]],
