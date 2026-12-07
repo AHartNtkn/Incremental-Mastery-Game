@@ -127,8 +127,8 @@ def bound(keys, P):
     the choosing rule alone (note 151 §4). A proposition-level step chooses unless the goal of its scope
     is its result or restates that result alone (note 147 §4, tools/purposes.py): one whose result a
     later proposition-level step reaches, is combined with other results, or refutes a supposition
-    chooses. So it chooses whenever the sketch has some other step that does more than restate: another
-    proposition-level step, a common notion (ax.*) or a supposition. The gestures are always possible."""
+    chooses, a hypothesis read beside its result counting as a result. So it chooses whenever the sketch
+    has some other step than a reading of the figure. The gestures are always possible."""
     # a sketch's key names its production and every reading of it (I.26: I.26.asa, I.26.aas; c.I3: c.I3,
     # c.I3.on; I.5: I.5, I.5.under), since a sketch does not say which reading its trace will use
     keys = [x for k in keys for x in ([k] if k in P.PRODUCTIONS else []) + [r for r in P.PRODUCTIONS if r.startswith(k + ".")]
@@ -137,7 +137,9 @@ def bound(keys, P):
     # the card, so a sketch's c.I45 also stands for c.I42
     keys += ["c.I42"] if "c.I45" in keys else []
     pl = {k for k in keys if P.PURPOSEFUL(k)}
-    more = pl | {k for k in keys if k.startswith("ax.") or k == "suppose"}
+    # a step that combines the result with other results or with a hypothesis read beside it (note 147
+    # §4 as amended): any production but a reading of the figure
+    more = {k for k in keys if k == "suppose" or (k in P.PRODUCTIONS and k not in P.BASE and not k.startswith("rec."))}
     out = {f"aux:{g}" for g in GESTURES}
     for c in pl - NEVER_REACHED:
         if more - {c}:

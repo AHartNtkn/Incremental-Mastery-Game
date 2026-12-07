@@ -122,21 +122,22 @@ only.
 **C5. The vocabulary.** On Book I the choosing rules are the 5 gestures and
 the 58 propositions, taught constructions and lemmas, so |V_aux| = 63 (a
 reading chooses nothing: a production reads the positions it needs off the
-figure, note 147 §4). The traces use 61 (2026-12-07); the other two are
-aux:I.14, never a key (C7), and aux:I.5.under, open. C2 cannot stop the
+figure, note 147 §4). The traces use 62 (2026-12-07); the other is
+aux:I.14, never a key (C7). C2 cannot stop the
 screen, so it runs part by part (C6, C7).
 
 **C6. How an untraced item's keys are found, and the bound.** A sketch S
 that lists productions bounds the item's where-to-apply keys by
 
-  B(S) = { aux:g : g a gesture } ∪ { aux:c : c ∈ S proposition-level, S having another proposition-level step, a common notion or a supposition },
+  B(S) = { aux:g : g a gesture } ∪ { aux:c : c ∈ S proposition-level, S having another step that is not a reading of the figure },
 
 because every choosing step is a gesture or a production of S, and a
 proposition-level step chooses unless the goal of its scope is its result
 or restates that result alone (note 147 §4): it chooses when a later
 proposition-level step reaches it, when its result is combined with
-others, or when it refutes a supposition. A sketch with nothing of the
-kind has the step's result as its goal. An
+others or with a hypothesis read beside it, or when it refutes a
+supposition. A sketch with no step but c and readings of the figure has
+c's result as its goal. An
 item whose B(S) holds no key that a trace or a witness has not already
 found adds no key. Otherwise it gets a sketch at the grain of its choices:
 the production sketch plus every choosing step with the step it is for,
@@ -152,9 +153,9 @@ any other.
 **C7. Where Book I stands** (`content/euclid-book1/procedure/domain/screen/`,
 `screen.py` reports it; `domain/screen.json` publishes it by problem id for
 the skill side). Every one of the 6,441 sketched in-D parts is screened for
-where-to-apply keys. The bound clears 4,202 of them; 49 are sketched at the
-grain of their choices in `choices.tsv`; the other 2,190 hold only
-aux:I.5.under, the one choosing rule no trace has.
+where-to-apply keys. The bound clears 6,392 of them, and the other 49 are
+sketched at the grain of their choices in `choices.tsv`. No part holds a
+key the split lacks.
 
 - **Keys found.** The witnesses found 10 keys that no trace had, and each
   is in the split from a full trace: aux:I.19, I.20, I.24, I.37, I.39,
@@ -166,8 +167,8 @@ aux:I.5.under, the one choosing rule no trace has.
   production of its own. A sketch's I.5 is read as both, so every part
   whose sketch applies I.5 with something more holds aux:I.5.under and
   pick:any:I.5.under. One part needs it on its shortest route (the angles
-  outside an equilateral triangle whose sides are produced), so the
-  production itself is untraced, and that part is its witness.
+  outside an equilateral triangle whose sides are produced); its trace
+  put I.5.under, aux:I.5.under and pick:any:I.5.under in the split.
 - **I.14 is never a key**, since its inputs are two drawn straight lines
   through a point: the line it proves is a reading of the figure, posed
   only when the statement states it (note 65 K1), and then the goal is its
@@ -184,8 +185,7 @@ aux:I.5.under, the one choosing rule no trace has.
 The bound reads a sketch's key as every reading of its production (`c.I3`
 for I.3 on a ray or on a line; I.5 as I.5 and I.5.under).
 
-Left for where-to-apply keys: aux:I.5.under, whose witness is being
-traced, and the 67 parts of C9.
+Left for where-to-apply keys: the 67 parts of C9.
 
 **C8. Why the grain decided the size.** Under note 147 §4's first key,
 `aux:<rule>:<rule it is for>`, |V_aux| was 4,653, the bound cleared no
@@ -237,21 +237,20 @@ name, and no fact names a gnomon before def.II.2 reads it; every sketch
 holding the card has one gnomon, read once. So pick:any:def.II.2 never
 has a rival (`screen.py` ABSENT).
 
-On Book I (102 traced pick keys) the bound clears 3,324 of the 6,441
-sketched parts. The other 3,117 hold one or more of 6 keys no trace in the
-split has:
+On Book I the bound clears 4,804 of the 6,441 sketched parts. The other
+1,637 hold one or more of 5 keys no trace in the split has:
 
 | key | parts | rival | state |
 |---|---|---|---|
-| pick:any:I.5.under | 2,204 | the angle cards and the common notions | its witness (C7) is being traced |
 | pick:any:ax.absurd | 1,368 | I.7 | open |
 | pick:any:def.III.3 | 324 | def.III.2 (a line touching a circle, or not cutting it), for the kind not:in | open |
 | pick:any:c.I45 | 171 | the angle and area cards, through the angle or the area it concludes | open |
 | pick:>:a:I.21 | 43 | I.16, I.18, I.25 and the common notions of inequality | open |
 | pick:any:I.7 | 3 | ax.absurd | two of the three parts are traced and their I.7 steps have no rival; one left |
 
-pick:=:a:I.26.asa, open before, is in the split from a trace of two
-crossed pairs of equal bars.
+pick:=:a:I.26.asa and pick:any:I.5.under, open before, are in the split
+from witness traces. The dag stage reads `domain/screen.json` and records
+the keys still open in `dag.json`.
 
 Whether each occurs depends on whether a rival has a binding on the figure
 at the step, which a production sketch does not record. Each key is
@@ -262,4 +261,4 @@ step, the reductio could have closed at the earlier of the two moments
 they became possible, so on a shortest route they bind together only when
 one step's result completes both, a contradiction and I.7's figure.
 
-Left for picks: the 6 keys above.
+Left for picks: the 5 keys above.
