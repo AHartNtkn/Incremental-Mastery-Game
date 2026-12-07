@@ -1,6 +1,6 @@
 """What Book I's skill definitions add for a step posed alone (procedure/definitions.py, step_extra).
 
-A pick unit pick:<goal>:<rule> is tested both ways (note 148 R2): its problems hold sites where the
+A pick unit pick:<goal>:<rule> is tested both ways (note 149 R2): its problems hold sites where the
 rule, on some binding, concludes the statement the goal needs, and sites where it has a binding
 concluding a statement of the goal's kind but none concluding the one needed, where the player
 commits that it is not the card. Nothing here reads the anchor's figure.
@@ -17,4 +17,4 @@ def step_extra(anchor, proc):
                    f"the player commits {rule} with that binding",
         "does_not_apply": f"{rule} has a binding concluding a statement of kind {goal}, but none concluding "
                           f"the one needed; the player commits that {rule} is not the card",
-        "both": "every posing of the unit holds sites of both outcomes (note 148 R2)"}}
+        "both": "every posing of the unit holds sites of both outcomes (note 149 R2)"}}

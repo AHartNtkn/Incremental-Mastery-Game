@@ -1368,7 +1368,7 @@ rules that close them:
     feature and option set, not by the option picked, and its anchor shows
     every outcome. This item's key stays for picks among rival productions
     and choices among admitted methods.*
-    *Limited by [note 148](../docs/theory/148-rival-rule-choice.md)
+    *Limited by [note 149](../docs/theory/149-rival-rule-choice.md)
     (2026-12-07): a pick among rival rules keeps this key, and its
     problems show both outcomes, sites where the card concludes the
     statement needed and sites where it has a binding of the goal's kind

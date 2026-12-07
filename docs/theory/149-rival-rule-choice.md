@@ -1,4 +1,4 @@
-# 148. A choice between rival rules is tested both ways
+# 149. A choice between rival rules is tested both ways
 
 **Status:** resolution (Claude, 2026-12-07), carried into P §7.15 item 13 and built in Book I's `tools/definitions_hook.py`. Limits P §7.15 item 13 and [note 54](54-choices-at-inference-sites.md) C2 the way [note 77](77-two-way-decisions-are-one-unit.md) rule 3 limits them for computed decisions. Governs: the problems a pick unit's set must contain, and what its definition in skills.json says (`procedure/definitions.py`, a subject's `tools/definitions_hook.py`).
 
