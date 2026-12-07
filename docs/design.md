@@ -207,53 +207,9 @@ available, they should dominate the other options" (11-26 18:58).
 
 **What a monument costs.** Monuments are bought with coins and cost more than ordinary upgrades, so they're something you save up for. Their prices should be set so that a player who keeps playing can buy the last one shortly after mastering the subject's final skill, with roughly the same wait between one monument and the next.
 
-### A10. The town and the screen
+### A10. The town
 
-- **A fixed, authored town; the player chooses what, never where.** "Should
-  buildings be part of the gameplay? I'm going to say no ... we can have a
-  lot of very fine control over the art" (11-23 21:08). Most buildings are
-  skill buildings that look like "standard households, workshops" (11-26
-  19:52). New territory to discover suits the town: "the fog of war idea, I
-  think, has more potential" (11-23 20:48). Roads showing the graph are
-  "aesthetic nice-to-haves which don't need to be in the first prototype"
-  (11-25 15:00).
-- **The town and the skill graph are data, separate from the game.** "the
-  leaning DAG should be disentangled from the game interface itself, with a
-  separate component tethering these together" (11-24 19:55); make "the DAG
-  and the city itself data-driven" (11-30 17:56). That covers "the art for
-  all the buildings, the layout, the city, the art for what the buildings
-  are built on top of ..., the upgrades and how that changes the art of the
-  buildings" (12-01 17:43).
-- **Every building and every upgrade has its own art, in its own files.**
-  "every building and every upgrade for every building has unique art
-  associated with it"; the town is split so "you can give a thread the task
-  of designing one building, and it doesn't need to open a giant file"
-  (12-01 17:52, 17:55).
-- **Tasks are bubbles over the town; a problem opens in a card.** "These
-  bubbles should build up and be on top of the town. The player should have
-  an intuitive sensation of cleaning up the bubbles from the town by doing
-  the reviews and learning new material" (11-25 15:00). "The problem
-  interface itself can appear in a window/card on top of the town interface.
-  And it closes when the problem is over" (11-25 15:08). One button to
-  build, not two (11-25 16:07).
-- **Only essential text; countdowns; rewards known beforehand.** "ALL text
-  should be short and sweet. Two sentences at once *at most*" (11-25 15:00),
-  restated as "only essential text. If the player can't predict what will
-  happen, there's missing indicators" (11-26 16:01). "A countdown is
-  essential for communicating that the bar is moving" (same). "The player
-  *should* be told beforehand which rewards they will get prior to reviews,
-  buildings, harvesting, etc." (11-25 15:01).
-- **The memory model is framed, not shown.** "frame it in such a way that
-  the player doesn't know their forgetting curves are being modeled.
-  Information relevant to player attention should be available to the
-  player, but it should be presented diagnostically" (11-25 15:00).
-- **Not on the screen:** a visible log ("The fact that there's a log
-  visible to the player is insane", 11-25 14:37), fake ranks (11-23 20:28),
-  a daily goal ("I'm not sure that's a feature I want", 11-24 19:55), and
-  contextual mechanics standing in for dev tools ("There should simply be a
-  fast forward button", 11-25 16:09).
-- **Platform.** A browser game for the prototype; "In the long run ... a
-  desktop companion, a la Rusty's Retirement" (11-24 19:55).
+**Content is data.** The skill graph, the town's layout and the art for every building and upgrade are stored as data, separate from the game's code, with each building and each upgrade in its own files. The game reads them when it loads. So a subject can grow without changing the code, and a saved town holds only the player's progress.
 
 ### A11. Saves and scope
 
