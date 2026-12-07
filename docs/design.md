@@ -76,33 +76,6 @@
 **Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 
 **Words used in this file.** One word for each thing.
-- **Skill**: one node of the DAG of skills the project lead described ("a directed
-  acyclic graph of all of the different skills", 11-23). It is what the
-  player buys with inspiration, it is one **building** on the map, and it
-  has its own memory (its own forgetting curve). A skill is single-step or
-  composite (how many of each a subject has is in its `dag.json`); a composite's work calls other
-  skills, and its own memory is for doing them together. A combination is a
-  skill only when it needs something new: asked what "doing several skills
-  together" meant, the project lead chose "Only combinations needing something
-  new" (12-07 00:18 UTC), whose card read "A combination is its own skill only
-  when it needs a step beyond its parts, such as deciding how they fit; that
-  step is found and recorded as the skill." So a problem whose steps are all
-  skills already held, with nothing beyond them, is a problem of the subject,
-  not a skill ([note 147](theory/147-combination-skills.md)).
-  Where his quotes say "topic" or "lesson" for the thing bought, it means
-  a skill.
-  The project lead, 12-02 01:11: "Composite skills are perfectly legitimate, as
-  are skills which are just more complex versions of other skills. This is
-  neccessary for proper granularity." So a composite skill, or a harder
-  version of another skill, is a skill in its own right, with its own node,
-  building, lesson and memory.
-  **There is no "topic".** Every DAG node is a skill, and nothing groups
-  skills into topics, stages or chapters. The project lead, 12-02 01:06: "The
-  original DAG description just had skills. I have no clue what a topic
-  is, and I never approved such a thing." Earlier, 11-25 18:55: "Why would
-  we want topics? And why would we want to limit the number of things the
-  player sees?"
-- **Component**: a skill that another skill's work calls (its call tree).
 - **Lesson**: the first study of a skill, which is its construction. One
   per skill; paying for a skill starts its lesson, and a failed lesson is
   retaken without paying again.
