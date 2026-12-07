@@ -351,6 +351,10 @@
    "title": "c.I31.line: choosing the inputs",
    "role": "where"
   },
+  "aux:c.I42": {
+   "title": "c.I42: choosing the inputs",
+   "role": "where"
+  },
   "aux:c.I44": {
    "title": "c.I44: choosing the inputs",
    "role": "where"
@@ -467,8 +471,8 @@
    "title": "ax.trans_unequal",
    "role": "infer"
   },
-  "ax.trichotomy": {
-   "title": "ax.trichotomy",
+  "ax.trichotomy.gt": {
+   "title": "ax.trichotomy.gt",
    "role": "infer"
   },
   "ax.whole_part_ang": {
@@ -907,8 +911,8 @@
    "title": "pick:any:ax.trans_unequal",
    "role": null
   },
-  "pick:any:ax.trichotomy": {
-   "title": "pick:any:ax.trichotomy",
+  "pick:any:ax.trichotomy.gt": {
+   "title": "pick:any:ax.trichotomy.gt",
    "role": null
   },
   "pick:any:ax.whole_part_ang": {
@@ -2036,17 +2040,17 @@
    ]
   },
   {
-   "id": "c.I44",
-   "title": "c.I44",
-   "newUnit": "c.I44",
+   "id": "c.I42",
+   "title": "c.I42",
+   "newUnit": "c.I42",
    "composite": false,
    "prereqs": [],
    "components": [
-    "c.I44"
+    "c.I42"
    ],
    "status": "provisional",
    "families": [
-    "anchor.c.I44"
+    "anchor.c.I42"
    ]
   },
   {
@@ -2061,6 +2065,20 @@
    "status": "provisional",
    "families": [
     "anchor.def.parallelogram"
+   ]
+  },
+  {
+   "id": "c.I44",
+   "title": "c.I44",
+   "newUnit": "c.I44",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "c.I44"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.c.I44"
    ]
   },
   {
@@ -2305,17 +2323,17 @@
    ]
   },
   {
-   "id": "ax.trichotomy",
-   "title": "ax.trichotomy",
-   "newUnit": "ax.trichotomy",
+   "id": "ax.trichotomy.gt",
+   "title": "ax.trichotomy.gt",
+   "newUnit": "ax.trichotomy.gt",
    "composite": false,
    "prereqs": [],
    "components": [
-    "ax.trichotomy"
+    "ax.trichotomy.gt"
    ],
    "status": "provisional",
    "families": [
-    "anchor.ax.trichotomy"
+    "anchor.ax.trichotomy.gt"
    ]
   },
   {
@@ -2414,20 +2432,6 @@
    "status": "provisional",
    "families": [
     "anchor.fig.seg_sum"
-   ]
-  },
-  {
-   "id": "c.I42",
-   "title": "c.I42",
-   "newUnit": "c.I42",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "c.I42"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.c.I42"
    ]
   },
   {
@@ -4796,20 +4800,58 @@
    ]
   },
   {
-   "id": "pick:any:c.I44",
-   "title": "pick:any:c.I44",
-   "newUnit": "pick:any:c.I44",
+   "id": "pick:any:c.I42",
+   "title": "pick:any:c.I42",
+   "newUnit": "pick:any:c.I42",
    "composite": false,
    "prereqs": [
-    "c.I44"
+    "c.I42"
    ],
    "components": [
-    "c.I44",
-    "pick:any:c.I44"
+    "c.I42",
+    "pick:any:c.I42"
    ],
    "status": "provisional",
    "families": [
-    "anchor.pick:any:c.I44"
+    "anchor.pick:any:c.I42"
+   ]
+  },
+  {
+   "id": "aux:c.I42",
+   "title": "C.I42: choosing the inputs",
+   "newUnit": "aux:c.I42",
+   "composite": false,
+   "prereqs": [
+    "I.29.int",
+    "c.I42",
+    "def.parallelogram"
+   ],
+   "components": [
+    "I.29.int",
+    "aux:c.I42",
+    "c.I42",
+    "def.parallelogram"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.aux:c.I42"
+   ]
+  },
+  {
+   "id": "pick:any:def.parallelogram",
+   "title": "pick:any:def.parallelogram",
+   "newUnit": "pick:any:def.parallelogram",
+   "composite": false,
+   "prereqs": [
+    "def.parallelogram"
+   ],
+   "components": [
+    "def.parallelogram",
+    "pick:any:def.parallelogram"
+   ],
+   "status": "provisional",
+   "families": [
+    "anchor.pick:any:def.parallelogram"
    ]
   },
   {
@@ -4834,20 +4876,20 @@
    ]
   },
   {
-   "id": "pick:any:def.parallelogram",
-   "title": "pick:any:def.parallelogram",
-   "newUnit": "pick:any:def.parallelogram",
+   "id": "pick:any:c.I44",
+   "title": "pick:any:c.I44",
+   "newUnit": "pick:any:c.I44",
    "composite": false,
    "prereqs": [
-    "def.parallelogram"
+    "c.I44"
    ],
    "components": [
-    "def.parallelogram",
-    "pick:any:def.parallelogram"
+    "c.I44",
+    "pick:any:c.I44"
    ],
    "status": "provisional",
    "families": [
-    "anchor.pick:any:def.parallelogram"
+    "anchor.pick:any:c.I44"
    ]
   },
   {
@@ -5175,20 +5217,20 @@
    ]
   },
   {
-   "id": "pick:any:ax.trichotomy",
-   "title": "pick:any:ax.trichotomy",
-   "newUnit": "pick:any:ax.trichotomy",
+   "id": "pick:any:ax.trichotomy.gt",
+   "title": "pick:any:ax.trichotomy.gt",
+   "newUnit": "pick:any:ax.trichotomy.gt",
    "composite": false,
    "prereqs": [
-    "ax.trichotomy"
+    "ax.trichotomy.gt"
    ],
    "components": [
-    "ax.trichotomy",
-    "pick:any:ax.trichotomy"
+    "ax.trichotomy.gt",
+    "pick:any:ax.trichotomy.gt"
    ],
    "status": "provisional",
    "families": [
-    "anchor.pick:any:ax.trichotomy"
+    "anchor.pick:any:ax.trichotomy.gt"
    ]
   },
   {
@@ -5274,23 +5316,6 @@
    "status": "provisional",
    "families": [
     "anchor.pick:any:fig.seg_sum"
-   ]
-  },
-  {
-   "id": "pick:any:c.I42",
-   "title": "pick:any:c.I42",
-   "newUnit": "pick:any:c.I42",
-   "composite": false,
-   "prereqs": [
-    "c.I42"
-   ],
-   "components": [
-    "c.I42",
-    "pick:any:c.I42"
-   ],
-   "status": "provisional",
-   "families": [
-    "anchor.pick:any:c.I42"
    ]
   },
   {
@@ -5550,6 +5575,6 @@
   }
  ],
  "notes": [
-  "106 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
+  "107 families add no unit over the skills they call: problems of the domain, not skills (note 147)"
  ]
 }

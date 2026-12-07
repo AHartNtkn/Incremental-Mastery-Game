@@ -12170,5 +12170,129 @@
    "full": true,
    "mask": []
   }
+ },
+ {
+  "id": "parallels_cut_equal_segments",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "requested": "EF equal to GH",
+  "params": {
+   "AB": {
+    "range": [
+     0.3,
+     0.6
+    ],
+    "real": true
+   },
+   "C_x": {
+    "range": [
+     -0.3,
+     0.3
+    ],
+    "real": true
+   },
+   "h": {
+    "range": [
+     0.3,
+     0.6
+    ],
+    "real": true
+   },
+   "k": {
+    "range": [
+     0.3,
+     0.7
+    ],
+    "real": true
+   },
+   "gap": {
+    "range": [
+     0.1,
+     0.6
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "C and D on one straight line parallel to AB, on one side of it, D beyond C along it; the second parallel between them, cutting CA, CB at E, F and DA, DB at G, H, with F before G (gap: FG as a fraction of AB), so that the four points lie in the order E, F, G, H",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "par",
+     "AB",
+     "CD"
+    ],
+    [
+     "par",
+     "AB",
+     "EH"
+    ]
+   ],
+   "lines": [
+    "AEC",
+    "BFC",
+    "AGD",
+    "BHD",
+    "EFH",
+    "EGH"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "s:EF"
+    ],
+    [
+     "s:GH"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ],
+   [
+    "A",
+    "B",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC",
+    "ABD"
+   ]
+  },
+  "construct": {},
+  "bounds": []
  }
 ]

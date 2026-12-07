@@ -733,3 +733,84 @@ def square_equal_to_triangle(params):
     e = t.step("ax.trans", [f3, e], f"both equal the square on {c_}H: the square {c_}H{n1}{n2} equals the triangle ABC")
     t.step("g.state", [sqf, e], f"so {c_}H{n1}{n2} is a square, and it is equal to the given triangle ABC")
     return g, [("rectangle_then_square", t)]
+
+
+# ---------------------------------------------------------------- parallels_cut_equal_segments (aux:I.37)
+
+@solver("parallels_cut_equal_segments")
+def parallels_cut_equal_segments(params):
+    """Triangles ABC, ABD on one base with C, D on a parallel to AB; a second
+    parallel cuts CA, CB at E, F and DA, DB at G, H: EF equals GH. I.37 makes
+    ABC equal to ABD and ABE equal to ABG; cut each into its pieces at the
+    second parallel and take ABE, ABG away: EBF with EFC equals GBH with GHD.
+    Were EF the greater, the part of it equal to GH would give, by I.38, pieces
+    equal to GBH and GHD and less than EBF and EFC; likewise were GH the
+    greater; so they are equal."""
+    ab, cx, h, k, gap = params["AB"], params["C_x"], params["h"], params["k"], params["gap"]
+    dx = cx + (ab * (1 - k) + gap * ab) / k
+    at = {"A": (0, 0), "B": (ab, 0), "C": (cx, h), "D": (dx, h)}
+    for n, (p_, q_) in (("E", "AC"), ("F", "BC"), ("G", "AD"), ("H", "BD")):
+        a_, c_ = at[p_], at[q_]
+        at[n] = (a_[0] + k * (c_[0] - a_[0]), a_[1] + k * (c_[1] - a_[1]))
+    g = place(list(at.items()), params["turn_deg"])
+    g.update(segs("AB", "CA", "CB", "DA", "DB", "CD", "EH"))
+    g.update(h1=P.par("AB", "CD"), h2=P.par("AB", "EH"))
+    t, refs = setup(g, *"ABCDEFGH")
+    A, B, C, D, E, F, G, H = refs
+    R = dict(zip("ABCDEFGH", refs))
+    s1 = t.step("I.37", [t.g("h1"), A, B, C, D], "the triangles ABC and ABD are on the same base AB and between the same parallels AB and CD: they are equal")
+    s2 = t.step("I.37", [t.g("h2"), A, B, E, G, H], "the triangles ABE and ABG are on the same base AB and between the same parallels AB and EH: they are equal")
+    a = t.step("fig.area_split_tri", [B, A, C, E], "E is on AC: the triangle BAC is made up of BAE and BEC")
+    b = t.step("fig.area_split_tri", [E, B, C, F], "F is on BC: the triangle EBC is made up of EBF and EFC")
+    a = t.step("ax.subst", [a, b], "put EBF and EFC for EBC", out=tri("B", "E", "C"))
+    c = t.step("fig.area_split_tri", [B, A, D, G], "G is on AD: the triangle BAD is made up of BAG and BGD")
+    d = t.step("fig.area_split_tri", [G, B, D, H], "H is on BD: the triangle GBD is made up of GBH and GHD")
+    c = t.step("ax.subst", [c, d], "put GBH and GHD for GBD", out=tri("B", "G", "D"))
+    x = t.step("ax.trans", [s1, c], "ABC equals ABD, which is ABG, GBH and GHD together")
+    x = t.step("ax.trans", [a, x], "so ABE, EBF and EFC together equal ABG, GBH and GHD together")
+    x = t.step("ax.subtract", [x, s2], "take the equal triangles ABE and ABG away: EBF and EFC together equal GBH and GHD together")
+    pL = t.step("I.30", i30(t, t.g("h2"), t.g("h1")), "EH and CD are both parallel to AB, so they are parallel to one another")
+    m = t.coords
+
+    def figure(big):
+        # the supposed figure (note 51): the line supposed the greater drawn so, its far end moved along it
+        f_ = {n: pt(n, *m[n]) for n in "ABCDEFGH"}
+        p, q = ("E", "F") if big == "EF" else ("G", "H")
+        d = P.sub(m[q], m[p])
+        f_[q] = pt(q, m[p][0] + 1.4 * d[0], m[p][1] + 1.4 * d[1])
+        f_.update(segs("AB", "CA", "CB", "DA", "DB", "CD", "EH"))
+        return f_
+
+    def greater(big, small, apex_big, apex_small):
+        b0, b1 = big
+        s0, s1_ = small
+
+        def argue(sub, sup, args):
+            eq_, par2, parL = args
+            Rs = {n: sub.g(n) for n in "ABCDEFGH"}
+            K = sub.tool("c.I3.on", [Rs[b1], Rs[b0], Rs[s0], Rs[s1_], sup], "K",
+                         f"{b0}{b1} is the greater: from {b0}{b1} cut off {b0}K equal to {s0}{s1_}")
+            eK = pick(K, eq([seg(b0, "K")], [seg(s0, s1_)]))
+            e1 = sub.step("I.38", [eK, parL, Rs[b0], K, Rs[s0], Rs[s1_], Rs[apex_big], Rs[apex_small]],
+                          f"{b0}K equals {s0}{s1_}, on one straight line, and {apex_big}, {apex_small} are on the parallel to it: "
+                          f"the triangles {b0}K{apex_big} and {s0}{s1_}{apex_small} are equal")
+            e2 = sub.step("I.38", [eK, par2, Rs[b0], K, Rs[s0], Rs[s1_], Rs["B"], Rs["B"], Rs["A"]],
+                          f"and B is on the parallel AB: the triangles {b0}KB and {s0}{s1_}B are equal")
+            w1 = sub.step("fig.area_split_tri", [Rs["B"], Rs[b0], Rs[b1], K], f"K is on {b0}{b1}: the triangle B{b0}{b1} is made up of B{b0}K and BK{b1}")
+            w2 = sub.step("fig.area_split_tri", [Rs[apex_big], Rs[b0], Rs[b1], K],
+                          f"K is on {b0}{b1}: the triangle {apex_big}{b0}{b1} is made up of {apex_big}{b0}K and {apex_big}K{b1}")
+            v1 = sub.step("ax.whole_part_sum", [w1], f"the whole triangle B{b0}{b1} is greater than its part B{b0}K")
+            v2 = sub.step("ax.whole_part_sum", [w2], f"the whole triangle {apex_big}{b0}{b1} is greater than its part {apex_big}{b0}K")
+            u = sub.step("ax.add_unequal", [pick(v1, gt([tri("B", b0, b1)], [tri("B", b0, "K")])),
+                                            pick(v2, gt([tri(apex_big, b0, b1)], [tri(apex_big, b0, "K")]))],
+                         f"adding: B{b0}{b1} and {apex_big}{b0}{b1} together are greater than B{b0}K and {apex_big}{b0}K together")
+            u = sub.step("ax.subst", [u, e1], f"put {s0}{s1_}{apex_small} for its equal {b0}K{apex_big}", out=tri(apex_big, b0, "K"))
+            u = sub.step("ax.subst", [u, e2], f"put {s0}{s1_}B for its equal {b0}KB", out=tri("B", b0, "K"))
+            sub.step("ax.absurd", [u, eq_], f"but B{b0}{b1} with {apex_big}{b0}{b1} equals B{s0}{s1_} with {apex_small}{s0}{s1_}: impossible")
+        return t.suppose(gt([seg(b0, b1)], [seg(s0, s1_)]), figure(big), [x, t.g("h2"), pL],
+                         f"suppose {b0}{b1} were greater than {s0}{s1_}", argue)
+
+    n1 = greater("EF", "GH", "C", "D")
+    n2 = greater("GH", "EF", "D", "C")
+    t.step("ax.trichotomy", [n1, n2], "EF is neither greater nor less than GH: they are equal")
+    return g, [("areas", t)]

@@ -131,6 +131,11 @@
    "kind": "domain",
    "weight": 1.0
   },
+  "D4379bb5b1deb": {
+   "in_scope": false,
+   "kind": "domain",
+   "weight": 0.0
+  },
   "D440d65355ed3": {
    "in_scope": true,
    "kind": "domain",
@@ -377,9 +382,9 @@
    "weight": 1.0
   },
   "Dbc5950567dd3": {
-   "in_scope": false,
+   "in_scope": true,
    "kind": "domain",
-   "weight": 0.0
+   "weight": 1.0
   },
   "Dc2c0329fd44e": {
    "in_scope": true,
@@ -1554,6 +1559,18 @@
    "rule": "c.I31.line",
    "weight": 0.0
   },
+  "anchor.aux:c.I42": {
+   "about": "c.I42 made for I.29.int, with the steps between, on given premises (note 147 §4)",
+   "checker": "aux",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "c.I42",
+   "weight": 0.0
+  },
   "anchor.aux:c.I44": {
    "about": "c.I44 made for I.41, with the steps between, on given premises (note 147 §4)",
    "checker": "aux",
@@ -1902,8 +1919,8 @@
    "rule": "ax.trans_unequal",
    "weight": 0.0
   },
-  "anchor.ax.trichotomy": {
-   "about": "one application of ax.trichotomy on given premises (P step 4 anchor, outside the support of D)",
+  "anchor.ax.trichotomy.gt": {
+   "about": "one application of ax.trichotomy.gt on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
    "constraints": [],
    "fixed": {},
@@ -1911,7 +1928,7 @@
    "kind": "anchor",
    "params": {},
    "requested": null,
-   "rule": "ax.trichotomy",
+   "rule": "ax.trichotomy.gt",
    "weight": 0.0
   },
   "anchor.ax.whole_part_ang": {
@@ -3222,8 +3239,8 @@
    "rule": "ax.trans_unequal",
    "weight": 0.0
   },
-  "anchor.pick:any:ax.trichotomy": {
-   "about": "one application of ax.trichotomy on given premises (P step 4 anchor, outside the support of D)",
+  "anchor.pick:any:ax.trichotomy.gt": {
+   "about": "one application of ax.trichotomy.gt on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
    "constraints": [],
    "fixed": {},
@@ -3231,7 +3248,7 @@
    "kind": "anchor",
    "params": {},
    "requested": null,
-   "rule": "ax.trichotomy",
+   "rule": "ax.trichotomy.gt",
    "weight": 0.0
   },
   "anchor.pick:any:ax.whole_part_ang": {
@@ -4048,6 +4065,9 @@
   ],
   "Dbb7c3d6058a0": [
    "f156c9dc5781cbf1cdc8d7582bd078fe031fd85f9e4face305de2fae5edbccf3"
+  ],
+  "Dbc5950567dd3": [
+   "60c7824be4600d3aa34e62a0b59a8dcdd53f217271d51d142a7a6b9671265c2d"
   ],
   "Dc2c0329fd44e": [
    "6c4bcf81f195f0af1fb8bf00eb123e25bf884df2f8dfd87a738acc4d1f8376ad"
@@ -5151,6 +5171,22 @@
     "rule": "c.I31.line"
    }
   },
+  "aux:c.I42": {
+   "aux": {
+    "for": [
+     "I.29.int"
+    ],
+    "skill": "choosing where to apply c.I42 (which points, lines or premises it takes, or where its object is made) so that the step it is made for can be applied after it; each problem poses the step with what it is for and the readings between them, the inputs of c.I42 left for the player to choose, and the problems range over the steps listed under for (note 147 §4; note 151 §4)",
+    "step": "c.I42"
+   },
+   "step": {
+    "aux": {
+     "at": "s9",
+     "for": "I.29.int"
+    },
+    "rule": "c.I42"
+   }
+  },
   "aux:c.I44": {
    "aux": {
     "for": [
@@ -5525,9 +5561,9 @@
     "rule": "ax.trans_unequal"
    }
   },
-  "ax.trichotomy": {
+  "ax.trichotomy.gt": {
    "step": {
-    "rule": "ax.trichotomy"
+    "rule": "ax.trichotomy.gt"
    }
   },
   "ax.whole_part_ang": {
@@ -7048,6 +7084,7 @@
     "ax.subst",
     "ax.subtract",
     "ax.trans",
+    "ax.trichotomy.eq",
     "c.I1",
     "c.I10",
     "c.I11",
@@ -7088,7 +7125,7 @@
     "ax.halves_unequal",
     "ax.subst",
     "ax.trans_unequal",
-    "ax.trichotomy",
+    "ax.trichotomy.gt",
     "ax.whole_part_ang",
     "ax.whole_part_seg",
     "ax.whole_part_sum",
@@ -7400,6 +7437,7 @@
     "ax.common",
     "ax.doubles",
     "ax.not_unequal",
+    "ax.trichotomy.eq",
     "c.I1",
     "c.I10",
     "c.I11",
@@ -7469,7 +7507,7 @@
     "ax.subtract_unequal",
     "ax.trans",
     "ax.trans_unequal",
-    "ax.trichotomy",
+    "ax.trichotomy.gt",
     "ax.whole_part_ang",
     "ax.whole_part_seg",
     "ax.whole_part_sum",
@@ -7516,6 +7554,9 @@
    "menu": [
     "I.13",
     "I.15",
+    "I.29.alt",
+    "I.29.ext",
+    "I.29.int",
     "I.32.cor1",
     "I.32.ext",
     "I.32.sum",
@@ -7687,7 +7728,7 @@
     "rule": "ax.trans_unequal"
    }
   },
-  "pick:any:ax.trichotomy": {
+  "pick:any:ax.trichotomy.gt": {
    "menu": [
     "I.20",
     "I.21",
@@ -7695,18 +7736,18 @@
     "ax.halves_unequal",
     "ax.subst",
     "ax.trans_unequal",
-    "ax.trichotomy",
+    "ax.trichotomy.gt",
     "ax.whole_part_seg",
     "ax.whole_part_sum",
     "def.III.5"
    ],
    "outcomes": {
-    "applies": "ax.trichotomy, on some binding, concludes the statement of the needed statement's kind that is needed; the player commits ax.trichotomy with that binding",
+    "applies": "ax.trichotomy.gt, on some binding, concludes the statement of the needed statement's kind that is needed; the player commits ax.trichotomy.gt with that binding",
     "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
-    "does_not_apply": "ax.trichotomy has a binding concluding a statement of the needed statement's kind, but none concluding the one needed; the player commits that ax.trichotomy is not the card (the production pick.not, its step carrying pick.card = ax.trichotomy)"
+    "does_not_apply": "ax.trichotomy.gt has a binding concluding a statement of the needed statement's kind, but none concluding the one needed; the player commits that ax.trichotomy.gt is not the card (the production pick.not, its step carrying pick.card = ax.trichotomy.gt)"
    },
    "step": {
-    "rule": "ax.trichotomy"
+    "rule": "ax.trichotomy.gt"
    }
   },
   "pick:any:ax.whole_part_ang": {
@@ -8303,6 +8344,7 @@
   },
   "pick:any:def.parallelogram": {
    "menu": [
+    "I.28.int",
     "I.30",
     "I.33",
     "c.I31.line",

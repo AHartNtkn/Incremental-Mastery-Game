@@ -122,22 +122,49 @@ def parallelogram_inner_triangle(params):
     g = place([("A", (0, 0)), ("B", (ab, 0)), ("C", C0), ("D", D0), ("P", P0), ("Q", Q0)], params["turn_deg"])
     g.update(segs("AB", "BC", "CD", "DA", "BD", "AP", "AQ", "PQ"))
     g.update(h1=["pg", P.fig_name("pg", "ABCD")], goal=gt([tri("A", "B", "D")], [tri("A", "P", "Q")]))
-    t, (A, B, C, D, Pp, Q) = setup(g, *"ABCDPQ")
-    pAB = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AB and DC of the parallelogram are parallel",
-                 result=P.par("AB", "CD"))
-    t.step("g.join", [B, Q], "join BQ")
-    k = t.step("I.37", [pAB, A, B, D, Q],
-               "the triangles ABD and ABQ are on the same base AB and between the same parallels AB and DC: they are equal")
-    X, fX, _ = parallel_meet(t, Pp, A, Q, A, B, "X", "sAB", line_reason="through P draw a straight line parallel to AQ")
-    t.step("g.join", [Q, X], "join QX")
-    k2 = t.step("I.37", [fX, A, Q, Pp, X],
-                "the triangles AQP and AQX are on the same base AQ and between the same parallels AQ and XP: they are equal")
-    w = t.step("fig.area_split_tri", [Q, A, B, X], "X is on AB: the triangle QAB is made up of QAX and QXB")
-    v = t.step("ax.whole_part_sum", [w], "the whole triangle ABQ is greater than its part AQX")
-    v = t.step("ax.trans_unequal", [pick(v, gt([tri("A", "B", "Q")], [tri("A", "Q", "X")])), k2],
-               "AQX equals APQ, so the triangle ABQ is greater than APQ")
-    t.step("ax.trans_unequal", [v, k], "ABQ equals ABD, so the triangle ABD is greater than APQ")
-    return g, [("same_base", t)]
+    def through_p(t, A, B, C, D, Pp, Q):
+        pAB = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AB and DC of the parallelogram are parallel",
+                     result=P.par("AB", "CD"))
+        t.step("g.join", [B, Q], "join BQ")
+        k = t.step("I.37", [pAB, A, B, D, Q],
+                   "the triangles ABD and ABQ are on the same base AB and between the same parallels AB and DC: they are equal")
+        X, fX, _ = parallel_meet(t, Pp, A, Q, A, B, "X", "sAB", line_reason="through P draw a straight line parallel to AQ")
+        t.step("g.join", [Q, X], "join QX")
+        k2 = t.step("I.37", [fX, A, Q, Pp, X],
+                    "the triangles AQP and AQX are on the same base AQ and between the same parallels AQ and XP: they are equal")
+        w = t.step("fig.area_split_tri", [Q, A, B, X], "X is on AB: the triangle QAB is made up of QAX and QXB")
+        v = t.step("ax.whole_part_sum", [w], "the whole triangle ABQ is greater than its part AQX")
+        v = t.step("ax.trans_unequal", [pick(v, gt([tri("A", "B", "Q")], [tri("A", "Q", "X")])), k2],
+                   "AQX equals APQ, so the triangle ABQ is greater than APQ")
+        t.step("ax.trans_unequal", [v, k], "ABQ equals ABD, so the triangle ABD is greater than APQ")
+
+    def through_q(t, A, B, C, D, Pp, Q):
+        pAD = t.step("def.parallelogram", [t.g("h1")], "the opposite sides AD and BC of the parallelogram are parallel",
+                     result=P.par("AD", "BC"))
+        t.step("g.join", [D, Pp], "join DP")
+        k = t.step("I.37", [pAD, A, D, B, Pp],
+                   "the triangles ADB and ADP are on the same base AD and between the same parallels AD and BC: they are equal")
+        Y, fY, _ = parallel_meet(t, Q, A, Pp, A, D, "Y", "sAD", line_reason="through Q draw a straight line parallel to AP")
+        t.step("g.join", [Pp, Y], "join PY")
+        k2 = t.step("I.37", [fY, A, Pp, Q, Y],
+                    "the triangles APQ and APY are on the same base AP and between the same parallels AP and YQ: they are equal")
+        w = t.step("fig.area_split_tri", [Pp, A, D, Y], "Y is on AD: the triangle PAD is made up of PAY and PYD")
+        v = t.step("ax.whole_part_sum", [w], "the whole triangle ADP is greater than its part APY")
+        v = t.step("ax.trans_unequal", [pick(v, gt([tri("A", "D", "P")], [tri("A", "P", "Y")])), k2],
+                   "APY equals APQ, so the triangle ADP is greater than APQ")
+        t.step("ax.trans_unequal", [v, k], "ADP equals ADB, so the triangle ABD is greater than APQ")
+
+    # The method's free choice (note 64 J6): the parallel through P, or else through Q, whichever first
+    # keeps every reading clear of the margin
+    for name, method in (("same_base", through_p), ("same_base_at_q", through_q)):
+        t, pts_ = setup(g, *"ABCDPQ")
+        try:
+            method(t, *pts_)
+        except ValueError as err:
+            if "within the margin" not in str(err) or method is through_q:
+                raise
+            continue
+        return g, [(name, t)]
 
 
 # ---------------------------------------------------------------- rhombus_greatest_given_diagonals

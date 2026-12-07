@@ -572,17 +572,19 @@ class Trichotomy(unittest.TestCase):
         AB, CD = [P.seg("A", "B")], [P.seg("C", "D")]
         ne = ["not", P.eq(AB, CD)]
         nl = ["not", P.gt(CD, AB)]
-        self.assertEqual(run("ax.trichotomy", [ne, nl]), P.gt(AB, CD))
-        self.assertEqual(run("ax.trichotomy", [nl, ne]), P.gt(AB, CD))
+        self.assertEqual(run("ax.trichotomy.gt", [ne, nl]), P.gt(AB, CD))
+        self.assertEqual(run("ax.trichotomy.gt", [nl, ne]), P.gt(AB, CD))
         # arcs, as in the converse of III.28's argument
         u, w = ["u:OAAXB"], ["u:OAAZC"]
-        self.assertEqual(run("ax.trichotomy", [["not", P.eq(u, w)], ["not", P.gt(w, u)]]), P.gt(u, w))
+        self.assertEqual(run("ax.trichotomy.gt", [["not", P.eq(u, w)], ["not", P.gt(w, u)]]), P.gt(u, w))
         with self.assertRaises(AssertionError):      # not the same two magnitudes
-            run("ax.trichotomy", [ne, ["not", P.gt([P.seg("E", "F")], AB)]])
+            run("ax.trichotomy.gt", [ne, ["not", P.gt([P.seg("E", "F")], AB)]])
         with self.assertRaises(AssertionError):      # an inequality held, not denied
-            run("ax.trichotomy", [ne, P.gt(CD, AB)])
-        self.assertEqual(P.RELATION["ax.trichotomy"], ">")
-        self.assertIn("ports", P.PRODUCTIONS["ax.trichotomy"])
+            run("ax.trichotomy.gt", [ne, P.gt(CD, AB)])
+        self.assertEqual(P.RELATION["ax.trichotomy.gt"], ">")
+        self.assertEqual(run("ax.trichotomy.eq", [["not", P.gt(AB, CD)], ["not", P.gt(CD, AB)]]), P.eq(AB, CD))
+        self.assertIn("ports", P.PRODUCTIONS["ax.trichotomy.gt"])
+        self.assertIn("ports", P.PRODUCTIONS["ax.trichotomy.eq"])
 
 
 if __name__ == "__main__":

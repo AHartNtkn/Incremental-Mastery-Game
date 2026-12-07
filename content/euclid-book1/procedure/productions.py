@@ -2425,7 +2425,8 @@ reg("I.26.asa", "infer", arity=9, run=lambda v: _I26(v, "asa"))
 reg("I.26.aas", "infer", arity=9, run=lambda v: _I26(v, "aas"))
 # a statement whose cases are separate skills: the step names the statement, and the case its inputs
 # satisfy is the production applied (tools/trace.py)
-CASES = {"I.26": ("I.26.asa", "I.26.aas"), "I.28": ("I.28.int", "I.28.ext")}
+CASES = {"I.26": ("I.26.asa", "I.26.aas"), "I.28": ("I.28.int", "I.28.ext"),
+         "ax.trichotomy": ("ax.trichotomy.gt", "ax.trichotomy.eq")}
 reg("I.27", "infer", arity=7, run=_I27)
 reg("I.28.int", "infer", arity=7, run=_I28_int)
 reg("I.29.alt", "infer", arity=None, extras=7, run=_I29)
@@ -4424,8 +4425,10 @@ CIRCLE_KINDS = ("on", "in", "out", "touch", "touch_out", "touch_in", "segment", 
 #     greater (note 134 §3 step 0: Π holds the principle Book I uses)
 
 def _trichotomy(v):
-    """Input: the denial that X equals Y and the denial that Y is greater than X,
-    in either order. Concludes X greater than Y."""
+    """Of two magnitudes, either they are equal or one is the greater: two of
+    the three denied, the third holds. This case: the denial that X equals Y
+    and the denial that Y is greater than X, in either order; concludes X
+    greater than Y."""
     f, g = v[0], v[1]
     for d, u in ((f, g), (g, f)):
         if d[0] == "not" and u[0] == "not" and d[1][0] == "=" and u[1][0] == ">":
@@ -4435,7 +4438,17 @@ def _trichotomy(v):
     raise AssertionError("not a denied equality and a denied inequality")
 
 
-reg("ax.trichotomy", "infer", arity=2, run=_trichotomy)
+def _trichotomy_eq(v):
+    """The case of the same statement: the denials that X is greater than Y
+    and that Y is greater than X; concludes X equal to Y."""
+    d, u = v[0], v[1]
+    assert d[0] == "not" and u[0] == "not" and d[1][0] == ">" and u[1][0] == ">", "not two denied inequalities"
+    assert [d[1][1], d[1][2]] == [u[1][2], u[1][1]], "the denials are not of the same two magnitudes either way"
+    return eq(d[1][1], d[1][2])
+
+
+reg("ax.trichotomy.gt", "infer", arity=2, run=_trichotomy)
+reg("ax.trichotomy.eq", "infer", arity=2, run=_trichotomy_eq)
 
 
 # --- quad: the common figure and the denial of a denial (Euclid uses both:
@@ -4631,7 +4644,8 @@ DECL = {
     "ax.common_figure": ([_P3, _P4], {"=:t", "=:q"}),
     "ax.not_not": ([[F]], None),
     # --- segs: neither equal nor less, therefore greater
-    "ax.trichotomy": ([[F, F]], None),
+    "ax.trichotomy.gt": ([[F, F]], None),
+    "ax.trichotomy.eq": ([[F, F]], None),
 }
 
 
@@ -4840,7 +4854,7 @@ RELATION = {"ax.trans": "=", "ax.add": "=", "ax.subtract": "=", "ax.halves": "="
             "ax.add_unequal": ">", "ax.trans_unequal": ">", "ax.subtract_unequal": ">",
             "ax.halves_unequal": ">", "ax.whole_part_sum": ">",
             # --- segs
-            "ax.trichotomy": ">"}
+            "ax.trichotomy.gt": ">", "ax.trichotomy.eq": "="}
 
 for _r, (_ports, _kinds) in DECL.items():
     _p = PRODUCTIONS[_r]
