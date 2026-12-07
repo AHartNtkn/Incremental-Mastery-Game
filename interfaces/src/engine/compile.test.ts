@@ -3,7 +3,7 @@
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
 import { compileItem, componentOf, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
-import { atLesson, freshSize, freshWorst, memberRate, within } from "./skillfree";
+import { atLesson, freshSize, freshWorst, memberRate, opening, within } from "./skillfree";
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
@@ -582,6 +582,12 @@ describe("skill-free pass of a group (theory/136)", () => {
     expect(freshSize(gated, 0.05)).toBe(5);
     expect(within(gated, atLesson(gated)).classes).toEqual(Array.from({ length: 10 }, () => 0));
     expect(freshSize(within(gated, atLesson(gated)), 0.05)).toBeUndefined();
+  });
+  it("a choice whose every problem needs another skill is sized on those posable with the worked example's", () => {
+    const d = { classes: [0, 1, 2, 3], accepts: [[0], [1], [2], [3]], g1: 0.01, sheet: false, needs: { 0: ["a"], 1: ["a"], 2: ["b"], 3: ["a", "b"] } };
+    expect([0, 1, 2, 3].filter(atLesson(d))).toEqual([0, 1]);
+    expect(opening(d)).toEqual([["a"], ["b"]]);
+    expect(opening({ ...d, needs: { 2: ["b"] } })).toBeUndefined();
   });
 });
 

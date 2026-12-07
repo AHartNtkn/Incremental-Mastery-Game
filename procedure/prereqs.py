@@ -58,3 +58,19 @@ def needs_of(nodes, base, nid, used):
     need -= under
     inside = below(nodes, nid) | need | under
     return sorted(need), inside
+
+
+def least(needs):
+    """The indices of the problems (by their `needs`, lists of skills) whose prerequisite set contains no other
+    problem's strictly: the ones a lesson can open on (design.md A5). Where some problem needs nothing, those
+    that need nothing."""
+    sets = [frozenset(n or ()) for n in needs]
+    return [i for i, s in enumerate(sets) if not any(t < s for t in sets)]
+
+
+def floor(needs):
+    """How many problems are posable to a player who has just opened the lesson and learned nothing more, at
+    the fewest: over each least prerequisite set, the problems whose sets it covers. Where some problem needs
+    nothing, the problems that need nothing. This is the count held to POOL_PROBLEMS."""
+    sets = [frozenset(n or ()) for n in needs]
+    return min((sum(t <= sets[i] for t in sets) for i in least(needs)), default=0)

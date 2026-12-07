@@ -38,5 +38,19 @@ class Needs(unittest.TestCase):
             PR.needs_of(NODES, BASE, "A", {"a", "z"})
 
 
+class Opening(unittest.TestCase):
+    def test_a_problem_needing_nothing_opens_with_the_prerequisites(self):
+        needs = [None, ["C"], [], ["C", "D"]]
+        self.assertEqual(PR.least(needs), [0, 2])
+        self.assertEqual(PR.floor(needs), 2)
+
+    def test_a_choice_opens_on_each_least_set_and_counts_the_fewest(self):
+        # every problem serves some other step: on C, on D, on C and D
+        needs = [["C"], ["C"], ["D"], ["C", "D"], ["C"]]
+        self.assertEqual(PR.least(needs), [0, 1, 2, 4])
+        # a player holding only D can be posed one problem; only C, three
+        self.assertEqual(PR.floor(needs), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

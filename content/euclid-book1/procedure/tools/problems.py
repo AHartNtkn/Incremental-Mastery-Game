@@ -28,13 +28,13 @@ make), refusing a problem loudly with the reason, for the writer to rewrite:
     side never sees (procedure/tasks.md). A step's problem taken from a sampled figure is refused too.
 
 Over the set it reports, without refusing, the cases of the skill no problem shows (every unit it contains,
-every option of every decision in it, every taught method) and SHORT by n where fewer than POOL_PROBLEMS
-problems need nothing beyond the node's own prerequisites (theory/129): only those are posable from the lesson
-on, whatever else the player has learned.
+every option of every decision in it, every taught method) and SHORT by n where a player who has just opened
+the lesson and learns nothing more can be posed fewer than POOL_PROBLEMS problems, at the fewest
+(procedure/prereqs.py floor; theory/129).
 
 solved/<node>.json holds each problem's worked solutions in the bank's format, as seeds 1..n. Seed 1, the
-worked example, is the problem that shows the most of the skill among those that need nothing beyond its own
-prerequisites (it is shown at the lesson; a set with none is refused), lettered as the family states it; every
+worked example, is the problem that shows the most of the skill among those the lesson can open on (procedure/prereqs.py
+least: it is shown when the lesson opens), lettered as the family states it; every
 other problem's points are renamed (tools/relabel.py: a set that letters every figure alike is passed by
 copying the worked example's gestures, note 139), with its family's statement renamed the same way
 (`posed`) and replayed by the same checks. A step's problem states its own goal (`own`).
@@ -273,9 +273,9 @@ def build(node, nodes, base, written, got):
             seeds.append({**r, "why": p.get("why", ""), **({"needs": needs} if needs else {})})
         except Refused as e:
             refused.append(f"problem {k + 1} ({p.get('why', '')[:60]}): {e}")
-    own = [i for i, e in enumerate(seeds) if not e.get("needs")]
-    if seeds and not own:
-        refused.append("every problem needs skills beyond the skill's own prerequisites, so the lesson has no worked example")
+    # the worked example is shown when the lesson opens, so it is one of the problems the lesson can open on
+    # (procedure/prereqs.py least): one that needs nothing beyond the skill's own prerequisites where any does
+    own = PR.least([e.get("needs") for e in seeds])
     if own:
         first = max(own, key=lambda i: (len(shows(seeds[i])), -i))
         seeds = [seeds[first]] + seeds[:first] + seeds[first + 1:]
@@ -284,7 +284,7 @@ def build(node, nodes, base, written, got):
     seeds = relabelled(fid, seeds)
     return {"node": node["id"], "family": fid, "seeds": seeds,
             "uncovered": sorted(c for c, v in cases.items() if not v),
-            **({"short": POOL_PROBLEMS - posable} if (posable := sum(not e.get("needs") for e in seeds)) < POOL_PROBLEMS else {})}, refused
+            **({"short": POOL_PROBLEMS - posable} if (posable := PR.floor([e.get("needs") for e in seeds])) < POOL_PROBLEMS else {})}, refused
 
 
 

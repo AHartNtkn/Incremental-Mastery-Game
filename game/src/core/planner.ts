@@ -18,6 +18,9 @@ export class Model {
   readonly K: number[][];
   readonly OLD: number[][];
   readonly PRE: number[][];
+  /** Per node, the sets of skills one of which must also be learned before its lesson opens, where none of its
+   *  problems can be posed with its prerequisites alone (Node.opens; design.md A5); empty where it opens with them. */
+  readonly OPENS: number[][][];
   /** The own units of every skill below each node (its prerequisites, transitively): all must be mastered
    *  before its lesson is offered (design.md "Philosophy: mastery learning", the frontier). */
   readonly BELOW: number[][];
@@ -46,6 +49,7 @@ export class Model {
     this.K = nodes.map((n) => [...new Set([this.unitIdx.get(n.unit)!, ...n.components.map((c) => this.unitIdx.get(c)!)])]);
     this.OLD = this.K.map((k, i) => k.filter((u) => u !== this.own[i]));
     this.PRE = nodes.map((n) => n.prereqs.map((p) => idx.get(p)!));
+    this.OPENS = nodes.map((n) => (n.opens ?? []).map((set) => set.map((p) => idx.get(p)!)));
     const below: (Set<number> | undefined)[] = [];
     const visit = (i: number): Set<number> => below[i] ??= new Set(this.PRE[i].flatMap((p) => [this.own[p], ...visit(p)]));
     this.BELOW = nodes.map((_, i) => [...visit(i)]);
@@ -96,9 +100,13 @@ export function skillP(m: Model, st: SimState, t = st.t): Float64Array {
   return P;
 }
 
+/** Whether some problem of node i's lesson can be posed: beyond its prerequisites, every skill of one of its
+ *  OPENS sets learned (a problem is posed once the player has learned every skill it needs, design.md A5). */
+export const opens = (m: Model, st: SimState, i: number) => !m.OPENS[i].length || m.OPENS[i].some((set) => set.every((p) => nodeLearned(m, st, p)));
+
 export function frontier(m: Model, st: SimState): number[] {
   const out: number[] = [];
-  for (let i = 0; i < m.N; i++) if (!nodeLearned(m, st, i) && m.BELOW[i].every((u) => st.mastered[u] === 1)) out.push(i);
+  for (let i = 0; i < m.N; i++) if (!nodeLearned(m, st, i) && m.BELOW[i].every((u) => st.mastered[u] === 1) && opens(m, st, i)) out.push(i);
   return out;
 }
 

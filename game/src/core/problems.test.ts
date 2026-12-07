@@ -154,3 +154,36 @@ describe("a problem's own prerequisites (P, locked, \"Made for this skill\")", (
     expect(sized({ ...g, sites: { ...g.sites, [other]: "built" } })).toBe(model.reviewMin[0] * groupSize(gated, met, 0, all));
   });
 });
+
+describe("a lesson opens once one of its problems can be posed (design.md A5)", () => {
+  it("offers a choice whose every problem serves another step only once one such step is learned", async () => {
+    const { normalize } = await import("../content/schema");
+    const { STUB } = await import("../content/stub-package");
+    const { Model, SimState, frontier } = await import("./planner");
+    const { advance, lessonChoices, newGame } = await import("./game");
+    const plain = normalize(STUB);
+    const id = (k: string) => plain.findIndex((n) => n.id === k);
+    // multf has no prerequisites; each of its problems needs add, or both sub and area
+    const item = plain[id("multf")].lessonItems[0];
+    const draw: Draw = { classes: [0, 1, 2], accepts: [[0], [1], [2]], g1: 0.01, sheet: false, needs: { 0: ["add"], 1: ["sub", "area"], 2: ["add", "sub"] } };
+    const pkg = { ...STUB, items: { ...STUB.items, [item]: { ...STUB.items[item], draw } } };
+    const nodes = normalize(pkg), model = new Model(nodes);
+    expect(nodes[id("multf")].opens).toEqual([["add"], ["area", "sub"]]);
+    // one problem that needs nothing more and the lesson opens with the prerequisites
+    const open = normalize({ ...STUB, items: { ...STUB.items, [item]: { ...STUB.items[item], draw: { ...draw, needs: { 0: ["add"] } } } } });
+    expect(open[id("multf")].opens).toBeUndefined();
+    const learned = (...ks: string[]) => {
+      const st = SimState.from(model, {}, 0);
+      for (const k of ks) { st.learned[model.own[id(k)]] = 1; st.mastered[model.own[id(k)]] = 1; }
+      return frontier(model, st).map((i) => nodes[i].id);
+    };
+    expect(learned()).not.toContain("multf");
+    expect(learned("add")).toContain("multf");
+    expect(learned("area")).not.toContain("multf");
+    expect(learned("area", "sub")).toContain("multf");
+    // the game's offer is the same frontier
+    const g = advance(newGame("stub", nodes), nodes, model);
+    expect(lessonChoices(g, nodes, model)).not.toContain("multf");
+    expect(lessonChoices(g, nodes, model)).toContain("add");
+  });
+});

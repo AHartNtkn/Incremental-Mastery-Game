@@ -5,6 +5,7 @@
 
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item } from "../../../interfaces/src/engine/types";
+import { least, opening } from "../../../interfaces/src/engine/skillfree";
 import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
 import type { CoinSchedule } from "../core/coin-schedule";
 import type { Instrument } from "../../../interfaces/src/render/ItemView";
@@ -124,6 +125,10 @@ export type Node = {
   lessonItems: string[];
   gateItems: string[];
   reviewItems: string[];
+  /** Where none of the lesson's problems can be posed with the skill's prerequisites alone (a choice whose
+   *  every problem serves some other step, design.md A5): the sets of skills one of which must also be learned
+   *  before the lesson opens, from its problems' own prerequisites (engine/skillfree.ts opening). */
+  opens?: string[][];
   /** Standard minutes: τ = U from procedure/durations.py (theory/44); the simulator's formula only when the DAG gives none. */
   lessonMin: number;
   reviewMin: number;
@@ -144,9 +149,13 @@ export function normalize(pkg: ContentPackage): Node[] {
     const review = n.review ?? itemsOf(n.id, "review");
     const comps = n.components?.length ? n.components : [unit];
     const m = n.minutes ?? n.est_minutes ?? {};
+    // the lesson poses its lesson item and its scored item, so it opens once a problem of each is posable
+    const lessonItems = lesson.length ? lesson : gate;
+    const ways = [...new Set([lessonItems[0], gate[0]].filter(Boolean))].map((id) => opening(pkg.items[id]?.draw)).filter((x): x is string[][] => !!x);
+    const opens = ways.length ? least(ways.reduce((a, b) => a.flatMap((x) => b.map((y) => [...new Set([...x, ...y])].sort())))) : undefined;
     return {
       id: n.id, title: n.title, unit, prereqs: n.prereqs ?? [], components: comps,
-      lessonItems: lesson.length ? lesson : gate, gateItems: gate, reviewItems: review.length ? review : gate,
+      lessonItems, gateItems: gate, reviewItems: review.length ? review : gate, ...(opens ? { opens } : {}),
       // Defaults are the simulator's standard durations (sim/mastery_sim.py).
       lessonMin: m.lesson ?? STUB_LESSON_MIN + STUB_MIN_PER_UNIT * comps.length,
       reviewMin: m.review ?? STUB_REVIEW_MIN + STUB_MIN_PER_UNIT * comps.length,
@@ -155,6 +164,7 @@ export function normalize(pkg: ContentPackage): Node[] {
   const ids = new Set(nodes.map((n) => n.id));
   for (const n of nodes) {
     for (const p of n.prereqs) if (!ids.has(p)) throw new Error(`node ${n.id}: unknown prerequisite ${p}`);
+    for (const p of (n.opens ?? []).flat()) if (!ids.has(p)) throw new Error(`node ${n.id}: a problem needs unknown skill ${p}`);
     for (const it of [...n.gateItems, ...n.lessonItems, ...n.reviewItems]) if (!resolveItem(pkg, it)) console.warn(`node ${n.id}: item ${it} has no module yet`);
   }
   return nodes;

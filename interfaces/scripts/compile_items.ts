@@ -189,10 +189,9 @@ const bank: (BankProblem & { node?: string; posed?: Posed })[] = solvedFiles.fil
   .map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family), ...(f.seeds[0].posed ? { posed: f.seeds[0].posed } : {}) }) as BankProblem & { node?: string; posed?: Posed })
   .filter((q) => !onlyFamily || q.family === onlyFamily);
 if (onlyFamily && !bank.length) refuse(`no problems of family ${onlyFamily}`);
-// the worked example is shown at the lesson, so it needs nothing beyond the skill's own prerequisites; a step
-// posed whole poses its whole domain together, so none of its problems can wait for other skills (theory/137)
+// a step posed whole poses its whole domain together, so none of its problems can wait for other skills
+// (theory/137)
 for (const f of solvedFiles) {
-  if (f.seeds[0]?.needs?.length) refuse(`${f.family}: the worked example (the first problem of solved/${f.node ?? f.family}.json) needs ${f.seeds[0].needs.join(", ")}, beyond the skill's own prerequisites; the problems stage puts one that needs none first`);
   if (f.whole && f.seeds.some((x) => x.needs?.length)) refuse(`${f.family}: a step posed whole has a problem with prerequisites of its own`);
 }
 
@@ -312,7 +311,10 @@ for (const q of bank) {
     const inst = instancesOf(q.family);
     // the item poses every stored problem of its family but its own (index_source.ts othersOf), at seeds 1..
     const others = inst?.seeds.filter((x) => JSON.stringify(x.givens) !== JSON.stringify(q.givens)) ?? [];
-    if (others.length) {
+    const ownNeeds = inst?.seeds[0]?.needs;
+    // a draw where there are other problems, or where the one problem has prerequisites of its own (the lesson
+    // opens on them, game/src/content/schema.ts opens)
+    if (others.length || ownNeeds?.length) {
       const asProblem = (x: (typeof others)[number]) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem;
       const pool = [q, ...others.map(asProblem)];
       // a problem's answers: each stored solution's results on the steps that are not constant (theory/135)
@@ -328,10 +330,10 @@ for (const q of bank) {
       const sheet = !steps.some((st) => base.includes(st.rule)) && steps.some((st) => !constantSet.has(st.rule));
       // a step with a declared finite domain is posed whole, every stored problem together (theory/137)
       // a problem with prerequisites of its own is drawn only once they are learned (engine/skillfree.ts posable)
-      const needs = Object.fromEntries([undefined, ...others.map((x) => x.needs)].flatMap((x, k) => (x?.length ? [[k, x]] : [])));
+      const needs = Object.fromEntries([ownNeeds, ...others.map((x) => x.needs)].flatMap((x, k) => (x?.length ? [[k, x]] : [])));
       draw = { classes, accepts: accepts.map((a) => a.sort((x, y) => x - y)), g1: g, sheet, ...(inst?.whole ? { whole: true } : {}), ...(Object.keys(needs).length ? { needs } : {}) };
-      // the worked example's group is posed at the lesson, so it is sized on the problems posable there and
-      // drawn from them
+      // the worked example's group is posed at the lesson, so it is sized on the problems posable there to a
+      // player who can be posed the worked example, and drawn from them (engine/skillfree.ts atLesson)
       const open = atLesson(draw);
       const distinct = new Set(pool.filter((_, k) => open(k)).map((p) => JSON.stringify(p.givens))).size;
       let n = freshSize(within(draw, open), MAX_GUESS) ?? (g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1);

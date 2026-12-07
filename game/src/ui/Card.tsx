@@ -87,8 +87,10 @@ export function Card(props: {
     const met: Record<number, UnitMem> = { ...props.problems[id] };
     for (const q of before) if (q?.id === id) for (const s of q.seeds) met[s] = { s: Number.MAX_VALUE, last: props.now };
     if (!it?.at) { const s = seed(); return { id, item: it!, seed: s, seeds: [] }; }
-    if (walk) return { id, item: it, seed: 0, seeds: it.members ?? [0] };
     const open = it.draw ? posable(it.draw, props.learned) : () => true;
+    // the worked example's own group where the player can be posed it; otherwise (a choice whose problems each
+    // serve some other step, design.md A5) a posing drawn from the problems the player can be posed, walked
+    if (walk && (it.members ?? [0]).every(open)) return { id, item: it, seed: 0, seeds: it.members ?? [0] };
     if (it.draw && it.group) {
       const drawn = scoredDraw(it.draw, met, props.now, MAX_GUESS, open);
       const g = drawn.length > 1 ? it.group(drawn) : undefined;

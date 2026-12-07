@@ -26,15 +26,40 @@ export type Draw = { classes: number[]; accepts: number[][]; g1: number; sheet: 
   /** Per seed whose problem has prerequisites of its own (P, locked, "Made for this skill"): the skills beyond
    *  the item's skill and its prerequisites that the problem needs (content/<subject>/procedure/solved,
    *  procedure/prereqs.py). It is posed only once the player has learned all of them; a seed not listed
-   *  needs none. The worked example (seed 0) and its group are never listed: they are shown at the lesson. */
+   *  needs none. The worked example's group (Item.members) needs nothing beyond the worked example's own. */
   needs?: Record<number, string[]> };
 
 /** Which seeds can be posed to a player who has learned exactly the skills `learned` accepts. */
 export const posable = (d: Draw, learned: (skill: string) => boolean) => (seed: number): boolean => (d.needs?.[seed] ?? []).every(learned);
 
-/** Which seeds can be posed at the skill's lesson, whatever else the player has learned: those that need
- *  nothing beyond the skill's own prerequisites. */
-export const atLesson = (d: Draw) => (seed: number): boolean => !d.needs?.[seed]?.length;
+/** Which seeds can be posed at the skill's lesson to a player who can be posed the worked example (seed 0) and
+ *  has learned nothing more: those whose prerequisites are among its. For most skills the worked example needs
+ *  nothing beyond the skill's own prerequisites, and these are the problems that need nothing either. */
+export const atLesson = (d: Draw) => {
+  const own = new Set(d.needs?.[0] ?? []);
+  return (seed: number): boolean => (d.needs?.[seed] ?? []).every((k) => own.has(k));
+};
+
+/** The sets of skills one of which a player must have learned before any of the item's problems can be posed
+ *  (design.md A5: a lesson opens once one of its problems is posable): the least of its problems' prerequisite
+ *  sets, none containing another. Undefined where some problem needs nothing beyond the skill's own
+ *  prerequisites, so the item opens with them. */
+export function opening(d: Draw | undefined): string[][] | undefined {
+  if (!d) return undefined;
+  const sets = d.classes.map((_, s) => [...new Set(d.needs?.[s] ?? [])].sort());
+  return least(sets);
+}
+
+/** The sets none of which contains another, each once, from `sets`; undefined where one is empty. */
+export function least(sets: string[][]): string[][] | undefined {
+  if (sets.some((x) => !x.length)) return undefined;
+  const within = (a: string[], b: string[]) => a.every((k) => b.includes(k));
+  const out: string[][] = [];
+  for (const x of [...sets].sort((a, b) => a.length - b.length || a.join().localeCompare(b.join()))) {
+    if (!out.some((y) => within(y, x))) out.push(x);
+  }
+  return out;
+}
 
 /** The draw restricted to the seeds `open` accepts, for the counts over its problems (freshWorst, freshSize,
  *  wholeRate): its seeds are renumbered, so it never names a problem. */
