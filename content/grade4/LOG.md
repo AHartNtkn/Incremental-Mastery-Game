@@ -1520,21 +1520,22 @@ failed the translation on one high finding and three medium ones.
     nothing there), and a division done by moving digits was not counted
     as a form of the division the choice was for. The 12 recognitions now
     list their results (`options`), and a yes or no no longer passes as the
-    number 1 (`productions.same`). A shortcut is a route that passes more
-    than MAX_GUESS of the skill's instances, copying included (note 158 §3,
-    as the search's owner corrected it). The anchor chooser
+    number 1 (`productions.same`). A shortcut is a route that passes every
+    instance of the skill (its stored applications and declared domain)
+    and is not the skill itself; a route that passes only some is held by
+    the posing's group (note 136) and reported as `partial`, and one whose
+    answer is made by moves from givens or held parts on every instance, or
+    is one value on all of them (note 135), is the skill repeated (note 158
+    §3, as the search's owner settled it). The anchor chooser
     (`tools/split_anchor.py`) takes, for every skill, the first stored
     occurrence in its order of preference whose anchor the search finds no
     shortcut for, under the units used with the skill and those the anchor
     does beyond it. Pictures given as lists showed their counts as numbers
     on the page; they are drawn now (`catalog.draw`: a shape is
     {parts, shaded}, a protractor reading {inner, outer}, two rays
-    {rays}), with the productions and checkers that read them. Now 165
-    nodes are certified, 24 searches stop at the limit, and 34 gates have a
-    shortcut no stored occurrence avoids (`procedure/routes.json`, note
-    158 §4): skills whose answer is a given, a part of one or the givens
-    rearranged (25, of them 14 where-steps that choose a value to copy); a
-    digit read off a number written in the chart (`pv.ones`,
-    `pv.tens_count`, `pv.div10`, `aux:round_digit:digits[j]`); and five
-    where-steps whose every occurrence shows a value a held step reaches.
+    {rays}), with the productions and checkers that read them. Now 176
+    nodes are certified, 27 searches stop at the limit, and 20 gates have a
+    shortcut (`procedure/routes.json`, note 158 §4), all where-steps and
+    picks judged on their own problem alone until their other occurrences
+    are instances (note 158 §5).
     The bag is unchanged: 223 skills, 238 edges.
