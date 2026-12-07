@@ -1,56 +1,40 @@
 {
  "id": "anchor-aux-rel.perimeter-e1f47b",
  "family": "step:aux:rel.perimeter",
- "numbers": "sampled (the work of W-area_perimeter-gate before step s4)",
+ "numbers": "sampled (the work of rect_perimeter_units.740790e5 before step s2)",
  "params": {
   "inputs": [
-   "given:story#1",
    "given:story#0",
-   "given:s3"
+   "given:s1"
   ],
   "rule": "rel.perimeter"
  },
  "givens": {
-  "l": 7,
-  "w": 3,
+  "l": 5,
+  "w": 4,
+  "unit": "inches",
   "story": [
    {
-    "text": "A rectangle is 7 units long and 3 units wide.",
-    "asks": []
-   },
-   {
-    "text": "How many square units cover it, and how many units is it around it?",
+    "text": "A rectangle is 5 inches long and 4 inches wide. What is its perimeter, and in what unit?",
     "asks": [
-     {
-      "situation": "area",
-      "q": [
-       7,
-       3
-      ]
-     },
      {
       "situation": "perimeter",
       "q": [
-       7,
-       3,
-       7,
-       3
+       5,
+       4,
+       5,
+       4
       ]
      }
-    ]
+    ],
+    "unit": "inches"
    }
   ],
   "s1": [
-   "×",
-   7,
-   3
-  ],
-  "s2": 21,
-  "s3": [
-   7,
-   3,
-   7,
-   3
+   5,
+   4,
+   5,
+   4
   ]
  },
  "traces": [
@@ -62,16 +46,15 @@
      "id": "s1",
      "rule": "rel.perimeter",
      "inputs": [
-      "given:story#1",
       "given:story#0",
-      "given:s3"
+      "given:s1"
      ],
      "result": [
       "+",
-      7,
-      3,
-      7,
-      3
+      5,
+      4,
+      5,
+      4
      ],
      "reason": "the distance around is the sum of the 4 sides",
      "aux": {

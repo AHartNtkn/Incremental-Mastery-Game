@@ -42,7 +42,7 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term_at",
      "inputs": [
       "step:s1#3",
       "step:s2"
@@ -50,7 +50,7 @@
      "result": 7000,
      "reason": "a 7 in the thousands is worth 7,000",
      "aux": {
-      "op": "pv.term_thousands"
+      "op": "pv.term_at"
      }
     },
     {
@@ -83,7 +83,7 @@
     },
     {
      "id": "s6",
-     "rule": "pv.term_ten_thousands",
+     "rule": "pv.term_at",
      "inputs": [
       "step:s4#4",
       "step:s5"
@@ -91,7 +91,7 @@
      "result": 70000,
      "reason": "a 7 in the ten-thousands is worth 70,000",
      "aux": {
-      "op": "pv.term_ten_thousands"
+      "op": "pv.term_at"
      }
     },
     {

@@ -341,10 +341,10 @@ def digit_value(t, n, digit, what):
     chart(t, n, what)
     k = t.step("pv.place_of", [t.wholes[n.ref], digit], f"find the {digit.value} in {what}: it is in the {PLACE[t.wholes[n.ref].value.index(digit.value)]}")
     cell = t.charts[n.ref][k.value]
-    # the same term key per place as in expanded form (LOG item 70; review 13 M-3); in the ones the digit is its value
+    # the place was found by a step, so it is an input of one term step (LOG item 70); in the ones the digit is its value
     if k.value == 0:
         return cell
-    return t.step(TERM[k.value], [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
+    return t.step("pv.term_at", [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
 
 
 def digit_ratio(t):
@@ -479,20 +479,20 @@ class EquivNumeratorModel:
         return ans(t, [multiply(t, t.g("a_n"), k, "the numerator", "the parts in each part")])
 
 
-@family("equiv_test_model", ["a_n", "a_d", "model"], "whether the shaded model shows a_n/a_d", "equiv_test_model")
+@family("equiv_test_model", ["a_n", "a_d", "model"], "whether the shaded model shows a_n/a_d", "equiv_test_model", fixed={"stated": "="})
 class EquivTestModel:
     def solve(t):
         D = t.step("cnt.parts", [t.g("model")], "count the equal parts of the model")
         n = t.step("cnt.shaded", [t.g("model")], "count the shaded parts")
         rel = frac_compare(t, t.g("a_n"), t.g("a_d"), n, D)
-        return ans(t, [t.step("test.is_equal", [rel], "the model shows the fraction only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so it does not"))])
+        return ans(t, [t.step("test.relation", [rel, t.g("stated")], "the model shows the fraction only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so it does not"))])
 
 
-@family("equiv_test", ["a_n", "a_d", "c_n", "c_d"], "whether c_n/c_d equals a_n/a_d", "equiv_test")
+@family("equiv_test", ["a_n", "a_d", "c_n", "c_d"], "whether c_n/c_d equals a_n/a_d", "equiv_test", fixed={"stated": "="})
 class EquivTest:
     def solve(t):
         rel = frac_rel(t)
-        return ans(t, [t.step("test.is_equal", [rel], "the fractions are equivalent only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so they are not"))])
+        return ans(t, [t.step("test.relation", [rel, t.g("stated")], "the fractions are equivalent only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so they are not"))])
 
 
 # no sampled item uses frac_compare since review 9 (its items show models or ask for units); kept for the families built on it
@@ -539,14 +539,14 @@ class FracCompareHalf:
         return ans(t, [frac_rel(t)])
 
 
-@family("between_test", ["lo", "mid", "hi"], "whether the middle mixed number is between the other two (each [whole, numerator, denominator])", "between_test")
+@family("between_test", ["lo", "mid", "hi"], "whether the middle mixed number is between the other two (each [whole, numerator, denominator])", "between_test", fixed={"stated": "<"})
 class BetweenTest:
     def solve(t):
         lo, mid, hi = (t.g(k) for k in ("lo", "mid", "hi"))
         r1 = compare_mixed(t, [lo[0], lo[1], lo[2]], [mid[0], mid[1], mid[2]])
-        a = t.step("test.is_less", [r1], "is the lower number less than the middle one?")
+        a = t.step("test.relation", [r1, t.g("stated")], "is the lower number less than the middle one?")
         r2 = compare_mixed(t, [mid[0], mid[1], mid[2]], [hi[0], hi[1], hi[2]])
-        b = t.step("test.is_less", [r2], "is the middle number less than the upper one?")
+        b = t.step("test.relation", [r2, t.g("stated")], "is the middle number less than the upper one?")
         return ans(t, [t.step("logic.and", [a, b], "between means both")])
 
 
@@ -775,7 +775,7 @@ class WholeTimesStory:
         return _times_story(t, False)
 
 
-@family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d", "whole_times_test")
+@family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d", "whole_times_test", fixed={"stated": "="})
 class WholeTimesTest:
     def solve(t):
         left = of_parts(t, times_count(t, t.g("k"), unit_counts(t, [t.g("a_n")], t.g("a_d"))[0]), t.g("a_d"))
@@ -785,16 +785,16 @@ class WholeTimesTest:
             r_ = of_parts(t, times_count(t, t.g("m"), unit_counts(t, [t.g("c_n")], t.g("c_d"))[0]), t.g("c_d"))
             right = [r_[0], r_[1]]
         rel = frac_compare(t, left[0], left[1], right[0], right[1])
-        return ans(t, [t.step("test.is_equal", [rel], "the two sides are equal only if the fractions are")])
+        return ans(t, [t.step("test.relation", [rel, t.g("stated")], "the two sides are equal only if the fractions are")])
 
 
-@family("more_than_one", ["k", "a_n", "a_d"], "whether k × a_n/a_d is more than 1", "more_than_one")
+@family("more_than_one", ["k", "a_n", "a_d"], "whether k × a_n/a_d is more than 1", "more_than_one", fixed={"stated": ">"})
 class MoreThanOne:
     def solve(t):
         n = times_count(t, t.g("k"), unit_counts(t, [t.g("a_n")], t.g("a_d"))[0])
         one = t.step("frac.whole_as", [t.g("a_d")], f"one whole is {t.givens['a_d']}/{t.givens['a_d']}")[0]
         rel = compare(t, n, one, f"{n.value} parts against the {one.value} parts in one whole")
-        return ans(t, [t.step("test.is_greater", [rel], "more parts than one whole holds means more than 1")])
+        return ans(t, [t.step("test.relation", [rel, t.g("stated")], "more parts than one whole holds means more than 1")])
 
 
 def same_parts(t, sh):
@@ -967,12 +967,12 @@ class DecimalWrite:
         return ans(t, [t.step("dec.write", [t.g("n"), t.g("d")], f"{t.givens['n']} {'hundredths' if t.givens['d'] == 100 else 'tenths'}: the last digit goes in that place")])
 
 
-@family("decimal_test", ["x", "n", "d"], "whether the decimal x equals n/d", "decimal_test")
+@family("decimal_test", ["x", "n", "d"], "whether the decimal x equals n/d", "decimal_test", fixed={"stated": "="})
 class DecimalTest:
     def solve(t):
         xn, xd = read_dec(t, t.g("x"))
         rel = frac_compare(t, xn, xd, t.g("n"), t.g("d"))
-        return ans(t, [t.step("test.is_equal", [rel], "equal only if they are the same number of same-size parts")])
+        return ans(t, [t.step("test.relation", [rel, t.g("stated")], "equal only if they are the same number of same-size parts")])
 
 
 def dec_rel(t):

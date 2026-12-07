@@ -1,0 +1,66 @@
+{
+ "id": "anchor-aux-pv.compose-divide-div.qdigit-e2c019",
+ "family": "step:aux:pv.compose:divide:div.qdigit",
+ "numbers": "sampled (the work of div_1digit.4e7e7a26 before step s19)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:s8",
+   "given:s13",
+   "given:s18"
+  ],
+  "rule": "pv.compose"
+ },
+ "givens": {
+  "a": 4523,
+  "b": 4,
+  "s1": [
+   3,
+   2,
+   5,
+   4
+  ],
+  "s2": "divide",
+  "s3": 1,
+  "s4": 4,
+  "s5": 0,
+  "s6": 5,
+  "s7": "divide",
+  "s8": 1,
+  "s9": 4,
+  "s10": 1,
+  "s11": 12,
+  "s12": "divide",
+  "s13": 3,
+  "s14": 12,
+  "s15": 0,
+  "s16": 3,
+  "s17": "zero in this place",
+  "s18": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s3",
+      "given:s8",
+      "given:s13",
+      "given:s18"
+     ],
+     "result": 1130,
+     "reason": "read the quotient: the groups from each place off the chart: 1130",
+     "aux": {
+      "key": "divide:div.qdigit",
+      "op": "pv.compose"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:divide:div.qdigit"
+}

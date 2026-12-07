@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-qty.share-e207bc",
+ "family": "step:aux:qty.share",
+ "numbers": "sampled (the work of W-scale_read-gate before step s2)",
+ "params": {
+  "inputs": [
+   "given:label",
+   "given:s1"
+  ],
+  "rule": "qty.share"
+ },
+ "givens": {
+  "scale": {
+   "intervals": 5,
+   "level": 1
+  },
+  "label": 10,
+  "s1": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "qty.share",
+     "inputs": [
+      "given:label",
+      "given:s1"
+     ],
+     "result": [
+      "÷",
+      10,
+      5
+     ],
+     "reason": "10 cut into 5 equal intervals: one interval times 5 makes 10",
+     "aux": {
+      "op": "qty.share"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:qty.share"
+}

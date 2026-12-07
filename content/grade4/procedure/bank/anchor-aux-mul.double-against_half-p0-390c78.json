@@ -1,0 +1,56 @@
+{
+ "id": "anchor-aux-mul.double-against_half-p0-390c78",
+ "family": "step:aux:mul.double:against_half:p0",
+ "numbers": "sampled (the work of W-between_test-gate before step s6)",
+ "params": {
+  "inputs": [
+   "given:mid#1"
+  ],
+  "rule": "mul.double"
+ },
+ "givens": {
+  "lo": [
+   1,
+   1,
+   4
+  ],
+  "mid": [
+   2,
+   3,
+   8
+  ],
+  "hi": [
+   2,
+   1,
+   2
+  ],
+  "stated": "<",
+  "s1": "<",
+  "s2": "the wholes settle it",
+  "s3": true,
+  "s4": "=",
+  "s5": "compare the fractions"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:mid#1"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": {
+      "key": "against_half:p0",
+      "op": "mul.double"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.double:against_half:p0"
+}

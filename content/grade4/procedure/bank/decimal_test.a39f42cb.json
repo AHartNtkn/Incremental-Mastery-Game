@@ -4,7 +4,8 @@
  "givens": {
   "x": "0.5",
   "n": 5,
-  "d": 10
+  "d": 10,
+  "stated": "="
  },
  "traces": [
   {
@@ -78,14 +79,15 @@
     },
     {
      "id": "s5",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "given:stated"
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]
@@ -160,7 +162,7 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -173,7 +175,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -223,7 +225,7 @@
       "step:s8"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -259,7 +261,7 @@
       "step:s10"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -322,7 +324,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -372,7 +374,7 @@
       "step:s18"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -408,7 +410,7 @@
       "step:s20"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -428,14 +430,15 @@
     },
     {
      "id": "s23",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s22"
+      "step:s22",
+      "given:stated"
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

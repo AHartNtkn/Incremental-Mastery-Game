@@ -1,0 +1,96 @@
+{
+ "id": "anchor-aux-add.decide_carry-column_add_many-p0-3568b8",
+ "family": "step:aux:add.decide_carry:column_add_many:p0[]",
+ "numbers": "sampled (the work of W-area_perimeter-gate before step s9)",
+ "params": {
+  "inputs": [
+   "given:s8"
+  ],
+  "rule": "add.decide_carry"
+ },
+ "givens": {
+  "l": 7,
+  "w": 3,
+  "story": [
+   {
+    "text": "A rectangle is 7 units long and 3 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       7,
+       3
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       7,
+       3,
+       7,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   7,
+   3
+  ],
+  "s2": 21,
+  "s3": [
+   7,
+   3,
+   7,
+   3
+  ],
+  "s4": [
+   "+",
+   7,
+   3,
+   7,
+   3
+  ],
+  "s5": 10,
+  "s6": [
+   0,
+   1
+  ],
+  "s7": 0,
+  "s8": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "given:s8"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "aux": {
+      "key": "column_add_many:p0[]",
+      "op": "add.decide_carry"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:add.decide_carry:column_add_many:p0[]"
+}

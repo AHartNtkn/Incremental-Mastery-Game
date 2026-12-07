@@ -1,35 +1,35 @@
 {
  "id": "anchor-aux-rel.missing_part-cc7763",
  "family": "step:aux:rel.missing_part",
- "numbers": "sampled (the work of mixed_missing.275729ff before step s1)",
+ "numbers": "sampled (the work of angle_equation_straight.a92e86c7 before step s2)",
  "params": {
   "inputs": [
-   "given:story#0"
+   "given:story#0",
+   "given:s1"
   ],
   "rule": "rel.missing_part"
  },
  "givens": {
-  "w1": 2,
-  "n1": 1,
-  "w2": 6,
-  "n2": 3,
-  "d": 4,
+  "known": [
+   70
+  ],
+  "letter": "?",
   "story": [
    {
-    "text": "A trail is 6 3/4 miles long, and a hiker has walked 2 1/4 miles of it. How many miles are left to walk?",
+    "text": "A ray splits a straight angle into two angles, and one of them measures 70°. Write an equation, with ? for the measure of the other angle, that finds it.",
     "asks": [
      {
       "situation": "missing_part",
       "q": [
-       6,
-       3,
-       2,
-       1
-      ]
+       180,
+       70
+      ],
+      "named": "straight"
      }
     ]
    }
-  ]
+  ],
+  "s1": 180
  },
  "traces": [
   {
@@ -40,16 +40,15 @@
      "id": "s1",
      "rule": "rel.missing_part",
      "inputs": [
-      "given:story#0"
+      "given:story#0",
+      "given:s1"
      ],
      "result": [
       "−",
-      6,
-      3,
-      2,
-      1
+      180,
+      70
      ],
-     "reason": "6 3/4 miles in all, and 2 1/4 of it walked: what is left is the missing part",
+     "reason": "180 in all, and 70 of it known: the rest is the missing part",
      "aux": {
       "op": "rel.missing_part"
      }

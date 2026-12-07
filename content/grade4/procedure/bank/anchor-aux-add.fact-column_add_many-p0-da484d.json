@@ -1,0 +1,91 @@
+{
+ "id": "anchor-aux-add.fact-column_add_many-p0-da484d",
+ "family": "step:aux:add.fact:column_add_many:p0[]",
+ "numbers": "sampled (the work of W-area_perimeter-gate before step s8)",
+ "params": {
+  "inputs": [
+   "given:s6#1",
+   "given:s6#1"
+  ],
+  "rule": "add.fact"
+ },
+ "givens": {
+  "l": 7,
+  "w": 3,
+  "story": [
+   {
+    "text": "A rectangle is 7 units long and 3 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       7,
+       3
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       7,
+       3,
+       7,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   7,
+   3
+  ],
+  "s2": 21,
+  "s3": [
+   7,
+   3,
+   7,
+   3
+  ],
+  "s4": [
+   "+",
+   7,
+   3,
+   7,
+   3
+  ],
+  "s5": 10,
+  "s6": [
+   0,
+   1
+  ],
+  "s7": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:s6#1",
+      "given:s6#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1",
+     "aux": {
+      "key": "column_add_many:p0[]",
+      "op": "add.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:add.fact:column_add_many:p0[]"
+}

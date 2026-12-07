@@ -4,7 +4,8 @@
  "givens": {
   "k": 5,
   "a_n": 1,
-  "a_d": 2
+  "a_d": 2,
+  "stated": ">"
  },
  "traces": [
   {
@@ -48,14 +49,15 @@
     },
     {
      "id": "s4",
-     "rule": "test.is_greater",
+     "rule": "test.relation",
      "inputs": [
-      "step:s3"
+      "step:s3",
+      "given:stated"
      ],
      "result": true,
      "reason": "more parts than one whole holds means more than 1",
      "aux": {
-      "op": "test.is_greater"
+      "op": "test.relation"
      }
     }
    ]

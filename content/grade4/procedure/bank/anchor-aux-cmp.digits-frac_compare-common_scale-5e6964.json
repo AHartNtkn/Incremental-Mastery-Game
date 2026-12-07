@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-cmp.digits-frac_compare-common_scale-5e6964",
+ "family": "step:aux:cmp.digits:frac_compare:common_scale",
+ "numbers": "sampled (the work of frac_compare_test.dd676b7c before step s5)",
+ "params": {
+  "inputs": [
+   "given:s3",
+   "given:s4"
+  ],
+  "rule": "cmp.digits"
+ },
+ "givens": {
+  "a_n": 2,
+  "a_d": 5,
+  "c_n": 1,
+  "c_d": 2,
+  "op": "<",
+  "s1": "use the product of the denominators",
+  "s2": 10,
+  "s3": 4,
+  "s4": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s3",
+      "given:s4"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 4 and 5",
+     "aux": {
+      "key": "frac_compare:common_scale",
+      "op": "cmp.digits"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cmp.digits:frac_compare:common_scale"
+}

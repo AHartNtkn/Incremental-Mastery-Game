@@ -42,7 +42,7 @@
     },
     {
      "id": "s3",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.term_at",
      "inputs": [
       "step:s1#2",
       "step:s2"
@@ -50,7 +50,7 @@
      "result": 500,
      "reason": "a 5 in the hundreds is worth 500",
      "aux": {
-      "op": "pv.term_hundreds"
+      "op": "pv.term_at"
      }
     },
     {
@@ -83,7 +83,7 @@
     },
     {
      "id": "s6",
-     "rule": "pv.term_thousands",
+     "rule": "pv.term_at",
      "inputs": [
       "step:s4#3",
       "step:s5"
@@ -91,7 +91,7 @@
      "result": 5000,
      "reason": "a 5 in the thousands is worth 5,000",
      "aux": {
-      "op": "pv.term_thousands"
+      "op": "pv.term_at"
      }
     },
     {

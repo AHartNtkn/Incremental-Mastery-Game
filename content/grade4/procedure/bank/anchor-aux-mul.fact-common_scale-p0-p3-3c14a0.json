@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-mul.fact-common_scale-p0-p3-3c14a0",
+ "family": "step:aux:mul.fact:common_scale:p0,p3",
+ "numbers": "sampled (the work of frac_compare_model.39e148ed before step s7)",
+ "params": {
+  "inputs": [
+   "given:s2",
+   "given:s3"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "models": [
+   [
+    4,
+    3
+   ],
+   [
+    6,
+    2
+   ]
+  ],
+  "s1": 4,
+  "s2": 3,
+  "s3": 6,
+  "s4": 2,
+  "s5": "use the product of the denominators",
+  "s6": 24
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s2",
+      "given:s3"
+     ],
+     "result": 18,
+     "reason": "multiply the first numerator by the second denominator: 3 × 6",
+     "aux": {
+      "key": "common_scale:p0,p3",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:common_scale:p0,p3"
+}

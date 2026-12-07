@@ -4,7 +4,8 @@
  "givens": {
   "x": "0.3",
   "n": 3,
-  "d": 10
+  "d": 10,
+  "stated": "="
  },
  "traces": [
   {
@@ -78,14 +79,15 @@
     },
     {
      "id": "s5",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "given:stated"
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

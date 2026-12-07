@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-div.qdigit-divide-p0-p1-b4882c",
+ "family": "step:aux:div.qdigit:divide:p0[],p1",
+ "numbers": "sampled (the work of W-factor_test-test.ends_0_or_5 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:k"
+  ],
+  "rule": "div.qdigit"
+ },
+ "givens": {
+  "n": 74,
+  "k": 5,
+  "s1": [
+   4,
+   7
+  ],
+  "s2": "divide"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:s1#1",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
+     "aux": {
+      "key": "divide:p0[],p1",
+      "op": "div.qdigit"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:div.qdigit:divide:p0[],p1"
+}

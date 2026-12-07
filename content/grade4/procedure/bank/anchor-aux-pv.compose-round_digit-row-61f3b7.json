@@ -1,0 +1,63 @@
+{
+ "id": "anchor-aux-pv.compose-round_digit-row-61f3b7",
+ "family": "step:aux:pv.compose:round_digit:row",
+ "numbers": "sampled (the work of round.fd6a37fc before step s10)",
+ "params": {
+  "inputs": [
+   "given:s9",
+   "given:s8",
+   "given:s7",
+   "given:s6",
+   "given:s5",
+   "given:s4"
+  ],
+  "rule": "pv.compose"
+ },
+ "givens": {
+  "n": 231198,
+  "unit": 1000,
+  "s1": [
+   8,
+   9,
+   1,
+   1,
+   3,
+   2
+  ],
+  "s2": 3,
+  "s3": "round down",
+  "s4": 0,
+  "s5": 0,
+  "s6": 0,
+  "s7": 1,
+  "s8": 3,
+  "s9": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:s9",
+      "given:s8",
+      "given:s7",
+      "given:s6",
+      "given:s5",
+      "given:s4"
+     ],
+     "result": 231000,
+     "reason": "read the rounded number off the chart: 231000",
+     "aux": {
+      "key": "round_digit:row",
+      "op": "pv.compose"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.compose:round_digit:row"
+}

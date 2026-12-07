@@ -325,7 +325,7 @@
      "reason": "the 1 ten of 12 goes to the hundreds as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -352,7 +352,7 @@
      "result": 14,
      "reason": "and the 1 carried into the hundreds: 13 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens",
+      "key": "column_add_many:p0[],pv.tens_count",
       "op": "add.fact"
      }
     },
@@ -401,7 +401,7 @@
      "reason": "the 1 ten of 14 goes to the thousands as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -413,7 +413,7 @@
      "result": 1,
      "reason": "write the carried 1 in the thousands",
      "aux": {
-      "key": "column_add_many:pv.tens",
+      "key": "column_add_many:pv.tens_count",
       "op": "copy"
      }
     },

@@ -7,7 +7,8 @@
   "a_d": 3,
   "m": 8,
   "c_n": 1,
-  "c_d": 3
+  "c_d": 3,
+  "stated": "="
  },
  "traces": [
   {
@@ -121,14 +122,15 @@
     },
     {
      "id": "s8",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "given:stated"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

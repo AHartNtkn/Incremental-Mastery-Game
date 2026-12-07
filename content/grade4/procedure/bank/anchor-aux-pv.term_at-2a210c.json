@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-pv.term_at-2a210c",
+ "family": "step:aux:pv.term_at",
+ "numbers": "sampled (the work of digit_ratio.33414317 before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#3",
+   "given:s2"
+  ],
+  "rule": "pv.term_at"
+ },
+ "givens": {
+  "a": 17960,
+  "b": 72305,
+  "digit": 7,
+  "s1": [
+   0,
+   6,
+   9,
+   7,
+   1
+  ],
+  "s2": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_at",
+     "inputs": [
+      "given:s1#3",
+      "given:s2"
+     ],
+     "result": 7000,
+     "reason": "a 7 in the thousands is worth 7,000",
+     "aux": {
+      "op": "pv.term_at"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.term_at"
+}

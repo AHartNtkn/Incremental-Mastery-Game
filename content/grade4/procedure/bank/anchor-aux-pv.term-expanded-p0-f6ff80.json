@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-pv.term-expanded-p0-f6ff80",
+ "family": "step:aux:pv.term:expanded:p0[]",
+ "numbers": "sampled (the work of expanded.1ee617ae before step s3)",
+ "params": {
+  "inputs": [
+   "given:s1#4"
+  ],
+  "rule": "pv.term_ten_thousands"
+ },
+ "givens": {
+  "n": 58306,
+  "s1": [
+   6,
+   0,
+   3,
+   8,
+   5
+  ],
+  "s2": "write a term"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "given:s1#4"
+     ],
+     "result": 50000,
+     "reason": "5 ten-thousands is 50,000",
+     "aux": {
+      "key": "expanded:p0[]",
+      "op": "pv.term"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.term:expanded:p0[]"
+}

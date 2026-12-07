@@ -1,0 +1,53 @@
+{
+ "id": "anchor-aux-pv.tens_count-column_add_many-p0-58045c",
+ "family": "step:aux:pv.tens_count:column_add_many:p0[]",
+ "numbers": "sampled (the work of add_multi.39d643bd before step s6)",
+ "params": {
+  "inputs": [
+   "given:s3"
+  ],
+  "rule": "pv.tens_count"
+ },
+ "givens": {
+  "a": 68713,
+  "b": 4529,
+  "s1": [
+   3,
+   1,
+   7,
+   8,
+   6
+  ],
+  "s2": [
+   9,
+   2,
+   5,
+   4
+  ],
+  "s3": 12,
+  "s4": "carry",
+  "s5": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "given:s3"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the tens as 1",
+     "aux": {
+      "key": "column_add_many:p0[]",
+      "op": "pv.tens_count"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.tens_count:column_add_many:p0[]"
+}

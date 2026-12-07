@@ -1,0 +1,47 @@
+{
+ "id": "anchor-aux-pv.term-partial_products-p1-5be291",
+ "family": "step:aux:pv.term:partial_products:p1[]",
+ "numbers": "sampled (the work of mul_2by2.27ec21c7 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s2#1"
+  ],
+  "rule": "pv.term_tens"
+ },
+ "givens": {
+  "a": 75,
+  "b": 19,
+  "s1": [
+   5,
+   7
+  ],
+  "s2": [
+   9,
+   1
+  ],
+  "s3": 7,
+  "s4": 70
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "given:s2#1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10",
+     "aux": {
+      "key": "partial_products:p1[]",
+      "op": "pv.term"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.term:partial_products:p1[]"
+}

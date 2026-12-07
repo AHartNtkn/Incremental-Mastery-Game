@@ -1,0 +1,65 @@
+{
+ "id": "anchor-aux-cnt.prev-mixed_sub-p0-165f7e",
+ "family": "step:aux:cnt.prev:mixed_sub:p0",
+ "numbers": "sampled (the work of mixed_missing_eq.50f7a3bb before step s4)",
+ "params": {
+  "inputs": [
+   "given:s1#1"
+  ],
+  "rule": "cnt.prev"
+ },
+ "givens": {
+  "w1": 3,
+  "n1": 2,
+  "w2": 4,
+  "n2": 1,
+  "d": 4,
+  "story": [
+   {
+    "text": "3 2/4 + □ = 4 1/4. What goes in the box?",
+    "asks": [
+     {
+      "situation": "equation_addend",
+      "q": [
+       4,
+       1,
+       3,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "−",
+   4,
+   1,
+   3,
+   2
+  ],
+  "s2": "already the same",
+  "s3": "trade a whole"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:s1#1"
+     ],
+     "result": 3,
+     "reason": "one whole fewer: 4 − 1",
+     "aux": {
+      "key": "mixed_sub:p0",
+      "op": "cnt.prev"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cnt.prev:mixed_sub:p0"
+}

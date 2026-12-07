@@ -4,7 +4,8 @@
  "givens": {
   "x": "0.9",
   "n": 90,
-  "d": 100
+  "d": 100,
+  "stated": "="
  },
  "traces": [
   {
@@ -125,7 +126,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -175,7 +176,7 @@
       "step:s10"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -211,7 +212,7 @@
       "step:s12"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -232,14 +233,15 @@
     },
     {
      "id": "s15",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s14"
+      "step:s14",
+      "given:stated"
      ],
      "result": true,
      "reason": "equal only if they are the same number of same-size parts",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

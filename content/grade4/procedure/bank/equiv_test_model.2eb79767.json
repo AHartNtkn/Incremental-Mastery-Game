@@ -7,7 +7,8 @@
   "model": [
    12,
    10
-  ]
+  ],
+  "stated": "="
  },
  "traces": [
   {
@@ -125,7 +126,7 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -138,7 +139,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -188,7 +189,7 @@
       "step:s11"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -224,7 +225,7 @@
       "step:s13"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -245,14 +246,15 @@
     },
     {
      "id": "s16",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s15"
+      "step:s15",
+      "given:stated"
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]
@@ -363,14 +365,15 @@
     },
     {
      "id": "s8",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "given:stated"
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

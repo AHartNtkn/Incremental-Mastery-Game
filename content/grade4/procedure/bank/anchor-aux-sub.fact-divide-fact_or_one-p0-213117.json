@@ -1,0 +1,46 @@
+{
+ "id": "anchor-aux-sub.fact-divide-fact_or_one-p0-213117",
+ "family": "step:aux:sub.fact:divide:fact_or_one,p0[]",
+ "numbers": "sampled (the work of W-factor_test-test.ends_0_or_5 before step s5)",
+ "params": {
+  "inputs": [
+   "given:s1#1",
+   "given:s4"
+  ],
+  "rule": "sub.fact"
+ },
+ "givens": {
+  "n": 74,
+  "k": 5,
+  "s1": [
+   4,
+   7
+  ],
+  "s2": "divide",
+  "s3": 1,
+  "s4": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:s1#1",
+      "given:s4"
+     ],
+     "result": 2,
+     "reason": "take the tens used from the tens there are: 7 − 5",
+     "aux": {
+      "key": "divide:fact_or_one,p0[]",
+      "op": "sub.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:sub.fact:divide:fact_or_one,p0[]"
+}

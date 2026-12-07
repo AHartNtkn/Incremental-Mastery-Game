@@ -50,9 +50,15 @@ def main():
         q = next(b for b in bank if b["id"] == qid)
         steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
         if rule.startswith("aux:"):
-            st = next((s for s in steps if construct.step_types([s], P)[-1:] == [rule]), None)
-            assert st, (atom, row, rule)
-            a = where_step(q, method, st, rule)
+            # the step the key names, where the bank has it (the key names the operation as the text calls it,
+            # which the values may re-type: an anchor that does the named operation is defined by it)
+            op = rule.split(":")[1]
+            occ = [(b, t["method"], s) for b in [q] + [x for x in bank if x is not q and not x.get("written_anchor")]
+                   for t in b.get("traces") or [] if b is not q or t["method"] == method
+                   for s in t["steps"] if construct.step_types([s], P)[-1:] == [rule]]
+            assert occ, (atom, row, rule)
+            q_, m_, st = next((o for o in occ if o[2]["rule"] == op), occ[0])
+            a = where_step(q_, m_, st, rule)
         else:
             st = next((s for s in steps if s["rule"] == rule), None)
             assert st, (atom, row, rule, [s["rule"] for s in steps])

@@ -1,0 +1,68 @@
+{
+ "id": "anchor-aux-frac.cmp_like-frac_compare-common_scale-compare_big-b194b1",
+ "family": "step:aux:frac.cmp_like:frac_compare:common_scale,compare_big",
+ "numbers": "sampled (the work of frac_compare_model.2a2408cb before step s15)",
+ "params": {
+  "inputs": [
+   "given:s13",
+   "given:s6",
+   "given:s6"
+  ],
+  "rule": "frac.cmp_like"
+ },
+ "givens": {
+  "models": [
+   [
+    6,
+    1
+   ],
+   [
+    8,
+    3
+   ]
+  ],
+  "s1": 6,
+  "s2": 1,
+  "s3": 8,
+  "s4": 3,
+  "s5": "use the product of the denominators",
+  "s6": 48,
+  "s7": 8,
+  "s8": 18,
+  "s9": [
+   8
+  ],
+  "s10": 1,
+  "s11": [
+   8,
+   1
+  ],
+  "s12": 2,
+  "s13": "<",
+  "s14": "more places wins"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:s13",
+      "given:s6",
+      "given:s6"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 8 < 18, so the fractions compare the same way",
+     "aux": {
+      "key": "frac_compare:common_scale,compare_big",
+      "op": "frac.cmp_like"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.cmp_like:frac_compare:common_scale,compare_big"
+}

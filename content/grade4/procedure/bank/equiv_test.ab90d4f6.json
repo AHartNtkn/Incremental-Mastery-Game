@@ -5,7 +5,8 @@
   "a_n": 2,
   "a_d": 3,
   "c_n": 6,
-  "c_d": 8
+  "c_d": 8,
+  "stated": "="
  },
  "traces": [
   {
@@ -103,7 +104,7 @@
      ],
      "reason": "write the other number, 18, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -116,7 +117,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -166,7 +167,7 @@
       "step:s10"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -202,7 +203,7 @@
       "step:s12"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -223,14 +224,15 @@
     },
     {
      "id": "s15",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s14"
+      "step:s14",
+      "given:stated"
      ],
      "result": false,
      "reason": "the fractions are equivalent only if the relation is =: it is <, so they are not",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]
@@ -315,14 +317,15 @@
     },
     {
      "id": "s6",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s5"
+      "step:s5",
+      "given:stated"
      ],
      "result": false,
      "reason": "the fractions are equivalent only if the relation is =: it is <, so they are not",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

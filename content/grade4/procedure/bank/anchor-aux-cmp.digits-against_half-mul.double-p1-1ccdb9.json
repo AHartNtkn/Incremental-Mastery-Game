@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-cmp.digits-against_half-mul.double-p1-1ccdb9",
+ "family": "step:aux:cmp.digits:against_half:mul.double,p1",
+ "numbers": "sampled (the work of frac_compare_test.9682dfd9 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1",
+   "given:a_d"
+  ],
+  "rule": "cmp.digits"
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 6,
+  "c_n": 2,
+  "c_d": 5,
+  "op": "=",
+  "s1": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:s1",
+      "given:a_d"
+     ],
+     "result": "=",
+     "reason": "6 against the 6 parts of the whole: the first fraction is exactly one half",
+     "aux": {
+      "key": "against_half:mul.double,p1",
+      "op": "cmp.digits"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:cmp.digits:against_half:mul.double,p1"
+}

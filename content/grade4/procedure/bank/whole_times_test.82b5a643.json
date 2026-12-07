@@ -7,7 +7,8 @@
   "a_d": 10,
   "m": 1,
   "c_n": 18,
-  "c_d": 10
+  "c_d": 10,
+  "stated": "="
  },
  "traces": [
   {
@@ -114,7 +115,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -164,7 +165,7 @@
       "step:s9"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -200,7 +201,7 @@
       "step:s11"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -221,14 +222,15 @@
     },
     {
      "id": "s14",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s13"
+      "step:s13",
+      "given:stated"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

@@ -46,10 +46,7 @@
       66,
       52
      ],
-     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part",
-     "aux": {
-      "op": "rel.missing_part"
-     }
+     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part"
     },
     {
      "id": "s2",
@@ -184,7 +181,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -210,7 +207,7 @@
      "reason": "lend one of them on to the tens: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -236,7 +233,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -424,7 +421,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -525,7 +522,7 @@
      ],
      "reason": "write the other number, 886, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -538,7 +535,7 @@
      "result": 3,
      "reason": "count the places of the other number: 3",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -588,7 +585,7 @@
       "step:s33"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -624,7 +621,7 @@
       "step:s35"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -848,7 +845,7 @@
       "step:s48"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -972,7 +969,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -998,7 +995,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -1156,7 +1153,7 @@
      ],
      "reason": "write the other number, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -1169,7 +1166,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -1219,7 +1216,7 @@
       "step:s70"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -1453,7 +1450,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -1479,7 +1476,7 @@
      "reason": "lend one of them on to the tens: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -1505,7 +1502,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -1875,7 +1872,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -1901,7 +1898,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -2023,7 +2020,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -2184,10 +2181,7 @@
       66,
       52
      ],
-     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part",
-     "aux": {
-      "op": "rel.missing_part"
-     }
+     "reason": "1,004 in all, and 66 and 52 of it known: the rest is the missing part"
     },
     {
      "id": "s2",
@@ -2316,7 +2310,7 @@
      "reason": "the 1 ten of 11 goes to the hundreds as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -2328,7 +2322,7 @@
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
      "aux": {
-      "key": "column_add_many:pv.tens",
+      "key": "column_add_many:pv.tens_count",
       "op": "copy"
      }
     },
@@ -2464,7 +2458,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -2490,7 +2484,7 @@
      "reason": "lend one of them on to the tens: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -2516,7 +2510,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -2678,7 +2672,7 @@
      ],
      "reason": "write the other number, 886, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -2691,7 +2685,7 @@
      "result": 3,
      "reason": "count the places of the other number: 3",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -2741,7 +2735,7 @@
       "step:s34"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -2777,7 +2771,7 @@
       "step:s36"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -3001,7 +2995,7 @@
       "step:s49"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -3125,7 +3119,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -3151,7 +3145,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -3309,7 +3303,7 @@
      ],
      "reason": "write the other number, 36, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -3322,7 +3316,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -3372,7 +3366,7 @@
       "step:s71"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -3606,7 +3600,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -3632,7 +3626,7 @@
      "reason": "lend one of them on to the tens: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -3658,7 +3652,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -4028,7 +4022,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -4054,7 +4048,7 @@
      "reason": "lend one of them on to the ones: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -4176,7 +4170,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {

@@ -330,6 +330,10 @@ def _relation(sit):
 QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perimeter": "qty.groups_total",
                 "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
                 "geo.rect_sides": "geo.rect_sides_from"}
+# names a solution's text writes for a move another name covers whatever the values (P §7.3): one type
+RENAMED = {"pv.tens": "pv.tens_count", "sub.lend": "cnt.prev"}
+
+
 def canonical(rule, v):
     """The one step type for a step whose typed premises another name also covers (P §7.9 rule 3: a key is
     the role, the typed conclusion and the typed premises; equal keys are one type, different keys never
@@ -346,7 +350,7 @@ def canonical(rule, v):
     clause is QTY_RELATION's."""
     if rule in QTY_RELATION and v and not _part(v[0]):
         return QTY_RELATION[rule]
-    rule = {"pv.tens": "pv.tens_count", "sub.lend": "cnt.prev"}.get(rule, rule)
+    rule = RENAMED.get(rule, rule)
     if rule.startswith("pv.term_") and len(v) == 2 and _int(*v) and _pow10(v[1]):
         return "pv.times_pow10"     # a count times a place's value, the place found as an input
     if rule == "add.fact" and _int(*v) and max(v) >= 10 and min(v) >= 1:
@@ -422,6 +426,10 @@ PRODUCTIONS = {
     "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
                            in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999 and _pow10(v[1])),
+    # a digit's value from the place a step found it in (inputs: the digit and the place, counted from the ones):
+    # one schema of two inputs, whatever the place (LOG item 70)
+    "pv.term_at": dict(role="execute", arity=2, run=lambda v: v[0] * 10 ** v[1],
+                       in_bounds=lambda v: _digit(v[0]) and _int(v[1]) and 1 <= v[1] <= 6),
     # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
     "pv.unit_product": dict(role="infer", arity=2, run=lambda v: 10 ** (_zeros(v[0]) + _zeros(v[1])),
                             in_bounds=lambda v: _int(*v) and all(x >= 10 and len(str(x).rstrip("0")) == 1 for x in v)),
@@ -494,9 +502,6 @@ PRODUCTIONS = {
     "frac.cmp_like": dict(role="infer", arity=3, run=lambda v: v[0], in_bounds=lambda v: v[0] in ("<", "=", ">") and _int(v[1], v[2]) and v[1] == v[2] >= 1),
     "test.relation": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(x in ("<", ">", "=") for x in v)),
     "test.equal": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: _int(*v) or all(isinstance(x, list) for x in v)),
-    "test.is_equal": dict(role="infer", arity=1, run=lambda v: v[0] == "=", in_bounds=lambda v: v[0] in ("<", ">", "=")),
-    "test.is_greater": dict(role="infer", arity=1, run=lambda v: v[0] == ">", in_bounds=lambda v: v[0] in ("<", ">", "=")),
-    "test.is_less": dict(role="infer", arity=1, run=lambda v: v[0] == "<", in_bounds=lambda v: v[0] in ("<", ">", "=")),
     "test.zero": dict(role="infer", arity=1, run=lambda v: v[0] == 0, in_bounds=lambda v: _int(v[0])),
     "logic.and": dict(role="infer", arity=2, run=lambda v: bool(v[0] and v[1]), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
     "logic.and_not": dict(role="infer", arity=2, run=lambda v: bool(v[0] and not v[1]), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
@@ -898,8 +903,8 @@ for _rule, (_carrier, _arity) in {
         "card.decide_binds": ("sign", 1), "cmp.decide_keep": ("sign", 1),
         "cmp.decide_more_places": ("sign", 1), "cmp.decide_next_place": ("sign", 1), "dist.decide_from_candidate": ("sign", 1),
         "frac.via_gap": ("sign", 1), "ins.decide_here": ("sign", 1), "mix.decide_wholes_differ": ("sign", 1),
-        "rnd.decide_down_half": ("sign", 1), "test.is_equal": ("sign", 1), "test.is_greater": ("sign", 1),
-        "test.is_less": ("sign", 1), "test.relation": ("sign", 2), "fac.decide_go_on": ("truth", 1),
+        "rnd.decide_down_half": ("sign", 1),
+        "test.relation": ("sign", 2), "fac.decide_go_on": ("truth", 1),
         "logic.and": ("truth", 2), "logic.and_not": ("truth", 2), "ang.decide_inner": ("side", 1),
         "pv.decide_no_term": ("digit", 1), "sub.decide_lend_here": ("digit", 1), "test.ends_0_or_5": ("digit", 1)}.items():
     _p = PRODUCTIONS[_rule]
@@ -1105,6 +1110,7 @@ PORTS = {
     'pv.tenths_as_hundredths': [["number"]],
     'pv.hundredths_as_tenths': [["number"]],
     'pv.times_pow10': [["number", "number"]],
+    'pv.term_at': [["number", "number"]],
     'pv.unit_product': [["number", "number"]],
     'pv.units_in': [["number", "number"]],
     'pv.zero_out': [["number"]],
@@ -1147,9 +1153,6 @@ PORTS = {
     'test.ends_0_or_5': [["number"]],
     'test.equal': [["number", "number"]],
     'test.even': [["number"]],
-    'test.is_equal': [["word"]],
-    'test.is_greater': [["word"]],
-    'test.is_less': [["word"]],
     'test.relation': [["word", "word"]],
     'test.zero': [["number"]],
     'unit.area': [["clause"]],

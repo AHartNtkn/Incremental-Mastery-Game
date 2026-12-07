@@ -1,0 +1,61 @@
+{
+ "id": "anchor-aux-pv.split-divide-p0-c252fd",
+ "family": "step:aux:pv.split:divide:p0",
+ "numbers": "sampled (the work of div_word.af59e728 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#1"
+  ],
+  "rule": "pv.split"
+ },
+ "givens": {
+  "a": 5172,
+  "b": 4,
+  "story": [
+   {
+    "text": "5,172 stickers are shared equally among 4 friends. How many stickers does each friend get?",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       5172,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "÷",
+   5172,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s1#1"
+     ],
+     "result": [
+      2,
+      7,
+      1,
+      5
+     ],
+     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "divide:p0",
+      "op": "pv.split"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.split:divide:p0"
+}

@@ -1,0 +1,52 @@
+{
+ "id": "anchor-aux-pv.ones-column_add_many-p0-bc1865",
+ "family": "step:aux:pv.ones:column_add_many:p0[]",
+ "numbers": "sampled (the work of add_multi.39d643bd before step s5)",
+ "params": {
+  "inputs": [
+   "given:s3"
+  ],
+  "rule": "pv.ones"
+ },
+ "givens": {
+  "a": 68713,
+  "b": 4529,
+  "s1": [
+   3,
+   1,
+   7,
+   8,
+   6
+  ],
+  "s2": [
+   9,
+   2,
+   5,
+   4
+  ],
+  "s3": 12,
+  "s4": "carry"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.ones",
+     "inputs": [
+      "given:s3"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the ones",
+     "aux": {
+      "key": "column_add_many:p0[]",
+      "op": "pv.ones"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.ones:column_add_many:p0[]"
+}

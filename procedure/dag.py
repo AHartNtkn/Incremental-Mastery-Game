@@ -325,30 +325,33 @@ def _size_key(iid, it):
 _ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
 
 
-def _where_title(v, types):
+def _where_title(v, types, methods=None, helpers=None):
     """A where-step's title in words: the method and where in its layout the inputs stand, or, where no method
     fixes them, the operation they are chosen for (note 151 §4 (a): a parameter of the run, a digit of one, what a helper
     or an inner method handed back, or what an earlier step of the method wrote)."""
-    _, head, *where = v.split(":", 2)
+    _, op, *where = v.split(":", 3)
     if not where:
-        return f"{types.get(head, head)}: choosing the inputs"
-    method, pos = head, where[0]
+        return f"{types.get(op, op)}: choosing the inputs"
+    method, pos = where[0], where[1] if len(where) > 1 else ""
+    methods, helpers = methods or {}, helpers or {}
+    named = methods.get(method) or {}
 
     def say(p):
         m = re.fullmatch(r"p(\d+)(\[\])?", p)
         if m:
             k = int(m.group(1))
-            what = f"the {_ORD[k] if k < len(_ORD) else str(k + 1) + 'th'} number given to it"
+            params = named.get("params") or []
+            what = params[k] if k < len(params) else f"the {_ORD[k] if k < len(_ORD) else str(k + 1) + 'th'} number given to it"
             return f"a digit of {what}" if m.group(2) else what
         if p == "row":
             return "the row it wrote"
         base, _, comp = p.partition("#")
         base = base.replace("[]", "")
-        said = f"what {types.get(base, base).replace('_', ' ')} gave" if "." in base else f"what {base.replace('_', ' ')} gave"
+        said = helpers.get(base) or (f"the result of “{types.get(base, base)}”" if "." in base else f"what {base.replace('_', ' ')} gave")
         if base == "given":
             said = "a number the problem gives"
         return said + (f" (part {int(comp) + 1})" if comp else "") + (", a digit of it" if p.endswith("[]") and base != p else "")
-    return f"{method.replace('_', ' ')}: which inputs ({'; '.join(say(x) for x in pos.split(',') if x)})"
+    return f"{types.get(op, op)}: which inputs, in {named.get('title') or method.replace('_', ' ')} ({'; '.join(say(x) for x in pos.split(',') if x)})"
 
 
 def choose_methods(items, aof, base):
@@ -719,7 +722,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
         step_name = names.get("types", {}).get(v)
         if v.startswith("aux:") and step_name is None:
             # a where-step is named by the step it chooses the inputs of, and the method whose layout they are in
-            step_name = _where_title(v, names.get("types", {}))
+            step_name = _where_title(v, names.get("types", {}), names.get("methods"), names.get("helpers"))
         node = {"id": v, "title": (step_name[:1].upper() + step_name[1:]) if step_name else (fam_title or v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "defined_by": list(n["items"]),
                 "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
@@ -729,7 +732,11 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             node["families"] = sorted({G for F in n["families"] for G in members.get(F, [F])})
         out_nodes.append(node)
     used = set().union(*K.values()) if K else set()
-    unit_rows = {a: {"title": names.get("types", {}).get(a, a), "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
+    # a where-step's unit is a choice of inputs (note 151): titled as its node, with role "where"
+    unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names.get("types", {}), names.get("methods"), names.get("helpers"))
+                                                                if a.startswith("aux:") else a),
+                     "role": "where" if a.startswith("aux:") else P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")}
+                 for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,
             "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
             "base": sorted(P.BASE), "units": unit_rows, "nodes": out_nodes,

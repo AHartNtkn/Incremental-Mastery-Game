@@ -1,7 +1,7 @@
 {
  "id": "anchor-aux-rel.area_side-aaaed8",
  "family": "step:aux:rel.area_side",
- "numbers": "sampled (the work of side_from_area.3fc98f63 before step s1)",
+ "numbers": "sampled (the work of larger_perimeter.43f0e847 before step s1)",
  "params": {
   "inputs": [
    "given:story#0"
@@ -9,22 +9,51 @@
   "rule": "rel.area_side"
  },
  "givens": {
-  "A": 42,
-  "l": 6,
+  "A1": 32,
+  "s1": 4,
+  "A2": 25,
   "story": [
    {
-    "text": "A rectangle covers 42 square units and is 6 units long. How many units wide is it?",
+    "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 25 square units.",
     "asks": [
      {
       "situation": "area_side",
       "q": [
-       42,
-       6
+       32,
+       4
+      ]
+     },
+     {
+      "situation": "square_area",
+      "q": [
+       25
+      ]
+     }
+    ]
+   },
+   {
+    "text": "What is the perimeter of each shape, and which perimeter is greater?",
+    "asks": [
+     {
+      "situation": "perimeter",
+      "q": [
+       4,
+       8,
+       4,
+       8
+      ]
+     },
+     {
+      "situation": "square_perimeter",
+      "q": [
+       4,
+       5
       ]
      }
     ]
    }
-  ]
+  ],
+  "shape": "square"
  },
  "traces": [
   {
@@ -39,10 +68,10 @@
      ],
      "result": [
       "÷",
-      42,
-      6
+      32,
+      4
      ],
-     "reason": "a rectangle covers 42 square units and one side is 6: that side times the other makes the area, so the other side is the missing factor",
+     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor",
      "aux": {
       "op": "rel.area_side"
      }

@@ -111,8 +111,6 @@ SAY = {
     "sub.decide_look_further": lambda v, r: "the next place holds 0: look further left",
     "sub.decide_regroup": lambda v, r: f"{v[0]} is less than {v[1]}: regroup",
     "sub.decide_no_regroup": lambda v, r: f"{v[0]} is at least {v[1]}: no regroup",
-    "test.is_less": lambda v, r: f"the relation is {v[0]}: {'less' if r else 'not less'}",
-    "test.is_greater": lambda v, r: f"the relation is {v[0]}: {'greater' if r else 'not greater'}",
     "add.fact": lambda v, r: f"add the two digits: {v[0]} + {v[1]} = {r}",
     "sub.fact": lambda v, r: f"take {v[1]} from {v[0]}: {v[0]} − {v[1]} = {r}",
     "mul.fact": lambda v, r: f"the times fact: {v[0]} × {v[1]} = {r}",
@@ -122,12 +120,13 @@ SAY = {
     "pv.combine": lambda v, r: f"put the parts together: {' + '.join(f'{x:,}' for x in v)} = {r:,}",
     "pv.bring_down": lambda v, r: f"only one of {', '.join(f'{x:,}' for x in v)} is not 0: the total is {r:,}",
     "pv.tens_count": lambda v, r: f"{v[0]:,} holds {r:,} whole tens",
+    "pv.term_at": lambda v, r: f"a {v[0]} in the place {v[1]} to the left of the ones is worth {r:,}",
     "pv.term_tens": lambda v, r: f"{v[0]:,} tens is {r:,}",
     "pv.term_hundreds": lambda v, r: f"{v[0]:,} hundreds is {r:,}",
     "pv.term_thousands": lambda v, r: f"{v[0]:,} thousands is {r:,}",
+    "test.relation": lambda v, r: f"the numbers compare {v[0]}, and the statement says {v[1]}: {'it holds' if r else 'it does not hold'}",
     "test.even": lambda v, r: f"the ones digit is {v[0]}: {'even, so the number is even' if r else 'odd, so the number is odd'}",
     "test.ends_0_or_5": lambda v, r: f"the ones digit is {v[0]}: {'0 or 5, so 5 divides the number' if r else 'not 0 or 5, so 5 does not divide the number'}",
-    "test.is_equal": lambda v, r: f"the relation is {v[0]}: {'equal' if r else 'not equal'}",
 }
 
 # A decision is one production whatever it picks (note 77): its reason is the one written for the option

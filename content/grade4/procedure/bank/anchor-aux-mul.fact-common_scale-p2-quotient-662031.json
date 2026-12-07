@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-mul.fact-common_scale-p2-quotient-662031",
+ "family": "step:aux:mul.fact:common_scale:p2,quotient",
+ "numbers": "sampled (the work of frac_compare_test.3493f6ed before step s3)",
+ "params": {
+  "inputs": [
+   "given:c_n",
+   "given:s2"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "a_n": 4,
+  "a_d": 6,
+  "c_n": 2,
+  "c_d": 3,
+  "op": "=",
+  "s1": "scale one fraction",
+  "s2": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:s2"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "aux": {
+      "key": "common_scale:p2,quotient",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:common_scale:p2,quotient"
+}

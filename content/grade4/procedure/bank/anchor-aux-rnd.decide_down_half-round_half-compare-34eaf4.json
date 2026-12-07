@@ -1,0 +1,81 @@
+{
+ "id": "anchor-aux-rnd.decide_down_half-round_half-compare-34eaf4",
+ "family": "step:aux:rnd.decide_down_half:round_half:compare",
+ "numbers": "sampled (the work of round.fd6a37fc before step s25)",
+ "params": {
+  "inputs": [
+   "given:s23"
+  ],
+  "rule": "rnd.decide_down_half"
+ },
+ "givens": {
+  "n": 231198,
+  "unit": 1000,
+  "s1": [
+   8,
+   9,
+   1,
+   1,
+   3,
+   2
+  ],
+  "s2": 3,
+  "s3": 0,
+  "s4": 0,
+  "s5": 0,
+  "s6": 1,
+  "s7": 3,
+  "s8": 2,
+  "s9": 231000,
+  "s10": 500,
+  "s11": 231500,
+  "s12": 6,
+  "s13": [
+   0,
+   0,
+   5,
+   1,
+   3,
+   2
+  ],
+  "s14": 6,
+  "s15": "=",
+  "s16": "line up the places",
+  "s17": "=",
+  "s18": "compare the next place",
+  "s19": "=",
+  "s20": "compare the next place",
+  "s21": "=",
+  "s22": "compare the next place",
+  "s23": "<",
+  "s24": "settled"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "given:s23"
+     ],
+     "result": "round down",
+     "reason": "231,198 is below the halfway number 231,500: round down to 231,000",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number",
+     "aux": {
+      "key": "round_half:compare",
+      "op": "rnd.decide_down_half"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rnd.decide_down_half:round_half:compare"
+}

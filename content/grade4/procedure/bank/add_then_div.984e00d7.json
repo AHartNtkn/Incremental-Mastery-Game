@@ -145,7 +145,7 @@
      "reason": "the 1 ten of 13 goes to the tens as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -172,7 +172,7 @@
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens",
+      "key": "column_add_many:p0[],pv.tens_count",
       "op": "add.fact"
      }
     },
@@ -239,7 +239,7 @@
      "result": 8,
      "reason": "how many 4s fit in 33? 8",
      "aux": {
-      "key": "divide:p0,p1",
+      "key": "divide:p0[],p1",
       "op": "div.qdigit"
      }
     },
@@ -269,7 +269,7 @@
      ],
      "reason": "write what there is, 33, in the place-value chart, one digit per place",
      "aux": {
-      "key": "column_sub:p0",
+      "key": "column_sub:p0[]",
       "op": "pv.split"
      }
     },

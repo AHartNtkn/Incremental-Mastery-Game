@@ -7,7 +7,8 @@
   "model": [
    12,
    8
-  ]
+  ],
+  "stated": "="
  },
  "traces": [
   {
@@ -115,14 +116,15 @@
     },
     {
      "id": "s8",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "given:stated"
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]
@@ -233,14 +235,15 @@
     },
     {
      "id": "s8",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "given:stated"
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

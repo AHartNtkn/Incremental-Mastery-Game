@@ -777,11 +777,8 @@ Review: `reviews/trace-review-18.md`.
     reason): once both decimals are counts of one unit, comparing those
     counts goes place by place (`teacher.compare`), which is the same
     comparison, so no second method is written (item 89). **Kept:**
-    the product of the denominators (L-2, item 76; judgment);
-    `test.relation` checks a stated relation symbol against the one
-    found, while `test.is_*` answer a yes-or-no question about one
-    relation, so they are different checks of different givens (L-5,
-    judgment). L-3 (adding up a mixed missing addend) is answered by
+    the product of the denominators (L-2, item 76; judgment); a stated
+    relation is checked by `test.relation` (L-5; item 92). L-3 (adding up a mixed missing addend) is answered by
     this item: recalling each count's addition fact is now traced.
 
 ## Trace rework after review 19 (P step 2)
@@ -1319,40 +1316,50 @@ failed the translation on one high finding and three medium ones.
     - *Reasons that state only the arithmetic.* Facts in the shared
       helpers say what they combine (`add_any`, `sub_any`, `sub_many`,
       `add_many`, `multiply` and its partial products).
-    - *`test.is_*` beside `test.relation`.* Kept: their keys differ (P
-      §7.9 rule 3): one premise, a relation, against a relation and a
-      stated symbol; and each `test.is_*` has its own conclusion
-      predicate.
+    - *`test.is_*` beside `test.relation`.* One step: item 92.
     - *No edges, all nodes provisional.* The where-steps are note 151's.
 
-92. **The fourth and fifth independent reviews of the bag** (2026-12-07).
+92. **The fourth to sixth independent reviews of the bag** (2026-12-07).
     What was done with each finding:
-    - *A where-step split by the values.* A where-step chosen by a taught
-      method is keyed `aux:<method>:<positions>` (note 151 §4): which
-      operation the values call for (a fact, a digit added on to a larger
-      number, + 0; rounding down or up) is not the binding's. Outside
-      every method the key is the operation as the text's call names it
-      (`teacher.step`'s `site`). A one-digit factor is its own one-cell
-      row, so its digit is taken by the same rule as a longer factor's.
+    - *Where-steps split by the values, or merged across rules.* A
+      where-step a taught method fixes is keyed
+      `aux:<operation>:<method>:<positions>`, the operation as the text's
+      call names it (note 151 §4). Dropping the operation (tried for the
+      fifth review) joined lending and adding the ten, and the rounding
+      rules that act on its digits, so the call stays; the operation the
+      values re-type it into does not (`teacher.step`'s `site`: an exact
+      quotient, a fact or × 1, a place's term). A relation read from
+      quantities keeps its own name (item 89). Parameters a method treats
+      alike are one position class (`compare_big`), and a one-digit
+      factor or a dividend with one place is a one-cell row. A choice
+      with nothing else to choose (the one sentence of a story) is no
+      where-step. A where-step's anchor does the operation its key names
+      where the bank has it.
     - *One move under two names.* `card.decide_low_binds` and
-      `card.decide_high_binds` are one decision, `card.decide_binds`
-      (same feature, options and rule). The per-place terms stay apart:
-      x ↦ 10x and x ↦ 100x are two schemas (item 70). Counting back by one
-      (`cnt.prev`) is one schema whatever the number's size, so lending
-      one and the number just before 10,500 are one type (P §7.3).
+      `card.decide_high_binds` are one decision, `card.decide_binds`.
+      `test.is_equal`, `test.is_less` and `test.is_greater` checked a
+      relation the question states, so they are `test.relation` with the
+      stated relation as a given (`stated`), replacing items 77 and 91's
+      reason. A digit's value from a place a step found is one step of two
+      inputs, `pv.term_at` (item 70). The per-place terms with the place
+      fixed stay apart: x ↦ 10x and x ↦ 100x are two schemas. Counting
+      back by one (`cnt.prev`) is one schema whatever the number's size
+      (P §7.3).
     - *A multiplicative comparison read as equal groups.* "k times as
       many as a" is its own recognition, `rel.times_as_many`.
-    - *Assumed structure.* `card.put`'s place is counted from the ones
-      (the cards not yet placed, less one), for any number of cards.
-      `geo.name_angle` names every figure: `geo.name_figure`.
+    - *Assumed structure.* `card.put`'s place is counted from the ones,
+      for any number of cards; `geo.name_angle` is `geo.name_figure`.
     - *Sampled material on the problem side.* The families' checkers are
       in `checkers.py`, the families in `tools/catalog.py` (the ordering
-      methods moved to `tools/teacher.py`), and both are excluded from the
-      problem side (procedure/tasks.md §4). `names.json` holds step names
-      only, and `dag.json`'s notes count families without naming them.
-    - *Reasons and titles.* Every one-step anchor's reason is written in
-      the learner's terms (`tools/single_step.py`), and a where-step's
-      title says in words where its inputs stand.
+      methods moved to `tools/teacher.py`), both excluded from the
+      problem side (procedure/tasks.md §4); `names.json` holds no family,
+      and `dag.json`'s notes count families without naming them. The
+      digests in `skills.json` can be enumerated for small givens; any
+      refusal test can, so the brief forbids it (tasks.md §4).
+    - *Reasons and titles.* Every one-step anchor's reason is in the
+      learner's terms; a where-step's title names its operation, its
+      method and where its inputs stand, from `names.json`'s `methods`
+      and `helpers`.
     - *Steps passable by copying an input* (× 1, + 0, the same-size
       comparison, a number by itself). Kept: each holds only on a law's
       special premise (P §7.16 rule 9; item 91). That a problem of such a
@@ -1360,10 +1367,9 @@ failed the translation on one high finding and three medium ones.
       (its guess bound), not a reason to drop the skill.
     - *No node is a whole method.* Kept: a whole problem is a problem of
       the domain, and a combination is a skill only for the step it
-      needs beyond its parts (ruling 10); in a taught method that step is
-      the choice of inputs, which the where-steps are.
-    The bag: 264 skills (124 one-step, 140 where-steps, 79 of them
-    `aux:<operation>`) and 137 edges, each where-step after the operation
-    its anchor does. 193 where-step types on the sampled problems (88
-    `aux:<operation>`). Eight unit sets of 264 tie on units; steps pick
-    one (note 144 §4).
+      needs beyond its parts (ruling 10); in a taught method that is the
+      choice of inputs, which the where-steps are.
+    The bag: 275 skills (122 one-step, 153 where-steps, 73 of them
+    `aux:<operation>`) and 149 edges, each where-step after the operation
+    its anchor does. Eight unit sets of 275 tie on units; steps pick one
+    (note 144 §4).

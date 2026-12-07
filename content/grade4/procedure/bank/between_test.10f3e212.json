@@ -16,7 +16,8 @@
    3,
    1,
    6
-  ]
+  ],
+  "stated": "<"
  },
  "traces": [
   {
@@ -156,14 +157,15 @@
     },
     {
      "id": "s9",
-     "rule": "test.is_less",
+     "rule": "test.relation",
      "inputs": [
-      "step:s8"
+      "step:s8",
+      "given:stated"
      ],
      "result": true,
      "reason": "is the lower number less than the middle one?",
      "aux": {
-      "op": "test.is_less"
+      "op": "test.relation"
      }
     },
     {
@@ -201,9 +203,10 @@
     },
     {
      "id": "s12",
-     "rule": "test.is_less",
+     "rule": "test.relation",
      "inputs": [
-      "step:s10"
+      "step:s10",
+      "given:stated"
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?",
@@ -211,7 +214,7 @@
       "step:s11"
      ],
      "aux": {
-      "op": "test.is_less"
+      "op": "test.relation"
      }
     },
     {
@@ -339,14 +342,15 @@
     },
     {
      "id": "s8",
-     "rule": "test.is_less",
+     "rule": "test.relation",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "given:stated"
      ],
      "result": true,
      "reason": "is the lower number less than the middle one?",
      "aux": {
-      "op": "test.is_less"
+      "op": "test.relation"
      }
     },
     {
@@ -384,9 +388,10 @@
     },
     {
      "id": "s11",
-     "rule": "test.is_less",
+     "rule": "test.relation",
      "inputs": [
-      "step:s9"
+      "step:s9",
+      "given:stated"
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?",
@@ -394,7 +399,7 @@
       "step:s10"
      ],
      "aux": {
-      "op": "test.is_less"
+      "op": "test.relation"
      }
     },
     {

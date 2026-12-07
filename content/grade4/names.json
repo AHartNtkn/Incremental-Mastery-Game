@@ -93,7 +93,7 @@
   "mul.double": "double",
   "mul.fact": "multiply two digits",
   "mul.one": "times one",
-  "mul.square_fact": "a number times itself",
+  "mul.square_fact": "which number times itself makes it",
   "name.periods": "split a number name",
   "name.read": "read the number",
   "ord.by_digit": "rank by a digit",
@@ -118,11 +118,10 @@
   "pv.place_ratio": "ten times the place",
   "pv.split": "write in the chart",
   "pv.tens_count": "how many tens",
-  "pv.term": "write a digit's value from its place",
-  "pv.term_hundred_thousands": "value of the hundred-thousands",
+  "pv.term_hundred_thousands": "value of the hundred thousands",
   "pv.term_hundreds": "value of the hundreds",
-  "pv.term_ten_thousands": "value of the ten-thousands",
-  "pv.term_tens": "a count of tens as a number",
+  "pv.term_ten_thousands": "value of the ten thousands",
+  "pv.term_tens": "value of the tens",
   "pv.term_thousands": "value of the thousands",
   "pv.times_pow10": "times ten, a hundred or a thousand",
   "pv.unit_product": "the place of a product",
@@ -164,14 +163,198 @@
   "test.ends_0_or_5": "ends in 0 or 5",
   "test.equal": "the same number",
   "test.even": "even",
-  "test.is_equal": "equal",
-  "test.is_greater": "greater",
-  "test.is_less": "less",
-  "test.relation": "the sign agrees",
+  "test.relation": "check the stated relation",
   "test.zero": "nothing left",
   "unit.area": "unit of area",
   "unit.compare": "which unit is longer",
   "unit.factor": "small units in one big unit",
-  "unit.perimeter": "unit of the distance around"
+  "unit.perimeter": "unit of the distance around",
+  "pv.term_at": "value of a digit in the place found",
+  "pv.term": "value of a digit in its place"
+ },
+ "methods": {
+  "expanded": {
+   "title": "writing a number in expanded form",
+   "params": [
+    "the number"
+   ]
+  },
+  "column_add_many": {
+   "title": "column addition",
+   "params": [
+    "the numbers added"
+   ]
+  },
+  "column_sub": {
+   "title": "column subtraction",
+   "params": [
+    "the top number",
+    "the number taken away"
+   ]
+  },
+  "sub_many": {
+   "title": "taking several parts away",
+   "params": [
+    "the whole",
+    "the parts taken away"
+   ]
+  },
+  "add_many": {
+   "title": "adding several numbers",
+   "params": [
+    "the numbers added"
+   ]
+  },
+  "partial_products": {
+   "title": "partial products",
+   "params": [
+    "the top factor",
+    "the bottom factor"
+   ]
+  },
+  "divide": {
+   "title": "dividing place by place",
+   "params": [
+    "the number divided",
+    "the divisor"
+   ]
+  },
+  "factor_pairs": {
+   "title": "finding factor pairs",
+   "params": [
+    "the number"
+   ]
+  },
+  "compare_big": {
+   "title": "comparing by places",
+   "params": [
+    "a number compared"
+   ]
+  },
+  "round_half": {
+   "title": "rounding by the halfway number",
+   "params": [
+    "the number",
+    "the unit rounded to"
+   ]
+  },
+  "round_digit": {
+   "title": "rounding by the next digit",
+   "params": [
+    "the number",
+    "the unit rounded to"
+   ]
+  },
+  "common_scale": {
+   "title": "making the denominators the same",
+   "params": [
+    "the first numerator",
+    "the first denominator",
+    "the second numerator",
+    "the second denominator"
+   ]
+  },
+  "against_half": {
+   "title": "comparing with one half",
+   "params": [
+    "the numerator",
+    "the denominator"
+   ]
+  },
+  "against_one": {
+   "title": "comparing with one whole",
+   "params": [
+    "the numerator",
+    "the denominator"
+   ]
+  },
+  "frac_compare": {
+   "title": "comparing fractions",
+   "params": [
+    "the first numerator",
+    "the first denominator",
+    "the second numerator",
+    "the second denominator"
+   ]
+  },
+  "to_improper": {
+   "title": "writing a mixed number as a fraction",
+   "params": [
+    "the wholes",
+    "the numerator",
+    "the denominator"
+   ]
+  },
+  "compare_mixed": {
+   "title": "comparing mixed numbers",
+   "params": [
+    "the first mixed number",
+    "the second mixed number"
+   ]
+  },
+  "mixed_add": {
+   "title": "adding mixed numbers",
+   "params": [
+    "the first wholes",
+    "the first numerator",
+    "the second wholes",
+    "the second numerator",
+    "the denominator"
+   ]
+  },
+  "mixed_sub": {
+   "title": "subtracting mixed numbers",
+   "params": [
+    "the first wholes",
+    "the first numerator",
+    "the second wholes",
+    "the second numerator",
+    "the denominator"
+   ]
+  },
+  "make_wholes": {
+   "title": "making wholes from parts",
+   "params": [
+    "the parts",
+    "the parts in a whole"
+   ]
+  },
+  "missing_part_of": {
+   "title": "finding a missing part",
+   "params": [
+    "the whole",
+    "the known parts"
+   ]
+  },
+  "insert_all": {
+   "title": "ordering by inserting",
+   "params": [
+    "the numbers ordered",
+    "the comparison"
+   ]
+  },
+  "line_up": {
+   "title": "ordering by lining up places",
+   "params": [
+    "the numbers ordered"
+   ]
+  }
+ },
+ "helpers": {
+  "add_many": "the sum",
+  "column_add_many": "the column sum",
+  "column_sub": "the difference",
+  "sub_any": "the difference",
+  "common_scale": "the scaled fractions",
+  "compare": "the comparison",
+  "compare_big": "the comparison",
+  "count_places": "the count of places",
+  "divide": "the quotient and what is left",
+  "divides": "whether it divides",
+  "fact_or_one": "the product",
+  "multiply": "the product",
+  "quotient": "the quotient",
+  "value": "the place values",
+  "whole_as": "one whole as parts"
  }
 }

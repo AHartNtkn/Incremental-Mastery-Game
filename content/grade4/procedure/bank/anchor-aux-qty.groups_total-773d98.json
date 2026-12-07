@@ -1,0 +1,52 @@
+{
+ "id": "anchor-aux-qty.groups_total-773d98",
+ "family": "step:aux:qty.groups_total",
+ "numbers": "sampled (the work of frac_plot.10885a5e before step s4)",
+ "params": {
+  "inputs": [
+   "given:n",
+   "given:s3"
+  ],
+  "rule": "qty.groups_total"
+ },
+ "givens": {
+  "n": 5,
+  "d": 3,
+  "line": {
+   "intervals": 6
+  },
+  "s1": 6,
+  "s2": [
+   "÷",
+   6,
+   3
+  ],
+  "s3": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "qty.groups_total",
+     "inputs": [
+      "given:n",
+      "given:s3"
+     ],
+     "result": [
+      "×",
+      5,
+      2
+     ],
+     "reason": "5 parts of 1/3, each 2 ticks",
+     "aux": {
+      "op": "qty.groups_total"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:qty.groups_total"
+}

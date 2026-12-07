@@ -1,50 +1,25 @@
 {
  "id": "anchor-aux-cnt.next-04c063",
  "family": "step:aux:cnt.next",
- "numbers": "sampled (the work of compare_sum_group.d06fb467 before step s14)",
+ "numbers": "sampled (the work of div_in_context.1ced61f5 before step s24)",
  "params": {
   "inputs": [
-   "given:s6"
+   "given:s22"
   ],
   "rule": "cnt.next"
  },
  "givens": {
-  "a": 8,
-  "k": 3,
-  "size": 5,
+  "a": 254,
+  "b": 6,
   "story": [
    {
-    "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
-    "asks": [
-     {
-      "situation": "times_as_many",
-      "q": [
-       3,
-       8
-      ]
-     }
-    ]
-   },
-   {
-    "text": "They put all their pretzels together.",
-    "asks": [
-     {
-      "situation": "join",
-      "q": [
-       8,
-       24
-      ]
-     }
-    ]
-   },
-   {
-    "text": "How many bags of 5 do they need to hold every pretzel?",
+    "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       32,
-       5
+       254,
+       6
       ],
       "leftover": "must_fit"
      }
@@ -52,36 +27,42 @@
    }
   ],
   "s1": [
-   "×",
-   3,
-   8
-  ],
-  "s2": 24,
-  "s3": [
-   "+",
-   8,
-   24
-  ],
-  "s4": 32,
-  "s5": [
    "÷",
-   32,
-   5
+   254,
+   6
   ],
-  "s6": 6,
-  "s7": 30,
+  "s2": [
+   4,
+   5,
+   2
+  ],
+  "s3": "zero in this place",
+  "s4": 25,
+  "s5": "divide",
+  "s6": 4,
+  "s7": 24,
   "s8": [
-   2,
-   3
+   4,
+   2
   ],
-  "s9": [
-   0,
-   3
-  ],
-  "s10": 2,
+  "s9": "no regroup",
+  "s10": 1,
   "s11": "no regroup",
   "s12": 0,
-  "s13": "one more for what is left"
+  "s13": 14,
+  "s14": "divide",
+  "s15": 2,
+  "s16": 12,
+  "s17": [
+   2,
+   1
+  ],
+  "s18": "no regroup",
+  "s19": 2,
+  "s20": "no regroup",
+  "s21": 0,
+  "s22": 42,
+  "s23": "one more for what is left"
  },
  "traces": [
   {
@@ -92,10 +73,10 @@
      "id": "s1",
      "rule": "cnt.next",
      "inputs": [
-      "given:s6"
+      "given:s22"
      ],
-     "result": 7,
-     "reason": "6 + 1",
+     "result": 43,
+     "reason": "42 + 1",
      "aux": {
       "op": "cnt.next"
      }

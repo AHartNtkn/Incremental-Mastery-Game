@@ -1,0 +1,51 @@
+{
+ "id": "anchor-aux-div.decide_divide-divide-p0-p1-fb5178",
+ "family": "step:aux:div.decide_divide:divide:p0[],p1",
+ "numbers": "sampled (the work of div_1digit.4e7e7a26 before step s2)",
+ "params": {
+  "inputs": [
+   "given:s1#3",
+   "given:b"
+  ],
+  "rule": "div.decide_divide"
+ },
+ "givens": {
+  "a": 4523,
+  "b": 4,
+  "s1": [
+   3,
+   2,
+   5,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "given:s1#3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "4 thousands is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": {
+      "key": "divide:p0[],p1",
+      "op": "div.decide_divide"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:div.decide_divide:divide:p0[],p1"
+}

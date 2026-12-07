@@ -7,7 +7,8 @@
   "a_d": 5,
   "m": 24,
   "c_n": 1,
-  "c_d": 5
+  "c_d": 5,
+  "stated": "="
  },
  "traces": [
   {
@@ -131,7 +132,7 @@
      ],
      "reason": "write the other number, 24, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -144,7 +145,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -194,7 +195,7 @@
       "step:s11"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -230,7 +231,7 @@
       "step:s13"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -251,14 +252,15 @@
     },
     {
      "id": "s16",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s15"
+      "step:s15",
+      "given:stated"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

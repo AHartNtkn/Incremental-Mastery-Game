@@ -185,7 +185,7 @@
      "reason": "the 2 tens of 20 go to the tens as 2",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -212,7 +212,7 @@
      "result": 10,
      "reason": "and the 2 carried into the tens: 8 + 2",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens",
+      "key": "column_add_many:p0[],pv.tens_count",
       "op": "add.fact"
      }
     },
@@ -261,7 +261,7 @@
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -302,7 +302,7 @@
      "result": 20,
      "reason": "and the 1 carried into the hundreds: 19 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens",
+      "key": "column_add_many:p0[],pv.tens_count",
       "op": "add.fact"
      }
     },
@@ -351,7 +351,7 @@
      "reason": "the 2 tens of 20 go to the thousands as 2",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -392,7 +392,7 @@
      "result": 8,
      "reason": "and the 2 carried into the thousands: 6 + 2",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens",
+      "key": "column_add_many:p0[],pv.tens_count",
       "op": "add.fact"
      }
     },
@@ -579,7 +579,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -605,7 +605,7 @@
      "reason": "lend one of them on to the tens: 10 becomes 9",
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {

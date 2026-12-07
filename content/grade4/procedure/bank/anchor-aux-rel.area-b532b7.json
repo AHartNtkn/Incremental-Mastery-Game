@@ -1,30 +1,42 @@
 {
  "id": "anchor-aux-rel.area-b532b7",
  "family": "step:aux:rel.area",
- "numbers": "sampled (the work of rect_area_units.0dc20a24 before step s1)",
+ "numbers": "sampled (the work of W-area_perimeter-gate before step s1)",
  "params": {
   "inputs": [
+   "given:story#1",
    "given:story#0"
   ],
   "rule": "rel.area"
  },
  "givens": {
-  "l": 6,
-  "w": 6,
-  "unit": "inches",
+  "l": 7,
+  "w": 3,
   "story": [
    {
-    "text": "A rectangle is 6 inches long and 6 inches wide. What is its area, and in what unit?",
+    "text": "A rectangle is 7 units long and 3 units wide.",
+    "asks": []
+   },
+   {
+    "text": "How many square units cover it, and how many units is it around it?",
     "asks": [
      {
       "situation": "area",
       "q": [
-       6,
-       6
+       7,
+       3
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       7,
+       3,
+       7,
+       3
       ]
      }
-    ],
-    "unit": "inches"
+    ]
    }
   ]
  },
@@ -37,14 +49,15 @@
      "id": "s1",
      "rule": "rel.area",
      "inputs": [
+      "given:story#1",
       "given:story#0"
      ],
      "result": [
       "×",
-      6,
-      6
+      7,
+      3
      ],
-     "reason": "a rectangle 6 by 6 is covered by rows of unit squares: its area is the product of the length and the width",
+     "reason": "a rectangle 7 by 3 is covered by rows of unit squares: its area is the product of the length and the width",
      "aux": {
       "op": "rel.area"
      }

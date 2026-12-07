@@ -1,0 +1,56 @@
+{
+ "id": "anchor-aux-mul.fact-common_scale-p1-p3-e06197",
+ "family": "step:aux:mul.fact:common_scale:p1,p3",
+ "numbers": "sampled (the work of between_test.10f3e212 before step s4)",
+ "params": {
+  "inputs": [
+   "given:lo#2",
+   "given:mid#2"
+  ],
+  "rule": "mul.fact"
+ },
+ "givens": {
+  "lo": [
+   2,
+   1,
+   4
+  ],
+  "mid": [
+   2,
+   2,
+   3
+  ],
+  "hi": [
+   3,
+   1,
+   6
+  ],
+  "stated": "<",
+  "s1": "=",
+  "s2": "compare the fractions",
+  "s3": "use the product of the denominators"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:lo#2",
+      "given:mid#2"
+     ],
+     "result": 12,
+     "reason": "multiply the first denominator by the second denominator: 4 × 3",
+     "aux": {
+      "key": "common_scale:p1,p3",
+      "op": "mul.fact"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:mul.fact:common_scale:p1,p3"
+}

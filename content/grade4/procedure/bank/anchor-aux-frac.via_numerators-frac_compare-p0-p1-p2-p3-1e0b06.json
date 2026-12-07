@@ -1,0 +1,54 @@
+{
+ "id": "anchor-aux-frac.via_numerators-frac_compare-p0-p1-p2-p3-1e0b06",
+ "family": "step:aux:frac.via_numerators:frac_compare:p0,p1,p2,p3",
+ "numbers": "sampled (the work of whole_times_test.173ddda0 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s2#0",
+   "given:s2#1",
+   "given:c_n",
+   "given:c_d"
+  ],
+  "rule": "frac.via_numerators"
+ },
+ "givens": {
+  "k": 5,
+  "a_n": 3,
+  "a_d": 4,
+  "m": 1,
+  "c_n": 15,
+  "c_d": 20,
+  "stated": "=",
+  "s1": 15,
+  "s2": [
+   15,
+   4
+  ],
+  "s3": "already the same"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:s2#0",
+      "given:s2#1",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: fourths are larger than twentieths, so 15/4 is greater than 15/20",
+     "aux": {
+      "key": "frac_compare:p0,p1,p2,p3",
+      "op": "frac.via_numerators"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:frac.via_numerators:frac_compare:p0,p1,p2,p3"
+}

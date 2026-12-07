@@ -97,10 +97,10 @@ Find the denominator that makes c_n/? equal to a_n/a_d. Givens: a_n, a_d, c_n. C
 Find how many parts of a model cut into equal parts make a_n/a_d. Givens: a_n, a_d, model. Checker: `model_parts_for`. Items: equiv_numerator_model.a057173e.
 
 ## equiv_test_model
-Find whether the shaded model shows a_n/a_d. Givens: a_n, a_d, model. Checker: `equiv_test_model`. Items: equiv_test_model.1632b366, equiv_test_model.2c28d2c9, equiv_test_model.2eb79767, equiv_test_model.7f18d0a9, equiv_test_model.938602f0, equiv_test_model.c723cd37, equiv_test_model.f48d2d78.
+Find whether the shaded model shows a_n/a_d. Givens: a_n, a_d, model, stated (fixed by the family: stated = =). Checker: `equiv_test_model`. Items: equiv_test_model.1632b366, equiv_test_model.2c28d2c9, equiv_test_model.2eb79767, equiv_test_model.7f18d0a9, equiv_test_model.938602f0, equiv_test_model.c723cd37, equiv_test_model.f48d2d78.
 
 ## equiv_test
-Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d. Checker: `equiv_test`. Items: equiv_test.65c100b9, equiv_test.ab90d4f6, equiv_test.f740124d.
+Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d, stated (fixed by the family: stated = =). Checker: `equiv_test`. Items: equiv_test.65c100b9, equiv_test.ab90d4f6, equiv_test.f740124d.
 
 ## frac_compare_model
 Find the relation between the fractions shown by two models of the same size and shape. Givens: models. Checker: `frac_relation_model`. Items: frac_compare_model.2a2408cb, frac_compare_model.39e148ed, frac_compare_model.407ac494, frac_compare_model.af97970d, frac_compare_model.b5ccfcc2, frac_compare_model.b9c8a214, frac_compare_model.f71f1ebf.
@@ -115,7 +115,7 @@ Find whether a_n/a_d op c_n/c_d is true. Givens: a_n, a_d, op, c_n, c_d. Checker
 Find the relation between two fractions. Givens: a_n, a_d, c_n, c_d. Checker: `frac_relation`. Items: frac_compare_half.6568f063.
 
 ## between_test
-Find whether the middle mixed number is between the other two (each [whole, numerator, denominator]). Givens: lo, mid, hi. Checker: `between_test`. Items: between_test.10f3e212.
+Find whether the middle mixed number is between the other two (each [whole, numerator, denominator]). Givens: lo, mid, hi, stated (fixed by the family: stated = <). Checker: `between_test`. Items: between_test.10f3e212.
 
 ## frac_add_like
 Find the sum of fractions with the same denominator d. Givens: nums, d. Checker: `like_sum`. Items: frac_add_like.17e9c416, frac_add_like.7ce47c8e, frac_add_like.e88b89d7.
@@ -163,10 +163,10 @@ Find k equal pieces of a_n/a_d, told as a story, as a mixed number. Givens: k, a
 Find k equal pieces of a_n/a_d, told as a story, as a fraction. Givens: k, a_n, a_d, story. Checker: `whole_times`. Items: whole_times_story.1414675c, whole_times_story.28a5feaa, whole_times_story.69728941, whole_times_story.6db82ce6, whole_times_story.b896f5b9.
 
 ## whole_times_test
-Find whether k × a_n/a_d equals m × c_n/c_d. Givens: k, a_n, a_d, m, c_n, c_d. Checker: `whole_times_test`. Items: whole_times_test.0da69f12, whole_times_test.173ddda0, whole_times_test.34b76d30, whole_times_test.47f82ba2, whole_times_test.4898a7de, whole_times_test.82b5a643, whole_times_test.a994be7d, whole_times_test.bc03b125.
+Find whether k × a_n/a_d equals m × c_n/c_d. Givens: k, a_n, a_d, m, c_n, c_d, stated (fixed by the family: stated = =). Checker: `whole_times_test`. Items: whole_times_test.0da69f12, whole_times_test.173ddda0, whole_times_test.34b76d30, whole_times_test.47f82ba2, whole_times_test.4898a7de, whole_times_test.82b5a643, whole_times_test.a994be7d, whole_times_test.bc03b125.
 
 ## more_than_one
-Find whether k × a_n/a_d is more than 1. Givens: k, a_n, a_d. Checker: `more_than_one`. Items: more_than_one.e3f23353.
+Find whether k × a_n/a_d is more than 1. Givens: k, a_n, a_d, stated (fixed by the family: stated = >). Checker: `more_than_one`. Items: more_than_one.e3f23353.
 
 ## model_product
 Find the product shown by equal shapes with the same fraction shaded. Givens: shapes. Checker: `model_product`. Items: model_product.29cb9eb5, model_product.cb127270, model_product.dddaf528.
@@ -196,7 +196,7 @@ Find the tenths that make ?/10 + b/100 = t/100. Givens: b, t, story, tenths, hun
 Find n/d written as a decimal. Givens: n, d. Checker: `decimal`. Items: decimal_write.0449d6e8, decimal_write.2686410b, decimal_write.37f28f69, decimal_write.6294cabb, decimal_write.72ffa3d6, decimal_write.e1da1efd.
 
 ## decimal_test
-Find whether the decimal x equals n/d. Givens: x, n, d. Checker: `decimal_test`. Items: decimal_test.072bda5f, decimal_test.a39f42cb, decimal_test.a6e65cff, decimal_test.b3f04a6d, decimal_test.fc79661e.
+Find whether the decimal x equals n/d. Givens: x, n, d, stated (fixed by the family: stated = =). Checker: `decimal_test`. Items: decimal_test.072bda5f, decimal_test.a39f42cb, decimal_test.a6e65cff, decimal_test.b3f04a6d, decimal_test.fc79661e.
 
 ## dec_compare
 Find the relation between the decimals x and y. Givens: x, y. Checker: `dec_relation`. Items: dec_compare.1bcf4a83, dec_compare.62c0e418, dec_compare.98c21e38.

@@ -1,39 +1,29 @@
 {
  "id": "anchor-rel.perimeter",
  "family": "step:rel.perimeter",
- "numbers": "written (the inputs of W-area_perimeter-gate step s4)",
+ "numbers": "written (the inputs of rect_perimeter_units.740790e5 step s2)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "How many square units cover it, and how many units is it around it?",
+   "text": "A rectangle is 5 inches long and 4 inches wide. What is its perimeter, and in what unit?",
    "asks": [
-    {
-     "situation": "area",
-     "q": [
-      7,
-      3
-     ]
-    },
     {
      "situation": "perimeter",
      "q": [
-      7,
-      3,
-      7,
-      3
+      5,
+      4,
+      5,
+      4
      ]
     }
-   ]
+   ],
+   "unit": "inches"
   },
-  "in1": {
-   "text": "A rectangle is 7 units long and 3 units wide.",
-   "asks": []
-  },
-  "in2": [
-   7,
-   3,
-   7,
-   3
+  "in1": [
+   5,
+   4,
+   5,
+   4
   ]
  },
  "traces": [
@@ -46,15 +36,14 @@
      "rule": "rel.perimeter",
      "inputs": [
       "given:in0",
-      "given:in1",
-      "given:in2"
+      "given:in1"
      ],
      "result": [
       "+",
-      7,
-      3,
-      7,
-      3
+      5,
+      4,
+      5,
+      4
      ],
      "reason": "the clause reads: the distance around is the sum of the 4 sides"
     }

@@ -40,10 +40,7 @@
       38,
       17
      ],
-     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part",
-     "aux": {
-      "op": "rel.missing_part"
-     }
+     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part"
     },
     {
      "id": "s2",
@@ -132,7 +129,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -270,7 +267,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {
@@ -369,10 +366,7 @@
       38,
       17
      ],
-     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part",
-     "aux": {
-      "op": "rel.missing_part"
-     }
+     "reason": "90 in all, and 38 and 17 of it known: the rest is the missing part"
     },
     {
      "id": "s2",
@@ -465,7 +459,7 @@
      "reason": "the 1 ten of 15 goes to the tens as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -492,7 +486,7 @@
      "result": 5,
      "reason": "and the 1 carried into the tens: 4 + 1",
      "aux": {
-      "key": "column_add_many:p0[],pv.tens",
+      "key": "column_add_many:p0[],pv.tens_count",
       "op": "add.fact"
      }
     },
@@ -603,7 +597,7 @@
      ],
      "aux": {
       "key": "column_sub:p0[]",
-      "op": "sub.lend"
+      "op": "cnt.prev"
      }
     },
     {

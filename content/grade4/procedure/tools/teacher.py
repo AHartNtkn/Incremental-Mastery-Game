@@ -80,17 +80,21 @@ def _refs(v):
             yield from _refs(x)
 
 
-def taught(fn):
+def taught(fn=None, *, same=()):
     """A taught method: every step its run writes records the method (note 151 §4 (a)). The solution writer
     knows which taught method it is running, so nothing about it is inferred. The step's inputs are placed
-    in the method's layout by `Trace._where`."""
+    in the method's layout by `Trace._where`. `same`: groups of parameters the method treats alike (the two
+    numbers compared), whose positions are one class: the rule that takes the first takes the second."""
+    if fn is None:
+        return lambda f: taught(f, same=same)
+    alike = {j: min(g) for g in same for j in g}
     @functools.wraps(fn)
     def run(t, *args, **kw):
         parent = t.stack[-1] if t.stack else None
         rid = len(t.runs)
         # a run started by an operation the caller passed in stands, for the caller, in that parameter's place
         tag = t.tags[-1][1] if t.tags and t.tags[-1][0] == parent else None
-        t.runs.append({"name": fn.__name__, "code": fn.__code__, "params": args, "parent": parent, "tag": tag})
+        t.runs.append({"name": fn.__name__, "code": fn.__code__, "params": args, "parent": parent, "tag": tag, "alike": alike})
 
         def given_op(j, f):
             """An operation passed to the method (the comparison an insertion makes): what it makes is the
@@ -130,6 +134,7 @@ class Trace:
         self.givens = givens
         self.steps = []
         self.charts = {}   # number ref -> its place-value chart (cells, lowest place first)
+        self.rows = {}     # number ref -> a one-cell row a method reads it as (a one-digit factor), for positions only
         self.wholes = {}   # number ref -> the chart as one displayed value (the split step)
         self.places = {}   # number ref -> the step that counted its places
         self.answer = None # the refs that hold the answer, once it is stated
@@ -190,6 +195,14 @@ class Trace:
             self.came.pop((self.stack[-1], new.ref), None)
         return new
 
+    def _handed(self, ref):
+        """An input the statement hands over: a whole given, or the one part of a given that has one part (a
+        story of one sentence); there is no other to choose, so choosing it is no step (note 151 §1)."""
+        if not ref.startswith("given:"):
+            return False
+        name, _, comp = ref[6:].partition("#")
+        return not comp or isinstance(self.givens.get(name), (list, tuple)) and len(self.givens[name]) == 1
+
     def _cell(self, ref):
         """The cell a value stands in: an in-place change (a regrouped digit, a running sum, the next number
         tried) is followed back to the cell it changed."""
@@ -212,11 +225,12 @@ class Trace:
         if how == "run":
             return name
         for j, p in enumerate(self.runs[run]["params"]):
+            jj = self.runs[run]["alike"].get(j, j)
             for x in _refs(p):
-                if any(self._cell(c.ref) == cell for c in self.charts.get(x.ref, [])):
-                    return f"p{j}[]"
+                if any(self._cell(c.ref) == cell for c in self.charts.get(x.ref, []) + self.rows.get(x.ref, [])):
+                    return f"p{jj}[]"
                 if self._cell(x.ref) == cell or x.ref in self.wholes and self.wholes[x.ref].ref == cell:
-                    return f"p{j}" + ("[]" if isinstance(p, (list, tuple)) and self._is_cell(cell) else "")
+                    return f"p{jj}" + ("[]" if isinstance(p, (list, tuple)) and self._is_cell(cell) else "")
         mark = "[]" if self._is_cell(cell) else ""
         kind, _, rest = cell.partition(":")
         sid, _, comp = rest.partition("#")
@@ -232,7 +246,7 @@ class Trace:
             r = self.runs[r]["parent"]
         if r is not None and r != run:
             return self.runs[r]["tag"] or self.runs[r]["name"]      # one cell or a number, as the values fall
-        return self.raw[sid] + part + mark
+        return P.RENAMED.get(self.raw[sid], self.raw[sid]) + part + mark
 
     def _key(self, inputs, row=False):
         """The method and the positions of a step's inputs in its layout (note 151 §4 (a)), as a set: a position
@@ -278,8 +292,13 @@ class Trace:
             st["after"] = [f"step:{self.pending}"]
         self.pending = sid if st.get("kind") == "decision" else None
         # choosing the inputs is a step of its own unless the statement hands them all over (note 151 §1, §4)
-        if not all(i.ref.startswith("given:") and "#" not in i.ref for i in inputs):
-            st["aux"] = {"key": self._key(inputs, row), "op": site or raw} if self.stack else {"op": site or raw}
+        if not all(self._handed(i.ref) for i in inputs):
+            # the operation as the text's call names it: re-typing by the values is not the binding's (note 151 §4),
+            # but a rename, or a relation read from quantities rather than a clause (another premise sort), is
+            op = site or P.RENAMED.get(raw, raw)
+            if P.QTY_RELATION.get(raw) == rule:
+                op = rule
+            st["aux"] = {"key": self._key(inputs, row), "op": op} if self.stack else {"op": op}
         self.vals[sid] = vals
         self.raw[sid] = raw
         if self.stack:
@@ -679,7 +698,7 @@ def partial_products(t, a, b, wa, wb):
     """a × b by partial products, a the factor with more digits (written on top)."""
     A = chart(t, a, wa)
     B = [b] if b.value <= 9 else chart(t, b, wb)
-    t.charts.setdefault(b.ref, B)    # a one-digit factor is its own one-cell row: its digit is taken by the same rule
+    t.rows[b.ref] = B       # a one-digit factor is its own one-cell row: its digit is taken by the same rule
 
     def places(C, what):
         """The places that hold a digit other than 0: a 0 place gives no partial product, with nothing
@@ -723,6 +742,7 @@ def divide(t, a, b, what="the number being divided", need_q=True):
         q = t.step("pv.tens_count", [a], f"{a.value:,} has {a.value // 10:,} tens: {a.value // 10:,} groups of ten, and the ones digit, {D[0].value}, is left")
         return q, D[0]
     if a.value < 10 * b.value:
+        t.rows[a.ref] = [a]     # the number divided at its only place, taken by the rule that takes each place's
         q = t.step("div.qdigit", [a, b], f"how many {b.value}s fit in {a.value}? {a.value // b.value}")
         used = fact_or_one(t, q, b, f"{q.value} groups of {b.value} use up {q.value * b.value}", ": that is what is used")
         return q, sub_any(t, a, used, "what there is", "what is used")
@@ -852,7 +872,7 @@ def factor_pairs(t, n, first_only=False):
 
 
 # ------------------------------------------------------------------ comparing and rounding
-@taught
+@taught(same=((0, 1),))
 def compare_big(t, a, b, wa="the first number", wb="the second number"):
     """Compare two whole numbers: first how many places, then place by place from the highest."""
     na, nb = count_places(t, a, wa), count_places(t, b, wb)

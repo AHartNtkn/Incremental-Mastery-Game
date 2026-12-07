@@ -1,0 +1,43 @@
+{
+ "id": "anchor-aux-unit.compare-insert_all-p0-befb09",
+ "family": "step:aux:unit.compare:insert_all:p0",
+ "numbers": "sampled (the work of order_units.85572ff1 before step s1)",
+ "params": {
+  "inputs": [
+   "given:units#1",
+   "given:units#0"
+  ],
+  "rule": "unit.compare"
+ },
+ "givens": {
+  "units": [
+   "m",
+   "km",
+   "mm",
+   "cm"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#1",
+      "given:units#0"
+     ],
+     "result": ">",
+     "reason": "is a km shorter or longer than a m?",
+     "aux": {
+      "key": "insert_all:p0",
+      "op": "unit.compare"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:unit.compare:insert_all:p0"
+}

@@ -186,7 +186,11 @@ tool that fails in a narrowed checkout because a file is missing has
 found a line it crosses; that is fixed in the tool.
 
 The repository's history still holds every file. The brief says not to
-read excluded paths from history either. Making that impossible too would
+read excluded paths from history either. The same holds for the digests
+of the sampled problems in `skills.json` (`sampled`), which the problems
+tool needs to refuse posing a sampled problem: any test that refuses
+them is a membership test, and small numeric givens can be enumerated
+against it, so the brief says not to search the digests either. Making that impossible too would
 need the sampled material in a repository the problem-side threads are
 not given.
 

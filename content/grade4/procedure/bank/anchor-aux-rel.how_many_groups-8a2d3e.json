@@ -1,21 +1,71 @@
 {
  "id": "anchor-aux-rel.how_many_groups-8a2d3e",
  "family": "step:aux:rel.how_many_groups",
- "numbers": "sampled (the work of whole_times_missing.0ba7048c before step s3)",
+ "numbers": "sampled (the work of compare_sum_group.d06fb467 before step s5)",
  "params": {
   "inputs": [
-   "given:s2",
-   "given:a_n"
+   "given:story#2",
+   "given:story#0",
+   "given:story#1",
+   "given:s4"
   ],
-  "rule": "qty.how_many"
+  "rule": "rel.how_many_groups"
  },
  "givens": {
-  "a_n": 3,
-  "d": 6,
-  "m": 15,
-  "c_n": 1,
-  "s1": "already the same",
-  "s2": 15
+  "a": 8,
+  "k": 3,
+  "size": 5,
+  "story": [
+   {
+    "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
+    "asks": [
+     {
+      "situation": "times_as_many",
+      "q": [
+       3,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "text": "They put all their pretzels together.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       8,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many bags of 5 do they need to hold every pretzel?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       32,
+       5
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   }
+  ],
+  "s1": [
+   "×",
+   3,
+   8
+  ],
+  "s2": 24,
+  "s3": [
+   "+",
+   8,
+   24
+  ],
+  "s4": 32
  },
  "traces": [
   {
@@ -24,17 +74,19 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "qty.how_many",
+     "rule": "rel.how_many_groups",
      "inputs": [
-      "given:s2",
-      "given:a_n"
+      "given:story#2",
+      "given:story#0",
+      "given:story#1",
+      "given:s4"
      ],
      "result": [
       "÷",
-      15,
-      3
+      32,
+      5
      ],
-     "reason": "15 parts of size 1/6 on the right, in groups of 3 parts on the left: the number of groups is the missing factor",
+     "reason": "32 in groups of 5: 5 times the number of groups makes 32, so that number is the missing factor",
      "aux": {
       "op": "rel.how_many_groups"
      }

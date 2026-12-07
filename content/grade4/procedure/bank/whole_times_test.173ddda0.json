@@ -7,7 +7,8 @@
   "a_d": 4,
   "m": 1,
   "c_n": 15,
-  "c_d": 20
+  "c_d": 20,
+  "stated": "="
  },
  "traces": [
   {
@@ -281,7 +282,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -331,7 +332,7 @@
       "step:s20"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -374,14 +375,15 @@
     },
     {
      "id": "s24",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s23"
+      "step:s23",
+      "given:stated"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]
@@ -458,14 +460,15 @@
     },
     {
      "id": "s5",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s4"
+      "step:s4",
+      "given:stated"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]
@@ -540,7 +543,7 @@
      ],
      "reason": "write the other number, 4, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -553,7 +556,7 @@
      "result": 1,
      "reason": "count the places of the other number: 1",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -639,7 +642,7 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -689,7 +692,7 @@
       "step:s14"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -731,14 +734,15 @@
     },
     {
      "id": "s18",
-     "rule": "test.is_equal",
+     "rule": "test.relation",
      "inputs": [
-      "step:s17"
+      "step:s17",
+      "given:stated"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are",
      "aux": {
-      "op": "test.is_equal"
+      "op": "test.relation"
      }
     }
    ]

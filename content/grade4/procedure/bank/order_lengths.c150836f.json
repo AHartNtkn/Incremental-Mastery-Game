@@ -49,7 +49,7 @@
      ],
      "reason": "3 of the large unit is 3 groups of 3 of the small unit",
      "aux": {
-      "op": "rel.equal_groups_total"
+      "op": "qty.groups_total"
      }
     },
     {
@@ -89,7 +89,7 @@
      ],
      "reason": "9 of the large unit is 9 groups of 12 of the small unit",
      "aux": {
-      "op": "rel.equal_groups_total"
+      "op": "qty.groups_total"
      }
     },
     {
@@ -254,7 +254,7 @@
      "reason": "the 1 ten of 10 goes to the hundreds as 1",
      "aux": {
       "key": "column_add_many:p0[]",
-      "op": "pv.tens"
+      "op": "pv.tens_count"
      }
     },
     {
@@ -266,7 +266,7 @@
      "result": 1,
      "reason": "write the carried 1 in the hundreds",
      "aux": {
-      "key": "column_add_many:pv.tens",
+      "key": "column_add_many:pv.tens_count",
       "op": "copy"
      }
     },
@@ -299,7 +299,7 @@
      ],
      "reason": "8 of the large unit is 8 groups of 12 of the small unit",
      "aux": {
-      "op": "rel.equal_groups_total"
+      "op": "qty.groups_total"
      }
     },
     {
@@ -498,7 +498,7 @@
      ],
      "reason": "write the other number, 120, in the place-value chart, one digit per place",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.split"
      }
     },
@@ -511,7 +511,7 @@
      "result": 3,
      "reason": "count the places of the other number: 3",
      "aux": {
-      "key": "compare_big:p1",
+      "key": "compare_big:p0",
       "op": "pv.count_places"
      }
     },
@@ -561,7 +561,7 @@
       "step:s35"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -597,7 +597,7 @@
       "step:s37"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -898,7 +898,7 @@
       "step:s54"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -934,7 +934,7 @@
       "step:s56"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -1028,7 +1028,7 @@
       "step:s61"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -1064,7 +1064,7 @@
       "step:s63"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },
@@ -1100,7 +1100,7 @@
       "step:s65"
      ],
      "aux": {
-      "key": "compare_big:p0[],p1[]",
+      "key": "compare_big:p0[]",
       "op": "cmp.digits"
      }
     },

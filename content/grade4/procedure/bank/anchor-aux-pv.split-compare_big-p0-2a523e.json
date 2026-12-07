@@ -1,0 +1,44 @@
+{
+ "id": "anchor-aux-pv.split-compare_big-p0-2a523e",
+ "family": "step:aux:pv.split:compare_big:p0",
+ "numbers": "sampled (the work of frac_compare_half.6568f063 before step s4)",
+ "params": {
+  "inputs": [
+   "given:s3"
+  ],
+  "rule": "pv.split"
+ },
+ "givens": {
+  "a_n": 3,
+  "a_d": 5,
+  "c_n": 4,
+  "c_d": 10,
+  "s1": 6,
+  "s2": ">",
+  "s3": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s3"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "aux": {
+      "key": "compare_big:p0",
+      "op": "pv.split"
+     }
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:pv.split:compare_big:p0"
+}
