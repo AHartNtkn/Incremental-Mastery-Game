@@ -307,6 +307,10 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 > I approve. (00:30, approving the wording now in design.md "Philosophy: mastery learning": learned when its lesson is passed, as spelled out there; mastered once a problem is solved correctly, without help and rated medium or easy for time, in a review on a later day or in a lesson whose worked example and practice were skipped; a failed review takes mastery away until the next review rated medium or easy)
 
 
+**2026-12-07 02:49 UTC**, this project's thread on puzzles and coins, a decision card. *Answering (ours):* "Does 'one monument per gameplay session' mean one per daily return?", with the options "Yes, one day's income" (a session is one return; a monument costs more than any open upgrade and at most one day of coin income at its opening) and "No, a weekly visit".
+
+> Chose "Yes, one day's income".
+
 ### 9. Pace: how long a player plays a day does not matter
 
 He has answered this repeatedly. Do not ask it again.

@@ -282,7 +282,9 @@ a player can afford about one per session.** *Agreed.* "'it's puzzles'
 should be one per monument" (11-27 00:43); "It should be more expensive
 than a basic upgrade ... the player should be able to get one per
 gameplay session, if they desire. But it should be a meaningful cost"
-(11-27 01:09).
+(11-27 01:09). A session is one return to the game, so a monument costs
+more than any open upgrade and at most one day of coin income when it
+opens: he chose "Yes, one day's income" on 12-07 02:49 (note 148 §5).
 
 **Z4. Puzzles are generated until there are enough distinct, good ones,
 with no cap.** *Agreed.* "It's to generate puzzles until you have enough

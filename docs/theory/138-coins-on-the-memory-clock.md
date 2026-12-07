@@ -20,7 +20,7 @@ Every coin value starts from the project lead's constraints in [`docs/constraint
 | The price multiplier and how C is split across purchases | C4 (one town-wide multiplier; a new building's first upgrades cheap), C8 (always a reason to build up), C9 (absences up to 7 days) | Only through the gates | Open (ask 126) |
 | The puzzle count | Z5 (follows from the course), C6 (leaving one out costs an unreasonable wait), I12 | No | **Gap:** C6 gives no method for how long an unreasonable wait is ([note 148](148-unreasonable-wait.md)) |
 | How long buying runs past the last lesson | C5, C6, C11 | Yes: reviews pay for it | Follows from the wall's length |
-| A monument's price | Z3 (more than an upgrade; about one a session) | No | **Gap:** no constraint says what a session is, in time or in earnings |
+| A monument's price | Z3 (more than an upgrade; about one a session) | No | At most one day of coin income at its opening, and more than any open upgrade (Z3 as confirmed 12-07 02:49; note 148 §5) |
 
 ## 1. Prices in what has been bought fix the total
 
