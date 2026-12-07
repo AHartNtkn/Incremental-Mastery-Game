@@ -2407,3 +2407,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a player without the skill may pass a scored problem no more often than FSRS expects a player with it to fail a review: `MAX_GUESS` = 1 − DESIRED_RETENTION = 1/10, computed in `game/tools/constants.py`. It bounds the best skill-free strategy computed for a posing (G14, G4, note 136), with no reserve. A passed lesson is then wrong at most 2.8% of the time (note 42 Q2).
 - Why: K3 does not fix the bound, since FSRS counts any pass as recall; this goal reuses the one error rate he approved instead of adding one.
 - Supersedes: `MAX_GUESS` = 0.05 (P §7.18 rule 9, "provisionally") and note 136's 0.05 reserve.
+
+## 2026-12-07: Par is the KLM prediction, and Easy is 1.5 × par
+
+- Who: the project lead read L1 as one multiple for every problem, with par by a standard procedure (03:00), and chose the goal (decision card, 03:07); Claude derived the procedure and the value (note 155).
+- What: par is the Keystroke-Level Model's prediction of the stored intended solution, with one standard time per operator. Easy is t ≤ r·par and Medium is t ≤ r²·par, with r computed so that a skilled, error-free run is rated Easy with probability 0.9: r ≈ 1.50, from the KLM's published variability (coefficient of variation 0.31 per observation, 21% model error).
+- Why: one multiple must mean the same thing on every problem, which needs par to be one procedure's prediction; 0.9 is the rate he approved for FSRS and the guess bound.
+- Supersedes: each item's own KLM box spread as r, with par at the box's fast end (decision 2026-12-01 "Lessons and reviews are graded by time against par"). Built when compiled items exist again (note 155 §4).

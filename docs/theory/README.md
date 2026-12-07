@@ -97,7 +97,7 @@ Next free number: **156**.
 | [136](136-skill-free-pass-of-a-group.md) | Claude's research | Resolution, built; small answer classes open (§5) | the skill-free pass rate of a posing against a player who mixes recall, answer sheets and random play per member (engine/skillfree.ts; group size in compile_items.ts; G4; scoredSeeds and groupSize in game/src/core/problems.ts; Card.tsx records every member) |
 | [137](137-finite-steps-are-not-units.md) | Claude's research | Resolution, built (23 grade 4 steps local, 3 posed whole; G4 clean) | whether a step with a declared finite input domain is a unit (procedure/construct.py finite_units, anchor_order 'local'); a whole posing's skill-free rate (engine/skillfree.ts wholeRate; scoredSeeds) |
 | [139](139-copying-is-a-gesture.md) | Claude's research | Resolution, built | G4's copy replay (interfaces/src/engine/gates.ts); point lettering of stored problems (content/euclid-book1/procedure/tools/relabel.py, instances.py); a written anchor's other problems (instances.py anchor) |
-| [155](155-par-and-the-easy-multiple.md) | Claude's research | Par settled (§2); r ≈ 1.50 under a proposed goal (§3) | par (procedure/durations.py item_par), the pace bands (game/src/core/pace.ts), constraints L1 |
+| [155](155-par-and-the-easy-multiple.md) | Claude's research | Rule: par the KLM prediction, r ≈ 1.50 (his goal 12-07 03:07); build pending (§4) | par (procedure/durations.py item_par), the pace bands (game/src/core/pace.ts), constraints L1 |
 
 ## Scheduler and memory (governs `game/src/core/`)
 

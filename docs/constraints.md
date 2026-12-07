@@ -62,7 +62,10 @@ scale Medium's upper edge is as far past Easy's as Easy's is past par
 (t ≤ r²·par); Hard is past that. *Agreed*; one r for every problem and par
 by a standard procedure are his reading, 12-07 03:00 ("2. B, though there
 should be a standard procedure for calculating par from a specified
-solution trace so this is meaningful"). The procedure and r: note 155. "the speed and the efficiency with which a
+solution trace so this is meaningful"). Par is the Keystroke-Level Model's prediction of the
+intended solution, and a skilled, error-free run is rated Easy with
+probability 0.9 (his choice of goal, 12-07 03:07), which with the KLM's
+published variability gives r ≈ 1.50 (note 155). "the speed and the efficiency with which a
 player does a particular lesson should be used to calculate how well they
 did, mapping onto analogs of, easy, medium, and hard Anki ratings ... If
 they get within a small multiple of that, or better, it's considered easy

@@ -175,6 +175,10 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 03:07 UTC**, this thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVRMgxBsAnr9ypeT9inrrvGd`, a decision card he answered by tapping). *Answering (ours):* the card's question "How often should a skilled, error-free attempt be rated Easy?", with options "9 in 10, matching FSRS's 90%" ("Easy up to 1.5× par, Medium up to 2.25× par, Hard past that (from the published variability of skilled users' times)."), "19 in 20" ("More lenient: Easy up to 1.7× par, Medium up to 2.9× par. Slow correct runs space reviews out faster.") and "4 in 5" ("Stricter: Easy up to 1.3× par, Medium up to 1.65× par. More correct runs rated Hard, so reviews come sooner."). Option chosen: "9 in 10, matching FSRS's 90%".
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**

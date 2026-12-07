@@ -984,7 +984,9 @@ above, it says so)
   Since 12-07 one r holds for every problem and par is one standard
   procedure's prediction from the solution trace (the project lead 03:00,
   constraints.md L1): par becomes the Keystroke-Level Model's own
-  prediction of the intended solution, and r is open ([note 155](theory/155-par-and-the-easy-multiple.md)).
+  prediction of the intended solution, and r ≈ 1.50, so that a skilled,
+  error-free run is rated Easy 90% of the time (his goal, 12-07 03:07;
+  [note 155](theory/155-par-and-the-easy-multiple.md)).
   The code still uses each item's KLM box spread, careful run over expert
   run, as r, with par at the box's fast end; it changes when note 155 is
   built. The r² edge is our reading of "a scale", which he accepted

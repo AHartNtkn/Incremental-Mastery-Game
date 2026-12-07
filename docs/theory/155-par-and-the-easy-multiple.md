@@ -1,6 +1,6 @@
 # 155. Par from a solution trace, and one Easy multiple for every problem
 
-**Status:** research (Claude, 2026-12-07). §2 settles which procedure computes par; §3 derives r ≈ 1.50 from the KLM's published variability, under one proposed goal (a skilled run is rated Easy 90% of the time), put to the project lead. Until both are built, `game/src/core/pace.ts` keeps the per-item spread (§1), which constraint L1 no longer allows. Governs: par (`procedure/durations.py` `item_par`), the pace bands (`game/src/core/pace.ts`), constraints L1.
+**Status:** research (Claude, 2026-12-07). §2 settles which procedure computes par; §3 derives r ≈ 1.50 from the KLM's published variability, under the goal the project lead chose on 12-07 03:07: a skilled, error-free run is rated Easy 90% of the time. Not built yet (§4). Until both are built, `game/src/core/pace.ts` keeps the per-item spread (§1), which constraint L1 no longer allows. Governs: par (`procedure/durations.py` `item_par`), the pace bands (`game/src/core/pace.ts`), constraints L1.
 
 **The question.** Constraint L1, with the project lead's reading of 12-07 03:00: an item is rated Easy when its time t ≤ r·par, Medium when t ≤ r²·par, and Hard past that, with **one multiple r for every problem**, and par computed from the item's solution trace by **one standard procedure** ("2. B, though there should be a standard procedure for calculating par from a specified solution trace so this is meaningful"). Which procedure, and what is r?
 
@@ -47,7 +47,7 @@ So ln t ~ N(ln par − σ²/2, σ²) with σ = √(σ_m² + σ_t²) = 0.369, tak
 | Rate a skilled run is rated Easy | r | Medium up to (r²) |
 |---|---|---|
 | 0.80 | 1.28 | 1.65 |
-| **0.90 (proposed)** | **1.50** | **2.25** |
+| **0.90 (chosen 12-07 03:07)** | **1.50** | **2.25** |
 | 0.95 | 1.71 | 2.94 |
 
 **What it rests on.** The lognormal shape, which the study's proportional errors support. The 0.31 is from adult skilled users of 1980 systems on keyboard-and-mouse tasks, and is applied here to dragging. The grade 4 box is already flagged for the same reason: no source shows that 9- and 10-year-olds fall inside adult KLM ranges (`durations.json`, "speed"). A child or drag-specific coefficient of variation replaces 0.31 when one is sourced. r moves as e^(1.28σ): a CV of 0.4 gives r ≈ 1.64.
