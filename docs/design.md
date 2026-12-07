@@ -826,7 +826,7 @@ this table is the summary by area and must agree with it.
 | Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-skill gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
 | Scheduler | [Note 153](theory/153-scheduling-is-fsrs6s-own.md); constraints K3 | FSRS-6's own schedule at its default desired retention 0.9: a unit is due when its interval runs out, and the day's reviews cover every due unit. No objective of ours over it (the project lead 12-07 02:32). Notes 01–10 are the research behind the earlier planner. |
 | Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Not in use since 12-07: the scheduler has no objective of ours, and lessons are offered with no order. Kept as research. |
-| Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled, all given a cost ratio between a false pass and a false fail that no goal fixes (Part B; Part D item 7). Note 44's durations were set aside on 12-01; the planned durations in use are in Part B. |
+| Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled, the pass rule now the locked mastery section's, with no cost ratio (note 154). Note 44's durations were set aside on 12-01; the planned durations in use are in Part B. |
 | Credit assignment | Note [25](theory/archive/25-interface-composition-answer.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
@@ -877,10 +877,6 @@ goal or a derivation, and is to be redone from A8 for every player:
 2026-12-06 against [`constraints.md`](constraints.md); each is provisional
 in `game/constants.inputs.json` or listed here, and so is everything
 computed from it)
-- The guess bound `MAX_GUESS` = 0.05 (P §7.18 rule 9 says "provisionally";
-  no source fixes it, and K3 leaves it free, [note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md) §3). From it come gate G14, G4's copy and group tests,
-  each posing's group size (note 136), the puzzles' M3 threshold and how
-  sure a passed lesson is (3g² − 2g³, note 42 Q2). Part D item 7.
 - The memory model's numbers: FSRS-6's published default weights `W`
   (w0–w20, fsrs 6.3.4; decision 2026-12-06 "The memory model is FSRS-6"),
   the fixed difficulty 5, FSRS-6's interval rule at its default desired
@@ -1034,14 +1030,12 @@ above, it says so)
    A pool with fewer
    problems is reported short until problems are written for it (A7).
    Problems with extra prerequisites do not count toward it.
-7. **The guess bound.** How likely a player without the skill may be to
-   pass a scored problem (`MAX_GUESS`, 0.05 today) sits under every guess
-   and copy gate, each posing's group size and how sure a passed lesson is.
-   The pass rule's own tolerance is gone: the locked mastery section fixes
-   the profile, and under K3 its target is the encoded state FSRS-6's first
-   interval assumes, so the cost ratio and p* were removed ([note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md) §2).
-   K3 does not fix the guess bound (§3); it needs a goal from the project
-   lead, put to him with what each goal gives (§4).
+7. **The guess bound.** Settled 12-07: a player without the skill passes
+   a scored problem at most 1 in 10, FSRS's own 1 − 0.9 (the project lead
+   chose this goal, 02:49; constraints L9; [note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md)).
+   It bounds the best skill-free strategy computed for a posing, with no
+   reserve; a passed lesson is then wrong at most 2.8% of the time. The
+   lesson's cost ratio and p* were removed (note 154 §2).
 8. **What "time until the next review" means for the harvest.** A3's rate
    is g(I) with I each building's time until its next review (constraints
    I2). Since 12-07 that is FSRS-6's interval, round(S) between 1 and

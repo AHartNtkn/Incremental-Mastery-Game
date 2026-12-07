@@ -215,8 +215,8 @@ def decision_units(aof, P, inputs):
 
 def guess_bound():
     """MAX_GUESS, the bound on a posing's skill-free pass rate, from the one place it is defined
-    (interfaces/src/engine/presentation.ts)."""
-    src = (pathlib.Path(__file__).resolve().parents[1] / "interfaces/src/engine/presentation.ts").read_text()
+    (game/src/core/constants.generated.ts, computed from DESIRED_RETENTION)."""
+    src = (pathlib.Path(__file__).resolve().parents[1] / "game/src/core/constants.generated.ts").read_text()
     return float(_re.search(r"export const MAX_GUESS = ([0-9.]+);", src).group(1))
 
 

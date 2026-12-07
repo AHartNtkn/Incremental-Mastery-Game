@@ -48,9 +48,6 @@ export const REMEMBER_BOUND = 0.5;
 /** sourced: design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
-/** provisional: PROVISIONAL (game/README.md choice 15). P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it. To be derived with the pass rule's tolerance (design.md Part D item 7). interfaces/src/engine/presentation.ts reads it from here. Source: procedure/P.md. */
-export const MAX_GUESS = 0.05;
-
 /** provisional: PROVISIONAL (game/README.md choice 5). Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5). Source: game/README.md. */
 export const CELLS = 24;
 
@@ -90,6 +87,9 @@ export const S0_GOOD = 2.3065;
 /** derived: FSRS-6 first-Easy stability w3. From W. */
 export const S0_EASY = 8.2956;
 
+/** derived: constraints L9 (the project lead's goal, 2026-12-07 02:49; theory/154): a player without the skill passes a scored problem no more often than FSRS expects a player with it to fail a review, 1 - DESIRED_RETENTION; it bounds the best skill-free strategy computed for a posing, with no reserve. From DESIRED_RETENTION. */
+export const MAX_GUESS = 0.1;
+
 /** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
 
@@ -107,4 +107,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "MAX_GUESS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;

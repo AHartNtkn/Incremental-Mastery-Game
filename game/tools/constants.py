@@ -238,6 +238,9 @@ def derive(v, kind):
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
     put("S0_EASY", v["W"][3], "FSRS-6 first-Easy stability w3", ["W"])
+    put("MAX_GUESS", 1 - v["DESIRED_RETENTION"],
+        "constraints L9 (the project lead's goal, 2026-12-07 02:49; theory/154): a player without the skill passes a scored problem no more often than FSRS expects a player with it to fail a review, 1 - DESIRED_RETENTION; it bounds the best skill-free strategy computed for a posing, with no reserve",
+        ["DESIRED_RETENTION"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
     put("LESSON_WRONG_ANSWERS", Fraction(lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"]))),
         "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",

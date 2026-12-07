@@ -56,8 +56,8 @@ does fewer reviews than are due bears the cost (12-07 02:26).
 Applied to the lesson: its pass rule is the locked mastery section's, and
 under K3 its target is the state FSRS-6's first interval assumes, so no
 release threshold of ours is left (note 154 §2). How often a player
-without the skill may pass a problem is not determined by K3 or any other
-agreed constraint (note 154 §3), so it waits on a goal from him (§4). *Agreed.* "Anything determined by a deeper
+without the skill may pass a problem is not determined by K3 (note 154
+§3); the goal he chose settles it from K3's own rate (L9). *Agreed.* "Anything determined by a deeper
 principle shouldn't be given a separate decision; that would lead to an
 overall inconsistent system" (12-06 23:21). Design.md Part D item 7.
 
@@ -116,7 +116,9 @@ solving it very quickly" (11-24 23:18).
 **L9. Random input must rarely solve a problem.** *Agreed.* "how likely is
 randomized input actually going to solve the problem? And if it has a
 very high likelihood ... the interactable ... needs to be redesigned"
-(12-01 18:18). How rarely is not fixed by K3; it waits on a goal (note 154 §4).
+(12-01 18:18). How rarely: no more often than FSRS expects a player with
+the skill to fail a review, 1 − 0.9 = 1 in 10 (`MAX_GUESS`). *Agreed*: he
+chose "1 in 10, matching FSRS's 90%" on a card (12-07 02:49; note 154 §4).
 
 **L10. Memory can't stand in for skill.** *Agreed* (the locked "a skill's
 problems" section of procedure P, plain wording approved 12-07): "The set

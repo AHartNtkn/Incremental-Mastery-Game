@@ -2400,3 +2400,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: `LESSON_COST_RATIO` (9 : 1) and `P_STAR` (0.9) are removed. The lesson's profile, two agreeing scored problems and a third on a split, is sourced to design.md's locked mastery section and is no longer provisional; so are the constants computed from it.
 - Why: the locked section states the profile itself, and under K3 the lesson's target is the encoded state FSRS-6's first interval assumes, which every release threshold up to 0.9 separates the same way; nothing read `P_STAR`. The guess bound is not settled by K3 and stays provisional until the project lead picks a goal (note 154 §§3–4).
 - Supersedes: the cost ratio declared when note 42 was applied (2026-11-25).
+
+## 2026-12-07: The guess bound is FSRS's own 1 in 10
+
+- Who: the project lead chose the goal (decision card, 02:49 UTC); Claude derived the value (note 154).
+- What: a player without the skill may pass a scored problem no more often than FSRS expects a player with it to fail a review: `MAX_GUESS` = 1 − DESIRED_RETENTION = 1/10, computed in `game/tools/constants.py`. It bounds the best skill-free strategy computed for a posing (G14, G4, note 136), with no reserve. A passed lesson is then wrong at most 2.8% of the time (note 42 Q2).
+- Why: K3 does not fix the bound, since FSRS counts any pass as recall; this goal reuses the one error rate he approved instead of adding one.
+- Supersedes: `MAX_GUESS` = 0.05 (P §7.18 rule 9, "provisionally") and note 136's 0.05 reserve.

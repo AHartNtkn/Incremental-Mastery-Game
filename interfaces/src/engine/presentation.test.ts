@@ -91,8 +91,8 @@ describe("presentation gates catch planted violations (note 15 §7.18)", () => {
     const script = [{ move: { kind: "sum", args: [7] }, step: "drop", instructional: true }] as Item<T>["script"];
     const g = make(spec(), { script });
     expect(g14GuessRate(g.cat, g.item).data?.guess).toBeCloseTo(1 / 19, 12);
-    expect(g14GuessRate(g.cat, g.item).pass).toBe(false);
-    expect(g14GuessRate(g.cat, g.item, 0.1).pass).toBe(true);
+    expect(g14GuessRate(g.cat, g.item, 1 / 20).pass).toBe(false);
+    expect(g14GuessRate(g.cat, g.item).pass).toBe(true);   // MAX_GUESS = 1/10
     const sp = spec();
     const x = make(spec({ offers: (s) => sp.offers(s).filter((m) => sp.verdict(s, m).ok) }), { script });
     expect(g14GuessRate(x.cat, x.item, 1).pass).toBe(false);

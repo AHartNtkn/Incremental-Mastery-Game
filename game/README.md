@@ -285,7 +285,3 @@ These fill gaps no decision covers yet. None is settled design.
       on the hypervolume gap of that set (note 76 Prop. 8, note 82 R3),
       and income is X·F with F = 1 + Σ B_p (`src/core/puzzles.ts`,
       `coins.ts`). The real puzzles wait for the skill graph.
-15. **The guess bound no goal fixes yet** (design.md Part B, "Values that
-    rest on a choice no goal makes"; Part D item 7; note 154). `MAX_GUESS` =
-    0.05 (P §7.18 rule 9, "provisionally"). The lesson's former cost ratio
-    and p* were removed: the pass rule is the locked mastery section's.

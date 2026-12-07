@@ -1725,8 +1725,8 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    are right; the rate is bounded by the sum, over the derivations the
    bounded route search finds, of each one's product of a/m. A commit
    where every response is right tests nothing, and an item whose guess
-   rate is above the bound (provisionally 0.05; no source fixes the number
-   yet) fails gate G14. The remedy is always to redesign
+   rate is above the bound (1 in 10, `MAX_GUESS`: FSRS's own 1 − 0.9, the
+   project lead's choice of goal 12-07, note 154) fails gate G14. The remedy is always to redesign
    the drag so a guess rarely succeeds, never to switch to typed input.
    One tool for that is extra interactable pieces that are not useful for
    the problem (more tiles, cards or marks than the solution uses), so a

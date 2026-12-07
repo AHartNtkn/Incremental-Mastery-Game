@@ -92,10 +92,7 @@ rᵢ the member's recall now. A member whose class has run out is drawn from
 fewer classes, which mᵢ already counts. The game adds members until the
 product is at most MAX_GUESS (`scoredSeeds`).
 
-**Which bound.** The certificate needs g ≤ CHANNEL_ERROR = 0.10. The posing
-is held to MAX_GUESS = 0.05, as each single strategy was before (G14, note
-131, note 129 §3), so no existing bound is loosened; the other 0.05 of g
-stays for skill-free strategies the model above does not list (§5).
+**Which bound.** The certificate needs g ≤ 0.10, and since 12-07 the posing is held to the same number: `MAX_GUESS` = 1 − DESIRED_RETENTION = 1/10, the project lead's goal (note 154). It bounds the best skill-free strategy computed here, with no reserve; a strategy this model misses is a defect in the model (§5).
 
 **The fresh group.** A posing of n problems no player has met passes with
 at most `freshWorst(draw, n)`: the product of the members' rates along the
@@ -172,7 +169,7 @@ one.
   holds. A bound for that draw with recall is not worked out.
 - **Strategies the model does not list.** For a composite skill, a player
   holding every component could try likely orders of them; that is not an
-  answer sheet, and only G14 bounds it. The 0.05 left of g is held for it.
+  answer sheet, and only G14 bounds it.
 - **What the group size shows.** When a class runs out, the size of the
   group depends on the classes drawn, and a player who knew the pool's
   make-up could read something from it. The model's player does not know

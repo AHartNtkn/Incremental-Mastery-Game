@@ -148,6 +148,10 @@ From 2026-11-23 20:48 (section 3, quoted in full there):
 
 ---
 
+**2026-12-07 02:49 UTC**, this thread (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVSsfhwm2vfVbDeXsXZCRvAd`, a decision card he answered by tapping). *Answering (ours):* the card's question "How often may a player without the skill pass a scored problem?", with options "1 in 10, matching FSRS's 90%" ("Same error rate you approved for FSRS. Two-answer problems come in groups of 4, not 5; a lesson is passed by luck 2.8% of the time.") and "1 in 20, as today" ("Your 'rarely' read as 1 in 20, a number with no source. Groups stay as built (5); a lesson is passed by luck 0.7% of the time."). Option chosen: "1 in 10, matching FSRS's 90%".
+
+---
+
 ## 5. Buying topics, choice, and why the player pays
 
 **2026-11-23 21:00, "Brainstorm how the mastery game looks to players"**
