@@ -4,15 +4,16 @@
 
 A skill's problems are written for it in problems/<node>.json:
 
-    {"node": "<node id>", "problems": [{"givens": {...}, "why": "..."}, ...]}
-
-for a node that is a family (its givens, as the family's statement names them), and
-
     {"node": "<node id>", "problems": [{"inputs": [...], "why": "..."}, ...]}
 
 for a node that is one step posed alone (the step's inputs; `result` too where the step's production
 has no `run` that computes it, and the production's check then accepts it; `options` and `feature` where
-the step's definition leaves them to each problem, skills.json). `why` says what the problem
+the step's definition leaves them to each problem, skills.json), and
+
+    {"node": "aux:<key>", "problems": [{"kind": "...", "host": {...}, "method": "...", "at": 0, "why": "..."}, ...]}
+
+for a where-step (a host problem the writer made up, tools/writer_hosts.py, the taught method worked on it,
+and which of the method's choices is posed). `why` says what the problem
 is for: the case it shows, the wrong method it is there to catch.
 
 This tool writes nothing a writer types. For every problem it builds the worked solutions by the taught
@@ -26,9 +27,7 @@ locked section, refusing it loudly with the reason, for the writer to rewrite:
   - It must take the skill to pass: no well-known wrong method of the skill (wrong.py, each with its
     source) reaches a passing answer on it.
   - The checker accepts the worked answer and refuses some perturbation of it.
-  - No problem repeats another of the set, and none is a sampled problem (those are examined only to
-    find skills): compared by digest with the skill definitions' (../skills.json), never by reading the
-    bank, which the problem side never sees (procedure/tasks.md).
+  - No problem repeats another of the set.
 
 Over the set it reports, without refusing:
 
@@ -43,21 +42,21 @@ shown when the lesson opens.
 
 solved/<node>.json holds each problem's worked solutions in the bank's format, as seeds 1..n.
 """
-import hashlib, json, math, pathlib, re, sys
+import json, math, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(PROC))
 sys.path.insert(0, str(HERE))
 import productions as P      # noqa: E402
-import catalog as C          # noqa: E402
+import writer_hosts as WH     # noqa: E402
 import wrong as W            # noqa: E402
 sys.path.insert(0, str(PROC.parents[2] / "procedure"))
 import prereqs as PR         # noqa: E402
 import construct as K        # noqa: E402
 
 SRC = PROC / "problems"
-# the skill side's handoff (procedure/definitions.py): the families, each step posed alone, the sampled digests
+# the skill side's handoff (procedure/definitions.py): each step posed alone
 DEFS = json.loads((PROC.parent / "skills.json").read_text())
 OUT = PROC / "solved"
 # the player-facing words for each step type (../names.json, chosen inputs written by hand): one step posed
@@ -110,33 +109,6 @@ def perturb(r):
     if isinstance(r, list) and r:
         return [r[:-1], r + [r[-1]]] + ([[r[1], r[0], *r[2:]]] if len(r) > 1 else [])
     return [None]
-
-
-# ---- a family's problem
-
-def solve_family(fid, givens):
-    cls = C.FAMILIES[fid]
-    g = cls.finish(givens)
-    chk = P.CHECKERS[cls.checker]
-    try:
-        runs = cls.solve_all(g)
-    except Exception as e:
-        raise Refused(f"no worked solution: {type(e).__name__}: {e}")
-    traces = []
-    for method, t in runs:
-        if t.givens != g:
-            raise Refused("the solver changed the givens")
-        if t.answer != [f"step:{t.steps[-1]['id']}"]:
-            raise Refused("the worked solution does not end with the answer")
-        r = t.steps[-1]["result"]
-        if not chk(g, {}, r):
-            raise Refused(f"the checker rejects the worked answer {r!r}")
-        if all(_accepts(chk, g, w) for w in perturb(r)):
-            raise Refused(f"the checker accepts every perturbation of {r!r}")
-        traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
-    if not traces:
-        raise Refused("no worked solution")
-    return g, traces, lambda a: _accepts(chk, g, a)
 
 
 # ---- one step posed alone
@@ -201,12 +173,11 @@ def where_page(key, prob):
     "every earlier step's result on the page as a given"); the posed steps are the one the choice is made
     for, or, for a choice made for a call whose values gave the operation several steps, the call's steps up
     to its result. Returns (page givens, posed steps, answer step id, the choice's binding)."""
-    fid, host, method, at = prob["family"], prob["host"], prob.get("method", "taught"), prob.get("at", 0)
-    cls = C.FAMILIES.get(fid)
-    if cls is None:
-        raise Refused(f"no taught family {fid!r}")
+    kind, host, method, at = prob["kind"], prob["host"], prob.get("method", "taught"), prob.get("at", 0)
+    if kind not in WH.KINDS:
+        raise Refused(f"no host kind {kind!r} (tools/writer_hosts.py)")
     try:
-        runs = dict(cls.solve_all(cls.finish(host)))
+        runs = dict(WH.run_all(WH.KINDS[kind][1], host))
     except Exception as e:
         raise Refused(f"the taught method fails on the host: {type(e).__name__}: {e}")
     if method not in runs:
@@ -317,37 +288,25 @@ def cases_of(node, nodes, traces_by_seed):
     return want
 
 
-def sampled_digests():
-    """Per family, the digests of its sampled problems' givens (procedure/definitions.py digest)."""
-    return {f: set(v) for f, v in DEFS["sampled"].items()}
-
-
-def digest(givens):
-    return hashlib.sha256(key({k: v for k, v in givens.items() if k != "plan"}).encode()).hexdigest()
-
-
-def build(nid, nodes, base, sampled):
+def build(nid, nodes, base):
     node = nodes[nid]
     src = json.loads((SRC / f"{nid}.json").read_text())
     if src.get("node") != nid:
         raise SystemExit(f"problems/{nid}.json: names node {src.get('node')!r}")
-    step = not node["composite"] and node["families"][0].startswith("step:")
     fid = node["families"][0]
+    if node["composite"] or not fid.startswith("step:"):
+        raise SystemExit(f"{nid}: not one step posed alone; every grade 4 skill is one (dag.json)")
+    step = True
     wrongs = W.WRONG.get(nid, [])
     seeds, seen, refused = [], set(), []
     for i, p in enumerate(src["problems"], 1):
         try:
             if node["newUnit"].startswith("aux:"):
                 g, traces, passes = solve_where(node["newUnit"], p)
-                k = key([p["family"], p["host"], p.get("method", "taught"), p.get("at", 0)])
-            elif step:
+                k = key([p["kind"], p["host"], p.get("method", "taught"), p.get("at", 0)])
+            else:
                 g, traces, passes = solve_step(node["newUnit"], p)
                 k = key(p["inputs"])
-            else:
-                g, traces, passes = solve_family(fid, p["givens"])
-                k = key(p["givens"])
-                if digest(p["givens"]) in sampled.get(fid, ()):
-                    raise Refused("it is a sampled problem; those are examined only to find skills")
             if k in seen:
                 raise Refused("it repeats an earlier problem of the set")
             # the problem's own prerequisites: every skill any of its worked solutions uses
@@ -396,7 +355,6 @@ def build(nid, nodes, base, sampled):
 
 def main(argv):
     nodes, base = dag()
-    sampled = sampled_digests()
     todo = argv or sorted(p.stem for p in SRC.glob("*.json"))
     OUT.mkdir(exist_ok=True)
     if not argv:
@@ -407,7 +365,7 @@ def main(argv):
     for nid in todo:
         if nid not in nodes:
             raise SystemExit(f"problems/{nid}.json: no such node in the DAG")
-        rec, refused = build(nid, nodes, base, sampled)
+        rec, refused = build(nid, nodes, base)
         for r in refused:
             print(f"{nid}: REFUSED {r}")
         bad |= bool(refused)

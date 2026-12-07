@@ -78,9 +78,11 @@ def candidates(rule, occ):
         for k in ("options", "feature"):
             if k in o and k not in defn:
                 p[k] = o[k]
+        # a problem is its inputs: where the production checks rather than computes, the hosts' results
+        # are each one answer it accepts, and the first met is the one written
+        k = json.dumps(p, sort_keys=True, default=str)
         if "run" not in pr:
             p["result"] = o["result"]
-        k = json.dumps(p, sort_keys=True, default=str)
         if k not in seen:
             seen.add(k)
             out.append(p)
@@ -237,7 +239,7 @@ def propose_where(nid, where, hosts, n_want, sample=120):
     free = 0
     for o in occs[:sample * 20]:
         h = hosts[o["host"]]
-        p = {"family": h["family"], "host": h["givens"], "method": o["method"], "at": o["at"]}
+        p = {"kind": h["kind"], "host": h["givens"], "method": o["method"], "at": o["at"]}
         try:
             page, traces, _ = T.solve_where(nid, p)
             needs, _ = T.PR.needs_of(nodes, base, nid, {s["rule"] for s in traces[0]["steps"]} | set(traces[0]["choices"]))
@@ -263,13 +265,13 @@ def propose_where(nid, where, hosts, n_want, sample=120):
             if len(chosen) >= n_want or x in chosen:
                 continue
             c = json.dumps(x["r"], sort_keys=True, default=str)
-            # first pass: one per host family and answer; then fill
-            if pass_ == 0 and (fams.get(x["p"]["family"], 0) >= 2 or classes.get(c, 0) >= 2):
+            # first pass: one per host kind and answer; then fill
+            if pass_ == 0 and (fams.get(x["p"]["kind"], 0) >= 2 or classes.get(c, 0) >= 2):
                 continue
-            if pass_ == 1 and (fams.get(x["p"]["family"], 0) >= 6):
+            if pass_ == 1 and (fams.get(x["p"]["kind"], 0) >= 6):
                 continue
             chosen.append(x)
-            fams[x["p"]["family"]] = fams.get(x["p"]["family"], 0) + 1
+            fams[x["p"]["kind"]] = fams.get(x["p"]["kind"], 0) + 1
             classes[c] = classes.get(c, 0) + 1
     out = []
     for x in chosen:
