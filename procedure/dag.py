@@ -23,7 +23,10 @@ The construction, by note 67's clauses:
   C5 u -> v iff u is called on every route of some gate item of v (only then: a step on some routes is
      not an edge), except a gate's own prerequisites beyond its skill's (its problem's `beyond`: the skills a
      choice's posed slice holds that some other use of the choice does not), which are posed, not edges;
-     cycles are refused; the
+     and u -> v iff u's unit is involved in every use of v's unit on the domain's problems (the units of the
+     steps whose products the use reads, followed back to the givens, and of the decisions it follows), so
+     no edge depends on how a gate written to pose v supplies its earlier work (P, locked: the graph is
+     independent of how any skill is presented; §7.9 item 1, §7.13 item 4); cycles are refused; the
      published prereqs are the transitive reduction;
   C6 components: the union over gate items of the units on every route;
   C7 at most one new unit on the witness route (a reproduction: C3-C4 make it hold);
@@ -342,7 +345,7 @@ def _where_title(v, names):
         if phrase is None:
             raise DagError([f"names.json: methods.{head}.choices has no words for the choice {said!r} ({v})"])
         return f"{methods[head]['title']}: {phrase}"
-    return f"{(names.get('ops') or {}).get(rest) or names.get('types', {}).get(rest, rest)}: choosing the inputs"
+    return f"{(names.get('ops') or {}).get(rest) or names.get('types', {}).get(rest, rest)}: what to use"
 
 
 def choose_methods(items, aof, base):
@@ -485,6 +488,44 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
 
     written_atoms = {aof[it["anchor"]] for it in items.values() if it.get("anchor") in aof}
 
+    # C5 over the domain: what doing a unit always involves, read off every use of it on the problems of the
+    # domain (whole problems, nothing supplied), never off the problem written to pose it (P, locked: the
+    # graph is "independent of how any skill is presented"; §7.9 item 1 as restricted by §7.13). A use
+    # involves the units of the steps whose products it reads, followed back to the givens, and the decisions
+    # it follows; a choice or pick also involves the step it is made on.
+    involves = {}
+    for i, it in items.items():
+        if it.get("anchor") or i not in routes:
+            continue
+        for rt in routes[i]:
+            by = {}
+            for sig, r, kind, ins, deps in rt:
+                by.setdefault(sig, (r, deps))
+            cone = {}
+
+            def back(sig):
+                if sig not in cone:
+                    cone[sig] = set()
+                    r, deps = by.get(sig, (None, []))
+                    acc = set()
+                    for d in deps:
+                        rd = by.get(d, (None,))[0]
+                        if rd is not None and rd not in base:
+                            acc.add(aof[rd])
+                        acc |= back(d)
+                    cone[sig] = acc
+                return cone[sig]
+            for sig, r, kind, ins, deps in rt:
+                if r in base:
+                    continue
+                own = sig.split("#")[0]
+                acc = set(back(own))
+                if own != sig and by.get(own, (None,))[0] not in (None, *base):
+                    acc.add(aof[by[own][0]])
+                a = aof[r]
+                acc.discard(a)
+                involves[a] = involves[a] & acc if a in involves else acc
+
     def beyond_of(n):
         return {aof[t] for i in n["items"] for t in items[i].get("beyond", ()) if t in aof}
 
@@ -555,6 +596,8 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
             # which no other use shares) are not edges: the skill comes after only what every use involves
             # (P, locked; design A5)
             pred[v] = ps - beyond_of(n)
+            if n["kind"] == "step":
+                pred[v] |= {u for u in involves.get(n["unit"], ()) if u in nodes and u != v}
         # A sampled family whose gate and a step node's written anchor each execute the other's whole contract
         # is that step done on a problem of the domain: the step node is the skill, and the family is not a
         # node (note 147 C5: a node is defined by the problem written for its step; ruling 10)

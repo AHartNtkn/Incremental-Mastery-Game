@@ -1,54 +1,40 @@
 {
  "id": "anchor-aux-insert_all-placed-seen-x-2de57c",
  "family": "step:aux:insert_all:*placed,*seen,x",
- "numbers": "sampled (the work of order_fractions.27af9b0d before step s21)",
+ "numbers": "sampled (the work of order_units.85572ff1 before step s15)",
  "params": {
   "inputs": [
-   "given:f3",
-   "given:f2",
-   "given:f1",
-   "given:s19"
+   "given:units#3",
+   "given:units#2",
+   "given:units#0",
+   "given:units#1",
+   "given:s9",
+   "given:s11",
+   "given:s13"
   ],
   "rule": "ord.place"
  },
  "givens": {
-  "f1": [
-   2,
-   3
+  "units": [
+   "m",
+   "km",
+   "mm",
+   "cm"
   ],
-  "f2": [
-   3,
-   8
-  ],
-  "f3": [
-   5,
-   6
-  ],
-  "s1": "use the product of the denominators",
-  "s2": 24,
-  "s3": 9,
-  "s4": 16,
-  "s5": [
-   9
-  ],
-  "s6": 1,
-  "s7": [
-   6,
-   1
-  ],
-  "s8": 2,
+  "s1": ">",
+  "s2": "place it here",
+  "s3": 1,
+  "s4": "<",
+  "s5": "go lower",
+  "s6": "<",
+  "s7": "go lower",
+  "s8": 0,
   "s9": "<",
-  "s10": "more places wins",
+  "s10": "go lower",
   "s11": "<",
   "s12": "go lower",
-  "s13": 0,
-  "s14": "scale one fraction",
-  "s15": "scale the second",
-  "s16": 2,
-  "s17": 4,
-  "s18": ">",
-  "s19": ">",
-  "s20": "place it here"
+  "s13": ">",
+  "s14": "place it here"
  },
  "traces": [
   {
@@ -59,13 +45,16 @@
      "id": "s1",
      "rule": "ord.place",
      "inputs": [
-      "given:f3",
-      "given:f2",
-      "given:f1",
-      "given:s19"
+      "given:units#3",
+      "given:units#2",
+      "given:units#0",
+      "given:units#1",
+      "given:s9",
+      "given:s11",
+      "given:s13"
      ],
-     "result": 2,
-     "reason": "place 5/6 just after 2/3: gap 2 of the row from its start",
+     "result": 1,
+     "reason": "place a cm just after a mm: gap 1 of the row from its start",
      "aux": [
       {
        "key": "insert_all:*placed,*seen,x",

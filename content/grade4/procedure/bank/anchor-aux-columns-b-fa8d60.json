@@ -1,30 +1,27 @@
 {
  "id": "anchor-aux-columns-b-fa8d60",
  "family": "step:aux:columns:b",
- "numbers": "sampled (the work of mixed_missing_eq.50f7a3bb before step s9)",
+ "numbers": "sampled (the work of angle_missing.eb5b0266 before step s3)",
  "params": {
   "inputs": [
-   "given:s7"
+   "given:s1#2"
   ],
   "rule": "pv.split"
  },
  "givens": {
-  "w1": 3,
-  "n1": 2,
-  "w2": 4,
-  "n2": 1,
-  "d": 4,
+  "whole": 87,
+  "known": [
+   64
+  ],
   "story": [
    {
-    "text": "3 2/4 + □ = 4 1/4. What goes in the box?",
+    "text": "A 87° angle is split into parts, and one part measures 64°. How many degrees is the part that is left?",
     "asks": [
      {
-      "situation": "equation_addend",
+      "situation": "missing_part",
       "q": [
-       4,
-       1,
-       3,
-       2
+       87,
+       64
       ]
      }
     ]
@@ -32,23 +29,12 @@
   ],
   "s1": [
    "−",
-   4,
-   1,
-   3,
-   2
+   87,
+   64
   ],
-  "s2": "already the same",
-  "s3": [
-   4,
-   4
-  ],
-  "s4": 16,
-  "s5": 17,
-  "s6": 12,
-  "s7": 14,
-  "s8": [
+  "s2": [
    7,
-   1
+   8
   ]
  },
  "traces": [
@@ -60,13 +46,13 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s7"
+      "given:s1#2"
      ],
      "result": [
       4,
-      1
+      6
      ],
-     "reason": "write the parts known, 14, in the place-value chart, one digit per place",
+     "reason": "write the known part, 64, in the place-value chart, one digit per place",
      "aux": [
       {
        "key": "columns:b",

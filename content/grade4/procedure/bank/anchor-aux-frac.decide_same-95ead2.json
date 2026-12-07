@@ -1,37 +1,42 @@
 {
  "id": "anchor-aux-frac.decide_same-95ead2",
  "family": "step:aux:frac.decide_same",
- "numbers": "sampled (the work of frac_from_model.9221e487 before step s5)",
+ "numbers": "sampled (the work of model_product.29cb9eb5 before step s6)",
  "params": {
   "inputs": [
-   "given:s4",
-   "given:s1"
+   "given:s5",
+   "given:s2"
   ],
   "rule": "frac.decide_same"
  },
  "givens": {
   "shapes": [
    [
-    8,
-    8
+    6,
+    1
    ],
    [
-    8,
-    8
+    6,
+    1
    ],
    [
-    8,
-    8
+    6,
+    1
    ],
    [
-    8,
-    3
+    6,
+    1
+   ],
+   [
+    6,
+    1
    ]
   ],
-  "s1": 8,
-  "s2": 8,
-  "s3": "already the same",
-  "s4": 8
+  "s1": 5,
+  "s2": 6,
+  "s3": 6,
+  "s4": "already the same",
+  "s5": 6
  },
  "traces": [
   {
@@ -42,11 +47,11 @@
      "id": "s1",
      "rule": "frac.decide_same",
      "inputs": [
-      "given:s4",
-      "given:s1"
+      "given:s5",
+      "given:s2"
      ],
      "result": "already the same",
-     "reason": "shape 3 is cut into 8 parts too: the parts are the same size",
+     "reason": "shape 3 is cut into 6 parts too: the parts are the same size",
      "kind": "decision",
      "options": [
       "already the same",

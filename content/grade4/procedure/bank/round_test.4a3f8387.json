@@ -39,13 +39,7 @@
       "given:unit"
      ],
      "result": 1,
-     "reason": "rounding to the nearest 10: the tens place",
-     "aux": [
-      {
-       "key": "round_digit:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 10: the tens place"
     },
     {
      "id": "s3",
@@ -78,12 +72,6 @@
      "reason": "0 in the ones",
      "after": [
       "step:s3"
-     ],
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
      ]
     },
     {
@@ -214,13 +202,7 @@
       "given:unit"
      ],
      "result": 1,
-     "reason": "rounding to the nearest 10: the tens place",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 10: the tens place"
     },
     {
      "id": "s3",
@@ -230,12 +212,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -338,13 +314,7 @@
       "given:unit"
      ],
      "result": 5,
-     "reason": "half of 10 is 5",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.half_unit"
-      }
-     ]
+     "reason": "half of 10 is 5"
     },
     {
      "id": "s10",
@@ -390,10 +360,6 @@
         "out": "step:s24",
         "span": 14
        }
-      },
-      {
-       "key": "compare_big:a",
-       "op": "pv.count_places"
       }
      ]
     },

@@ -1,21 +1,38 @@
 {
  "id": "anchor-aux-name.read-133bae",
  "family": "step:aux:name.read",
- "numbers": "sampled (the work of from_words.0bb9c523 before step s4)",
+ "numbers": "sampled (the work of expanded_words_test.64737db5 before step s9)",
  "params": {
   "inputs": [
-   "given:s1#1"
+   "given:s6#1"
   ],
   "rule": "name.read"
  },
  "givens": {
-  "words": "forty-one thousand, two hundred seventy",
-  "s1": [
-   "forty-one",
-   "two hundred seventy"
+  "coefs": [
+   4,
+   2,
+   9,
+   3
   ],
-  "s2": 41,
-  "s3": 41000
+  "units": [
+   1000,
+   100,
+   10,
+   1
+  ],
+  "words": "four thousand, two hundred ninety-three",
+  "s1": 4000,
+  "s2": 200,
+  "s3": 90,
+  "s4": 3,
+  "s5": 4293,
+  "s6": [
+   "four",
+   "two hundred ninety-three"
+  ],
+  "s7": 4,
+  "s8": 4000
  },
  "traces": [
   {
@@ -26,10 +43,10 @@
      "id": "s1",
      "rule": "name.read",
      "inputs": [
-      "given:s1#1"
+      "given:s6#1"
      ],
-     "result": 270,
-     "reason": "read the rest: “two hundred seventy”",
+     "result": 293,
+     "reason": "read the rest: “two hundred ninety-three”",
      "aux": [
       {
        "op": "name.read"

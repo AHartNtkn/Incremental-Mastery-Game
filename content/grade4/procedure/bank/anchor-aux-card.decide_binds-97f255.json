@@ -1,10 +1,10 @@
 {
  "id": "anchor-aux-card.decide_binds-97f255",
  "family": "step:aux:card.decide_binds",
- "numbers": "sampled (the work of round_cards.99f4ada2 before step s21)",
+ "numbers": "sampled (the work of round_cards.99f4ada2 before step s28)",
  "params": {
   "inputs": [
-   "given:s17"
+   "given:s24"
   ],
   "rule": "card.decide_binds"
  },
@@ -53,7 +53,17 @@
    9,
    3
   ],
-  "s20": "still binds"
+  "s20": "still binds",
+  "s21": "still binds",
+  "s22": "=",
+  "s23": "it fits",
+  "s24": "<",
+  "s25": "it fits",
+  "s26": [
+   6,
+   2
+  ],
+  "s27": "still binds"
  },
  "traces": [
   {
@@ -64,10 +74,10 @@
      "id": "s1",
      "rule": "card.decide_binds",
      "inputs": [
-      "given:s17"
+      "given:s24"
      ],
-     "result": "still binds",
-     "reason": "9 equals 9: the greatest number still limits the next place",
+     "result": "no longer binds",
+     "reason": "6 is less than 7: the number is below 9,749 whatever comes next",
      "kind": "decision",
      "options": [
       "still binds",

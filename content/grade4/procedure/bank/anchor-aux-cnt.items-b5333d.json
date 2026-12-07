@@ -1,35 +1,57 @@
 {
  "id": "anchor-aux-cnt.items-b5333d",
  "family": "step:aux:cnt.items",
- "numbers": "sampled (the work of model_product_test.2a1445c5 before step s1)",
+ "numbers": "sampled (the work of W-round_cards-card.decide_places_free before step s19)",
  "params": {
   "inputs": [
-   "given:shapes"
+   "given:cards"
   ],
   "rule": "cnt.items"
  },
  "givens": {
-  "k": 4,
-  "a_n": 1,
-  "a_d": 5,
-  "shapes": [
-   [
-    5,
-    1
-   ],
-   [
-    5,
-    1
-   ],
-   [
-    5,
-    1
-   ],
-   [
-    5,
-    1
-   ]
-  ]
+  "cards": [
+   0,
+   3,
+   9,
+   6
+  ],
+  "target": 10000,
+  "unit": 1000,
+  "want": "greatest",
+  "s1": 500,
+  "s2": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "s3": [
+   0,
+   0,
+   5
+  ],
+  "s4": 0,
+  "s5": 0,
+  "s6": "regroup",
+  "s7": "look further left",
+  "s8": "take one here",
+  "s9": 0,
+  "s10": 10,
+  "s11": 9,
+  "s12": 10,
+  "s13": 5,
+  "s14": 9,
+  "s15": 10500,
+  "s16": 10499,
+  "s17": [
+   9,
+   9,
+   4,
+   0,
+   1
+  ],
+  "s18": 5
  },
  "traces": [
   {
@@ -40,10 +62,10 @@
      "id": "s1",
      "rule": "cnt.items",
      "inputs": [
-      "given:shapes"
+      "given:cards"
      ],
      "result": 4,
-     "reason": "count the shapes",
+     "reason": "count the cards: 4",
      "aux": [
       {
        "op": "cnt.items"

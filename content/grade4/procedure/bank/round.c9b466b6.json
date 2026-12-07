@@ -38,13 +38,7 @@
       "given:unit"
      ],
      "result": 3,
-     "reason": "rounding to the nearest 1,000: the thousands place",
-     "aux": [
-      {
-       "key": "round_digit:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 1,000: the thousands place"
     },
     {
      "id": "s3",
@@ -92,13 +86,7 @@
       "step:s1#0"
      ],
      "result": 0,
-     "reason": "0 in the ones",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the ones"
     },
     {
      "id": "s6",
@@ -107,13 +95,7 @@
       "step:s1#1"
      ],
      "result": 0,
-     "reason": "0 in the tens",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the tens"
     },
     {
      "id": "s7",
@@ -122,13 +104,7 @@
       "step:s1#2"
      ],
      "result": 0,
-     "reason": "0 in the hundreds",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the hundreds"
     },
     {
      "id": "s8",
@@ -198,13 +174,7 @@
       "given:unit"
      ],
      "result": 3,
-     "reason": "rounding to the nearest 1,000: the thousands place",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 1,000: the thousands place"
     },
     {
      "id": "s3",
@@ -214,12 +184,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -232,12 +196,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -250,12 +208,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the hundreds",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -322,13 +274,7 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.half_unit"
-      }
-     ]
+     "reason": "half of 1,000 is 500"
     },
     {
      "id": "s10",
@@ -374,10 +320,6 @@
         "out": "step:s20",
         "span": 11
        }
-      },
-      {
-       "key": "compare_big:a",
-       "op": "pv.count_places"
       }
      ]
     },
@@ -554,12 +496,6 @@
      "feature": "the number is at or past the halfway number",
      "after": [
       "step:s21"
-     ],
-     "aux": [
-      {
-       "key": "round_half:rel",
-       "op": "rnd.decide_down_half"
-      }
      ]
     },
     {
@@ -601,13 +537,7 @@
       "step:s23#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s25",
@@ -617,13 +547,7 @@
       "step:s23#1"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the tens is 0: write 0"
     },
     {
      "id": "s26",
@@ -633,13 +557,7 @@
       "step:s23#2"
      ],
      "result": 0,
-     "reason": "every digit in the hundreds is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the hundreds is 0: write 0"
     },
     {
      "id": "s27",

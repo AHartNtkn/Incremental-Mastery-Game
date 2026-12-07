@@ -641,11 +641,6 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s31"
-     ],
-     "aux": [
-      {
-       "op": "dist.decide_from_candidate"
-      }
      ]
     },
     {
@@ -996,11 +991,6 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s50"
-     ],
-     "aux": [
-      {
-       "op": "dist.decide_from_candidate"
-      }
      ]
     },
     {
@@ -2324,17 +2314,11 @@
      "reason": "keep the 0 in the tens",
      "after": [
       "step:s7"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
      ]
     },
     {
      "id": "s9",
-     "rule": "pv.tens_count",
+     "rule": "pv.div10",
      "inputs": [
       "step:s6"
      ],
@@ -2755,11 +2739,6 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s31"
-     ],
-     "aux": [
-      {
-       "op": "dist.decide_from_candidate"
-      }
      ]
     },
     {
@@ -3110,11 +3089,6 @@
      "feature": "the candidate is above the number",
      "after": [
       "step:s50"
-     ],
-     "aux": [
-      {
-       "op": "dist.decide_from_candidate"
-      }
      ]
     },
     {

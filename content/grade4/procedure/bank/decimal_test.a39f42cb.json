@@ -22,12 +22,7 @@
       5,
       10
      ],
-     "reason": "0.5: 5 tenths",
-     "aux": [
-      {
-       "op": "dec.read"
-      }
-     ]
+     "reason": "0.5: 5 tenths"
     },
     {
      "id": "s2",
@@ -88,13 +83,7 @@
       "step:s1#1"
      ],
      "result": "=",
-     "reason": "same-size parts: 5 = 5, so the fractions compare the same way",
-     "aux": [
-      {
-       "key": "frac_compare:D,n1,n2",
-       "op": "frac.cmp_like"
-      }
-     ]
+     "reason": "same-size parts: 5 = 5, so the fractions compare the same way"
     },
     {
      "id": "s5",
@@ -104,12 +93,7 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "equal only if they are the same number of same-size parts",
-     "aux": [
-      {
-       "op": "test.relation"
-      }
-     ]
+     "reason": "equal only if they are the same number of same-size parts"
     }
    ]
   },
@@ -127,12 +111,7 @@
       5,
       10
      ],
-     "reason": "0.5: 5 tenths",
-     "aux": [
-      {
-       "op": "dec.read"
-      }
-     ]
+     "reason": "0.5: 5 tenths"
     },
     {
      "id": "s2",
@@ -141,13 +120,7 @@
       "step:s1#0"
      ],
      "result": 10,
-     "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
-     "aux": [
-      {
-       "key": "against_half:n",
-       "op": "mul.double"
-      }
-     ]
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2"
     },
     {
      "id": "s3",
@@ -452,13 +425,7 @@
       "step:s21"
      ],
      "result": "=",
-     "reason": "where each falls against one half settles it",
-     "aux": [
-      {
-       "key": "frac_compare:r1,r2",
-       "op": "frac.via_benchmark"
-      }
-     ]
+     "reason": "where each falls against one half settles it"
     },
     {
      "id": "s23",
@@ -468,12 +435,7 @@
       "given:stated"
      ],
      "result": true,
-     "reason": "equal only if they are the same number of same-size parts",
-     "aux": [
-      {
-       "op": "test.relation"
-      }
-     ]
+     "reason": "equal only if they are the same number of same-size parts"
     }
    ]
   }

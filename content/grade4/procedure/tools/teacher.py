@@ -92,6 +92,8 @@ def helper(op):
     values). A call is one choice of inputs, whatever form the values give the operation: it is written on the
     first step the call writes, and the steps the operation writes itself on those inputs carry no choice of
     their own; a taught method run inside it makes its choices in its own text."""
+    assert op in P.OPERATIONS, op       # its checker judges it as the operation, in any form (productions.where_ok)
+
     def deco(fn):
         @functools.wraps(fn)
         def run(t, *a, **k):
@@ -214,10 +216,14 @@ class Trace:
             every other way to take that many of them is the same choice mirrored (`swap`) or there is no other
             way (all of them): the caller chose them, and the method only takes what it was given. Otherwise the
             choice is keyed by the method's text (§4 (a), `_text_key`)."""
-        refs = [i.ref for i in inputs if not i.ref.startswith("place:")]
+        # a number's chart is that number as the page shows it: taking the chart is taking the number (a chart
+        # written earlier by other code is no other choice; eleventh review)
+        shown = {c.ref: x for x, c in self.wholes.items()}
+        raw = [i.ref for i in inputs if not i.ref.startswith("place:")]
+        refs = [shown.get(r, r) for r in raw]
         if not refs:
             return None
-        if self.steps and all(r.partition("#")[0] == f"step:{self.steps[-1]['id']}" for r in refs):
+        if self.steps and all(r.partition("#")[0] == f"step:{self.steps[-1]['id']}" for r in raw):
             return None
         if row:
             return {"key": "any:row", "op": op}     # a row read is one choice wherever it is made

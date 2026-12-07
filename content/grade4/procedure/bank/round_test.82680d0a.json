@@ -39,13 +39,7 @@
       "given:unit"
      ],
      "result": 4,
-     "reason": "rounding to the nearest 10,000: the ten-thousands place",
-     "aux": [
-      {
-       "key": "round_digit:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 10,000: the ten-thousands place"
     },
     {
      "id": "s3",
@@ -60,13 +54,7 @@
       "round up",
       "round down"
      ],
-     "feature": "the digit to the right of the rounding place is 5 or more",
-     "aux": [
-      {
-       "key": "round_digit:d",
-       "op": "rnd.decide_down"
-      }
-     ]
+     "feature": "the digit to the right of the rounding place is 5 or more"
     },
     {
      "id": "s4",
@@ -78,12 +66,6 @@
      "reason": "0 in the ones",
      "after": [
       "step:s3"
-     ],
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
      ]
     },
     {
@@ -93,13 +75,7 @@
       "step:s1#1"
      ],
      "result": 0,
-     "reason": "0 in the tens",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the tens"
     },
     {
      "id": "s6",
@@ -108,13 +84,7 @@
       "step:s1#2"
      ],
      "result": 0,
-     "reason": "0 in the hundreds",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the hundreds"
     },
     {
      "id": "s7",
@@ -123,13 +93,7 @@
       "step:s1#3"
      ],
      "result": 0,
-     "reason": "0 in the thousands",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the thousands"
     },
     {
      "id": "s8",
@@ -214,13 +178,7 @@
       "given:unit"
      ],
      "result": 4,
-     "reason": "rounding to the nearest 10,000: the ten-thousands place",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 10,000: the ten-thousands place"
     },
     {
      "id": "s3",
@@ -230,12 +188,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -248,12 +200,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -266,12 +212,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the hundreds",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -284,12 +224,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the thousands",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -338,13 +272,7 @@
       "given:unit"
      ],
      "result": 5000,
-     "reason": "half of 10,000 is 5,000",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.half_unit"
-      }
-     ]
+     "reason": "half of 10,000 is 5,000"
     },
     {
      "id": "s10",
@@ -390,10 +318,6 @@
         "out": "step:s18",
         "span": 9
        }
-      },
-      {
-       "key": "compare_big:a",
-       "op": "pv.count_places"
       }
      ]
     },

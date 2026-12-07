@@ -64,7 +64,7 @@ the bag larger than it need be.
 
 The exact objective is the learner's total time to the goal (lessons, reviews and solving), which
 the units-then-steps order approximates: it never trades a unit for steps, so a set with one unit
-more and enough fewer steps to cost less time would be passed over. Grade 4 has two least sets
-(238 units each), and steps pick one of them (5,561 steps over the bank against 5,570); no larger
-set was compared. When durations per unit are measured (design.md Part D), the choice
+more and enough fewer steps to cost less time would be passed over. Grade 4 has four least sets
+(221 units each), and steps pick one of them (5,489 steps over the bank against 5,498 to 5,570), so
+no tie is left; no larger set was compared. When durations per unit are measured (design.md Part D), the choice
 is recomputed on time, larger sets included.

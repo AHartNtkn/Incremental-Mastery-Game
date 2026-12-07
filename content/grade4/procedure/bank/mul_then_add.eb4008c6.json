@@ -234,13 +234,7 @@
       "step:s11#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s13",
@@ -293,7 +287,7 @@
     },
     {
      "id": "s16",
-     "rule": "pv.tens_count",
+     "rule": "pv.div10",
      "inputs": [
       "step:s13"
      ],

@@ -169,7 +169,7 @@
     },
     {
      "id": "s9",
-     "rule": "pv.tens_count",
+     "rule": "pv.div10",
      "inputs": [
       "step:s6"
      ],
@@ -249,7 +249,7 @@
     },
     {
      "id": "s14",
-     "rule": "pv.tens_count",
+     "rule": "pv.div10",
      "inputs": [
       "step:s11"
      ],
@@ -345,7 +345,7 @@
     },
     {
      "id": "s20",
-     "rule": "pv.tens_count",
+     "rule": "pv.div10",
      "inputs": [
       "step:s17"
      ],
@@ -504,13 +504,7 @@
       "step:s28#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s30",

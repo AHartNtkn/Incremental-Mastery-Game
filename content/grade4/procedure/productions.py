@@ -352,6 +352,8 @@ def canonical(rule, v):
         return "pv.combine"
     if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
         rule = "div.fact"
+    if rule == "pv.tens_count" and len(v) == 1 and _int(v[0]) and v[0] % 10 == 0:
+        return "pv.div10"       # the tens of a multiple of ten are the number ÷ 10, as an exact share is the fact
     if rule == "mul.fact" and _int(*v) and v[1] == 1:
         return "mul.one"
     if rule == "div.fact" and _int(*v) and v[1] == 1:
@@ -845,10 +847,52 @@ def _where_step(name):
         return g[k][int(comp)] if comp else g[k]
 
     def chk(g, p, r):
-        prod = PRODUCTIONS[p["rule"]]       # the operation the method did on its inputs (the key names its call)
-        vals = [value(g, ref) for ref in p["inputs"]]
-        return prod["run"](vals) == r if "run" in prod else prod["check"](vals, r)
+        return where_ok(p["rule"], [value(g, ref) for ref in p["inputs"]], r)
     return chk
+
+
+def _whole(*v):
+    return all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in v)
+
+
+# an operation the methods' text calls by its fact, whose form the values pick (tools/teacher.py `@helper`):
+# where it applies, on any whole numbers, and what it gives
+OPERATIONS = {
+    "add.fact": (lambda v: _whole(*v), lambda v: v[0] + v[1]),
+    "sub.fact": (lambda v: _whole(*v) and v[0] >= v[1], lambda v: v[0] - v[1]),
+    "mul.fact": (lambda v: _whole(*v), lambda v: v[0] * v[1]),
+    "div.fact": (lambda v: _whole(*v) and v[1] >= 1 and v[0] % v[1] == 0, lambda v: v[0] // v[1]),
+    "cmp.digits": (lambda v: _whole(*v), lambda v: _rel(*v)),
+    "test.divides": (lambda v: _whole(*v) and v[1] >= 1, lambda v: v[0] % v[1] == 0),
+}
+
+
+def where_applies(rule, vals):
+    """Does the operation the method did (`rule`, in whatever form these inputs give it) apply to vals?"""
+    if rule in OPERATIONS:
+        return len(vals) == 2 and OPERATIONS[rule][0](vals)
+    try:
+        prod = PRODUCTIONS.get(canonical(rule, vals))
+        return prod is not None and ("in_bounds" not in prod or bool(prod["in_bounds"](vals)))
+    except Exception:
+        return False
+
+
+def where_ok(rule, vals, r):
+    """Is r what the operation the method did (`rule`, in whatever form these inputs give it) gives on vals,
+    with vals inside that form's bounds? A choice of inputs the operation does not apply to is wrong, whatever
+    a formula would return on them (eleventh review)."""
+    if rule in OPERATIONS:          # an operation in whatever form the values give it
+        applies, gives = OPERATIONS[rule]
+        return len(vals) == 2 and applies(vals) and gives(vals) == r
+    try:
+        rule = canonical(rule, vals)
+        prod = PRODUCTIONS.get(rule)
+        if prod is None or ("in_bounds" in prod and not prod["in_bounds"](vals)):
+            return False
+        return prod["run"](vals) == r if "run" in prod else bool(prod["check"](vals, r))
+    except Exception:       # inputs the operation cannot read
+        return False
 
 
 class _Checkers(dict):

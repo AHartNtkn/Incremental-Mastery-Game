@@ -127,7 +127,8 @@ def main():
 def where_step(q, method, st, atom):
     """The anchor of a where-step (note 151 §5): the step inside the run of its method on the problem it comes
     from, every earlier step done (their results are on the page, as givens named by the step) and the step's
-    inputs to be chosen. It is accepted when the inputs chosen are the method's: the stored step's. A choice made
+    inputs to be chosen. Its checker accepts inputs the operation applies to on which it gives what it gives on
+    the method's (productions.where_ok): any valid choice passes, judged by its end state. A choice made
     for an operation call that took several steps (the values gave it a column method) is posed with the whole
     call: its anchor chooses the call's operands and does the operation on them."""
     steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
@@ -175,7 +176,5 @@ def where_step(q, method, st, atom):
             "traces": [{"method": "taught", "answer": answer, "steps": out}]}
 
 
-# Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,
-# r the result. A rule not listed keeps its source reason when that names only what is shown.
 if __name__ == "__main__":
     main()

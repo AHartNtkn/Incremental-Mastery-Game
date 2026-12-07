@@ -10,12 +10,14 @@ writes one bank problem per in-scope item part, each with its worked
 solution written by the family's taught method (tools/teacher.py) and
 step-checked as it is written. procedure/check.py checks the result.
 """
-import json, pathlib, re, sys
+import itertools, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
 import catalog, teacher
+sys.path.insert(0, str(HERE.parents[3] / "procedure"))
+import construct  # noqa: E402
 
 STATEMENTS = json.loads((PROC / "domain" / "statements.json").read_text())
 
@@ -79,6 +81,88 @@ def free_choices(written):
             if gone:
                 _remove(t, gone)
     return dropped
+
+
+def _value(t, ref):
+    """The value a reference on the page holds."""
+    kind, _, rest = ref.partition(":")
+    name, _, comp = rest.partition("#")
+    if kind == "place":
+        return int(name)
+    v = t.givens[name] if kind == "given" else next(x["result"] for x in t.steps if x["id"] == name)
+    for c in comp.split("#") if comp else []:
+        v = v[int(c)]
+    return v
+
+
+def no_rival(written):
+    """Drop a where-step that no learner can get wrong: every way to take the step's inputs from the page (the
+    givens and the results written before it, each whole and each part of one that has parts, of the sort
+    each input takes: productions.PORTS, SORTS) that the operation applies to gives the result the method's
+    inputs give, as its checker judges it (productions.where_ok). A choice that cannot be failed is no choice (note 140; eleventh review:
+    the one picture on the page, a digit that becomes 0 whichever is taken). Returns how many were dropped."""
+    S, PORTS, R = teacher.P.SORTS, teacher.P.PORTS, getattr(teacher.P, "REFINE", {})
+    key = lambda v: json.dumps(v, sort_keys=True, default=str)
+
+    def fit(tk, v):
+        srt, ref, _, _ = tk
+        try:
+            return S[srt](v) and (ref is None or R[srt](v) in ref)
+        except Exception:      # a value the sort's test cannot read is not of that sort
+            return False
+    def each(sig, vals):
+        """The port of the signature each input fills, read in order (a repeated port takes inputs while they
+        fit), or None when the inputs do not fill it."""
+        out, i = [], 0
+        for tk in sig:
+            lo, hi, k = tk[2], tk[3], 0
+            while i < len(vals) and (hi is None or k < hi) and fit(tk, vals[i]):
+                out.append(tk)
+                i, k = i + 1, k + 1
+            if k < lo:
+                return None
+        return out if i == len(vals) else None
+    n = 0
+    for _, ts in written:
+        for _, t in ts:
+            seen = {}
+
+            def show(v):
+                seen.setdefault(key(v), v)
+                if isinstance(v, (list, tuple)):
+                    for x in v:
+                        seen.setdefault(key(x), x)
+            for v in t.givens.values():
+                show(v)
+            for st in t.steps:
+                keep = []
+                for ax in st.get("aux") or []:
+                    # a call's choice is of the call's inputs, for its operation and what the call gives
+                    c = ax.get("call")
+                    if c and c.get("out") is None:
+                        keep.append(ax)
+                        continue
+                    ins, rule = (c["inputs"], ax["op"]) if c else (st["inputs"], st["rule"])
+                    res = _value(t, c["out"]) if c else st["result"]
+                    vals = [_value(t, r) for r in ins]
+                    sigs = [[construct.parse_token(x) for x in ps] for ps in PORTS.get(rule, [])]
+                    toks = next((m for m in (each(sg, vals) for sg in sigs) if m), None)
+                    pools = [[v for v in seen.values() if fit(tk, v)] for tk in toks] if toks else None
+                    size = 1
+                    for pl in pools or []:
+                        size *= len(pl)
+                    if pools and size <= 20_000 and all(teacher.P.where_ok(rule, list(x), res) or not teacher.P.where_applies(rule, list(x))
+                                                                 for x in itertools.product(*pools)):
+                        n += 1
+                    else:
+                        keep.append(ax)
+                if "aux" in st:
+                    if keep:
+                        st["aux"] = keep
+                    else:
+                        del st["aux"]
+                show(st["result"])
+    return n
 
 
 def free_order(written):
@@ -192,10 +276,11 @@ def main():
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
         ts = list(catalog.FAMILIES[fid].solve_all(g))
-        written.append(({"id": e["id"], "family": fid, "numbers": f"drawn from its family to extend the bank: it shows {e['type']}, which no sampled problem does",
+        written.append(({"id": e["id"], "family": fid, "numbers": f"written for its family to extend the bank (no generator is built yet): it shows {e['type']}, which no sampled problem does",
                          "params": e.get("params", {}), "givens": g, "_type": e["type"]}, ts))
     dropped = free_choices(written)
     print(f"where-steps whose every order passes, not written (note 140): {free_order(written)}")
+    print(f"where-steps no learner can get wrong, not written (note 140): {no_rival(written)}")
     n = 0
     for q, ts in written:
         typ = q.pop("_type", None)

@@ -38,13 +38,7 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place",
-     "aux": [
-      {
-       "key": "round_digit:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 100: the hundreds place"
     },
     {
      "id": "s3",
@@ -77,12 +71,6 @@
      "reason": "0 in the ones",
      "after": [
       "step:s3"
-     ],
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
      ]
     },
     {
@@ -92,13 +80,7 @@
       "step:s1#1"
      ],
      "result": 0,
-     "reason": "0 in the tens",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the tens"
     },
     {
      "id": "s6",
@@ -196,13 +178,7 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 100: the hundreds place"
     },
     {
      "id": "s3",
@@ -212,12 +188,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -230,12 +200,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -301,13 +265,7 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.half_unit"
-      }
-     ]
+     "reason": "half of 100 is 50"
     },
     {
      "id": "s9",
@@ -353,10 +311,6 @@
         "out": "step:s19",
         "span": 11
        }
-      },
-      {
-       "key": "compare_big:a",
-       "op": "pv.count_places"
       }
      ]
     },

@@ -1,35 +1,49 @@
 {
  "id": "anchor-aux-frac_compare-D-n1-n2-99418e",
  "family": "step:aux:frac_compare:D,n1,n2",
- "numbers": "sampled (the work of whole_times_test.4898a7de before step s7)",
+ "numbers": "sampled (the work of order_fractions.27af9b0d before step s18)",
  "params": {
   "inputs": [
-   "given:s6",
-   "given:s2#1",
-   "given:s2#1"
+   "given:f3#0",
+   "given:s17"
   ],
-  "rule": "frac.cmp_like"
+  "rule": "cmp.digits"
  },
  "givens": {
-  "k": 4,
-  "a_n": 2,
-  "a_d": 3,
-  "m": 8,
-  "c_n": 1,
-  "c_d": 3,
-  "stated": "=",
-  "s1": 8,
-  "s2": [
-   8,
+  "f1": [
+   2,
    3
   ],
-  "s3": 8,
-  "s4": [
-   8,
-   3
+  "f2": [
+   3,
+   8
   ],
-  "s5": "already the same",
-  "s6": "="
+  "f3": [
+   5,
+   6
+  ],
+  "s1": "use the product of the denominators",
+  "s2": 24,
+  "s3": 9,
+  "s4": 16,
+  "s5": [
+   9
+  ],
+  "s6": 1,
+  "s7": [
+   6,
+   1
+  ],
+  "s8": 2,
+  "s9": "<",
+  "s10": "more places wins",
+  "s11": "<",
+  "s12": "go lower",
+  "s13": 0,
+  "s14": "scale one fraction",
+  "s15": "scale the second",
+  "s16": 2,
+  "s17": 4
  },
  "traces": [
   {
@@ -38,18 +52,17 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.cmp_like",
+     "rule": "cmp.digits",
      "inputs": [
-      "given:s6",
-      "given:s2#1",
-      "given:s2#1"
+      "given:f3#0",
+      "given:s17"
      ],
-     "result": "=",
-     "reason": "same-size parts: 8 = 8, so the fractions compare the same way",
+     "result": ">",
+     "reason": "both in sixths: compare how many, 5 and 4",
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
-       "op": "frac.cmp_like"
+       "op": "cmp.digits"
       }
      ]
     }

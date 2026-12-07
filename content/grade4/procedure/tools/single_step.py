@@ -20,6 +20,11 @@ def _amount(x):
     return f"{x[0]}/{x[1]}" if isinstance(x, (list, tuple)) and len(x) == 2 else str(x)
 
 SAY = {
+    "test.equal": lambda v, r: f"{_amount(v[0])} and {_amount(v[1])}: {'the same' if r else 'not the same'}",
+    "unit.compare": lambda v, r: f"a {v[0]} is {'bigger' if r == '>' else 'smaller' if r == '<' else 'the same'} than a {v[1]}",
+    "sub.self": lambda v, r: f"{v[0]:,} take away {v[1]:,} leaves nothing: 0",
+    "logic.and_not": lambda v, r: f"the first is {'true' if v[0] else 'false'} and the second is {'true' if v[1] else 'false'}: {'both hold as asked' if r else 'not as asked'}",
+    "dec.in_units": lambda v, r: f"{v[0]} is {r:,} {'tenths' if v[1] == 10 else 'hundredths'}",
     "add.digit_on": lambda v, r: f"{v[0]} and {v[1]} more: count on from {v[0]} to {r}",
     "ang.read": lambda v, r: f"read the {v[1]} where the other ray crosses it: {r}",
     "dec.read_model": lambda v, r: f"{v[0][1]} of the {v[0][0]} equal parts are shaded: {r[0]} {'tenths' if r[1] == 10 else 'hundredths'}",
@@ -132,10 +137,10 @@ SAY = {
     "eq.write_quotient": lambda v, r: f"{v[0]} shared into groups of {v[1]}, and the number of groups {v[2]} is unknown: {r}",
     "frac.cmp_like": lambda v, r: f"both fractions have {v[1]} equal parts in a whole, so the parts are the same size: the fractions compare as their counts do, {r}",
     "pv.combine": lambda v, r: f"put the parts together: {' + '.join(f'{x:,}' for x in v)} = {r:,}",
-    "pv.bring_down": lambda v, r: f"only one of {', '.join(f'{x:,}' for x in v)} is not 0: the total is {r:,}",
+    "pv.bring_down": lambda v, r: f"{r:,} with only 0s added: adding 0 leaves {r:,}",
     "pv.tens_count": lambda v, r: f"{v[0]:,} holds {r:,} whole tens",
     "test.relation": lambda v, r: f"the numbers compare {v[0]}, and the statement says {v[1]}: {'it holds' if r else 'it does not hold'}",
-    "pv.term": lambda v, r: f"{v[0]} in the place {v[1]} to the left of the ones: {v[0]} × {10 ** v[1]:,} = {r:,}",
+    "pv.term": lambda v, r: f"{v[0]} {teacher.PLACE[v[1]]} is {r:,}",
     "name.thousand": lambda v, r: f"{v[0]} thousand is {r:,}",
     "frac.decide_scale_first": lambda v, r: f"{v[1]} is a multiple of {v[0]}: the first fraction is in the larger parts, rewrite it",
     "frac.decide_scale_second": lambda v, r: f"{v[0]} is a multiple of {v[1]}: the second fraction is in the larger parts, rewrite it",

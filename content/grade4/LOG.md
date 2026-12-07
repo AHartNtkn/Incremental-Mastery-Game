@@ -1316,9 +1316,14 @@ failed the translation on one high finding and three medium ones.
       helpers say what they combine (`add_any`, `sub_any`, `sub_many`,
       `add_many`, `multiply` and its partial products).
     - *`test.is_*` beside `test.relation`.* One step: item 92.
-    - *No edges, all nodes provisional.* The where-steps are note 151's.
+    - *No edges.* The where-steps are note 151's; the edges are read off
+      every use of a skill (item 92, eleventh review). *All nodes
+      provisional*: open, not accepted. No route search over the step
+      library is built (`dag.py` ROUTES_SEARCHED), so each edge holds on
+      the bank's methods only, and a method the solver does not write
+      could remove one.
 
-92. **The fourth to tenth independent reviews of the bag** (2026-12-07).
+92. **The fourth to eleventh independent reviews of the bag** (2026-12-07).
     What was done with each finding:
     - *Where-steps split by the values, by the code, or by the
       operation.* A choice a taught method makes is keyed by the method
@@ -1411,10 +1416,15 @@ failed the translation on one high finding and three medium ones.
       realizations are gone: they were written for families as nodes,
       and no family is a node (ruling 10). Two problems drawn to show a
       step type that sampled problems now show are gone. Six stay, each
-      drawn from its family's generator to show a step type the family's
-      support uses and no sampled problem shows (item 87: the bank is D
-      extended by a generator, §7.3 step 1); `tools/build.py` now says so
-      on each.
+      showing a step type the family's support uses and no sampled
+      problem shows (item 87: the bank is D extended by a generator, §7.3
+      step 1). No generator is built for the families yet, so their
+      givens are written in `extend.json`, and `tools/build.py` says so
+      on each (eleventh review: the label said "drawn"). Five show
+      `test.ends_0_or_5`, which the bag does not teach (another method of
+      each problem needs fewer units); they stay because the method is in
+      the families' support, and the choice between methods is the bag's
+      to make on every method the support uses (note 144 §4).
     - *Reasons and titles.* Every one-step anchor's reason is in the
       learner's terms; a where-step's title names its method and the
       choice, from `names.json`'s `methods`.
@@ -1442,10 +1452,32 @@ failed the translation on one high finding and three medium ones.
       reasons read mixed amounts as wholes and parts, and nine more
       one-step anchors give their reason in the learner's terms;
       `div.fact`, `sub.self` and `dec.in_units` are retitled.
-    The bag, on 364 problems: 238 skills (119 one-step, 119 where-steps,
-    71 of them `aux:<operation>`) and 117 edges, each where-step after
-    the operation its anchor does. Two unit sets of 238 tie on units;
-    steps pick one (5,561 steps over the bank against 5,570; note 144
-    §4). Titles say what a skill covers (`sub.fact` is subtracting
+    - *Eleventh review.* The edges were read off the problems written
+      to pose each skill, which supply the work before it, so the graph
+      depended on how a skill is presented (depth 1, against the locked
+      "independent of how any skill is presented" and P §7.9 item 1 as
+      §7.13 restricts it). `procedure/dag.py` now also reads them off
+      every use of a skill on the domain's problems: a skill comes after
+      the units of the steps whose products that use reads, followed back
+      to the givens, and of the decisions it follows, wherever every use
+      does (P §7.13 item 2). A choice no learner can get wrong is not
+      written: every way to take its inputs from the page that the
+      operation applies to gives the method's result (`tools/build.py`
+      `no_rival`; the one picture on the page, a digit that becomes 0
+      whichever is taken, the terms of a number in any order). A chart of
+      a number is that number, so counting the places of one of two
+      numbers compared is no choice however the chart came to be written.
+      A where-step's checker refuses inputs its operation does not apply
+      to (`productions.where_ok`). "Take one from" covers the places
+      looked at on the way. The tens of a multiple of ten are that number
+      ÷ 10 (`productions.canonical`, as an exact share is the fact): one
+      move, one type. Kept: ten hundredths as a tenth is its own step,
+      since it renames a unit, which a learner who can divide by ten can
+      still get wrong. Titles of an operation's choice say "what to use";
+      nine anchors' reasons now say what they show.
+    The bag, on 364 problems: 221 skills (120 one-step, 101 where-steps,
+    57 of them `aux:<operation>`) and 233 edges, 6 deep. Four unit sets
+    of 221 tie on units; steps pick one (5,489 steps over the bank
+    against 5,498 to 5,570; note 144 §4). Titles say what a skill covers (`sub.fact` is subtracting
     within the facts, not two digits; an operation called in any form is
     named generally, "multiply", from `names.json` `ops`).

@@ -1,42 +1,58 @@
 {
  "id": "anchor-aux-rel.take_away-f76f29",
  "family": "step:aux:rel.take_away",
- "numbers": "sampled (the work of frac_from_whole_story.155b7c57 before step s3)",
+ "numbers": "sampled (the work of whole_minus_times.250c3b8b before step s5)",
  "params": {
   "inputs": [
+   "given:story#1",
    "given:story#0",
-   "given:s1#0",
-   "given:nums#0",
-   "given:nums#1"
+   "given:s4",
+   "given:s2"
   ],
   "rule": "rel.take_away"
  },
  "givens": {
-  "nums": [
-   3,
-   4
-  ],
-  "d": 8,
+  "whole": 4,
+  "a_n": 1,
+  "a_d": 4,
+  "k": 9,
   "story": [
    {
-    "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 4/8 pound. How much flour is left?",
+    "text": "A cook uses 1/4 pound of meat for each burger and makes 9 burgers.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       9,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The cook had 4 pounds of meat. How many pounds are left?",
     "asks": [
      {
       "situation": "take_away",
       "q": [
-       8,
-       3,
-       4
+       16,
+       9
       ]
      }
     ]
    }
   ],
   "s1": [
-   8,
-   8
+   "×",
+   9,
+   1
   ],
-  "s2": "already the same"
+  "s2": 9,
+  "s3": [
+   4,
+   4
+  ],
+  "s4": 16
  },
  "traces": [
   {
@@ -47,18 +63,17 @@
      "id": "s1",
      "rule": "rel.take_away",
      "inputs": [
+      "given:story#1",
       "given:story#0",
-      "given:s1#0",
-      "given:nums#0",
-      "given:nums#1"
+      "given:s4",
+      "given:s2"
      ],
      "result": [
       "−",
-      8,
-      3,
-      4
+      16,
+      9
      ],
-     "reason": "3 and 4 taken from 8: what is left is the other part of 8 (1 = 8/8)",
+     "reason": "9 taken from 16: what is left is the other part of 16",
      "aux": [
       {
        "op": "rel.take_away"

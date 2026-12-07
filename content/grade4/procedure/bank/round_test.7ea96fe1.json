@@ -39,13 +39,7 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place",
-     "aux": [
-      {
-       "key": "round_digit:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 100: the hundreds place"
     },
     {
      "id": "s3",
@@ -93,13 +87,7 @@
       "step:s1#0"
      ],
      "result": 0,
-     "reason": "0 in the ones",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the ones"
     },
     {
      "id": "s6",
@@ -108,13 +96,7 @@
       "step:s1#1"
      ],
      "result": 0,
-     "reason": "0 in the tens",
-     "aux": [
-      {
-       "key": "round_digit:N[i]",
-       "op": "pv.zero_out"
-      }
-     ]
+     "reason": "0 in the tens"
     },
     {
      "id": "s7",
@@ -214,13 +196,7 @@
       "given:unit"
      ],
      "result": 2,
-     "reason": "rounding to the nearest 100: the hundreds place",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.place_of_unit"
-      }
-     ]
+     "reason": "rounding to the nearest 100: the hundreds place"
     },
     {
      "id": "s3",
@@ -230,12 +206,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -248,12 +218,6 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
-     "aux": [
-      {
-       "key": "round_half:N[i]",
-       "op": "pv.zero_out"
-      }
-     ],
      "after": [
       "step:s2"
      ]
@@ -338,13 +302,7 @@
       "given:unit"
      ],
      "result": 50,
-     "reason": "half of 100 is 50",
-     "aux": [
-      {
-       "key": "round_half:unit",
-       "op": "pv.half_unit"
-      }
-     ]
+     "reason": "half of 100 is 50"
     },
     {
      "id": "s10",
@@ -390,10 +348,6 @@
         "out": "step:s22",
         "span": 13
        }
-      },
-      {
-       "key": "compare_big:a",
-       "op": "pv.count_places"
       }
      ]
     },
@@ -604,12 +558,6 @@
      "feature": "the number is at or past the halfway number",
      "after": [
       "step:s23"
-     ],
-     "aux": [
-      {
-       "key": "round_half:rel",
-       "op": "rnd.decide_down_half"
-      }
      ]
     },
     {
@@ -650,13 +598,7 @@
       "step:s25#0"
      ],
      "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s27",
@@ -666,13 +608,7 @@
       "step:s25#1"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the tens is 0: write 0"
     },
     {
      "id": "s28",

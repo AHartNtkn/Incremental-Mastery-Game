@@ -64,13 +64,7 @@
       "step:s2#1"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0",
-     "aux": [
-      {
-       "key": "columns:cell,others",
-       "op": "pv.all_zero"
-      }
-     ]
+     "reason": "every digit in the tens is 0: write 0"
     },
     {
      "id": "s5",
@@ -129,17 +123,11 @@
      "reason": "keep the 0 in the thousands",
      "after": [
       "step:s7"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
      ]
     },
     {
      "id": "s9",
-     "rule": "pv.tens_count",
+     "rule": "pv.div10",
      "inputs": [
       "step:s6"
      ],

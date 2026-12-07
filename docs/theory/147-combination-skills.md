@@ -148,11 +148,12 @@ ones, so `construct.anchor_order` places it once they are placed. `dag.py` takes
 the gate of its atom (P §7.3 step 4): the item its edges are read from, never a problem posed to a
 player (design A5).
 
-**Edges.** Since the key no longer names what the choice is for (note 151 §4), the rule's argument
-is the step it serves, which ranges over the subject, not over the bank. So every use involves the
-operation itself (an edge where it is not base) and nothing else is fixed: what one use holds beyond
-it varies with the step it serves, and reading an intersection off the bank's few uses would be
-co-occurrence in a finite bank (§7.15 item 9; C3). What the posed slice holds beyond the operation
+**Edges.** A choice comes after what every use of it involves (P §7.13 item 2): the operation it is
+made on, and the units of the steps whose products it reads, followed back to the givens, wherever
+every use reads them. Since the key no longer names what the choice is for (note 151 §4), the rule's
+argument is the step it serves, which ranges over the subject: what one use holds beyond the
+operation varies with the step it serves, so it is no edge unless every use on the domain's problems
+holds it too, and the bank's uses can only remove such an edge, never add one the subject lacks. What the posed slice holds beyond the operation
 (the step it is for, readings only that use makes) is that problem's own prerequisite set, posed once
 the player has it (design A5), never an edge: `tools/anchors.py` records it on the written anchor as
 `beyond`, and `dag.py` leaves it out of the node's edges and counts it as held when it checks the gate
