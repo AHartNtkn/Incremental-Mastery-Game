@@ -980,15 +980,15 @@ above, it says so)
   which is itself in Part B.
 - Par: the sum of per-step times from the Keystroke-Level Model, his "each
   step should take a certain amount of time" (12-01 19:07).
-- The pace bands (Easy up to r × par, Good up to r² × par, Hard past it):
-  r is the Keystroke-Level Model box's own spread, careful run over
-  expert run, the spread of a skilled error-free execution, which is his
-  "within a small multiple of that, or better" (12-01 19:07). Time is
-  graded on a log scale (note 25 C7a), where log r is the only unit his
-  words supply, so "a scale for medium and hard past that" puts medium's
-  edge one step further, at r². Decision 2026-12-01 "Lessons and reviews
-  are graded by time against par". The Easy edge is his; the r² edge is
-  our reading of "a scale", which he accepted (12-06 23:21, constraints.md L1).
+- The pace bands (Easy up to r × par, Good up to r² × par, Hard past it).
+  Since 12-07 one r holds for every problem and par is one standard
+  procedure's prediction from the solution trace (the project lead 03:00,
+  constraints.md L1): par becomes the Keystroke-Level Model's own
+  prediction of the intended solution, and r is open ([note 155](theory/155-par-and-the-easy-multiple.md)).
+  The code still uses each item's KLM box spread, careful run over expert
+  run, as r, with par at the box's fast end; it changes when note 155 is
+  built. The r² edge is our reading of "a scale", which he accepted
+  (12-06 23:21).
 - Three wrong answers before a lesson waits: computed from Math
   Academy's published window, a failed lesson when mastery is not shown
   "within 2-5 questions" (A6, "we can copy what Math Academy does"). After
