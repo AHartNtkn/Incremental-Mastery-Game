@@ -59,6 +59,8 @@
 
 **Fix causes, not symptoms.** When something goes wrong, we fix whatever allowed it, so it can't happen again. We don't just patch the one case.
 
+**Fix the thing that fails.** When something fails a requirement, the fix is looked for first in the thing the requirement is about, redesigned as freely as accepted text allows. The form the code gives it today is no limit on that redesign. Only after that has been tried and shown not to work, with the reason written down, may a fix change anything else, such as how things are scored or what the skills are.
+
 **Process has to earn its place.** Every check, review or required step has a cost each time it's used. We add one only for a failure that has actually happened, and only if it would have caught that failure at a cost well below what the failure cost. Process that can't show this is removed.
 
 **Build, don't type.** Anything a rule determines is produced by the code that implements the rule, never written by hand.
