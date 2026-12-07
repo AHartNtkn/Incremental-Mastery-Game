@@ -206,3 +206,30 @@ def parallels_through_diagonal_joins_parallel(params):
     t.step("I.39", [w, w, H, Ee, H, Ee, F, L],
            "the equal triangles HEF and HEL stand on the same base HE on the same side of it, so they are between the same parallels: EH is parallel to FL")
     return g, [("complements", t)]
+
+
+# ---------------------------------------------------------------- opposite_angles_equal_parallelogram
+
+@solver("opposite_angles_equal_parallelogram")
+def opposite_angles_equal_parallelogram(params):
+    ab, ad, th = params["AB"], params["AD"], math.radians(params["angle_A_deg"])
+    D0 = (ad * math.cos(th), ad * math.sin(th))
+    g = place([("A", (0, 0)), ("B", (ab, 0)), ("C", (ab + D0[0], D0[1])), ("D", D0)], params["turn_deg"])
+    g.update(segs("AB", "BC", "CD", "DA"))
+    g.update(h1=eq([ang("D", "A", "B")], [ang("B", "C", "D")]), h2=eq([ang("A", "B", "C")], [ang("C", "D", "A")]))
+    t, (A, B, C, D) = setup(g, *"ABCD")
+    h1, h2 = t.g("h1"), t.g("h2")
+    s = t.step("I.32.cor1", [A, B, C, D], "the interior angles of the four-sided figure ABCD, with four right angles, equal eight right angles")
+    s = t.step("ax.cancel", [s], "take four right angles from both: the four angles of ABCD together equal four right angles")
+    a = t.step("ax.subst", [s, h1], "put the angle DAB for its equal BCD", out=ang("B", "C", "D"))
+    a = t.step("ax.subst", [a, h2], "put the angle ABC for its equal CDA", out=ang("C", "D", "A"))
+    a = t.step("ax.halves", [a], "halving: the angles DAB and ABC together equal two right angles")
+    pAD = t.step("I.28.int", [a, A, D, B, C, A, B],
+                 "AB falls on AD and BC making the interior angles on one side together two right angles: AD is parallel to BC")
+    b = t.step("ax.subst", [s, h1], "put the angle BCD for its equal DAB", out=ang("D", "A", "B"))
+    b = t.step("ax.subst", [b, h2], "put the angle ABC for its equal CDA", out=ang("C", "D", "A"))
+    b = t.step("ax.halves", [b], "halving: the angles ABC and BCD together equal two right angles")
+    pAB = t.step("I.28.int", [b, B, A, C, D, B, C],
+                 "BC falls on AB and DC making the interior angles on one side together two right angles: AB is parallel to DC")
+    t.step("def.parallelogram_from", [A, B, C, D, pAB, pAD], "both pairs of opposite sides of ABCD are parallel: it is a parallelogram")
+    return g, [("angle_sum", t)]
