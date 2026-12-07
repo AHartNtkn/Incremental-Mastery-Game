@@ -114,13 +114,6 @@ day?" (12-02 00:49); "Let's make the first be 1. Let's use the full scale
 day?" (12-02 00:56); "10 years is an INSANE requirement for mastery"
 (12-06 23:30).
 
-**I10. Constraint. The first lesson is free; the starting fund buys the
-first several skills back to back; after that, one lesson's harvest pays
-for the next skill (option B).** design.md reads "the first 5 or so" as
-six skills (`RAMP_SKILLS`). *Agreed.* "allowing the first lesson to be
-free, and the first 5 or so reward enough to unlock the next lesson"
-(12-02 00:49); "Let's do it B" (12-02 02:04).
-
 **I11. Constraint. A failed first attempt refunds nothing.** *Agreed.*
 "None. The player should feel the cost" (12-02 00:49).
 

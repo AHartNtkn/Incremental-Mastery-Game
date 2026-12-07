@@ -36,6 +36,8 @@
 
 **Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
 
+**The start.** The first lesson is free, and the player starts with enough inspiration to keep buying skills until their first reviews come due. From then on, the usual rule in A4 applies.
+
 **Numbers are computed.** Every price and rate is worked out from the economy's constraints, these principles among them, not chosen.
 
 ## Philosophy: puzzles
