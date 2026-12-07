@@ -820,3 +820,72 @@ def parallels_cut_equal_segments(params):
     n2 = greater("GH", "EF", "D", "C")
     t.step("ax.trichotomy", [n1, n2], "EF is neither greater nor less than GH: they are equal")
     return g, [("areas", t)]
+
+
+# ---------------------------------------------------------------- equal_bars_crossed_triangles (pick:=:a:I.26.asa)
+
+@solver("equal_bars_crossed_triangles")
+def equal_bars_crossed_triangles(params):
+    """Bars AD, BC equal and AC, BD equal, AC and BD crossing at O: the
+    triangles AOD and BOC are equal in all respects. I.8 on the triangles on
+    AB and on DC gives the angles at D and C, and at A and B; then I.26 (two
+    angles and the side between) gives the rest, the angles at O among them."""
+    ab, dc, h = params["AB"], params["DC"], params["height"]
+    off = (ab - dc) / 2
+    a, b, c, d = (0.0, 0.0), (ab, 0.0), (off + dc, h), (off, h)
+    o = _line_meet(a, c, b, d)[0]
+    g = place([("A", a), ("B", b), ("C", c), ("D", d), ("O", o)], params["turn_deg"])
+    g.update(segs("AD", "BC", "AC", "BD", "AB", "DC"))
+    g.update(h1=eq([seg("A", "D")], [seg("B", "C")]), h2=eq([seg("A", "C")], [seg("B", "D")]))
+    t, (A, B, C, D, O) = setup(g, *"ABCDO")
+    cAB = t.step("ax.common", [A, B], "AB is a side of both the triangles ABD and BAC")
+    k1 = t.step("I.8", [t.g("h1"), t.g("h2"), cAB],
+                "the triangles ABD and BAC have AD, DB equal to BC, CA, and the base AB common: the angles ADB and BCA are equal")
+    cDC = t.step("ax.common", [D, C], "DC is a side of both the triangles DCA and CDB")
+    k2 = t.step("I.8", [t.g("h1"), t.g("h2"), cDC],
+                "the triangles DCA and CDB have DA, AC equal to CB, BD, and the base DC common: the angles DAC and CBD are equal")
+    s1 = t.step("fig.same_angle", [B, D, A, O], "O is on DB, so the angle ADB is the angle ADO")
+    s2 = t.step("fig.same_angle", [A, C, B, O], "O is on CA, so the angle BCA is the angle BCO")
+    s3 = t.step("fig.same_angle", [C, A, D, O], "O is on AC, so the angle DAC is the angle DAO")
+    s4 = t.step("fig.same_angle", [D, B, C, O], "O is on BD, so the angle CBD is the angle CBO")
+    xD = t.step("ax.trans", [s1, k1], "so the angle ADO equals the angle BCA")
+    xD = t.step("ax.trans", [xD, s2], "and so equals the angle BCO")
+    xA = t.step("ax.trans", [s3, k2], "so the angle DAO equals the angle CBD")
+    xA = t.step("ax.trans", [xA, s4], "and so equals the angle CBO")
+    k = t.step("I.26", [xA, xD, t.g("h1"), A, D, O, B, C, O],
+               "the triangles AOD and BOC have the angles at A and D equal to those at B and C, and the sides AD, BC between them equal: "
+               "so AO equals BO, DO equals CO, and the angle AOD equals the angle BOC")
+    t.step("g.state", [k], "so AO equals BO, DO equals CO, and the angle AOD equals the angle BOC")
+    return g, [("angles_then_asa", t)]
+
+
+# ---------------------------------------------------------------- one_equilateral_on_a_side (pick:any:I.7, pick:any:ax.absurd)
+
+@solver("one_equilateral_on_a_side")
+def one_equilateral_on_a_side(params):
+    """ABC equilateral, D another point on the same side of AB with AD equal to
+    AB: BD is not equal to AB, so no second equilateral triangle stands on AB on
+    that side. Were it, AC and AD would both equal AB, and BC and BD too: two
+    pairs of equal lines from the ends of AB meeting at two points on one side,
+    which I.7 refuses."""
+    d, dd = params["AB"], params["D_angle_deg"]
+    A0, B0 = (0, 0), (d, 0)
+    C0 = _circ_polar(A0, d, 60)
+    D0 = _circ_polar(A0, d, dd)
+    g = place([("A", A0), ("B", B0), ("C", C0), ("D", D0)], params["turn_deg"])
+    g.update(segs("AB", "AC", "BC", "AD"))
+    g.update(h1=eq([seg("A", "C")], [seg("A", "B")]), h2=eq([seg("B", "C")], [seg("A", "B")]),
+             h3=eq([seg("A", "D")], [seg("A", "B")]))
+    t, (A, B, C, D) = setup(g, *"ABCD")
+    t.step("g.join", [B, D], "join BD")
+    s1 = t.step("ax.trans", [t.g("h1"), t.g("h3")], "AC and AD each equal AB, so AC equals AD")
+    sup = eq([seg("B", "D")], [seg("A", "B")])
+    fig = {"A": pt("A", 0, 0), "B": pt("B", 0.6, 0), "C": pt("C", 0.3, 0.52), "D": pt("D", 0.42, 0.45)}
+
+    def argue(sub, s_, args):
+        A_, B_, C_, D_ = (sub.g(x) for x in "ABCD")
+        s2 = sub.step("ax.trans", [args[1], s_], "BC equals AB, and BD would equal AB: so BC would equal BD")
+        sub.step("I.7", [args[0], s2, A_, B_, C_, D_],
+                 "then on AB the straight lines AC, BC from its ends, meeting at C, would equal AD, BD meeting at D on the same side of it, which I.7 shows impossible")
+    t.suppose(sup, fig, [s1, t.g("h2")], "suppose BD also equalled AB, so that ABD too were equilateral", argue)
+    return g, [("I.7", t)]

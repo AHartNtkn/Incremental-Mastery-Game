@@ -427,7 +427,9 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
                 # a card concluding one kind, or a construction (its facts are one specification of the figure it
                 # makes, whichever a later step reads), concludes
                 # it whatever the magnitudes, so one condition covers every kind (note 149 R1)
-                whole = None in u or not read or P.PRODUCTIONS[rule]["role"] == "execute"
+                # a later step reading the whole result uses every kind it concludes (one key per kind,
+                # note 149 R1); only a construction, or a step read for the points it makes, is chosen whole
+                whole = (not read and None not in u) or P.PRODUCTIONS[rule]["role"] == "execute"
                 st["pick"] = {"goal": "any" if whole or len(kinds_of(r)) == 1 else "+".join(sorted(goal)),
                               "menu": sorted(menu)}
                 if incomplete:
