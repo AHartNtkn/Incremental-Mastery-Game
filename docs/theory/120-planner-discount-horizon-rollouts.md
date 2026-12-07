@@ -5,7 +5,7 @@ researchers (§4). The stated constraints do not determine δ, the horizon
 H or the rollout count K (§3). Governs: DELTA, PLANNER_HORIZON_DAYS,
 PLANNER_ROLLOUTS (`game/constants.inputs.json`, provisional);
 `game/src/core/value.ts`, `planner.ts`. Promoted from
-`docs/research-candidates.md` §3 and, for H and K, §7.
+the research candidates file (removed 2026-12-07; see git history) §3 and, for H and K, §7.
 
 **The question.** The day planner scores each candidate first day by
 rollouts. In regime H (note 49) and regime L (note 75) the score is

@@ -269,7 +269,7 @@ reader B):
   E2). "The leaf over all readings" is said of both readings only (A
   E3). The durations bullet names `be4ad38b` and its premise (A E1, B
   E1). 4d's *Decisions that assume undo* and rule 7 read the code as it
-  now runs. B E2 (`research-candidates.md` entry 5's reason) is that
+  now runs. B E2 (the research candidates file (removed 2026-12-07; see git history) entry 5's reason) is that
   entry's author's and is handed to them.
 
 **Round 15 re-derives 4e's *What runs* and rules 3 and 7 whole** (note
@@ -287,7 +287,7 @@ reader B):
 - The status line and *What runs* give each of the four status quos its
   loop of §1 and its row (B E1). The end condition is stated once, with
   no route the texts close (A E1). The question of what runs at such a
-  draft is recorded by name in `research-candidates.md` entry 11 (A E2).
+  draft is recorded by name in the research candidates file (removed 2026-12-07; see git history) entry 11 (A E2).
 - 4e item 2 states its condition, a per-state range that keeps a law
   where the permission lowers encoding (B E2), and counts the lesson
   switch as a term of b on the condition that a retake can draw another
@@ -1106,7 +1106,7 @@ note's passing alone does not end it.
 
 *Where the question goes.* What runs at a draft stopped at A2's exit
 whose status quo is excluded is a coordination question. It is recorded
-by name in `research-candidates.md` entry 11, which sends the
+by name in the research candidates file (removed 2026-12-07; see git history) entry 11, which sends the
 coordination questions to the outside researchers under note 92's
 programme.
 

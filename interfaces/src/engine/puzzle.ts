@@ -11,7 +11,7 @@
 //   solution lowers and every non-dominated one raises (condition 4; game/src/core/puzzles.ts).
 // - `curated` holds the scores of the solutions found while the puzzle set was chosen (note 76 §5): the curated
 //   best g_best of note 85 §1 is their gap. `epsilon` is the ε of note 85's B_p(g), 0 < ε ≤ g_best: a chosen
-//   input of the puzzle until a derivation fixes it (docs/research-candidates.md).
+//   input of the puzzle until a derivation fixes it (the research candidates file (removed 2026-12-07; see git history)).
 //
 // The metrics, the reference and ideal points, the curated scores and ε are the puzzle's chosen inputs; the
 // hypervolume, the gap and the bonus are computed from them.

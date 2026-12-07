@@ -266,7 +266,7 @@ provisional (§2). The envelope rule is note 85's.
   for a level, and it can finish buying after completion. Whether the
   coin rules can cover every pace, for example by tying coin income to
   study rather than to days, is open and listed in
-  `docs/research-candidates.md`.)
+  the research candidates file (removed 2026-12-07; see git history).)
 - The clock: each return is at the start of a lattice day, in UTC. A
   return 24 hours after the last harvests every field that came in since
   (fields ripen over TUNING.ripenDays), so the hour should not matter;

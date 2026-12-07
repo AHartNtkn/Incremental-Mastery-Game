@@ -5,7 +5,7 @@ researchers. The stated constraints do not fix ε (§3); the ask is §4.
 Governs: ε of note 85 §1's B_p(g); `game/src/core/puzzles.ts`
 `puzzleBonus`; `interfaces/src/engine/puzzle.ts` `epsilon`. Until it is
 answered ε stays a chosen input of each puzzle (design.md Part B, gaps).
-Promoted from `docs/research-candidates.md` §15.
+Promoted from the research candidates file (removed 2026-12-07; see git history) §15.
 
 **The question.** Each puzzle pays
 
