@@ -1,15 +1,14 @@
 // The lesson's pass rule and its scored items (docs/theory/archive/42-pass-rules-answer.md, Q1–Q2).
 //
-// Target: the new unit's first spaced use. A unit is released when its
-// retrieval at the first nominal interval S0 has probability at least
-// p* = C_P / (C_P + C_F); the declared cost ratio of nine to one gives 0.9,
-// which an encoded unit at S0 meets exactly (recall(S0, S0) = 0.9).
+// Target: the new unit is encoded, the state FSRS-6's first interval assumes
+// (theory/154 §2: under K3 no release threshold of ours is left to set).
 //
-// Profile: a worked example, one whole practice item with feedback, then
-// scored whole items: two, and a third only if the two disagree; the
-// verdict is the majority. With declared channel errors g, s <= 0.10 both
-// conditional errors are at most 3e^2 - 2e^3 <= 0.028, with at most four
-// whole items including practice (mean 3 to 3.18).
+// Profile (design.md's locked mastery section): a worked example and
+// practice, then scored whole items: two, and a third only if the two
+// disagree; the verdict is the majority. If a scored item passes a player
+// without the skill with probability at most g and fails one with it with
+// probability at most s, the two conditional errors are at most 3e^2 - 2e^3
+// for e = g and e = s (note 42 Q2).
 //
 // Each scored item gives one vote for the new unit: the unit's outcome in
 // the item's end state (blame.ts; decision 2026-12-01 "Items are
@@ -20,10 +19,10 @@
 import type { Node } from "../content/schema";
 import type { Outcome } from "./game";
 import { sumPaces } from "./pace";
-import { LESSON_AGREEING_SCORED as AGREE, MAX_SCORED, P_STAR } from "./constants.generated";
+import { LESSON_AGREEING_SCORED as AGREE, MAX_SCORED } from "./constants.generated";
 
-// P_STAR = C_P / (C_P + C_F) and MAX_SCORED = 2a - 1 are derived by the game-constants stage.
-export { MAX_SCORED, P_STAR };
+// MAX_SCORED = 2a - 1 is derived by the game-constants stage.
+export { MAX_SCORED };
 
 export function voteOf(node: Node, out: Outcome): boolean {
   return out.units[node.unit] ?? out.pass;

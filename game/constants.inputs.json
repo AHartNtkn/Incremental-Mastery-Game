@@ -90,26 +90,15 @@
    "value": "1/2",
    "source": "procedure/P.md",
    "why": "P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half."
-  }
- ],
- "provisional": [
-  {
-   "name": "LESSON_COST_RATIO",
-   "value": [
-    9,
-    1
-   ],
-   "source": "2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44",
-   "why": "Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1), declared by Claude when note 42 was applied; no goal of the project lead's fixes it. To be derived from the scheduler's objective (design.md Part D item 7).",
-   "readme_choice": 15
   },
   {
    "name": "LESSON_AGREEING_SCORED",
    "value": 2,
-   "source": "docs/theory/archive/42-pass-rules-answer.md",
-   "why": "Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Note 42 computed this profile at the declared cost ratio 9 : 1 and channel errors g, s <= 0.10, so it is provisional with LESSON_COST_RATIO (design.md Part D item 7).",
-   "readme_choice": 15
-  },
+   "source": "docs/design.md",
+   "why": "design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2)."
+  }
+ ],
+ "provisional": [
   {
    "name": "MAX_GUESS",
    "value": "1/20",

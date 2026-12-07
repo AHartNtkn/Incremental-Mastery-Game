@@ -193,12 +193,6 @@ def posings_within_recall(w, diff, hard, target, lesson, bound, fact, decay):
     return n
 
 
-def release_threshold(ratio):
-    """Note 42 Q1: release when the first spaced use succeeds with probability p* = C_P / (C_P + C_F)."""
-    cp, cf = ratio
-    return cp / (cp + cf)
-
-
 def max_scored(agreeing):
     """Note 42 Q2: a items must agree; a split takes more until one side has a, so at most 2a - 1."""
     return 2 * agreeing - 1
@@ -244,7 +238,6 @@ def derive(v, kind):
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
     put("S0_EASY", v["W"][3], "FSRS-6 first-Easy stability w3", ["W"])
-    put("P_STAR", release_threshold(v["LESSON_COST_RATIO"]), "note 42 Q1: p* = C_P / (C_P + C_F)", ["LESSON_COST_RATIO"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
     put("LESSON_WRONG_ANSWERS", Fraction(lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"]))),
         "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",

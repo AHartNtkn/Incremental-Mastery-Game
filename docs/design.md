@@ -877,14 +877,10 @@ goal or a derivation, and is to be redone from A8 for every player:
 2026-12-06 against [`constraints.md`](constraints.md); each is provisional
 in `game/constants.inputs.json` or listed here, and so is everything
 computed from it)
-- The lesson's cost ratio 9 : 1 between a false pass and a false fail
-  (`LESSON_COST_RATIO`), declared by Claude when note 42 was applied. From
-  it come the release threshold p* = 0.9, note 42's profile of two
-  agreeing scored items and its review trees, and so the count of three
-  wrong answers below. Part D item 7.
 - The guess bound `MAX_GUESS` = 0.05 (P §7.18 rule 9 says "provisionally";
-  no source fixes it). From it come gate G14, G4's copy and group tests,
-  each posing's group size (note 136) and the puzzles' M3 threshold. Part D item 7.
+  no source fixes it, and K3 leaves it free, [note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md) §3). From it come gate G14, G4's copy and group tests,
+  each posing's group size (note 136), the puzzles' M3 threshold and how
+  sure a passed lesson is (3g² − 2g³, note 42 Q2). Part D item 7.
 - The memory model's numbers: FSRS-6's published default weights `W`
   (w0–w20, fsrs 6.3.4; decision 2026-12-06 "The memory model is FSRS-6"),
   the fixed difficulty 5, FSRS-6's interval rule at its default desired
@@ -962,8 +958,8 @@ above, it says so)
   agreeing scored items), which fits in five only while w ≤ 2. Decision
   2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's
   question window"; `game/tools/constants.py` `lesson_wrong_answers`.
-  The "two agreeing scored items" rest on the cost ratio above, so the
-  three does too. An answer is a fresh problem answered once, as Math Academy counts it:
+  The two agreeing scored items and the three wrong answers are the
+  locked mastery section's own text; this computation agrees with it. An answer is a fresh problem answered once, as Math Academy counts it:
   each wrong practice instance is corrected by the guide and followed by
   a fresh one ([note 127](theory/127-practice-tries-are-fresh-problems.md);
   decision 2026-12-02 "A lesson's practice tries are fresh problems").
@@ -1038,14 +1034,14 @@ above, it says so)
    A pool with fewer
    problems is reported short until problems are written for it (A7).
    Problems with extra prerequisites do not count toward it.
-7. **The pass rule's tolerance and the guess bound.** One undetermined
-   quantity sits under the lesson pass rule, every guess and copy gate and
-   each posing's group size: how likely a player without the skill may be
-   to pass. Today it is two unrelated numbers, the declared cost ratio
-   9 : 1 (p* = 0.9) and MAX_GUESS = 0.05. Their planned derivation used
-   note 46's objective, which was deleted on 12-07 (note 153), so they need
-   a new basis from the agreed constraints (K4: worked out, not set as
-   tolerances) and the mastery-learning literature.
+7. **The guess bound.** How likely a player without the skill may be to
+   pass a scored problem (`MAX_GUESS`, 0.05 today) sits under every guess
+   and copy gate, each posing's group size and how sure a passed lesson is.
+   The pass rule's own tolerance is gone: the locked mastery section fixes
+   the profile, and under K3 its target is the encoded state FSRS-6's first
+   interval assumes, so the cost ratio and p* were removed ([note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md) §2).
+   K3 does not fix the guess bound (§3); it needs a goal from the project
+   lead, put to him with what each goal gives (§4).
 8. **What "time until the next review" means for the harvest.** A3's rate
    is g(I) with I each building's time until its next review (constraints
    I2). Since 12-07 that is FSRS-6's interval, round(S) between 1 and

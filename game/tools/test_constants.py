@@ -23,7 +23,6 @@ class Derivations(unittest.TestCase):
                                                  V["REMEMBER_BOUND"], C.fsrs_fact(V["DECAY"]), V["DECAY"]), 16)
 
     def test_note_42(self):
-        self.assertEqual(C.release_threshold([F(9), F(1)]), F(9, 10))
         self.assertEqual(C.max_scored(2), 3)
 
     def test_sourced_values_are_read_not_copied(self):

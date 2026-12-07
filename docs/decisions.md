@@ -315,9 +315,9 @@ decision requires (no new choice of the project lead's is involved).
   `game/src/core/value.ts`, `planner.ts`. **The discount δ = 1/180 per day
   is provisional.** Note 46 sets gain first, then bias. The resolution of
   48 Q1(d) rules out a positive all-state discount threshold.
-- **Lesson pass rule (note 42 Q1–Q2).** Target: the new unit's first spaced
-  use, released at p* = 0.9 (declared cost ratio 9 : 1 between a false pass
-  and a false fail) at the first interval S0. Profile: worked example, one
+- **Lesson pass rule (note 42 Q1–Q2).** Target: the new unit is encoded,
+  the state FSRS-6's first interval assumes (the cost ratio and p* were
+  removed 12-07, note 154 §2). Profile: worked example, one
   practice item with feedback, two scored whole items, a third only if
   they disagree, majority of the new unit's votes; at channel errors
   g, s ≤ 0.10 each conditional error is at most 0.028, with at most four
@@ -2393,3 +2393,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: reviews are scheduled by FSRS-6 at its published default desired retention, 0.9, which he had agreed to with FSRS's defaults on 12-06 23:28. Note 46's objective (maximise long-run recall, then bias), which we wrote and put to him as K3, overrode that schedule and is deleted as the scheduler's goal; every rule derived from it is listed in note 153 for removal or for his review. Our claim that daily review maximises long-term recall is retracted: it held only for the model's time-averaged recall, which has no cost for over-frequent review, and the spacing effect says the opposite of memory.
 - Why: his ruling; and a goal of ours must not silently override a published default he already agreed to. Constraints now go to him with their consequences and alternatives (constraints.md).
 - Supersedes: K3 as agreed 12-06 23:21; the decision "A review comes due when recall would fall to 90%" as a choice among options (it was already agreed); the "earlier goal" wording in it.
+
+## 2026-12-07: The lesson's cost ratio and release threshold are removed
+
+- Who: Claude, from constraint K3 and the locked mastery section ([note 154](theory/154-pass-rule-and-guess-bound-under-fsrs.md) §2).
+- What: `LESSON_COST_RATIO` (9 : 1) and `P_STAR` (0.9) are removed. The lesson's profile, two agreeing scored problems and a third on a split, is sourced to design.md's locked mastery section and is no longer provisional; so are the constants computed from it.
+- Why: the locked section states the profile itself, and under K3 the lesson's target is the encoded state FSRS-6's first interval assumes, which every release threshold up to 0.9 separates the same way; nothing read `P_STAR`. The guess bound is not settled by K3 and stays provisional until the project lead picks a goal (note 154 §§3–4).
+- Supersedes: the cost ratio declared when note 42 was applied (2026-11-25).

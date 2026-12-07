@@ -45,10 +45,7 @@ export const RAMP_SKILLS = 6;
 /** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/P.md. */
 export const REMEMBER_BOUND = 0.5;
 
-/** provisional: PROVISIONAL (game/README.md choice 15). Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1), declared by Claude when note 42 was applied; no goal of the project lead's fixes it. To be derived from the scheduler's objective (design.md Part D item 7). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
-export const LESSON_COST_RATIO = [9, 1];
-
-/** provisional: PROVISIONAL (game/README.md choice 15). Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Note 42 computed this profile at the declared cost ratio 9 : 1 and channel errors g, s <= 0.10, so it is provisional with LESSON_COST_RATIO (design.md Part D item 7). Source: docs/theory/archive/42-pass-rules-answer.md. */
+/** sourced: design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
 /** provisional: PROVISIONAL (game/README.md choice 15). P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it. To be derived with the pass rule's tolerance (design.md Part D item 7). interfaces/src/engine/presentation.ts reads it from here. Source: procedure/P.md. */
@@ -75,10 +72,10 @@ export const FACT = 0.9803464944134801;
 /** derived: FSRS-6: R(S, S) = 0.9 by FACT's definition; the interval at this target equals the stability. From DECAY. */
 export const TARGET = 0.9;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
+/** derived: note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
 export const S0 = 0.28420635927589494;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, DECAY, LESSON_AGREEING_SCORED. */
+/** derived: design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, DECAY, LESSON_AGREEING_SCORED. */
 export const S_MASTERED = 2.7157725647516875;
 
 /** derived: FSRS-6 first-Again stability w0. From W. */
@@ -93,16 +90,13 @@ export const S0_GOOD = 2.3065;
 /** derived: FSRS-6 first-Easy stability w3. From W. */
 export const S0_EASY = 8.2956;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_COST_RATIO). note 42 Q1: p* = C_P / (C_P + C_F). From LESSON_COST_RATIO. */
-export const P_STAR = 0.9;
-
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
+/** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
+/** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** provisional: PROVISIONAL (derived from provisional LESSON_AGREEING_SCORED). theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall. From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND. */
+/** derived: theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall. From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND. */
 export const POOL_PROBLEMS = 16;
 
 export const TUNING = {
@@ -113,4 +107,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "LESSON_AGREEING_SCORED", "LESSON_COST_RATIO", "LESSON_WRONG_ANSWERS", "MAX_GUESS", "MAX_SCORED", "POOL_PROBLEMS", "P_STAR", "S0", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "S_MASTERED", "TUNING.standardDayMin"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "MAX_GUESS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.standardDayMin"] as const;
