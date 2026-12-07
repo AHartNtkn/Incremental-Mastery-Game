@@ -22,11 +22,11 @@ Missing one puzzle costs a share δ_p of income, which shrinks as P grows, so th
 
 ## 3. The rule
 
-**Rule.** A course has the most puzzles for which every player missing one, whatever it studies a day, meets a wall of at least a month past its own end, under the income rule the choice in note 138 §5 gives. Within that cap, more puzzles never take anything away: each one is something to think about between lessons (the purpose, 11-26 18:58), and adding one makes no other less outsized (note 95 §2). So the count is the cap.
+**Rule.** A course has the most puzzles for which every player missing one, whatever it studies a day, meets the leave-one-out wall past its own end. The wall's length comes from a defined method, not from the month he gave as an example (12-07 00:06; [note 148](148-unreasonable-wait.md)), and income does not fall when the lessons end, since reviews raise a building's rate permanently (12-06 23:57). Within that cap, more puzzles never take anything away: each one is something to think about between lessons (the purpose, 11-26 18:58), and adding one makes no other less outsized (note 95 §2). So the count is the cap.
 
-**Grade 4.** No count until the choice is made. Under the current production (income growing with stability) the walls allow 1 puzzle (note 138 §4). Grade 4 has 10 puzzles built (note 116 §5).
+**Grade 4.** No count until note 148 gives the wall's length. Under the current production (income growing with stability) the walls allow 1 puzzle (note 138 §4). Grade 4 has 10 puzzles built (note 116 §5).
 
 ## 4. What this changes, and what stays open
 
-- **Supply.** The puzzles stage keeps making designs until it has the count's number of good, distinct ones (locked puzzle philosophy). If the count exceeds 19, the sets of skills the current design space performs, the design space must grow.
+- **Supply.** The puzzles stage keeps making designs until it has as many good, distinct designs as the count, no two so alike that keeping both makes the set worse (locked puzzle philosophy, 12-07). The stage now stands in for distinctness with one puzzle per set of skills (note 116, M5), which can both keep two near-identical designs on different sets and refuse two different designs on one set; it is replaced by a measure of how alike two designs are once the count is known. The current design space performs 19 sets of skills.
 - **The DAG is changing.** The count is recomputed from the course whenever its lesson minutes or skills change. The DAG on main has no lesson minutes yet; the numbers above use the 273-skill DAG's 2,845 minutes.
