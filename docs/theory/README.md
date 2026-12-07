@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **152**.
+Next free number: **153**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -112,6 +112,7 @@ Next free number: **152**.
 | [143](143-mastery-in-other-systems.md) | Reference | Survey done: no system ends a skill at a long memory horizon; our constraints favour mastered = lesson passed and kept (end-harvest state: every unit at S₀) | What "mastered" means for the end harvest (I9) and the stability cap's role (K5) |
 | [146](146-first-review-after-a-lesson.md) | Claude's research | In progress | the memory a passed lesson leaves: FSRS first rating, same-day practice, first review |
 | [150](150-planner-certificates-on-fsrs6-ask.md) | Answered 12-07 ([archive](archive/150-planner-certificates-on-fsrs6-revised-answer.md), verified) | The first statement was answered negatively ([archive](archive/150-planner-certificates-on-fsrs6-answer.md)) because our model lacked FSRS-6's stability floor and judged next-day practice at age 0; both fixed, and the ask restated. The restated answer: no finite deficit against the cap ceiling exists for any course (regime H, one skill); a rotation's gain loss is certified for every finite period, at most 1/1000 per unit a day for P ≤ 6 and 1/100 for P ≤ 43; the planner reports it | the certified bounds of the planner's high-budget, rotation and single-unit rules under FSRS-6 |
+| [152](152-optimal-gain-and-bias-on-fsrs6-ask.md) | Open ask | Open | whether the planner's hold rule is gain- and bias-optimal, its bias loss against the best schedule, and the rotation certificate at long periods |
 
 ## Economy (governs `game/src/core/economy.ts`)
 

@@ -59,18 +59,19 @@ describe("course guarantees on the daily model", () => {
   for (const [name, model, budget] of [
     ["H1", new Model(stub), 15], ["H2", path, 18],
   ] as const) {
-    it(`${name} trains at positive age, then holds every unit daily`, () => {
+    it(`${name} acquires the course, then reviews every unit every day`, () => {
       const state = SimState.from(model, {}, 0);
       const initial = planDay(model, state, budget, 1);
-      // gaps of one or two days: only the floor fallback (25) of note 150's answer applies
-      const r2 = recall(STABILITY_MIN, 2);
-      expect(initial.gainLossUpper).toBeCloseTo(model.K.reduce((sum, k) => sum + 1 - Math.pow(r2, k.length), 0), 12);
+      // one-day gaps: only the floor fallback (25) of note 150's answer applies
+      const r1 = recall(STABILITY_MIN, 1);
+      expect(initial.gainLossUpper).toBeCloseTo(model.K.reduce((sum, k) => sum + 1 - Math.pow(r1, k.length), 0), 12);
       expect(initial.actions.map(a => a.kind)).toEqual(["lesson"]);
       state.learned.fill(1);
       state.s.fill(10);
-      expect(planDay(model, state, budget, 1).actions).toEqual([]);
-      state.t++;
+      state.last.fill(state.t);
       const covered = (actions: typeof initial.actions) => new Set(actions.flatMap(a => model.K[a.node]));
+      expect(covered(planDay(model, state, budget, 1).actions).size).toBe(model.N);
+      state.t++;
       expect(covered(planDay(model, state, budget, 1).actions).size).toBe(model.N);
       state.s.fill(S_MAX);
       state.last.fill(state.t);

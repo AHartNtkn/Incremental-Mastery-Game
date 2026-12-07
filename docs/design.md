@@ -945,11 +945,15 @@ computed from it)
   day log says no finite bias bound exists. A rotation's gain loss is
   certified for every finite period P: node v loses at most
   min(1 − R(0.001, P)^k_v, α·k_v) nodes a day, with α = 1/1000 for P ≤ 6 and
-  1/100 for P ≤ 43; the hold regime gets the floor term at P = 2. The day
+  1/100 for P ≤ 43; the hold regime, which now reviews every unit every
+  day (its rest days belonged to the old clock and only lowered the gain,
+  [note 152](theory/152-optimal-gain-and-bias-on-fsrs6-ask.md) §2), gets the floor term at P = 1. The day
   log reports this sum. The answer's one-skill rule bounds only the time
   until the skill first reaches the cap, which the objective does not use,
-  so a one-skill course is planned like any course. Whether a bias bound
-  centred on the best achievable gain exists is not covered.
+  so a one-skill course is planned like any course. A bias bound against
+  the best achievable schedule, and whether the daily hold rule attains it,
+  is asked in [note 152](theory/152-optimal-gain-and-bias-on-fsrs6-ask.md),
+  with the rotation certificate at periods past 43.
 - Planned durations: lessons and reviews are planned at a careful correct
   run (decision 2026-12-01, chosen to fit 15 minutes; Q-DURATIONS). They
   set the planner's day and, through the shortest lesson L₋ and the review
