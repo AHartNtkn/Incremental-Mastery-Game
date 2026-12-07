@@ -43,6 +43,10 @@
 
 **When a combination is its own skill.** Doing several skills together is a skill of its own only when it needs something beyond them, such as deciding how they fit together. A problem that just uses skills the player already has, one after another, with nothing extra, is practice of those skills, not a new skill.
 
+## The procedure
+
+**Step 1: collect problems.** Gather problems for the subject from the material written about it: textbooks, problem sets, exams, and anything else that has problems, especially with full solutions. Each problem is stored with where it came from, what it gives and what it asks for. The source's answer format, such as multiple-choice options or a blank to fill in, isn't kept, because it's how the publisher marks the problem, not part of the problem. Where the material leaves part of the subject without problems, we write our own and mark them as ours.
+
 ## 7. Identifying the skills, and their grain
 
 Revised 2026-11-24 after the project lead's follow-ups. Before anything can be
@@ -143,42 +147,6 @@ of decision steps (Clark et al. 2008) predict that the two codes differ
 exactly at the decisions and compositions. A proposer that outputs names
 will therefore under-split, every run the same way, so repeating it and
 aggregating does not help (§5).
-
-### 7.2 What is given: the domain as a problem distribution
-
-**Definition (domain).** A domain is a triple (𝒬, D, ✓): a problem space 𝒬,
-a target distribution D over 𝒬 (the problems someone with the skill must be
-able to solve, with their frequencies), and a correctness checker ✓.
-Mastering the domain means solving draws from D reliably over time (§2).
-
-Source material is used only to estimate D: its exercises, worked examples
-and exam problems are samples. Its headings
-and named concepts are never input to the construction below. That is a
-deliberate choice, and it is the whole fix for §7.1 at the level of inputs:
-the named partition cannot be reproduced if it is never read.
-
-Choosing the skills bundles two further choices that should be kept apart.
-
-1. **The atoms:** which distinctions between problems are real for
-   learners. A fact about the domain and the learner population.
-2. **The packaging:** how many atoms go into one lesson stage, and how many
-   stages into one topic. An optimization that depends on how big a step
-   learners can take (§7.6).
-
-Which source material to sample, how to weight it, what decides a subject's
-scope, and what a build stores as the domain are settled in
-[note 39](../docs/theory/39-sampling-the-domain.md) (rules S1–S6: sample from
-instruments built to sample the target, pool independent forms, take the goal's
-instruments whole with no filter by tags, store the domain, and keep the source's
-answer format out of the problem), and S6 says what to do where problem
-sets are few or missing: author them, with our own worked solutions, and
-fill gaps in a sampled bank the same way.
-
-After the source methods are checked and their units anchored, bind the
-givens to visible objects and choose a shared gesture for each step type.
-Lay out the givens and pose the family's pool (§7.18 rule 12) before
-selecting gates. The rules are §7.18 (from the
-[resolution of problem 38](../docs/theory/archive/38-hands-on-task-answer.md)).
 
 ### 7.3 The procedure
 
