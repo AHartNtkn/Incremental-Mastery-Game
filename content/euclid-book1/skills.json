@@ -496,6 +496,11 @@
    "kind": "domain",
    "weight": 1.0
   },
+  "Dead23a392782": {
+   "in_scope": true,
+   "kind": "domain",
+   "weight": 1.0
+  },
   "Dec097ecb836c": {
    "in_scope": true,
    "kind": "domain",
@@ -1081,6 +1086,18 @@
    "params": {},
    "requested": null,
    "rule": "I.19",
+   "weight": 0.0
+  },
+  "anchor.aux:I.20": {
+   "about": "I.20 made for c.I3.on, with the steps between, on given premises (note 147 §4)",
+   "checker": "aux",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "I.20",
    "weight": 0.0
   },
   "anchor.aux:I.24": {
@@ -4407,6 +4424,18 @@
    "rule": "ax.add_unequal",
    "weight": 0.0
   },
+  "anchor.pick:>:t:ax.subst": {
+   "about": "one application of ax.subst on given premises (P step 4 anchor, outside the support of D)",
+   "checker": "anchor",
+   "constraints": [],
+   "fixed": {},
+   "in_scope": false,
+   "kind": "anchor",
+   "params": {},
+   "requested": null,
+   "rule": "ax.subst",
+   "weight": 0.0
+  },
   "anchor.pick:>:t:ax.trans_unequal": {
    "about": "one application of ax.trans_unequal on given premises (P step 4 anchor, outside the support of D)",
    "checker": "anchor",
@@ -4994,6 +5023,9 @@
   "Dea3a56f57732": [
    "1d8054bdf96194d89bf9959c7a511fcc243e69cfeb0500ec40832544e9c23236"
   ],
+  "Dead23a392782": [
+   "91342ba41ef5900baa577b23bfb12ef44096615bc065c4545168391f480dc785"
+  ],
   "Dec097ecb836c": [
    "d591ce6300f8512d841321d8bc35e6c8f6b2abbd0c21bbd3df6e1b80b4675388"
   ],
@@ -5235,6 +5267,10 @@
     "step": "I.13"
    },
    "step": {
+    "aux": {
+     "at": "s14",
+     "for": "I.47"
+    },
     "rule": "I.13"
    }
   },
@@ -5250,6 +5286,10 @@
     "step": "I.15"
    },
    "step": {
+    "aux": {
+     "at": "s8",
+     "for": "I.26.aas"
+    },
     "rule": "I.15"
    }
   },
@@ -5262,6 +5302,10 @@
     "step": "I.16"
    },
    "step": {
+    "aux": {
+     "at": "s8",
+     "for": "I.19"
+    },
     "rule": "I.16"
    }
   },
@@ -5274,6 +5318,10 @@
     "step": "I.17"
    },
    "step": {
+    "aux": {
+     "at": "s9",
+     "for": "I.19"
+    },
     "rule": "I.17"
    }
   },
@@ -5286,6 +5334,10 @@
     "step": "I.18"
    },
    "step": {
+    "aux": {
+     "at": "s8",
+     "for": "I.19"
+    },
     "rule": "I.18"
    }
   },
@@ -5298,7 +5350,27 @@
     "step": "I.19"
    },
    "step": {
+    "aux": {
+     "at": "s8",
+     "for": "c.I3.on"
+    },
     "rule": "I.19"
+   }
+  },
+  "aux:I.20": {
+   "aux": {
+    "for": [
+     "c.I3.on"
+    ],
+    "skill": "choosing where to apply I.20 (which points, lines or premises it takes, or where its object is made) so that the step it is made for can be applied after it; each problem poses the step with what it is for and the readings between them, the inputs of I.20 left for the player to choose, and the problems range over the steps listed under for (note 147 §4; note 151 §4)",
+    "step": "I.20"
+   },
+   "step": {
+    "aux": {
+     "at": "s7",
+     "for": "c.I3.on"
+    },
+    "rule": "I.20"
    }
   },
   "aux:I.24": {
@@ -5310,6 +5382,10 @@
     "step": "I.24"
    },
    "step": {
+    "aux": {
+     "at": "s1/s39",
+     "for": "I.18"
+    },
     "rule": "I.24"
    }
   },
@@ -5322,6 +5398,10 @@
     "step": "I.26.aas"
    },
    "step": {
+    "aux": {
+     "at": "s13",
+     "for": "I.6"
+    },
     "rule": "I.26.aas"
    }
   },
@@ -5334,6 +5414,10 @@
     "step": "I.26.asa"
    },
    "step": {
+    "aux": {
+     "at": "s20",
+     "for": "I.4"
+    },
     "rule": "I.26.asa"
    }
   },
@@ -5347,6 +5431,10 @@
     "step": "I.27"
    },
    "step": {
+    "aux": {
+     "at": "s13",
+     "for": "I.33"
+    },
     "rule": "I.27"
    }
   },
@@ -5359,6 +5447,10 @@
     "step": "I.28.ext"
    },
    "step": {
+    "aux": {
+     "at": "s87",
+     "for": "I.34"
+    },
     "rule": "I.28.ext"
    }
   },
@@ -5374,6 +5466,10 @@
     "step": "I.28.int"
    },
    "step": {
+    "aux": {
+     "at": "s75",
+     "for": "I.30"
+    },
     "rule": "I.28.int"
    }
   },
@@ -5388,6 +5484,10 @@
     "step": "I.29.alt"
    },
    "step": {
+    "aux": {
+     "at": "s25",
+     "for": "I.26.asa"
+    },
     "rule": "I.29.alt"
    }
   },
@@ -5404,6 +5504,10 @@
     "step": "I.29.ext"
    },
    "step": {
+    "aux": {
+     "at": "s20",
+     "for": "I.26.asa"
+    },
     "rule": "I.29.ext"
    }
   },
@@ -5419,6 +5523,10 @@
     "step": "I.29.int"
    },
    "step": {
+    "aux": {
+     "at": "s10",
+     "for": "I.28.int"
+    },
     "rule": "I.29.int"
    }
   },
@@ -5438,6 +5546,10 @@
     "step": "I.30"
    },
    "step": {
+    "aux": {
+     "at": "s8",
+     "for": "I.33"
+    },
     "rule": "I.30"
    }
   },
@@ -5450,6 +5562,10 @@
     "step": "I.32.cor1"
    },
    "step": {
+    "aux": {
+     "at": "s6",
+     "for": "I.28.int"
+    },
     "rule": "I.32.cor1"
    }
   },
@@ -5462,6 +5578,10 @@
     "step": "I.32.ext"
    },
    "step": {
+    "aux": {
+     "at": "s175",
+     "for": "I.6"
+    },
     "rule": "I.32.ext"
    }
   },
@@ -5478,6 +5598,10 @@
     "step": "I.32.sum"
    },
    "step": {
+    "aux": {
+     "at": "s10",
+     "for": "I.19"
+    },
     "rule": "I.32.sum"
    }
   },
@@ -5490,6 +5614,10 @@
     "step": "I.33"
    },
    "step": {
+    "aux": {
+     "at": "s32",
+     "for": "I.30"
+    },
     "rule": "I.33"
    }
   },
@@ -5509,6 +5637,10 @@
     "step": "I.34"
    },
    "step": {
+    "aux": {
+     "at": "s129",
+     "for": "lem.sq_of_equal"
+    },
     "rule": "I.34"
    }
   },
@@ -5521,6 +5653,10 @@
     "step": "I.36"
    },
    "step": {
+    "aux": {
+     "at": "s160",
+     "for": "I.48"
+    },
     "rule": "I.36"
    }
   },
@@ -5534,6 +5670,10 @@
     "step": "I.38"
    },
    "step": {
+    "aux": {
+     "at": "s11",
+     "for": "I.39"
+    },
     "rule": "I.38"
    }
   },
@@ -5546,6 +5686,10 @@
     "step": "I.39"
    },
    "step": {
+    "aux": {
+     "at": "s35",
+     "for": "I.34"
+    },
     "rule": "I.39"
    }
   },
@@ -5561,6 +5705,10 @@
     "step": "I.4"
    },
    "step": {
+    "aux": {
+     "at": "s9",
+     "for": "I.27"
+    },
     "rule": "I.4"
    }
   },
@@ -5573,6 +5721,10 @@
     "step": "I.40"
    },
    "step": {
+    "aux": {
+     "at": "s87",
+     "for": "I.34"
+    },
     "rule": "I.40"
    }
   },
@@ -5585,6 +5737,10 @@
     "step": "I.41"
    },
    "step": {
+    "aux": {
+     "at": "s24",
+     "for": "I.39"
+    },
     "rule": "I.41"
    }
   },
@@ -5598,6 +5754,10 @@
     "step": "I.43"
    },
    "step": {
+    "aux": {
+     "at": "s160",
+     "for": "I.48"
+    },
     "rule": "I.43"
    }
   },
@@ -5612,6 +5772,10 @@
     "step": "I.47"
    },
    "step": {
+    "aux": {
+     "at": "s160",
+     "for": "I.48"
+    },
     "rule": "I.47"
    }
   },
@@ -5624,6 +5788,10 @@
     "step": "I.48"
    },
    "step": {
+    "aux": {
+     "at": "s175",
+     "for": "I.6"
+    },
     "rule": "I.48"
    }
   },
@@ -5642,6 +5810,10 @@
     "step": "I.5"
    },
    "step": {
+    "aux": {
+     "at": "s7",
+     "for": "I.19"
+    },
     "rule": "I.5"
    }
   },
@@ -5659,6 +5831,10 @@
     "step": "I.6"
    },
    "step": {
+    "aux": {
+     "at": "s205",
+     "for": "I.26.asa"
+    },
     "rule": "I.6"
    }
   },
@@ -5676,6 +5852,10 @@
     "step": "I.8"
    },
    "step": {
+    "aux": {
+     "at": "s2",
+     "for": "I.4"
+    },
     "rule": "I.8"
    }
   },
@@ -5689,6 +5869,10 @@
     "step": "c.I1"
    },
    "step": {
+    "aux": {
+     "at": "s5",
+     "for": "c.I10"
+    },
     "rule": "c.I1"
    }
   },
@@ -5707,6 +5891,10 @@
     "step": "c.I10"
    },
    "step": {
+    "aux": {
+     "at": "s3",
+     "for": "c.I11"
+    },
     "rule": "c.I10"
    }
   },
@@ -5723,6 +5911,10 @@
     "step": "c.I11"
    },
    "step": {
+    "aux": {
+     "at": "s10",
+     "for": "c.I11"
+    },
     "rule": "c.I11"
    }
   },
@@ -5739,6 +5931,10 @@
     "step": "c.I12"
    },
    "step": {
+    "aux": {
+     "at": "s22",
+     "for": "I.13"
+    },
     "rule": "c.I12"
    }
   },
@@ -5752,6 +5948,10 @@
     "step": "c.I2"
    },
    "step": {
+    "aux": {
+     "at": "s3",
+     "for": "c.I1"
+    },
     "rule": "c.I2"
    }
   },
@@ -5764,6 +5964,10 @@
     "step": "c.I22"
    },
    "step": {
+    "aux": {
+     "at": "s4",
+     "for": "c.I12"
+    },
     "rule": "c.I22"
    }
   },
@@ -5776,6 +5980,10 @@
     "step": "c.I23"
    },
    "step": {
+    "aux": {
+     "at": "s67",
+     "for": "I.4"
+    },
     "rule": "c.I23"
    }
   },
@@ -5791,6 +5999,10 @@
     "step": "c.I3"
    },
    "step": {
+    "aux": {
+     "at": "s6",
+     "for": "I.29.ext"
+    },
     "rule": "c.I3"
    }
   },
@@ -5805,6 +6017,10 @@
     "step": "c.I3.on"
    },
    "step": {
+    "aux": {
+     "at": "s3",
+     "for": "I.5"
+    },
     "rule": "c.I3.on"
    }
   },
@@ -5825,6 +6041,10 @@
     "step": "c.I31.line"
    },
    "step": {
+    "aux": {
+     "at": "s60",
+     "for": "c.I31.line"
+    },
     "rule": "c.I31.line"
    }
   },
@@ -5837,6 +6057,10 @@
     "step": "c.I44"
    },
    "step": {
+    "aux": {
+     "at": "s9",
+     "for": "I.41"
+    },
     "rule": "c.I44"
    }
   },
@@ -5851,6 +6075,10 @@
     "step": "c.I46"
    },
    "step": {
+    "aux": {
+     "at": "s42",
+     "for": "lem.square_figure"
+    },
     "rule": "c.I46"
    }
   },
@@ -5864,6 +6092,10 @@
     "step": "c.I9"
    },
    "step": {
+    "aux": {
+     "at": "s23",
+     "for": "I.32.sum"
+    },
     "rule": "c.I9"
    }
   },
@@ -5882,6 +6114,10 @@
     "step": "g.circle"
    },
    "step": {
+    "aux": {
+     "at": "s5",
+     "for": "def.circle"
+    },
     "rule": "g.circle"
    }
   },
@@ -5925,6 +6161,10 @@
     "step": "g.join"
    },
    "step": {
+    "aux": {
+     "at": "s22",
+     "for": "I.32.sum"
+    },
     "rule": "g.join"
    }
   },
@@ -5956,6 +6196,10 @@
     "step": "g.mark"
    },
    "step": {
+    "aux": {
+     "at": "s13",
+     "for": "I.29.alt"
+    },
     "rule": "g.mark"
    }
   },
@@ -5975,6 +6219,10 @@
     "step": "g.point"
    },
    "step": {
+    "aux": {
+     "at": "s4",
+     "for": "I.13"
+    },
     "rule": "g.point"
    }
   },
@@ -6003,6 +6251,10 @@
     "step": "g.produce"
    },
    "step": {
+    "aux": {
+     "at": "s4",
+     "for": "I.13"
+    },
     "rule": "g.produce"
    }
   },
@@ -6016,6 +6268,10 @@
     "step": "lem.equal_squares"
    },
    "step": {
+    "aux": {
+     "at": "s44",
+     "for": "lem.sq_of_equal"
+    },
     "rule": "lem.equal_squares"
    }
   },
@@ -6028,6 +6284,10 @@
     "step": "lem.rect_of_equal"
    },
    "step": {
+    "aux": {
+     "at": "s160",
+     "for": "I.48"
+    },
     "rule": "lem.rect_of_equal"
    }
   },
@@ -6042,6 +6302,10 @@
     "step": "lem.sq_of_equal"
    },
    "step": {
+    "aux": {
+     "at": "s46",
+     "for": "lem.equal_squares"
+    },
     "rule": "lem.sq_of_equal"
    }
   },
@@ -6054,6 +6318,10 @@
     "step": "lem.square_figure"
    },
    "step": {
+    "aux": {
+     "at": "s160",
+     "for": "I.48"
+    },
     "rule": "lem.square_figure"
    }
   },
@@ -10376,6 +10644,22 @@
    },
    "step": {
     "rule": "ax.add_unequal"
+   }
+  },
+  "pick:>:t:ax.subst": {
+   "menu": [
+    "ax.add_unequal",
+    "ax.subst",
+    "ax.trans_unequal",
+    "ax.whole_part_sum"
+   ],
+   "outcomes": {
+    "applies": "ax.subst, on some binding, concludes the statement of kind >:t that is needed; the player commits ax.subst with that binding",
+    "both": "every posing of the unit holds sites of both outcomes (note 149 R2)",
+    "does_not_apply": "ax.subst has a binding concluding a statement of kind >:t, but none concluding the one needed; the player commits that ax.subst is not the card (the production pick.not, its step carrying pick.card = ax.subst)"
+   },
+   "step": {
+    "rule": "ax.subst"
    }
   },
   "pick:>:t:ax.trans_unequal": {

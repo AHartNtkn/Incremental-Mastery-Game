@@ -1,0 +1,608 @@
+{
+ "id": "bisector_divides_unequally",
+ "family": "bisector_divides_unequally",
+ "params": {
+  "OA": 0.35,
+  "P_deg": 70,
+  "turn_deg": 10
+ },
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.537342102,
+    0.381565983
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.192659389,
+    0.32078912
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.882024816,
+    0.442342845
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.598118964,
+    0.726248696
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.289854729,
+    0.629053356
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBP": {
+   "seg": "BP"
+  },
+  "sBQ": {
+   "seg": "BQ"
+  },
+  "sAQ": {
+   "seg": "AQ"
+  },
+  "sPQ": {
+   "seg": "PQ"
+  },
+  "k": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "a:ABQ"
+   ],
+   [
+    "a:PBQ"
+   ]
+  ],
+  "l1": [
+   "line",
+   "AOB"
+  ]
+ },
+ "traces": [
+  {
+   "method": "I.20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:P"
+     ],
+     "result": {
+      "seg": "OP"
+     },
+     "reason": "join OP, a radius, so that: in the triangle BOP the sides BO, OP together are greater than BP",
+     "aux": {
+      "for": "I.20",
+      "at": "s2"
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.20",
+     "inputs": [
+      "given:B",
+      "given:O",
+      "given:P"
+     ],
+     "result": [
+      ">",
+      [
+       "s:BO",
+       "s:OP"
+      ],
+      [
+       "s:BP"
+      ]
+     ],
+     "reason": "in the triangle BOP the sides BO, OP together are greater than BP, so that: from BA, the greater, cut off BR equal to BP",
+     "aux": {
+      "for": "c.I3.on",
+      "at": "s7"
+     },
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.whole_part_seg"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:OP"
+      ]
+     ],
+     "reason": "P is on the circle: OP equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AO",
+       "s:BO"
+      ],
+      [
+       "s:BP"
+      ]
+     ],
+     "reason": "so BO, OA together are greater than BP",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.whole_part_seg"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:O",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AO",
+       "s:BO"
+      ]
+     ],
+     "reason": "O is on the diameter AB: AB is AO and OB together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB"
+      ],
+      [
+       "s:BP"
+      ]
+     ],
+     "reason": "so the diameter AB is greater than the chord BP",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "c.I3.on",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:B",
+      "given:P",
+      "step:s6"
+     ],
+     "result": {
+      "pt": "R",
+      "at": [
+       0.48662105086,
+       0.372622492558
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BP"
+        ],
+        [
+         "s:BR"
+        ]
+       ]
+      ]
+     },
+     "reason": "from BA, the greater, cut off BR equal to BP, so that: the triangles RBQ and PBQ have RB, BQ equal to PB, BQ and the angles between them equal: they are equal",
+     "aux": {
+      "for": "I.4",
+      "at": "s12"
+     },
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "g.join",
+     "inputs": [
+      "step:s7",
+      "given:Q"
+     ],
+     "result": {
+      "seg": "QR"
+     },
+     "reason": "join RQ, so that: the triangles RBQ and PBQ have RB, BQ equal to PB, BQ and the angles between them equal: they are equal",
+     "aux": {
+      "for": "I.4",
+      "at": "s12"
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:Q",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABQ"
+      ],
+      [
+       "a:QBR"
+      ]
+     ],
+     "reason": "R is on BA: the angle RBQ is the angle ABQ",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s9",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:PBQ"
+      ],
+      [
+       "a:QBR"
+      ]
+     ],
+     "reason": "so the angle RBQ equals the angle PBQ, BQ bisecting the angle ABP",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.common",
+     "inputs": [
+      "given:B",
+      "given:Q"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BQ"
+      ],
+      [
+       "s:BQ"
+      ]
+     ],
+     "reason": "BQ is common to the triangles RBQ and PBQ",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "I.4",
+     "inputs": [
+      "step:s7#0",
+      "step:s11",
+      "step:s10",
+      "given:B",
+      "given:P",
+      "given:Q",
+      "given:B",
+      "given:Q",
+      "step:s7"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:PQ"
+       ],
+       [
+        "s:QR"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BPQ"
+       ],
+       [
+        "a:BRQ"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BQP"
+       ],
+       [
+        "a:BQR"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BPQ"
+       ],
+       [
+        "t:BQR"
+       ]
+      ]
+     ],
+     "reason": "the triangles RBQ and PBQ have RB, BQ equal to PB, BQ and the angles between them equal: they are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.4",
+       "ax.common_figure",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:Q",
+      "given:A",
+      "given:B",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABQ"
+      ],
+      [
+       "t:AQR",
+       "t:BQR"
+      ]
+     ],
+     "reason": "R is on AB: the triangle ABQ is made up of ARQ and RBQ",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "t:ABQ"
+       ],
+       [
+        "t:AQR"
+       ]
+      ],
+      [
+       ">",
+       [
+        "t:ABQ"
+       ],
+       [
+        "t:BQR"
+       ]
+      ]
+     ],
+     "reason": "the whole triangle ABQ is greater than its part RBQ"
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s14#1",
+      "step:s12#3"
+     ],
+     "result": [
+      ">",
+      [
+       "t:ABQ"
+      ],
+      [
+       "t:BPQ"
+      ]
+     ],
+     "reason": "and RBQ equals PBQ: the triangle ABQ is greater than the triangle BPQ",
+     "pick": {
+      "goal": ">:t",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

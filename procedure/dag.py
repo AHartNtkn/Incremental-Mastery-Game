@@ -117,11 +117,17 @@ def embeds(small, big):
             if kind in ("aux", "pick"):
                 extra.setdefault(sig.rsplit("#", 1)[0], set()).add(rule)
         return [r for r in route if r[2] not in ("aux", "pick")], extra
-    alone = [r for sig, r, kind, *_ in small if kind in ("aux", "pick")]
     small, s_extra = fold(small)
     big, b_extra = fold(big)
-    if not small and alone:     # a generated gate of a pick or where-step: big makes that choice somewhere
-        return all(any(r in e for e in b_extra.values()) for r in alone)
+    # a choice whose step has no row of its own (a base gesture's where-step, or a generated gate of a pick
+    # or where-step alone) is matched by big making that choice somewhere: dropped with its step, it would
+    # let a where-step's route embed in the route of the step it is made for
+    have = {r[0] for r in small}
+    orphan = {r for sig, rs in s_extra.items() if sig not in have for r in rs}
+    if orphan and not all(any(r in e for e in b_extra.values()) for r in orphan):
+        return False
+    if not small and orphan:
+        return True
     if not small or len(small) > len(big):
         return False
     cand = []
