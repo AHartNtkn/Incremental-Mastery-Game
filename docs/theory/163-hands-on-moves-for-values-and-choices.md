@@ -1,7 +1,7 @@
 # 163. A hands-on move for a step whose result is a value or a choice
 
-**Status:** open (Claude, 2026-12-08). One question of meaning, §5, decides between the constructions of
-§4. Governs, once settled: the templates the types stage (`content/grade4/procedure/tools/translate.py`)
+**Status:** answered (Claude, 2026-12-08); its paragraph for interfaces/README.md awaits the project
+lead's approval. Governs: the templates the types stage (`content/grade4/procedure/tools/translate.py`)
 may offer, and so every skill's component.
 
 **Why it is open.** The types stage gives 92 of grade 4's 143 step types a field: a box the player writes
@@ -92,46 +92,83 @@ options have no move of their own on the pieces (a decision recorded and then ac
 only) has no realization, and P's rule 3 then says it is not a step of its own: the decision and the
 move it leads to are one act.
 
-**Values.** The player must bring the pieces into a state that is the value. Three kinds of state exist,
-and whether each is allowed is the question of §5:
+**Values.** The player must bring the pieces into a state that is the value. Three kinds of state are
+candidates:
 
-- **(V1) A collection.** The value is how many pieces the player has put together, from an unlimited supply
-  (units, tens, hundreds; for a fraction, equal parts). The end state is the quantity itself. Guessing:
-  one value out of every collection the supply allows, far below 1/10. Cost: building 87 takes 15 drags,
-  and every drag is a step (R3), so the step's time and blame are spread over moves that are not the
-  skill; the move count is not one step.
+- **(V1) A collection.** The value is how many pieces the player has put together from an unlimited supply
+  (units, tens, hundreds; for a fraction, equal parts).
 - **(V2) A position on a full scale.** The value is a point the player marks on a scale that shows every
-  value of a declared range, the same scale for every problem of the type, chosen before any problem
-  (a number line, a ruler, a dial). The scale is an instrument, not a list built from the answers, and
-  the step is one drag. Guessing: one mark out of the scale's positions. Cost: a scale of every whole
-  number up to 1,000,000 can't be drawn at a usable size, so large values need a scale per place, which
-  is V3.
-- **(V3) Digits at their places in the work.** The value is written where the written method puts it: a
-  digit in its column of a written sum, a numerator over its bar. Each digit comes from a supply of 0 to 9
-  that stays the same for every problem. The end state is the worked page. Guessing: 1/10 per digit.
-  Cost: on a problem that is one fact (7 + 8) there is no worked page around the result, so the place the
-  digits go is an answer box in all but name.
+  value of a declared range, the same scale for every problem of the type, fixed before any problem (a
+  number line, a ruler, a dial).
+- **(V3) A digit at its place in the work.** The value is put where the written method puts it, a digit
+  in its column of a written sum or a numerator over its bar, from a supply of 0 to 9 that is the same for
+  every problem.
 
-V1 and V2 are clearly states of pieces. V3 differs from a field only in where the result stands: in the
-work, as a piece later steps take as input (R6), rather than apart from it.
+## 5. Which of these R2 allows
 
-## 5. The question of meaning
+R2 forbids "an answer to type or pick from a list" and asks for an end state the player "builds or carries
+out with the pieces". Its text leaves open whether V2 is picking and whether V3 is typing. Three things
+settle it: the distinction R2 draws, the rest of the interfaces text, and what the research on such
+interfaces means by the same distinction.
 
-R2 forbids "an answer to type" and asks for an end state the player "builds" with the pieces. It does not
-say whether putting digits into the places a written method uses (V3) is building or typing, nor whether
-marking a value on a full scale (V2) is building or picking. The project lead decides what R2 means; what
-follows from each meaning is below.
+**The distinction R2 draws.** R2 sets a problem's end state, "the pieces", against an answer given to the
+interface: a blank, a typed answer, a list. Hutchins, Hollan and Norman (1985, *Direct Manipulation
+Interfaces*, Human-Computer Interaction 1, 311-338) name this pair: in the *conversation* metaphor the
+user tells the system a result through an intermediary language, and in the *model-world* metaphor the user
+acts on the objects of the task, which are themselves the interface. A field or a menu is conversation:
+it exists to receive what the player says the result is. The interfaces text asks for a model world:
+"a small playground", "the state of the pieces shows what happened". So the test of a destination is
+whether it belongs to the world of the problem, which would be there and mean the same whatever the
+answer, or exists to receive the answer.
 
-- **If V3 is building:** every value step keeps one drag per digit, at its place. Steps whose result is
-  a single fact posed alone (55 number steps include such facts) need a worked page to stand in, or are
-  posed only inside a problem whose page gives the result a place.
-- **If only V1 and V2 are building:** small values (up to about 200, the canvas's two hundred-charts) take
-  V2; larger values take V1, at a drag per piece. Written methods, whose acts are writing digits in
-  columns, have no realization, so the written methods of grade 4 (column addition, subtraction,
-  multiplication, long division) stop being skills of the game.
-- **If none is:** no value step has a realization, and the grade 4 graph, which is mostly arithmetic,
-  can't be built under R2.
+- A **blank** exists only to receive the answer. A box marked "?" or "=" with nothing else in it fails,
+  whether it is typed into, filled from a keypad or filled by dragging digit tiles.
+- A **list** is a set of destinations made from the possible answers (option chips, a board of the type's
+  certified results R_T). It fails.
+- A **place in the work** is part of the problem's world: a written column sum has a ones place whether
+  or not anyone has worked it, and what lands there is a piece the next steps use (R6). V3 passes where
+  the work has such a place.
+- A **full scale** is an instrument of the problem's world, as a number line or a ruler is: it shows every
+  value of its range, is the same for every problem, and says nothing about which values are answers. V2
+  passes. The number board of note 78 fails only because its detents are R_T; a board of every value of
+  a fixed range would pass.
+- A **collection** (V1) is a model world and passes this test.
 
-**Our reading, until he answers:** V3 is building, because its end state is the worked page and the digits
-are the pieces later steps use. On that reading, a value step is realized as V3 where the work gives the
-result a place and V2 otherwise, and a field is never used.
+**"Every drag is one step" (R3).** Each step is exactly one drag, so blame and time go to the step. V1
+takes one drag per piece, 15 drags to make 87, so it fails wherever the step is one act; it serves only
+where gathering the pieces is itself the skill. V3 is one drag where the step writes one digit, which is
+how written methods work: each column's digit is its own step (note 79). A step whose result has several
+digits and no column of its own, such as a multiplication fact with a two-digit product, takes V2.
+
+**R1 and R5.** Each of V2 and V3 has the player choose the value. A wrong drop lands where it is dropped
+and shows that wrong value (R5 rule 1); nothing is filtered or coloured (rule 2); the scale and the supply
+are the same before every answer (rule 3).
+
+**Prior art agrees on where the line falls.** Gesture-based algebra systems (Graspable Math: Ottmar,
+Weitnauer, Landy and others, 2015-2020) let the learner pick a transformation by dragging terms and then
+carry it out themselves; they are model worlds, and they perform the arithmetic, which suits them because
+arithmetic is not what they assess. Here R1 forbids that, which is why the player, not the interface,
+supplies the value, through a place in the work or a scale.
+
+**Answer.** A value step's result goes:
+
+1. where the work has a place for it, one digit per step, from a fixed supply of 0 to 9 (V3); else
+2. at a point of a full scale over a fixed range, in one drag (V2), the range set by the type's values and
+   the canvas; else
+3. a step with neither has no realization, and the types stage reports it.
+
+A choice is the next move (§4). Never a field, a keypad, a box made only for the answer, or a menu drawn
+from the answers. A fact posed alone ("7 + 8") is posed on a scale (V2), since a box beside it would be a
+blank.
+
+**What it changes.** The types stage offers tile-to-cell, a full-range scale, the next move for choices,
+and the existing card, gap and place drops; it never offers a field or an R_T board. The written methods
+keep their per-digit steps. The packager's field finding stays until no type has a field.
+
+**A paragraph this needs.** R2's text is right but left the line open, and makers drew it in the wrong
+place. Proposed for interfaces/README.md, for the project lead's approval, after "No textbook questions":
+
+> **Where a result goes.** A step's result goes where the problem's own world has a place for it: a digit
+> in its column of a written method, a point on a number line or scale that shows every value in its
+> range, or, for a choice, the next move on the pieces. A place that exists only to hold the answer, or a
+> set of options made from the possible answers, is a blank or a list, however it is filled.
