@@ -345,7 +345,7 @@ P(S, "2023 17", "pattern_rule_from_terms", terms=[64, 32, 16, 8])
 P(S, "2023 19", "times_missing_whole", x="3/6", p="15 × 1/6")
 P(S, "2023 20", "times_as_many_find_small", b=20, k=5)
 P(S, "2023 23", "shapes_of_kind", shapes={"A": "rectangle, longer than tall", "B": "regular hexagon", "C": "regular pentagon", "D": "square"}, of="exactly two lines of symmetry")
-P(S, "2023 25", "angle_of_measure_among", angles={"A": 5, "B": 90, "C": 120, "D": 60}, d=60)
+P(S, "2023 25", "angle_of_measure_among", angles={"A": 6, "B": 90, "C": 120, "D": 60}, d=60)
 P(S, "2023 29", "model_equiv_among", model=M(4, 2), xs=["4/2", "2/1", "1/2", "1/4"])
 P(S, "2023 30", "quotient_remainder", a=7225, b=6)
 P(S, "2023 31", "symmetry_lines_among", figures={"A": "scalene triangle, slanted line through a vertex", "B": "equilateral-looking triangle, slanted line not through a vertex",
